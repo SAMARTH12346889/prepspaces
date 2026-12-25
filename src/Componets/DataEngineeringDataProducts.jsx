@@ -564,28 +564,28 @@ export default function DataEngineeringDataProducts() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-stone-900 flex flex-col font-sans">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans">
       {/* Universal Module Navigation Header */}
       <ModuleNav currentCourseId="data-engineering" currentModuleId="data-products-ai-serving" />
 
       {/* Main Container */}
       <div className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
         {/* Module Header Card */}
-        <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-mono uppercase tracking-wider font-semibold text-orange-600 bg-orange-50 px-2.5 py-0.5 rounded-full border border-orange-200">
                   Data Engineering · Module 22
                 </span>
-                <span className="text-xs font-mono text-stone-500">
+                <span className="text-xs font-mono text-[#6B6B6B]">
                   Part 1–9 · 30 Blueprint Sections · 6 Interactive Workbenches
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#111111] tracking-tight">
                 Data Products, Serving Architectures and AI Data Engineering
               </h1>
-              <p className="text-sm text-stone-600 max-w-3xl leading-relaxed">
+              <p className="text-sm text-[#555555] max-w-3xl leading-relaxed">
                 Transform processed lakehouse data into high-value data products. Master Data Mesh decentralized domain ownership, analytical data marts, semantic layers, REST Data APIs, Redis caching, Reverse ETL, ML feature stores, point-in-time correct joins, and RAG vector ingestion pipelines.
               </p>
             </div>
@@ -593,21 +593,21 @@ export default function DataEngineeringDataProducts() {
             {/* Back Button */}
             <button
               onClick={goBack}
-              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-mono font-medium rounded-xl border border-stone-300 bg-stone-50 text-stone-700 hover:bg-stone-100 hover:border-stone-400 transition-colors shadow-sm"
+              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-mono font-medium rounded-xl border border-[#D4D4D8] bg-[#FAFAFA] text-[#555555] hover:bg-[#F4F4F5] hover:border-[#6B6B6B] transition-colors shadow-sm"
             >
               <ArrowLeft size={14} /> Back to Catalog
             </button>
           </div>
 
           {/* Primary View Switcher: Curriculum vs Workbenches */}
-          <div className="mt-6 pt-4 border-t border-stone-100 flex flex-wrap items-center justify-between gap-4">
-            <div className="inline-flex p-1 rounded-xl bg-stone-100 border border-stone-200 text-xs font-mono">
+          <div className="mt-6 pt-4 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
+            <div className="inline-flex p-1 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs font-mono">
               <button
                 onClick={() => setActiveTab("curriculum")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all ${
                   activeTab === "curriculum"
-                    ? "bg-white text-stone-900 shadow-sm border border-stone-200/60"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-sm border border-[#E5E5E5]/60"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <BookOpen size={14} className="text-orange-600" />
@@ -617,8 +617,8 @@ export default function DataEngineeringDataProducts() {
                 onClick={() => setActiveTab("workbench")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all ${
                   activeTab === "workbench"
-                    ? "bg-white text-stone-900 shadow-sm border border-stone-200/60"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-sm border border-[#E5E5E5]/60"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <Sparkles size={14} className="text-orange-600" />
@@ -626,7 +626,7 @@ export default function DataEngineeringDataProducts() {
               </button>
             </div>
 
-            <div className="text-xs text-stone-500 font-mono">
+            <div className="text-xs text-[#6B6B6B] font-mono">
               Status: <span className="text-emerald-700 font-semibold">100% Textbook Depth Verbatim</span>
             </div>
           </div>
@@ -636,25 +636,25 @@ export default function DataEngineeringDataProducts() {
         {activeTab === "curriculum" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Sidebar Syllabus Navigator */}
-            <div className="lg:col-span-4 bg-white rounded-2xl border border-stone-200 p-4 shadow-sm space-y-4 sticky top-6 max-h-[85vh] flex flex-col">
+            <div className="lg:col-span-4 bg-white rounded-2xl border border-[#E5E5E5] p-4 shadow-sm space-y-4 sticky top-6 max-h-[85vh] flex flex-col">
               <div className="space-y-2">
-                <div className="flex items-center justify-between text-xs font-mono font-semibold text-stone-700">
+                <div className="flex items-center justify-between text-xs font-mono font-semibold text-[#555555]">
                   <span className="flex items-center gap-1.5">
                     <Layers size={13} className="text-orange-600" />
                     <span>Curriculum Syllabus</span>
                   </span>
-                  <span className="text-[11px] text-stone-600">30 Sections</span>
+                  <span className="text-[11px] text-[#555555]">30 Sections</span>
                 </div>
 
                 {/* Search in Syllabus */}
                 <div className="relative">
-                  <Search size={13} className="absolute left-2.5 top-2.5 text-stone-600" />
+                  <Search size={13} className="absolute left-2.5 top-2.5 text-[#555555]" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search sections..."
-                    className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-stone-200 focus:outline-none focus:border-orange-500 font-mono bg-stone-50"
+                    className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-[#E5E5E5] focus:outline-none focus:border-orange-500 font-mono bg-[#FAFAFA]"
                   />
                 </div>
 
@@ -667,7 +667,7 @@ export default function DataEngineeringDataProducts() {
                       className={`text-[10px] font-mono px-2 py-0.5 rounded-md whitespace-nowrap transition-colors ${
                         selectedCategory === cat
                           ? "bg-orange-600 text-white font-semibold"
-                          : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                          : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
                       {cat}
@@ -685,21 +685,21 @@ export default function DataEngineeringDataProducts() {
                     className={`w-full text-left p-2.5 rounded-xl text-xs transition-all flex items-start gap-2.5 ${
                       activeSectionId === sec.id
                         ? "bg-orange-50 border border-orange-200 text-orange-950 font-semibold shadow-xs"
-                        : "hover:bg-stone-50 border border-transparent text-stone-700"
+                        : "hover:bg-[#FAFAFA] border border-transparent text-[#555555]"
                     }`}
                   >
                     <span
                       className={`text-[10px] font-mono mt-0.5 px-1.5 py-0.5 rounded ${
                         activeSectionId === sec.id
                           ? "bg-orange-200 text-orange-900 font-bold"
-                          : "bg-stone-100 text-stone-500 font-medium"
+                          : "bg-[#F4F4F5] text-[#6B6B6B] font-medium"
                       }`}
                     >
                       {sec.id}
                     </span>
                     <div className="flex-1 min-w-0">
-                      <p className="truncate text-stone-900 leading-tight">{sec.title}</p>
-                      <span className="text-[10px] text-stone-500 block truncate font-mono mt-0.5">
+                      <p className="truncate text-[#111111] leading-tight">{sec.title}</p>
+                      <span className="text-[10px] text-[#6B6B6B] block truncate font-mono mt-0.5">
                         {sec.category}
                       </span>
                     </div>
@@ -709,25 +709,25 @@ export default function DataEngineeringDataProducts() {
             </div>
 
             {/* Main Content Area */}
-            <div className="lg:col-span-8 bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+            <div className="lg:col-span-8 bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
               <DataProductsSection sectionId={activeSectionId} />
 
               {/* Bottom Pagination Controls */}
-              <div className="mt-8 pt-4 border-t border-stone-200 flex items-center justify-between text-xs font-mono">
+              <div className="mt-8 pt-4 border-t border-[#E5E5E5] flex items-center justify-between text-xs font-mono">
                 <button
                   disabled={activeSectionId === 0}
                   onClick={() => setActiveSectionId((prev) => Math.max(0, prev - 1))}
-                  className="px-3.5 py-2 rounded-xl border border-stone-200 bg-stone-50 text-stone-700 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-stone-100 transition-colors flex items-center gap-1.5"
+                  className="px-3.5 py-2 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] text-[#555555] disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#F4F4F5] transition-colors flex items-center gap-1.5"
                 >
                   <ArrowLeft size={13} /> Previous Section
                 </button>
-                <span className="text-stone-500">
+                <span className="text-[#6B6B6B]">
                   Section {activeSectionId + 1} of {dataProductsSectionsMeta.length}
                 </span>
                 <button
                   disabled={activeSectionId === dataProductsSectionsMeta.length - 1}
                   onClick={() => setActiveSectionId((prev) => Math.min(dataProductsSectionsMeta.length - 1, prev + 1))}
-                  className="px-3.5 py-2 rounded-xl border border-stone-200 bg-orange-600 text-white disabled:opacity-30 disabled:cursor-not-allowed hover:bg-orange-700 transition-colors flex items-center gap-1.5"
+                  className="px-3.5 py-2 rounded-xl border border-[#E5E5E5] bg-orange-600 text-white disabled:opacity-30 disabled:cursor-not-allowed hover:bg-orange-700 transition-colors flex items-center gap-1.5"
                 >
                   Next Section <ArrowRight size={13} />
                 </button>
@@ -746,7 +746,7 @@ export default function DataEngineeringDataProducts() {
                 className={`px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all flex items-center gap-2 whitespace-nowrap ${
                   activeWorkbench === "data_contract_validator"
                     ? "bg-orange-600 text-white shadow-sm font-semibold"
-                    : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-50"
+                    : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                 }`}
               >
                 <FileSpreadsheet size={14} />
@@ -758,7 +758,7 @@ export default function DataEngineeringDataProducts() {
                 className={`px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all flex items-center gap-2 whitespace-nowrap ${
                   activeWorkbench === "data_mesh_simulator"
                     ? "bg-orange-600 text-white shadow-sm font-semibold"
-                    : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-50"
+                    : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                 }`}
               >
                 <Network size={14} />
@@ -770,7 +770,7 @@ export default function DataEngineeringDataProducts() {
                 className={`px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all flex items-center gap-2 whitespace-nowrap ${
                   activeWorkbench === "cache_aside_latency_lab"
                     ? "bg-orange-600 text-white shadow-sm font-semibold"
-                    : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-50"
+                    : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                 }`}
               >
                 <Gauge size={14} />
@@ -782,7 +782,7 @@ export default function DataEngineeringDataProducts() {
                 className={`px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all flex items-center gap-2 whitespace-nowrap ${
                   activeWorkbench === "feature_store_skew_analyzer"
                     ? "bg-orange-600 text-white shadow-sm font-semibold"
-                    : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-50"
+                    : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                 }`}
               >
                 <Split size={14} />
@@ -794,7 +794,7 @@ export default function DataEngineeringDataProducts() {
                 className={`px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all flex items-center gap-2 whitespace-nowrap ${
                   activeWorkbench === "point_in_time_asof_lab"
                     ? "bg-orange-600 text-white shadow-sm font-semibold"
-                    : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-50"
+                    : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                 }`}
               >
                 <Clock size={14} />
@@ -806,7 +806,7 @@ export default function DataEngineeringDataProducts() {
                 className={`px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all flex items-center gap-2 whitespace-nowrap ${
                   activeWorkbench === "rag_vector_search_workbench"
                     ? "bg-orange-600 text-white shadow-sm font-semibold"
-                    : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-50"
+                    : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                 }`}
               >
                 <Bot size={14} />
@@ -818,26 +818,26 @@ export default function DataEngineeringDataProducts() {
             {/* WORKBENCH 1: Data Contract & Schema Validator                    */}
             {/* ================================================================ */}
             {activeWorkbench === "data_contract_validator" && (
-              <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
-                  <h3 className="text-lg font-bold text-stone-900 tracking-tight flex items-center gap-2">
+                  <h3 className="text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
                     <FileSpreadsheet className="text-orange-600" size={18} />
                     Data Product Contract & Automated Schema Gatekeeper
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Simulate upstream ingestion payloads against a published Data Contract. Observe automated gatekeeper decisions: Validating schemas, nullability constraints, and freshness SLAs before publishing to the enterprise data mesh.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
                   {/* Contract Definition Card */}
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-3 font-mono text-xs">
-                    <div className="flex items-center justify-between text-stone-700 font-semibold border-b border-stone-200 pb-2">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3 font-mono text-xs">
+                    <div className="flex items-center justify-between text-[#555555] font-semibold border-b border-[#E5E5E5] pb-2">
                       <span>DATA CONTRACT: customer_360 (v1.4)</span>
                       <span className="text-emerald-700 font-bold">STATUS: ACTIVE</span>
                     </div>
 
-                    <div className="space-y-1 text-stone-600 text-[11px]">
+                    <div className="space-y-1 text-[#555555] text-[11px]">
                       <p><span className="text-orange-600 font-bold">Owner:</span> domain_customer_team@corp.io</p>
                       <p><span className="text-orange-600 font-bold">Freshness SLA:</span> &lt;= 15 minutes</p>
                       <p><span className="text-orange-600 font-bold">Availability Target:</span> 99.9% uptime</p>
@@ -858,13 +858,13 @@ quality_checks:
                   </div>
 
                   {/* Test Ingestion Batch Controls */}
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-4">
-                    <h4 className="text-xs font-mono font-bold text-stone-800 uppercase tracking-wider">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+                    <h4 className="text-xs font-mono font-bold text-[#111111] uppercase tracking-wider">
                       Simulate Ingestion Batch
                     </h4>
 
                     <div className="space-y-2">
-                      <label className="text-xs text-stone-600 font-medium block">
+                      <label className="text-xs text-[#555555] font-medium block">
                         Select Ingestion Payload Scenario:
                       </label>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
@@ -881,7 +881,7 @@ quality_checks:
                             className={`p-2 rounded-lg text-left border transition-all ${
                               contractScenario === sc.id
                                 ? "bg-orange-600 text-white border-orange-600 font-semibold"
-                                : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                                : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                             }`}
                           >
                             {sc.label}
@@ -891,7 +891,7 @@ quality_checks:
                     </div>
 
                     <div>
-                      <label className="text-xs text-stone-600 font-medium block mb-1">
+                      <label className="text-xs text-[#555555] font-medium block mb-1">
                         Batch Size: {contractBatchSize.toLocaleString()} records
                       </label>
                       <input
@@ -927,10 +927,10 @@ quality_checks:
 
                       <p className="text-xs leading-relaxed font-sans">{contractValidationResult.message}</p>
 
-                      <div className="mt-3 pt-2 border-t border-stone-200/40 text-[11px] font-mono space-y-1">
+                      <div className="mt-3 pt-2 border-t border-[#E5E5E5]/40 text-[11px] font-mono space-y-1">
                         <div>
                           <span className="font-semibold">Routing: </span>
-                          <span className="font-mono text-stone-800">{contractValidationResult.dlqRoute}</span>
+                          <span className="font-mono text-[#111111]">{contractValidationResult.dlqRoute}</span>
                         </div>
                         <div>
                           <span className="font-semibold">Freshness Lag: </span>
@@ -947,25 +947,25 @@ quality_checks:
             {/* WORKBENCH 2: Data Mesh Domain Topology Simulator                 */}
             {/* ================================================================ */}
             {activeWorkbench === "data_mesh_simulator" && (
-              <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
-                  <h3 className="text-lg font-bold text-stone-900 tracking-tight flex items-center gap-2">
+                  <h3 className="text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
                     <Network className="text-orange-600" size={18} />
                     Data Mesh Domain Topology & Autonomy Simulator
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Compare centralized monolithic data teams against a decentralized Data Mesh architecture across 4 enterprise domains (Sales, Marketing, Finance, Logistics).
                   </p>
                 </div>
 
                 {/* Architecture Switcher */}
-                <div className="flex items-center gap-2 p-1.5 rounded-xl bg-stone-100 border border-stone-200 w-fit font-mono text-xs">
+                <div className="flex items-center gap-2 p-1.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] w-fit font-mono text-xs">
                   <button
                     onClick={() => setMeshArchitectureMode("centralized")}
                     className={`px-4 py-1.5 rounded-lg font-semibold transition-all ${
                       meshArchitectureMode === "centralized"
-                        ? "bg-white text-stone-900 shadow-sm"
-                        : "text-stone-600 hover:text-stone-900"
+                        ? "bg-white text-[#111111] shadow-sm"
+                        : "text-[#555555] hover:text-[#111111]"
                     }`}
                   >
                     Centralized Monolith
@@ -974,8 +974,8 @@ quality_checks:
                     onClick={() => setMeshArchitectureMode("mesh")}
                     className={`px-4 py-1.5 rounded-lg font-semibold transition-all ${
                       meshArchitectureMode === "mesh"
-                        ? "bg-white text-stone-900 shadow-sm"
-                        : "text-stone-600 hover:text-stone-900"
+                        ? "bg-white text-[#111111] shadow-sm"
+                        : "text-[#555555] hover:text-[#111111]"
                     }`}
                   >
                     Decentralized Data Mesh
@@ -984,40 +984,40 @@ quality_checks:
 
                 {/* Controls & Metrics */}
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 font-mono text-xs">
-                    <span className="text-stone-500 block text-[11px]">Avg Change Queue Time</span>
-                    <span className="text-xl font-bold text-stone-900 mt-1 block">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs">
+                    <span className="text-[#6B6B6B] block text-[11px]">Avg Change Queue Time</span>
+                    <span className="text-xl font-bold text-[#111111] mt-1 block">
                       {meshMetrics.queueDays} {meshArchitectureMode === "centralized" ? "Days" : "Hours"}
                     </span>
-                    <span className="text-[10px] text-stone-500 mt-1 block">
+                    <span className="text-[10px] text-[#6B6B6B] mt-1 block">
                       {meshArchitectureMode === "centralized" ? "Central team bottleneck" : "Self-serve automated publishing"}
                     </span>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 font-mono text-xs">
-                    <span className="text-stone-500 block text-[11px]">Domain Autonomy Score</span>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs">
+                    <span className="text-[#6B6B6B] block text-[11px]">Domain Autonomy Score</span>
                     <span className="text-xl font-bold text-orange-600 mt-1 block">
                       {meshMetrics.autonomyScore} / 100
                     </span>
-                    <span className="text-[10px] text-stone-500 mt-1 block">
+                    <span className="text-[10px] text-[#6B6B6B] mt-1 block">
                       {meshArchitectureMode === "centralized" ? "High central dependency" : "Decentralized product ownership"}
                     </span>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 font-mono text-xs">
-                    <span className="text-stone-500 block text-[11px]">Bottleneck Vulnerability</span>
-                    <span className="text-xs font-bold text-stone-800 mt-1 block truncate">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs">
+                    <span className="text-[#6B6B6B] block text-[11px]">Bottleneck Vulnerability</span>
+                    <span className="text-xs font-bold text-[#111111] mt-1 block truncate">
                       {meshMetrics.bottleneckTeam}
                     </span>
-                    <span className="text-[10px] text-stone-500 mt-1 block">Platform self-service scaling</span>
+                    <span className="text-[10px] text-[#6B6B6B] mt-1 block">Platform self-service scaling</span>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 font-mono text-xs">
-                    <span className="text-stone-500 block text-[11px]">Governance Enforcement</span>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs">
+                    <span className="text-[#6B6B6B] block text-[11px]">Governance Enforcement</span>
                     <span className="text-xs font-bold text-emerald-700 mt-1 block truncate">
                       {meshMetrics.governanceType}
                     </span>
-                    <span className="text-[10px] text-stone-500 mt-1 block">Automated policy checks</span>
+                    <span className="text-[10px] text-[#6B6B6B] mt-1 block">Automated policy checks</span>
                   </div>
                 </div>
 
@@ -1053,19 +1053,19 @@ quality_checks:
                       status: "Published (v2.0)"
                     }
                   ].map((p, idx) => (
-                    <div key={idx} className="p-4 rounded-xl border border-stone-200 bg-white shadow-xs space-y-2 text-xs">
+                    <div key={idx} className="p-4 rounded-xl border border-[#E5E5E5] bg-white shadow-xs space-y-2 text-xs">
                       <div className="flex items-center justify-between font-mono text-[11px]">
                         <span className="text-orange-600 font-bold uppercase">{p.domain}</span>
                         <span className="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 font-medium">
                           {p.status}
                         </span>
                       </div>
-                      <h4 className="font-bold text-stone-900">{p.product}</h4>
-                      <p className="text-[11px] text-stone-500 font-mono">
-                        <span className="text-stone-700 font-medium">Owner: </span>{p.owner}
+                      <h4 className="font-bold text-[#111111]">{p.product}</h4>
+                      <p className="text-[11px] text-[#6B6B6B] font-mono">
+                        <span className="text-[#555555] font-medium">Owner: </span>{p.owner}
                       </p>
-                      <p className="text-[11px] text-stone-500 font-mono">
-                        <span className="text-stone-700 font-medium">Consumers: </span>{p.consumers}
+                      <p className="text-[11px] text-[#6B6B6B] font-mono">
+                        <span className="text-[#555555] font-medium">Consumers: </span>{p.consumers}
                       </p>
                     </div>
                   ))}
@@ -1077,26 +1077,26 @@ quality_checks:
             {/* WORKBENCH 3: Data Serving & Redis Caching Lab                    */}
             {/* ================================================================ */}
             {activeWorkbench === "cache_aside_latency_lab" && (
-              <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
-                  <h3 className="text-lg font-bold text-stone-900 tracking-tight flex items-center gap-2">
+                  <h3 className="text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
                     <Gauge className="text-orange-600" size={18} />
                     Data API & Redis Cache-Aside Latency Lab
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Simulate high-concurrency client requests against a product catalog REST API (<code>GET /api/v1/products/101</code>). Observe how the Cache-Aside pattern absorbs read traffic to protect analytical data warehouses from overload.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
                   {/* Controls */}
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-4">
-                    <h4 className="text-xs font-mono font-bold text-stone-800 uppercase tracking-wider">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+                    <h4 className="text-xs font-mono font-bold text-[#111111] uppercase tracking-wider">
                       API & Cache Parameters
                     </h4>
 
                     <div>
-                      <div className="flex justify-between text-xs text-stone-600 mb-1">
+                      <div className="flex justify-between text-xs text-[#555555] mb-1">
                         <span>Cache Hit Ratio</span>
                         <span className="font-mono font-bold">{effectiveHitRate}%</span>
                       </div>
@@ -1112,7 +1112,7 @@ quality_checks:
                     </div>
 
                     <div>
-                      <div className="flex justify-between text-xs text-stone-600 mb-1">
+                      <div className="flex justify-between text-xs text-[#555555] mb-1">
                         <span>API Request Concurrency</span>
                         <span className="font-mono font-bold">{apiConcurrencyRpm.toLocaleString()} req/min</span>
                       </div>
@@ -1128,7 +1128,7 @@ quality_checks:
                     </div>
 
                     <div>
-                      <div className="flex justify-between text-xs text-stone-600 mb-1">
+                      <div className="flex justify-between text-xs text-[#555555] mb-1">
                         <span>Cache TTL (Time To Live)</span>
                         <span className="font-mono font-bold">{cacheTTLSeconds} seconds</span>
                       </div>
@@ -1158,29 +1158,29 @@ quality_checks:
                   {/* Metrics & Results */}
                   <div className="md:col-span-2 space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono">
-                      <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                        <span className="text-[11px] text-stone-500 block">Avg Response Latency</span>
-                        <span className="text-xl font-bold text-stone-900 mt-1 block">
+                      <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <span className="text-[11px] text-[#6B6B6B] block">Avg Response Latency</span>
+                        <span className="text-xl font-bold text-[#111111] mt-1 block">
                           {cacheMetrics.avgLatency} ms
                         </span>
-                        <span className="text-[10px] text-stone-500">
+                        <span className="text-[10px] text-[#6B6B6B]">
                           {effectiveHitRate > 80 ? "Sub-10ms Redis speed" : "Slow warehouse scan"}
                         </span>
                       </div>
 
-                      <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                        <span className="text-[11px] text-stone-500 block">Warehouse Query Load</span>
+                      <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <span className="text-[11px] text-[#6B6B6B] block">Warehouse Query Load</span>
                         <span className="text-xl font-bold text-orange-600 mt-1 block">
                           {cacheMetrics.warehouseQueriesPerMin.toLocaleString()} / min
                         </span>
-                        <span className="text-[10px] text-stone-500">
+                        <span className="text-[10px] text-[#6B6B6B]">
                           {cacheMetrics.loadOffloadPct}% Offloaded by Cache
                         </span>
                       </div>
 
-                      <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                        <span className="text-[11px] text-stone-500 block">Warehouse Cost / Mo</span>
-                        <span className="text-xl font-bold text-stone-900 mt-1 block">
+                      <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <span className="text-[11px] text-[#6B6B6B] block">Warehouse Cost / Mo</span>
+                        <span className="text-xl font-bold text-[#111111] mt-1 block">
                           ${cacheMetrics.monthlyWarehouseCost.toLocaleString()}
                         </span>
                         <span className="text-[10px] text-emerald-700 font-bold">
@@ -1190,19 +1190,19 @@ quality_checks:
                     </div>
 
                     {/* Architecture Latency Diagram */}
-                    <div className="p-4 rounded-xl bg-stone-900 text-stone-200 font-mono text-xs space-y-2 border border-stone-800">
+                    <div className="p-4 rounded-xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-2 border border-[#111111]">
                       <div className="text-[11px] font-semibold text-orange-400 uppercase tracking-wider flex items-center gap-1.5">
                         <ArrowRight size={13} /> Data Access Path Comparison
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                        <div className="p-3 rounded-lg bg-stone-800/80 border border-stone-700">
+                        <div className="p-3 rounded-lg bg-[#262626]/80 border border-[#3F3F46]">
                           <span className="text-emerald-400 font-bold">CACHE HIT (In-Memory Redis):</span>
-                          <p className="text-[11px] text-stone-300 mt-1">Client → REST API → Redis RAM Key Lookup → Response</p>
+                          <p className="text-[11px] text-neutral-300 mt-1">Client → REST API → Redis RAM Key Lookup → Response</p>
                           <p className="text-emerald-300 font-bold mt-2">Latency: ~4.2 ms (Single-digit ms)</p>
                         </div>
-                        <div className="p-3 rounded-lg bg-stone-800/80 border border-stone-700">
+                        <div className="p-3 rounded-lg bg-[#262626]/80 border border-[#3F3F46]">
                           <span className="text-rose-400 font-bold">CACHE MISS (Cold Warehouse):</span>
-                          <p className="text-[11px] text-stone-300 mt-1">Client → REST API → SQL Join on Snowflake → Update Cache → Response</p>
+                          <p className="text-[11px] text-neutral-300 mt-1">Client → REST API → SQL Join on Snowflake → Update Cache → Response</p>
                           <p className="text-rose-300 font-bold mt-2">Latency: ~820 ms (Over 200x slower!)</p>
                         </div>
                       </div>
@@ -1216,21 +1216,21 @@ quality_checks:
             {/* WORKBENCH 4: Feature Store & Skew Analyzer                       */}
             {/* ================================================================ */}
             {activeWorkbench === "feature_store_skew_analyzer" && (
-              <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
-                  <h3 className="text-lg font-bold text-stone-900 tracking-tight flex items-center gap-2">
+                  <h3 className="text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
                     <Split className="text-orange-600" size={18} />
                     Feature Store & Training-Serving Skew Analyzer
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Examine how differences in transformation formulas, missing value imputations, or temporal freshness between the Offline Store (historical Parquet) and Online Store (Redis key-value) cause silent model degradation in production.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
                   {/* Skew Scenarios */}
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-4 font-mono text-xs">
-                    <h4 className="font-bold text-stone-800 uppercase tracking-wider text-[11px]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4 font-mono text-xs">
+                    <h4 className="font-bold text-[#111111] uppercase tracking-wider text-[11px]">
                       Inject Skew Scenario
                     </h4>
 
@@ -1247,7 +1247,7 @@ quality_checks:
                           className={`w-full p-2.5 rounded-lg text-left border transition-all ${
                             skewScenario === sc.id
                               ? "bg-orange-600 text-white border-orange-600 font-bold"
-                              : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                              : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                           }`}
                         >
                           {sc.label}
@@ -1255,7 +1255,7 @@ quality_checks:
                       ))}
                     </div>
 
-                    <div className="pt-2 border-t border-stone-200 space-y-2 text-[11px]">
+                    <div className="pt-2 border-t border-[#E5E5E5] space-y-2 text-[11px]">
                       <div className="p-2.5 rounded-lg bg-neutral-900 text-neutral-200 border border-neutral-800 font-mono">
                         <span className="text-orange-400 font-bold block mb-1">OFFLINE STORE FORMULA:</span>
                         <code>{skewAnalysis.offlineFormula}</code>
@@ -1268,14 +1268,14 @@ quality_checks:
                   </div>
 
                   {/* Drift Diagnostics & Impact */}
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-4">
-                    <h4 className="text-xs font-mono font-bold text-stone-800 uppercase tracking-wider">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+                    <h4 className="text-xs font-mono font-bold text-[#111111] uppercase tracking-wider">
                       Skew Diagnostics & Model Impact
                     </h4>
 
                     <div className="grid grid-cols-2 gap-3 font-mono text-xs">
-                      <div className="p-3 rounded-lg bg-white border border-stone-200">
-                        <span className="text-[11px] text-stone-500 block">Population Stability Index (PSI)</span>
+                      <div className="p-3 rounded-lg bg-white border border-[#E5E5E5]">
+                        <span className="text-[11px] text-[#6B6B6B] block">Population Stability Index (PSI)</span>
                         <span className={`text-lg font-bold mt-1 block ${
                           skewAnalysis.psiScore > 0.25 ? "text-rose-600" : "text-emerald-700"
                         }`}>
@@ -1283,8 +1283,8 @@ quality_checks:
                         </span>
                       </div>
 
-                      <div className="p-3 rounded-lg bg-white border border-stone-200">
-                        <span className="text-[11px] text-stone-500 block">Live Model Accuracy</span>
+                      <div className="p-3 rounded-lg bg-white border border-[#E5E5E5]">
+                        <span className="text-[11px] text-[#6B6B6B] block">Live Model Accuracy</span>
                         <span className={`text-lg font-bold mt-1 block ${
                           skewAnalysis.alertLevel === "HEALTHY" ? "text-emerald-700" : "text-rose-600"
                         }`}>
@@ -1317,25 +1317,25 @@ quality_checks:
             {/* WORKBENCH 5: Point-in-Time AS-OF Join Lab                        */}
             {/* ================================================================ */}
             {activeWorkbench === "point_in_time_asof_lab" && (
-              <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
-                  <h3 className="text-lg font-bold text-stone-900 tracking-tight flex items-center gap-2">
+                  <h3 className="text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
                     <Clock className="text-orange-600" size={18} />
                     Point-in-Time Correctness & AS-OF Join Simulator
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Demonstrate how non-temporal JOIN operations introduce devastating data leakage by joining future events (e.g., cancellation notices received days AFTER prediction time) into model training datasets.
                   </p>
                 </div>
 
                 {/* Join Mode Switcher */}
-                <div className="flex items-center gap-2 p-1.5 rounded-xl bg-stone-100 border border-stone-200 w-fit font-mono text-xs">
+                <div className="flex items-center gap-2 p-1.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] w-fit font-mono text-xs">
                   <button
                     onClick={() => setAsOfJoinMode("point_in_time")}
                     className={`px-4 py-1.5 rounded-lg font-semibold transition-all ${
                       asOfJoinMode === "point_in_time"
                         ? "bg-emerald-600 text-white shadow-sm"
-                        : "text-stone-600 hover:text-stone-900"
+                        : "text-[#555555] hover:text-[#111111]"
                     }`}
                   >
                     Point-in-Time AS-OF Join (T &lt;= T_pred)
@@ -1345,7 +1345,7 @@ quality_checks:
                     className={`px-4 py-1.5 rounded-lg font-semibold transition-all ${
                       asOfJoinMode === "leaky"
                         ? "bg-rose-600 text-white shadow-sm"
-                        : "text-stone-600 hover:text-stone-900"
+                        : "text-[#555555] hover:text-[#111111]"
                     }`}
                   >
                     Standard Non-Temporal JOIN (Leaky Future Data)
@@ -1353,40 +1353,40 @@ quality_checks:
                 </div>
 
                 {/* Timeline Visualization */}
-                <div className="p-4 rounded-xl bg-stone-900 text-stone-200 font-mono text-xs border border-stone-800 space-y-3">
+                <div className="p-4 rounded-xl bg-[#111111] text-neutral-200 font-mono text-xs border border-[#111111] space-y-3">
                   <div className="text-[11px] text-orange-400 font-semibold uppercase tracking-wider flex items-center gap-1.5">
                     <Clock size={13} /> Historical Event Timeline vs Prediction Cutoff (2026-11-01)
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-5 gap-2 pt-1 text-[11px]">
-                    <div className="p-2 rounded bg-stone-800 border border-stone-700">
-                      <span className="text-stone-400 block text-[10px]">2026-10-01</span>
-                      <span className="font-bold text-stone-200">Account Created</span>
+                    <div className="p-2 rounded bg-[#262626] border border-[#3F3F46]">
+                      <span className="text-neutral-400 block text-[10px]">2026-10-01</span>
+                      <span className="font-bold text-neutral-200">Account Created</span>
                       <span className="text-[10px] text-emerald-400 block mt-1">Valid (Past)</span>
                     </div>
-                    <div className="p-2 rounded bg-stone-800 border border-stone-700">
-                      <span className="text-stone-400 block text-[10px]">2026-10-15</span>
-                      <span className="font-bold text-stone-200">Upgrade to Pro</span>
+                    <div className="p-2 rounded bg-[#262626] border border-[#3F3F46]">
+                      <span className="text-neutral-400 block text-[10px]">2026-10-15</span>
+                      <span className="font-bold text-neutral-200">Upgrade to Pro</span>
                       <span className="text-[10px] text-emerald-400 block mt-1">Valid (Past)</span>
                     </div>
-                    <div className="p-2 rounded bg-stone-800 border border-stone-700">
-                      <span className="text-stone-400 block text-[10px]">2026-10-28</span>
-                      <span className="font-bold text-stone-200">Support Ticket Filed</span>
+                    <div className="p-2 rounded bg-[#262626] border border-[#3F3F46]">
+                      <span className="text-neutral-400 block text-[10px]">2026-10-28</span>
+                      <span className="font-bold text-neutral-200">Support Ticket Filed</span>
                       <span className="text-[10px] text-emerald-400 block mt-1">Valid (Past)</span>
                     </div>
                     <div className={`p-2 rounded border ${
-                      asOfJoinMode === "leaky" ? "bg-rose-950/80 border-rose-500" : "bg-stone-800/50 border-stone-700 opacity-40"
+                      asOfJoinMode === "leaky" ? "bg-rose-950/80 border-rose-500" : "bg-[#262626]/50 border-[#3F3F46] opacity-40"
                     }`}>
-                      <span className="text-stone-400 block text-[10px]">2026-11-05</span>
-                      <span className="font-bold text-stone-200">Cancellation Sent</span>
+                      <span className="text-neutral-400 block text-[10px]">2026-11-05</span>
+                      <span className="font-bold text-neutral-200">Cancellation Sent</span>
                       <span className="text-[10px] text-rose-400 block mt-1">
                         {asOfJoinMode === "leaky" ? "LEAKED INTO TRAIN" : "Excluded by AS-OF"}
                       </span>
                     </div>
                     <div className={`p-2 rounded border ${
-                      asOfJoinMode === "leaky" ? "bg-rose-950/80 border-rose-500" : "bg-stone-800/50 border-stone-700 opacity-40"
+                      asOfJoinMode === "leaky" ? "bg-rose-950/80 border-rose-500" : "bg-[#262626]/50 border-[#3F3F46] opacity-40"
                     }`}>
-                      <span className="text-stone-400 block text-[10px]">2026-11-12</span>
-                      <span className="font-bold text-stone-200">Refund Processed</span>
+                      <span className="text-neutral-400 block text-[10px]">2026-11-12</span>
+                      <span className="font-bold text-neutral-200">Refund Processed</span>
                       <span className="text-[10px] text-rose-400 block mt-1">
                         {asOfJoinMode === "leaky" ? "LEAKED INTO TRAIN" : "Excluded by AS-OF"}
                       </span>
@@ -1395,8 +1395,8 @@ quality_checks:
                 </div>
 
                 {/* Feature Vector Comparison Result */}
-                <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-3 font-mono text-xs">
-                  <div className="flex items-center justify-between font-bold text-stone-800 border-b border-stone-200 pb-2">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3 font-mono text-xs">
+                  <div className="flex items-center justify-between font-bold text-[#111111] border-b border-[#E5E5E5] pb-2">
                     <span>GENERATED FEATURE ROW FOR CUSTOMER 101:</span>
                     <span className={asOfJoinMode === "point_in_time" ? "text-emerald-700" : "text-rose-600"}>
                       {asOfJoinMode === "point_in_time" ? "SAFE (LEAK-FREE)" : "CORRUPTED (FUTURE LEAKAGE)"}
@@ -1404,20 +1404,20 @@ quality_checks:
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-[11px]">
-                    <div className="p-2.5 rounded-lg bg-white border border-stone-200">
-                      <span className="text-stone-500 block">Total Spend:</span>
-                      <span className="font-bold text-stone-900">${asOfCustomerData.total_spend}</span>
+                    <div className="p-2.5 rounded-lg bg-white border border-[#E5E5E5]">
+                      <span className="text-[#6B6B6B] block">Total Spend:</span>
+                      <span className="font-bold text-[#111111]">${asOfCustomerData.total_spend}</span>
                     </div>
-                    <div className="p-2.5 rounded-lg bg-white border border-stone-200">
-                      <span className="text-stone-500 block">Support Tickets:</span>
-                      <span className="font-bold text-stone-900">{asOfCustomerData.support_tickets}</span>
+                    <div className="p-2.5 rounded-lg bg-white border border-[#E5E5E5]">
+                      <span className="text-[#6B6B6B] block">Support Tickets:</span>
+                      <span className="font-bold text-[#111111]">{asOfCustomerData.support_tickets}</span>
                     </div>
-                    <div className="p-2.5 rounded-lg bg-white border border-stone-200">
-                      <span className="text-stone-500 block">Cancellation Flag:</span>
-                      <span className="font-bold text-stone-900">{asOfCustomerData.cancellation_requested}</span>
+                    <div className="p-2.5 rounded-lg bg-white border border-[#E5E5E5]">
+                      <span className="text-[#6B6B6B] block">Cancellation Flag:</span>
+                      <span className="font-bold text-[#111111]">{asOfCustomerData.cancellation_requested}</span>
                     </div>
-                    <div className="p-2.5 rounded-lg bg-white border border-stone-200">
-                      <span className="text-stone-500 block">Offline Test Accuracy:</span>
+                    <div className="p-2.5 rounded-lg bg-white border border-[#E5E5E5]">
+                      <span className="text-[#6B6B6B] block">Offline Test Accuracy:</span>
                       <span className="font-bold text-orange-600">{asOfCustomerData.training_accuracy}</span>
                     </div>
                   </div>
@@ -1442,13 +1442,13 @@ quality_checks:
             {activeWorkbench === "rag_vector_search_workbench" && (
               <div className="space-y-6">
                 {/* RAG Vector Search Card */}
-                <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                   <div>
-                    <h3 className="text-lg font-bold text-stone-900 tracking-tight flex items-center gap-2">
+                    <h3 className="text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
                       <Bot className="text-orange-600" size={18} />
                       RAG Vector Search & Cosine Similarity Calculator
                     </h3>
-                    <p className="text-xs text-stone-600 mt-1">
+                    <p className="text-xs text-[#555555] mt-1">
                       Explore how semantic embeddings and dense vector cosine similarity (<code>cos(θ) = A · B / (||A|| ||B||)</code>) retrieve relevant context for LLMs while enforcing strict Role-Based Access Control (RBAC).
                     </p>
                   </div>
@@ -1456,11 +1456,11 @@ quality_checks:
                   {/* Query & RBAC Selector */}
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
                     <div>
-                      <label className="text-stone-600 block mb-1 font-semibold">Select User Query:</label>
+                      <label className="text-[#555555] block mb-1 font-semibold">Select User Query:</label>
                       <select
                         value={selectedRAGQuery}
                         onChange={(e) => setSelectedRAGQuery(e.target.value)}
-                        className="w-full p-2 rounded-lg border border-stone-200 bg-stone-50 text-stone-800 text-xs focus:outline-none focus:border-orange-500"
+                        className="w-full p-2 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-[#111111] text-xs focus:outline-none focus:border-orange-500"
                       >
                         <option value="How do I optimize Spark shuffle partitions?">How do I optimize Spark shuffle partitions?</option>
                         <option value="What is Data Mesh and domain ownership?">What is Data Mesh and domain ownership?</option>
@@ -1471,11 +1471,11 @@ quality_checks:
                     </div>
 
                     <div>
-                      <label className="text-stone-600 block mb-1 font-semibold">Simulated User Role (RBAC):</label>
+                      <label className="text-[#555555] block mb-1 font-semibold">Simulated User Role (RBAC):</label>
                       <select
                         value={ragUserRole}
                         onChange={(e) => setRagUserRole(e.target.value)}
-                        className="w-full p-2 rounded-lg border border-stone-200 bg-stone-50 text-stone-800 text-xs focus:outline-none focus:border-orange-500"
+                        className="w-full p-2 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-[#111111] text-xs focus:outline-none focus:border-orange-500"
                       >
                         <option value="guest">Guest (Public Documents Only)</option>
                         <option value="engineer">Engineer (Public + Internal Engineering)</option>
@@ -1484,7 +1484,7 @@ quality_checks:
                     </div>
 
                     <div>
-                      <div className="flex justify-between text-stone-600 mb-1 font-semibold">
+                      <div className="flex justify-between text-[#555555] mb-1 font-semibold">
                         <span>Similarity Threshold</span>
                         <span>{ragSimilarityThreshold}</span>
                       </div>
@@ -1502,7 +1502,7 @@ quality_checks:
 
                   {/* Retrieved Chunks Display */}
                   <div className="space-y-3">
-                    <h4 className="text-xs font-mono font-bold text-stone-800 uppercase tracking-wider">
+                    <h4 className="text-xs font-mono font-bold text-[#111111] uppercase tracking-wider">
                       Vector Database Retrieval Ranking (Top Matches)
                     </h4>
 
@@ -1512,15 +1512,15 @@ quality_checks:
                           key={chunk.id}
                           className={`p-3.5 rounded-xl border transition-all text-xs ${
                             !chunk.hasAccess
-                              ? "bg-stone-100 border-stone-300 opacity-60"
+                              ? "bg-[#F4F4F5] border-[#D4D4D8] opacity-60"
                               : chunk.matchesThreshold
                               ? "bg-emerald-50/70 border-emerald-300 shadow-xs"
-                              : "bg-stone-50 border-stone-200"
+                              : "bg-[#FAFAFA] border-[#E5E5E5]"
                           }`}
                         >
                           <div className="flex items-center justify-between font-mono text-[11px] mb-1">
-                            <span className="font-bold text-stone-900 flex items-center gap-1.5">
-                              <span className="px-1.5 py-0.5 rounded bg-stone-200 text-stone-800">#{idx + 1}</span>
+                            <span className="font-bold text-[#111111] flex items-center gap-1.5">
+                              <span className="px-1.5 py-0.5 rounded bg-[#E5E5E5] text-[#111111]">#{idx + 1}</span>
                               <span>{chunk.title}</span>
                             </span>
                             <div className="flex items-center gap-2">
@@ -1536,8 +1536,8 @@ quality_checks:
                               </span>
                             </div>
                           </div>
-                          <p className="text-stone-700 leading-relaxed font-sans">{chunk.text}</p>
-                          <div className="mt-2 text-[10px] font-mono text-stone-500 flex items-center gap-3">
+                          <p className="text-[#555555] leading-relaxed font-sans">{chunk.text}</p>
+                          <div className="mt-2 text-[10px] font-mono text-[#6B6B6B] flex items-center gap-3">
                             <span>Category: {chunk.category}</span>
                             <span>Required Permission: {chunk.requiredRole}</span>
                             <span>Chunk ID: {chunk.id}</span>
@@ -1549,14 +1549,14 @@ quality_checks:
                 </div>
 
                 {/* 15-Question Quiz Card */}
-                <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
-                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
+                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                     <div>
-                      <h3 className="text-lg font-bold text-stone-900 tracking-tight flex items-center gap-2">
+                      <h3 className="text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
                         <CheckSquare className="text-orange-600" size={18} />
                         Module 22 Mastery Quiz (15 Questions)
                       </h3>
-                      <p className="text-xs text-stone-600 mt-1">
+                      <p className="text-xs text-[#555555] mt-1">
                         Test your understanding of data products, Data Mesh domain ownership, semantic layers, Redis cache-aside serving, feature store skew, point-in-time correctness, and RAG vector indexing.
                       </p>
                     </div>
@@ -1571,7 +1571,7 @@ quality_checks:
                             setShowQuizResults(false);
                             setQuizAnswers({});
                           }}
-                          className="px-3.5 py-1.5 rounded-lg border border-stone-300 bg-stone-50 text-stone-700 font-mono text-xs hover:bg-stone-100 transition-colors"
+                          className="px-3.5 py-1.5 rounded-lg border border-[#D4D4D8] bg-[#FAFAFA] text-[#555555] font-mono text-xs hover:bg-[#F4F4F5] transition-colors"
                         >
                           Retake Quiz
                         </button>
@@ -1602,14 +1602,14 @@ quality_checks:
                               ? isCorrect
                                 ? "bg-emerald-50/50 border-emerald-300"
                                 : "bg-rose-50/50 border-rose-300"
-                              : "bg-stone-50/60 border-stone-200"
+                              : "bg-[#FAFAFA]/60 border-[#E5E5E5]"
                           }`}
                         >
                           <div className="flex items-start gap-2.5">
                             <span className="font-mono font-bold text-orange-600 text-sm mt-0.5">
                               {q.id}.
                             </span>
-                            <div className="flex-1 font-semibold text-stone-900 leading-relaxed text-sm">
+                            <div className="flex-1 font-semibold text-[#111111] leading-relaxed text-sm">
                               {q.question}
                             </div>
                           </div>
@@ -1618,7 +1618,7 @@ quality_checks:
                           <div className="grid grid-cols-1 gap-2 pl-6">
                             {q.options.map((opt, optIdx) => {
                               const isThisSelected = selectedOpt === optIdx;
-                              let btnStyle = "bg-white border-stone-200 text-stone-700 hover:bg-stone-50";
+                              let btnStyle = "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]";
 
                               if (isSubmitted) {
                                 if (optIdx === q.answer) {
@@ -1626,7 +1626,7 @@ quality_checks:
                                 } else if (isThisSelected && !isCorrect) {
                                   btnStyle = "bg-rose-100 border-rose-400 text-rose-950";
                                 } else {
-                                  btnStyle = "bg-white border-stone-200 text-stone-400 opacity-60";
+                                  btnStyle = "bg-white border-[#E5E5E5] text-neutral-400 opacity-60";
                                 }
                               } else if (isThisSelected) {
                                 btnStyle = "bg-orange-50 border-orange-500 text-orange-950 font-semibold shadow-xs";
@@ -1639,7 +1639,7 @@ quality_checks:
                                   onClick={() => handleSelectQuizAnswer(qIdx, optIdx)}
                                   className={`p-3 rounded-lg border text-left text-xs transition-all flex items-start gap-2.5 ${btnStyle}`}
                                 >
-                                  <span className="font-mono text-[11px] font-bold mt-0.5 text-stone-500">
+                                  <span className="font-mono text-[11px] font-bold mt-0.5 text-[#6B6B6B]">
                                     {String.fromCharCode(65 + optIdx)}.
                                   </span>
                                   <span className="flex-1 leading-relaxed">{opt}</span>
@@ -1650,8 +1650,8 @@ quality_checks:
 
                           {/* Answer Explanation */}
                           {isSubmitted && (
-                            <div className="pl-6 pt-2 border-t border-stone-200/50 text-[11px] font-sans text-stone-600 leading-relaxed">
-                              <span className="font-bold text-stone-800">Explanation: </span>
+                            <div className="pl-6 pt-2 border-t border-[#E5E5E5]/50 text-[11px] font-sans text-[#555555] leading-relaxed">
+                              <span className="font-bold text-[#111111]">Explanation: </span>
                               {q.explanation}
                             </div>
                           )}

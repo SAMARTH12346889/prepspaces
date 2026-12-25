@@ -33,17 +33,17 @@ export function LoraRankAndParameterExplorer() {
   const alphaId = useId();
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-xs">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200/80 pb-4 mb-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-100 text-orange-700">
             <Layers size={18} />
           </div>
           <div>
-            <h3 className="font-bold text-stone-900 text-base sm:text-lg">
+            <h3 className="font-bold text-[#111111] text-base sm:text-lg">
               LoRA Rank & Low-Rank Parameter Explorer
             </h3>
-            <p className="text-xs text-stone-500">
+            <p className="text-xs text-[#6B6B6B]">
               Factorize weight updates into {"\\( \\Delta W = \\frac{\\alpha}{r} (B \\times A) \\)"}
             </p>
           </div>
@@ -55,7 +55,7 @@ export function LoraRankAndParameterExplorer() {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-6">
         <div>
-          <label htmlFor={dInId} className="block text-xs font-semibold text-stone-700 mb-1.5">
+          <label htmlFor={dInId} className="block text-xs font-semibold text-[#555555] mb-1.5">
             Input Dim (\(d_{"{in}"}\)): <span className="font-mono text-orange-700 font-bold">{dIn}</span>
           </label>
           <input
@@ -71,7 +71,7 @@ export function LoraRankAndParameterExplorer() {
         </div>
 
         <div>
-          <label htmlFor={dOutId} className="block text-xs font-semibold text-stone-700 mb-1.5">
+          <label htmlFor={dOutId} className="block text-xs font-semibold text-[#555555] mb-1.5">
             Output Dim (\(d_{"{out}"}\)): <span className="font-mono text-orange-700 font-bold">{dOut}</span>
           </label>
           <input
@@ -87,7 +87,7 @@ export function LoraRankAndParameterExplorer() {
         </div>
 
         <div>
-          <label htmlFor={rankId} className="block text-xs font-semibold text-stone-700 mb-1.5">
+          <label htmlFor={rankId} className="block text-xs font-semibold text-[#555555] mb-1.5">
             Rank (\(r\)): <span className="font-mono text-orange-700 font-bold">{rank}</span>
           </label>
           <input
@@ -103,7 +103,7 @@ export function LoraRankAndParameterExplorer() {
         </div>
 
         <div>
-          <label htmlFor={alphaId} className="block text-xs font-semibold text-stone-700 mb-1.5">
+          <label htmlFor={alphaId} className="block text-xs font-semibold text-[#555555] mb-1.5">
             Alpha (\(\alpha\)): <span className="font-mono text-orange-700 font-bold">{alpha}</span>
           </label>
           <input
@@ -119,29 +119,29 @@ export function LoraRankAndParameterExplorer() {
         </div>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 p-4 rounded-xl bg-stone-50 border border-stone-200 font-mono text-xs">
-        <div className="p-3 bg-white rounded-lg border border-stone-200">
-          <div className="text-stone-500 text-[11px]">Full Weight Params</div>
-          <div className="text-base font-bold text-stone-900 mt-0.5">{fullParams.toLocaleString()}</div>
-          <div className="text-[10px] text-stone-400 mt-1">{fullMemoryMB} MB (FP16)</div>
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs">
+        <div className="p-3 bg-white rounded-lg border border-[#E5E5E5]">
+          <div className="text-[#6B6B6B] text-[11px]">Full Weight Params</div>
+          <div className="text-base font-bold text-[#111111] mt-0.5">{fullParams.toLocaleString()}</div>
+          <div className="text-[10px] text-neutral-400 mt-1">{fullMemoryMB} MB (FP16)</div>
         </div>
 
-        <div className="p-3 bg-white rounded-lg border border-stone-200">
-          <div className="text-stone-500 text-[11px]">LoRA Trainable Params</div>
+        <div className="p-3 bg-white rounded-lg border border-[#E5E5E5]">
+          <div className="text-[#6B6B6B] text-[11px]">LoRA Trainable Params</div>
           <div className="text-base font-bold text-orange-600 mt-0.5">{loraParams.toLocaleString()}</div>
-          <div className="text-[10px] text-stone-400 mt-1">{loraMemoryMB} MB (FP16)</div>
+          <div className="text-[10px] text-neutral-400 mt-1">{loraMemoryMB} MB (FP16)</div>
         </div>
 
-        <div className="p-3 bg-white rounded-lg border border-stone-200">
-          <div className="text-stone-500 text-[11px]">Parameter Reduction</div>
+        <div className="p-3 bg-white rounded-lg border border-[#E5E5E5]">
+          <div className="text-[#6B6B6B] text-[11px]">Parameter Reduction</div>
           <div className="text-base font-bold text-emerald-600 mt-0.5">{savingsPct}%</div>
-          <div className="text-[10px] text-stone-400 mt-1">Trainable: {(100 - Number(savingsPct)).toFixed(3)}%</div>
+          <div className="text-[10px] text-neutral-400 mt-1">Trainable: {(100 - Number(savingsPct)).toFixed(3)}%</div>
         </div>
 
-        <div className="p-3 bg-white rounded-lg border border-stone-200">
-          <div className="text-stone-500 text-[11px]">Scaling Multiplier {"(\\alpha / r)"}</div>
-          <div className="text-base font-bold text-indigo-600 mt-0.5">{scalingFactor}x</div>
-          <div className="text-[10px] text-stone-400 mt-1">Stabilizes gradient step</div>
+        <div className="p-3 bg-white rounded-lg border border-[#E5E5E5]">
+          <div className="text-[#6B6B6B] text-[11px]">Scaling Multiplier {"(\\alpha / r)"}</div>
+          <div className="text-base font-bold text-[#111111] mt-0.5">{scalingFactor}x</div>
+          <div className="text-[10px] text-neutral-400 mt-1">Stabilizes gradient step</div>
         </div>
       </div>
 
@@ -182,17 +182,17 @@ export function QloraQuantizationAndMemoryVisualizer() {
   const batchSizeId = useId();
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-xs">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200/80 pb-4 mb-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
             <Cpu size={18} />
           </div>
           <div>
-            <h3 className="font-bold text-stone-900 text-base sm:text-lg">
+            <h3 className="font-bold text-[#111111] text-base sm:text-lg">
               QLoRA 4-Bit NF4 & VRAM Footprint Visualizer
             </h3>
-            <p className="text-xs text-stone-500">
+            <p className="text-xs text-[#6B6B6B]">
               Compare Full FP16 Fine-Tuning versus QLoRA NormalFloat 4-bit with Double Quantization
             </p>
           </div>
@@ -204,14 +204,14 @@ export function QloraQuantizationAndMemoryVisualizer() {
 
       <div className="grid gap-4 sm:grid-cols-3 mb-6">
         <div>
-          <label htmlFor={modelSizeId} className="block text-xs font-semibold text-stone-700 mb-1.5">
+          <label htmlFor={modelSizeId} className="block text-xs font-semibold text-[#555555] mb-1.5">
             Model Scale: <span className="font-mono text-orange-700 font-bold">{modelSize}B Parameters</span>
           </label>
           <select
             id={modelSizeId}
             value={modelSize}
             onChange={(e) => setModelSize(Number(e.target.value))}
-            className="w-full rounded-lg border border-stone-300 p-2 text-xs font-semibold bg-white"
+            className="w-full rounded-lg border border-[#D4D4D8] p-2 text-xs font-semibold bg-white"
           >
             <option value={3}>3B (Compact - Qwen2.5-3B / Llama-3.2-3B)</option>
             <option value={7}>7B (Standard - Qwen2.5-7B / Llama-3.1-8B)</option>
@@ -221,7 +221,7 @@ export function QloraQuantizationAndMemoryVisualizer() {
         </div>
 
         <div>
-          <label htmlFor={seqLenId} className="block text-xs font-semibold text-stone-700 mb-1.5">
+          <label htmlFor={seqLenId} className="block text-xs font-semibold text-[#555555] mb-1.5">
             Sequence Length: <span className="font-mono text-orange-700 font-bold">{seqLen} tokens</span>
           </label>
           <input
@@ -237,7 +237,7 @@ export function QloraQuantizationAndMemoryVisualizer() {
         </div>
 
         <div>
-          <label htmlFor={batchSizeId} className="block text-xs font-semibold text-stone-700 mb-1.5">
+          <label htmlFor={batchSizeId} className="block text-xs font-semibold text-[#555555] mb-1.5">
             MicroBatch Size: <span className="font-mono text-orange-700 font-bold">{batchSize} sequences</span>
           </label>
           <input
@@ -264,15 +264,15 @@ export function QloraQuantizationAndMemoryVisualizer() {
             </span>
           </div>
           <div className="space-y-2 text-xs font-mono">
-            <div className="flex justify-between text-stone-600">
+            <div className="flex justify-between text-[#555555]">
               <span>Base Weights (FP16):</span>
               <span className="font-semibold">{fullFTWeightsGB} GB</span>
             </div>
-            <div className="flex justify-between text-stone-600">
+            <div className="flex justify-between text-[#555555]">
               <span>AdamW States (FP32):</span>
               <span className="font-semibold">{fullFTOptimizerGB} GB</span>
             </div>
-            <div className="flex justify-between text-stone-600">
+            <div className="flex justify-between text-[#555555]">
               <span>Gradients (FP16):</span>
               <span className="font-semibold">{fullFTWeightsGB} GB</span>
             </div>
@@ -292,15 +292,15 @@ export function QloraQuantizationAndMemoryVisualizer() {
             </span>
           </div>
           <div className="space-y-2 text-xs font-mono">
-            <div className="flex justify-between text-stone-600">
+            <div className="flex justify-between text-[#555555]">
               <span>Base Weights (4-bit NF4):</span>
               <span className="font-semibold">{qloraBaseGB} GB</span>
             </div>
-            <div className="flex justify-between text-stone-600">
+            <div className="flex justify-between text-[#555555]">
               <span>LoRA Adapters + AdamW:</span>
               <span className="font-semibold">~0.35 GB</span>
             </div>
-            <div className="flex justify-between text-stone-600">
+            <div className="flex justify-between text-[#555555]">
               <span>Activation Footprint:</span>
               <span className="font-semibold">~{qloraActivationGB} GB</span>
             </div>
@@ -312,7 +312,7 @@ export function QloraQuantizationAndMemoryVisualizer() {
         </div>
       </div>
 
-      <div className="p-3 rounded-lg bg-stone-50 border border-stone-200 text-xs text-stone-700">
+      <div className="p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555]">
         <strong>Double Quantization Advantage:</strong> By quantizing the 32-bit quantization scaling constants down to 8-bit, QLoRA saves an additional 0.373 bits per parameter, freeing approximately 373 MB of memory on a 7B model.
       </div>
     </div>
@@ -349,17 +349,17 @@ export function LossMaskingInteractivePlayground() {
   const assistantTokens = totalTokens - promptTokens;
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-xs">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200/80 pb-4 mb-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-purple-100 text-purple-700">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFF4EE] text-[#C2410C]">
             <Activity size={18} />
           </div>
           <div>
-            <h3 className="font-bold text-stone-900 text-base sm:text-lg">
+            <h3 className="font-bold text-[#111111] text-base sm:text-lg">
               Assistant-Only Loss Masking (\(-100\) Convention)
             </h3>
-            <p className="text-xs text-stone-500">
+            <p className="text-xs text-[#6B6B6B]">
               Mask prompt token labels so the model learns how to respond, not memorize user inputs
             </p>
           </div>
@@ -379,8 +379,8 @@ export function LossMaskingInteractivePlayground() {
       </div>
 
       <div className="mb-4">
-        <div className="text-xs font-semibold text-stone-700 mb-2">Token Sequence Stream:</div>
-        <div className="flex flex-wrap gap-1.5 p-3 rounded-xl bg-stone-900 text-white font-mono text-xs">
+        <div className="text-xs font-semibold text-[#555555] mb-2">Token Sequence Stream:</div>
+        <div className="flex flex-wrap gap-1.5 p-3 rounded-xl bg-[#111111] text-white font-mono text-xs">
           {sampleTokens.map((token, idx) => {
             const isMasked = maskingEnabled && token.isPrompt;
             return (
@@ -388,7 +388,7 @@ export function LossMaskingInteractivePlayground() {
                 key={idx}
                 className={`px-2 py-1 rounded transition-all ${
                   isMasked
-                    ? "bg-stone-800 text-stone-500 border border-stone-700 line-through"
+                    ? "bg-[#262626] text-[#6B6B6B] border border-[#3F3F46] line-through"
                     : token.role === "assistant"
                     ? "bg-emerald-950 text-emerald-300 border border-emerald-500 font-bold"
                     : "bg-orange-950 text-orange-300 border border-orange-500"
@@ -406,26 +406,26 @@ export function LossMaskingInteractivePlayground() {
       </div>
 
       <div className="grid gap-3 sm:grid-cols-3 font-mono text-xs">
-        <div className="p-3 bg-stone-50 rounded-lg border border-stone-200">
-          <div className="text-stone-500 text-[11px]">Prompt Tokens</div>
-          <div className="text-base font-bold text-stone-800 mt-0.5">{promptTokens} tokens</div>
-          <div className="text-[10px] text-stone-500 mt-1">
+        <div className="p-3 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5]">
+          <div className="text-[#6B6B6B] text-[11px]">Prompt Tokens</div>
+          <div className="text-base font-bold text-[#111111] mt-0.5">{promptTokens} tokens</div>
+          <div className="text-[10px] text-[#6B6B6B] mt-1">
             {maskingEnabled ? "Grad = 0 (Ignored via -100)" : "Grad Active (Wasteful)"}
           </div>
         </div>
 
-        <div className="p-3 bg-stone-50 rounded-lg border border-stone-200">
-          <div className="text-stone-500 text-[11px]">Assistant Tokens</div>
+        <div className="p-3 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5]">
+          <div className="text-[#6B6B6B] text-[11px]">Assistant Tokens</div>
           <div className="text-base font-bold text-emerald-600 mt-0.5">{assistantTokens} tokens</div>
           <div className="text-[10px] text-emerald-700 mt-1">Active Loss & Backprop</div>
         </div>
 
-        <div className="p-3 bg-stone-50 rounded-lg border border-stone-200">
-          <div className="text-stone-500 text-[11px]">Gradient Efficiency</div>
-          <div className="text-base font-bold text-indigo-600 mt-0.5">
+        <div className="p-3 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5]">
+          <div className="text-[#6B6B6B] text-[11px]">Gradient Efficiency</div>
+          <div className="text-base font-bold text-[#111111] mt-0.5">
             {maskingEnabled ? "100% Focused" : "38% Diluted on Prompts"}
           </div>
-          <div className="text-[10px] text-stone-500 mt-1">Prevents prompt memorization</div>
+          <div className="text-[10px] text-[#6B6B6B] mt-1">Prevents prompt memorization</div>
         </div>
       </div>
     </div>
@@ -454,29 +454,29 @@ export function GradientAccumulationAndBatchSimulator() {
   const datasetSizeId = useId();
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-xs">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200/80 pb-4 mb-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-100 text-blue-700">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F4F4F5] text-[#111111]">
             <Sliders size={18} />
           </div>
           <div>
-            <h3 className="font-bold text-stone-900 text-base sm:text-lg">
+            <h3 className="font-bold text-[#111111] text-base sm:text-lg">
               Effective Batch Size & Gradient Accumulation Simulator
             </h3>
-            <p className="text-xs text-stone-500">
+            <p className="text-xs text-[#6B6B6B]">
               \(\text{"{Effective Batch}"} = \text{"{MicroBatch}"} \times \text{"{AccumSteps}"} \times \text{"{GPUs}"}\)
             </p>
           </div>
         </div>
-        <span className="rounded-full bg-blue-50 border border-blue-200 px-3 py-1 font-mono text-xs font-bold text-blue-700">
+        <span className="rounded-full bg-[#FAFAFA] border border-[#E5E5E5] px-3 py-1 font-mono text-xs font-bold text-[#111111]">
           Effective Batch: {effectiveBatch}
         </span>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-6">
         <div>
-          <label htmlFor={microBatchId} className="block text-xs font-semibold text-stone-700 mb-1.5">
+          <label htmlFor={microBatchId} className="block text-xs font-semibold text-[#555555] mb-1.5">
             MicroBatch: <span className="font-mono text-orange-700 font-bold">{microBatch} / GPU</span>
           </label>
           <input
@@ -492,7 +492,7 @@ export function GradientAccumulationAndBatchSimulator() {
         </div>
 
         <div>
-          <label htmlFor={accumStepsId} className="block text-xs font-semibold text-stone-700 mb-1.5">
+          <label htmlFor={accumStepsId} className="block text-xs font-semibold text-[#555555] mb-1.5">
             Accumulation Steps: <span className="font-mono text-orange-700 font-bold">{accumSteps}</span>
           </label>
           <input
@@ -508,7 +508,7 @@ export function GradientAccumulationAndBatchSimulator() {
         </div>
 
         <div>
-          <label htmlFor={gpusId} className="block text-xs font-semibold text-stone-700 mb-1.5">
+          <label htmlFor={gpusId} className="block text-xs font-semibold text-[#555555] mb-1.5">
             Devices (GPUs): <span className="font-mono text-orange-700 font-bold">{gpus}</span>
           </label>
           <input
@@ -524,7 +524,7 @@ export function GradientAccumulationAndBatchSimulator() {
         </div>
 
         <div>
-          <label htmlFor={datasetSizeId} className="block text-xs font-semibold text-stone-700 mb-1.5">
+          <label htmlFor={datasetSizeId} className="block text-xs font-semibold text-[#555555] mb-1.5">
             Dataset Size: <span className="font-mono text-orange-700 font-bold">{datasetSize.toLocaleString()}</span>
           </label>
           <input
@@ -541,28 +541,28 @@ export function GradientAccumulationAndBatchSimulator() {
       </div>
 
       <div className="grid gap-3 sm:grid-cols-4 font-mono text-xs">
-        <div className="p-3 bg-stone-50 rounded-lg border border-stone-200">
-          <div className="text-stone-500 text-[11px]">Effective Batch Size</div>
-          <div className="text-base font-bold text-blue-600 mt-0.5">{effectiveBatch}</div>
-          <div className="text-[10px] text-stone-400 mt-1">Sequences per step</div>
+        <div className="p-3 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5]">
+          <div className="text-[#6B6B6B] text-[11px]">Effective Batch Size</div>
+          <div className="text-base font-bold text-[#111111] mt-0.5">{effectiveBatch}</div>
+          <div className="text-[10px] text-neutral-400 mt-1">Sequences per step</div>
         </div>
 
-        <div className="p-3 bg-stone-50 rounded-lg border border-stone-200">
-          <div className="text-stone-500 text-[11px]">Forward Passes / Epoch</div>
-          <div className="text-base font-bold text-stone-900 mt-0.5">{microbatchesPerEpoch.toLocaleString()}</div>
-          <div className="text-[10px] text-stone-400 mt-1">Microbatch evaluations</div>
+        <div className="p-3 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5]">
+          <div className="text-[#6B6B6B] text-[11px]">Forward Passes / Epoch</div>
+          <div className="text-base font-bold text-[#111111] mt-0.5">{microbatchesPerEpoch.toLocaleString()}</div>
+          <div className="text-[10px] text-neutral-400 mt-1">Microbatch evaluations</div>
         </div>
 
-        <div className="p-3 bg-stone-50 rounded-lg border border-stone-200">
-          <div className="text-stone-500 text-[11px]">Optimizer Steps / Epoch</div>
+        <div className="p-3 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5]">
+          <div className="text-[#6B6B6B] text-[11px]">Optimizer Steps / Epoch</div>
           <div className="text-base font-bold text-orange-600 mt-0.5">{optimizerStepsPerEpoch.toLocaleString()}</div>
-          <div className="text-[10px] text-stone-400 mt-1">Weight updates</div>
+          <div className="text-[10px] text-neutral-400 mt-1">Weight updates</div>
         </div>
 
-        <div className="p-3 bg-stone-50 rounded-lg border border-stone-200">
-          <div className="text-stone-500 text-[11px]">Total Training Steps</div>
+        <div className="p-3 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5]">
+          <div className="text-[#6B6B6B] text-[11px]">Total Training Steps</div>
           <div className="text-base font-bold text-emerald-600 mt-0.5">{totalOptimizerSteps.toLocaleString()}</div>
-          <div className="text-[10px] text-stone-400 mt-1">Across {epochs} epochs</div>
+          <div className="text-[10px] text-neutral-400 mt-1">Across {epochs} epochs</div>
         </div>
       </div>
     </div>
@@ -607,17 +607,17 @@ export function TrainingHyperparameterTuningTool() {
   const warmupId = useId();
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-xs">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200/80 pb-4 mb-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
             <TrendingDown size={18} />
           </div>
           <div>
-            <h3 className="font-bold text-stone-900 text-base sm:text-lg">
+            <h3 className="font-bold text-[#111111] text-base sm:text-lg">
               Learning Rate Scheduler & Warmup Curve
             </h3>
-            <p className="text-xs text-stone-500">
+            <p className="text-xs text-[#6B6B6B]">
               Cosine annealing schedule with linear warmup to prevent early gradient explosion
             </p>
           </div>
@@ -629,7 +629,7 @@ export function TrainingHyperparameterTuningTool() {
 
       <div className="grid gap-4 sm:grid-cols-2 mb-6">
         <div>
-          <label htmlFor={lrId} className="block text-xs font-semibold text-stone-700 mb-1.5">
+          <label htmlFor={lrId} className="block text-xs font-semibold text-[#555555] mb-1.5">
             Peak Learning Rate (\(\eta\)): <span className="font-mono text-orange-700 font-bold">{lr.toExponential(1)}</span>
           </label>
           <input
@@ -645,7 +645,7 @@ export function TrainingHyperparameterTuningTool() {
         </div>
 
         <div>
-          <label htmlFor={warmupId} className="block text-xs font-semibold text-stone-700 mb-1.5">
+          <label htmlFor={warmupId} className="block text-xs font-semibold text-[#555555] mb-1.5">
             Warmup Ratio: <span className="font-mono text-orange-700 font-bold">{(warmupRatio * 100).toFixed(0)}% ({warmupSteps} steps)</span>
           </label>
           <input
@@ -662,8 +662,8 @@ export function TrainingHyperparameterTuningTool() {
       </div>
 
       {/* SVG Chart */}
-      <div className="p-4 rounded-xl bg-stone-900 text-stone-100 font-mono text-xs mb-4">
-        <div className="flex justify-between text-[11px] text-stone-400 mb-2">
+      <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs mb-4">
+        <div className="flex justify-between text-[11px] text-neutral-400 mb-2">
           <span>Step 0 (0.0)</span>
           <span>Warmup Peak ({warmupSteps} steps: {lr.toExponential(1)})</span>
           <span>Step {totalSteps} (0.0)</span>
@@ -675,7 +675,7 @@ export function TrainingHyperparameterTuningTool() {
             y1="0"
             x2={(warmupRatio * 400).toString()}
             y2="120"
-            stroke="#f97316"
+            stroke="#FF6B2C"
             strokeDasharray="3,3"
             strokeWidth="1.5"
           />

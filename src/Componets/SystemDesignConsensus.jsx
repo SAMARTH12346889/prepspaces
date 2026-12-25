@@ -343,7 +343,7 @@ export default function SystemDesignConsensus() {
     return <ModuleErrorState track="system-design" currentModuleId="consensus" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] antialiased selection:bg-[#f97316] selection:text-white pb-24">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white pb-24">
       {/* Ambient background glows */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute top-12 left-1/3 w-96 h-96 bg-orange-500/[0.04] rounded-full blur-[140px]" />
@@ -358,17 +358,17 @@ return (
         />
 
         {/* Hero Section */}
-        <div className="mb-8 rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 backdrop-blur-xl shadow-xs">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e7e3da] pb-6">
+        <div className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8  shadow-xs">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-6">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-orange-50 px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-orange-700 mb-2">
-                <Vote size={13} className="text-[#f97316]" />
+                <Vote size={13} className="text-[#FF6B2C]" />
                 <span>System Design Masterclass · Module 11</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-stone-900">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#111111]">
                 Consensus, Leader Election, and Coordination
               </h1>
-              <p className="mt-2 max-w-3xl text-xs sm:text-sm text-stone-600 leading-relaxed">
+              <p className="mt-2 max-w-3xl text-xs sm:text-sm text-[#555555] leading-relaxed">
                 How distributed servers reach agreement under partial failures, network partitions, and clock drift.
                 Explore Paxos, Raft, majority quorums (\(Q = \lfloor N/2 \rfloor + 1\)), term epochs, split-brain hazards,
                 leases, and Martin Kleppmann fencing tokens.
@@ -377,7 +377,7 @@ return (
 
             {/* Quick Metadata Pill */}
             <div className="flex flex-wrap gap-2 text-xs font-mono">
-              <span className="px-3 py-1.5 rounded-xl bg-[#faf8f4] border border-stone-200 font-bold text-stone-700">
+              <span className="px-3 py-1.5 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] font-bold text-[#555555]">
                 Duration: 3 Weeks (40–50 hrs)
               </span>
               <span className="px-3 py-1.5 rounded-xl bg-orange-50 border border-orange-200 font-bold text-orange-700">
@@ -388,41 +388,41 @@ return (
 
           {/* Quick Stats / Summary Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6">
-            <div className="p-3 rounded-2xl border border-stone-200 bg-[#faf8f4]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">
+            <div className="p-3 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+              <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">
                 Majority Quorum
               </span>
-              <span className="text-sm font-bold text-stone-900 mt-0.5 block">
+              <span className="text-sm font-bold text-[#111111] mt-0.5 block">
                 \(Q = \lfloor N/2 \rfloor + 1\)
               </span>
-              <span className="text-[11px] text-stone-500">Overlapping majorities</span>
+              <span className="text-[11px] text-[#6B6B6B]">Overlapping majorities</span>
             </div>
-            <div className="p-3 rounded-2xl border border-stone-200 bg-[#faf8f4]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">
+            <div className="p-3 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+              <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">
                 Consensus Protocols
               </span>
-              <span className="text-sm font-bold text-stone-900 mt-0.5 block">Paxos &amp; Raft</span>
-              <span className="text-[11px] text-stone-500">Replicated state machines</span>
+              <span className="text-sm font-bold text-[#111111] mt-0.5 block">Paxos &amp; Raft</span>
+              <span className="text-[11px] text-[#6B6B6B]">Replicated state machines</span>
             </div>
-            <div className="p-3 rounded-2xl border border-stone-200 bg-[#faf8f4]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">
+            <div className="p-3 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+              <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">
                 Coordination Layers
               </span>
-              <span className="text-sm font-bold text-stone-900 mt-0.5 block">4 Key Facets</span>
-              <span className="text-[11px] text-stone-500">Agreement · Lock · Fence</span>
+              <span className="text-sm font-bold text-[#111111] mt-0.5 block">4 Key Facets</span>
+              <span className="text-[11px] text-[#6B6B6B]">Agreement · Lock · Fence</span>
             </div>
-            <div className="p-3 rounded-2xl border border-stone-200 bg-[#faf8f4]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">
+            <div className="p-3 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+              <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">
                 Production Engines
               </span>
-              <span className="text-sm font-bold text-stone-900 mt-0.5 block">etcd · K8s · ZK</span>
-              <span className="text-[11px] text-stone-500">ZooKeeper &amp; Consul</span>
+              <span className="text-sm font-bold text-[#111111] mt-0.5 block">etcd · K8s · ZK</span>
+              <span className="text-[11px] text-[#6B6B6B]">ZooKeeper &amp; Consul</span>
             </div>
           </div>
         </div>
 
         {/* Navigation Tabs Bar */}
-        <div className="mb-8 flex items-center gap-1.5 overflow-x-auto rounded-2xl border border-[#e7e3da] bg-white/80 p-1.5 shadow-2xs backdrop-blur-md">
+        <div className="mb-8 flex items-center gap-1.5 overflow-x-auto rounded-2xl border border-[#E5E5E5] bg-white/80 p-1.5 shadow-2xs ">
           {[
             { id: "curriculum", label: "Curriculum & Lessons", icon: BookOpen },
             { id: "simulators", label: "Interactive Simulators", icon: Zap },
@@ -440,8 +440,8 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "text-[#555555] hover:bg-[#F4F4F5] hover:text-[#111111]"
                 }`}
               >
                 <Icon size={14} />
@@ -457,9 +457,9 @@ return (
         {activeTab === "curriculum" && (
           <div className="space-y-8">
             {/* Week Selection Ribbon */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e7e3da] pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold text-stone-400 uppercase tracking-wide">
+                <span className="text-xs font-mono font-bold text-neutral-400 uppercase tracking-wide">
                   Study Timeline:
                 </span>
                 {[
@@ -473,8 +473,8 @@ return (
                     onClick={() => setActiveWeek(w.week)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                       activeWeek === w.week
-                        ? "bg-stone-900 text-white"
-                        : "border border-stone-200 bg-white text-stone-600 hover:bg-stone-50"
+                        ? "bg-[#111111] text-white"
+                        : "border border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
                     }`}
                   >
                     Week {w.week}
@@ -494,40 +494,40 @@ return (
             {activeWeek === 1 && (
               <div className="space-y-6">
                 {/* Lesson 11.1 */}
-                <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
                   <div className="flex items-center justify-between gap-3 mb-3">
                     <span className="text-xs font-mono font-bold text-orange-600">
                       Lesson 11.1 · Distributed Fault Models
                     </span>
-                    <span className="px-2.5 py-1 rounded-full bg-stone-100 text-[11px] font-mono text-stone-600 font-semibold">
+                    <span className="px-2.5 py-1 rounded-full bg-[#F4F4F5] text-[11px] font-mono text-[#555555] font-semibold">
                       Foundations
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mb-3">
+                  <h3 className="text-xl font-bold text-[#111111] mb-3">
                     The Unreliable Network Problem: Why Silence Is Not Dead
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">
+                  <p className="text-xs sm:text-sm text-[#555555] leading-relaxed mb-4">
                     Suppose PrepSpaces runs on five servers. Server A currently owns a scheduled report job,
                     while B and C are standbys. Server B sends a heartbeat to A, but receives no response within
                     its timeout window. In an asynchronous network, Server B cannot determine what happened:
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 mb-4 text-xs">
-                    <div className="p-3 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                      <strong className="text-stone-900 block mb-1">A Crashed:</strong>
-                      <span className="text-stone-600">A has halted execution completely. Safe to promote B if verified.</span>
+                    <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                      <strong className="text-[#111111] block mb-1">A Crashed:</strong>
+                      <span className="text-[#555555]">A has halted execution completely. Safe to promote B if verified.</span>
                     </div>
-                    <div className="p-3 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                      <strong className="text-stone-900 block mb-1">A Is Slow / Stalled:</strong>
-                      <span className="text-stone-600">A is paused under a garbage collection freeze; may wake up and execute.</span>
+                    <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                      <strong className="text-[#111111] block mb-1">A Is Slow / Stalled:</strong>
+                      <span className="text-[#555555]">A is paused under a garbage collection freeze; may wake up and execute.</span>
                     </div>
-                    <div className="p-3 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                      <strong className="text-stone-900 block mb-1">Network Severed:</strong>
-                      <span className="text-stone-600">A cannot reach B, but A can still talk to the shared database!</span>
+                    <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                      <strong className="text-[#111111] block mb-1">Network Severed:</strong>
+                      <span className="text-[#555555]">A cannot reach B, but A can still talk to the shared database!</span>
                     </div>
                   </div>
 
-                  <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">
                     <strong>Engineering Takeaway:</strong> In distributed systems, a missing response merely signals suspicion.
                     Treating a local heartbeat timeout alone as definitive proof that an old worker cannot act leads to dual-leader
                     data corruption.
@@ -535,7 +535,7 @@ return (
                 </div>
 
                 {/* Lesson 11.2 */}
-                <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
                   <div className="flex items-center justify-between gap-3 mb-3">
                     <span className="text-xs font-mono font-bold text-orange-600">
                       Lesson 11.2 · Partition Hazards
@@ -544,10 +544,10 @@ return (
                       Split-Brain
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mb-3">
+                  <h3 className="text-xl font-bold text-[#111111] mb-3">
                     The Split-Brain Problem &amp; Dual-Leader Storage Corruption
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">
+                  <p className="text-xs sm:text-sm text-[#555555] leading-relaxed mb-4">
                     Split-brain occurs when a network partition divides a cluster into isolated groups, and multiple nodes
                     behave as though each has exclusive leadership authority. Both continue accepting writes and mutating
                     shared storage or triggering external side effects.
@@ -557,7 +557,7 @@ return (
                     <SplitBrainHazardDiagram />
                   </div>
 
-                  <div className="p-4 rounded-2xl border border-amber-200 bg-amber-50/70 text-xs sm:text-sm text-stone-800 leading-relaxed">
+                  <div className="p-4 rounded-2xl border border-amber-200 bg-amber-50/70 text-xs sm:text-sm text-[#111111] leading-relaxed">
                     <strong className="text-amber-900 block mb-1">AWS Engineering Principle:</strong>
                     A leader election mechanism alone is not enough to prevent two processes from interfering with one another.
                     A safe distributed architecture must enforce ownership at the resource being modified through fencing tokens
@@ -566,19 +566,19 @@ return (
                 </div>
 
                 {/* Lesson 11.3 */}
-                <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
                   <div className="flex items-center justify-between gap-3 mb-3">
                     <span className="text-xs font-mono font-bold text-orange-600">
                       Lesson 11.3 · Taxonomy of Coordination
                     </span>
-                    <span className="px-2.5 py-1 rounded-full bg-stone-100 text-[11px] font-mono text-stone-600 font-semibold">
+                    <span className="px-2.5 py-1 rounded-full bg-[#F4F4F5] text-[11px] font-mono text-[#555555] font-semibold">
                       Architecture
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mb-3">
+                  <h3 className="text-xl font-bold text-[#111111] mb-3">
                     Coordination Involves Four Distinct Problems
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">
+                  <p className="text-xs sm:text-sm text-[#555555] leading-relaxed mb-4">
                     Engineers often conflate consensus, leader election, locking, and fencing. They are connected, but each
                     addresses a distinct requirement:
                   </p>
@@ -586,36 +586,36 @@ return (
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs sm:text-sm border-collapse">
                       <thead>
-                        <tr className="border-b border-[#e7e3da] bg-[#faf8f4]">
-                          <th className="p-3 font-bold text-stone-900">Coordination Problem</th>
-                          <th className="p-3 font-bold text-stone-900">Core Question Answered</th>
-                          <th className="p-3 font-bold text-stone-900">Primary Mechanism</th>
-                          <th className="p-3 font-bold text-stone-900">Failure When Missing</th>
+                        <tr className="border-b border-[#E5E5E5] bg-[#faf8f4]">
+                          <th className="p-3 font-bold text-[#111111]">Coordination Problem</th>
+                          <th className="p-3 font-bold text-[#111111]">Core Question Answered</th>
+                          <th className="p-3 font-bold text-[#111111]">Primary Mechanism</th>
+                          <th className="p-3 font-bold text-[#111111]">Failure When Missing</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-100">
+                      <tbody className="divide-y divide-[#E5E5E5]">
                         <tr>
                           <td className="p-3 font-bold text-orange-600">1. Agreement</td>
-                          <td className="p-3 text-stone-700">Which decision or value is accepted?</td>
-                          <td className="p-3 font-mono text-stone-600">Consensus Protocol (Raft/Paxos)</td>
+                          <td className="p-3 text-[#555555]">Which decision or value is accepted?</td>
+                          <td className="p-3 font-mono text-[#555555]">Consensus Protocol (Raft/Paxos)</td>
                           <td className="p-3 text-red-600">Divergent conflicting state</td>
                         </tr>
                         <tr>
                           <td className="p-3 font-bold text-orange-600">2. Leadership</td>
-                          <td className="p-3 text-stone-700">Which node coordinates active work?</td>
-                          <td className="p-3 font-mono text-stone-600">Leader Election (Epochs/Terms)</td>
+                          <td className="p-3 text-[#555555]">Which node coordinates active work?</td>
+                          <td className="p-3 font-mono text-[#555555]">Leader Election (Epochs/Terms)</td>
                           <td className="p-3 text-red-600">Duplicate coordinators</td>
                         </tr>
                         <tr>
                           <td className="p-3 font-bold text-orange-600">3. Ownership</td>
-                          <td className="p-3 text-stone-700">Which client currently owns a resource?</td>
-                          <td className="p-3 font-mono text-stone-600">Distributed Lock / Lease</td>
+                          <td className="p-3 text-[#555555]">Which client currently owns a resource?</td>
+                          <td className="p-3 font-mono text-[#555555]">Distributed Lock / Lease</td>
                           <td className="p-3 text-red-600">Concurrent uncoordinated work</td>
                         </tr>
                         <tr>
                           <td className="p-3 font-bold text-orange-600">4. Enforcement</td>
-                          <td className="p-3 text-stone-700">Can a stale owner still modify the resource?</td>
-                          <td className="p-3 font-mono text-stone-600">Fencing Token / OCC Check</td>
+                          <td className="p-3 text-[#555555]">Can a stale owner still modify the resource?</td>
+                          <td className="p-3 font-mono text-[#555555]">Fencing Token / OCC Check</td>
                           <td className="p-3 text-red-600">Zombie overwrite of fresh data</td>
                         </tr>
                       </tbody>
@@ -626,18 +626,18 @@ return (
                 {/* Lesson 11.4 & 11.5 */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {/* Lesson 11.4 */}
-                  <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 shadow-xs flex flex-col justify-between">
+                  <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs flex flex-col justify-between">
                     <div>
                       <span className="text-xs font-mono font-bold text-orange-600 block mb-2">
                         Lesson 11.4 · Theory
                       </span>
-                      <h4 className="font-bold text-stone-900 text-base mb-2">
+                      <h4 className="font-bold text-[#111111] text-base mb-2">
                         Consensus Core Invariants &amp; FLP Impossibility
                       </h4>
-                      <p className="text-xs text-stone-600 leading-relaxed mb-3">
+                      <p className="text-xs text-[#555555] leading-relaxed mb-3">
                         A correct consensus protocol satisfies three core properties:
                       </p>
-                      <ul className="space-y-1.5 text-xs text-stone-600 mb-4">
+                      <ul className="space-y-1.5 text-xs text-[#555555] mb-4">
                         <li className="flex items-start gap-1.5">
                           <CheckCircle2 size={13} className="text-orange-600 shrink-0 mt-0.5" />
                           <span><strong>Agreement:</strong> Two correct nodes never decide conflicting values (Safety).</span>
@@ -651,7 +651,7 @@ return (
                           <span><strong>Termination:</strong> All non-faulty nodes eventually decide (Liveness).</span>
                         </li>
                       </ul>
-                      <p className="text-xs text-stone-600 leading-relaxed">
+                      <p className="text-xs text-[#555555] leading-relaxed">
                         <strong>The FLP Impossibility Result (1985):</strong> Proves that in an asynchronous network, no deterministic
                         consensus protocol can guarantee termination if even a single process can crash. Raft sidesteps this using
                         randomized election timeouts.
@@ -660,24 +660,24 @@ return (
                   </div>
 
                   {/* Lesson 11.5 */}
-                  <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 shadow-xs flex flex-col justify-between">
+                  <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs flex flex-col justify-between">
                     <div>
                       <span className="text-xs font-mono font-bold text-orange-600 block mb-2">
                         Lesson 11.5 · Quorums Math
                       </span>
-                      <h4 className="font-bold text-stone-900 text-base mb-2">
+                      <h4 className="font-bold text-[#111111] text-base mb-2">
                         Majority Quorums: Why Overlapping Majorities Matter
                       </h4>
-                      <p className="text-xs text-stone-600 leading-relaxed mb-3">
+                      <p className="text-xs text-[#555555] leading-relaxed mb-3">
                         For a cluster of \(N\) voting nodes, the strict majority quorum is:
                       </p>
-                      <div className="p-3 rounded-xl bg-[#faf8f4] border border-stone-200 text-center font-mono text-sm font-bold text-stone-900 mb-3">
+                      <div className="p-3 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] text-center font-mono text-sm font-bold text-[#111111] mb-3">
                         {"Q = ⌊N / 2⌋ + 1"}
                       </div>
                       <div className="grid grid-cols-3 gap-2 text-center text-xs mb-3">
-                        <div className="p-2 rounded-lg bg-stone-100 font-mono">
-                          <span className="text-stone-400 block text-[10px]">Nodes (N)</span>
-                          <strong className="text-stone-900">3 | 5 | 7</strong>
+                        <div className="p-2 rounded-lg bg-[#F4F4F5] font-mono">
+                          <span className="text-neutral-400 block text-[10px]">Nodes (N)</span>
+                          <strong className="text-[#111111]">3 | 5 | 7</strong>
                         </div>
                         <div className="p-2 rounded-lg bg-orange-100 font-mono">
                           <span className="text-orange-700 block text-[10px]">Quorum (Q)</span>
@@ -688,7 +688,7 @@ return (
                           <strong className="text-emerald-900">1 | 2 | 3</strong>
                         </div>
                       </div>
-                      <p className="text-xs text-stone-600 leading-relaxed">
+                      <p className="text-xs text-[#555555] leading-relaxed">
                         Any two strict majorities of the same fixed group <strong>must overlap</strong> by at least one node.
                         This prevents competing majorities from committing divergent logs.
                       </p>
@@ -702,45 +702,45 @@ return (
             {activeWeek === 2 && (
               <div className="space-y-6">
                 {/* Lesson 11.6 */}
-                <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
                   <div className="flex items-center justify-between gap-3 mb-3">
                     <span className="text-xs font-mono font-bold text-orange-600">
                       Lesson 11.6 · Leader Lifecycle
                     </span>
-                    <span className="px-2.5 py-1 rounded-full bg-stone-100 text-[11px] font-mono text-stone-600 font-semibold">
+                    <span className="px-2.5 py-1 rounded-full bg-[#F4F4F5] text-[11px] font-mono text-[#555555] font-semibold">
                       Heartbeats &amp; Epochs
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mb-3">
+                  <h3 className="text-xl font-bold text-[#111111] mb-3">
                     Terms, Heartbeats, and Randomized Election Timeouts
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">
+                  <p className="text-xs sm:text-sm text-[#555555] leading-relaxed mb-4">
                     In leader-based consensus, heartbeats maintain leadership authority, terms act as logical epoch clocks,
                     and election timeouts trigger replacements when leaders fail.
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs mb-4">
-                    <div className="p-3 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                      <strong className="text-stone-900 block mb-0.5">Heartbeat</strong>
-                      <span className="text-stone-600">Periodic message sent by leader (e.g. every 50ms) to reset follower election timers.</span>
+                    <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                      <strong className="text-[#111111] block mb-0.5">Heartbeat</strong>
+                      <span className="text-[#555555]">Periodic message sent by leader (e.g. every 50ms) to reset follower election timers.</span>
                     </div>
-                    <div className="p-3 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                      <strong className="text-stone-900 block mb-0.5">Election Timeout</strong>
-                      <span className="text-stone-600">Follower waits 150ms–300ms without heartbeat before becoming a candidate.</span>
+                    <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                      <strong className="text-[#111111] block mb-0.5">Election Timeout</strong>
+                      <span className="text-[#555555]">Follower waits 150ms–300ms without heartbeat before becoming a candidate.</span>
                     </div>
-                    <div className="p-3 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                      <strong className="text-stone-900 block mb-0.5">Term Epoch</strong>
-                      <span className="text-stone-600">Monotonically increasing number distinguishing election rounds and invalidating stale leaders.</span>
+                    <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                      <strong className="text-[#111111] block mb-0.5">Term Epoch</strong>
+                      <span className="text-[#555555]">Monotonically increasing number distinguishing election rounds and invalidating stale leaders.</span>
                     </div>
-                    <div className="p-3 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                      <strong className="text-stone-900 block mb-0.5">Randomization</strong>
-                      <span className="text-stone-600">Randomized timer spreads out candidate campaigns, preventing endless split-vote ties.</span>
+                    <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                      <strong className="text-[#111111] block mb-0.5">Randomization</strong>
+                      <span className="text-[#555555]">Randomized timer spreads out candidate campaigns, preventing endless split-vote ties.</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Lesson 11.8 & Diagram 2 */}
-                <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
                   <div className="flex items-center justify-between gap-3 mb-3">
                     <span className="text-xs font-mono font-bold text-orange-600">
                       Lesson 11.8 · Raft State Machine
@@ -749,10 +749,10 @@ return (
                       Finite State Machine
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mb-3">
+                  <h3 className="text-xl font-bold text-[#111111] mb-3">
                     The Three Raft Roles: Follower, Candidate, and Leader
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">
+                  <p className="text-xs sm:text-sm text-[#555555] leading-relaxed mb-4">
                     Raft breaks consensus down into understandable subproblems: leader election, log replication, and safety.
                     Nodes transition between three distinct roles:
                   </p>
@@ -763,7 +763,7 @@ return (
                 </div>
 
                 {/* Lesson 11.10 & Diagram 3 */}
-                <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
                   <div className="flex items-center justify-between gap-3 mb-3">
                     <span className="text-xs font-mono font-bold text-orange-600">
                       Lesson 11.10 · Replicated State Machines
@@ -772,10 +772,10 @@ return (
                       Commit Rules
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mb-3">
+                  <h3 className="text-xl font-bold text-[#111111] mb-3">
                     Replicated Logs and the Meaning of a Committed Entry
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">
+                  <p className="text-xs sm:text-sm text-[#555555] leading-relaxed mb-4">
                     Local presence in memory is not commitment. An entry is committed only when it has been replicated across
                     a majority of replicas under the current leader's term. Replicas apply committed entries in strict log order.
                   </p>
@@ -784,59 +784,59 @@ return (
                     <RaftLogReplicationDiagram />
                   </div>
 
-                  <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4] text-xs sm:text-sm text-stone-700">
-                    <strong className="text-stone-900 block mb-1">Crucial Architectural Insight:</strong>
+                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] text-xs sm:text-sm text-[#555555]">
+                    <strong className="text-[#111111] block mb-1">Crucial Architectural Insight:</strong>
                     Consensus over a replicated log does not make external operations (e.g., Stripe charges, email notifications)
                     automatically idempotent. You still require idempotency keys, two-phase commits, or outbox queues.
                   </div>
                 </div>
 
                 {/* Lesson 11.12: Paxos vs Raft Table */}
-                <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
                   <div className="flex items-center justify-between gap-3 mb-3">
                     <span className="text-xs font-mono font-bold text-orange-600">
                       Lesson 11.12 · Comparative Analysis
                     </span>
-                    <span className="px-2.5 py-1 rounded-full bg-stone-100 text-[11px] font-mono text-stone-600 font-semibold">
+                    <span className="px-2.5 py-1 rounded-full bg-[#F4F4F5] text-[11px] font-mono text-[#555555] font-semibold">
                       Paxos vs Raft
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mb-3">
+                  <h3 className="text-xl font-bold text-[#111111] mb-3">
                     Paxos vs. Raft: Conceptual &amp; Operational Comparison
                   </h3>
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs sm:text-sm border-collapse">
                       <thead>
-                        <tr className="border-b border-[#e7e3da] bg-[#faf8f4]">
-                          <th className="p-3 font-bold text-stone-900">Dimension</th>
-                          <th className="p-3 font-bold text-stone-900">Paxos</th>
-                          <th className="p-3 font-bold text-stone-900">Raft</th>
+                        <tr className="border-b border-[#E5E5E5] bg-[#faf8f4]">
+                          <th className="p-3 font-bold text-[#111111]">Dimension</th>
+                          <th className="p-3 font-bold text-[#111111]">Paxos</th>
+                          <th className="p-3 font-bold text-[#111111]">Raft</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-100">
+                      <tbody className="divide-y divide-[#E5E5E5]">
                         <tr>
-                          <td className="p-3 font-bold text-stone-800">Main Framing</td>
-                          <td className="p-3 text-stone-600">Agreement on individual proposed values</td>
-                          <td className="p-3 text-stone-600">Replicated log managed by an explicit leader</td>
+                          <td className="p-3 font-bold text-[#111111]">Main Framing</td>
+                          <td className="p-3 text-[#555555]">Agreement on individual proposed values</td>
+                          <td className="p-3 text-[#555555]">Replicated log managed by an explicit leader</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-stone-800">Learning Structure</td>
-                          <td className="p-3 text-stone-600">Proposer, promise, and acceptance rules</td>
-                          <td className="p-3 text-stone-600">Separated: elections, terms, log replication, safety</td>
+                          <td className="p-3 font-bold text-[#111111]">Learning Structure</td>
+                          <td className="p-3 text-[#555555]">Proposer, promise, and acceptance rules</td>
+                          <td className="p-3 text-[#555555]">Separated: elections, terms, log replication, safety</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-stone-800">Leadership</td>
-                          <td className="p-3 text-stone-600">Variants use stable leader (Multi-Paxos)</td>
-                          <td className="p-3 text-stone-600">Leader is an explicit, mandatory protocol role</td>
+                          <td className="p-3 font-bold text-[#111111]">Leadership</td>
+                          <td className="p-3 text-[#555555]">Variants use stable leader (Multi-Paxos)</td>
+                          <td className="p-3 text-[#555555]">Leader is an explicit, mandatory protocol role</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-stone-800">Operational Focus</td>
-                          <td className="p-3 text-stone-600">Extremely powerful; notoriously hard to implement</td>
-                          <td className="p-3 text-stone-600">Explicit structure designed for understandable systems</td>
+                          <td className="p-3 font-bold text-[#111111]">Operational Focus</td>
+                          <td className="p-3 text-[#555555]">Extremely powerful; notoriously hard to implement</td>
+                          <td className="p-3 text-[#555555]">Explicit structure designed for understandable systems</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-stone-800">Shared Fundamental</td>
-                          <td className="p-3 text-stone-600" colSpan={2}>
+                          <td className="p-3 font-bold text-[#111111]">Shared Fundamental</td>
+                          <td className="p-3 text-[#555555]" colSpan={2}>
                             Overlapping majorities constrain future terms from rewriting committed history.
                           </td>
                         </tr>
@@ -851,7 +851,7 @@ return (
             {activeWeek === 3 && (
               <div className="space-y-6">
                 {/* Lesson 11.13 & 11.14 */}
-                <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
                   <div className="flex items-center justify-between gap-3 mb-3">
                     <span className="text-xs font-mono font-bold text-orange-600">
                       Lesson 11.13 &amp; 11.14 · Distributed Locking Pitfalls
@@ -860,16 +860,16 @@ return (
                       Lease Expiry
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mb-3">
+                  <h3 className="text-xl font-bold text-[#111111] mb-3">
                     Leader Election Is Not the Same as Distributed Locking
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">
+                  <p className="text-xs sm:text-sm text-[#555555] leading-relaxed mb-4">
                     <strong>Leader Election:</strong> Answers <em>which participant is currently the leader of this group</em>.
                     <br />
                     <strong>Distributed Locking:</strong> Answers <em>which worker currently owns an exclusive lock on a specific job</em>.
                   </p>
 
-                  <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4] text-xs sm:text-sm text-stone-700 space-y-2 mb-4">
+                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] text-xs sm:text-sm text-[#555555] space-y-2 mb-4">
                     <p>
                       <strong>The Report Generation Hazard:</strong> Worker A acquires a 10-second lease to generate a daily report.
                       Worker A is paused by a 15-second garbage collection freeze. The lease expires. Worker B acquires the lock
@@ -882,7 +882,7 @@ return (
                 </div>
 
                 {/* Lesson 11.15 & Diagram 4 */}
-                <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
                   <div className="flex items-center justify-between gap-3 mb-3">
                     <span className="text-xs font-mono font-bold text-orange-600">
                       Lesson 11.15 · Martin Kleppmann Fencing
@@ -891,10 +891,10 @@ return (
                       Fencing Tokens
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mb-3">
+                  <h3 className="text-xl font-bold text-[#111111] mb-3">
                     Fencing Tokens: Enforcing Ownership at the Storage Layer
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">
+                  <p className="text-xs sm:text-sm text-[#555555] leading-relaxed mb-4">
                     A fencing token is a monotonically increasing ownership counter issued whenever a lock is granted.
                     The resource being modified checks incoming tokens: if an incoming write has a token lower than the
                     highest token it has accepted, the write is <strong>rejected</strong>.
@@ -906,99 +906,99 @@ return (
                 </div>
 
                 {/* Lesson 11.16: Coordination Tools */}
-                <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
                   <div className="flex items-center justify-between gap-3 mb-3">
                     <span className="text-xs font-mono font-bold text-orange-600">
                       Lesson 11.16 · Practical Systems
                     </span>
-                    <span className="px-2.5 py-1 rounded-full bg-stone-100 text-[11px] font-mono text-stone-600 font-semibold">
+                    <span className="px-2.5 py-1 rounded-full bg-[#F4F4F5] text-[11px] font-mono text-[#555555] font-semibold">
                       Production Tooling
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mb-3">
+                  <h3 className="text-xl font-bold text-[#111111] mb-3">
                     Coordination Systems in Practice: etcd, ZooKeeper, Consul &amp; K8s Leases
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-                    <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4] flex flex-col justify-between">
+                    <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] flex flex-col justify-between">
                       <div>
                         <div className="font-mono text-[11px] font-bold text-orange-600 mb-1">etcd (Raft)</div>
-                        <h4 className="font-bold text-stone-900 text-sm mb-1.5">Kubernetes State Store</h4>
-                        <p className="text-stone-600">
+                        <h4 className="font-bold text-[#111111] text-sm mb-1.5">Kubernetes State Store</h4>
+                        <p className="text-[#555555]">
                           Provides concurrency APIs, lease keep-alive heartbeats, and leader election campaigning recipes.
                         </p>
                       </div>
-                      <span className="mt-3 text-[10px] text-stone-400 font-mono">Use: K8s control plane, config</span>
+                      <span className="mt-3 text-[10px] text-neutral-400 font-mono">Use: K8s control plane, config</span>
                     </div>
 
-                    <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4] flex flex-col justify-between">
+                    <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] flex flex-col justify-between">
                       <div>
                         <div className="font-mono text-[11px] font-bold text-orange-600 mb-1">Apache ZooKeeper (ZAB)</div>
-                        <h4 className="font-bold text-stone-900 text-sm mb-1.5">Kafka / Hadoop Sync</h4>
-                        <p className="text-stone-600">
+                        <h4 className="font-bold text-[#111111] text-sm mb-1.5">Kafka / Hadoop Sync</h4>
+                        <p className="text-[#555555]">
                           Hierarchical node store with ephemeral nodes and sequence numbers to avoid herd effect election storms.
                         </p>
                       </div>
-                      <span className="mt-3 text-[10px] text-stone-400 font-mono">Use: Kafka legacy, Hadoop, HBase</span>
+                      <span className="mt-3 text-[10px] text-neutral-400 font-mono">Use: Kafka legacy, Hadoop, HBase</span>
                     </div>
 
-                    <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4] flex flex-col justify-between">
+                    <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] flex flex-col justify-between">
                       <div>
                         <div className="font-mono text-[11px] font-bold text-orange-600 mb-1">HashiCorp Consul (Raft)</div>
-                        <h4 className="font-bold text-stone-900 text-sm mb-1.5">Service Mesh Discovery</h4>
-                        <p className="text-stone-600">
+                        <h4 className="font-bold text-[#111111] text-sm mb-1.5">Service Mesh Discovery</h4>
+                        <p className="text-[#555555]">
                           Sessions, key-value lock acquire/release, and blocking watches across multi-datacenter topologies.
                         </p>
                       </div>
-                      <span className="mt-3 text-[10px] text-stone-400 font-mono">Use: Service discovery, KV config</span>
+                      <span className="mt-3 text-[10px] text-neutral-400 font-mono">Use: Service discovery, KV config</span>
                     </div>
 
-                    <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4] flex flex-col justify-between">
+                    <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] flex flex-col justify-between">
                       <div>
                         <div className="font-mono text-[11px] font-bold text-orange-600 mb-1">Kubernetes Leases</div>
-                        <h4 className="font-bold text-stone-900 text-sm mb-1.5">Native Control Plane</h4>
-                        <p className="text-stone-600">
+                        <h4 className="font-bold text-[#111111] text-sm mb-1.5">Native Control Plane</h4>
+                        <p className="text-[#555555]">
                           Standardized coordination objects in <code>coordination.k8s.io</code> using optimistic concurrency control.
                         </p>
                       </div>
-                      <span className="mt-3 text-[10px] text-stone-400 font-mono">Use: Controller manager leader election</span>
+                      <span className="mt-3 text-[10px] text-neutral-400 font-mono">Use: Controller manager leader election</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Lesson 11.18: PrepSpaces Application */}
-                <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
                   <div className="flex items-center justify-between gap-3 mb-3">
                     <span className="text-xs font-mono font-bold text-orange-600">
                       Lesson 11.18 · PrepSpaces Application
                     </span>
-                    <span className="px-2.5 py-1 rounded-full bg-stone-100 text-[11px] font-mono text-stone-600 font-semibold">
+                    <span className="px-2.5 py-1 rounded-full bg-[#F4F4F5] text-[11px] font-mono text-[#555555] font-semibold">
                       Production Architecture
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mb-3">
+                  <h3 className="text-xl font-bold text-[#111111] mb-3">
                     Applying Consensus and Coordination to PrepSpaces
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                    <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
+                    <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
                       <span className="font-mono text-[10px] font-bold text-orange-600 block mb-1">Use Case A</span>
-                      <h4 className="font-bold text-stone-900 text-sm mb-1">Scheduled Report Generation</h4>
-                      <p className="text-stone-600 mb-2">
+                      <h4 className="font-bold text-[#111111] text-sm mb-1">Scheduled Report Generation</h4>
+                      <p className="text-[#555555] mb-2">
                         Only one worker should own a daily analytics task at a time.
                       </p>
-                      <ul className="space-y-1 text-stone-500">
+                      <ul className="space-y-1 text-[#6B6B6B]">
                         <li>• Durable task record with unique <code>taskId</code></li>
                         <li>• Leased claim with heartbeat renewal</li>
                         <li>• Monotonic fencing token checked by database</li>
                       </ul>
                     </div>
 
-                    <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
+                    <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
                       <span className="font-mono text-[10px] font-bold text-orange-600 block mb-1">Use Case B</span>
-                      <h4 className="font-bold text-stone-900 text-sm mb-1">Interview Score Finalization</h4>
-                      <p className="text-stone-600 mb-2">
+                      <h4 className="font-bold text-[#111111] text-sm mb-1">Interview Score Finalization</h4>
+                      <p className="text-[#555555] mb-2">
                         Final score report must never be overwritten by stale retries.
                       </p>
-                      <ul className="space-y-1 text-stone-500">
+                      <ul className="space-y-1 text-[#6B6B6B]">
                         <li>• State machine: IN_PROGRESS → FINALIZING → COMPLETED</li>
                         <li>• Conditional update with version check</li>
                         <li>• Idempotency key deduplication</li>
@@ -1017,16 +1017,16 @@ return (
         {activeTab === "simulators" && (
           <div className="space-y-8">
             {/* Simulator 1: 5-Node Raft Cluster */}
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e7e3da] pb-4 mb-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div>
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
                     Interactive Lab 1
                   </span>
-                  <h3 className="text-xl font-bold text-stone-900">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     5-Node Raft Cluster &amp; Network Partition Simulator
                   </h3>
-                  <p className="text-xs text-stone-500 mt-0.5">
+                  <p className="text-xs text-[#6B6B6B] mt-0.5">
                     Simulate node crashes, trigger candidate elections, split network into 3v2 partitions, and observe quorum voting rules.
                   </p>
                 </div>
@@ -1034,7 +1034,7 @@ return (
                   <button
                     type="button"
                     onClick={resetRaftCluster}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 bg-white text-xs font-bold text-stone-700 hover:bg-stone-50 cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:bg-[#FAFAFA] cursor-pointer"
                   >
                     <RotateCcw size={13} />
                     <span>Reset Cluster</span>
@@ -1044,14 +1044,14 @@ return (
 
               {/* Controls Toolbar */}
               <div className="flex flex-wrap items-center gap-2 mb-6">
-                <span className="text-xs font-bold text-stone-700 mr-2">Network Partition:</span>
+                <span className="text-xs font-bold text-[#555555] mr-2">Network Partition:</span>
                 <button
                   type="button"
                   onClick={() => handleApplyPartition("none")}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                     partitionScenario === "none"
                       ? "bg-emerald-600 text-white"
-                      : "border border-stone-200 bg-white text-stone-600 hover:bg-stone-50"
+                      : "border border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
                   }`}
                 >
                   Healthy (Full Mesh)
@@ -1062,7 +1062,7 @@ return (
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                     partitionScenario === "split32"
                       ? "bg-red-600 text-white"
-                      : "border border-stone-200 bg-white text-stone-600 hover:bg-stone-50"
+                      : "border border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
                   }`}
                 >
                   Split: {`{A, B} vs {C, D, E}`} (3 vs 2)
@@ -1073,7 +1073,7 @@ return (
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                     partitionScenario === "isolateA"
                       ? "bg-amber-600 text-white"
-                      : "border border-stone-200 bg-white text-stone-600 hover:bg-stone-50"
+                      : "border border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
                   }`}
                 >
                   Isolate Leader A
@@ -1090,15 +1090,15 @@ return (
                       key={node.id}
                       className={`p-4 rounded-2xl border text-center transition flex flex-col justify-between ${
                         isDead
-                          ? "border-stone-200 bg-stone-100 opacity-60"
+                          ? "border-[#E5E5E5] bg-[#F4F4F5] opacity-60"
                           : isLeader
                           ? "border-orange-400 bg-orange-50 shadow-xs"
-                          : "border-stone-200 bg-white"
+                          : "border-[#E5E5E5] bg-white"
                       }`}
                     >
                       <div>
                         <div className="flex items-center justify-between mb-2">
-                          <span className="font-mono font-bold text-stone-900 text-sm">
+                          <span className="font-mono font-bold text-[#111111] text-sm">
                             Node {node.id}
                           </span>
                           <span
@@ -1107,7 +1107,7 @@ return (
                                 ? "bg-red-100 text-red-700"
                                 : node.partition === "majority"
                                 ? "bg-emerald-100 text-emerald-800"
-                                : "bg-stone-100 text-stone-600"
+                                : "bg-[#F4F4F5] text-[#555555]"
                             }`}
                           >
                             {node.partition}
@@ -1118,27 +1118,27 @@ return (
                           <span
                             className={`inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
                               isDead
-                                ? "bg-stone-200 text-stone-600"
+                                ? "bg-[#E5E5E5] text-[#555555]"
                                 : isLeader
                                 ? "bg-orange-600 text-white"
                                 : node.role === "candidate"
                                 ? "bg-amber-500 text-white"
-                                : "bg-stone-100 text-stone-700"
+                                : "bg-[#F4F4F5] text-[#555555]"
                             }`}
                           >
                             {isDead ? "DEAD" : node.role}
                           </span>
                         </div>
-                        <div className="text-[11px] font-mono text-stone-500">
+                        <div className="text-[11px] font-mono text-[#6B6B6B]">
                           Term: <strong>{node.term}</strong>
                         </div>
                       </div>
 
-                      <div className="mt-4 pt-2 border-t border-stone-200/70 space-y-1.5">
+                      <div className="mt-4 pt-2 border-t border-[#E5E5E5]/70 space-y-1.5">
                         <button
                           type="button"
                           onClick={() => toggleNodeAlive(node.id)}
-                          className="w-full py-1 rounded text-[10px] font-bold border border-stone-200 bg-white hover:bg-stone-50 cursor-pointer"
+                          className="w-full py-1 rounded text-[10px] font-bold border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] cursor-pointer"
                         >
                           {node.alive ? "Kill Node" : "Reboot Node"}
                         </button>
@@ -1146,7 +1146,7 @@ return (
                           <button
                             type="button"
                             onClick={() => triggerElection(node.id)}
-                            className="w-full py-1 rounded text-[10px] font-bold bg-[#f97316] text-white hover:bg-[#ea580c] cursor-pointer"
+                            className="w-full py-1 rounded text-[10px] font-bold bg-[#FF6B2C] text-white hover:bg-[#C2410C] cursor-pointer"
                           >
                             Campaign
                           </button>
@@ -1158,12 +1158,12 @@ return (
               </div>
 
               {/* Status Banner */}
-              <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4] flex items-center justify-between flex-wrap gap-3 text-xs">
+              <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] flex items-center justify-between flex-wrap gap-3 text-xs">
                 <div>
-                  <span className="font-bold text-stone-900 block">
+                  <span className="font-bold text-[#111111] block">
                     Current Cluster State: Term #{currentClusterTerm}
                   </span>
-                  <span className="text-stone-600">
+                  <span className="text-[#555555]">
                     Majority Quorum threshold: <strong>3 out of 5 voting nodes</strong>. Nodes in minority partition cannot elect a leader or commit entries.
                   </span>
                 </div>
@@ -1174,23 +1174,23 @@ return (
             </div>
 
             {/* Simulator 2: Martin Kleppmann Fencing Simulator */}
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e7e3da] pb-4 mb-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div>
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
                     Interactive Lab 2
                   </span>
-                  <h3 className="text-xl font-bold text-stone-900">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     Fencing Token &amp; Lease Pause Simulator
                   </h3>
-                  <p className="text-xs text-stone-500 mt-0.5">
+                  <p className="text-xs text-[#6B6B6B] mt-0.5">
                     Test the classic distributed locking hazard: pause Worker A, grant Worker B Token 42, and test Worker A's stale write rejection.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={resetFencingSimulator}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 bg-white text-xs font-bold text-stone-700 hover:bg-stone-50 cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:bg-[#FAFAFA] cursor-pointer"
                 >
                   <RotateCcw size={13} />
                   <span>Reset Fencing Lab</span>
@@ -1199,14 +1199,14 @@ return (
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
                 {/* Worker A */}
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="font-bold text-xs text-stone-900">Worker A</span>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-stone-200 text-stone-700">
+                    <span className="font-bold text-xs text-[#111111]">Worker A</span>
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-[#E5E5E5] text-[#555555]">
                       Token #41
                     </span>
                   </div>
-                  <span className="text-xs text-stone-600 block mb-3">Status: <strong>{workerAStatus}</strong></span>
+                  <span className="text-xs text-[#555555] block mb-3">Status: <strong>{workerAStatus}</strong></span>
                   <div className="space-y-2">
                     <button
                       type="button"
@@ -1228,20 +1228,20 @@ return (
                 </div>
 
                 {/* Lock Service & Worker B */}
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="font-bold text-xs text-stone-900">Worker B &amp; Lock Service</span>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-stone-200 text-stone-700">
+                    <span className="font-bold text-xs text-[#111111]">Worker B &amp; Lock Service</span>
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-[#E5E5E5] text-[#555555]">
                       Token #{fencingTokenCurrent}
                     </span>
                   </div>
-                  <span className="text-xs text-stone-600 block mb-3">Status: <strong>{workerBStatus}</strong></span>
+                  <span className="text-xs text-[#555555] block mb-3">Status: <strong>{workerBStatus}</strong></span>
                   <div className="space-y-2">
                     <button
                       type="button"
                       onClick={handleLeaseExpireAndPromoteB}
                       disabled={workerAStatus !== "paused"}
-                      className="w-full py-1.5 bg-[#f97316] text-white rounded-lg text-xs font-bold disabled:opacity-40 cursor-pointer"
+                      className="w-full py-1.5 bg-[#FF6B2C] text-white rounded-lg text-xs font-bold disabled:opacity-40 cursor-pointer"
                     >
                       2. Expire Lease &amp; Grant Token 42 to B
                     </button>
@@ -1257,33 +1257,33 @@ return (
                 </div>
 
                 {/* Target Storage */}
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="font-bold text-xs text-stone-900">Storage Service</span>
+                    <span className="font-bold text-xs text-[#111111]">Storage Service</span>
                     <Database size={16} className="text-orange-600" />
                   </div>
-                  <span className="text-xs text-stone-600 block">Enforced Guard Token:</span>
-                  <span className="text-xl font-mono font-black text-stone-900 block my-1">
+                  <span className="text-xs text-[#555555] block">Enforced Guard Token:</span>
+                  <span className="text-xl font-mono font-black text-[#111111] block my-1">
                     Token #{highestResourceToken}
                   </span>
-                  <span className="text-[11px] text-stone-500">
+                  <span className="text-[11px] text-[#6B6B6B]">
                     Rejects any incoming write with token &lt; {highestResourceToken}.
                   </span>
                 </div>
               </div>
 
               {/* Audit Log */}
-              <div className="border-t border-[#e7e3da] pt-4">
-                <span className="text-xs font-bold text-stone-700 uppercase tracking-wide block mb-2">
+              <div className="border-t border-[#E5E5E5] pt-4">
+                <span className="text-xs font-bold text-[#555555] uppercase tracking-wide block mb-2">
                   Storage Fencing Audit Log
                 </span>
                 <div className="space-y-1.5 max-h-40 overflow-y-auto font-mono text-xs">
                   {auditLog.map((log, idx) => (
                     <div
                       key={idx}
-                      className="p-2 rounded-lg bg-stone-50 border border-stone-200 flex items-center justify-between"
+                      className="p-2 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] flex items-center justify-between"
                     >
-                      <span className="text-stone-700">
+                      <span className="text-[#555555]">
                         [{log.worker}] {log.action} (Token #{log.token})
                       </span>
                       <span
@@ -1302,16 +1302,16 @@ return (
             </div>
 
             {/* Simulator 3: PrepSpaces Workload Matrix */}
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e7e3da] pb-4 mb-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div>
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
                     Interactive Lab 3
                   </span>
-                  <h3 className="text-xl font-bold text-stone-900">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     PrepSpaces Coordination Decision Matrix
                   </h3>
-                  <p className="text-xs text-stone-500 mt-0.5">
+                  <p className="text-xs text-[#6B6B6B] mt-0.5">
                     Explore coordination strength requirements across platform operations.
                   </p>
                 </div>
@@ -1328,8 +1328,8 @@ return (
                       onClick={() => setMatrixFilter(btn.id)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                         matrixFilter === btn.id
-                          ? "bg-[#f97316] text-white"
-                          : "border border-stone-200 bg-white text-stone-600 hover:bg-stone-50"
+                          ? "bg-[#FF6B2C] text-white"
+                          : "border border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
                       }`}
                     >
                       {btn.label}
@@ -1342,29 +1342,29 @@ return (
                 {filteredWorkloads.map((item) => (
                   <div
                     key={item.id}
-                    className="p-5 rounded-2xl border border-stone-200 bg-[#faf8f4] flex flex-col justify-between"
+                    className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-2">
-                        <h4 className="font-bold text-stone-900 text-sm">{item.workload}</h4>
+                        <h4 className="font-bold text-[#111111] text-sm">{item.workload}</h4>
                         <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-orange-100 text-orange-700">
                           {item.category}
                         </span>
                       </div>
                       <div className="mb-3">
-                        <span className="text-[11px] font-bold text-stone-600 block">Coordination Strength:</span>
+                        <span className="text-[11px] font-bold text-[#555555] block">Coordination Strength:</span>
                         <span className="text-xs font-semibold text-orange-700">{item.strength}</span>
                       </div>
-                      <p className="text-xs text-stone-600 leading-relaxed mb-3">{item.rationale}</p>
+                      <p className="text-xs text-[#555555] leading-relaxed mb-3">{item.rationale}</p>
                     </div>
 
-                    <div className="pt-3 border-t border-stone-200 text-xs space-y-1">
+                    <div className="pt-3 border-t border-[#E5E5E5] text-xs space-y-1">
                       <div>
-                        <strong className="text-stone-800">Mechanism:</strong>{" "}
-                        <span className="text-stone-600">{item.mechanism}</span>
+                        <strong className="text-[#111111]">Mechanism:</strong>{" "}
+                        <span className="text-[#555555]">{item.mechanism}</span>
                       </div>
                       <div>
-                        <strong className="text-stone-800">Recommended Tool:</strong>{" "}
+                        <strong className="text-[#111111]">Recommended Tool:</strong>{" "}
                         <span className="font-mono text-orange-700">{item.recommendedTool}</span>
                       </div>
                     </div>
@@ -1416,20 +1416,20 @@ return (
               return (
                 <div
                   key={qa.id}
-                  className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs transition"
+                  className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs transition"
                 >
                   <button
                     type="button"
                     onClick={() => toggleQA(qa.id)}
                     className="w-full flex items-center justify-between gap-4 text-left cursor-pointer"
                   >
-                    <span className="font-bold text-stone-900 text-sm sm:text-base">{qa.q}</span>
+                    <span className="font-bold text-[#111111] text-sm sm:text-base">{qa.q}</span>
                     <span className="text-orange-600 font-bold text-xs shrink-0 font-mono">
                       {isOpen ? "COLLAPSE" : "EXPAND"}
                     </span>
                   </button>
                   <AccordionPanel isOpen={Boolean(isOpen)}>
-                    <div className="mt-4 pt-3 border-t border-stone-100 text-xs sm:text-sm text-stone-600 leading-relaxed">
+                    <div className="mt-4 pt-3 border-t border-[#E5E5E5] text-xs sm:text-sm text-[#555555] leading-relaxed">
                       {qa.a}
                     </div>
                   </AccordionPanel>
@@ -1444,57 +1444,57 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "project" && (
           <div className="space-y-6">
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-              <div className="border-b border-[#e7e3da] pb-4 mb-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="border-b border-[#E5E5E5] pb-4 mb-6">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
                   Capstone Project
                 </span>
-                <h3 className="text-xl font-extrabold text-stone-900">
+                <h3 className="text-xl font-extrabold text-[#111111]">
                   Build a 5-Node Raft Consensus &amp; Fencing Simulator
                 </h3>
-                <p className="text-xs text-stone-500 mt-1">
+                <p className="text-xs text-[#6B6B6B] mt-1">
                   Step-by-step engineering lab simulating term epochs, majority votes, network splits, and storage fencing tokens.
                 </p>
               </div>
 
               {/* Lab Phases */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
                   <span className="text-xs font-mono font-bold text-orange-600 block">Phase 1</span>
-                  <h4 className="font-bold text-stone-900 text-sm mt-0.5">Implement Basic Raft Roles</h4>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <h4 className="font-bold text-[#111111] text-sm mt-0.5">Implement Basic Raft Roles</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Model Follower, Candidate, and Leader states, randomized election timeouts (150–300ms), and term increments.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
                   <span className="text-xs font-mono font-bold text-orange-600 block">Phase 2</span>
-                  <h4 className="font-bold text-stone-900 text-sm mt-0.5">Introduce Network Partitions</h4>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <h4 className="font-bold text-[#111111] text-sm mt-0.5">Introduce Network Partitions</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Simulate 3v2 split-brain scenarios. Verify that only the majority partition can elect a leader and commit log entries.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
                   <span className="text-xs font-mono font-bold text-orange-600 block">Phase 3</span>
-                  <h4 className="font-bold text-stone-900 text-sm mt-0.5">Implement Fencing Token Storage</h4>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <h4 className="font-bold text-[#111111] text-sm mt-0.5">Implement Fencing Token Storage</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Build atomic <code>applyWrite(resource, token, value)</code> storage checks that reject stale tokens &lt; highestAcceptedToken.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
                   <span className="text-xs font-mono font-bold text-orange-600 block">Phase 4</span>
-                  <h4 className="font-bold text-stone-900 text-sm mt-0.5">Failure Injection &amp; Test Suite</h4>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <h4 className="font-bold text-[#111111] text-sm mt-0.5">Failure Injection &amp; Test Suite</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Execute automated tests for leader crash, minority partition isolation, dual campaigns, and stale zombie worker resumptions.
                   </p>
                 </div>
               </div>
 
               {/* Lab Checklist */}
-              <div className="border-t border-[#e7e3da] pt-6">
-                <h4 className="font-bold text-stone-900 text-sm mb-3">
+              <div className="border-t border-[#E5E5E5] pt-6">
+                <h4 className="font-bold text-[#111111] text-sm mb-3">
                   Consensus Lab Deliverables Checklist (7 Items)
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -1509,7 +1509,7 @@ return (
                   ].map((item) => (
                     <label
                       key={item.key}
-                      className="flex items-center gap-2.5 p-3 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 cursor-pointer transition select-none"
+                      className="flex items-center gap-2.5 p-3 rounded-xl border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] cursor-pointer transition select-none"
                     >
                       <input
                         type="checkbox"
@@ -1517,7 +1517,7 @@ return (
                         onChange={() => toggleChecklist(item.key)}
                         className="accent-orange-600 h-4 w-4 rounded"
                       />
-                      <span className={labChecklist[item.key] ? "line-through text-stone-400" : "text-stone-800"}>
+                      <span className={labChecklist[item.key] ? "line-through text-neutral-400" : "text-[#111111]"}>
                         {item.label}
                       </span>
                     </label>
@@ -1533,22 +1533,22 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "assessment" && (
           <div className="space-y-6">
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e7e3da] pb-4 mb-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div>
                   <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
                     Knowledge Verification
                   </span>
-                  <h3 className="text-xl font-extrabold text-stone-900">
+                  <h3 className="text-xl font-extrabold text-[#111111]">
                     Module 11 Assessment: Consensus, Leader Election &amp; Coordination
                   </h3>
-                  <p className="text-xs text-stone-500 mt-1">
+                  <p className="text-xs text-[#6B6B6B] mt-1">
                     6 questions testing heartbeats, majority quorums, terms, committed logs, and fencing tokens.
                   </p>
                 </div>
                 {quizSubmitted && (
                   <div className="text-right">
-                    <span className="text-xs text-stone-500 block">Assessment Score</span>
+                    <span className="text-xs text-[#6B6B6B] block">Assessment Score</span>
                     <span className="text-2xl font-black text-orange-600">
                       {calculateScore()} / {quizQuestions.length}
                     </span>
@@ -1564,16 +1564,16 @@ return (
                   return (
                     <div
                       key={q.id}
-                      className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5 text-xs sm:text-sm"
+                      className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5 text-xs sm:text-sm"
                     >
                       <span className="text-[10px] font-mono font-bold text-orange-600 block mb-1">
                         Question {idx + 1} of {quizQuestions.length}
                       </span>
-                      <h4 className="font-bold text-stone-900 mb-3">{q.question}</h4>
+                      <h4 className="font-bold text-[#111111] mb-3">{q.question}</h4>
 
                       <div className="space-y-2">
                         {q.options.map((opt, oIdx) => {
-                          let optStyle = "border-stone-200 bg-white hover:border-orange-300";
+                          let optStyle = "border-[#E5E5E5] bg-white hover:border-orange-300";
                           if (userAnswer === oIdx) {
                             optStyle = "border-orange-500 bg-orange-50/50 font-semibold";
                           }
@@ -1602,8 +1602,8 @@ return (
                       </div>
 
                       {quizSubmitted && (
-                        <div className="mt-3 p-3 rounded-xl bg-white border border-stone-200 text-xs text-stone-600 leading-relaxed">
-                          <strong className="text-stone-900 block mb-0.5">Explanation:</strong>
+                        <div className="mt-3 p-3 rounded-xl bg-white border border-[#E5E5E5] text-xs text-[#555555] leading-relaxed">
+                          <strong className="text-[#111111] block mb-0.5">Explanation:</strong>
                           {q.explanation}
                         </div>
                       )}
@@ -1613,13 +1613,13 @@ return (
               </div>
 
               {/* Quiz Submit & Reset buttons */}
-              <div className="mt-8 pt-4 border-t border-[#e7e3da] flex items-center justify-between">
+              <div className="mt-8 pt-4 border-t border-[#E5E5E5] flex items-center justify-between">
                 {!quizSubmitted ? (
                   <button
                     type="button"
                     onClick={() => setQuizSubmitted(true)}
                     disabled={Object.keys(selectedAnswers).length < quizQuestions.length}
-                    className="px-5 py-2.5 bg-[#f97316] text-white rounded-xl text-xs font-bold hover:bg-[#ea580c] transition cursor-pointer disabled:opacity-50"
+                    className="px-5 py-2.5 bg-[#FF6B2C] text-white rounded-xl text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer disabled:opacity-50"
                   >
                     Submit Assessment
                   </button>
@@ -1627,13 +1627,13 @@ return (
                   <button
                     type="button"
                     onClick={resetQuiz}
-                    className="flex items-center gap-2 px-4 py-2 border border-stone-300 bg-white rounded-xl text-xs font-bold text-stone-700 hover:bg-stone-50 transition cursor-pointer"
+                    className="flex items-center gap-2 px-4 py-2 border border-[#D4D4D8] bg-white rounded-xl text-xs font-bold text-[#555555] hover:bg-[#FAFAFA] transition cursor-pointer"
                   >
                     <RotateCcw size={14} />
                     <span>Reset Quiz</span>
                   </button>
                 )}
-                <span className="text-xs text-stone-400">
+                <span className="text-xs text-neutral-400">
                   {Object.keys(selectedAnswers).length} of {quizQuestions.length} answered
                 </span>
               </div>
@@ -1646,15 +1646,15 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "reading" && (
           <div className="space-y-6">
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-              <div className="border-b border-[#e7e3da] pb-4 mb-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="border-b border-[#E5E5E5] pb-4 mb-6">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
                   Primary References &amp; Academic Syllabi
                 </span>
-                <h3 className="text-xl font-extrabold text-stone-900">
+                <h3 className="text-xl font-extrabold text-[#111111]">
                   Module 11: Research and Reading List
                 </h3>
-                <p className="text-xs text-stone-500 mt-1">
+                <p className="text-xs text-[#6B6B6B] mt-1">
                   Seminal papers and production engineering guides covering Paxos, Raft, majority quorums, and distributed locks.
                 </p>
               </div>
@@ -1709,18 +1709,18 @@ return (
                     href={item.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="p-4 rounded-2xl border border-stone-200 bg-white hover:border-orange-300 hover:shadow-xs transition block group cursor-pointer flex flex-col justify-between"
+                    className="p-4 rounded-2xl border border-[#E5E5E5] bg-white hover:border-orange-300 hover:shadow-xs transition block group cursor-pointer flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold text-orange-600 mb-1">
                         <span>Resource {item.id}</span>
                       </div>
-                      <h4 className="font-bold text-stone-900 text-xs sm:text-sm group-hover:text-orange-600 transition">
+                      <h4 className="font-bold text-[#111111] text-xs sm:text-sm group-hover:text-orange-600 transition">
                         {item.title}
                       </h4>
-                      <p className="text-xs text-stone-600 mt-2 leading-relaxed">{item.focus}</p>
+                      <p className="text-xs text-[#555555] mt-2 leading-relaxed">{item.focus}</p>
                     </div>
-                    <div className="mt-4 pt-3 border-t border-stone-200/60 flex items-center justify-between text-xs font-bold text-orange-600">
+                    <div className="mt-4 pt-3 border-t border-[#E5E5E5]/60 flex items-center justify-between text-xs font-bold text-orange-600">
                       <span>{item.linkText}</span>
                       <ExternalLink size={13} />
                     </div>
@@ -1734,10 +1734,10 @@ return (
                   <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 block">
                     What You Mastered in Module 11
                   </span>
-                  <span className="text-sm font-bold text-stone-900 block mt-0.5">
+                  <span className="text-sm font-bold text-[#111111] block mt-0.5">
                     Consensus Protocols, Leader Election &amp; Distributed Coordination
                   </span>
-                  <span className="text-xs text-stone-600 block mt-0.5">
+                  <span className="text-xs text-[#555555] block mt-0.5">
                     You can now engineer fault-tolerant consensus clusters using Raft quorums, term epochs, and enforce safe locking with Martin Kleppmann fencing tokens.
                   </span>
                 </div>
@@ -1752,7 +1752,7 @@ return (
                   <button
                     type="button"
                     onClick={() => navigate("/learning/system-design/messaging")}
-                    className="flex items-center gap-1.5 rounded-xl bg-[#f97316] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#ea580c] transition cursor-pointer"
+                    className="flex items-center gap-1.5 rounded-xl bg-[#FF6B2C] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#C2410C] transition cursor-pointer"
                   >
                     <span>Start Module 12 (Message Queues &amp; Streaming)</span>
                     <ArrowRight size={14} />

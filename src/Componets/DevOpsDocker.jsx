@@ -245,7 +245,7 @@ export default function DevOpsDocker() {
     return <ModuleErrorState track="devops" currentModuleId="docker" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] antialiased selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-orange-500 selection:text-white">
       {/* Background ambient lighting */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute top-10 left-1/4 w-96 h-96 bg-orange-500/[0.04] rounded-full blur-[130px]" />
@@ -260,27 +260,27 @@ return (
         />
 
         {/* HERO SECTION */}
-        <div className="rounded-3xl border border-stone-200/80 bg-white/90 backdrop-blur-md p-6 sm:p-10 shadow-sm mb-10">
+        <div className="rounded-xl border border-[#E5E5E5]/80 bg-white/90  p-6 sm:p-10 shadow-sm mb-10">
           <div className="max-w-4xl">
             <div className="inline-flex items-center gap-2 rounded-lg bg-orange-500/10 border border-orange-500/20 px-3 py-1 text-xs font-bold text-orange-700 mb-3">
               <Boxes size={14} />
               <span>University-Informed Container Engineering & Production Systems</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-stone-900 leading-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#111111] leading-tight">
               Docker & Container Systems
             </h1>
-            <p className="mt-4 text-base sm:text-lg text-stone-600 leading-relaxed font-sans">
-              Build the application <strong className="text-stone-900 font-semibold">once</strong> as a versioned,
+            <p className="mt-4 text-base sm:text-lg text-[#555555] leading-relaxed font-sans">
+              Build the application <strong className="text-[#111111] font-semibold">once</strong> as a versioned,
               testable artifact, then promote that artifact through environments without rebuilding. Grounded in
-              operating-systems foundations from <span className="font-semibold text-stone-900">MIT</span>,{" "}
-              <span className="font-semibold text-stone-900">Stanford (CS111)</span>,{" "}
-              <span className="font-semibold text-stone-900">Cambridge</span>,{" "}
-              <span className="font-semibold text-stone-900">NUS (CS2106)</span>, and official Docker & OCI specifications.
+              operating-systems foundations from <span className="font-semibold text-[#111111]">MIT</span>,{" "}
+              <span className="font-semibold text-[#111111]">Stanford (CS111)</span>,{" "}
+              <span className="font-semibold text-[#111111]">Cambridge</span>,{" "}
+              <span className="font-semibold text-[#111111]">NUS (CS2106)</span>, and official Docker & OCI specifications.
             </p>
           </div>
 
           {/* TAB BAR NAVIGATION */}
-          <div className="mt-8 flex flex-wrap gap-2 border-b border-stone-200 pb-3">
+          <div className="mt-8 flex flex-wrap gap-2 border-b border-[#E5E5E5] pb-3">
             {[
               { id: "theory", label: "Curriculum & Theory (10 Topics)", icon: BookOpen },
               { id: "dockerfile-lab", label: "Lab 1: Multi-Stage Layer Visualizer", icon: Layers },
@@ -297,7 +297,7 @@ return (
                   className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition-all shadow-sm ${
                     isActive
                       ? "bg-orange-500 text-white shadow-orange-500/20 shadow-md"
-                      : "bg-stone-100 text-stone-700 hover:bg-stone-200/80 border border-stone-200"
+                      : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]/80 border border-[#E5E5E5]"
                   }`}
                 >
                   <Icon size={16} />
@@ -315,7 +315,7 @@ return (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-16">
             {/* LEFT TOPIC SELECTOR */}
             <div className="lg:col-span-4 space-y-2.5">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-stone-500 px-2 block">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#6B6B6B] px-2 block">
                 Syllabus Topics
               </span>
               {topics.map((t, idx) => {
@@ -326,14 +326,14 @@ return (
                     onClick={() => setSelectedTopic(idx)}
                     className={`w-full text-left p-4 rounded-2xl transition-all border ${
                       isSelected
-                        ? "bg-[#18181b] text-white border-[#27272a] shadow-lg shadow-stone-900/10"
-                        : "bg-white/80 text-stone-800 border-stone-200/80 hover:bg-white hover:border-orange-200"
+                        ? "bg-[#111111] text-white border-[#27272a] shadow-lg shadow-stone-900/10"
+                        : "bg-white/80 text-[#111111] border-[#E5E5E5]/80 hover:bg-white hover:border-orange-200"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-1.5">
                       <span
                         className={`font-mono text-xs font-bold ${
-                          isSelected ? "text-orange-400" : "text-stone-600"
+                          isSelected ? "text-orange-400" : "text-[#555555]"
                         }`}
                       >
                         Topic {t.number}
@@ -341,8 +341,8 @@ return (
                       <span
                         className={`text-[10px] font-mono px-2 py-0.5 rounded-full ${
                           isSelected
-                            ? "bg-white/10 text-stone-300"
-                            : "bg-stone-100 text-stone-600 border border-stone-200"
+                            ? "bg-white/10 text-neutral-300"
+                            : "bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]"
                         }`}
                       >
                         {t.badge}
@@ -356,13 +356,13 @@ return (
 
             {/* RIGHT DETAIL VIEW */}
             <div className="lg:col-span-8 space-y-6">
-              <div className="rounded-3xl border border-stone-200/80 bg-white p-6 sm:p-8 shadow-sm">
-                <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-stone-100">
+              <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-8 shadow-sm">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#E5E5E5]">
                   <div>
                     <span className="font-mono text-xs font-bold uppercase text-orange-600 tracking-wider">
                       Topic {currentTopic?.number}
                     </span>
-                    <h2 className="text-2xl sm:text-3xl font-black text-stone-900 mt-1">
+                    <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
                       {currentTopic?.title}
                     </h2>
                   </div>
@@ -371,7 +371,7 @@ return (
                   </span>
                 </div>
 
-                <p className="mt-5 text-sm sm:text-base text-stone-700 leading-relaxed font-sans bg-stone-50 p-4 rounded-xl border border-stone-200">
+                <p className="mt-5 text-sm sm:text-base text-[#555555] leading-relaxed font-sans bg-[#FAFAFA] p-4 rounded-xl border border-[#E5E5E5]">
                   {currentTopic?.summary}
                 </p>
 
@@ -379,8 +379,8 @@ return (
                 <div className="mt-8 space-y-6">
                   {currentTopic?.details?.map((detail, dIdx) => (
                     <div key={dIdx} className="border-l-2 border-orange-500 pl-4 py-1">
-                      <h3 className="text-base font-bold text-stone-900">{detail.heading}</h3>
-                      <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed whitespace-pre-line font-sans">
+                      <h3 className="text-base font-bold text-[#111111]">{detail.heading}</h3>
+                      <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed whitespace-pre-line font-sans">
                         {detail.body}
                       </p>
                     </div>
@@ -389,14 +389,14 @@ return (
 
                 {/* CODE DEMONSTRATION SNIPPET */}
                 <div className="mt-8">
-                  <div className="flex items-center justify-between bg-[#18181b] text-stone-300 px-4 py-2 rounded-t-xl text-xs font-mono">
+                  <div className="flex items-center justify-between bg-[#111111] text-neutral-300 px-4 py-2 rounded-t-xl text-xs font-mono">
                     <span className="flex items-center gap-2">
                       <Terminal size={14} className="text-orange-400" />
                       Production Dockerfile / CLI Reference
                     </span>
-                    <span className="text-[10px] text-stone-400">docker / compose</span>
+                    <span className="text-[10px] text-neutral-400">docker / compose</span>
                   </div>
-                  <pre className="p-4 bg-[#18181b] text-stone-100 text-xs font-mono rounded-b-xl overflow-x-auto border-t border-stone-800 leading-relaxed">
+                  <pre className="p-4 bg-[#111111] text-neutral-100 text-xs font-mono rounded-b-xl overflow-x-auto border-t border-[#111111] leading-relaxed">
                     <code>{currentTopic?.codeSnippet}</code>
                   </pre>
                 </div>
@@ -407,7 +407,7 @@ return (
                 <button
                   disabled={selectedTopic === 0}
                   onClick={() => setSelectedTopic(selectedTopic - 1)}
-                  className="inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-xs font-bold text-stone-700 hover:bg-stone-50 disabled:opacity-40 transition"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#D4D4D8] bg-white px-4 py-2 text-xs font-bold text-[#555555] hover:bg-[#FAFAFA] disabled:opacity-40 transition"
                 >
                   <ArrowLeft size={14} /> Previous Topic
                 </button>
@@ -427,34 +427,34 @@ return (
         {/* TAB 2: LAB 1 - MULTI-STAGE BUILD & LAYER CACHE VISUALIZER           */}
         {/* =================================================================== */}
         {activeTab === "dockerfile-lab" && (
-          <div className="rounded-3xl border border-stone-200/80 bg-white p-6 sm:p-10 shadow-sm mb-16 space-y-8">
+          <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-10 shadow-sm mb-16 space-y-8">
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 rounded-lg bg-orange-500/10 border border-orange-500/20 px-3 py-1 text-xs font-bold text-orange-700 mb-2">
                 <Layers size={14} />
                 <span>Lab 1: Layer Cache & Multi-Stage Architecture</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-stone-900">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111]">
                 Multi-Stage Build & Layer Cache Visualizer
               </h2>
-              <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
+              <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                 Experience why instruction ordering and multi-stage separation are fundamental to container
                 engineering. Compare build durations, final image sizes, and security attack surfaces.
               </p>
             </div>
 
             {/* CONTROLS TOOLBAR */}
-            <div className="bg-stone-50 border border-stone-200 rounded-2xl p-5 space-y-4">
+            <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-2xl p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 {/* Strategy Selector */}
                 <div className="space-y-1">
-                  <span className="text-xs font-mono font-bold text-stone-500 block">Build Architecture:</span>
+                  <span className="text-xs font-mono font-bold text-[#6B6B6B] block">Build Architecture:</span>
                   <div className="flex gap-2">
                     <button
                       onClick={() => setBuildStrategy("multistage")}
                       className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
                         buildStrategy === "multistage"
                           ? "bg-orange-500 text-white shadow-sm"
-                          : "bg-white text-stone-700 border border-stone-300 hover:bg-stone-100"
+                          : "bg-white text-[#555555] border border-[#D4D4D8] hover:bg-[#F4F4F5]"
                       }`}
                     >
                       ✓ Multi-Stage Build (Production)
@@ -464,7 +464,7 @@ return (
                       className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
                         buildStrategy === "naive"
                           ? "bg-rose-600 text-white shadow-sm"
-                          : "bg-white text-stone-700 border border-stone-300 hover:bg-stone-100"
+                          : "bg-white text-[#555555] border border-[#D4D4D8] hover:bg-[#F4F4F5]"
                       }`}
                     >
                       ⚠ Naive Single-Stage (Anti-Pattern)
@@ -474,14 +474,14 @@ return (
 
                 {/* Cache Scenario Selector */}
                 <div className="space-y-1">
-                  <span className="text-xs font-mono font-bold text-stone-500 block">Simulate Developer Action:</span>
+                  <span className="text-xs font-mono font-bold text-[#6B6B6B] block">Simulate Developer Action:</span>
                   <div className="flex gap-2">
                     <button
                       onClick={() => setCacheScenario("clean")}
                       className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition ${
                         cacheScenario === "clean"
-                          ? "bg-stone-900 text-white"
-                          : "bg-white text-stone-700 border border-stone-300 hover:bg-stone-100"
+                          ? "bg-[#111111] text-white"
+                          : "bg-white text-[#555555] border border-[#D4D4D8] hover:bg-[#F4F4F5]"
                       }`}
                     >
                       Fresh Clean Build
@@ -490,8 +490,8 @@ return (
                       onClick={() => setCacheScenario("code-change")}
                       className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition ${
                         cacheScenario === "code-change"
-                          ? "bg-stone-900 text-white"
-                          : "bg-white text-stone-700 border border-stone-300 hover:bg-stone-100"
+                          ? "bg-[#111111] text-white"
+                          : "bg-white text-[#555555] border border-[#D4D4D8] hover:bg-[#F4F4F5]"
                       }`}
                     >
                       Edit app.py only
@@ -500,8 +500,8 @@ return (
                       onClick={() => setCacheScenario("deps-change")}
                       className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition ${
                         cacheScenario === "deps-change"
-                          ? "bg-stone-900 text-white"
-                          : "bg-white text-stone-700 border border-stone-300 hover:bg-stone-100"
+                          ? "bg-[#111111] text-white"
+                          : "bg-white text-[#555555] border border-[#D4D4D8] hover:bg-[#F4F4F5]"
                       }`}
                     >
                       Edit requirements.txt
@@ -511,25 +511,25 @@ return (
               </div>
 
               {/* TELEMETRY CARDS */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-stone-200">
-                <div className="bg-white p-3.5 rounded-xl border border-stone-200">
-                  <span className="text-[10px] font-mono uppercase text-stone-500 block">Final Image Size:</span>
-                  <span className="text-xl font-black text-stone-900 mt-0.5 block">{layerData.totalSize}</span>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-[#E5E5E5]">
+                <div className="bg-white p-3.5 rounded-xl border border-[#E5E5E5]">
+                  <span className="text-[10px] font-mono uppercase text-[#6B6B6B] block">Final Image Size:</span>
+                  <span className="text-xl font-black text-[#111111] mt-0.5 block">{layerData.totalSize}</span>
                 </div>
-                <div className="bg-white p-3.5 rounded-xl border border-stone-200">
-                  <span className="text-[10px] font-mono uppercase text-stone-500 block">Build Duration:</span>
-                  <span className="text-xl font-black text-stone-900 mt-0.5 block">{layerData.buildTime}</span>
+                <div className="bg-white p-3.5 rounded-xl border border-[#E5E5E5]">
+                  <span className="text-[10px] font-mono uppercase text-[#6B6B6B] block">Build Duration:</span>
+                  <span className="text-xl font-black text-[#111111] mt-0.5 block">{layerData.buildTime}</span>
                 </div>
-                <div className="bg-white p-3.5 rounded-xl border border-stone-200">
-                  <span className="text-[10px] font-mono uppercase text-stone-500 block">Attack Surface / CVEs:</span>
-                  <span className="text-xs font-bold text-stone-800 mt-1 block leading-tight">{layerData.attackSurface}</span>
+                <div className="bg-white p-3.5 rounded-xl border border-[#E5E5E5]">
+                  <span className="text-[10px] font-mono uppercase text-[#6B6B6B] block">Attack Surface / CVEs:</span>
+                  <span className="text-xs font-bold text-[#111111] mt-1 block leading-tight">{layerData.attackSurface}</span>
                 </div>
               </div>
             </div>
 
             {/* LAYER LIST VISUALIZER */}
-            <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-6 text-white space-y-4">
-              <div className="flex items-center justify-between text-xs font-mono text-stone-400 border-b border-stone-800 pb-3">
+            <div className="rounded-2xl border border-[#27272a] bg-[#111111] p-6 text-white space-y-4">
+              <div className="flex items-center justify-between text-xs font-mono text-neutral-400 border-b border-[#111111] pb-3">
                 <span className="flex items-center gap-2">
                   <Layers size={14} className="text-orange-400" />
                   <span>Build Layers Stack ({layerData.layers.length} Instructions)</span>
@@ -543,7 +543,7 @@ return (
                     key={idx}
                     className={`p-3.5 rounded-xl border font-mono text-xs flex flex-wrap items-center justify-between gap-3 transition ${
                       lay.cached
-                        ? "bg-stone-900/90 border-stone-700 text-stone-300"
+                        ? "bg-[#111111]/90 border-[#3F3F46] text-neutral-300"
                         : "bg-orange-950/40 border-orange-600/70 text-white shadow-sm"
                     }`}
                   >
@@ -553,11 +553,11 @@ return (
                           {lay.stage}
                         </span>
                       )}
-                      <div className="font-semibold text-stone-100">{lay.instruction}</div>
+                      <div className="font-semibold text-neutral-100">{lay.instruction}</div>
                     </div>
 
                     <div className="flex items-center gap-3 shrink-0">
-                      <span className="text-stone-400 text-[11px]">{lay.size}</span>
+                      <span className="text-neutral-400 text-[11px]">{lay.size}</span>
                       <span
                         className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                           lay.cached
@@ -579,19 +579,19 @@ return (
         {/* TAB 3: LAB 2 - COMPOSE MULTI-SERVICE NETWORK & VOLUMES              */}
         {/* =================================================================== */}
         {activeTab === "compose-lab" && (
-          <div className="rounded-3xl border border-stone-200/80 bg-white p-6 sm:p-10 shadow-sm mb-16 space-y-8">
+          <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-10 shadow-sm mb-16 space-y-8">
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 rounded-lg bg-orange-500/10 border border-orange-500/20 px-3 py-1 text-xs font-bold text-orange-700 mb-2">
                 <Database size={14} />
                 <span>Lab 2: Multi-Service Orchestration & Persistence</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-stone-900">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111]">
                 Interactive Compose Multi-Service & Volume Simulator
               </h2>
-              <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
+              <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                 Observe the complete microservice architecture: Client $\rightarrow$ API container (Port 8000,
                 read-only root, non-root user) $\rightarrow$ Backend network $\rightarrow$ PostgreSQL 18 (internal
-                only, mounted to <code className="bg-stone-100 px-1 py-0.5 rounded font-mono">postgres_data</code> named volume).
+                only, mounted to <code className="bg-[#F4F4F5] px-1 py-0.5 rounded font-mono">postgres_data</code> named volume).
                 Test data persistence across container recreation.
               </p>
             </div>
@@ -599,13 +599,13 @@ return (
             {/* TOPOLOGY MAP */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {/* Host/Client */}
-              <div className="p-5 rounded-2xl border border-stone-200 bg-stone-50 space-y-2">
+              <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono font-bold text-stone-500">HOST & INGRESS</span>
-                  <span className="text-[10px] font-mono bg-stone-200 px-2 py-0.5 rounded font-bold">127.0.0.1</span>
+                  <span className="text-xs font-mono font-bold text-[#6B6B6B]">HOST & INGRESS</span>
+                  <span className="text-[10px] font-mono bg-[#E5E5E5] px-2 py-0.5 rounded font-bold">127.0.0.1</span>
                 </div>
-                <h4 className="font-black text-stone-900 text-sm">Client / Browser</h4>
-                <p className="text-xs text-stone-600">
+                <h4 className="font-black text-[#111111] text-sm">Client / Browser</h4>
+                <p className="text-xs text-[#555555]">
                   Sends HTTP requests to <code className="font-mono text-orange-700">127.0.0.1:8000</code>. Only the API
                   port is exposed to the host loopback.
                 </p>
@@ -616,14 +616,14 @@ return (
                 className={`p-5 rounded-2xl border transition space-y-2 ${
                   composeServicesRunning
                     ? "border-emerald-300 bg-emerald-50/40 text-emerald-950"
-                    : "border-stone-300 bg-stone-100 text-stone-500"
+                    : "border-[#D4D4D8] bg-[#F4F4F5] text-[#6B6B6B]"
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono font-bold">CONTAINER 1: api</span>
                   <span
                     className={`text-[10px] font-bold px-2 py-0.5 rounded ${
-                      composeServicesRunning ? "bg-emerald-600 text-white" : "bg-stone-300 text-stone-600"
+                      composeServicesRunning ? "bg-emerald-600 text-white" : "bg-[#D4D4D8] text-[#555555]"
                     }`}
                   >
                     {composeServicesRunning ? "RUNNING :8000" : "STOPPED"}
@@ -641,15 +641,15 @@ return (
               <div
                 className={`p-5 rounded-2xl border transition space-y-2 ${
                   composeServicesRunning
-                    ? "border-blue-300 bg-blue-50/40 text-blue-950"
-                    : "border-stone-300 bg-stone-100 text-stone-500"
+                    ? "border-[#D4D4D8] bg-[#FAFAFA]/40 text-[#111111]"
+                    : "border-[#D4D4D8] bg-[#F4F4F5] text-[#6B6B6B]"
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono font-bold">CONTAINER 2: db</span>
                   <span
                     className={`text-[10px] font-bold px-2 py-0.5 rounded ${
-                      composeServicesRunning ? "bg-blue-600 text-white" : "bg-stone-300 text-stone-600"
+                      composeServicesRunning ? "bg-[#262626] text-white" : "bg-[#D4D4D8] text-[#555555]"
                     }`}
                   >
                     {composeServicesRunning ? "HEALTHY :5432" : "STOPPED"}
@@ -665,14 +665,14 @@ return (
             </div>
 
             {/* INTERACTIVE CONTROLS */}
-            <div className="bg-stone-50 border border-stone-200 rounded-2xl p-5 space-y-4">
+            <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-2xl p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="text-xs font-mono font-bold text-stone-700">Orchestration & Failure Controls:</span>
+                <span className="text-xs font-mono font-bold text-[#555555]">Orchestration & Failure Controls:</span>
                 <div className="flex flex-wrap gap-2">
                   <button
                     onClick={handleComposeDown}
                     disabled={!composeServicesRunning}
-                    className="px-3.5 py-1.5 rounded-xl border border-stone-300 bg-white text-xs font-bold text-stone-700 hover:bg-stone-100 disabled:opacity-40 transition"
+                    className="px-3.5 py-1.5 rounded-xl border border-[#D4D4D8] bg-white text-xs font-bold text-[#555555] hover:bg-[#F4F4F5] disabled:opacity-40 transition"
                   >
                     docker compose down (Keep Volume)
                   </button>
@@ -693,19 +693,19 @@ return (
               </div>
 
               {/* NOTE CREATION INPUT */}
-              <div className="flex gap-2 pt-2 border-t border-stone-200">
+              <div className="flex gap-2 pt-2 border-t border-[#E5E5E5]">
                 <input
                   type="text"
                   value={inputNote}
                   onChange={(e) => setInputNote(e.target.value)}
                   placeholder="Enter message (e.g., 'Verify PostgreSQL 18 volume persistence')..."
-                  className="flex-1 rounded-xl border border-stone-300 px-4 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-orange-500"
+                  className="flex-1 rounded-xl border border-[#D4D4D8] px-4 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-orange-500"
                   onKeyDown={(e) => e.key === "Enter" && handleCreateNote()}
                 />
                 <button
                   onClick={handleCreateNote}
                   disabled={!composeServicesRunning}
-                  className="px-5 py-2 rounded-xl bg-stone-900 text-white text-xs font-bold hover:bg-stone-800 disabled:opacity-40 transition shadow-sm"
+                  className="px-5 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#262626] disabled:opacity-40 transition shadow-sm"
                 >
                   POST /notes
                 </button>
@@ -715,28 +715,28 @@ return (
             {/* PERSISTED DATABASE DATA & DIAGNOSTIC LOG */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               {/* Persisted Records */}
-              <div className="rounded-2xl border border-stone-200 bg-white p-5 space-y-3">
-                <div className="flex items-center justify-between border-b border-stone-100 pb-2">
-                  <span className="font-bold text-xs text-stone-900 flex items-center gap-2">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 space-y-3">
+                <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-2">
+                  <span className="font-bold text-xs text-[#111111] flex items-center gap-2">
                     <Database size={14} className="text-orange-500" />
                     <span>PostgreSQL Table: 'notes' ({notesList.length} rows)</span>
                   </span>
-                  <span className="text-[10px] font-mono text-stone-500">Volume: postgres_data</span>
+                  <span className="text-[10px] font-mono text-[#6B6B6B]">Volume: postgres_data</span>
                 </div>
 
                 <div className="space-y-2 max-h-52 overflow-y-auto">
                   {notesList.length === 0 ? (
-                    <div className="p-6 text-center text-xs text-stone-400 font-mono">
+                    <div className="p-6 text-center text-xs text-neutral-400 font-mono">
                       Database is empty. (Volume was wiped or no records created).
                     </div>
                   ) : (
                     notesList.map((nt) => (
-                      <div key={nt.id} className="p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs font-mono">
-                        <div className="flex items-center justify-between text-stone-500 text-[10px] mb-1">
+                      <div key={nt.id} className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs font-mono">
+                        <div className="flex items-center justify-between text-[#6B6B6B] text-[10px] mb-1">
                           <span className="font-bold text-orange-600">ID #{nt.id}</span>
                           <span>{nt.created_at}</span>
                         </div>
-                        <div className="text-stone-800 font-sans font-medium">{nt.message}</div>
+                        <div className="text-[#111111] font-sans font-medium">{nt.message}</div>
                       </div>
                     ))
                   )}
@@ -744,8 +744,8 @@ return (
               </div>
 
               {/* Embedded DNS & HTTP Telemetry Log */}
-              <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-5 text-white space-y-2 font-mono text-xs">
-                <div className="flex items-center justify-between border-b border-stone-800 pb-2 text-stone-400 text-[11px]">
+              <div className="rounded-2xl border border-[#27272a] bg-[#111111] p-5 text-white space-y-2 font-mono text-xs">
+                <div className="flex items-center justify-between border-b border-[#111111] pb-2 text-neutral-400 text-[11px]">
                   <span className="flex items-center gap-1.5">
                     <Activity size={12} className="text-orange-400" />
                     <span>Compose Network & Storage Telemetry</span>
@@ -754,7 +754,7 @@ return (
                 </div>
                 <div className="space-y-1 pt-1">
                   {dnsLog.map((line, lIdx) => (
-                    <div key={lIdx} className="text-stone-300 flex items-start gap-2 text-[11px]">
+                    <div key={lIdx} className="text-neutral-300 flex items-start gap-2 text-[11px]">
                       <span className="text-orange-500 select-none">&gt;</span>
                       <span className={lIdx === 0 ? "text-emerald-400 font-bold" : ""}>{line}</span>
                     </div>
@@ -769,16 +769,16 @@ return (
         {/* TAB 4: LAB 3 - SECURITY & SRE FAILURE GAMEDAY                       */}
         {/* =================================================================== */}
         {activeTab === "security-gameday" && (
-          <div className="rounded-3xl border border-stone-200/80 bg-white p-6 sm:p-10 shadow-sm mb-16 space-y-8">
+          <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-10 shadow-sm mb-16 space-y-8">
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 rounded-lg bg-orange-500/10 border border-orange-500/20 px-3 py-1 text-xs font-bold text-orange-700 mb-2">
                 <ShieldCheck size={14} />
                 <span>Lab 3: Production Container Security & Failure Triage</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-stone-900">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111]">
                 Container Security & SRE Incident GameDay
               </h2>
-              <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
+              <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                 Containers do not magically create an automatic security boundary. Analyze 5 real-world production
                 container failures: secret exposure in image layers, read-only root crashes, loopback listener traps,
                 PID 1 signal hangs, and PostgreSQL volume target migrations.
@@ -796,12 +796,12 @@ return (
                     onClick={() => setSelectedIncidentIndex(sIdx)}
                     className={`p-3.5 rounded-2xl border text-left transition-all ${
                       isSelected
-                        ? "bg-[#18181b] text-white border-stone-800 shadow-md"
-                        : "bg-stone-50 border-stone-200 text-stone-800 hover:bg-stone-100"
+                        ? "bg-[#111111] text-white border-[#111111] shadow-md"
+                        : "bg-[#FAFAFA] border-[#E5E5E5] text-[#111111] hover:bg-[#F4F4F5]"
                     }`}
                   >
                     <div className="flex items-center justify-between text-xs font-mono mb-1">
-                      <span className={isSelected ? "text-orange-400 font-bold" : "text-stone-500 font-bold"}>
+                      <span className={isSelected ? "text-orange-400 font-bold" : "text-[#6B6B6B] font-bold"}>
                         Case #{sIdx + 1}
                       </span>
                       {isAnswered && (
@@ -822,32 +822,32 @@ return (
               const answer = incidentAnswers[currentInc.id];
 
               return (
-                <div className="rounded-2xl border border-stone-200 bg-stone-50/50 p-6 sm:p-8 space-y-6">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 p-6 sm:p-8 space-y-6">
                   {/* Incident Header */}
-                  <div className="pb-4 border-b border-stone-200 space-y-1">
+                  <div className="pb-4 border-b border-[#E5E5E5] space-y-1">
                     <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
                       Failure Investigation
                     </span>
-                    <h3 className="text-xl font-bold text-stone-900">{currentInc.title}</h3>
-                    <p className="text-xs sm:text-sm text-stone-600 pt-1">
-                      <strong className="text-stone-800">Observed Symptom: </strong>
+                    <h3 className="text-xl font-bold text-[#111111]">{currentInc.title}</h3>
+                    <p className="text-xs sm:text-sm text-[#555555] pt-1">
+                      <strong className="text-[#111111]">Observed Symptom: </strong>
                       {currentInc.symptom}
                     </p>
                   </div>
 
                   {/* Code Snippet Inspection */}
                   <div>
-                    <span className="text-xs font-mono font-bold uppercase text-stone-500 block mb-2">
+                    <span className="text-xs font-mono font-bold uppercase text-[#6B6B6B] block mb-2">
                       Code / Log Inspection:
                     </span>
-                    <pre className="p-4 rounded-xl bg-[#18181b] text-xs font-mono overflow-x-auto text-stone-200 border border-stone-800 leading-relaxed">
+                    <pre className="p-4 rounded-xl bg-[#111111] text-xs font-mono overflow-x-auto text-neutral-200 border border-[#111111] leading-relaxed">
                       <code>{currentInc.codeSnippet}</code>
                     </pre>
                   </div>
 
                   {/* Question & Options */}
                   <div className="space-y-4 pt-2">
-                    <span className="text-sm font-bold text-stone-900 block">{currentInc.question}</span>
+                    <span className="text-sm font-bold text-[#111111] block">{currentInc.question}</span>
 
                     <div className="space-y-2.5">
                       {currentInc.options.map((opt) => {
@@ -861,7 +861,7 @@ return (
                                 ? opt.correct
                                   ? "bg-emerald-50 border-emerald-300 text-emerald-900 shadow-sm"
                                   : "bg-rose-50 border-rose-300 text-rose-900 shadow-sm"
-                                : "bg-white border-stone-200 text-stone-800 hover:bg-stone-100"
+                                : "bg-white border-[#E5E5E5] text-[#111111] hover:bg-[#F4F4F5]"
                             }`}
                           >
                             <div className="flex items-start gap-3">
@@ -871,7 +871,7 @@ return (
                                     ? opt.correct
                                       ? "bg-emerald-600 text-white border-emerald-600"
                                       : "bg-rose-600 text-white border-rose-600"
-                                    : "border-stone-300 text-stone-500 bg-stone-50"
+                                    : "border-[#D4D4D8] text-[#6B6B6B] bg-[#FAFAFA]"
                                 }`}
                               >
                                 {opt.id.slice(-1).toUpperCase()}
@@ -909,16 +909,16 @@ return (
         {/* TAB 5: MASTERY ASSESSMENT (14 QUESTIONS)                            */}
         {/* =================================================================== */}
         {activeTab === "mastery" && (
-          <div className="rounded-3xl border border-stone-200/80 bg-white p-6 sm:p-10 shadow-sm mb-16 space-y-8">
+          <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-10 shadow-sm mb-16 space-y-8">
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 rounded-lg bg-orange-500/10 border border-orange-500/20 px-3 py-1 text-xs font-bold text-orange-700 mb-2">
                 <CheckCircle2 size={14} />
                 <span>Final Mastery Assessment</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-stone-900">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111]">
                 14-Question Comprehensive Docker Systems Assessment
               </h2>
-              <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
+              <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                 Before advancing to CI/CD pipelines and Kubernetes cluster orchestration, prove complete mastery over
                 container isolation, multi-stage optimization, storage persistence, and production security controls.
               </p>
@@ -930,11 +930,11 @@ return (
                 return (
                   <div
                     key={idx}
-                    className="rounded-2xl border border-stone-200 bg-stone-50/40 overflow-hidden transition"
+                    className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/40 overflow-hidden transition"
                   >
                     <button
                       onClick={() => setOpenMasteryIndex(isOpen ? null : idx)}
-                      className="w-full text-left p-4 sm:p-5 flex items-center justify-between text-xs sm:text-sm font-bold text-stone-800 hover:text-orange-600"
+                      className="w-full text-left p-4 sm:p-5 flex items-center justify-between text-xs sm:text-sm font-bold text-[#111111] hover:text-orange-600"
                     >
                       <span className="flex items-center gap-3">
                         <span className="font-mono text-xs text-orange-600 font-bold">Q{idx + 1}.</span>
@@ -943,9 +943,9 @@ return (
                       {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                     </button>
                     <AccordionPanel isOpen={Boolean(isOpen)}>
-                      <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-stone-600 leading-relaxed border-t border-stone-200/60 bg-white space-y-3">
+                      <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#555555] leading-relaxed border-t border-[#E5E5E5]/60 bg-white space-y-3">
                         <div className="space-y-1.5 pt-2">
-                          <span className="font-mono text-[10px] font-bold uppercase text-stone-400 block">
+                          <span className="font-mono text-[10px] font-bold uppercase text-neutral-400 block">
                             Key Options & Evaluation:
                           </span>
                           {mq.options.map((opt, oIdx) => (
@@ -954,7 +954,7 @@ return (
                               className={`p-2.5 rounded-lg text-xs font-mono flex items-start gap-2 ${
                                 oIdx === mq.correctIndex
                                   ? "bg-emerald-50 text-emerald-900 border border-emerald-200 font-semibold"
-                                  : "text-stone-500"
+                                  : "text-[#6B6B6B]"
                               }`}
                             >
                               <span>{oIdx === mq.correctIndex ? "✓" : "•"}</span>
@@ -963,11 +963,11 @@ return (
                           ))}
                         </div>
 
-                        <div className="pt-2 border-t border-stone-100">
+                        <div className="pt-2 border-t border-[#E5E5E5]">
                           <span className="font-mono text-[10px] font-bold uppercase text-orange-600 block mb-1">
                             Authoritative Systems Engineering Answer:
                           </span>
-                          <p className="text-stone-700 font-sans">{mq.a}</p>
+                          <p className="text-[#555555] font-sans">{mq.a}</p>
                         </div>
                       </div>
                     </AccordionPanel>
@@ -979,7 +979,7 @@ return (
         )}
 
         {/* BOTTOM CURRICULUM FOOTER */}
-        <div className="rounded-3xl border border-[#27272a] bg-[#18181b] p-8 md:p-12 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 mb-16">
+        <div className="rounded-xl border border-[#27272a] bg-[#111111] p-8 md:p-12 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 mb-16">
           <div>
             <span className="font-mono text-xs font-bold text-orange-400 uppercase tracking-wider">
               DevOps & SRE Track • Module 3 Complete
@@ -987,7 +987,7 @@ return (
             <h3 className="text-2xl font-black text-white mt-1">
               Docker & Container Systems Completed
             </h3>
-            <p className="text-xs md:text-sm text-stone-300 mt-2 max-w-2xl leading-relaxed">
+            <p className="text-xs md:text-sm text-neutral-300 mt-2 max-w-2xl leading-relaxed">
               You understand Linux namespaces & cgroups, multi-stage layer caching, persistent volumes, bridge network
               segmentation, non-root security hardening, and Compose multi-service synchronization.
             </p>
@@ -995,13 +995,13 @@ return (
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <button
               onClick={() => navigate("/learning/devops/git")}
-              className="rounded-xl border border-stone-700 bg-stone-800 px-4 py-2.5 text-xs font-bold text-stone-200 hover:bg-stone-700 transition"
+              className="rounded-xl border border-[#3F3F46] bg-[#262626] px-4 py-2.5 text-xs font-bold text-neutral-200 hover:bg-[#3F3F46] transition"
             >
               ← Module 2: Git
             </button>
             <button
               onClick={() => navigate("/learning")}
-              className="rounded-xl border border-stone-700 bg-stone-800 px-4 py-2.5 text-xs font-bold text-stone-200 hover:bg-stone-700 transition"
+              className="rounded-xl border border-[#3F3F46] bg-[#262626] px-4 py-2.5 text-xs font-bold text-neutral-200 hover:bg-[#3F3F46] transition"
             >
               Dashboard
             </button>

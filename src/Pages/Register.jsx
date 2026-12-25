@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import Logo from "../Componets/Logo";
+import SiteHeader from "../Componets/SiteHeader";
+import SiteFooter from "../Componets/SiteFooter";
 import { resolvePostAuthDestination, saveAuthReturnTarget } from "../utils/authRedirect";
 import { ArrowLeft, Lock, Mail, User, AlertCircle, ArrowRight, Sparkles, CheckCircle2 } from "lucide-react";
 
@@ -77,48 +78,28 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#1c1917] flex flex-col justify-between antialiased font-sans selection:bg-[#f97316] selection:text-white">
-      {/* Ambient background glow */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute -top-32 left-1/4 w-[500px] h-[500px] bg-orange-400/[0.04] rounded-full blur-[140px]" />
-        <div className="absolute top-1/3 -right-20 w-[450px] h-[450px] bg-amber-400/[0.03] rounded-full blur-[150px]" />
-      </div>
-
-      {/* Top Bar */}
-      <header className="relative z-10 flex items-center justify-between px-4 sm:px-8 py-4 border-b border-[#e7e3da] bg-[#f6f4ee]/80 backdrop-blur-xl">
-        <div className="flex items-center gap-3">
-          <Link to="/" className="cursor-pointer" title="PrepSpaces Home">
-            <Logo size="sm" />
-          </Link>
-        </div>
-        <Link
-          to="/learning"
-          className="flex items-center gap-1.5 text-xs font-semibold text-stone-600 hover:text-[#f97316] transition"
-        >
-          <span>Browse Courses as Guest</span>
-          <ArrowRight size={14} />
-        </Link>
-      </header>
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col justify-between antialiased font-sans selection:bg-[#FF6B2C]/20 selection:text-[#111111]">
+      <SiteHeader ctaId="register_header_try_q1" />
 
       {/* Main Card */}
-      <main className="relative z-10 flex-1 flex items-center justify-center p-4 sm:p-6 my-auto">
-        <div className="w-full max-w-md">
+      <main className="flex-1 flex items-center justify-center px-4 py-6 sm:py-8">
+        <div className="w-full max-w-[420px] space-y-3.5 ps-page-enter">
           {/* Card Surface */}
-          <div className="rounded-3xl border border-[#e7e3da] bg-white/95 backdrop-blur-2xl p-6 sm:p-8 shadow-[0_8px_32px_rgba(0,0,0,0.04)]">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-7 shadow-[0_1px_2px_rgba(17,17,17,0.03),0_12px_32px_-16px_rgba(17,17,17,0.08)]">
             {/* Header */}
             <div className="text-center mb-6">
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#18181b] tracking-tight">
-                Create Student Account
+              <h1 className="text-[26px] sm:text-[28px] font-bold text-[#111111] tracking-[-0.025em]">
+                Create your account
               </h1>
-              <p className="text-xs sm:text-sm text-stone-500 mt-1.5 leading-relaxed">
-                Join PrepSpaces to save your progress, solve interactive systems labs, and track your interview readiness.
+              <p className="text-[14px] text-[#555555] mt-1.5 leading-[1.55]">
+                Save your progress across courses, practice mock interviews, and track your readiness.
               </p>
             </div>
 
             {/* Error Message */}
             {error && (
-              <div className="mb-5 flex items-start gap-2.5 rounded-2xl bg-red-50 border border-red-200 p-3.5 text-xs text-red-700">
-                <AlertCircle size={16} className="text-red-500 shrink-0 mt-0.5" />
+              <div className="mb-5 flex items-start gap-2.5 rounded-lg bg-red-50 border border-red-200 p-3 text-[13px] text-red-800">
+                <AlertCircle size={15} className="text-red-600 shrink-0 mt-0.5" aria-hidden="true" />
                 <span className="leading-relaxed">{error}</span>
               </div>
             )}
@@ -133,9 +114,9 @@ export default function Register() {
                 <button
                   type="button"
                   disabled
-                  className="w-full flex items-center justify-center gap-2.5 rounded-full border border-stone-300 bg-white py-2.5 px-4 text-xs font-semibold text-stone-500 shadow-xs opacity-70"
+                  className="w-full flex items-center justify-center gap-2.5 rounded-lg border border-[#D4D4D8] bg-[#FAFAFA] py-2.5 px-4 text-[14px] font-medium text-[#6B6B6B]"
                 >
-                  <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 24">
+                  <svg className="w-4 h-4 animate-spin text-[#555555]" viewBox="0 0 24 24" aria-hidden="true">
                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
                   </svg>
@@ -143,13 +124,13 @@ export default function Register() {
                 </button>
               )}
 
-              <p className="text-[10px] text-center text-stone-400">
+              <p className="text-[12px] text-center text-[#6B6B6B] leading-relaxed">
                 By registering, you agree to our{" "}
-                <Link to="/terms-of-service" className="underline hover:text-stone-700">
+                <Link to="/terms-of-service" className="underline hover:text-[#111111] transition-colors">
                   Terms of Service
                 </Link>{" "}
                 and{" "}
-                <Link to="/privacy-policy" className="underline hover:text-stone-700">
+                <Link to="/privacy-policy" className="underline hover:text-[#111111] transition-colors">
                   Privacy Policy
                 </Link>.
               </p>
@@ -158,77 +139,80 @@ export default function Register() {
             {/* Divider */}
             <div className="relative my-6 text-center">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-stone-200" />
+                <div className="w-full border-t border-[#E5E5E5]" />
               </div>
-              <span className="relative bg-white px-3 text-[11px] font-semibold text-stone-400 uppercase tracking-wider">
-                or register with email
+              <span className="relative bg-white px-3 text-[12px] font-medium text-[#6B6B6B] uppercase tracking-[0.06em]">
+                or with email
               </span>
             </div>
 
             {/* Registration Form */}
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
-                  Full Name
+                <label htmlFor="register-name" className="block text-[13px] font-semibold text-[#111111] mb-1.5">
+                  Full name
                 </label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400">
-                    <User size={16} />
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#6B6B6B]">
+                    <User size={16} aria-hidden="true" />
                   </div>
                   <input
+                    id="register-name"
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Alex Rivera"
-                    className="w-full rounded-2xl border border-stone-200 bg-stone-50/50 pl-10 pr-4 py-2.5 text-xs text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#f97316] focus:ring-2 focus:ring-orange-500/20 outline-none transition"
+                    className="ps-input w-full pl-10 pr-4 bg-[#FAFAFA] focus:bg-white placeholder:text-[#6B6B6B] transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
-                  Email Address
+                <label htmlFor="register-email" className="block text-[13px] font-semibold text-[#111111] mb-1.5">
+                  Email address
                 </label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400">
-                    <Mail size={16} />
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#6B6B6B]">
+                    <Mail size={16} aria-hidden="true" />
                   </div>
                   <input
+                    id="register-email"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
                     placeholder="student@university.edu"
-                    className="w-full rounded-2xl border border-stone-200 bg-stone-50/50 pl-10 pr-4 py-2.5 text-xs text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#f97316] focus:ring-2 focus:ring-orange-500/20 outline-none transition"
+                    className="ps-input w-full pl-10 pr-4 bg-[#FAFAFA] focus:bg-white placeholder:text-[#6B6B6B] transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
+                <label htmlFor="register-password" className="block text-[13px] font-semibold text-[#111111] mb-1.5">
                   Password (min 8 characters)
                 </label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400">
-                    <Lock size={16} />
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#6B6B6B]">
+                    <Lock size={16} aria-hidden="true" />
                   </div>
                   <input
+                    id="register-password"
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
-                    placeholder="••••••••"
-                    className="w-full rounded-2xl border border-stone-200 bg-stone-50/50 pl-10 pr-4 py-2.5 text-xs text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#f97316] focus:ring-2 focus:ring-orange-500/20 outline-none transition"
+                    placeholder="Create a password"
+                    className="ps-input w-full pl-10 pr-4 bg-[#FAFAFA] focus:bg-white placeholder:text-[#6B6B6B] transition-colors"
                   />
                 </div>
               </div>
 
-              <label className="flex items-start gap-2.5 text-[11px] text-stone-600 leading-relaxed cursor-pointer pt-1">
+              <label className="flex items-start gap-2.5 text-[12px] text-[#555555] leading-relaxed cursor-pointer pt-1">
                 <input
                   type="checkbox"
                   checked={emailConsent}
                   onChange={(e) => setEmailConsent(e.target.checked)}
-                  className="mt-0.5 rounded border-stone-300 text-[#f97316] focus:ring-[#f97316]"
+                  className="mt-0.5 rounded border-[#D4D4D8] accent-[#111111]"
                 />
                 <span>
                   Send me a welcome email with a direct link to Question 1 and a single 2-day practice reminder (optional).
@@ -238,57 +222,42 @@ export default function Register() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full mt-2 rounded-2xl bg-[#f97316] hover:bg-[#ea580c] text-white font-bold py-3 text-xs tracking-wide shadow-[0_4px_16px_rgba(249,115,22,0.3)] transition active:scale-95 disabled:opacity-50 cursor-pointer"
+                className="ps-btn ps-btn-primary w-full mt-2 disabled:opacity-50"
               >
                 {submitting ? "Creating Account..." : "Create Account"}
               </button>
             </form>
 
             {/* Bottom Links */}
-            <div className="mt-6 pt-5 border-t border-stone-100 text-center">
-              <p className="text-xs text-stone-500">
+            <div className="mt-6 pt-5 border-t border-[#E5E5E5] text-center">
+              <p className="text-[14px] text-[#555555]">
                 Already have an account?{" "}
                 <Link
                   to="/login"
                   replace
                   state={location.state}
-                  className="font-bold text-[#ea580c] hover:underline"
+                  className="font-semibold text-[#C2410C] hover:text-[#9A3412] hover:underline transition-colors"
                 >
-                  Sign In
+                  Sign in
                 </Link>
               </p>
             </div>
           </div>
 
           {/* Landing Page Link */}
-          <div className="mt-4 text-center">
+          <div className="text-center">
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 text-xs text-stone-500 hover:text-stone-800 transition"
+              className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#555555] hover:text-[#111111] transition-colors"
             >
-              <ArrowLeft size={13} />
-              <span>Back to Landing Page</span>
+              <ArrowLeft size={14} aria-hidden="true" />
+              <span>Back to home</span>
             </Link>
           </div>
         </div>
       </main>
 
-      {/* Footer */}
-      <footer className="relative z-10 py-4 px-4 text-center text-[11px] text-stone-500 border-t border-[#e7e3da] bg-[#f6f4ee]/70 flex flex-wrap items-center justify-center gap-3">
-        <span>© {new Date().getFullYear()} PrepSpaces</span>
-        <span>•</span>
-        <Link to="/privacy-policy" className="hover:text-[#ea580c] transition">
-          Privacy Policy
-        </Link>
-        <span>•</span>
-        <Link to="/terms-of-service" className="hover:text-[#ea580c] transition">
-          Terms of Service
-        </Link>
-        <span>•</span>
-        <a href="mailto:support@prepspaces.com" className="hover:text-[#ea580c] transition">
-          Contact Us
-        </a>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

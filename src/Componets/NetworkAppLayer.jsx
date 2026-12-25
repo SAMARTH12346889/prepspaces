@@ -378,14 +378,14 @@ Verify return code: 0 (ok)
     return <ModuleErrorState track="networks" currentModuleId="applayer" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col font-sans selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-orange-500 selection:text-white">
       {/* Top Module Navigation Bar */}
       <ModuleNav track="networks" currentModuleId="applayer" />
 
       {/* Main Course Content Container */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1 w-full">
         {/* Module Header Card */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm mb-8 relative overflow-hidden">
+        <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm mb-8 relative overflow-hidden">
           <div className="absolute -top-12 -right-12 w-64 h-64 bg-orange-500/5 rounded-full blur-3xl pointer-events-none" />
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-3 max-w-3xl">
@@ -393,36 +393,36 @@ return (
                 <Layers size={14} className="text-orange-600" />
                 <span>HTTP Semantics, TLS 1.3 Cryptography, Proxies &amp; WebSockets</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-stone-900 tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
                 Application-Layer Protocols &amp; Web Infrastructure Engineering
               </h2>
-              <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#555555] leading-relaxed">
                 The application layer is where network communication becomes meaningful software logic. Transport sockets deliver bytes; application protocols define semantics, security boundaries, and user experience. Master HTTP methods, status codes, conditional caching (ETags), TLS 1.3 handshakes, X.509 PKI certificate chains, SSH/SFTP vs FTP, reverse proxy routing (502 vs 504), REST APIs, CORS boundaries, and full-duplex WebSockets.
               </p>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 shrink-0">
-              <div className="p-3 rounded-2xl bg-[#fbfaf7] border border-[#e7e3da] text-center">
-                <div className="text-xl font-black text-stone-900">RFC 9110</div>
-                <div className="text-[11px] font-medium text-stone-500 uppercase tracking-wide">HTTP Semantics</div>
+              <div className="p-3 rounded-2xl bg-[#fbfaf7] border border-[#E5E5E5] text-center">
+                <div className="text-xl font-black text-[#111111]">RFC 9110</div>
+                <div className="text-[11px] font-medium text-[#6B6B6B] uppercase tracking-wide">HTTP Semantics</div>
               </div>
-              <div className="p-3 rounded-2xl bg-[#fbfaf7] border border-[#e7e3da] text-center">
+              <div className="p-3 rounded-2xl bg-[#fbfaf7] border border-[#E5E5E5] text-center">
                 <div className="text-xl font-black text-orange-600">1 RTT</div>
-                <div className="text-[11px] font-medium text-stone-500 uppercase tracking-wide">TLS 1.3 Handshake</div>
+                <div className="text-[11px] font-medium text-[#6B6B6B] uppercase tracking-wide">TLS 1.3 Handshake</div>
               </div>
-              <div className="p-3 rounded-2xl bg-[#fbfaf7] border border-[#e7e3da] text-center">
-                <div className="text-xl font-black text-stone-900">Layer 7</div>
-                <div className="text-[11px] font-medium text-stone-500 uppercase tracking-wide">Reverse Proxy</div>
+              <div className="p-3 rounded-2xl bg-[#fbfaf7] border border-[#E5E5E5] text-center">
+                <div className="text-xl font-black text-[#111111]">Layer 7</div>
+                <div className="text-[11px] font-medium text-[#6B6B6B] uppercase tracking-wide">Reverse Proxy</div>
               </div>
-              <div className="p-3 rounded-2xl bg-[#fbfaf7] border border-[#e7e3da] text-center">
+              <div className="p-3 rounded-2xl bg-[#fbfaf7] border border-[#E5E5E5] text-center">
                 <div className="text-xl font-black text-emerald-600">Full Duplex</div>
-                <div className="text-[11px] font-medium text-stone-500 uppercase tracking-wide">WebSockets</div>
+                <div className="text-[11px] font-medium text-[#6B6B6B] uppercase tracking-wide">WebSockets</div>
               </div>
             </div>
           </div>
 
           {/* Module Navigation Tabs */}
-          <div className="mt-8 pt-6 border-t border-[#e7e3da] flex flex-wrap items-center gap-2">
+          <div className="mt-8 pt-6 border-t border-[#E5E5E5] flex flex-wrap items-center gap-2">
             {[
               { id: "theory", label: "Core Theory (12.1 - 12.12)", icon: BookOpen },
               { id: "http-sim", label: "HTTP Request & Caching Sandbox", icon: Sliders },
@@ -443,7 +443,7 @@ return (
                   className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                     isActive
                       ? "bg-orange-600 text-white shadow-sm"
-                      : "bg-[#fbfaf7] text-stone-600 hover:bg-stone-200/70 border border-[#e7e3da]"
+                      : "bg-[#fbfaf7] text-[#555555] hover:bg-[#E5E5E5]/70 border border-[#E5E5E5]"
                   }`}
                 >
                   <Icon size={14} />
@@ -461,8 +461,8 @@ return (
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
             {/* Table of Contents Sticky Sidebar */}
             <div className="lg:col-span-1">
-              <div className="bg-white rounded-2xl p-4 border border-[#e7e3da] relative lg:sticky lg:top-20 shadow-sm">
-                <div className="flex items-center gap-2 pb-3 mb-3 border-b border-[#e7e3da] text-xs font-bold uppercase tracking-wider text-stone-500">
+              <div className="bg-white rounded-2xl p-4 border border-[#E5E5E5] relative lg:sticky lg:top-20 shadow-sm">
+                <div className="flex items-center gap-2 pb-3 mb-3 border-b border-[#E5E5E5] text-xs font-bold uppercase tracking-wider text-[#6B6B6B]">
                   <Layers size={14} />
                   <span>Module 12 Sections</span>
                 </div>
@@ -491,7 +491,7 @@ return (
                       className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium transition cursor-pointer flex items-center justify-between ${
                         activeSection === sec.id
                           ? "bg-orange-50 text-orange-700 font-bold border-l-4 border-orange-600"
-                          : "text-stone-600 hover:bg-stone-50"
+                          : "text-[#555555] hover:bg-[#FAFAFA]"
                       }`}
                     >
                       <span className="truncate">{sec.title}</span>
@@ -505,21 +505,21 @@ return (
             {/* Theory Content Body */}
             <div className="lg:col-span-3 space-y-10">
               {/* SECTION 12.1 */}
-              <section id="section-12.1" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-12.1" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 12.1</span>
                   <span>·</span>
                   <span>Architectural Context</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   The Application Layer in Context
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   The application layer (Layer 7 of the OSI model, or Layer 4 of the TCP/IP model) is where network communication interfaces directly with software programs and end users. While lower layers handle routing across IP networks and reliable byte-stream delivery, application protocols define what the transmitted bytes actually mean and how endpoints must coordinate state.
                 </p>
 
-                <div className="p-4 rounded-2xl bg-[#18181b] text-white font-mono text-xs my-6">
-                  <div className="text-stone-400 text-[10px] uppercase font-bold mb-3 pb-2 border-b border-stone-800">
+                <div className="p-4 rounded-2xl bg-[#111111] text-white font-mono text-xs my-6">
+                  <div className="text-neutral-400 text-[10px] uppercase font-bold mb-3 pb-2 border-b border-[#111111]">
                     What Actually Happens When You Open an HTTPS Website
                   </div>
                   <pre className="text-emerald-400 overflow-x-auto leading-relaxed">
@@ -540,22 +540,22 @@ return (
               </section>
 
               {/* SECTION 12.2 */}
-              <section id="section-12.2" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-12.2" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 12.2</span>
                   <span>·</span>
                   <span>RFC 9110 Specification</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   HTTP Wire Semantics &amp; Request/Response Anatomy
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   HTTP (Hypertext Transfer Protocol) is an asymmetric, stateless request-response protocol. A client transmits an HTTP request, and an origin server responds with an HTTP response:
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6 text-xs font-mono">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900 block mb-2 text-sm">Anatomy of an HTTP Request</span>
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111] block mb-2 text-sm">Anatomy of an HTTP Request</span>
                     <pre className="text-orange-600 leading-relaxed overflow-x-auto">
 {`GET /api/v1/user HTTP/1.1
 Host: prepspaces.com
@@ -564,13 +564,13 @@ Accept: application/json
 Authorization: Bearer <token>
 Connection: keep-alive`}
                     </pre>
-                    <p className="text-[11px] text-stone-500 font-sans mt-3">
+                    <p className="text-[11px] text-[#6B6B6B] font-sans mt-3">
                       Composed of: Method (<code>GET</code>), Request Target (<code>/api/v1/user</code>), Version (<code>HTTP/1.1</code>), followed by key-value headers and an optional body.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900 block mb-2 text-sm">Anatomy of an HTTP Response</span>
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111] block mb-2 text-sm">Anatomy of an HTTP Response</span>
                     <pre className="text-emerald-600 leading-relaxed overflow-x-auto">
 {`HTTP/1.1 200 OK
 Content-Type: application/json
@@ -580,7 +580,7 @@ ETag: "8f2a1b"
 
 {"status":"active","role":"engineer"}`}
                     </pre>
-                    <p className="text-[11px] text-stone-500 font-sans mt-3">
+                    <p className="text-[11px] text-[#6B6B6B] font-sans mt-3">
                       Composed of: Status Line (<code>HTTP/1.1 200 OK</code>), Response Headers (Content-Type, Cache-Control, ETag), a blank delimiter line (<code>\r\n</code>), and the payload body.
                     </p>
                   </div>
@@ -588,64 +588,64 @@ ETag: "8f2a1b"
               </section>
 
               {/* SECTION 12.3 */}
-              <section id="section-12.3" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-12.3" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 12.3</span>
                   <span>·</span>
                   <span>Method Contracts</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   Safe vs. Idempotent Methods &amp; The Semantic Contract
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   Every HTTP method is governed by formal semantic properties defined in RFC 9110:
                 </p>
 
                 <div className="overflow-x-auto my-4">
-                  <table className="w-full text-xs text-left border border-stone-200 rounded-xl font-mono">
+                  <table className="w-full text-xs text-left border border-[#E5E5E5] rounded-xl font-mono">
                     <thead>
-                      <tr className="bg-stone-100 text-stone-800 font-bold uppercase tracking-wider border-b border-stone-200">
-                        <th className="p-3 border-r border-stone-200">Method</th>
-                        <th className="p-3 border-r border-stone-200">Safe? (Read-Only)</th>
-                        <th className="p-3 border-r border-stone-200">Idempotent? (Repeated Safely)</th>
+                      <tr className="bg-[#F4F4F5] text-[#111111] font-bold uppercase tracking-wider border-b border-[#E5E5E5]">
+                        <th className="p-3 border-r border-[#E5E5E5]">Method</th>
+                        <th className="p-3 border-r border-[#E5E5E5]">Safe? (Read-Only)</th>
+                        <th className="p-3 border-r border-[#E5E5E5]">Idempotent? (Repeated Safely)</th>
                         <th className="p-3">Primary Architectural Semantics</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200 text-stone-700">
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                       <tr>
-                        <td className="p-3 font-bold text-stone-900 border-r border-stone-200">GET</td>
-                        <td className="p-3 text-emerald-600 font-bold border-r border-stone-200">YES</td>
-                        <td className="p-3 text-emerald-600 font-bold border-r border-stone-200">YES</td>
+                        <td className="p-3 font-bold text-[#111111] border-r border-[#E5E5E5]">GET</td>
+                        <td className="p-3 text-emerald-600 font-bold border-r border-[#E5E5E5]">YES</td>
+                        <td className="p-3 text-emerald-600 font-bold border-r border-[#E5E5E5]">YES</td>
                         <td className="p-3">Retrieve resource representation without mutating state</td>
                       </tr>
-                      <tr className="bg-stone-50/50">
-                        <td className="p-3 font-bold text-stone-900 border-r border-stone-200">HEAD</td>
-                        <td className="p-3 text-emerald-600 font-bold border-r border-stone-200">YES</td>
-                        <td className="p-3 text-emerald-600 font-bold border-r border-stone-200">YES</td>
+                      <tr className="bg-[#FAFAFA]/50">
+                        <td className="p-3 font-bold text-[#111111] border-r border-[#E5E5E5]">HEAD</td>
+                        <td className="p-3 text-emerald-600 font-bold border-r border-[#E5E5E5]">YES</td>
+                        <td className="p-3 text-emerald-600 font-bold border-r border-[#E5E5E5]">YES</td>
                         <td className="p-3">Identical to GET, but server omits message body (used for cache checks)</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-stone-900 border-r border-stone-200">PUT</td>
-                        <td className="p-3 text-red-600 font-bold border-r border-stone-200">NO</td>
-                        <td className="p-3 text-emerald-600 font-bold border-r border-stone-200">YES</td>
+                        <td className="p-3 font-bold text-[#111111] border-r border-[#E5E5E5]">PUT</td>
+                        <td className="p-3 text-red-600 font-bold border-r border-[#E5E5E5]">NO</td>
+                        <td className="p-3 text-emerald-600 font-bold border-r border-[#E5E5E5]">YES</td>
                         <td className="p-3">Completely replace or create resource at a known URI</td>
                       </tr>
-                      <tr className="bg-stone-50/50">
-                        <td className="p-3 font-bold text-stone-900 border-r border-stone-200">DELETE</td>
-                        <td className="p-3 text-red-600 font-bold border-r border-stone-200">NO</td>
-                        <td className="p-3 text-emerald-600 font-bold border-r border-stone-200">YES</td>
+                      <tr className="bg-[#FAFAFA]/50">
+                        <td className="p-3 font-bold text-[#111111] border-r border-[#E5E5E5]">DELETE</td>
+                        <td className="p-3 text-red-600 font-bold border-r border-[#E5E5E5]">NO</td>
+                        <td className="p-3 text-emerald-600 font-bold border-r border-[#E5E5E5]">YES</td>
                         <td className="p-3">Remove resource identified by URI (deleting twice leaves it deleted)</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-stone-900 border-r border-stone-200">POST</td>
-                        <td className="p-3 text-red-600 font-bold border-r border-stone-200">NO</td>
-                        <td className="p-3 text-red-600 font-bold border-r border-stone-200">NO</td>
+                        <td className="p-3 font-bold text-[#111111] border-r border-[#E5E5E5]">POST</td>
+                        <td className="p-3 text-red-600 font-bold border-r border-[#E5E5E5]">NO</td>
+                        <td className="p-3 text-red-600 font-bold border-r border-[#E5E5E5]">NO</td>
                         <td className="p-3">Submit data for processing; repeated calls create duplicate side-effects!</td>
                       </tr>
-                      <tr className="bg-stone-50/50">
-                        <td className="p-3 font-bold text-stone-900 border-r border-stone-200">PATCH</td>
-                        <td className="p-3 text-red-600 font-bold border-r border-stone-200">NO</td>
-                        <td className="p-3 text-stone-500 border-r border-stone-200">Varies</td>
+                      <tr className="bg-[#FAFAFA]/50">
+                        <td className="p-3 font-bold text-[#111111] border-r border-[#E5E5E5]">PATCH</td>
+                        <td className="p-3 text-red-600 font-bold border-r border-[#E5E5E5]">NO</td>
+                        <td className="p-3 text-[#6B6B6B] border-r border-[#E5E5E5]">Varies</td>
                         <td className="p-3">Apply partial delta modifications to a resource</td>
                       </tr>
                     </tbody>
@@ -661,41 +661,41 @@ ETag: "8f2a1b"
               </section>
 
               {/* SECTION 12.4 */}
-              <section id="section-12.4" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-12.4" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 12.4</span>
                   <span>·</span>
                   <span>Status Taxonomy</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   HTTP Status Code Taxonomy &amp; Nuanced Distinctions
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   HTTP status codes are categorized into five standard classes:
                 </p>
 
                 <div className="space-y-3 text-xs font-mono">
-                  <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900">2xx Success:</span>
-                    <span className="text-stone-600 ml-2">
+                  <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111]">2xx Success:</span>
+                    <span className="text-[#555555] ml-2">
                       <code>200 OK</code> (Standard success) &bull; <code>201 Created</code> (Resource generated, returns Location header) &bull; <code>204 No Content</code> (Action done, no payload returned).
                     </span>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900">3xx Redirection:</span>
-                    <span className="text-stone-600 ml-2">
+                  <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111]">3xx Redirection:</span>
+                    <span className="text-[#555555] ml-2">
                       <code>301 Moved Permanently</code> (Cached indefinitely by browsers) &bull; <code>302 Found</code> / <code>307 Temporary Redirect</code> (Preserves method) &bull; <code>304 Not Modified</code> (Cache validation hit).
                     </span>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900">4xx Client Errors:</span>
-                    <span className="text-stone-600 ml-2">
+                  <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111]">4xx Client Errors:</span>
+                    <span className="text-[#555555] ml-2">
                       <code>400 Bad Request</code> (Malformed syntax) &bull; <code>401 Unauthorized</code> (Missing or invalid authentication credentials) &bull; <code>403 Forbidden</code> (Authenticated identity lacks permission to access resource) &bull; <code>404 Not Found</code> &bull; <code>429 Too Many Requests</code>.
                     </span>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900">5xx Server Errors:</span>
-                    <span className="text-stone-600 ml-2">
+                  <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111]">5xx Server Errors:</span>
+                    <span className="text-[#555555] ml-2">
                       <code>500 Internal Server Error</code> (Unhandled backend exception) &bull; <code>502 Bad Gateway</code> (Upstream service crashed or refused connection) &bull; <code>503 Service Unavailable</code> (Temporary maintenance or overload) &bull; <code>504 Gateway Timeout</code> (Upstream did not respond before timeout).
                     </span>
                   </div>
@@ -703,43 +703,43 @@ ETag: "8f2a1b"
               </section>
 
               {/* SECTION 12.5 */}
-              <section id="section-12.5" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-12.5" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 12.5</span>
                   <span>·</span>
                   <span>Session Security</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   Cookies, Session Integrity &amp; Browser Security Headers
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   Because HTTP is stateless, web applications maintain user login state using cookies via the <code>Set-Cookie</code> header. Production session cookies require three essential protective attributes:
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-4 text-xs">
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900 block mb-1">1. Secure</span>
-                    <p className="text-stone-600 leading-relaxed">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111] block mb-1">1. Secure</span>
+                    <p className="text-[#555555] leading-relaxed">
                       Instructs the browser to only transmit the cookie over encrypted HTTPS connections. Prevents credential leaks over cleartext Wi-Fi.
                     </p>
                   </div>
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900 block mb-1">2. HttpOnly</span>
-                    <p className="text-stone-600 leading-relaxed">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111] block mb-1">2. HttpOnly</span>
+                    <p className="text-[#555555] leading-relaxed">
                       Blocks client-side JavaScript from accessing <code>document.cookie</code>. Mitigates session hijacking if an XSS vulnerability exists.
                     </p>
                   </div>
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900 block mb-1">3. SameSite=Lax / Strict</span>
-                    <p className="text-stone-600 leading-relaxed">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111] block mb-1">3. SameSite=Lax / Strict</span>
+                    <p className="text-[#555555] leading-relaxed">
                       Restricts cookies from being attached to cross-site requests initiated by third-party origins, preventing Cross-Site Request Forgery (CSRF).
                     </p>
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-900 text-white font-mono text-xs my-4">
-                  <div className="text-stone-400 font-bold mb-2">Essential Security Headers:</div>
-                  <ul className="space-y-1 text-stone-300">
+                <div className="p-4 rounded-2xl bg-[#111111] text-white font-mono text-xs my-4">
+                  <div className="text-neutral-400 font-bold mb-2">Essential Security Headers:</div>
+                  <ul className="space-y-1 text-neutral-300">
                     <li><code>Strict-Transport-Security: max-age=31536000; includeSubDomains; preload</code> (Forces HTTPS for 1 year)</li>
                     <li><code>Content-Security-Policy: default-src 'self'; script-src 'self'</code> (Blocks unauthorized inline scripts)</li>
                     <li><code>X-Content-Type-Options: nosniff</code> (Stops MIME-type confusion attacks)</li>
@@ -748,23 +748,23 @@ ETag: "8f2a1b"
               </section>
 
               {/* SECTION 12.6 */}
-              <section id="section-12.6" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-12.6" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 12.6</span>
                   <span>·</span>
                   <span>Caching Architecture</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   HTTP Caching Engine &amp; Conditional ETag Validation (RFC 9111)
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   HTTP caching dramatically decreases page latency and server load:
                 </p>
 
                 <div className="space-y-3 text-xs">
-                  <div className="p-4 rounded-xl bg-[#fbfaf7] border border-[#e7e3da]">
-                    <span className="font-bold text-stone-900 block mb-1">Cache-Control Directives:</span>
-                    <ul className="list-disc pl-5 space-y-1 text-stone-600 font-mono">
+                  <div className="p-4 rounded-xl bg-[#fbfaf7] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111] block mb-1">Cache-Control Directives:</span>
+                    <ul className="list-disc pl-5 space-y-1 text-[#555555] font-mono">
                       <li><code>max-age=300</code>: Response is fresh for 300 seconds; browser reuses without asking origin.</li>
                       <li><code>no-cache</code>: Browser may store the response, but MUST revalidate with origin before every reuse!</li>
                       <li><code>no-store</code>: Do NOT write response to disk or memory; strictly for sensitive banking data.</li>
@@ -772,16 +772,16 @@ ETag: "8f2a1b"
                     </ul>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-[#fbfaf7] border border-[#e7e3da]">
-                    <span className="font-bold text-stone-900 block mb-1">Conditional Revalidation with ETags:</span>
-                    <p className="text-stone-600 leading-relaxed mb-2">
+                  <div className="p-4 rounded-xl bg-[#fbfaf7] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111] block mb-1">Conditional Revalidation with ETags:</span>
+                    <p className="text-[#555555] leading-relaxed mb-2">
                       When a cached entry reaches its max-age, the browser does not re-download the entire file. It sends a conditional request:
                     </p>
-                    <pre className="text-orange-600 bg-stone-100 p-2 rounded font-mono text-[11px]">
+                    <pre className="text-orange-600 bg-[#F4F4F5] p-2 rounded font-mono text-[11px]">
 {`GET /app.js HTTP/1.1
 If-None-Match: "v2.4.1"`}
                     </pre>
-                    <p className="text-stone-600 text-[11px] mt-2">
+                    <p className="text-[#555555] text-[11px] mt-2">
                       If the file hasn't changed, the origin replies with <code>304 Not Modified</code> (0 bytes payload!), instantly refreshing the cache.
                     </p>
                   </div>
@@ -789,21 +789,21 @@ If-None-Match: "v2.4.1"`}
               </section>
 
               {/* SECTION 12.7 */}
-              <section id="section-12.7" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-12.7" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 12.7</span>
                   <span>·</span>
                   <span>Transport Layer Security</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   HTTPS &amp; The TLS 1.3 Handshake (RFC 8446)
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   HTTPS is HTTP carried over a Transport Layer Security (TLS) channel. TLS 1.3 (RFC 8446) revolutionized web cryptography by reducing handshake latency from 2 RTTs down to a single 1 RTT and mandating Forward Secrecy:
                 </p>
 
-                <div className="p-6 rounded-2xl bg-[#18181b] text-white font-mono text-xs my-4">
-                  <div className="text-stone-400 font-bold mb-3 pb-2 border-b border-stone-800">
+                <div className="p-6 rounded-2xl bg-[#111111] text-white font-mono text-xs my-4">
+                  <div className="text-neutral-400 font-bold mb-3 pb-2 border-b border-[#111111]">
                     TLS 1.3 1-RTT Handshake Sequence
                   </div>
                   <pre className="text-emerald-400 leading-relaxed overflow-x-auto">
@@ -830,22 +830,22 @@ If-None-Match: "v2.4.1"`}
               </section>
 
               {/* SECTION 12.8 */}
-              <section id="section-12.8" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-12.8" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 12.8</span>
                   <span>·</span>
                   <span>Public Key Infrastructure</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   Digital Certificates, PKI &amp; Hostname Validation
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   A TLS certificate binds an identity (the domain name in the Subject Alternative Name / SAN field) to a public cryptographic key, signed by a Certificate Authority (CA):
                 </p>
 
-                <div className="p-4 rounded-2xl bg-[#fbfaf7] border border-[#e7e3da] text-xs space-y-2">
-                  <div className="font-bold text-stone-900 text-sm">Strict Client Validation Rules:</div>
-                  <ul className="list-disc pl-5 space-y-1 text-stone-600">
+                <div className="p-4 rounded-2xl bg-[#fbfaf7] border border-[#E5E5E5] text-xs space-y-2">
+                  <div className="font-bold text-[#111111] text-sm">Strict Client Validation Rules:</div>
+                  <ul className="list-disc pl-5 space-y-1 text-[#555555]">
                     <li><strong>Trust Anchor:</strong> The chain must terminate at a root CA installed in the client operating system trust store.</li>
                     <li><strong>SAN Matching:</strong> The URL hostname must strictly match an entry in the <code>Subject Alternative Name (SAN)</code> extension (e.g. <code>prepspaces.com</code> or wildcard <code>*.prepspaces.com</code>). Legacy Common Name (CN) is deprecated.</li>
                     <li><strong>Validity Window:</strong> Current system time must fall between <code>notBefore</code> and <code>notAfter</code>.</li>
@@ -855,44 +855,44 @@ If-None-Match: "v2.4.1"`}
               </section>
 
               {/* SECTION 12.9 */}
-              <section id="section-12.9" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-12.9" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 12.9</span>
                   <span>·</span>
                   <span>Remote Administration &amp; Mail</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   SSH, SFTP, FTP &amp; Mail Protocols (SMTP, IMAP, POP3)
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   Understanding application protocols beyond the web is critical for systems and security engineering:
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4 text-xs font-mono">
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900 block mb-1">SSH (TCP 22) &amp; SFTP:</span>
-                    <p className="text-stone-600 font-sans leading-relaxed">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111] block mb-1">SSH (TCP 22) &amp; SFTP:</span>
+                    <p className="text-[#555555] font-sans leading-relaxed">
                       Secure Shell provides authenticated, encrypted shell access and tunneling. SFTP runs inside the SSH channel on TCP 22. It is strictly different from FTP and does not require complex secondary firewall data ports.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900 block mb-1">Legacy FTP vs FTPS:</span>
-                    <p className="text-stone-600 font-sans leading-relaxed">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111] block mb-1">Legacy FTP vs FTPS:</span>
+                    <p className="text-[#555555] font-sans leading-relaxed">
                       Traditional FTP (RFC 959) transmits credentials in plaintext. FTPS wraps FTP in TLS. However, FTPS requires opening random secondary TCP ports for passive data transfers, causing severe firewall headaches.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900 block mb-1">SMTP (Mail Submission &amp; Relay):</span>
-                    <p className="text-stone-600 font-sans leading-relaxed">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111] block mb-1">SMTP (Mail Submission &amp; Relay):</span>
+                    <p className="text-[#555555] font-sans leading-relaxed">
                       Port 25 for server-to-server relay; Port 587 (with STARTTLS) or Port 465 (implicit TLS) for authenticated user submission.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900 block mb-1">IMAP (Port 993) vs POP3 (Port 995):</span>
-                    <p className="text-stone-600 font-sans leading-relaxed">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111] block mb-1">IMAP (Port 993) vs POP3 (Port 995):</span>
+                    <p className="text-[#555555] font-sans leading-relaxed">
                       IMAP synchronizes mailbox state across multiple devices; POP3 downloads and removes email from the server for single-client access.
                     </p>
                   </div>
@@ -900,37 +900,37 @@ If-None-Match: "v2.4.1"`}
               </section>
 
               {/* SECTION 12.10 */}
-              <section id="section-12.10" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-12.10" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 12.10</span>
                   <span>·</span>
                   <span>Infrastructure Architecture</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   Forward Proxies, Reverse Proxies &amp; Load Balancers
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   Intermediary network appliances sit between clients and backend origins:
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-4 text-xs">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900 block mb-1">Forward Proxy (Client-Side)</span>
-                    <p className="text-stone-600 leading-relaxed">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111] block mb-1">Forward Proxy (Client-Side)</span>
+                    <p className="text-[#555555] leading-relaxed">
                       Acts on behalf of internal clients reaching outward to the internet. Enforces egress filtering, content auditing, and outbound enterprise security policies.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900 block mb-1">Reverse Proxy (Server-Side)</span>
-                    <p className="text-stone-600 leading-relaxed">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111] block mb-1">Reverse Proxy (Server-Side)</span>
+                    <p className="text-[#555555] leading-relaxed">
                       Acts on behalf of backend services. Terminates TLS encryption, routes paths (e.g. <code>/api</code> vs <code>/</code>), shields internal IP addresses, and applies rate limits (e.g. Nginx, Envoy).
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900 block mb-1">Load Balancer (Layer 4 vs 7)</span>
-                    <p className="text-stone-600 leading-relaxed">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111] block mb-1">Load Balancer (Layer 4 vs 7)</span>
+                    <p className="text-[#555555] leading-relaxed">
                       Distributes traffic across server pools. Layer 4 routes TCP sockets without inspecting payloads; Layer 7 routes requests based on HTTP hostnames, cookies, and URI paths.
                     </p>
                   </div>
@@ -945,30 +945,30 @@ If-None-Match: "v2.4.1"`}
               </section>
 
               {/* SECTION 12.11 */}
-              <section id="section-12.11" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-12.11" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 12.11</span>
                   <span>·</span>
                   <span>Modern Web Communication</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   REST APIs, CORS Boundaries &amp; Full-Duplex WebSockets
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   Modern web applications demand continuous, interactive communication:
                 </p>
 
                 <div className="space-y-3 text-xs">
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900 block mb-1">CORS &amp; The Preflight OPTIONS Request:</span>
-                    <p className="text-stone-600 leading-relaxed">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111] block mb-1">CORS &amp; The Preflight OPTIONS Request:</span>
+                    <p className="text-[#555555] leading-relaxed">
                       If JavaScript at <code>https://app.example.com</code> attempts to read data from <code>https://api.example.com</code>, the browser first transmits an <code>OPTIONS</code> preflight query asking if cross-origin access is permitted. The API replies with <code>Access-Control-Allow-Origin: https://app.example.com</code>. Never use <code>*</code> if cookies or credentials are transmitted!
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900 block mb-1">WebSockets (RFC 6455):</span>
-                    <p className="text-stone-600 leading-relaxed">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111] block mb-1">WebSockets (RFC 6455):</span>
+                    <p className="text-[#555555] leading-relaxed">
                       Standard HTTP requires opening a new request/response cycle for every update. WebSockets upgrade an HTTP connection to a persistent full-duplex socket (<code>wss://</code>), allowing client and server to exchange real-time framed messages with sub-millisecond overhead.
                     </p>
                   </div>
@@ -976,21 +976,21 @@ If-None-Match: "v2.4.1"`}
               </section>
 
               {/* SECTION 12.12 */}
-              <section id="section-12.12" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-12.12" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 12.12</span>
                   <span>·</span>
                   <span>Production Hardening</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   Security Hardening Checklist &amp; Troubleshooting Protocol
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   Production SREs follow a structured Layer 7 triage protocol when web services fail:
                 </p>
 
-                <div className="p-6 rounded-2xl bg-[#18181b] text-white font-mono text-xs">
-                  <div className="text-stone-400 font-bold mb-3 pb-2 border-b border-stone-800">
+                <div className="p-6 rounded-2xl bg-[#111111] text-white font-mono text-xs">
+                  <div className="text-neutral-400 font-bold mb-3 pb-2 border-b border-[#111111]">
                     Web Connectivity Triage Protocol
                   </div>
                   <pre className="text-emerald-400 leading-relaxed overflow-x-auto">
@@ -1010,14 +1010,14 @@ Level 4: HTTP Status      &rarr; curl -Iv https://prepspaces.com/ (Inspect heade
         {/* ------------------------------------------------------------------ */}
         {activeTab === "http-sim" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#e7e3da]">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                     <Sliders size={14} />
                     <span>HTTP Wire Sandbox</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mt-1">
+                  <h3 className="text-xl font-bold text-[#111111] mt-1">
                     HTTP Request / Response &amp; Conditional Caching Engine
                   </h3>
                 </div>
@@ -1027,7 +1027,7 @@ Level 4: HTTP Status      &rarr; curl -Iv https://prepspaces.com/ (Inspect heade
                     setIfNoneMatchHeader("");
                     setClientCacheControl("max-age=300");
                   }}
-                  className="px-3 py-1.5 rounded-lg border border-stone-200 bg-stone-50 hover:bg-stone-100 text-xs font-bold text-stone-700 flex items-center gap-1.5 cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5] text-xs font-bold text-[#555555] flex items-center gap-1.5 cursor-pointer"
                 >
                   <RotateCcw size={12} />
                   <span>Reset Request</span>
@@ -1037,11 +1037,11 @@ Level 4: HTTP Status      &rarr; curl -Iv https://prepspaces.com/ (Inspect heade
               {/* Controls */}
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-6">
                 <div>
-                  <label className="text-xs font-bold text-stone-700 block mb-1">HTTP Method</label>
+                  <label className="text-xs font-bold text-[#555555] block mb-1">HTTP Method</label>
                   <select
                     value={httpMethod}
                     onChange={(e) => setHttpMethod(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-mono text-stone-900 focus:outline-none focus:border-orange-500 font-bold"
+                    className="w-full px-3 py-2 rounded-xl border border-[#D4D4D8] text-xs font-mono text-[#111111] focus:outline-none focus:border-orange-500 font-bold"
                   >
                     <option value="GET">GET (Safe &amp; Idempotent)</option>
                     <option value="POST">POST (Unsafe &amp; Non-Idempotent)</option>
@@ -1050,21 +1050,21 @@ Level 4: HTTP Status      &rarr; curl -Iv https://prepspaces.com/ (Inspect heade
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold text-stone-700 block mb-1">Request Path</label>
+                  <label className="text-xs font-bold text-[#555555] block mb-1">Request Path</label>
                   <input
                     type="text"
                     value={requestPath}
                     onChange={(e) => setRequestPath(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-mono text-stone-900 focus:outline-none focus:border-orange-500"
+                    className="w-full px-3 py-2 rounded-xl border border-[#D4D4D8] text-xs font-mono text-[#111111] focus:outline-none focus:border-orange-500"
                   />
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold text-stone-700 block mb-1">Conditional Header (If-None-Match)</label>
+                  <label className="text-xs font-bold text-[#555555] block mb-1">Conditional Header (If-None-Match)</label>
                   <select
                     value={ifNoneMatchHeader}
                     onChange={(e) => setIfNoneMatchHeader(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-mono text-stone-900 focus:outline-none focus:border-orange-500"
+                    className="w-full px-3 py-2 rounded-xl border border-[#D4D4D8] text-xs font-mono text-[#111111] focus:outline-none focus:border-orange-500"
                   >
                     <option value="">(None - Fresh Fetch)</option>
                     <option value='"etag-net-v1"'>"etag-net-v1" (Matches Origin &rarr; 304)</option>
@@ -1073,11 +1073,11 @@ Level 4: HTTP Status      &rarr; curl -Iv https://prepspaces.com/ (Inspect heade
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold text-stone-700 block mb-1">Origin Cache-Control</label>
+                  <label className="text-xs font-bold text-[#555555] block mb-1">Origin Cache-Control</label>
                   <select
                     value={clientCacheControl}
                     onChange={(e) => setClientCacheControl(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-mono text-stone-900 focus:outline-none focus:border-orange-500"
+                    className="w-full px-3 py-2 rounded-xl border border-[#D4D4D8] text-xs font-mono text-[#111111] focus:outline-none focus:border-orange-500"
                   >
                     <option value="max-age=300">max-age=300 (Cached 5m)</option>
                     <option value="no-cache">no-cache (Must Revalidate)</option>
@@ -1087,35 +1087,35 @@ Level 4: HTTP Status      &rarr; curl -Iv https://prepspaces.com/ (Inspect heade
               </div>
 
               {/* Wire Response Box */}
-              <div className="p-6 rounded-2xl bg-stone-900 text-white font-mono text-xs">
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-stone-800 text-stone-400 text-[10px] uppercase font-bold">
+              <div className="p-6 rounded-2xl bg-[#111111] text-white font-mono text-xs">
+                <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#111111] text-neutral-400 text-[10px] uppercase font-bold">
                   <span>Server Wire Response Headers &amp; Payload</span>
                   <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                     simulatedResponse.statusCode === 200 || simulatedResponse.statusCode === 201
                       ? "bg-emerald-950 text-emerald-400 border border-emerald-800"
                       : simulatedResponse.statusCode === 304
-                      ? "bg-blue-950 text-blue-400 border border-blue-800"
+                      ? "bg-[#111111] text-neutral-300 border border-[#3F3F46]"
                       : "bg-amber-950 text-amber-400 border border-amber-800"
                   }`}>
                     {simulatedResponse.status}
                   </span>
                 </div>
 
-                <div className="space-y-1 mb-4 text-stone-300">
+                <div className="space-y-1 mb-4 text-neutral-300">
                   <div className="text-orange-400 font-bold">HTTP/2 {simulatedResponse.status}</div>
                   {Object.entries(simulatedResponse.headers).map(([k, v]) => (
                     <div key={k}>
-                      <span className="text-stone-400">{k}:</span> {v}
+                      <span className="text-neutral-400">{k}:</span> {v}
                     </div>
                   ))}
                 </div>
 
-                <div className="p-3 bg-stone-800/80 rounded-xl mb-4">
-                  <span className="text-[10px] text-stone-400 block uppercase font-bold mb-1">Response Body:</span>
+                <div className="p-3 bg-[#262626]/80 rounded-xl mb-4">
+                  <span className="text-[10px] text-neutral-400 block uppercase font-bold mb-1">Response Body:</span>
                   <pre className="text-emerald-400 leading-relaxed overflow-x-auto">{simulatedResponse.body}</pre>
                 </div>
 
-                <p className="text-stone-400 text-[11px] font-sans">
+                <p className="text-neutral-400 text-[11px] font-sans">
                   <strong>Architectural Assessment:</strong> {simulatedResponse.note}
                 </p>
               </div>
@@ -1128,14 +1128,14 @@ Level 4: HTTP Status      &rarr; curl -Iv https://prepspaces.com/ (Inspect heade
         {/* ------------------------------------------------------------------ */}
         {activeTab === "tls-handshake-sim" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#e7e3da]">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                     <LockKeyhole size={14} />
                     <span>Cryptographic Handshake Ladder</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mt-1">
+                  <h3 className="text-xl font-bold text-[#111111] mt-1">
                     TLS 1.3 1-RTT Handshake &amp; Traffic Key Derivation
                   </h3>
                 </div>
@@ -1143,7 +1143,7 @@ Level 4: HTTP Status      &rarr; curl -Iv https://prepspaces.com/ (Inspect heade
                   <select
                     value={selectedCipher}
                     onChange={(e) => setSelectedCipher(e.target.value)}
-                    className="px-3 py-1.5 rounded-xl border border-stone-300 text-xs font-mono text-stone-900 focus:outline-none"
+                    className="px-3 py-1.5 rounded-xl border border-[#D4D4D8] text-xs font-mono text-[#111111] focus:outline-none"
                   >
                     <option value="TLS_AES_128_GCM_SHA256">TLS_AES_128_GCM_SHA256 (Fast Hardware)</option>
                     <option value="TLS_CHACHA20_POLY1305_SHA256">TLS_CHACHA20_POLY1305_SHA256 (Mobile CPU)</option>
@@ -1152,8 +1152,8 @@ Level 4: HTTP Status      &rarr; curl -Iv https://prepspaces.com/ (Inspect heade
               </div>
 
               {/* Handshake Visual Ladder */}
-              <div className="p-6 rounded-2xl bg-stone-900 text-white font-mono text-xs">
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-stone-800 text-stone-400 text-[10px] uppercase font-bold">
+              <div className="p-6 rounded-2xl bg-[#111111] text-white font-mono text-xs">
+                <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#111111] text-neutral-400 text-[10px] uppercase font-bold">
                   <span>Flight Direction</span>
                   <span>Wire Handshake Frame</span>
                   <span>Cryptographic Operations</span>
@@ -1163,12 +1163,12 @@ Level 4: HTTP Status      &rarr; curl -Iv https://prepspaces.com/ (Inspect heade
                   {tlsHandshakeLadder.map((step, idx) => (
                     <div
                       key={idx}
-                      className="p-3.5 rounded-xl bg-stone-800/80 border border-stone-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                      className="p-3.5 rounded-xl bg-[#262626]/80 border border-[#3F3F46] flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                     >
                       <div>
                         <span className="text-[10px] text-orange-400 font-bold uppercase block" dangerouslySetInnerHTML={{ __html: step.flight }} />
-                        <span className="text-stone-200 font-bold text-sm">{step.msg}</span>
-                        <p className="text-[11px] text-stone-400 mt-0.5">{step.desc}</p>
+                        <span className="text-neutral-200 font-bold text-sm">{step.msg}</span>
+                        <p className="text-[11px] text-neutral-400 mt-0.5">{step.desc}</p>
                       </div>
                       <div className="text-emerald-400 text-[11px] sm:text-right max-w-sm">
                         {step.crypto}
@@ -1186,14 +1186,14 @@ Level 4: HTTP Status      &rarr; curl -Iv https://prepspaces.com/ (Inspect heade
         {/* ------------------------------------------------------------------ */}
         {activeTab === "cert-sim" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#e7e3da]">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                     <FileBadge2 size={14} />
                     <span>PKI Trust Validator</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mt-1">
+                  <h3 className="text-xl font-bold text-[#111111] mt-1">
                     X.509 Certificate Chain &amp; Hostname SAN Verification
                   </h3>
                 </div>
@@ -1203,7 +1203,7 @@ Level 4: HTTP Status      &rarr; curl -Iv https://prepspaces.com/ (Inspect heade
                       setTestHostname("api.prepspaces.com");
                       setClockSkewOffsetDays(0);
                     }}
-                    className="px-3 py-1.5 rounded-lg border border-stone-200 bg-stone-50 hover:bg-stone-100 text-xs font-bold text-stone-700 flex items-center gap-1.5 cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5] text-xs font-bold text-[#555555] flex items-center gap-1.5 cursor-pointer"
                   >
                     <RotateCcw size={12} />
                     <span>Reset</span>
@@ -1214,23 +1214,23 @@ Level 4: HTTP Status      &rarr; curl -Iv https://prepspaces.com/ (Inspect heade
               {/* Controls */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
                 <div>
-                  <label className="text-xs font-bold text-stone-700 block mb-1">
+                  <label className="text-xs font-bold text-[#555555] block mb-1">
                     Requested Hostname to Connect to:
                   </label>
                   <input
                     type="text"
                     value={testHostname}
                     onChange={(e) => setTestHostname(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-mono text-stone-900 focus:outline-none focus:border-orange-500"
+                    className="w-full px-3 py-2 rounded-xl border border-[#D4D4D8] text-xs font-mono text-[#111111] focus:outline-none focus:border-orange-500"
                     placeholder="e.g. api.prepspaces.com"
                   />
-                  <div className="text-[10px] text-stone-500 mt-1">
+                  <div className="text-[10px] text-[#6B6B6B] mt-1">
                     Cert SANs: <code>prepspaces.com</code>, <code>*.prepspaces.com</code> (Try testing <code>billing.attacker.com</code> or <code>sub.api.prepspaces.com</code>).
                   </div>
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold text-stone-700 block mb-1">
+                  <label className="text-xs font-bold text-[#555555] block mb-1">
                     Simulate System Clock Offset: {clockSkewOffsetDays} Days
                   </label>
                   <input
@@ -1242,15 +1242,15 @@ Level 4: HTTP Status      &rarr; curl -Iv https://prepspaces.com/ (Inspect heade
                     onChange={(e) => setClockSkewOffsetDays(Number(e.target.value))}
                     className="w-full accent-orange-600"
                   />
-                  <div className="text-[10px] text-stone-500 mt-1">
+                  <div className="text-[10px] text-[#6B6B6B] mt-1">
                     Simulated Client Date: <strong>{certValidationResult.simulatedDate}</strong> (Cert Valid in 2026).
                   </div>
                 </div>
               </div>
 
               {/* Verification Output Box */}
-              <div className="p-6 rounded-2xl bg-stone-900 text-white font-mono text-xs">
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-stone-800 text-stone-400 text-[10px] uppercase font-bold">
+              <div className="p-6 rounded-2xl bg-[#111111] text-white font-mono text-xs">
+                <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#111111] text-neutral-400 text-[10px] uppercase font-bold">
                   <span>Client Validation Pipeline Status</span>
                   <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                     certValidationResult.isTrusted ? "bg-emerald-950 text-emerald-400 border border-emerald-800" : "bg-red-950 text-red-400 border border-red-800"
@@ -1261,31 +1261,31 @@ Level 4: HTTP Status      &rarr; curl -Iv https://prepspaces.com/ (Inspect heade
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                   <div className={`p-4 rounded-xl border ${
-                    certValidationResult.hostnameValid ? "bg-stone-800/80 border-stone-700" : "bg-red-950/40 border-red-800"
+                    certValidationResult.hostnameValid ? "bg-[#262626]/80 border-[#3F3F46]" : "bg-red-950/40 border-red-800"
                   }`}>
-                    <span className="text-[10px] text-stone-400 block uppercase font-bold">1. Subject Alternative Name (SAN) Match</span>
+                    <span className="text-[10px] text-neutral-400 block uppercase font-bold">1. Subject Alternative Name (SAN) Match</span>
                     <span className={`text-sm font-bold block mt-1 ${certValidationResult.hostnameValid ? "text-emerald-400" : "text-red-400"}`}>
                       {certValidationResult.hostnameValid ? "MATCH CONFIRMED" : "ERR_CERT_COMMON_NAME_INVALID"}
                     </span>
-                    <p className="text-[10px] text-stone-400 mt-1 font-sans">
+                    <p className="text-[10px] text-neutral-400 mt-1 font-sans">
                       {certValidationResult.hostnameValid ? "Hostname matches SAN wildcard entry *.prepspaces.com." : "Requested hostname is NOT in the certificate's SAN list!"}
                     </p>
                   </div>
 
                   <div className={`p-4 rounded-xl border ${
-                    certValidationResult.dateValid ? "bg-stone-800/80 border-stone-700" : "bg-red-950/40 border-red-800"
+                    certValidationResult.dateValid ? "bg-[#262626]/80 border-[#3F3F46]" : "bg-red-950/40 border-red-800"
                   }`}>
-                    <span className="text-[10px] text-stone-400 block uppercase font-bold">2. Validity Period (notBefore / notAfter)</span>
+                    <span className="text-[10px] text-neutral-400 block uppercase font-bold">2. Validity Period (notBefore / notAfter)</span>
                     <span className={`text-sm font-bold block mt-1 ${certValidationResult.dateValid ? "text-emerald-400" : "text-red-400"}`}>
                       {certValidationResult.dateValid ? "WITHIN DATES (VALID)" : "ERR_CERT_DATE_INVALID"}
                     </span>
-                    <p className="text-[10px] text-stone-400 mt-1 font-sans">
+                    <p className="text-[10px] text-neutral-400 mt-1 font-sans">
                       {certValidationResult.dateValid ? "Client date falls cleanly between 2026-01-01 and 2026-12-31." : "Certificate is either expired or not yet valid due to clock skew!"}
                     </p>
                   </div>
                 </div>
 
-                <div className="p-3 bg-stone-800/50 rounded-xl text-stone-300 text-[11px] leading-relaxed">
+                <div className="p-3 bg-[#262626]/50 rounded-xl text-neutral-300 text-[11px] leading-relaxed">
                   <strong>Trust Chain Hierarchy:</strong> {certValidationResult.issuer} &rarr; <code>CN=prepspaces.com</code>.
                 </div>
               </div>
@@ -1298,21 +1298,21 @@ Level 4: HTTP Status      &rarr; curl -Iv https://prepspaces.com/ (Inspect heade
         {/* ------------------------------------------------------------------ */}
         {activeTab === "proxy-sim" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#e7e3da]">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                     <Split size={14} />
                     <span>Layer 7 Routing Sandbox</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mt-1">
+                  <h3 className="text-xl font-bold text-[#111111] mt-1">
                     Reverse Proxy, Path Routing &amp; 502/504 Gateway Simulator
                   </h3>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setBackendHealth({ web: true, api: true })}
-                    className="px-3 py-1.5 rounded-lg border border-stone-200 bg-stone-50 hover:bg-stone-100 text-xs font-bold text-stone-700 cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5] text-xs font-bold text-[#555555] cursor-pointer"
                   >
                     Restore All Backends
                   </button>
@@ -1322,11 +1322,11 @@ Level 4: HTTP Status      &rarr; curl -Iv https://prepspaces.com/ (Inspect heade
               {/* Controls */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
                 <div>
-                  <label className="text-xs font-bold text-stone-700 block mb-1">Incoming Request Path</label>
+                  <label className="text-xs font-bold text-[#555555] block mb-1">Incoming Request Path</label>
                   <select
                     value={routeRequestPath}
                     onChange={(e) => setRouteRequestPath(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-mono text-stone-900 focus:outline-none"
+                    className="w-full px-3 py-2 rounded-xl border border-[#D4D4D8] text-xs font-mono text-[#111111] focus:outline-none"
                   >
                     <option value="/api/v1/auth">/api/v1/auth (Routes to API Cluster)</option>
                     <option value="/api/v1/courses">/api/v1/courses (Routes to API Cluster)</option>
@@ -1336,7 +1336,7 @@ Level 4: HTTP Status      &rarr; curl -Iv https://prepspaces.com/ (Inspect heade
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold text-stone-700 block mb-1">Frontend SSR Backend</label>
+                  <label className="text-xs font-bold text-[#555555] block mb-1">Frontend SSR Backend</label>
                   <button
                     onClick={() => setBackendHealth((prev) => ({ ...prev, web: !prev.web }))}
                     className={`w-full px-3 py-2 rounded-xl text-xs font-bold border transition ${
@@ -1348,7 +1348,7 @@ Level 4: HTTP Status      &rarr; curl -Iv https://prepspaces.com/ (Inspect heade
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold text-stone-700 block mb-1">API Microservice Backend</label>
+                  <label className="text-xs font-bold text-[#555555] block mb-1">API Microservice Backend</label>
                   <button
                     onClick={() => setBackendHealth((prev) => ({ ...prev, api: !prev.api }))}
                     className={`w-full px-3 py-2 rounded-xl text-xs font-bold border transition ${
@@ -1361,8 +1361,8 @@ Level 4: HTTP Status      &rarr; curl -Iv https://prepspaces.com/ (Inspect heade
               </div>
 
               {/* Proxy Decision Box */}
-              <div className="p-6 rounded-2xl bg-stone-900 text-white font-mono text-xs">
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-stone-800 text-stone-400 text-[10px] uppercase font-bold">
+              <div className="p-6 rounded-2xl bg-[#111111] text-white font-mono text-xs">
+                <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#111111] text-neutral-400 text-[10px] uppercase font-bold">
                   <span>Nginx Reverse Proxy Internal Routing Engine</span>
                   <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                     proxyRoutingDecision.statusCode === 200 ? "bg-emerald-950 text-emerald-400 border border-emerald-800" : "bg-red-950 text-red-400 border border-red-800"
@@ -1371,14 +1371,14 @@ Level 4: HTTP Status      &rarr; curl -Iv https://prepspaces.com/ (Inspect heade
                   </span>
                 </div>
 
-                <div className="space-y-2 text-stone-300">
+                <div className="space-y-2 text-neutral-300">
                   <div>
-                    <span className="text-stone-400">Target Upstream Cluster:</span>{" "}
+                    <span className="text-neutral-400">Target Upstream Cluster:</span>{" "}
                     <span className="text-orange-400 font-bold">{proxyRoutingDecision.targetCluster}</span>
                   </div>
                   <div>
-                    <span className="text-stone-400">Diagnostic Event:</span>{" "}
-                    <span className={proxyRoutingDecision.statusCode === 502 ? "text-red-400 font-bold" : "text-stone-300"}>
+                    <span className="text-neutral-400">Diagnostic Event:</span>{" "}
+                    <span className={proxyRoutingDecision.statusCode === 502 ? "text-red-400 font-bold" : "text-neutral-300"}>
                       {proxyRoutingDecision.log}
                     </span>
                   </div>
@@ -1393,22 +1393,22 @@ Level 4: HTTP Status      &rarr; curl -Iv https://prepspaces.com/ (Inspect heade
         {/* ------------------------------------------------------------------ */}
         {activeTab === "cors-ws-sim" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
               <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                 <Wifi size={14} />
                 <span>Modern Web Protocols</span>
               </div>
-              <h3 className="text-xl font-bold text-stone-900 mb-4">
+              <h3 className="text-xl font-bold text-[#111111] mb-4">
                 CORS Origin Check &amp; WebSocket HTTP Upgrade Handshake
               </h3>
-              <p className="text-stone-600 text-xs leading-relaxed mb-6">
+              <p className="text-[#555555] text-xs leading-relaxed mb-6">
                 Inspect how browser origin restrictions are negotiated via preflight OPTIONS requests, and how an HTTP socket upgrades into a bidirectional, full-duplex WebSocket connection.
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 font-mono text-xs">
                 {/* CORS Card */}
-                <div className="p-6 rounded-2xl bg-stone-900 text-white">
-                  <div className="text-stone-400 text-[10px] uppercase font-bold mb-3 pb-2 border-b border-stone-800 flex items-center justify-between">
+                <div className="p-6 rounded-2xl bg-[#111111] text-white">
+                  <div className="text-neutral-400 text-[10px] uppercase font-bold mb-3 pb-2 border-b border-[#111111] flex items-center justify-between">
                     <span>CORS Preflight OPTIONS Exchange</span>
                     <span className="text-emerald-400 font-bold">204 No Content</span>
                   </div>
@@ -1429,8 +1429,8 @@ Access-Control-Max-Age: 86400`}
                 </div>
 
                 {/* WebSocket Card */}
-                <div className="p-6 rounded-2xl bg-stone-900 text-white">
-                  <div className="text-stone-400 text-[10px] uppercase font-bold mb-3 pb-2 border-b border-stone-800 flex items-center justify-between">
+                <div className="p-6 rounded-2xl bg-[#111111] text-white">
+                  <div className="text-neutral-400 text-[10px] uppercase font-bold mb-3 pb-2 border-b border-[#111111] flex items-center justify-between">
                     <span>WebSocket Upgrade Handshake</span>
                     <span className="text-emerald-400 font-bold">101 Switching Protocols</span>
                   </div>
@@ -1461,15 +1461,15 @@ Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
         {/* ------------------------------------------------------------------ */}
         {activeTab === "cli" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
               <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                 <Terminal size={14} />
                 <span>Production CLI Reference</span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+              <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 Web Protocols &amp; TLS Diagnostics Toolkit
               </h3>
-              <p className="text-stone-600 text-xs leading-relaxed mb-6">
+              <p className="text-[#555555] text-xs leading-relaxed mb-6">
                 Essential command-line tools for inspecting HTTP headers, testing TLS handshakes, checking certificate expiration dates, and debugging reverse proxies.
               </p>
 
@@ -1506,19 +1506,19 @@ Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
                     desc: "Checks reverse proxy syntax for broken upstream routing or missing X-Forwarded-Proto headers before reloading production traffic.",
                   },
                 ].map((item) => (
-                  <div key={item.id} className="p-4 rounded-2xl bg-stone-900 text-white font-mono text-xs">
-                    <div className="flex items-center justify-between pb-2 mb-2 border-b border-stone-800">
-                      <span className="text-stone-400 font-bold">{item.title}</span>
+                  <div key={item.id} className="p-4 rounded-2xl bg-[#111111] text-white font-mono text-xs">
+                    <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#111111]">
+                      <span className="text-neutral-400 font-bold">{item.title}</span>
                       <button
                         onClick={() => copyToClipboard(item.cmd, item.id)}
-                        className="text-stone-400 hover:text-white flex items-center gap-1 cursor-pointer transition"
+                        className="text-neutral-400 hover:text-white flex items-center gap-1 cursor-pointer transition"
                       >
                         {copiedCodeId === item.id ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
                         <span className="text-[10px]">{copiedCodeId === item.id ? "Copied" : "Copy"}</span>
                       </button>
                     </div>
                     <pre className="text-orange-400 overflow-x-auto leading-relaxed">{item.cmd}</pre>
-                    <p className="text-stone-400 text-[11px] mt-2 font-sans">{item.desc}</p>
+                    <p className="text-neutral-400 text-[11px] mt-2 font-sans">{item.desc}</p>
                   </div>
                 ))}
               </div>
@@ -1531,19 +1531,19 @@ Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
         {/* ------------------------------------------------------------------ */}
         {activeTab === "quiz" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#e7e3da]">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                     <Award size={14} />
                     <span>Stateful Knowledge Exam</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mt-1">
+                  <h3 className="text-xl font-bold text-[#111111] mt-1">
                     Module 12 Comprehensive Assessment (10 Questions)
                   </h3>
                 </div>
                 {quizSubmitted && (
-                  <div className="px-4 py-2 rounded-2xl bg-stone-900 text-white font-mono text-xs font-bold">
+                  <div className="px-4 py-2 rounded-2xl bg-[#111111] text-white font-mono text-xs font-bold">
                     Score: {quizScore} / {quizQuestions.length} ({Math.round((quizScore / quizQuestions.length) * 100)}%)
                   </div>
                 )}
@@ -1561,21 +1561,21 @@ Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
                           ? isCorrect
                             ? "bg-emerald-50/50 border-emerald-300"
                             : "bg-red-50/50 border-red-300"
-                          : "bg-[#fbfaf7] border-[#e7e3da]"
+                          : "bg-[#fbfaf7] border-[#E5E5E5]"
                       }`}
                     >
                       <div className="flex items-start gap-3 mb-4">
-                        <span className="w-6 h-6 rounded-lg bg-stone-200 text-stone-800 text-xs font-bold font-mono flex items-center justify-center shrink-0">
+                        <span className="w-6 h-6 rounded-lg bg-[#E5E5E5] text-[#111111] text-xs font-bold font-mono flex items-center justify-center shrink-0">
                           {qIdx + 1}
                         </span>
-                        <h4 className="text-sm font-bold text-stone-900 leading-snug">{q.question}</h4>
+                        <h4 className="text-sm font-bold text-[#111111] leading-snug">{q.question}</h4>
                       </div>
 
                       <div className="space-y-2 mb-4">
                         {q.options.map((opt, optIdx) => {
                           const isOptionSelected = selected === optIdx;
                           const isOptionCorrect = q.correct === optIdx;
-                          let btnStyle = "bg-white border-stone-200 text-stone-700 hover:bg-stone-50";
+                          let btnStyle = "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]";
 
                           if (quizSubmitted) {
                             if (isOptionCorrect) {
@@ -1603,7 +1603,7 @@ Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
                       </div>
 
                       {quizSubmitted && (
-                        <div className="p-3 rounded-xl bg-white/80 border border-stone-200 text-xs text-stone-600 leading-relaxed">
+                        <div className="p-3 rounded-xl bg-white/80 border border-[#E5E5E5] text-xs text-[#555555] leading-relaxed">
                           <strong>Engineering Explanation:</strong> {q.explanation}
                         </div>
                       )}
@@ -1612,13 +1612,13 @@ Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
                 })}
               </div>
 
-              <div className="mt-8 pt-6 border-t border-[#e7e3da] flex items-center justify-between">
+              <div className="mt-8 pt-6 border-t border-[#E5E5E5] flex items-center justify-between">
                 <button
                   onClick={() => {
                     setQuizAnswers({});
                     setQuizSubmitted(false);
                   }}
-                  className="px-4 py-2 rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 text-xs font-bold text-stone-700 cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5] text-xs font-bold text-[#555555] cursor-pointer"
                 >
                   Reset Answers
                 </button>
@@ -1627,7 +1627,7 @@ Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
                   disabled={quizSubmitted || Object.keys(quizAnswers).length < quizQuestions.length}
                   className={`px-5 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                     quizSubmitted || Object.keys(quizAnswers).length < quizQuestions.length
-                      ? "bg-stone-200 text-stone-400 cursor-not-allowed"
+                      ? "bg-[#E5E5E5] text-neutral-400 cursor-not-allowed"
                       : "bg-orange-600 hover:bg-orange-700 text-white shadow-sm"
                   }`}
                 >
@@ -1643,14 +1643,14 @@ Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
         {/* ------------------------------------------------------------------ */}
         {activeTab === "lab-report" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#e7e3da]">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                     <ListChecks size={14} />
                     <span>Lab Milestones &amp; SRE Report</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mt-1">
+                  <h3 className="text-xl font-bold text-[#111111] mt-1">
                     Hands-On Web &amp; TLS Lab Checklist &amp; SRE Report
                   </h3>
                 </div>
@@ -1676,33 +1676,33 @@ Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
                   <div
                     key={item.key}
                     onClick={() => toggleLabCheck(item.key)}
-                    className="flex items-center gap-3 p-3 rounded-xl border border-[#e7e3da] bg-[#fbfaf7] hover:bg-stone-50 cursor-pointer transition select-none"
+                    className="flex items-center gap-3 p-3 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] hover:bg-[#FAFAFA] cursor-pointer transition select-none"
                   >
                     <div className={`w-5 h-5 rounded-md flex items-center justify-center border transition ${
                       labChecks[item.key]
                         ? "bg-emerald-600 border-emerald-600 text-white"
-                        : "border-stone-300 bg-white"
+                        : "border-[#D4D4D8] bg-white"
                     }`}>
                       {labChecks[item.key] && <Check size={12} />}
                     </div>
-                    <span className="text-xs text-stone-800 font-medium">{item.label}</span>
+                    <span className="text-xs text-[#111111] font-medium">{item.label}</span>
                   </div>
                 ))}
               </div>
 
               {/* Copyable Markdown Report */}
-              <div className="p-6 rounded-2xl bg-stone-900 text-white font-mono text-xs">
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-stone-800 text-stone-400 text-[10px] uppercase font-bold">
+              <div className="p-6 rounded-2xl bg-[#111111] text-white font-mono text-xs">
+                <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#111111] text-neutral-400 text-[10px] uppercase font-bold">
                   <span>Markdown Web Incident Report Template (SRE Standard)</span>
                   <button
                     onClick={() => copyToClipboard(webReportTemplate, "report")}
-                    className="text-stone-300 hover:text-white flex items-center gap-1.5 cursor-pointer transition"
+                    className="text-neutral-300 hover:text-white flex items-center gap-1.5 cursor-pointer transition"
                   >
                     {copiedCodeId === "report" ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
                     <span>{copiedCodeId === "report" ? "Report Copied" : "Copy Markdown"}</span>
                   </button>
                 </div>
-                <pre className="text-stone-300 text-[11px] leading-relaxed overflow-x-auto max-h-96 whitespace-pre-wrap">
+                <pre className="text-neutral-300 text-[11px] leading-relaxed overflow-x-auto max-h-96 whitespace-pre-wrap">
                   {webReportTemplate}
                 </pre>
               </div>
@@ -1711,13 +1711,13 @@ Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
         )}
 
         {/* Footer Navigation Bar */}
-        <div className="module-footer-nav mt-10 pt-6 border-t border-[#e7e3da] flex flex-wrap items-center justify-between gap-4">
+        <div className="module-footer-nav mt-10 pt-6 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
           <button
             onClick={() => {
               navigate("/learning/networks/dns");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#e7e3da] bg-white text-xs font-bold text-stone-700 hover:border-orange-300 hover:text-[#ea580c] transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#C2410C] transition cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 11 — DNS &amp; Internet Naming</span>
@@ -1728,7 +1728,7 @@ Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
               navigate("/learning/networks/wireless");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-stone-900 text-xs font-bold text-white hover:bg-orange-600 transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-xs font-bold text-white hover:bg-orange-600 transition cursor-pointer"
           >
             <span>Next: Module 13 — Wireless &amp; Mobile Networking</span>
             <ArrowRight size={16} />

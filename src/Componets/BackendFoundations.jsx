@@ -261,12 +261,12 @@ app.listen(3000, () => {
   );
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col antialiased selection:bg-[#f97316] selection:text-white pb-24">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col antialiased selection:bg-[#FF6B2C] selection:text-white pb-24">
       <ModuleNav track="backend-engineering" currentModuleId="foundations" />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
         {/* Module Header */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 mb-4">
             <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider flex items-center gap-1.5">
               <Server size={12} className="text-orange-600" />
@@ -277,21 +277,21 @@ app.listen(3000, () => {
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#18181b] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#111111] tracking-tight">
             Module 01 &mdash; Backend Engineering Foundations
           </h1>
-          <p className="mt-3 text-sm sm:text-base md:text-lg leading-relaxed text-stone-600 max-w-4xl">
+          <p className="mt-3 text-sm sm:text-base md:text-lg leading-relaxed text-[#555555] max-w-4xl">
             Understand how backend systems work, how applications communicate with servers, how HTTP requests are processed end-to-end, and how to translate application requirements into a clean, secure backend architecture.
           </p>
 
           {/* Mode Switcher Tabs */}
-          <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-stone-200 pt-6">
+          <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-[#E5E5E5] pt-6">
             <button
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-stone-900 text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#111111] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <BookOpen size={16} />
@@ -302,8 +302,8 @@ app.listen(3000, () => {
               onClick={() => setActiveTab("workbench")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "workbench"
-                  ? "bg-[#f97316] text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <Activity size={16} />
@@ -318,13 +318,13 @@ app.listen(3000, () => {
         ) : (
           <div className="space-y-8">
             {/* Workbench Subtabs */}
-            <div className="flex flex-wrap items-center gap-2 border-b border-stone-200 pb-4">
+            <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">
               <button
                 onClick={() => setActiveWorkbenchTab("lifecycle")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "lifecycle"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 1. Request Lifecycle Tracer
@@ -333,8 +333,8 @@ app.listen(3000, () => {
                 onClick={() => setActiveWorkbenchTab("status")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "status"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 2. HTTP Status &amp; Auth Explorer
@@ -343,8 +343,8 @@ app.listen(3000, () => {
                 onClick={() => setActiveWorkbenchTab("lab")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "lab"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 3. Express Request Lab Runner
@@ -353,8 +353,8 @@ app.listen(3000, () => {
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 4. Knowledge Assessment (10 Qs)
@@ -363,27 +363,27 @@ app.listen(3000, () => {
 
             {/* Workbench 1: Request Lifecycle Tracer */}
             {activeWorkbenchTab === "lifecycle" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
                       Interactive Request Tracer
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                       Trace GET /api/v1/me/courses End-to-End
                     </h2>
                   </div>
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setLifecycleStep((prev) => (prev + 1) % REQUEST_STAGES.length)}
-                      className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#f97316] text-white hover:bg-orange-600 text-xs font-semibold cursor-pointer"
+                      className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FF6B2C] text-white hover:bg-orange-600 text-xs font-semibold cursor-pointer"
                     >
                       <Play size={14} />
                       <span>Next Stage</span>
                     </button>
                     <button
                       onClick={() => setLifecycleStep(0)}
-                      className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-xs font-semibold cursor-pointer"
+                      className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] text-xs font-semibold cursor-pointer"
                     >
                       <RefreshCw size={14} />
                       <span>Reset</span>
@@ -398,10 +398,10 @@ app.listen(3000, () => {
                       onClick={() => setLifecycleStep(idx)}
                       className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                         lifecycleStep === idx
-                          ? "border-[#f97316] bg-orange-50 text-orange-950 font-bold"
+                          ? "border-[#FF6B2C] bg-orange-50 text-orange-950 font-bold"
                           : idx < lifecycleStep
                           ? "border-emerald-200 bg-emerald-50/50 text-emerald-900"
-                          : "border-stone-200 bg-stone-50 text-stone-600"
+                          : "border-[#E5E5E5] bg-[#FAFAFA] text-[#555555]"
                       }`}
                     >
                       <div className="text-[11px] font-mono">{stage.latencyMs} ms</div>
@@ -410,17 +410,17 @@ app.listen(3000, () => {
                   ))}
                 </div>
 
-                <div className="p-5 rounded-2xl border border-stone-200 bg-stone-50 space-y-3">
+                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-sm font-bold text-stone-900">
+                    <span className="text-sm font-bold text-[#111111]">
                       {currentStage.title} &mdash; {currentStage.layer}
                     </span>
-                    <span className="px-3 py-1 rounded-full bg-stone-900 text-white font-mono text-xs">
+                    <span className="px-3 py-1 rounded-full bg-[#111111] text-white font-mono text-xs">
                       Cumulative Latency: {cumulativeLatency} ms
                     </span>
                   </div>
-                  <p className="text-xs sm:text-sm text-stone-700">{currentStage.detail}</p>
-                  <pre className="p-4 rounded-xl bg-stone-950 text-stone-100 font-mono text-xs overflow-x-auto">
+                  <p className="text-xs sm:text-sm text-[#555555]">{currentStage.detail}</p>
+                  <pre className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
                     {currentStage.payload}
                   </pre>
                 </div>
@@ -429,12 +429,12 @@ app.listen(3000, () => {
 
             {/* Workbench 2: HTTP Status & Auth Explorer */}
             {activeWorkbenchTab === "status" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
                     HTTP Contract Inspector
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-1">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                     HTTP Status Codes &amp; Authorization Scenarios
                   </h2>
                 </div>
@@ -446,8 +446,8 @@ app.listen(3000, () => {
                       onClick={() => setSelectedStatus(item)}
                       className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                         selectedStatus.code === item.code
-                          ? "border-[#f97316] bg-orange-50 text-orange-950 font-bold"
-                          : "border-stone-200 bg-stone-50 text-stone-700 hover:bg-stone-100"
+                          ? "border-[#FF6B2C] bg-orange-50 text-orange-950 font-bold"
+                          : "border-[#E5E5E5] bg-[#FAFAFA] text-[#555555] hover:bg-[#F4F4F5]"
                       }`}
                     >
                       <div className="font-mono text-xs font-bold">{item.label}</div>
@@ -455,47 +455,47 @@ app.listen(3000, () => {
                   ))}
                 </div>
 
-                <div className="p-5 rounded-2xl border border-stone-200 bg-stone-50 space-y-2">
+                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
                   <div className="flex items-center gap-2">
                     <ShieldCheck size={16} className="text-orange-600" />
-                    <span className="font-mono text-sm font-bold text-stone-900">
+                    <span className="font-mono text-sm font-bold text-[#111111]">
                       {selectedStatus.label}
                     </span>
                   </div>
-                  <div className="text-xs font-mono text-stone-600">
+                  <div className="text-xs font-mono text-[#555555]">
                     Trigger: {selectedStatus.scenario}
                   </div>
-                  <p className="text-xs sm:text-sm text-stone-800">{selectedStatus.meaning}</p>
+                  <p className="text-xs sm:text-sm text-[#111111]">{selectedStatus.meaning}</p>
                 </div>
               </div>
             )}
 
             {/* Workbench 3: Express Request Lab Runner */}
             {activeWorkbenchTab === "lab" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
                       Hands-On Lab Solution
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                       Express.js Request Lifecycle Server (with Service Layer)
                     </h2>
-                    <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                    <p className="text-xs sm:text-sm text-[#555555] mt-1">
                       Includes the base lab plus Challenges 1&ndash;5 (collection endpoint, year field, consistent 404 JSON, and separated service layer).
                     </p>
                   </div>
 
                   <button
                     onClick={handleCopyCode}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-stone-900 text-white hover:bg-stone-800 text-xs font-semibold cursor-pointer shadow-xs transition-all"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#111111] text-white hover:bg-[#262626] text-xs font-semibold cursor-pointer shadow-xs transition-all"
                   >
                     {copiedCode ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
                     <span>{copiedCode ? "Copied!" : "Copy server.js"}</span>
                   </button>
                 </div>
 
-                <pre className="p-5 rounded-2xl bg-stone-950 text-stone-100 font-mono text-xs overflow-x-auto leading-relaxed border border-stone-800">
+                <pre className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto leading-relaxed border border-[#111111]">
                   {expressLabCode}
                 </pre>
               </div>
@@ -503,16 +503,16 @@ app.listen(3000, () => {
 
             {/* Workbench 4: Knowledge Assessment Quiz */}
             {activeWorkbenchTab === "quiz" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
                     <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
                       Module 01 Knowledge Assessment
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                       Conceptual &amp; Architectural Examination
                     </h2>
-                    <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                    <p className="text-xs sm:text-sm text-[#555555] mt-1">
                       10 questions testing request lifecycle, HTTP semantics, authentication vs authorization, runtimes, and backend architecture patterns.
                     </p>
                   </div>
@@ -525,7 +525,7 @@ app.listen(3000, () => {
                     )}
                     <button
                       onClick={() => setShowResults(!showResults)}
-                      className="px-4 py-2 rounded-xl bg-[#f97316] text-white hover:bg-orange-600 text-xs font-semibold cursor-pointer shadow-xs transition-all"
+                      className="px-4 py-2 rounded-xl bg-[#FF6B2C] text-white hover:bg-orange-600 text-xs font-semibold cursor-pointer shadow-xs transition-all"
                     >
                       {showResults ? "Hide Explanations" : "Check Answers"}
                     </button>
@@ -538,12 +538,12 @@ app.listen(3000, () => {
                     const isCorrect = selected === q.correct;
 
                     return (
-                      <div key={q.id} className="p-5 rounded-2xl border border-stone-200 bg-stone-50/40 space-y-3">
-                        <div className="font-bold text-stone-900 text-sm">{q.question}</div>
+                      <div key={q.id} className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/40 space-y-3">
+                        <div className="font-bold text-[#111111] text-sm">{q.question}</div>
                         <div className="space-y-2">
                           {q.options.map((opt, oIdx) => {
                             const isChosen = selected === oIdx;
-                            let btnStyle = "border-stone-200 bg-white text-stone-700 hover:bg-stone-50";
+                            let btnStyle = "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]";
 
                             if (showResults) {
                               if (oIdx === q.correct) {
@@ -552,7 +552,7 @@ app.listen(3000, () => {
                                 btnStyle = "border-rose-300 bg-rose-50 text-rose-900";
                               }
                             } else if (isChosen) {
-                              btnStyle = "border-[#f97316] bg-orange-50 text-orange-950 font-semibold";
+                              btnStyle = "border-[#FF6B2C] bg-orange-50 text-orange-950 font-semibold";
                             }
 
                             return (
@@ -568,7 +568,7 @@ app.listen(3000, () => {
                         </div>
 
                         {showResults && (
-                          <div className={`p-3 rounded-xl text-xs ${isCorrect ? "bg-emerald-50 text-emerald-900 border border-emerald-200" : "bg-stone-100 text-stone-800 border border-stone-200"}`}>
+                          <div className={`p-3 rounded-xl text-xs ${isCorrect ? "bg-emerald-50 text-emerald-900 border border-emerald-200" : "bg-[#F4F4F5] text-[#111111] border border-[#E5E5E5]"}`}>
                             <strong>Explanation:</strong> {q.explanation}
                           </div>
                         )}
@@ -582,10 +582,10 @@ app.listen(3000, () => {
         )}
 
         {/* Bottom Nav */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning")}
-            className="flex items-center gap-2 text-stone-600 hover:text-stone-900 font-bold text-xs sm:text-sm cursor-pointer"
+            className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Curriculum Hub</span>

@@ -301,12 +301,12 @@ export default function CybersecurityCloudSecurity() {
     return <ModuleErrorState track="cybersecurity" currentModuleId="cloud-security" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-stone-900 antialiased font-sans relative pb-20 selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased font-sans relative pb-20 selection:bg-orange-500 selection:text-white">
       {/* Ambient background glow accents */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-orange-200/30 blur-[90px]" />
         <div className="absolute top-1/3 -left-40 w-96 h-96 rounded-full bg-amber-200/25 blur-[100px]" />
-        <div className="absolute bottom-10 right-1/4 w-80 h-80 rounded-full bg-blue-200/25 blur-[90px]" />
+        <div className="absolute bottom-10 right-1/4 w-80 h-80 rounded-full bg-[#D4D4D8]/25 blur-[90px]" />
       </div>
 
 
@@ -318,29 +318,29 @@ return (
         {/* ========================================================================= */}
         {/* HERO CARD                                                                */}
         {/* ========================================================================= */}
-        <div className="rounded-3xl border border-[#e7e3da] bg-white/80 p-6 md:p-10 backdrop-blur-md shadow-xs mb-8 transition-all">
+        <div className="rounded-xl border border-[#E5E5E5] bg-white/80 p-6 md:p-10  shadow-xs mb-8 transition-all">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-[#ea580c] border border-orange-200 uppercase tracking-wider">
-                <Cloud className="w-3.5 h-3.5 text-[#ea580c]" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-[#C2410C] border border-orange-200 uppercase tracking-wider">
+                <Cloud className="w-3.5 h-3.5 text-[#C2410C]" />
                 Module 18 &bull; Advanced Security Specialization
               </span>
-              <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-stone-100 text-stone-700 border border-stone-200">
+              <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
                 Intermediate to Advanced
               </span>
-              <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+              <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-[#FAFAFA] text-[#111111] border border-[#E5E5E5]">
                 8–10 Hours
               </span>
             </div>
-            <div className="text-xs font-mono text-stone-600 bg-stone-50 border border-stone-200 px-3 py-1 rounded-xl">
+            <div className="text-xs font-mono text-[#555555] bg-[#FAFAFA] border border-[#E5E5E5] px-3 py-1 rounded-xl">
               NIST SP 800-190 &bull; OWASP K8s Top 10:2025
             </div>
           </div>
 
-          <h1 className="text-2xl md:text-4xl font-extrabold text-stone-900 tracking-tight mb-3">
+          <h1 className="text-2xl md:text-4xl font-extrabold text-[#111111] tracking-tight mb-3">
             Cloud Security, Containers, IAM Policies, and Misconfiguration Assessment
           </h1>
-          <p className="text-stone-700 text-sm md:text-base leading-relaxed max-w-4xl mb-6">
+          <p className="text-[#555555] text-sm md:text-base leading-relaxed max-w-4xl mb-6">
             Cloud environments can be compromised even when the underlying cloud provider's physical infrastructure
             is secure. Common root causes include excessive IAM permissions, publicly exposed object storage, leaked
             tokens in image layers, unsegmented Kubernetes networks, and deficient audit logging. Learn to assess
@@ -348,23 +348,23 @@ return (
           </p>
 
           {/* Quick Stats / Meta Badges */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-stone-200/80">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-[#E5E5E5]/80">
             <div className="flex items-center gap-2.5">
-              <div className="p-2 rounded-xl bg-orange-50 border border-orange-100 text-[#ea580c]">
+              <div className="p-2 rounded-xl bg-orange-50 border border-orange-100 text-[#C2410C]">
                 <Fingerprint className="w-4 h-4" />
               </div>
               <div>
-                <p className="text-[11px] font-medium text-stone-600 uppercase tracking-wider">Identity Plane</p>
-                <p className="text-xs font-bold text-stone-900">IAM & Workload Zero Trust</p>
+                <p className="text-[11px] font-medium text-[#555555] uppercase tracking-wider">Identity Plane</p>
+                <p className="text-xs font-bold text-[#111111]">IAM & Workload Zero Trust</p>
               </div>
             </div>
             <div className="flex items-center gap-2.5">
-              <div className="p-2 rounded-xl bg-blue-50 border border-blue-100 text-blue-600">
+              <div className="p-2 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-[#111111]">
                 <Container className="w-4 h-4" />
               </div>
               <div>
-                <p className="text-[11px] font-medium text-stone-600 uppercase tracking-wider">Container Defense</p>
-                <p className="text-xs font-bold text-stone-900">Docker & Pod SecurityContext</p>
+                <p className="text-[11px] font-medium text-[#555555] uppercase tracking-wider">Container Defense</p>
+                <p className="text-xs font-bold text-[#111111]">Docker & Pod SecurityContext</p>
               </div>
             </div>
             <div className="flex items-center gap-2.5">
@@ -372,17 +372,17 @@ return (
                 <FileCheck className="w-4 h-4" />
               </div>
               <div>
-                <p className="text-[11px] font-medium text-stone-600 uppercase tracking-wider">IaC Guardrails</p>
-                <p className="text-xs font-bold text-stone-900">Checkov & Policy-as-Code</p>
+                <p className="text-[11px] font-medium text-[#555555] uppercase tracking-wider">IaC Guardrails</p>
+                <p className="text-xs font-bold text-[#111111]">Checkov & Policy-as-Code</p>
               </div>
             </div>
             <div className="flex items-center gap-2.5">
-              <div className="p-2 rounded-xl bg-purple-50 border border-purple-100 text-purple-600">
+              <div className="p-2 rounded-xl bg-[#FFF4EE] border border-[#FFD4C0] text-[#C2410C]">
                 <Award className="w-4 h-4" />
               </div>
               <div>
-                <p className="text-[11px] font-medium text-stone-600 uppercase tracking-wider">Assessment Capstone</p>
-                <p className="text-xs font-bold text-stone-900">100-Point Audit Report</p>
+                <p className="text-[11px] font-medium text-[#555555] uppercase tracking-wider">Assessment Capstone</p>
+                <p className="text-xs font-bold text-[#111111]">100-Point Audit Report</p>
               </div>
             </div>
           </div>
@@ -407,11 +407,11 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-5 py-2.5 rounded-2xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? "bg-[#18181b] text-white shadow-xs"
-                    : "bg-white text-stone-600 hover:text-stone-900 border border-stone-200 hover:border-stone-300"
+                    ? "bg-[#111111] text-white shadow-xs"
+                    : "bg-white text-[#555555] hover:text-[#111111] border border-[#E5E5E5] hover:border-[#D4D4D8]"
                 }`}
               >
-                <Icon className={`w-4 h-4 ${isActive ? "text-[#ea580c]" : "text-stone-600"}`} />
+                <Icon className={`w-4 h-4 ${isActive ? "text-[#C2410C]" : "text-[#555555]"}`} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -425,8 +425,8 @@ return (
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
             {/* Sidebar / Lesson Navigation */}
             <div className="lg:col-span-1 space-y-2">
-              <div className="p-4 rounded-3xl bg-white border border-stone-200 shadow-xs relative lg:sticky lg:top-6">
-                <p className="text-xs font-mono font-bold text-stone-600 uppercase tracking-wider mb-3">
+              <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] shadow-xs relative lg:sticky lg:top-6">
+                <p className="text-xs font-mono font-bold text-[#555555] uppercase tracking-wider mb-3">
                   Module Curriculum
                 </p>
                 <div className="space-y-1">
@@ -445,19 +445,19 @@ return (
                       onClick={() => setActiveLesson(l.num)}
                       className={`w-full text-left px-3 py-2 rounded-xl text-xs font-medium transition cursor-pointer flex items-center justify-between ${
                         activeLesson === l.num
-                          ? "bg-orange-50 text-[#ea580c] font-bold border border-orange-200"
-                          : "text-stone-600 hover:bg-stone-50 hover:text-stone-900"
+                          ? "bg-orange-50 text-[#C2410C] font-bold border border-orange-200"
+                          : "text-[#555555] hover:bg-[#FAFAFA] hover:text-[#111111]"
                       }`}
                     >
                       <span className="truncate">{l.title}</span>
-                      <ChevronRight className={`w-3.5 h-3.5 shrink-0 ${activeLesson === l.num ? "text-[#ea580c]" : "text-stone-600"}`} />
+                      <ChevronRight className={`w-3.5 h-3.5 shrink-0 ${activeLesson === l.num ? "text-[#C2410C]" : "text-[#555555]"}`} />
                     </button>
                   ))}
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-stone-200">
-                  <div className="p-3 rounded-2xl bg-[#f6f4ee] border border-[#e7e3da] text-[11px] text-stone-600 leading-relaxed">
-                    <p className="font-bold text-stone-800 mb-1 flex items-center gap-1">
+                <div className="mt-6 pt-4 border-t border-[#E5E5E5]">
+                  <div className="p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-[11px] text-[#555555] leading-relaxed">
+                    <p className="font-bold text-[#111111] mb-1 flex items-center gap-1">
                       <Sparkles className="w-3.5 h-3.5 text-orange-600" />
                       Suggested Time: 8–10h
                     </p>
@@ -471,18 +471,18 @@ return (
             <div className="lg:col-span-3 space-y-6">
               {/* LESSON 1 */}
               {activeLesson === 1 && (
-                <div className="p-6 md:p-8 rounded-3xl bg-white border border-stone-200 shadow-xs space-y-6">
+                <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-6">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#ea580c]">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
                       Lesson 1
                     </span>
-                    <h2 className="text-xl md:text-2xl font-bold text-stone-900">
+                    <h2 className="text-xl md:text-2xl font-bold text-[#111111]">
                       Cloud Architecture and the Shared-Responsibility Model
                     </h2>
                   </div>
 
-                  <div className="space-y-4 text-stone-700 text-sm leading-relaxed">
-                    <h3 className="text-base font-bold text-stone-900">1.1 What is Cloud Computing?</h3>
+                  <div className="space-y-4 text-[#555555] text-sm leading-relaxed">
+                    <h3 className="text-base font-bold text-[#111111]">1.1 What is Cloud Computing?</h3>
                     <p>
                       Cloud computing provides access to computing resources—such as virtual machines, storage,
                       databases, networks, application platforms, and managed services—through provider-operated
@@ -495,29 +495,29 @@ return (
                       intended audience.
                     </p>
 
-                    <h3 className="text-base font-bold text-stone-900 pt-2">1.2 The Three Major Service Models</h3>
-                    <div className="overflow-x-auto border border-stone-200 rounded-2xl">
+                    <h3 className="text-base font-bold text-[#111111] pt-2">1.2 The Three Major Service Models</h3>
+                    <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl">
                       <table className="w-full text-xs text-left">
-                        <thead className="bg-stone-50 border-b border-stone-200 text-stone-700 font-bold uppercase tracking-wider">
+                        <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] text-[#555555] font-bold uppercase tracking-wider">
                           <tr>
                             <th className="p-3">Model</th>
                             <th className="p-3">What the Provider Primarily Operates</th>
                             <th className="p-3">What the Customer Still Needs to Secure</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-stone-200 text-stone-600">
+                        <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                           <tr>
-                            <td className="p-3 font-bold text-stone-900">IaaS (Infrastructure as a Service)</td>
+                            <td className="p-3 font-bold text-[#111111]">IaaS (Infrastructure as a Service)</td>
                             <td className="p-3">Physical facilities, core virtualization, host hardware, underlying cloud control plane</td>
                             <td className="p-3">Guest OS, installed apps, identities, data encryption, firewall rules, workload configuration</td>
                           </tr>
                           <tr>
-                            <td className="p-3 font-bold text-stone-900">PaaS (Platform as a Service)</td>
+                            <td className="p-3 font-bold text-[#111111]">PaaS (Platform as a Service)</td>
                             <td className="p-3">Infrastructure, OS patching, runtime container engines, hardware clustering</td>
                             <td className="p-3">Application source code, identity permissions, data access controls, platform configuration</td>
                           </tr>
                           <tr>
-                            <td className="p-3 font-bold text-stone-900">SaaS (Software as a Service)</td>
+                            <td className="p-3 font-bold text-[#111111]">SaaS (Software as a Service)</td>
                             <td className="p-3">The application software, runtime, operating system, and backend database maintenance</td>
                             <td className="p-3">User access, MFA enforcement, account security, data-sharing settings, tenant permissions</td>
                           </tr>
@@ -535,9 +535,9 @@ return (
                       </div>
                     </div>
 
-                    <h3 className="text-base font-bold text-stone-900 pt-2">1.3 Shared Responsibility in Practice</h3>
+                    <h3 className="text-base font-bold text-[#111111] pt-2">1.3 Shared Responsibility in Practice</h3>
                     <p>Imagine a company hosts its web application in the cloud:</p>
-                    <ul className="list-disc pl-5 space-y-1.5 text-stone-700 text-xs md:text-sm">
+                    <ul className="list-disc pl-5 space-y-1.5 text-[#555555] text-xs md:text-sm">
                       <li>The provider is responsible for the security of its underlying facilities and infrastructure.</li>
                       <li>The customer is responsible for appropriately configuring access to its application data.</li>
                       <li>The customer must restrict administrative permissions and protect application credentials.</li>
@@ -546,38 +546,38 @@ return (
                       <li>A managed service reduces infrastructure maintenance, but it does <strong>not</strong> eliminate the need for security configuration.</li>
                     </ul>
 
-                    <h3 className="text-base font-bold text-stone-900 pt-2">1.4 A Simple Cloud Security Architecture</h3>
+                    <h3 className="text-base font-bold text-[#111111] pt-2">1.4 A Simple Cloud Security Architecture</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs">
-                      <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                        <strong className="text-stone-900 block mb-1">1. Identities & Workloads</strong>
-                        <p className="text-stone-600">Federated identity &bull; MFA &bull; Short-lived workload identities &bull; Least privilege</p>
+                      <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <strong className="text-[#111111] block mb-1">1. Identities & Workloads</strong>
+                        <p className="text-[#555555]">Federated identity &bull; MFA &bull; Short-lived workload identities &bull; Least privilege</p>
                       </div>
-                      <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                        <strong className="text-stone-900 block mb-1">2. Policy Enforcement</strong>
-                        <p className="text-stone-600">IAM Roles &bull; Resource policies &bull; Conditions &bull; Permission boundaries</p>
+                      <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <strong className="text-[#111111] block mb-1">2. Policy Enforcement</strong>
+                        <p className="text-[#555555]">IAM Roles &bull; Resource policies &bull; Conditions &bull; Permission boundaries</p>
                       </div>
-                      <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                        <strong className="text-stone-900 block mb-1">3. Compute & Data</strong>
-                        <p className="text-stone-600">Hardened VMs &bull; Sandboxed Pods &bull; Encrypted storage buckets &bull; Backups</p>
+                      <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <strong className="text-[#111111] block mb-1">3. Compute & Data</strong>
+                        <p className="text-[#555555]">Hardened VMs &bull; Sandboxed Pods &bull; Encrypted storage buckets &bull; Backups</p>
                       </div>
-                      <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                        <strong className="text-stone-900 block mb-1">4. Visibility & IR</strong>
-                        <p className="text-stone-600">CloudTrail / Audit logs &bull; Continuous posture scanning &bull; Automated alerts</p>
+                      <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <strong className="text-[#111111] block mb-1">4. Visibility & IR</strong>
+                        <p className="text-[#555555]">CloudTrail / Audit logs &bull; Continuous posture scanning &bull; Automated alerts</p>
                       </div>
                     </div>
 
-                    <h3 className="text-base font-bold text-stone-900 pt-2">1.5 Cloud Deployment Boundaries</h3>
+                    <h3 className="text-base font-bold text-[#111111] pt-2">1.5 Cloud Deployment Boundaries</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                      <div className="p-3 rounded-xl bg-white border border-stone-200">
-                        <strong className="text-stone-900 block mb-1">Control Plane vs Data Plane</strong>
-                        <p className="text-stone-600">
+                      <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+                        <strong className="text-[#111111] block mb-1">Control Plane vs Data Plane</strong>
+                        <p className="text-[#555555]">
                           <strong>Control Plane:</strong> APIs, SDKs, and consoles that create, modify, or destroy resources.<br />
                           <strong>Data Plane:</strong> Operations that read, process, or transmit actual workload data (e.g., database queries or S3 GETs).
                         </p>
                       </div>
-                      <div className="p-3 rounded-xl bg-white border border-stone-200">
-                        <strong className="text-stone-900 block mb-1">Administrative Scopes</strong>
-                        <p className="text-stone-600">
+                      <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+                        <strong className="text-[#111111] block mb-1">Administrative Scopes</strong>
+                        <p className="text-[#555555]">
                           <strong>Tenant / Org:</strong> Top-level boundary enclosing billing and root policies.<br />
                           <strong>Account / Project:</strong> Isolated administrative envelope with distinct IAM and network domains.
                         </p>
@@ -588,9 +588,9 @@ return (
                     <div className="mt-6 p-4 rounded-2xl bg-orange-50/60 border border-orange-200 text-xs space-y-3">
                       <div className="flex items-center gap-2">
                         <CheckCircle2 className="w-4 h-4 text-orange-600" />
-                        <strong className="text-stone-900 text-sm">Checkpoint: The Shared-Responsibility Rule</strong>
+                        <strong className="text-[#111111] text-sm">Checkpoint: The Shared-Responsibility Rule</strong>
                       </div>
-                      <p className="text-stone-700">
+                      <p className="text-[#555555]">
                         Why does an organization remain responsible for storage permissions and application identities
                         even when utilizing a fully managed serverless cloud database or managed object storage?
                       </p>
@@ -612,7 +612,7 @@ return (
                                 ? idx === 1
                                   ? "bg-emerald-100 border-emerald-300 text-emerald-950 font-semibold"
                                   : "bg-red-100 border-red-300 text-red-950 font-semibold"
-                                : "bg-white border-stone-200 hover:border-stone-300 text-stone-700"
+                                : "bg-white border-[#E5E5E5] hover:border-[#D4D4D8] text-[#555555]"
                             }`}
                           >
                             {opt}
@@ -633,17 +633,17 @@ return (
 
               {/* LESSON 2 */}
               {activeLesson === 2 && (
-                <div className="p-6 md:p-8 rounded-3xl bg-white border border-stone-200 shadow-xs space-y-6">
+                <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-6">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#ea580c]">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
                       Lesson 2
                     </span>
-                    <h2 className="text-xl md:text-2xl font-bold text-stone-900">
+                    <h2 className="text-xl md:text-2xl font-bold text-[#111111]">
                       Identity and Access Management (IAM)
                     </h2>
                   </div>
 
-                  <div className="space-y-4 text-stone-700 text-sm leading-relaxed">
+                  <div className="space-y-4 text-[#555555] text-sm leading-relaxed">
                     <p>
                       IAM is the control system that determines <em>who or what</em> can perform <em>which action</em> on{" "}
                       <em>which resource</em>, under <em>what conditions</em>.
@@ -653,54 +653,54 @@ return (
                       abused to execute unauthorized destructive actions without ever exploiting a classic software vulnerability.
                     </p>
 
-                    <h3 className="text-base font-bold text-stone-900 pt-2">2.1 Core IAM Concepts</h3>
-                    <div className="overflow-x-auto border border-stone-200 rounded-2xl">
+                    <h3 className="text-base font-bold text-[#111111] pt-2">2.1 Core IAM Concepts</h3>
+                    <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl">
                       <table className="w-full text-xs text-left">
-                        <thead className="bg-stone-50 border-b border-stone-200 text-stone-700 font-bold uppercase tracking-wider">
+                        <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] text-[#555555] font-bold uppercase tracking-wider">
                           <tr>
                             <th className="p-3">Concept</th>
                             <th className="p-3">Meaning</th>
                             <th className="p-3">Example</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-stone-200 text-stone-600">
+                        <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                           <tr>
-                            <td className="p-3 font-bold text-stone-900">Principal</td>
+                            <td className="p-3 font-bold text-[#111111]">Principal</td>
                             <td className="p-3">An identity making a request</td>
                             <td className="p-3">Human user, container pod, Lambda function, CI/CD worker</td>
                           </tr>
                           <tr>
-                            <td className="p-3 font-bold text-stone-900">Authentication</td>
+                            <td className="p-3 font-bold text-[#111111]">Authentication</td>
                             <td className="p-3">Establishing and validating identity</td>
                             <td className="p-3">OIDC federated token, FIDO2 WebAuthn passkey, IAM access key</td>
                           </tr>
                           <tr>
-                            <td className="p-3 font-bold text-stone-900">Authorization</td>
+                            <td className="p-3 font-bold text-[#111111]">Authorization</td>
                             <td className="p-3">Deciding what the authenticated identity may execute</td>
                             <td className="p-3">Can read object but cannot delete bucket or change ACL</td>
                           </tr>
                           <tr>
-                            <td className="p-3 font-bold text-stone-900">Role</td>
+                            <td className="p-3 font-bold text-[#111111]">Role</td>
                             <td className="p-3">A reusable collection of permissions assumed dynamically</td>
                             <td className="p-3">Read-only storage auditor role; EKS Node instance profile</td>
                           </tr>
                           <tr>
-                            <td className="p-3 font-bold text-stone-900">Policy</td>
+                            <td className="p-3 font-bold text-[#111111]">Policy</td>
                             <td className="p-3">A JSON document specifying access rules</td>
                             <td className="p-3">Permit specific s3:GetObject on specific bucket prefix</td>
                           </tr>
                           <tr>
-                            <td className="p-3 font-bold text-stone-900">Trust Policy</td>
+                            <td className="p-3 font-bold text-[#111111]">Trust Policy</td>
                             <td className="p-3">Defines which principals are permitted to assume a role</td>
                             <td className="p-3">sts:AssumeRoleWithWebIdentity granted to Kubernetes OIDC provider</td>
                           </tr>
                           <tr>
-                            <td className="p-3 font-bold text-stone-900">Workload Identity</td>
+                            <td className="p-3 font-bold text-[#111111]">Workload Identity</td>
                             <td className="p-3">Identity used by software rather than human operators</td>
                             <td className="p-3">Microservice querying cloud database without hardcoded passwords</td>
                           </tr>
                           <tr>
-                            <td className="p-3 font-bold text-stone-900">Temporary Credentials</td>
+                            <td className="p-3 font-bold text-[#111111]">Temporary Credentials</td>
                             <td className="p-3">Cryptographic tokens with strictly limited lifetime (15m–12h)</td>
                             <td className="p-3">AWS STS temporary session tokens; GCP short-lived OAuth tokens</td>
                           </tr>
@@ -708,7 +708,7 @@ return (
                       </table>
                     </div>
 
-                    <h3 className="text-base font-bold text-stone-900 pt-2">2.2 The Principle of Least Privilege</h3>
+                    <h3 className="text-base font-bold text-[#111111] pt-2">2.2 The Principle of Least Privilege</h3>
                     <p>
                       Least privilege requires granting <strong>only</strong> the minimal permissions necessary to
                       perform a defined task. Compare these two policy patterns:
@@ -721,7 +721,7 @@ return (
                             <X className="w-4 h-4 text-red-600" /> Overly Broad Policy (Toxic Wildcard)
                           </span>
                         </div>
-                        <pre className="p-3 rounded-xl bg-stone-900 text-red-300 font-mono text-[11px] overflow-x-auto">
+                        <pre className="p-3 rounded-xl bg-[#111111] text-red-300 font-mono text-[11px] overflow-x-auto">
 {`{
   "Version": "2012-10-17",
   "Statement": [
@@ -744,7 +744,7 @@ return (
                             <Check className="w-4 h-4 text-emerald-600" /> Scoped Least-Privilege Policy
                           </span>
                         </div>
-                        <pre className="p-3 rounded-xl bg-stone-900 text-emerald-300 font-mono text-[11px] overflow-x-auto">
+                        <pre className="p-3 rounded-xl bg-[#111111] text-emerald-300 font-mono text-[11px] overflow-x-auto">
 {`{
   "Version": "2012-10-17",
   "Statement": [
@@ -762,39 +762,39 @@ return (
                       </div>
                     </div>
 
-                    <h3 className="text-base font-bold text-stone-900 pt-2">2.3 Common IAM Assessment Findings</h3>
-                    <div className="overflow-x-auto border border-stone-200 rounded-2xl">
+                    <h3 className="text-base font-bold text-[#111111] pt-2">2.3 Common IAM Assessment Findings</h3>
+                    <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl">
                       <table className="w-full text-xs text-left">
-                        <thead className="bg-stone-50 border-b border-stone-200 text-stone-700 font-bold uppercase tracking-wider">
+                        <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] text-[#555555] font-bold uppercase tracking-wider">
                           <tr>
                             <th className="p-3">Finding</th>
                             <th className="p-3">Why It Matters</th>
                             <th className="p-3">Typical Remediation</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-stone-200 text-stone-600">
+                        <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                           <tr>
-                            <td className="p-3 font-bold text-stone-900">Wildcard Actions</td>
+                            <td className="p-3 font-bold text-[#111111]">Wildcard Actions</td>
                             <td className="p-3">Grants dozens of destructive commands alongside needed read calls</td>
                             <td className="p-3">Replace with explicitly enumerated API actions (e.g., s3:GetObject)</td>
                           </tr>
                           <tr>
-                            <td className="p-3 font-bold text-stone-900">Wildcard Resources</td>
+                            <td className="p-3 font-bold text-[#111111]">Wildcard Resources</td>
                             <td className="p-3">Extends authorization across completely unrelated production resources</td>
                             <td className="p-3">Constrain Resource to designated ARNs or tagged resource scopes</td>
                           </tr>
                           <tr>
-                            <td className="p-3 font-bold text-stone-900">Unrestricted Role Assumption</td>
+                            <td className="p-3 font-bold text-[#111111]">Unrestricted Role Assumption</td>
                             <td className="p-3">Allows untrusted entities or anonymous accounts to assume privileged roles</td>
                             <td className="p-3">Add strict Principal checks, external ID conditions, and SAML/OIDC scopes</td>
                           </tr>
                           <tr>
-                            <td className="p-3 font-bold text-stone-900">Long-Lived Access Keys</td>
+                            <td className="p-3 font-bold text-[#111111]">Long-Lived Access Keys</td>
                             <td className="p-3">Static credentials leaked in git remain valid indefinitely</td>
                             <td className="p-3">Deactivate static keys; adopt IAM Roles Anywhere or OIDC workload identity</td>
                           </tr>
                           <tr>
-                            <td className="p-3 font-bold text-stone-900">Stale Accounts & Keys</td>
+                            <td className="p-3 font-bold text-[#111111]">Stale Accounts & Keys</td>
                             <td className="p-3">Orphaned accounts from departed personnel create dormant backdoors</td>
                             <td className="p-3">Enforce 90-day credential rotation and automated offboarding reaper scripts</td>
                           </tr>
@@ -802,12 +802,12 @@ return (
                       </table>
                     </div>
 
-                    <h3 className="text-base font-bold text-stone-900 pt-2">2.4 How IAM Access is Evaluated</h3>
-                    <p className="text-xs text-stone-600">
+                    <h3 className="text-base font-bold text-[#111111] pt-2">2.4 How IAM Access is Evaluated</h3>
+                    <p className="text-xs text-[#555555]">
                       Never assume reading a single JSON file yields the full answer. Effective authorization represents
                       the intersection of multiple boundaries:
                     </p>
-                    <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 font-mono text-xs space-y-2">
+                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs space-y-2">
                       <div className="flex items-center gap-2">
                         <span className="px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold">Rule 1</span>
                         <span>By default, all requests are implicitly denied.</span>
@@ -827,53 +827,53 @@ return (
 
               {/* LESSON 3 */}
               {activeLesson === 3 && (
-                <div className="p-6 md:p-8 rounded-3xl bg-white border border-stone-200 shadow-xs space-y-6">
+                <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-6">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#ea580c]">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
                       Lesson 3
                     </span>
-                    <h2 className="text-xl md:text-2xl font-bold text-stone-900">
+                    <h2 className="text-xl md:text-2xl font-bold text-[#111111]">
                       IAM Policies and Privilege-Escalation Risk
                     </h2>
                   </div>
 
-                  <div className="space-y-4 text-stone-700 text-sm leading-relaxed">
+                  <div className="space-y-4 text-[#555555] text-sm leading-relaxed">
                     <p>
                       In cloud environments, a permission can become critical not only because of the sensitive data it
                       reads, but because of what it permits a principal to <em>change</em> or <em>become</em>.
                     </p>
 
-                    <h3 className="text-base font-bold text-stone-900">3.1 High-Risk Actions Deserving Special Scrutiny</h3>
+                    <h3 className="text-base font-bold text-[#111111]">3.1 High-Risk Actions Deserving Special Scrutiny</h3>
                     <p>During an authorized review, immediately flag permissions that allow an identity to:</p>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                      <div className="p-3 rounded-2xl bg-stone-50 border border-stone-200">
-                        <strong className="text-stone-900 block mb-1">Create or Modify IAM Entities</strong>
-                        <p className="text-stone-600">
+                      <div className="p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <strong className="text-[#111111] block mb-1">Create or Modify IAM Entities</strong>
+                        <p className="text-[#555555]">
                           <code>iam:CreatePolicyVersion</code>, <code>iam:SetDefaultPolicyVersion</code>: Allows an attacker to edit their own policy to grant <code>*/*</code> admin.
                         </p>
                       </div>
-                      <div className="p-3 rounded-2xl bg-stone-50 border border-stone-200">
-                        <strong className="text-stone-900 block mb-1">Attach Policies or Add Users to Groups</strong>
-                        <p className="text-stone-600">
+                      <div className="p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <strong className="text-[#111111] block mb-1">Attach Policies or Add Users to Groups</strong>
+                        <p className="text-[#555555]">
                           <code>iam:AttachUserPolicy</code>, <code>iam:AddUserToGroup</code>: Allows elevating self or peer identities to Administrators.
                         </p>
                       </div>
-                      <div className="p-3 rounded-2xl bg-stone-50 border border-stone-200">
-                        <strong className="text-stone-900 block mb-1">Create Access Keys or Logins</strong>
-                        <p className="text-stone-600">
+                      <div className="p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <strong className="text-[#111111] block mb-1">Create Access Keys or Logins</strong>
+                        <p className="text-[#555555]">
                           <code>iam:CreateAccessKey</code>, <code>iam:CreateLoginProfile</code>: Generates credentials for another high-privilege account.
                         </p>
                       </div>
-                      <div className="p-3 rounded-2xl bg-stone-50 border border-stone-200">
-                        <strong className="text-stone-900 block mb-1">Pass Powerful Roles to Workloads</strong>
-                        <p className="text-stone-600">
+                      <div className="p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <strong className="text-[#111111] block mb-1">Pass Powerful Roles to Workloads</strong>
+                        <p className="text-[#555555]">
                           <code>iam:PassRole</code> combined with <code>ec2:RunInstances</code> or <code>lambda:CreateFunction</code>: Boots compute running under an admin role to steal its temporary credentials.
                         </p>
                       </div>
                     </div>
 
-                    <h3 className="text-base font-bold text-stone-900 pt-2">3.2 Trust Policies vs Permission Policies</h3>
-                    <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2 text-xs">
+                    <h3 className="text-base font-bold text-[#111111] pt-2">3.2 Trust Policies vs Permission Policies</h3>
+                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs">
                       <p>
                         A role has two distinct policy surfaces that must both be audited:
                       </p>
@@ -886,12 +886,12 @@ return (
                       </p>
                     </div>
 
-                    <h3 className="text-base font-bold text-stone-900 pt-2">3.3 Automated Policy Analysis with AWS IAM Access Analyzer</h3>
+                    <h3 className="text-base font-bold text-[#111111] pt-2">3.3 Automated Policy Analysis with AWS IAM Access Analyzer</h3>
                     <p>
                       Hyperscalers provide formal mathematical logic analyzers (such as AWS IAM Access Analyzer) to validate
                       policy syntax, check against security best practices, and flag external cross-account grants.
                     </p>
-                    <div className="p-3 rounded-xl bg-stone-900 text-stone-100 font-mono text-xs">
+                    <div className="p-3 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs">
                       aws access-analyzer validate-policy --policy-document file://policy.json --policy-type IDENTITY_POLICY
                     </div>
                   </div>
@@ -900,17 +900,17 @@ return (
 
               {/* LESSON 4 */}
               {activeLesson === 4 && (
-                <div className="p-6 md:p-8 rounded-3xl bg-white border border-stone-200 shadow-xs space-y-6">
+                <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-6">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#ea580c]">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
                       Lesson 4
                     </span>
-                    <h2 className="text-xl md:text-2xl font-bold text-stone-900">
+                    <h2 className="text-xl md:text-2xl font-bold text-[#111111]">
                       Cloud Misconfigurations and Exposure Assessment
                     </h2>
                   </div>
 
-                  <div className="space-y-4 text-stone-700 text-sm leading-relaxed">
+                  <div className="space-y-4 text-[#555555] text-sm leading-relaxed">
                     <p>
                       A cloud misconfiguration occurs when a resource or security control is configured in a manner that
                       creates unnecessary exposure, access, or operational risk.
@@ -921,36 +921,36 @@ return (
                       are essential.
                     </p>
 
-                    <h3 className="text-base font-bold text-stone-900 pt-2">4.1 Cloud Attack Surface Inventory</h3>
+                    <h3 className="text-base font-bold text-[#111111] pt-2">4.1 Cloud Attack Surface Inventory</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs">
-                      <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                        <strong className="text-stone-900 block mb-1">Identities</strong>
-                        <span className="text-stone-600">Users, groups, roles, workload identities, trust policies, access keys</span>
+                      <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <strong className="text-[#111111] block mb-1">Identities</strong>
+                        <span className="text-[#555555]">Users, groups, roles, workload identities, trust policies, access keys</span>
                       </div>
-                      <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                        <strong className="text-stone-900 block mb-1">Storage & DBs</strong>
-                        <span className="text-stone-600">Object buckets, snapshot ACLs, public databases, TLS configurations</span>
+                      <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <strong className="text-[#111111] block mb-1">Storage & DBs</strong>
+                        <span className="text-[#555555]">Object buckets, snapshot ACLs, public databases, TLS configurations</span>
                       </div>
-                      <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                        <strong className="text-stone-900 block mb-1">Networks</strong>
-                        <span className="text-stone-600">Security groups, public IPs, routing tables, VPC peering, NAT gateways</span>
+                      <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <strong className="text-[#111111] block mb-1">Networks</strong>
+                        <span className="text-[#555555]">Security groups, public IPs, routing tables, VPC peering, NAT gateways</span>
                       </div>
-                      <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                        <strong className="text-stone-900 block mb-1">Compute</strong>
-                        <span className="text-stone-600">VM instances, serverless functions, container nodes, runtime profiles</span>
+                      <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <strong className="text-[#111111] block mb-1">Compute</strong>
+                        <span className="text-[#555555]">VM instances, serverless functions, container nodes, runtime profiles</span>
                       </div>
-                      <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                        <strong className="text-stone-900 block mb-1">Secrets & KMS</strong>
-                        <span className="text-stone-600">Key policies, rotation intervals, Secrets Manager access policies</span>
+                      <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <strong className="text-[#111111] block mb-1">Secrets & KMS</strong>
+                        <span className="text-[#555555]">Key policies, rotation intervals, Secrets Manager access policies</span>
                       </div>
-                      <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                        <strong className="text-stone-900 block mb-1">IaC Pipelines</strong>
-                        <span className="text-stone-600">Terraform templates, CloudFormation stacks, GitOps sync pipelines</span>
+                      <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <strong className="text-[#111111] block mb-1">IaC Pipelines</strong>
+                        <span className="text-[#555555]">Terraform templates, CloudFormation stacks, GitOps sync pipelines</span>
                       </div>
                     </div>
 
-                    <h3 className="text-base font-bold text-stone-900 pt-2">4.2 High-Priority Misconfiguration Patterns</h3>
-                    <ul className="list-disc pl-5 space-y-1 text-xs md:text-sm text-stone-700">
+                    <h3 className="text-base font-bold text-[#111111] pt-2">4.2 High-Priority Misconfiguration Patterns</h3>
+                    <ul className="list-disc pl-5 space-y-1 text-xs md:text-sm text-[#555555]">
                       <li><strong>Public Object Storage:</strong> Storage bucket or database exposed without authentication.</li>
                       <li><strong>Unrestricted Management Ingress:</strong> Ports 22 (SSH), 3389 (RDP), or 8080 exposed to 0.0.0.0/0.</li>
                       <li><strong>Excessive Workload Entitlements:</strong> Background workers granted AdministratorAccess.</li>
@@ -958,12 +958,12 @@ return (
                       <li><strong>Disabled or Incomplete Logging:</strong> CloudTrail disabled or retained for less than 90 days.</li>
                     </ul>
 
-                    <h3 className="text-base font-bold text-stone-900 pt-2">4.3 The Risk Prioritization Formula</h3>
-                    <div className="p-4 rounded-2xl bg-orange-50/70 border border-orange-200 text-stone-900 text-xs space-y-2">
-                      <div className="font-mono font-bold text-sm text-[#ea580c]">
+                    <h3 className="text-base font-bold text-[#111111] pt-2">4.3 The Risk Prioritization Formula</h3>
+                    <div className="p-4 rounded-2xl bg-orange-50/70 border border-orange-200 text-[#111111] text-xs space-y-2">
+                      <div className="font-mono font-bold text-sm text-[#C2410C]">
                         Priority &asymp; Exposure &times; Privilege &times; Data Impact &times; Exploitability
                       </div>
-                      <p className="text-stone-600 text-[11px] leading-relaxed">
+                      <p className="text-[#555555] text-[11px] leading-relaxed">
                         A finding's severity must incorporate environmental context. An open marketing bucket serving public company logos
                         has High Exposure but Low Data Impact. A private database snapshot containing raw customer records has Low Exposure
                         externally, but Critical Data Impact if an internal developer account is hijacked.
@@ -975,17 +975,17 @@ return (
 
               {/* LESSON 5 */}
               {activeLesson === 5 && (
-                <div className="p-6 md:p-8 rounded-3xl bg-white border border-stone-200 shadow-xs space-y-6">
+                <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-6">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#ea580c]">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
                       Lesson 5
                     </span>
-                    <h2 className="text-xl md:text-2xl font-bold text-stone-900">
+                    <h2 className="text-xl md:text-2xl font-bold text-[#111111]">
                       Container Security Fundamentals
                     </h2>
                   </div>
 
-                  <div className="space-y-4 text-stone-700 text-sm leading-relaxed">
+                  <div className="space-y-4 text-[#555555] text-sm leading-relaxed">
                     <p>
                       Containers package an application and its dependencies to execute consistently across environments.
                       They rely on shared host operating system kernel namespaces and cgroups rather than hardware-level
@@ -996,44 +996,44 @@ return (
                       image vulnerabilities, configuration defects, registry compromise, and runtime escapes.
                     </p>
 
-                    <h3 className="text-base font-bold text-stone-900 pt-2">5.1 Common Container Security Failures</h3>
-                    <div className="overflow-x-auto border border-stone-200 rounded-2xl">
+                    <h3 className="text-base font-bold text-[#111111] pt-2">5.1 Common Container Security Failures</h3>
+                    <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl">
                       <table className="w-full text-xs text-left">
-                        <thead className="bg-stone-50 border-b border-stone-200 text-stone-700 font-bold uppercase tracking-wider">
+                        <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] text-[#555555] font-bold uppercase tracking-wider">
                           <tr>
                             <th className="p-3">Risk</th>
                             <th className="p-3">What Can Go Wrong</th>
                             <th className="p-3">Required Security Control</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-stone-200 text-stone-600">
+                        <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                           <tr>
-                            <td className="p-3 font-bold text-stone-900">Running as Root (UID 0)</td>
+                            <td className="p-3 font-bold text-[#111111]">Running as Root (UID 0)</td>
                             <td className="p-3">App vulnerability yields root privileges on container and easier host escape</td>
                             <td className="p-3">Enforce non-root execution via <code>USER node</code> or <code>runAsNonRoot: true</code></td>
                           </tr>
                           <tr>
-                            <td className="p-3 font-bold text-stone-900">Privileged Container Mode</td>
+                            <td className="p-3 font-bold text-[#111111]">Privileged Container Mode</td>
                             <td className="p-3">Disables all Linux cgroup/namespace barriers, exposing full host devices</td>
                             <td className="p-3">Never use <code>--privileged</code>; drop all capabilities except necessary ones</td>
                           </tr>
                           <tr>
-                            <td className="p-3 font-bold text-stone-900">Floating Tags (e.g. :latest)</td>
+                            <td className="p-3 font-bold text-[#111111]">Floating Tags (e.g. :latest)</td>
                             <td className="p-3">Builds pull upstream modifications without notice, risking supply-chain poison</td>
                             <td className="p-3">Pin base images to immutable sha256 digests (<code>@sha256:digest</code>)</td>
                           </tr>
                           <tr>
-                            <td className="p-3 font-bold text-stone-900">Embedded Secrets in Layers</td>
+                            <td className="p-3 font-bold text-[#111111]">Embedded Secrets in Layers</td>
                             <td className="p-3">Secrets committed via RUN/COPY persist in historical layer tarballs</td>
                             <td className="p-3">Inject secrets dynamically at runtime or use Docker build secrets (<code>--mount=type=secret</code>)</td>
                           </tr>
                           <tr>
-                            <td className="p-3 font-bold text-stone-900">Writable Root Filesystem</td>
+                            <td className="p-3 font-bold text-[#111111]">Writable Root Filesystem</td>
                             <td className="p-3">Attacker can download backdoors or overwrite system binaries</td>
                             <td className="p-3">Configure <code>readOnlyRootFilesystem: true</code> with dedicated ephemeral <code>tmpfs</code></td>
                           </tr>
                           <tr>
-                            <td className="p-3 font-bold text-stone-900">docker.sock Mounting</td>
+                            <td className="p-3 font-bold text-[#111111]">docker.sock Mounting</td>
                             <td className="p-3">Workload with access to host daemon can spin up root containers on host</td>
                             <td className="p-3">Strictly prohibit mounting <code>/var/run/docker.sock</code> into application containers</td>
                           </tr>
@@ -1041,9 +1041,9 @@ return (
                       </table>
                     </div>
 
-                    <h3 className="text-base font-bold text-stone-900 pt-2">5.2 Hardened Dockerfile Example (Node.js)</h3>
+                    <h3 className="text-base font-bold text-[#111111] pt-2">5.2 Hardened Dockerfile Example (Node.js)</h3>
                     <div className="relative">
-                      <pre className="p-4 rounded-2xl bg-stone-900 text-stone-100 font-mono text-xs overflow-x-auto">
+                      <pre className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
 {`# 1. Pin to immutable SHA256 digest on an official minimal base
 FROM node:22-alpine@sha256:d834a74a1e944f2d72f232e0e9ec01859bfe032ffdf2828b6134b419b33a5d7c
 
@@ -1076,18 +1076,18 @@ CMD ["node", "server.js"]`}
                             `FROM node:22-alpine@sha256:d834a74a1e944f2d72f232e0e9ec01859bfe032ffdf2828b6134b419b33a5d7c\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --omit=dev && npm cache clean --force\nCOPY --chown=node:node . .\nENV NODE_ENV=production\nUSER node\nEXPOSE 3000\nCMD ["node", "server.js"]`
                           )
                         }
-                        className="absolute top-3 right-3 p-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 text-xs flex items-center gap-1 cursor-pointer"
+                        className="absolute top-3 right-3 p-1.5 rounded-lg bg-[#262626] hover:bg-[#3F3F46] text-neutral-300 text-xs flex items-center gap-1 cursor-pointer"
                       >
                         {copiedSnippets["dockerfile"] ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                         <span>{copiedSnippets["dockerfile"] ? "Copied" : "Copy"}</span>
                       </button>
                     </div>
 
-                    <h3 className="text-base font-bold text-stone-900 pt-2">5.3 Essential .dockerignore Exclusions</h3>
-                    <p className="text-xs text-stone-600">
+                    <h3 className="text-base font-bold text-[#111111] pt-2">5.3 Essential .dockerignore Exclusions</h3>
+                    <p className="text-xs text-[#555555]">
                       Never allow local credentials, secrets, or git history to enter the Docker build context:
                     </p>
-                    <div className="p-3 rounded-xl bg-stone-900 font-mono text-xs text-amber-300">
+                    <div className="p-3 rounded-xl bg-[#111111] font-mono text-xs text-amber-300">
                       .git<br />
                       .env<br />
                       .env.*<br />
@@ -1103,17 +1103,17 @@ CMD ["node", "server.js"]`}
 
               {/* LESSON 6 */}
               {activeLesson === 6 && (
-                <div className="p-6 md:p-8 rounded-3xl bg-white border border-stone-200 shadow-xs space-y-6">
+                <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-6">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#ea580c]">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
                       Lesson 6
                     </span>
-                    <h2 className="text-xl md:text-2xl font-bold text-stone-900">
+                    <h2 className="text-xl md:text-2xl font-bold text-[#111111]">
                       Kubernetes Security and Workload Isolation
                     </h2>
                   </div>
 
-                  <div className="space-y-4 text-stone-700 text-sm leading-relaxed">
+                  <div className="space-y-4 text-[#555555] text-sm leading-relaxed">
                     <p>
                       Kubernetes automates container orchestration across fleets of compute nodes. However, orchestrators
                       introduce cluster APIs, service accounts, RBAC bindings, secrets storage, and software-defined networks.
@@ -1123,13 +1123,13 @@ CMD ["node", "server.js"]`}
                       configurations, missing network segmentation, and supply chain vulnerabilities as premier attack vectors.
                     </p>
 
-                    <h3 className="text-base font-bold text-stone-900 pt-2">6.1 Hardened Pod Specification</h3>
-                    <p className="text-xs text-stone-600">
+                    <h3 className="text-base font-bold text-[#111111] pt-2">6.1 Hardened Pod Specification</h3>
+                    <p className="text-xs text-[#555555]">
                       Kubernetes Pods must declare strict <code>securityContext</code> directives adhering to the{" "}
                       <em>Restricted Pod Security Standard</em>:
                     </p>
 
-                    <pre className="p-4 rounded-2xl bg-stone-900 text-stone-100 font-mono text-xs overflow-x-auto">
+                    <pre className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
 {`apiVersion: v1
 kind: Pod
 metadata:
@@ -1163,13 +1163,13 @@ spec:
           memory: "256Mi"`}
                     </pre>
 
-                    <h3 className="text-base font-bold text-stone-900 pt-2">6.2 Scoped RBAC vs Cluster-Admin</h3>
+                    <h3 className="text-base font-bold text-[#111111] pt-2">6.2 Scoped RBAC vs Cluster-Admin</h3>
                     <p>
                       Workloads requiring access to Kubernetes APIs must use namespace-scoped <strong>Roles</strong> rather than
                       cluster-wide <code>ClusterRoles</code>:
                     </p>
 
-                    <pre className="p-4 rounded-2xl bg-stone-900 text-emerald-300 font-mono text-xs overflow-x-auto">
+                    <pre className="p-4 rounded-2xl bg-[#111111] text-emerald-300 font-mono text-xs overflow-x-auto">
 {`apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
@@ -1180,7 +1180,7 @@ rules:
     resources: ["configmaps"]
     verbs: ["get", "list"]`}
                     </pre>
-                    <p className="text-xs text-stone-600">
+                    <p className="text-xs text-[#555555]">
                       Granting permissions like <code>pods/exec</code>, <code>secrets</code>, or <code>deployments/create</code> across
                       all namespaces allows complete cluster takeover.
                     </p>
@@ -1190,17 +1190,17 @@ rules:
 
               {/* LESSON 7 */}
               {activeLesson === 7 && (
-                <div className="p-6 md:p-8 rounded-3xl bg-white border border-stone-200 shadow-xs space-y-6">
+                <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-6">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#ea580c]">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
                       Lesson 7
                     </span>
-                    <h2 className="text-xl md:text-2xl font-bold text-stone-900">
+                    <h2 className="text-xl md:text-2xl font-bold text-[#111111]">
                       Cloud Misconfiguration Assessment Methodology
                     </h2>
                   </div>
 
-                  <div className="space-y-4 text-stone-700 text-sm leading-relaxed">
+                  <div className="space-y-4 text-[#555555] text-sm leading-relaxed">
                     <p>
                       A repeatable cloud security assessment proceeds through seven structured phases to ensure complete coverage,
                       minimize business disruption, and eliminate recurring risks.
@@ -1237,24 +1237,24 @@ rules:
                           desc: "Codify checks into CI/CD pipelines (e.g. Checkov pre-commit hooks and GitHub Actions) to prevent misconfigured IaC from ever deploying."
                         }
                       ].map((item, idx) => (
-                        <div key={idx} className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200 flex items-start gap-3">
-                          <span className="w-6 h-6 rounded-full bg-orange-100 text-[#ea580c] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                        <div key={idx} className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-start gap-3">
+                          <span className="w-6 h-6 rounded-full bg-orange-100 text-[#C2410C] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
                             {idx + 1}
                           </span>
                           <div>
-                            <strong className="text-stone-900 text-xs md:text-sm block">{item.phase}</strong>
-                            <p className="text-stone-600 text-xs mt-0.5 leading-relaxed">{item.desc}</p>
+                            <strong className="text-[#111111] text-xs md:text-sm block">{item.phase}</strong>
+                            <p className="text-[#555555] text-xs mt-0.5 leading-relaxed">{item.desc}</p>
                           </div>
                         </div>
                       ))}
                     </div>
 
-                    <h3 className="text-base font-bold text-stone-900 pt-2">7.1 Automated IaC Scanning with Checkov</h3>
-                    <p className="text-xs text-stone-600">
+                    <h3 className="text-base font-bold text-[#111111] pt-2">7.1 Automated IaC Scanning with Checkov</h3>
+                    <p className="text-xs text-[#555555]">
                       Checkov is an industry-standard static code analysis tool for infrastructure-as-code (Terraform,
                       CloudFormation, Kubernetes manifests, Dockerfiles, and Helm charts):
                     </p>
-                    <div className="p-3 rounded-xl bg-stone-900 text-emerald-300 font-mono text-xs">
+                    <div className="p-3 rounded-xl bg-[#111111] text-emerald-300 font-mono text-xs">
                       checkov -d ./infrastructure --framework terraform,kubernetes,dockerfile
                     </div>
                   </div>
@@ -1263,77 +1263,77 @@ rules:
 
               {/* LESSON 8 */}
               {activeLesson === 8 && (
-                <div className="p-6 md:p-8 rounded-3xl bg-white border border-stone-200 shadow-xs space-y-6">
+                <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-6">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#ea580c]">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
                       Lesson 8
                     </span>
-                    <h2 className="text-xl md:text-2xl font-bold text-stone-900">
+                    <h2 className="text-xl md:text-2xl font-bold text-[#111111]">
                       Monitoring, Incident Response and Recovery
                     </h2>
                   </div>
 
-                  <div className="space-y-4 text-stone-700 text-sm leading-relaxed">
+                  <div className="space-y-4 text-[#555555] text-sm leading-relaxed">
                     <p>
                       A misconfiguration assessment must evaluate not only preventive safeguards, but also an organization's
                       capability to detect and contain incidents when prevention fails.
                     </p>
 
-                    <h3 className="text-base font-bold text-stone-900 pt-2">8.1 Critical Cloud Telemetry Signals</h3>
-                    <div className="overflow-x-auto border border-stone-200 rounded-2xl">
+                    <h3 className="text-base font-bold text-[#111111] pt-2">8.1 Critical Cloud Telemetry Signals</h3>
+                    <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl">
                       <table className="w-full text-xs text-left">
-                        <thead className="bg-stone-50 border-b border-stone-200 text-stone-700 font-bold uppercase tracking-wider">
+                        <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] text-[#555555] font-bold uppercase tracking-wider">
                           <tr>
                             <th className="p-3">Signal</th>
                             <th className="p-3">Operational Significance</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-stone-200 text-stone-600">
+                        <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                           <tr>
-                            <td className="p-3 font-bold text-stone-900">New Privileged Roles / Policies</td>
+                            <td className="p-3 font-bold text-[#111111]">New Privileged Roles / Policies</td>
                             <td className="p-3">Potential privilege escalation or rogue administrator persistence</td>
                           </tr>
                           <tr>
-                            <td className="p-3 font-bold text-stone-900">Public Access Block Disabled</td>
+                            <td className="p-3 font-bold text-[#111111]">Public Access Block Disabled</td>
                             <td className="p-3">Immediate risk of massive data exfiltration or unintended exposure</td>
                           </tr>
                           <tr>
-                            <td className="p-3 font-bold text-stone-900">Inbound Security Group Altered to 0.0.0.0/0</td>
+                            <td className="p-3 font-bold text-[#111111]">Inbound Security Group Altered to 0.0.0.0/0</td>
                             <td className="p-3">Direct perimeter compromise opening access to internal databases</td>
                           </tr>
                           <tr>
-                            <td className="p-3 font-bold text-stone-900">Audit Logging Disabled (StopLogging)</td>
+                            <td className="p-3 font-bold text-[#111111]">Audit Logging Disabled (StopLogging)</td>
                             <td className="p-3">Adversary evading defense and destroying audit trails</td>
                           </tr>
                           <tr>
-                            <td className="p-3 font-bold text-stone-900">Anomalous Pod Exec (kubectl exec)</td>
+                            <td className="p-3 font-bold text-[#111111]">Anomalous Pod Exec (kubectl exec)</td>
                             <td className="p-3">Interactive shell access inside production container clusters</td>
                           </tr>
                         </tbody>
                       </table>
                     </div>
 
-                    <h3 className="text-base font-bold text-stone-900 pt-2">8.2 The 5-Step Cloud Containment & Recovery Workflow</h3>
+                    <h3 className="text-base font-bold text-[#111111] pt-2">8.2 The 5-Step Cloud Containment & Recovery Workflow</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3 text-xs">
-                      <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                        <strong className="text-stone-900 block mb-1">1. Identify & Verify</strong>
-                        <p className="text-stone-600">Confirm affected identity, resource, timestamps, and audit log entries.</p>
+                      <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <strong className="text-[#111111] block mb-1">1. Identify & Verify</strong>
+                        <p className="text-[#555555]">Confirm affected identity, resource, timestamps, and audit log entries.</p>
                       </div>
                       <div className="p-3 rounded-xl bg-orange-50 border border-orange-200 text-orange-950">
                         <strong className="block mb-1">2. Contain Safely</strong>
-                        <p className="text-stone-600">Attach DenyAll policy, revoke active STS sessions, isolate pod network.</p>
+                        <p className="text-[#555555]">Attach DenyAll policy, revoke active STS sessions, isolate pod network.</p>
                       </div>
-                      <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                        <strong className="text-stone-900 block mb-1">3. Investigate Impact</strong>
-                        <p className="text-stone-600">Audit CloudTrail & VPC Flow logs to establish exact blast radius.</p>
+                      <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <strong className="text-[#111111] block mb-1">3. Investigate Impact</strong>
+                        <p className="text-[#555555]">Audit CloudTrail & VPC Flow logs to establish exact blast radius.</p>
                       </div>
-                      <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                        <strong className="text-stone-900 block mb-1">4. Eradicate & Recover</strong>
-                        <p className="text-stone-600">Rotate all keys, redeploy verified IaC, restore from clean snapshots.</p>
+                      <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <strong className="text-[#111111] block mb-1">4. Eradicate & Recover</strong>
+                        <p className="text-[#555555]">Rotate all keys, redeploy verified IaC, restore from clean snapshots.</p>
                       </div>
-                      <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                        <strong className="text-stone-900 block mb-1">5. Retest & Guardrail</strong>
-                        <p className="text-stone-600">Deploy Checkov / SCP preventive rules to prevent recurrence forever.</p>
+                      <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <strong className="text-[#111111] block mb-1">5. Retest & Guardrail</strong>
+                        <p className="text-[#555555]">Deploy Checkov / SCP preventive rules to prevent recurrence forever.</p>
                       </div>
                     </div>
                   </div>
@@ -1345,16 +1345,16 @@ rules:
                 <button
                   disabled={activeLesson === 1}
                   onClick={() => setActiveLesson((prev) => Math.max(1, prev - 1))}
-                  className="px-4 py-2 rounded-xl text-xs font-bold border border-stone-200 bg-white text-stone-700 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-stone-50 transition cursor-pointer flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-xl text-xs font-bold border border-[#E5E5E5] bg-white text-[#555555] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#FAFAFA] transition cursor-pointer flex items-center gap-1.5"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Previous Lesson</span>
                 </button>
-                <span className="text-xs font-mono text-stone-600">Lesson {activeLesson} of 8</span>
+                <span className="text-xs font-mono text-[#555555]">Lesson {activeLesson} of 8</span>
                 <button
                   disabled={activeLesson === 8}
                   onClick={() => setActiveLesson((prev) => Math.min(8, prev + 1))}
-                  className="px-4 py-2 rounded-xl text-xs font-bold bg-[#ea580c] text-white disabled:opacity-40 disabled:cursor-not-allowed hover:bg-orange-600 transition cursor-pointer flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-xl text-xs font-bold bg-[#C2410C] text-white disabled:opacity-40 disabled:cursor-not-allowed hover:bg-orange-600 transition cursor-pointer flex items-center gap-1.5"
                 >
                   <span>Next Lesson</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -1370,19 +1370,19 @@ rules:
         {activeTab === "labs" && (
           <div className="space-y-8">
             {/* Lab 1 */}
-            <div className="p-6 md:p-8 rounded-3xl bg-white border border-stone-200 shadow-xs space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+            <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#ea580c]">
+                  <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
                     Lab 1 &bull; Practical
                   </span>
-                  <h3 className="text-lg font-bold text-stone-900">IAM Policy Audit & Least-Privilege Generator</h3>
+                  <h3 className="text-lg font-bold text-[#111111]">IAM Policy Audit & Least-Privilege Generator</h3>
                 </div>
-                <span className="text-xs font-semibold px-2 py-0.5 rounded bg-stone-100 text-stone-700">
+                <span className="text-xs font-semibold px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555]">
                   Beginner &ndash; Intermediate
                 </span>
               </div>
-              <p className="text-xs md:text-sm text-stone-700">
+              <p className="text-xs md:text-sm text-[#555555]">
                 A reporting workload in <code>production</code> only needs to read reports from{" "}
                 <code>arn:aws:s3:::prep-demo-reports/*</code>. Audit its active policy and generate a hardened replacement.
               </p>
@@ -1390,7 +1390,7 @@ rules:
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-bold text-stone-700">Policy Under Inspection</span>
+                    <span className="text-xs font-bold text-[#555555]">Policy Under Inspection</span>
                     <div className="flex gap-1.5">
                       <button
                         onClick={() => {
@@ -1398,7 +1398,7 @@ rules:
                           setLab1Analyzed(false);
                         }}
                         className={`px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer ${
-                          lab1PolicyView === "overprivileged" ? "bg-red-100 text-red-900 font-bold" : "bg-stone-100 text-stone-600"
+                          lab1PolicyView === "overprivileged" ? "bg-red-100 text-red-900 font-bold" : "bg-[#F4F4F5] text-[#555555]"
                         }`}
                       >
                         Active Production Policy
@@ -1409,14 +1409,14 @@ rules:
                           setLab1Analyzed(false);
                         }}
                         className={`px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer ${
-                          lab1PolicyView === "leastprivilege" ? "bg-emerald-100 text-emerald-900 font-bold" : "bg-stone-100 text-stone-600"
+                          lab1PolicyView === "leastprivilege" ? "bg-emerald-100 text-emerald-900 font-bold" : "bg-[#F4F4F5] text-[#555555]"
                         }`}
                       >
                         Proposed Hardened Policy
                       </button>
                     </div>
                   </div>
-                  <pre className="p-4 rounded-2xl bg-stone-900 text-stone-100 font-mono text-xs overflow-x-auto min-h-[220px]">
+                  <pre className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto min-h-[220px]">
 {lab1PolicyView === "overprivileged"
   ? `{
   "Version": "2012-10-17",
@@ -1446,15 +1446,15 @@ rules:
                   </pre>
                   <button
                     onClick={() => setLab1Analyzed(true)}
-                    className="mt-3 w-full py-2.5 rounded-xl bg-[#ea580c] text-white text-xs font-bold hover:bg-orange-600 transition flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="mt-3 w-full py-2.5 rounded-xl bg-[#C2410C] text-white text-xs font-bold hover:bg-orange-600 transition flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <Search className="w-3.5 h-3.5" />
                     <span>Run IAM Policy Security Audit</span>
                   </button>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs space-y-3">
-                  <strong className="text-stone-900 block text-xs uppercase tracking-wider font-mono">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-3">
+                  <strong className="text-[#111111] block text-xs uppercase tracking-wider font-mono">
                     Audit & Access Analyzer Telemetry
                   </strong>
                   {lab1Analyzed ? (
@@ -1484,7 +1484,7 @@ rules:
                       </div>
                     )
                   ) : (
-                    <p className="text-stone-600 text-xs italic">
+                    <p className="text-[#555555] text-xs italic">
                       Click &quot;Run IAM Policy Security Audit&quot; to execute static analysis against the loaded document.
                     </p>
                   )}
@@ -1493,27 +1493,27 @@ rules:
             </div>
 
             {/* Lab 2 */}
-            <div className="p-6 md:p-8 rounded-3xl bg-white border border-stone-200 shadow-xs space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+            <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#ea580c]">
+                  <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
                     Lab 2 &bull; Practical
                   </span>
-                  <h3 className="text-lg font-bold text-stone-900">Cloud Misconfiguration Triage & Risk Prioritization</h3>
+                  <h3 className="text-lg font-bold text-[#111111]">Cloud Misconfiguration Triage & Risk Prioritization</h3>
                 </div>
-                <span className="text-xs font-semibold px-2 py-0.5 rounded bg-stone-100 text-stone-700">
+                <span className="text-xs font-semibold px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555]">
                   Intermediate
                 </span>
               </div>
-              <p className="text-xs md:text-sm text-stone-700">
+              <p className="text-xs md:text-sm text-[#555555]">
                 Review 5 fictional asset configurations. Calculate risk priority scores using the formula{" "}
-                <code className="text-[#ea580c] font-bold">Priority = Exposure &times; Privilege &times; DataImpact &times; Exploitability</code>{" "}
+                <code className="text-[#C2410C] font-bold">Priority = Exposure &times; Privilege &times; DataImpact &times; Exploitability</code>{" "}
                 and toggle remediation status.
               </p>
 
-              <div className="overflow-x-auto border border-stone-200 rounded-2xl">
+              <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-stone-50 border-b border-stone-200 text-stone-700 font-bold uppercase tracking-wider">
+                  <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] text-[#555555] font-bold uppercase tracking-wider">
                     <tr>
                       <th className="p-3">Asset</th>
                       <th className="p-3">Observed State</th>
@@ -1523,22 +1523,22 @@ rules:
                       <th className="p-3">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-200 text-stone-600">
+                  <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                     {lab2Assets.map((asset) => {
                       const score = asset.exposure * asset.privilege * asset.dataImpact * asset.exploitability;
                       return (
-                        <tr key={asset.id} className="hover:bg-stone-50/60">
-                          <td className="p-3 font-bold text-stone-900 whitespace-nowrap">{asset.asset}</td>
-                          <td className="p-3 font-mono text-[11px] text-stone-700">{asset.observed}</td>
+                        <tr key={asset.id} className="hover:bg-[#FAFAFA]/60">
+                          <td className="p-3 font-bold text-[#111111] whitespace-nowrap">{asset.asset}</td>
+                          <td className="p-3 font-mono text-[11px] text-[#555555]">{asset.observed}</td>
                           <td className="p-3">{asset.concern}</td>
-                          <td className="p-3 font-mono font-bold text-[#ea580c]">{score.toLocaleString()}</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">{score.toLocaleString()}</td>
                           <td className="p-3">
                             <span
                               className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                                 asset.status === "Remediated"
                                   ? "bg-emerald-100 text-emerald-800"
                                   : asset.status === "Verified"
-                                  ? "bg-blue-100 text-blue-800"
+                                  ? "bg-[#F4F4F5] text-[#111111]"
                                   : "bg-amber-100 text-amber-800"
                               }`}
                             >
@@ -1548,7 +1548,7 @@ rules:
                           <td className="p-3">
                             <button
                               onClick={() => toggleVerifyAsset(asset.id)}
-                              className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-stone-900 text-white hover:bg-orange-600 transition cursor-pointer"
+                              className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#111111] text-white hover:bg-orange-600 transition cursor-pointer"
                             >
                               Toggle
                             </button>
@@ -1562,26 +1562,26 @@ rules:
             </div>
 
             {/* Lab 3 */}
-            <div className="p-6 md:p-8 rounded-3xl bg-white border border-stone-200 shadow-xs space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+            <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#ea580c]">
+                  <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
                     Lab 3 &bull; Practical
                   </span>
-                  <h3 className="text-lg font-bold text-stone-900">Docker Image & Container Hardening (NIST SP 800-190)</h3>
+                  <h3 className="text-lg font-bold text-[#111111]">Docker Image & Container Hardening (NIST SP 800-190)</h3>
                 </div>
-                <span className="text-xs font-semibold px-2 py-0.5 rounded bg-stone-100 text-stone-700">
+                <span className="text-xs font-semibold px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555]">
                   Intermediate
                 </span>
               </div>
-              <p className="text-xs md:text-sm text-stone-700">
+              <p className="text-xs md:text-sm text-[#555555]">
                 Inspect a vulnerable Dockerfile, execute an image inspection scan, and review supply-chain remediation.
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-bold text-stone-700">Dockerfile Variant</span>
+                    <span className="text-xs font-bold text-[#555555]">Dockerfile Variant</span>
                     <div className="flex gap-1.5">
                       <button
                         onClick={() => {
@@ -1589,7 +1589,7 @@ rules:
                           setLab3ScanReport(null);
                         }}
                         className={`px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer ${
-                          lab3Step === "vulnerable" ? "bg-red-100 text-red-900 font-bold" : "bg-stone-100 text-stone-600"
+                          lab3Step === "vulnerable" ? "bg-red-100 text-red-900 font-bold" : "bg-[#F4F4F5] text-[#555555]"
                         }`}
                       >
                         Insecure Dockerfile
@@ -1600,7 +1600,7 @@ rules:
                           setLab3ScanReport(null);
                         }}
                         className={`px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer ${
-                          lab3Step === "hardened" ? "bg-emerald-100 text-emerald-900 font-bold" : "bg-stone-100 text-stone-600"
+                          lab3Step === "hardened" ? "bg-emerald-100 text-emerald-900 font-bold" : "bg-[#F4F4F5] text-[#555555]"
                         }`}
                       >
                         NIST-Hardened Dockerfile
@@ -1608,7 +1608,7 @@ rules:
                     </div>
                   </div>
 
-                  <pre className="p-4 rounded-2xl bg-stone-900 text-stone-100 font-mono text-xs overflow-x-auto min-h-[220px]">
+                  <pre className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto min-h-[220px]">
 {lab3Step === "vulnerable"
   ? `# INSECURE SAMPLE DOCKERFILE
 FROM node:latest
@@ -1633,15 +1633,15 @@ CMD ["node", "server.js"]`}
                   <button
                     onClick={runContainerScan}
                     disabled={lab3Scanning}
-                    className="mt-3 w-full py-2.5 rounded-xl bg-[#ea580c] text-white text-xs font-bold hover:bg-orange-600 transition flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                    className="mt-3 w-full py-2.5 rounded-xl bg-[#C2410C] text-white text-xs font-bold hover:bg-orange-600 transition flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                   >
                     <Search className="w-3.5 h-3.5" />
                     <span>{lab3Scanning ? "Analyzing Container Layers..." : "Run Container Vulnerability & Layer Scan"}</span>
                   </button>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs space-y-3">
-                  <strong className="text-stone-900 block text-xs uppercase tracking-wider font-mono">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-3">
+                  <strong className="text-[#111111] block text-xs uppercase tracking-wider font-mono">
                     Trivy / CIS Container Benchmark Report
                   </strong>
                   {lab3ScanReport ? (
@@ -1652,13 +1652,13 @@ CMD ["node", "server.js"]`}
                           <span>Security Score: {lab3ScanReport.score}</span>
                         </div>
                         {lab3ScanReport.issues.map((iss, i) => (
-                          <div key={i} className="p-2 rounded-xl bg-white border border-stone-200 flex items-start gap-2">
+                          <div key={i} className="p-2 rounded-xl bg-white border border-[#E5E5E5] flex items-start gap-2">
                             <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-red-100 text-red-800">
                               {iss.severity}
                             </span>
                             <div>
-                              <strong className="font-mono text-stone-900">{iss.rule}</strong>
-                              <p className="text-stone-600 text-[11px]">{iss.msg}</p>
+                              <strong className="font-mono text-[#111111]">{iss.rule}</strong>
+                              <p className="text-[#555555] text-[11px]">{iss.msg}</p>
                             </div>
                           </div>
                         ))}
@@ -1677,7 +1677,7 @@ CMD ["node", "server.js"]`}
                       </div>
                     )
                   ) : (
-                    <p className="text-stone-600 italic">
+                    <p className="text-[#555555] italic">
                       Click the scan button to simulate layer analysis and CIS Docker benchmark auditing.
                     </p>
                   )}
@@ -1686,26 +1686,26 @@ CMD ["node", "server.js"]`}
             </div>
 
             {/* Lab 4 */}
-            <div className="p-6 md:p-8 rounded-3xl bg-white border border-stone-200 shadow-xs space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+            <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#ea580c]">
+                  <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
                     Lab 4 &bull; Practical
                   </span>
-                  <h3 className="text-lg font-bold text-stone-900">Kubernetes Pod SecurityContext & RBAC Isolation</h3>
+                  <h3 className="text-lg font-bold text-[#111111]">Kubernetes Pod SecurityContext & RBAC Isolation</h3>
                 </div>
-                <span className="text-xs font-semibold px-2 py-0.5 rounded bg-stone-100 text-stone-700">
+                <span className="text-xs font-semibold px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555]">
                   Intermediate &ndash; Advanced
                 </span>
               </div>
-              <p className="text-xs md:text-sm text-stone-700">
+              <p className="text-xs md:text-sm text-[#555555]">
                 Configure workload security controls to achieve compliance with the Kubernetes{" "}
                 <strong>Restricted Pod Security Standard</strong>.
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <strong className="text-xs font-bold text-stone-800 block">Workload Hardening Toggles:</strong>
+                  <strong className="text-xs font-bold text-[#111111] block">Workload Hardening Toggles:</strong>
                   {[
                     { key: "nonRoot", label: "runAsNonRoot: true (Prohibit UID 0)" },
                     { key: "noPrivilegeEscalation", label: "allowPrivilegeEscalation: false (Block setuid)" },
@@ -1716,7 +1716,7 @@ CMD ["node", "server.js"]`}
                   ].map((item) => (
                     <label
                       key={item.key}
-                      className="flex items-center gap-2.5 p-2.5 rounded-xl bg-stone-50 border border-stone-200 hover:bg-stone-100/60 transition cursor-pointer text-xs"
+                      className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] hover:bg-[#F4F4F5]/60 transition cursor-pointer text-xs"
                     >
                       <input
                         type="checkbox"
@@ -1726,27 +1726,27 @@ CMD ["node", "server.js"]`}
                         }
                         className="rounded text-orange-600 focus:ring-orange-500 w-4 h-4"
                       />
-                      <span className="font-mono text-stone-800">{item.label}</span>
+                      <span className="font-mono text-[#111111]">{item.label}</span>
                     </label>
                   ))}
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 flex flex-col justify-between text-xs">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-col justify-between text-xs">
                   <div>
-                    <strong className="text-stone-900 block font-mono uppercase tracking-wider mb-2">
+                    <strong className="text-[#111111] block font-mono uppercase tracking-wider mb-2">
                       Pod Security Standards Compliance
                     </strong>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-bold text-stone-700">Admission Compliance Score:</span>
-                      <span className="text-sm font-bold font-mono text-[#ea580c]">{getK8sSecurityScore()}%</span>
+                      <span className="text-xs font-bold text-[#555555]">Admission Compliance Score:</span>
+                      <span className="text-sm font-bold font-mono text-[#C2410C]">{getK8sSecurityScore()}%</span>
                     </div>
-                    <div className="w-full bg-stone-200 rounded-full h-2.5 mb-4">
+                    <div className="w-full bg-[#E5E5E5] rounded-full h-2.5 mb-4">
                       <div
-                        className="bg-[#ea580c] h-2.5 rounded-full transition-all duration-300"
+                        className="bg-[#C2410C] h-2.5 rounded-full transition-all duration-300"
                         style={{ width: `${getK8sSecurityScore()}%` }}
                       />
                     </div>
-                    <div className="space-y-1.5 text-[11px] text-stone-600">
+                    <div className="space-y-1.5 text-[11px] text-[#555555]">
                       <p>
                         <strong>Privileged Standard:</strong> {getK8sSecurityScore() >= 0 ? "Allowed" : "Blocked"}
                       </p>
@@ -1764,7 +1764,7 @@ CMD ["node", "server.js"]`}
                     </div>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-stone-200 text-[11px] text-stone-600">
+                  <div className="mt-4 pt-3 border-t border-[#E5E5E5] text-[11px] text-[#555555]">
                     Target: Enable all 6 toggles to satisfy the NIST and Kubernetes official application security checklist.
                   </div>
                 </div>
@@ -1772,19 +1772,19 @@ CMD ["node", "server.js"]`}
             </div>
 
             {/* Lab 5 */}
-            <div className="p-6 md:p-8 rounded-3xl bg-white border border-stone-200 shadow-xs space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+            <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#ea580c]">
+                  <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
                     Lab 5 &bull; Practical
                   </span>
-                  <h3 className="text-lg font-bold text-stone-900">Infrastructure-as-Code (IaC) Scanning with Checkov</h3>
+                  <h3 className="text-lg font-bold text-[#111111]">Infrastructure-as-Code (IaC) Scanning with Checkov</h3>
                 </div>
-                <span className="text-xs font-semibold px-2 py-0.5 rounded bg-stone-100 text-stone-700">
+                <span className="text-xs font-semibold px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555]">
                   Intermediate &ndash; Advanced
                 </span>
               </div>
-              <p className="text-xs md:text-sm text-stone-700">
+              <p className="text-xs md:text-sm text-[#555555]">
                 Execute automated static analysis on Terraform and Kubernetes templates before CI/CD deployment.
               </p>
 
@@ -1793,7 +1793,7 @@ CMD ["node", "server.js"]`}
                   <button
                     onClick={() => triggerCheckovScan("raw")}
                     disabled={checkovScanning}
-                    className="px-4 py-2 rounded-xl bg-stone-900 text-white text-xs font-bold hover:bg-stone-800 transition cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
+                    className="px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#262626] transition cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
                   >
                     <Terminal className="w-3.5 h-3.5" />
                     <span>Run Checkov on Unhardened Manifests</span>
@@ -1801,14 +1801,14 @@ CMD ["node", "server.js"]`}
                   <button
                     onClick={() => triggerCheckovScan("remediated")}
                     disabled={checkovScanning}
-                    className="px-4 py-2 rounded-xl bg-[#ea580c] text-white text-xs font-bold hover:bg-orange-600 transition cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
+                    className="px-4 py-2 rounded-xl bg-[#C2410C] text-white text-xs font-bold hover:bg-orange-600 transition cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
                   >
                     <ShieldCheck className="w-3.5 h-3.5" />
                     <span>Apply Policy Fixes & Re-scan</span>
                   </button>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-900 font-mono text-xs text-stone-200 min-h-[200px] overflow-x-auto">
+                <div className="p-4 rounded-2xl bg-[#111111] font-mono text-xs text-neutral-200 min-h-[200px] overflow-x-auto">
                   {checkovScanning ? (
                     <div className="flex items-center gap-2 text-amber-400">
                       <RefreshCw className="w-4 h-4 animate-spin" />
@@ -1816,40 +1816,40 @@ CMD ["node", "server.js"]`}
                     </div>
                   ) : checkovState === "raw" ? (
                     <div className="space-y-2">
-                      <p className="text-stone-400">$ checkov -d ./lab-config</p>
+                      <p className="text-neutral-400">$ checkov -d ./lab-config</p>
                       <p className="text-red-400 font-bold">FAILED for resource: aws_s3_bucket.reports_store</p>
-                      <p className="text-stone-300">
+                      <p className="text-neutral-300">
                         &bull; CKV_AWS_20: &quot;Ensure S3 bucket has an explicit public-access block.&quot;
                       </p>
-                      <p className="text-stone-300">
+                      <p className="text-neutral-300">
                         &bull; CKV_AWS_21: &quot;Ensure S3 bucket has versioning enabled.&quot;
                       </p>
                       <p className="text-red-400 font-bold mt-2">FAILED for resource: kubernetes_pod.sample_api</p>
-                      <p className="text-stone-300">
+                      <p className="text-neutral-300">
                         &bull; CKV_K8S_20: &quot;Containers should run as a high-UID non-root user.&quot;
                       </p>
-                      <p className="text-stone-300">
+                      <p className="text-neutral-300">
                         &bull; CKV_K8S_22: &quot;Root filesystem should be configured as read-only.&quot;
                       </p>
-                      <div className="pt-2 border-t border-stone-800 text-stone-400">
+                      <div className="pt-2 border-t border-[#111111] text-neutral-400">
                         Summary: Passed: 3, Failed: 4, Skipped: 0
                       </div>
                     </div>
                   ) : checkovState === "remediated" ? (
                     <div className="space-y-2">
-                      <p className="text-stone-400">$ checkov -d ./lab-config --framework terraform,kubernetes</p>
+                      <p className="text-neutral-400">$ checkov -d ./lab-config --framework terraform,kubernetes</p>
                       <p className="text-emerald-400 font-bold">
                         PASSED for resource: aws_s3_bucket.reports_store (CKV_AWS_20, CKV_AWS_21)
                       </p>
                       <p className="text-emerald-400 font-bold">
                         PASSED for resource: kubernetes_pod.sample_api (CKV_K8S_20, CKV_K8S_22)
                       </p>
-                      <div className="pt-2 border-t border-stone-800 text-emerald-400 font-bold">
+                      <div className="pt-2 border-t border-[#111111] text-emerald-400 font-bold">
                         Summary: Passed: 7, Failed: 0, Skipped: 0 &bull; ALL POLICY-AS-CODE GATES PASSED
                       </div>
                     </div>
                   ) : (
-                    <p className="text-stone-400 italic">
+                    <p className="text-neutral-400 italic">
                       Click either scan button above to launch the interactive Checkov terminal simulator.
                     </p>
                   )}
@@ -1858,30 +1858,30 @@ CMD ["node", "server.js"]`}
             </div>
 
             {/* Lab 6 */}
-            <div className="p-6 md:p-8 rounded-3xl bg-white border border-stone-200 shadow-xs space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+            <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#ea580c]">
+                  <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
                     Lab 6 &bull; Practical
                   </span>
-                  <h3 className="text-lg font-bold text-stone-900">Incident Tabletop & Remediation Simulator</h3>
+                  <h3 className="text-lg font-bold text-[#111111]">Incident Tabletop & Remediation Simulator</h3>
                 </div>
-                <span className="text-xs font-semibold px-2 py-0.5 rounded bg-stone-100 text-stone-700">
+                <span className="text-xs font-semibold px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555]">
                   Advanced
                 </span>
               </div>
-              <p className="text-xs md:text-sm text-stone-700">
+              <p className="text-xs md:text-sm text-[#555555]">
                 <strong>Scenario:</strong> AWS GuardDuty fires an alert: an S3 bucket containing confidential student records was modified to allow public anonymous GET calls by a compromised workload service account. Step through live incident response.
               </p>
 
               <div className="space-y-3">
-                <div className="flex items-center gap-2 border-b border-stone-200 pb-2 overflow-x-auto text-xs font-medium">
+                <div className="flex items-center gap-2 border-b border-[#E5E5E5] pb-2 overflow-x-auto text-xs font-medium">
                   {[1, 2, 3, 4, 5].map((s) => (
                     <button
                       key={s}
                       onClick={() => setTabletopStep(s)}
                       className={`px-3 py-1.5 rounded-xl cursor-pointer ${
-                        tabletopStep === s ? "bg-[#ea580c] text-white font-bold" : "bg-stone-100 text-stone-600"
+                        tabletopStep === s ? "bg-[#C2410C] text-white font-bold" : "bg-[#F4F4F5] text-[#555555]"
                       }`}
                     >
                       Step {s}: {s === 1 ? "Identify" : s === 2 ? "Contain" : s === 3 ? "Investigate" : s === 4 ? "Eradicate" : "Retest"}
@@ -1889,19 +1889,19 @@ CMD ["node", "server.js"]`}
                   ))}
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs space-y-2">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-2">
                   {tabletopStep === 1 && (
                     <div>
-                      <strong className="text-stone-900 block mb-1">Step 1: Evidence Preservation & Verification</strong>
-                      <p className="text-stone-600">
+                      <strong className="text-[#111111] block mb-1">Step 1: Evidence Preservation & Verification</strong>
+                      <p className="text-[#555555]">
                         Export CloudTrail event records for <code>PutBucketPolicy</code> and <code>PutBucketAcl</code> over the past 24 hours. Verify the Principal ARN (<code>arn:aws:iam::123456789012:role/worker-service</code>) and originating source IP.
                       </p>
                     </div>
                   )}
                   {tabletopStep === 2 && (
                     <div className="space-y-2">
-                      <strong className="text-stone-900 block mb-1">Step 2: Rapid Containment Options</strong>
-                      <p className="text-stone-600">Select the safest containment measure to mitigate exfiltration without breaking active clusters:</p>
+                      <strong className="text-[#111111] block mb-1">Step 2: Rapid Containment Options</strong>
+                      <p className="text-[#555555]">Select the safest containment measure to mitigate exfiltration without breaking active clusters:</p>
                       <div className="space-y-1.5">
                         {[
                           { id: "del", text: "Delete the entire S3 bucket immediately." },
@@ -1916,7 +1916,7 @@ CMD ["node", "server.js"]`}
                                 ? opt.id === "block"
                                   ? "bg-emerald-100 border-emerald-300 text-emerald-950 font-bold"
                                   : "bg-red-100 border-red-300 text-red-950 font-bold"
-                                : "bg-white border-stone-200 hover:border-stone-300 text-stone-700"
+                                : "bg-white border-[#E5E5E5] hover:border-[#D4D4D8] text-[#555555]"
                             }`}
                           >
                             {opt.text}
@@ -1927,24 +1927,24 @@ CMD ["node", "server.js"]`}
                   )}
                   {tabletopStep === 3 && (
                     <div>
-                      <strong className="text-stone-900 block mb-1">Step 3: Blast Radius Investigation</strong>
-                      <p className="text-stone-600">
+                      <strong className="text-[#111111] block mb-1">Step 3: Blast Radius Investigation</strong>
+                      <p className="text-[#555555]">
                         Analyze S3 Server Access logs and CloudWatch metric filters to identify whether anonymous external IPs downloaded objects. Audit other permissions associated with the worker role.
                       </p>
                     </div>
                   )}
                   {tabletopStep === 4 && (
                     <div>
-                      <strong className="text-stone-900 block mb-1">Step 4: Eradication & Credential Rotation</strong>
-                      <p className="text-stone-600">
+                      <strong className="text-[#111111] block mb-1">Step 4: Eradication & Credential Rotation</strong>
+                      <p className="text-[#555555]">
                         Revoke all active STS session tokens for the worker role. Rotate database connection secrets stored in AWS Secrets Manager. Rebuild the container image without embedded tokens.
                       </p>
                     </div>
                   )}
                   {tabletopStep === 5 && (
                     <div>
-                      <strong className="text-stone-900 block mb-1">Step 5: Retest & Guardrail Enforcement</strong>
-                      <p className="text-stone-600">
+                      <strong className="text-[#111111] block mb-1">Step 5: Retest & Guardrail Enforcement</strong>
+                      <p className="text-[#555555]">
                         Deploy an AWS Service Control Policy (SCP) at the root Organizational Unit prohibiting anyone except the CloudSecOps role from modifying S3 Public Access Block settings.
                       </p>
                     </div>
@@ -1954,21 +1954,21 @@ CMD ["node", "server.js"]`}
             </div>
 
             {/* Interactive 9-Point Checklist */}
-            <div className="p-6 md:p-8 rounded-3xl bg-white border border-stone-200 shadow-xs space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+            <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                 <div>
-                  <h3 className="text-lg font-bold text-stone-900">Interactive Security Assessment Readiness Checklist</h3>
-                  <p className="text-xs text-stone-600">
+                  <h3 className="text-lg font-bold text-[#111111]">Interactive Security Assessment Readiness Checklist</h3>
+                  <p className="text-xs text-[#555555]">
                     Verify each foundational control with concrete technical evidence before declaring an environment hardened.
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="text-xs font-mono font-bold text-[#ea580c] bg-orange-50 border border-orange-200 px-3 py-1 rounded-xl">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 border border-orange-200 px-3 py-1 rounded-xl">
                     {checklistCompletedCount} / 9 Verified
                   </span>
                   <button
                     onClick={resetChecklist}
-                    className="p-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-600 text-xs transition cursor-pointer flex items-center gap-1"
+                    className="p-1.5 rounded-lg bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555] text-xs transition cursor-pointer flex items-center gap-1"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>Reset</span>
@@ -1976,9 +1976,9 @@ CMD ["node", "server.js"]`}
                 </div>
               </div>
 
-              <div className="w-full bg-stone-200 rounded-full h-2">
+              <div className="w-full bg-[#E5E5E5] rounded-full h-2">
                 <div
-                  className="bg-[#ea580c] h-2 rounded-full transition-all duration-300"
+                  className="bg-[#C2410C] h-2 rounded-full transition-all duration-300"
                   style={{ width: `${(checklistCompletedCount / 9) * 100}%` }}
                 />
               </div>
@@ -2001,7 +2001,7 @@ CMD ["node", "server.js"]`}
                     className={`flex items-start gap-2.5 p-3 rounded-2xl border transition cursor-pointer text-xs ${
                       checklist[item.id]
                         ? "bg-emerald-50/70 border-emerald-300 text-emerald-950 font-medium"
-                        : "bg-stone-50 border-stone-200 hover:bg-stone-100/60 text-stone-700"
+                        : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-[#F4F4F5]/60 text-[#555555]"
                     }`}
                   >
                     <input
@@ -2022,28 +2022,28 @@ CMD ["node", "server.js"]`}
         {/* TAB 3: CASE STUDY                                                        */}
         {/* ========================================================================= */}
         {activeTab === "case-study" && (
-          <div className="p-6 md:p-8 rounded-3xl bg-white border border-stone-200 shadow-xs space-y-6">
-            <div className="flex items-center gap-2 border-b border-stone-200 pb-4">
-              <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#ea580c]">
+          <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-6">
+            <div className="flex items-center gap-2 border-b border-[#E5E5E5] pb-4">
+              <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
                 Case Study
               </span>
-              <h2 className="text-xl md:text-2xl font-bold text-stone-900">
+              <h2 className="text-xl md:text-2xl font-bold text-[#111111]">
                 PrepSpaces Cloud-Native Infrastructure & EKS Posture Assessment
               </h2>
             </div>
 
-            <div className="space-y-4 text-stone-700 text-sm leading-relaxed">
+            <div className="space-y-4 text-[#555555] text-sm leading-relaxed">
               <p>
                 <strong>Architecture Context:</strong> PrepSpaces deploys its interactive coding assessment engine
                 across an Amazon Web Services (AWS) multi-account environment centered around an Amazon Elastic
                 Kubernetes Service (EKS) cluster.
               </p>
 
-              <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs space-y-2">
-                <strong className="text-stone-900 block font-mono uppercase tracking-wider">
+              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-2">
+                <strong className="text-[#111111] block font-mono uppercase tracking-wider">
                   Discovered Vulnerabilities During Internal Audit
                 </strong>
-                <ul className="list-disc pl-5 space-y-1.5 text-stone-700">
+                <ul className="list-disc pl-5 space-y-1.5 text-[#555555]">
                   <li>
                     <strong>Excessive EKS Node Role:</strong> The IAM instance profile attached to EC2 worker nodes possessed{" "}
                     <code>s3:*</code> and <code>ec2:*</code> permissions. A pod escaping its namespace could read instance metadata (IMDSv1) and seize full account control.
@@ -2061,29 +2061,29 @@ CMD ["node", "server.js"]`}
                 </ul>
               </div>
 
-              <h3 className="text-base font-bold text-stone-900 pt-2">Remediation Roadmap Implemented</h3>
+              <h3 className="text-base font-bold text-[#111111] pt-2">Remediation Roadmap Implemented</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                 <div className="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-emerald-950">
                   <strong className="block mb-1 font-bold">1. IAM Roles for Service Accounts (IRSA)</strong>
-                  <p className="text-stone-600">
+                  <p className="text-[#555555]">
                     Replaced static node instance profiles with OIDC-based IRSA. Workload pods now obtain scoped temporary STS tokens with zero node-level privilege inheritance. IMDSv2 was strictly enforced with hop limit 1.
                   </p>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-emerald-950">
                   <strong className="block mb-1 font-bold">2. Kubernetes NetworkPolicies & Calico CNI</strong>
-                  <p className="text-stone-600">
+                  <p className="text-[#555555]">
                     Configured zero-trust default-deny ingress and egress policies across all non-system namespaces. Sandbox pods cannot reach cluster DNS or internal services.
                   </p>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-emerald-950">
                   <strong className="block mb-1 font-bold">3. Checkov CI/CD Quality Gate</strong>
-                  <p className="text-stone-600">
+                  <p className="text-[#555555]">
                     Added Checkov policy-as-code validation to GitHub Actions. Pull requests containing unencrypted S3 buckets or wildcard IAM statements are blocked automatically before merge.
                   </p>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-emerald-950">
                   <strong className="block mb-1 font-bold">4. AWS GuardDuty & CloudTrail S3 Alerts</strong>
-                  <p className="text-stone-600">
+                  <p className="text-[#555555]">
                     Configured automated Lambda responders triggered by GuardDuty findings to automatically re-enable S3 Public Access Block within 3 seconds of any accidental modification.
                   </p>
                 </div>
@@ -2096,16 +2096,16 @@ CMD ["node", "server.js"]`}
         {/* TAB 4: QUIZ                                                               */}
         {/* ========================================================================= */}
         {activeTab === "quiz" && (
-          <div className="p-6 md:p-8 rounded-3xl bg-white border border-stone-200 shadow-xs space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+          <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
               <div>
-                <h2 className="text-xl md:text-2xl font-bold text-stone-900">Knowledge Check &mdash; Module 18 Quiz</h2>
-                <p className="text-xs text-stone-600">
+                <h2 className="text-xl md:text-2xl font-bold text-[#111111]">Knowledge Check &mdash; Module 18 Quiz</h2>
+                <p className="text-xs text-[#555555]">
                   Select the best answer for each question, then submit to receive your score and detailed rationale.
                 </p>
               </div>
               {quizSubmitted && (
-                <div className="px-3.5 py-1.5 rounded-xl bg-orange-50 border border-orange-200 text-[#ea580c] font-bold text-xs font-mono">
+                <div className="px-3.5 py-1.5 rounded-xl bg-orange-50 border border-orange-200 text-[#C2410C] font-bold text-xs font-mono">
                   Score: {calculateQuizScore()} / {quizQuestions.length} ({Math.round((calculateQuizScore() / quizQuestions.length) * 100)}%)
                 </div>
               )}
@@ -2113,12 +2113,12 @@ CMD ["node", "server.js"]`}
 
             <div className="space-y-6">
               {quizQuestions.map((q) => (
-                <div key={q.id} className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs space-y-2.5">
-                  <p className="font-bold text-stone-900 text-sm">{q.q}</p>
+                <div key={q.id} className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-2.5">
+                  <p className="font-bold text-[#111111] text-sm">{q.q}</p>
                   <div className="space-y-1.5">
                     {q.options.map((opt, idx) => {
                       const isSelected = quizAnswers[q.id] === idx;
-                      let btnStyle = "bg-white border-stone-200 text-stone-700 hover:border-stone-300";
+                      let btnStyle = "bg-white border-[#E5E5E5] text-[#555555] hover:border-[#D4D4D8]";
                       if (quizSubmitted) {
                         if (idx === q.correct) {
                           btnStyle = "bg-emerald-100 border-emerald-300 text-emerald-950 font-bold";
@@ -2126,7 +2126,7 @@ CMD ["node", "server.js"]`}
                           btnStyle = "bg-red-100 border-red-300 text-red-950 font-bold";
                         }
                       } else if (isSelected) {
-                        btnStyle = "bg-orange-100 border-orange-300 text-[#ea580c] font-bold";
+                        btnStyle = "bg-orange-100 border-orange-300 text-[#C2410C] font-bold";
                       }
                       return (
                         <button
@@ -2141,7 +2141,7 @@ CMD ["node", "server.js"]`}
                     })}
                   </div>
                   {quizSubmitted && (
-                    <div className="p-3 rounded-xl bg-stone-100 text-stone-700 text-xs leading-relaxed mt-2 border border-stone-200">
+                    <div className="p-3 rounded-xl bg-[#F4F4F5] text-[#555555] text-xs leading-relaxed mt-2 border border-[#E5E5E5]">
                       <strong>Rationale:</strong> {q.rationale}
                     </div>
                   )}
@@ -2149,13 +2149,13 @@ CMD ["node", "server.js"]`}
               ))}
             </div>
 
-            <div className="flex items-center justify-between pt-4 border-t border-stone-200">
+            <div className="flex items-center justify-between pt-4 border-t border-[#E5E5E5]">
               <button
                 onClick={() => {
                   setQuizSubmitted(true);
                 }}
                 disabled={quizSubmitted || Object.keys(quizAnswers).length < quizQuestions.length}
-                className="px-6 py-2.5 rounded-xl bg-[#ea580c] text-white text-xs font-bold hover:bg-orange-600 transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                className="px-6 py-2.5 rounded-xl bg-[#C2410C] text-white text-xs font-bold hover:bg-orange-600 transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
               >
                 Submit Quiz
               </button>
@@ -2165,7 +2165,7 @@ CMD ["node", "server.js"]`}
                     setQuizAnswers({});
                     setQuizSubmitted(false);
                   }}
-                  className="px-4 py-2 rounded-xl border border-stone-200 bg-white text-xs font-bold text-stone-700 hover:bg-stone-50 cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:bg-[#FAFAFA] cursor-pointer"
                 >
                   Retake Quiz
                 </button>
@@ -2178,17 +2178,17 @@ CMD ["node", "server.js"]`}
         {/* TAB 5: CAPSTONE PROJECT & RUBRIC                                         */}
         {/* ========================================================================= */}
         {activeTab === "capstone" && (
-          <div className="p-6 md:p-8 rounded-3xl bg-white border border-stone-200 shadow-xs space-y-6">
-            <div className="flex items-center gap-2 border-b border-stone-200 pb-4">
-              <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#ea580c]">
+          <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-6">
+            <div className="flex items-center gap-2 border-b border-[#E5E5E5] pb-4">
+              <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
                 Portfolio Capstone
               </span>
-              <h2 className="text-xl md:text-2xl font-bold text-stone-900">
+              <h2 className="text-xl md:text-2xl font-bold text-[#111111]">
                 Final Capstone: Cloud Security Posture Assessment & Remediation
               </h2>
             </div>
 
-            <div className="space-y-4 text-stone-700 text-sm leading-relaxed">
+            <div className="space-y-4 text-[#555555] text-sm leading-relaxed">
               <p>
                 <strong>Scenario:</strong> PrepSpaces is preparing a fictional cloud-hosted learning application for
                 a major production release. The environment includes an application API, a database, object storage,
@@ -2199,73 +2199,73 @@ CMD ["node", "server.js"]`}
                 recommending controls, and validating fixes.
               </p>
 
-              <h3 className="text-base font-bold text-stone-900 pt-2">Required Capstone Deliverables</h3>
+              <h3 className="text-base font-bold text-[#111111] pt-2">Required Capstone Deliverables</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                  <strong className="text-stone-900 block mb-1">A. Architecture & Scope</strong>
-                  <p className="text-stone-600">Produce a system diagram showing users, identities, APIs, data stores, VPC boundaries, container services, and logging destinations. Define shared responsibility bounds.</p>
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <strong className="text-[#111111] block mb-1">A. Architecture & Scope</strong>
+                  <p className="text-[#555555]">Produce a system diagram showing users, identities, APIs, data stores, VPC boundaries, container services, and logging destinations. Define shared responsibility bounds.</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                  <strong className="text-stone-900 block mb-1">B. IAM Assessment</strong>
-                  <p className="text-stone-600">Document permissions of administrators, CI/CD deployment identities, and workload roles. Flag excessive wildcards and risky trust relationships.</p>
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <strong className="text-[#111111] block mb-1">B. IAM Assessment</strong>
+                  <p className="text-[#555555]">Document permissions of administrators, CI/CD deployment identities, and workload roles. Flag excessive wildcards and risky trust relationships.</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                  <strong className="text-stone-900 block mb-1">C. Configuration Assessment</strong>
-                  <p className="text-stone-600">Assess storage policies, security groups, KMS keys, backups, and exposed endpoints with empirical evidence and severity rankings.</p>
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <strong className="text-[#111111] block mb-1">C. Configuration Assessment</strong>
+                  <p className="text-[#555555]">Assess storage policies, security groups, KMS keys, backups, and exposed endpoints with empirical evidence and severity rankings.</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                  <strong className="text-stone-900 block mb-1">D. Container & Kubernetes Review</strong>
-                  <p className="text-stone-600">Review Dockerfile specifications, base image digests, runtime privileges, secrets mounting, RBAC roles, and NetworkPolicy rules.</p>
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <strong className="text-[#111111] block mb-1">D. Container & Kubernetes Review</strong>
+                  <p className="text-[#555555]">Review Dockerfile specifications, base image digests, runtime privileges, secrets mounting, RBAC roles, and NetworkPolicy rules.</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                  <strong className="text-stone-900 block mb-1">E. Remediation & Rollback Plan</strong>
-                  <p className="text-stone-600">Identify owner, proposed patch, dependencies, impact analysis, and verified rollback procedure for every confirmed defect.</p>
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <strong className="text-[#111111] block mb-1">E. Remediation & Rollback Plan</strong>
+                  <p className="text-[#555555]">Identify owner, proposed patch, dependencies, impact analysis, and verified rollback procedure for every confirmed defect.</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                  <strong className="text-stone-900 block mb-1">F. Automated Prevention (IaC)</strong>
-                  <p className="text-stone-600">Provide before-and-after Checkov scan evidence proving issues are prevented at pull request time.</p>
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <strong className="text-[#111111] block mb-1">F. Automated Prevention (IaC)</strong>
+                  <p className="text-[#555555]">Provide before-and-after Checkov scan evidence proving issues are prevented at pull request time.</p>
                 </div>
               </div>
 
-              <h3 className="text-base font-bold text-stone-900 pt-2">Capstone Evaluation Rubric (100 Points Total)</h3>
-              <div className="overflow-x-auto border border-stone-200 rounded-2xl">
+              <h3 className="text-base font-bold text-[#111111] pt-2">Capstone Evaluation Rubric (100 Points Total)</h3>
+              <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-stone-50 border-b border-stone-200 text-stone-700 font-bold uppercase tracking-wider">
+                  <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] text-[#555555] font-bold uppercase tracking-wider">
                     <tr>
                       <th className="p-3">Criterion</th>
                       <th className="p-3">Points</th>
                       <th className="p-3">Requirements for Full Marks</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-200 text-stone-600">
+                  <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                     <tr>
-                      <td className="p-3 font-bold text-stone-900">Architecture & Scope Definition</td>
-                      <td className="p-3 font-mono font-bold text-[#ea580c]">10 pts</td>
+                      <td className="p-3 font-bold text-[#111111]">Architecture & Scope Definition</td>
+                      <td className="p-3 font-mono font-bold text-[#C2410C]">10 pts</td>
                       <td className="p-3">Clean diagram, explicit boundaries, clear demarcation of provider vs customer controls.</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-bold text-stone-900">IAM & Trust-Policy Assessment</td>
-                      <td className="p-3 font-mono font-bold text-[#ea580c]">20 pts</td>
+                      <td className="p-3 font-bold text-[#111111]">IAM & Trust-Policy Assessment</td>
+                      <td className="p-3 font-mono font-bold text-[#C2410C]">20 pts</td>
                       <td className="p-3">Deep analysis of principal grants, trust policies, least-privilege replacements, and privilege escalation risks.</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-bold text-stone-900">Cloud Exposure & Configuration</td>
-                      <td className="p-3 font-mono font-bold text-[#ea580c]">20 pts</td>
+                      <td className="p-3 font-bold text-[#111111]">Cloud Exposure & Configuration</td>
+                      <td className="p-3 font-mono font-bold text-[#C2410C]">20 pts</td>
                       <td className="p-3">Empirical validation of storage, networking, encryption, backup, and logging posture.</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-bold text-stone-900">Container & Kubernetes Security</td>
-                      <td className="p-3 font-mono font-bold text-[#ea580c]">20 pts</td>
+                      <td className="p-3 font-bold text-[#111111]">Container & Kubernetes Security</td>
+                      <td className="p-3 font-mono font-bold text-[#C2410C]">20 pts</td>
                       <td className="p-3">Hardened Dockerfile, non-root execution, dropped capabilities, scoped RBAC, and NetworkPolicies.</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-bold text-stone-900">Remediation & Retesting Quality</td>
-                      <td className="p-3 font-mono font-bold text-[#ea580c]">15 pts</td>
+                      <td className="p-3 font-bold text-[#111111]">Remediation & Retesting Quality</td>
+                      <td className="p-3 font-mono font-bold text-[#C2410C]">15 pts</td>
                       <td className="p-3">Concrete code diffs, before-and-after retest telemetry, and documented rollback strategies.</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-bold text-stone-900">Evidence, Report Quality & Automation</td>
-                      <td className="p-3 font-mono font-bold text-[#ea580c]">15 pts</td>
+                      <td className="p-3 font-bold text-[#111111]">Evidence, Report Quality & Automation</td>
+                      <td className="p-3 font-mono font-bold text-[#C2410C]">15 pts</td>
                       <td className="p-3">Checkov scan reports, reproducible CI/CD policy-as-code scripts, professional executive summary.</td>
                     </tr>
                   </tbody>
@@ -2283,9 +2283,9 @@ CMD ["node", "server.js"]`}
         {/* ========================================================================= */}
         <div className="mt-8 space-y-6">
           {/* Quick Revision Sheet */}
-          <div className="p-6 md:p-8 rounded-3xl bg-white border border-stone-200 shadow-xs space-y-4">
-            <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#ea580c]" />
+          <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-4">
+            <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-[#C2410C]" />
               Module 18 Quick Revision Sheet &mdash; 10 Core Security Principles
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
@@ -2301,18 +2301,18 @@ CMD ["node", "server.js"]`}
                 { topic: "Remediation Retest", rule: "Fix root causes and retest both security and application functionality." },
                 { topic: "Incident Response", rule: "Contain safely, investigate blast radius, and enforce guardrails." }
               ].map((item, idx) => (
-                <div key={idx} className="p-3 rounded-2xl bg-stone-50 border border-stone-200">
-                  <strong className="text-stone-900 block font-mono text-[11px] mb-1">{item.topic}</strong>
-                  <p className="text-stone-600 text-[11px] leading-relaxed">{item.rule}</p>
+                <div key={idx} className="p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <strong className="text-[#111111] block font-mono text-[11px] mb-1">{item.topic}</strong>
+                  <p className="text-[#555555] text-[11px] leading-relaxed">{item.rule}</p>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Authoritative Resources */}
-          <div className="p-6 md:p-8 rounded-3xl bg-white border border-stone-200 shadow-xs space-y-4">
-            <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-[#ea580c]" />
+          <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-4">
+            <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
+              <BookOpen className="w-4 h-4 text-[#C2410C]" />
               Authoritative Learning Resources & Official Specifications
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
@@ -2389,16 +2389,16 @@ CMD ["node", "server.js"]`}
                   href={res.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200 hover:border-orange-300 hover:bg-orange-50/40 transition group flex flex-col justify-between"
+                  className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] hover:border-orange-300 hover:bg-orange-50/40 transition group flex flex-col justify-between"
                 >
                   <div>
-                    <span className="text-[10px] font-mono font-bold text-stone-600 block mb-0.5">{res.author}</span>
-                    <strong className="text-stone-900 group-hover:text-orange-950 block mb-1">
+                    <span className="text-[10px] font-mono font-bold text-[#555555] block mb-0.5">{res.author}</span>
+                    <strong className="text-[#111111] group-hover:text-orange-950 block mb-1">
                       {res.title}
                     </strong>
-                    <p className="text-stone-600 text-[11px] leading-relaxed">{res.desc}</p>
+                    <p className="text-[#555555] text-[11px] leading-relaxed">{res.desc}</p>
                   </div>
-                  <div className="flex items-center gap-1 text-[#ea580c] font-mono text-[11px] font-bold mt-2">
+                  <div className="flex items-center gap-1 text-[#C2410C] font-mono text-[11px] font-bold mt-2">
                     <span>View Official Specification</span>
                     <ExternalLink className="w-3 h-3" />
                   </div>
@@ -2411,10 +2411,10 @@ CMD ["node", "server.js"]`}
         {/* ========================================================================= */}
         {/* FOOTER NAVIGATION (PREVIOUS & NEXT MODULE)                                */}
         {/* ========================================================================= */}
-        <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#e7e3da] pt-6">
+        <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">
           <button
             onClick={() => navigate("/learning/cybersecurity/wireless-security")}
-            className="flex items-center gap-2 rounded-2xl border border-stone-200 bg-white px-5 py-3 text-xs font-bold text-stone-700 hover:border-orange-300 hover:text-[#f97316] transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-2xl border border-[#E5E5E5] bg-white px-5 py-3 text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] transition shadow-xs cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Previous: Module 17 (Wireless Security & Wi-Fi Defense)</span>
@@ -2422,7 +2422,7 @@ CMD ["node", "server.js"]`}
 
           <button
             onClick={() => navigate("/learning/cybersecurity/malware-analysis")}
-            className="flex items-center gap-2 rounded-2xl bg-[#ea580c] px-5 py-3 text-xs font-bold text-white hover:bg-orange-600 transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-2xl bg-[#C2410C] px-5 py-3 text-xs font-bold text-white hover:bg-orange-600 transition shadow-xs cursor-pointer"
           >
             <span>Next: Module 19 (Malware Analysis & Ransomware Defense)</span>
             <ArrowRight className="w-3.5 h-3.5" />

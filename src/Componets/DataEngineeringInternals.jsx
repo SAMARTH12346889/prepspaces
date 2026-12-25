@@ -595,16 +595,16 @@ export default function DataEngineeringInternals() {
   }, [selectedAnswers]);
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-neutral-900 pb-28 sm:pb-36 selection:bg-orange-500 selection:text-white overflow-x-hidden">
+    <div className="min-h-screen bg-[#FAFAFA] text-neutral-900 pb-28 sm:pb-36 selection:bg-orange-500 selection:text-white overflow-x-hidden">
       {/* Universal Module Navigation */}
       <ModuleNav track="data-engineering" currentModuleId="internals" />
 
       {/* Mode & Switcher Bar */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 mt-1 sm:mt-2">
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#e7e3da] rounded-2xl p-2.5 sm:p-3 shadow-2xs backdrop-blur-md">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#E5E5E5] rounded-2xl p-2.5 sm:p-3 shadow-2xs ">
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 pl-1 hidden sm:inline">View Mode:</span>
-            <div className="flex items-center gap-1 bg-[#f6f4ee] p-1 rounded-xl border border-[#e7e3da] text-xs font-bold">
+            <div className="flex items-center gap-1 bg-[#FAFAFA] p-1 rounded-xl border border-[#E5E5E5] text-xs font-bold">
               <button
                 type="button"
                 onClick={() => setActiveTab("curriculum")}
@@ -658,13 +658,13 @@ export default function DataEngineeringInternals() {
         ) : (
           <div className="space-y-8">
             {/* Workbench Navigation Pills */}
-            <div className="flex flex-wrap items-center gap-2 p-1.5 bg-stone-200/60 rounded-2xl border border-stone-300/70">
+            <div className="flex flex-wrap items-center gap-2 p-1.5 bg-[#E5E5E5]/60 rounded-2xl border border-[#D4D4D8]/70">
               <button
                 onClick={() => setActiveWorkbench("buffer_pool")}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                   activeWorkbench === "buffer_pool"
-                    ? "bg-white text-stone-900 shadow-xs border border-stone-300"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs border border-[#D4D4D8]"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <HardDrive size={14} className="text-orange-600" />
@@ -674,8 +674,8 @@ export default function DataEngineeringInternals() {
                 onClick={() => setActiveWorkbench("index_internals")}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                   activeWorkbench === "index_internals"
-                    ? "bg-white text-stone-900 shadow-xs border border-stone-300"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs border border-[#D4D4D8]"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <GitBranch size={14} className="text-orange-600" />
@@ -685,8 +685,8 @@ export default function DataEngineeringInternals() {
                 onClick={() => setActiveWorkbench("join_engine")}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                   activeWorkbench === "join_engine"
-                    ? "bg-white text-stone-900 shadow-xs border border-stone-300"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs border border-[#D4D4D8]"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <Cpu size={14} className="text-orange-600" />
@@ -696,8 +696,8 @@ export default function DataEngineeringInternals() {
                 onClick={() => setActiveWorkbench("mvcc")}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                   activeWorkbench === "mvcc"
-                    ? "bg-white text-stone-900 shadow-xs border border-stone-300"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs border border-[#D4D4D8]"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <Layers size={14} className="text-orange-600" />
@@ -707,8 +707,8 @@ export default function DataEngineeringInternals() {
                 onClick={() => setActiveWorkbench("wal_recovery")}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                   activeWorkbench === "wal_recovery"
-                    ? "bg-white text-stone-900 shadow-xs border border-stone-300"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs border border-[#D4D4D8]"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <ShieldCheck size={14} className="text-orange-600" />
@@ -718,8 +718,8 @@ export default function DataEngineeringInternals() {
                 onClick={() => setActiveWorkbench("tuning_quiz")}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                   activeWorkbench === "tuning_quiz"
-                    ? "bg-white text-stone-900 shadow-xs border border-stone-300"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs border border-[#D4D4D8]"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <Sliders size={14} className="text-orange-600" />
@@ -729,75 +729,75 @@ export default function DataEngineeringInternals() {
 
             {/* WORKBENCH 1: Buffer Pool & Cache Simulator */}
             {activeWorkbench === "buffer_pool" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                     Workbench 1 · Memory Management
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">Buffer Pool & 8KB Page Cache Simulator</h2>
-                  <p className="text-stone-600 text-sm mt-1">
+                  <h2 className="text-2xl font-bold text-[#111111]">Buffer Pool & 8KB Page Cache Simulator</h2>
+                  <p className="text-[#555555] text-sm mt-1">
                     Simulate how PostgreSQL manages RAM in `shared_buffers`. Observe cache hits, cache misses, dirty page modifications, LRU victim eviction, and checkpoint flushing.
                   </p>
                 </div>
 
                 {/* Metrics Banner */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                  <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                    <span className="text-[11px] font-mono text-stone-500 uppercase">Cache Hit Ratio</span>
-                    <div className="text-2xl font-black text-stone-900 mt-1">{hitRatio}%</div>
-                    <span className="text-[10px] text-stone-500">(Target: &gt; 90%)</span>
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                    <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Cache Hit Ratio</span>
+                    <div className="text-2xl font-black text-[#111111] mt-1">{hitRatio}%</div>
+                    <span className="text-[10px] text-[#6B6B6B]">(Target: &gt; 90%)</span>
                   </div>
-                  <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                    <span className="text-[11px] font-mono text-stone-500 uppercase">Cache Hits</span>
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                    <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Cache Hits</span>
                     <div className="text-2xl font-black text-emerald-600 mt-1">{bufferStats.hits}</div>
-                    <span className="text-[10px] text-stone-500">Fast RAM reads</span>
+                    <span className="text-[10px] text-[#6B6B6B]">Fast RAM reads</span>
                   </div>
-                  <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                    <span className="text-[11px] font-mono text-stone-500 uppercase">Cache Misses</span>
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                    <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Cache Misses</span>
                     <div className="text-2xl font-black text-rose-600 mt-1">{bufferStats.misses}</div>
-                    <span className="text-[10px] text-stone-500">Storage disk I/O</span>
+                    <span className="text-[10px] text-[#6B6B6B]">Storage disk I/O</span>
                   </div>
-                  <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                    <span className="text-[11px] font-mono text-stone-500 uppercase">Dirty Page Flushes</span>
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                    <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Dirty Page Flushes</span>
                     <div className="text-2xl font-black text-amber-600 mt-1">{bufferStats.dirtyFlushes}</div>
-                    <span className="text-[10px] text-stone-500">Writes to disk</span>
+                    <span className="text-[10px] text-[#6B6B6B]">Writes to disk</span>
                   </div>
                 </div>
 
                 {/* Interactive Controls */}
-                <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 flex flex-wrap items-center gap-3">
-                  <label className="text-xs font-bold text-stone-700">Request Page ID:</label>
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center gap-3">
+                  <label className="text-xs font-bold text-[#555555]">Request Page ID:</label>
                   <input
                     type="text"
                     value={requestedPage}
                     onChange={(e) => setRequestedPage(e.target.value)}
                     placeholder="e.g. P-101, P-205"
-                    className="px-3 py-1.5 text-xs font-mono font-bold rounded-lg border border-stone-300 bg-white"
+                    className="px-3 py-1.5 text-xs font-mono font-bold rounded-lg border border-[#D4D4D8] bg-white"
                   />
-                  <div className="flex items-center gap-1 bg-stone-200/70 p-1 rounded-lg text-xs font-bold">
+                  <div className="flex items-center gap-1 bg-[#E5E5E5]/70 p-1 rounded-lg text-xs font-bold">
                     <button
                       onClick={() => setRequestMode("read")}
-                      className={`px-2.5 py-1 rounded-md transition ${requestMode === "read" ? "bg-white text-stone-900 shadow-2xs" : "text-stone-600"}`}
+                      className={`px-2.5 py-1 rounded-md transition ${requestMode === "read" ? "bg-white text-[#111111] shadow-2xs" : "text-[#555555]"}`}
                     >
                       Read
                     </button>
                     <button
                       onClick={() => setRequestMode("write")}
-                      className={`px-2.5 py-1 rounded-md transition ${requestMode === "write" ? "bg-white text-stone-900 shadow-2xs" : "text-stone-600"}`}
+                      className={`px-2.5 py-1 rounded-md transition ${requestMode === "write" ? "bg-white text-[#111111] shadow-2xs" : "text-[#555555]"}`}
                     >
                       Write (Mark Dirty)
                     </button>
                   </div>
                   <button
                     onClick={handlePageRequest}
-                    className="px-4 py-1.5 bg-[#f97316] hover:bg-[#ea580c] text-white text-xs font-bold rounded-lg transition shadow-xs flex items-center gap-1 cursor-pointer"
+                    className="px-4 py-1.5 bg-[#FF6B2C] hover:bg-[#C2410C] text-white text-xs font-bold rounded-lg transition shadow-xs flex items-center gap-1 cursor-pointer"
                   >
                     <Play size={12} />
                     <span>Execute Request</span>
                   </button>
                   <button
                     onClick={handleFlushDirtyPages}
-                    className="px-3 py-1.5 bg-stone-200 hover:bg-stone-300 text-stone-800 text-xs font-bold rounded-lg transition flex items-center gap-1 cursor-pointer"
+                    className="px-3 py-1.5 bg-[#E5E5E5] hover:bg-[#D4D4D8] text-[#111111] text-xs font-bold rounded-lg transition flex items-center gap-1 cursor-pointer"
                   >
                     <RefreshCw size={12} />
                     <span>Trigger Checkpoint Flush</span>
@@ -806,7 +806,7 @@ export default function DataEngineeringInternals() {
 
                 {/* Buffer Pool Frames Display */}
                 <div className="space-y-3">
-                  <h4 className="text-xs font-mono uppercase font-bold text-stone-500">Active Buffer Frames (RAM Capacity: 4 Pages)</h4>
+                  <h4 className="text-xs font-mono uppercase font-bold text-[#6B6B6B]">Active Buffer Frames (RAM Capacity: 4 Pages)</h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     {bufferFrames.map((frame) => (
                       <div
@@ -814,20 +814,20 @@ export default function DataEngineeringInternals() {
                         className={`p-4 rounded-xl border transition ${
                           frame.dirty
                             ? "border-amber-400 bg-amber-50/60 shadow-2xs"
-                            : "border-stone-200 bg-white shadow-2xs"
+                            : "border-[#E5E5E5] bg-white shadow-2xs"
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-mono uppercase font-bold text-stone-400">Frame #{frame.id}</span>
+                          <span className="text-[10px] font-mono uppercase font-bold text-neutral-400">Frame #{frame.id}</span>
                           <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${
                             frame.dirty ? "bg-amber-200 text-amber-900" : "bg-emerald-100 text-emerald-800"
                           }`}>
                             {frame.dirty ? "DIRTY (needs write)" : "CLEAN"}
                           </span>
                         </div>
-                        <div className="text-lg font-black text-stone-900 font-mono mt-2">{frame.pageId}</div>
-                        <div className="text-xs text-stone-500 mt-1">Table: <span className="font-semibold text-stone-700">{frame.table}</span></div>
-                        <div className="text-[11px] font-mono text-stone-400 mt-2">Pin Count: {frame.pinCount} | 8,192 bytes</div>
+                        <div className="text-lg font-black text-[#111111] font-mono mt-2">{frame.pageId}</div>
+                        <div className="text-xs text-[#6B6B6B] mt-1">Table: <span className="font-semibold text-[#555555]">{frame.table}</span></div>
+                        <div className="text-[11px] font-mono text-neutral-400 mt-2">Pin Count: {frame.pinCount} | 8,192 bytes</div>
                       </div>
                     ))}
                   </div>
@@ -835,11 +835,11 @@ export default function DataEngineeringInternals() {
 
                 {/* Event Log */}
                 <div className="space-y-2">
-                  <span className="text-xs font-mono uppercase font-bold text-stone-500">Buffer Manager Activity Log</span>
+                  <span className="text-xs font-mono uppercase font-bold text-[#6B6B6B]">Buffer Manager Activity Log</span>
                   <div className="p-3 bg-neutral-900 text-neutral-200 rounded-xl font-mono text-xs space-y-1">
                     {bufferLog.map((log, idx) => (
                       <div key={idx} className="flex items-start gap-2">
-                        <span className="text-stone-500">&gt;</span>
+                        <span className="text-[#6B6B6B]">&gt;</span>
                         <span className={log.includes("HIT") ? "text-emerald-400" : log.includes("MISS") ? "text-rose-400" : "text-neutral-200"}>
                           {log}
                         </span>
@@ -852,13 +852,13 @@ export default function DataEngineeringInternals() {
 
             {/* WORKBENCH 2: Index Internals Visualizer */}
             {activeWorkbench === "index_internals" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                     Workbench 2 · Storage & Indexing
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">Index Internals: B+ Tree vs. LSM Tree vs. Hash</h2>
-                  <p className="text-stone-600 text-sm mt-1">
+                  <h2 className="text-2xl font-bold text-[#111111]">Index Internals: B+ Tree vs. LSM Tree vs. Hash</h2>
+                  <p className="text-[#555555] text-sm mt-1">
                     Understand how search keys traverse B+ Tree balanced nodes, probe LSM Tree memtables and Bloom Filters, and calculate direct hash buckets.
                   </p>
                 </div>
@@ -868,7 +868,7 @@ export default function DataEngineeringInternals() {
                   <button
                     onClick={() => { setSelectedIndexType("btree"); setIndexQueryResult(null); }}
                     className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
-                      selectedIndexType === "btree" ? "bg-stone-900 text-white" : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                      selectedIndexType === "btree" ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     B+ Tree (PostgreSQL Default)
@@ -876,7 +876,7 @@ export default function DataEngineeringInternals() {
                   <button
                     onClick={() => { setSelectedIndexType("lsm"); setIndexQueryResult(null); }}
                     className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
-                      selectedIndexType === "lsm" ? "bg-stone-900 text-white" : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                      selectedIndexType === "lsm" ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     LSM Tree (RocksDB / Cassandra)
@@ -884,7 +884,7 @@ export default function DataEngineeringInternals() {
                   <button
                     onClick={() => { setSelectedIndexType("hash"); setIndexQueryResult(null); }}
                     className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
-                      selectedIndexType === "hash" ? "bg-stone-900 text-white" : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                      selectedIndexType === "hash" ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     Hash Index (O(1) Equality)
@@ -892,17 +892,17 @@ export default function DataEngineeringInternals() {
                 </div>
 
                 {/* Query Input */}
-                <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 flex flex-wrap items-center gap-3">
-                  <span className="text-xs font-bold text-stone-700">Lookup Search Key:</span>
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center gap-3">
+                  <span className="text-xs font-bold text-[#555555]">Lookup Search Key:</span>
                   <input
                     type="number"
                     value={indexSearchKey}
                     onChange={(e) => setIndexSearchKey(e.target.value)}
-                    className="px-3 py-1.5 text-xs font-mono font-bold rounded-lg border border-stone-300 bg-white w-24"
+                    className="px-3 py-1.5 text-xs font-mono font-bold rounded-lg border border-[#D4D4D8] bg-white w-24"
                   />
                   <button
                     onClick={handleIndexQuery}
-                    className="px-4 py-1.5 bg-[#f97316] hover:bg-[#ea580c] text-white text-xs font-bold rounded-lg transition shadow-xs flex items-center gap-1 cursor-pointer"
+                    className="px-4 py-1.5 bg-[#FF6B2C] hover:bg-[#C2410C] text-white text-xs font-bold rounded-lg transition shadow-xs flex items-center gap-1 cursor-pointer"
                   >
                     <Play size={12} />
                     <span>Trace Key Lookup</span>
@@ -911,26 +911,26 @@ export default function DataEngineeringInternals() {
 
                 {/* Query Traversal Visualizer */}
                 {indexQueryResult && (
-                  <div className="p-5 rounded-xl border border-stone-200 bg-stone-50 space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+                  <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                       <div>
-                        <span className="text-xs font-mono text-stone-500">Traversed Structure:</span>
-                        <div className="text-base font-bold text-stone-900">{indexQueryResult.type}</div>
+                        <span className="text-xs font-mono text-[#6B6B6B]">Traversed Structure:</span>
+                        <div className="text-base font-bold text-[#111111]">{indexQueryResult.type}</div>
                       </div>
                       <div className="flex items-center gap-4 text-xs font-mono">
-                        <div><span className="text-stone-400">Complexity:</span> <strong className="text-emerald-700">{indexQueryResult.timeComplexity}</strong></div>
-                        <div><span className="text-stone-400">I/O Overhead:</span> <strong className="text-orange-700">{indexQueryResult.ioCost}</strong></div>
+                        <div><span className="text-neutral-400">Complexity:</span> <strong className="text-emerald-700">{indexQueryResult.timeComplexity}</strong></div>
+                        <div><span className="text-neutral-400">I/O Overhead:</span> <strong className="text-orange-700">{indexQueryResult.ioCost}</strong></div>
                       </div>
                     </div>
 
                     <div className="space-y-2">
-                      <span className="text-xs font-mono uppercase font-bold text-stone-500">Execution Traversal Steps:</span>
+                      <span className="text-xs font-mono uppercase font-bold text-[#6B6B6B]">Execution Traversal Steps:</span>
                       {indexQueryResult.steps.map((step, idx) => (
-                        <div key={idx} className="flex items-center gap-3 p-2.5 rounded-lg bg-white border border-stone-200 text-xs font-mono">
-                          <span className="w-5 h-5 rounded-full bg-stone-100 border border-stone-300 flex items-center justify-center text-[10px] font-bold text-stone-600 shrink-0">
+                        <div key={idx} className="flex items-center gap-3 p-2.5 rounded-lg bg-white border border-[#E5E5E5] text-xs font-mono">
+                          <span className="w-5 h-5 rounded-full bg-[#F4F4F5] border border-[#D4D4D8] flex items-center justify-center text-[10px] font-bold text-[#555555] shrink-0">
                             {idx + 1}
                           </span>
-                          <span className="text-stone-800">{step}</span>
+                          <span className="text-[#111111]">{step}</span>
                         </div>
                       ))}
                     </div>
@@ -941,33 +941,33 @@ export default function DataEngineeringInternals() {
 
             {/* WORKBENCH 3: Join Engine & CBO */}
             {activeWorkbench === "join_engine" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                     Workbench 3 · Query Engine
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">Query Optimization & Join Algorithm Engine</h2>
-                  <p className="text-stone-600 text-sm mt-1">
+                  <h2 className="text-2xl font-bold text-[#111111]">Query Optimization & Join Algorithm Engine</h2>
+                  <p className="text-[#555555] text-sm mt-1">
                     Evaluate the cost formulas of Nested Loop, Hash Join, and Sort-Merge Join. Simulate memory spills when hash tables exceed `work_mem`.
                   </p>
                 </div>
 
                 {/* Configuration Controls */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 space-y-2">
-                    <label className="text-xs font-bold text-stone-700 block">Join Algorithm:</label>
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
+                    <label className="text-xs font-bold text-[#555555] block">Join Algorithm:</label>
                     <select
                       value={selectedJoinType}
                       onChange={(e) => setSelectedJoinType(e.target.value)}
-                      className="w-full px-3 py-2 text-xs font-bold rounded-lg border border-stone-300 bg-white"
+                      className="w-full px-3 py-2 text-xs font-bold rounded-lg border border-[#D4D4D8] bg-white"
                     >
                       <option value="hash">Hash Join (Build + Probe)</option>
                       <option value="nested">Nested Loop Join</option>
                       <option value="merge">Sort-Merge Join</option>
                     </select>
                   </div>
-                  <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 space-y-2">
-                    <label className="text-xs font-bold text-stone-700 block">PostgreSQL `work_mem` ({workMemMb} MB):</label>
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
+                    <label className="text-xs font-bold text-[#555555] block">PostgreSQL `work_mem` ({workMemMb} MB):</label>
                     <input
                       type="range"
                       min="4"
@@ -977,18 +977,18 @@ export default function DataEngineeringInternals() {
                       onChange={(e) => setWorkMemMb(parseInt(e.target.value, 10))}
                       className="w-full accent-orange-500 cursor-pointer"
                     />
-                    <div className="flex justify-between text-[10px] text-stone-400 font-mono">
+                    <div className="flex justify-between text-[10px] text-neutral-400 font-mono">
                       <span>4 MB</span>
                       <span>32 MB</span>
                       <span>64 MB</span>
                     </div>
                   </div>
-                  <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 space-y-2">
-                    <label className="text-xs font-bold text-stone-700 block">Orders Outer Table ({ordersRowCount.toLocaleString()} rows):</label>
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
+                    <label className="text-xs font-bold text-[#555555] block">Orders Outer Table ({ordersRowCount.toLocaleString()} rows):</label>
                     <select
                       value={ordersRowCount}
                       onChange={(e) => setOrdersRowCount(parseInt(e.target.value, 10))}
-                      className="w-full px-3 py-2 text-xs font-bold rounded-lg border border-stone-300 bg-white"
+                      className="w-full px-3 py-2 text-xs font-bold rounded-lg border border-[#D4D4D8] bg-white"
                     >
                       <option value="10000">10,000 Orders (Small)</option>
                       <option value="100000">100,000 Orders (Medium)</option>
@@ -998,19 +998,19 @@ export default function DataEngineeringInternals() {
                 </div>
 
                 {/* Join Algorithm Analysis */}
-                <div className="p-5 rounded-xl border border-stone-200 bg-white space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
+                <div className="p-5 rounded-xl border border-[#E5E5E5] bg-white space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                     <div>
-                      <span className="text-xs font-mono text-stone-400 uppercase">Selected Join Algorithm</span>
-                      <h3 className="text-xl font-bold text-stone-900">{joinMetrics.name}</h3>
+                      <span className="text-xs font-mono text-neutral-400 uppercase">Selected Join Algorithm</span>
+                      <h3 className="text-xl font-bold text-[#111111]">{joinMetrics.name}</h3>
                     </div>
                     <div className="text-right">
-                      <span className="text-xs font-mono text-stone-400 uppercase">Estimated CBO Cost</span>
+                      <span className="text-xs font-mono text-neutral-400 uppercase">Estimated CBO Cost</span>
                       <div className="text-xl font-black text-orange-600 font-mono">{joinMetrics.estCost}</div>
                     </div>
                   </div>
 
-                  <p className="text-sm text-stone-700">{joinMetrics.bestFor}</p>
+                  <p className="text-sm text-[#555555]">{joinMetrics.bestFor}</p>
 
                   <div className={`p-3.5 rounded-xl border text-xs ${
                     joinMetrics.memorySpill
@@ -1023,7 +1023,7 @@ export default function DataEngineeringInternals() {
 
                   {/* EXPLAIN Output */}
                   <div className="space-y-2">
-                    <span className="text-xs font-mono uppercase font-bold text-stone-500">EXPLAIN (ANALYZE, BUFFERS) Plan Tree</span>
+                    <span className="text-xs font-mono uppercase font-bold text-[#6B6B6B]">EXPLAIN (ANALYZE, BUFFERS) Plan Tree</span>
                     <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800">
                       <pre className="overflow-x-auto [scrollbar-width:thin]">
                         <code>{joinMetrics.explainPlan}</code>
@@ -1036,24 +1036,24 @@ export default function DataEngineeringInternals() {
 
             {/* WORKBENCH 4: MVCC & Concurrency Isolation */}
             {activeWorkbench === "mvcc" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                     Workbench 4 · Concurrency & ACID
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">PostgreSQL MVCC & Isolation Level Tester</h2>
-                  <p className="text-stone-600 text-sm mt-1">
+                  <h2 className="text-2xl font-bold text-[#111111]">PostgreSQL MVCC & Isolation Level Tester</h2>
+                  <p className="text-[#555555] text-sm mt-1">
                     Simulate how PostgreSQL tuple headers (`xmin` and `xmax`) provide non-blocking reads. Experience how Read Committed vs Repeatable Read handles concurrent updates.
                   </p>
                 </div>
 
                 {/* Isolation Selector */}
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-bold text-stone-700 mr-2">Isolation Level:</span>
+                  <span className="text-xs font-bold text-[#555555] mr-2">Isolation Level:</span>
                   <button
                     onClick={() => { setIsolationLevel("read_committed"); handleResetMVCC(); }}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                      isolationLevel === "read_committed" ? "bg-stone-900 text-white" : "bg-stone-100 text-stone-700"
+                      isolationLevel === "read_committed" ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555]"
                     }`}
                   >
                     Read Committed (Default)
@@ -1061,7 +1061,7 @@ export default function DataEngineeringInternals() {
                   <button
                     onClick={() => { setIsolationLevel("repeatable_read"); handleResetMVCC(); }}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                      isolationLevel === "repeatable_read" ? "bg-stone-900 text-white" : "bg-stone-100 text-stone-700"
+                      isolationLevel === "repeatable_read" ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555]"
                     }`}
                   >
                     Repeatable Read
@@ -1069,7 +1069,7 @@ export default function DataEngineeringInternals() {
                   <button
                     onClick={() => { setIsolationLevel("serializable"); handleResetMVCC(); }}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                      isolationLevel === "serializable" ? "bg-stone-900 text-white" : "bg-stone-100 text-stone-700"
+                      isolationLevel === "serializable" ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555]"
                     }`}
                   >
                     Serializable
@@ -1079,23 +1079,23 @@ export default function DataEngineeringInternals() {
                 {/* Concurrent Transactions Controls */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Transaction 1 */}
-                  <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 space-y-3">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-sm text-stone-900">Transaction T1 (Reader)</span>
+                      <span className="font-bold text-sm text-[#111111]">Transaction T1 (Reader)</span>
                       <span className="text-xs font-mono font-bold text-orange-600">{t1Status}</span>
                     </div>
                     <div className="flex flex-wrap gap-2">
                       <button
                         onClick={handleStartT1}
                         disabled={t1Status !== "IDLE"}
-                        className="px-3 py-1.5 bg-stone-900 text-white text-xs font-bold rounded-lg disabled:opacity-40 cursor-pointer"
+                        className="px-3 py-1.5 bg-[#111111] text-white text-xs font-bold rounded-lg disabled:opacity-40 cursor-pointer"
                       >
                         BEGIN (TxID 511)
                       </button>
                       <button
                         onClick={handleT1Read}
                         disabled={t1Status === "IDLE"}
-                        className="px-3 py-1.5 bg-blue-600 text-white text-xs font-bold rounded-lg disabled:opacity-40 cursor-pointer"
+                        className="px-3 py-1.5 bg-[#262626] text-white text-xs font-bold rounded-lg disabled:opacity-40 cursor-pointer"
                       >
                         SELECT balance WHERE id=101
                       </button>
@@ -1103,16 +1103,16 @@ export default function DataEngineeringInternals() {
                   </div>
 
                   {/* Transaction 2 */}
-                  <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 space-y-3">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-sm text-stone-900">Transaction T2 (Writer)</span>
+                      <span className="font-bold text-sm text-[#111111]">Transaction T2 (Writer)</span>
                       <span className="text-xs font-mono font-bold text-orange-600">{t2Status}</span>
                     </div>
                     <div className="flex flex-wrap gap-2">
                       <button
                         onClick={handleStartT2}
                         disabled={t2Status !== "IDLE"}
-                        className="px-3 py-1.5 bg-stone-900 text-white text-xs font-bold rounded-lg disabled:opacity-40 cursor-pointer"
+                        className="px-3 py-1.5 bg-[#111111] text-white text-xs font-bold rounded-lg disabled:opacity-40 cursor-pointer"
                       >
                         BEGIN (TxID 512)
                       </button>
@@ -1137,27 +1137,27 @@ export default function DataEngineeringInternals() {
                 {/* Table Physical Tuples on Disk */}
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <h4 className="text-xs font-mono uppercase font-bold text-stone-500">PostgreSQL Physical Heap Page Tuples</h4>
+                    <h4 className="text-xs font-mono uppercase font-bold text-[#6B6B6B]">PostgreSQL Physical Heap Page Tuples</h4>
                     <div className="flex items-center gap-2">
                       <button
                         onClick={handleVacuumCleanup}
-                        className="px-3 py-1 bg-stone-200 hover:bg-stone-300 text-stone-800 rounded-lg text-xs font-bold transition cursor-pointer flex items-center gap-1"
+                        className="px-3 py-1 bg-[#E5E5E5] hover:bg-[#D4D4D8] text-[#111111] rounded-lg text-xs font-bold transition cursor-pointer flex items-center gap-1"
                       >
                         <RefreshCw size={12} />
                         <span>Run VACUUM Cleanup</span>
                       </button>
                       <button
                         onClick={handleResetMVCC}
-                        className="px-3 py-1 bg-stone-100 hover:bg-stone-200 text-stone-600 rounded-lg text-xs font-bold transition cursor-pointer"
+                        className="px-3 py-1 bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555] rounded-lg text-xs font-bold transition cursor-pointer"
                       >
                         Reset Test
                       </button>
                     </div>
                   </div>
 
-                  <div className="overflow-x-auto border border-stone-200 rounded-xl">
+                  <div className="overflow-x-auto border border-[#E5E5E5] rounded-xl">
                     <table className="w-full text-left text-xs font-mono">
-                      <thead className="bg-stone-100 border-b border-stone-200 text-stone-600">
+                      <thead className="bg-[#F4F4F5] border-b border-[#E5E5E5] text-[#555555]">
                         <tr>
                           <th className="p-3">Physical TID</th>
                           <th className="p-3">customer_id</th>
@@ -1167,9 +1167,9 @@ export default function DataEngineeringInternals() {
                           <th className="p-3">MVCC Status</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-200 bg-white">
+                      <tbody className="divide-y divide-[#E5E5E5] bg-white">
                         {tableTuples.map((tuple, idx) => (
-                          <tr key={idx} className={tuple.status === "DEAD" ? "bg-stone-100/70 text-stone-400" : ""}>
+                          <tr key={idx} className={tuple.status === "DEAD" ? "bg-[#F4F4F5]/70 text-neutral-400" : ""}>
                             <td className="p-3 font-bold">{tuple.tid}</td>
                             <td className="p-3">{tuple.customerId}</td>
                             <td className="p-3 font-bold">${tuple.balance}</td>
@@ -1193,11 +1193,11 @@ export default function DataEngineeringInternals() {
 
                 {/* MVCC Activity Logs */}
                 <div className="space-y-2">
-                  <span className="text-xs font-mono uppercase font-bold text-stone-500">Transaction & MVCC Log</span>
+                  <span className="text-xs font-mono uppercase font-bold text-[#6B6B6B]">Transaction & MVCC Log</span>
                   <div className="p-3 bg-neutral-900 text-neutral-200 rounded-xl font-mono text-xs space-y-1">
                     {mvccLogs.map((log, idx) => (
                       <div key={idx} className="flex items-start gap-2">
-                        <span className="text-stone-500">&gt;</span>
+                        <span className="text-[#6B6B6B]">&gt;</span>
                         <span className={log.includes("COMMIT") ? "text-emerald-400" : log.includes("VACUUM") ? "text-amber-400" : "text-neutral-200"}>
                           {log}
                         </span>
@@ -1210,39 +1210,39 @@ export default function DataEngineeringInternals() {
 
             {/* WORKBENCH 5: WAL & Checkpoint Crash Recovery Lab */}
             {activeWorkbench === "wal_recovery" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                     Workbench 5 · Durability & Recovery
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">Write-Ahead Logging (WAL) & Crash Recovery Lab</h2>
-                  <p className="text-stone-600 text-sm mt-1">
+                  <h2 className="text-2xl font-bold text-[#111111]">Write-Ahead Logging (WAL) & Crash Recovery Lab</h2>
+                  <p className="text-[#555555] text-sm mt-1">
                     Experience how database engines survive power cuts and hardware crashes using Write-Ahead Logging (WAL) and ARIES recovery (REDO committed operations, UNDO uncommitted operations).
                   </p>
                 </div>
 
                 {/* WAL Stream Visualization */}
                 <div className="space-y-3">
-                  <h4 className="text-xs font-mono uppercase font-bold text-stone-500">Append-Only Write-Ahead Log (WAL) Disk Stream</h4>
+                  <h4 className="text-xs font-mono uppercase font-bold text-[#6B6B6B]">Append-Only Write-Ahead Log (WAL) Disk Stream</h4>
                   <div className="space-y-2">
                     {walTimeline.map((item, idx) => (
                       <div
                         key={idx}
                         className={`p-3 rounded-xl border flex flex-wrap items-center justify-between gap-2 text-xs font-mono ${
                           item.status === "CHECKPOINT_POINT"
-                            ? "border-blue-300 bg-blue-50/70 text-blue-900"
+                            ? "border-[#D4D4D8] bg-[#FAFAFA]/70 text-[#111111]"
                             : item.status === "UNCOMMITTED_CRASHED"
                             ? "border-rose-300 bg-rose-50/70 text-rose-900"
-                            : "border-stone-200 bg-stone-50 text-stone-800"
+                            : "border-[#E5E5E5] bg-[#FAFAFA] text-[#111111]"
                         }`}
                       >
                         <div className="flex items-center gap-3">
                           <span className="font-bold text-orange-600">{item.lsn}</span>
                           <span className="font-bold">{item.txId}</span>
-                          <span className="text-stone-600">{item.op}</span>
+                          <span className="text-[#555555]">{item.op}</span>
                         </div>
                         <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                          item.status === "CHECKPOINT_POINT" ? "bg-blue-200 text-blue-900" :
+                          item.status === "CHECKPOINT_POINT" ? "bg-[#D4D4D8] text-[#111111]" :
                           item.status === "UNCOMMITTED_CRASHED" ? "bg-rose-200 text-rose-900" :
                           "bg-emerald-100 text-emerald-800"
                         }`}>
@@ -1254,10 +1254,10 @@ export default function DataEngineeringInternals() {
                 </div>
 
                 {/* Crash Simulation Trigger */}
-                <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 flex flex-wrap items-center justify-between gap-3">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <span className="text-xs font-bold text-stone-900 block">Server Crash at LSN 0/16B0200:</span>
-                    <span className="text-xs text-stone-500">Uncommitted Tx 704 was running when server lost power. Checkpoint was at 0/16B0100.</span>
+                    <span className="text-xs font-bold text-[#111111] block">Server Crash at LSN 0/16B0200:</span>
+                    <span className="text-xs text-[#6B6B6B]">Uncommitted Tx 704 was running when server lost power. Checkpoint was at 0/16B0100.</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <button
@@ -1271,7 +1271,7 @@ export default function DataEngineeringInternals() {
                     {recoveryFinished && (
                       <button
                         onClick={handleResetRecovery}
-                        className="px-3 py-2 bg-stone-200 text-stone-700 text-xs font-bold rounded-xl hover:bg-stone-300 transition"
+                        className="px-3 py-2 bg-[#E5E5E5] text-[#555555] text-xs font-bold rounded-xl hover:bg-[#D4D4D8] transition"
                       >
                         Reset Lab
                       </button>
@@ -1282,7 +1282,7 @@ export default function DataEngineeringInternals() {
                 {/* Recovery Output Console */}
                 {recoveryLog.length > 0 && (
                   <div className="space-y-2">
-                    <span className="text-xs font-mono uppercase font-bold text-stone-500">PostgreSQL Startup Recovery Console</span>
+                    <span className="text-xs font-mono uppercase font-bold text-[#6B6B6B]">PostgreSQL Startup Recovery Console</span>
                     <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs space-y-1.5 border border-neutral-800 leading-relaxed">
                       {recoveryLog.map((line, idx) => (
                         <div key={idx} className={line.includes("REDO") ? "text-emerald-400" : line.includes("UNDO") ? "text-amber-400" : line.includes("Complete") ? "text-cyan-400 font-bold" : "text-neutral-300"}>
@@ -1299,20 +1299,20 @@ export default function DataEngineeringInternals() {
             {activeWorkbench === "tuning_quiz" && (
               <div className="space-y-8">
                 {/* Configuration Tuning Sandbox */}
-                <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                   <div>
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                       Part A · Configuration Sandbox
                     </div>
-                    <h2 className="text-2xl font-bold text-stone-900">PostgreSQL Memory & Connection Sizing Tuner</h2>
-                    <p className="text-stone-600 text-sm mt-1">
+                    <h2 className="text-2xl font-bold text-[#111111]">PostgreSQL Memory & Connection Sizing Tuner</h2>
+                    <p className="text-[#555555] text-sm mt-1">
                       Configure `postgresql.conf` parameters and calculate worst-case RAM consumption to prevent Linux OOM killer from terminating your production database.
                     </p>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 space-y-2">
-                      <label className="text-xs font-bold text-stone-700 block">shared_buffers ({sharedBuffersGb} GB):</label>
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
+                      <label className="text-xs font-bold text-[#555555] block">shared_buffers ({sharedBuffersGb} GB):</label>
                       <input
                         type="range"
                         min="1"
@@ -1321,11 +1321,11 @@ export default function DataEngineeringInternals() {
                         onChange={(e) => setSharedBuffersGb(parseInt(e.target.value, 10))}
                         className="w-full accent-orange-500 cursor-pointer"
                       />
-                      <span className="text-[10px] text-stone-500">Dedicated page buffer cache (usually 25% RAM)</span>
+                      <span className="text-[10px] text-[#6B6B6B]">Dedicated page buffer cache (usually 25% RAM)</span>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 space-y-2">
-                      <label className="text-xs font-bold text-stone-700 block">work_mem per sort/hash ({tuneWorkMemMb} MB):</label>
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
+                      <label className="text-xs font-bold text-[#555555] block">work_mem per sort/hash ({tuneWorkMemMb} MB):</label>
                       <input
                         type="range"
                         min="4"
@@ -1335,11 +1335,11 @@ export default function DataEngineeringInternals() {
                         onChange={(e) => setTuneWorkMemMb(parseInt(e.target.value, 10))}
                         className="w-full accent-orange-500 cursor-pointer"
                       />
-                      <span className="text-[10px] text-stone-500">Allocated per operation per backend</span>
+                      <span className="text-[10px] text-[#6B6B6B]">Allocated per operation per backend</span>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 space-y-2">
-                      <label className="text-xs font-bold text-stone-700 block">max_connections ({maxConnections}):</label>
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
+                      <label className="text-xs font-bold text-[#555555] block">max_connections ({maxConnections}):</label>
                       <input
                         type="range"
                         min="20"
@@ -1349,11 +1349,11 @@ export default function DataEngineeringInternals() {
                         onChange={(e) => setMaxConnections(parseInt(e.target.value, 10))}
                         className="w-full accent-orange-500 cursor-pointer"
                       />
-                      <span className="text-[10px] text-stone-500">Client pool size (use PgBouncer for high counts)</span>
+                      <span className="text-[10px] text-[#6B6B6B]">Client pool size (use PgBouncer for high counts)</span>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 space-y-2">
-                      <label className="text-xs font-bold text-stone-700 block">effective_cache_size ({effectiveCacheSizeGb} GB):</label>
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
+                      <label className="text-xs font-bold text-[#555555] block">effective_cache_size ({effectiveCacheSizeGb} GB):</label>
                       <input
                         type="range"
                         min="4"
@@ -1363,7 +1363,7 @@ export default function DataEngineeringInternals() {
                         onChange={(e) => setEffectiveCacheSizeGb(parseInt(e.target.value, 10))}
                         className="w-full accent-orange-500 cursor-pointer"
                       />
-                      <span className="text-[10px] text-stone-500">Advisory planner estimate for OS filesystem cache</span>
+                      <span className="text-[10px] text-[#6B6B6B]">Advisory planner estimate for OS filesystem cache</span>
                     </div>
                   </div>
 
@@ -1388,20 +1388,20 @@ export default function DataEngineeringInternals() {
                 </div>
 
                 {/* 15-Question Comprehensive Assessment */}
-                <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
+                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                     <div>
                       <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                         Part B · Mastery Assessment
                       </div>
-                      <h2 className="text-2xl font-bold text-stone-900">Database Internals & Performance Quiz (15 Questions)</h2>
-                      <p className="text-stone-600 text-sm mt-1">
+                      <h2 className="text-2xl font-bold text-[#111111]">Database Internals & Performance Quiz (15 Questions)</h2>
+                      <p className="text-[#555555] text-sm mt-1">
                         Test your mastery of storage engines, B+ Trees, LSM trees, query optimization, join algorithms, MVCC, WAL, and partitioning.
                       </p>
                     </div>
                     <div className="text-right">
-                      <span className="text-xs font-mono text-stone-400 uppercase">Score Progress</span>
-                      <div className="text-2xl font-black text-stone-900 font-mono">
+                      <span className="text-xs font-mono text-neutral-400 uppercase">Score Progress</span>
+                      <div className="text-2xl font-black text-[#111111] font-mono">
                         {quizScore} / {QUIZ_QUESTIONS.length}
                       </div>
                     </div>
@@ -1415,12 +1415,12 @@ export default function DataEngineeringInternals() {
                       const isCorrect = userChoice === q.correct;
 
                       return (
-                        <div key={q.id} className="p-5 rounded-xl border border-stone-200 bg-stone-50/60 space-y-3">
+                        <div key={q.id} className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60 space-y-3">
                           <div className="flex items-start gap-3">
-                            <span className="w-6 h-6 rounded-full bg-stone-200 text-stone-700 flex items-center justify-center text-xs font-bold shrink-0">
+                            <span className="w-6 h-6 rounded-full bg-[#E5E5E5] text-[#555555] flex items-center justify-center text-xs font-bold shrink-0">
                               {idx + 1}
                             </span>
-                            <h4 className="text-sm sm:text-base font-bold text-stone-900 leading-snug">
+                            <h4 className="text-sm sm:text-base font-bold text-[#111111] leading-snug">
                               {q.q}
                             </h4>
                           </div>
@@ -1428,7 +1428,7 @@ export default function DataEngineeringInternals() {
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
                             {q.options.map((opt, optIdx) => {
                               const isSelected = userChoice === optIdx;
-                              let btnClass = "border-stone-200 bg-white text-stone-800 hover:border-orange-300";
+                              let btnClass = "border-[#E5E5E5] bg-white text-[#111111] hover:border-orange-300";
 
                               if (isAnswered) {
                                 if (optIdx === q.correct) {
@@ -1436,7 +1436,7 @@ export default function DataEngineeringInternals() {
                                 } else if (isSelected) {
                                   btnClass = "border-rose-500 bg-rose-50 text-rose-950";
                                 } else {
-                                  btnClass = "border-stone-200 bg-stone-100 text-stone-400";
+                                  btnClass = "border-[#E5E5E5] bg-[#F4F4F5] text-neutral-400";
                                 }
                               }
 

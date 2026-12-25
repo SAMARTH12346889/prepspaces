@@ -73,17 +73,17 @@ export function ConsistencyHierarchyDiagram() {
   const current = models[selectedModel];
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
             Interactive Architecture Diagram 1
           </span>
-          <h4 className="text-sm font-bold text-stone-900">
+          <h4 className="text-sm font-bold text-[#111111]">
             The Hierarchy of Consistency Models &amp; CAP Spectrum
           </h4>
         </div>
-        <div className="flex rounded-lg border border-stone-200 bg-stone-50 p-0.5 text-xs font-semibold overflow-x-auto">
+        <div className="flex rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] p-0.5 text-xs font-semibold overflow-x-auto">
           {Object.keys(models).map((key) => (
             <button
               key={key}
@@ -92,7 +92,7 @@ export function ConsistencyHierarchyDiagram() {
               className={`px-2.5 py-1 rounded-md transition cursor-pointer whitespace-nowrap ${
                 selectedModel === key
                   ? "bg-white text-orange-600 shadow-xs font-bold"
-                  : "text-stone-600 hover:text-stone-900"
+                  : "text-[#555555] hover:text-[#111111]"
               }`}
             >
               {key === "linearizable" ? "Linearizability" : key.charAt(0).toUpperCase() + key.slice(1)}
@@ -101,9 +101,9 @@ export function ConsistencyHierarchyDiagram() {
         </div>
       </div>
 
-      <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-5">
+      <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <span className="text-sm font-bold text-stone-900 flex items-center gap-1.5">
+          <span className="text-sm font-bold text-[#111111] flex items-center gap-1.5">
             <Scale size={16} className="text-orange-600" />
             {current.name}
           </span>
@@ -117,7 +117,7 @@ export function ConsistencyHierarchyDiagram() {
           </div>
         </div>
 
-        <p className="text-xs text-stone-700 leading-relaxed mb-4">
+        <p className="text-xs text-[#555555] leading-relaxed mb-4">
           <strong>Formal Guarantee:</strong> {current.guarantee}
         </p>
 
@@ -126,13 +126,13 @@ export function ConsistencyHierarchyDiagram() {
             <span className="text-[10px] font-mono font-bold text-emerald-700 uppercase block mb-1">
               PrepSpaces Production Use Case
             </span>
-            <p className="text-stone-700">{current.prepspacesFit}</p>
+            <p className="text-[#555555]">{current.prepspacesFit}</p>
           </div>
           <div className="p-3 rounded-lg border border-amber-200 bg-white">
             <span className="text-[10px] font-mono font-bold text-amber-700 uppercase block mb-1">
               Architectural Trade-off &amp; Risk
             </span>
-            <p className="text-stone-700">{current.risk}</p>
+            <p className="text-[#555555]">{current.risk}</p>
           </div>
         </div>
       </div>
@@ -153,25 +153,25 @@ export function QuorumIntersectionDiagram() {
   const isStrictQuorum = readR + writeW > rfN;
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
             Interactive Architecture Diagram 2
           </span>
-          <h4 className="text-sm font-bold text-stone-900">
+          <h4 className="text-sm font-bold text-[#111111]">
             Quorum Overlap Mathematics: \(R + W &gt; N\) Intersection
           </h4>
         </div>
         <div className="flex items-center gap-3 text-xs">
-          <span className="font-mono text-stone-500">
+          <span className="font-mono text-[#6B6B6B]">
             Formula: \(\max(0, R + W - N)\)
           </span>
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
-        <div className="p-3 rounded-xl border border-stone-200 bg-[#faf8f4] text-xs">
+        <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] text-xs">
           <div className="flex justify-between font-bold mb-1">
             <span>Replication Factor (N)</span>
             <span className="text-orange-600 font-mono">{rfN} Replicas</span>
@@ -187,7 +187,7 @@ export function QuorumIntersectionDiagram() {
                   setReadR(Math.ceil(val / 2));
                 }}
                 className={`flex-1 py-1 rounded border text-xs font-bold cursor-pointer transition ${
-                  rfN === val ? "bg-orange-600 text-white border-orange-600" : "bg-white text-stone-700 border-stone-200"
+                  rfN === val ? "bg-orange-600 text-white border-orange-600" : "bg-white text-[#555555] border-[#E5E5E5]"
                 }`}
               >
                 N = {val}
@@ -196,7 +196,7 @@ export function QuorumIntersectionDiagram() {
           </div>
         </div>
 
-        <div className="p-3 rounded-xl border border-stone-200 bg-[#faf8f4] text-xs">
+        <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] text-xs">
           <div className="flex justify-between font-bold mb-1">
             <span>Write Quorum (W)</span>
             <span className="text-orange-600 font-mono">{writeW} Nodes</span>
@@ -211,7 +211,7 @@ export function QuorumIntersectionDiagram() {
           />
         </div>
 
-        <div className="p-3 rounded-xl border border-stone-200 bg-[#faf8f4] text-xs">
+        <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] text-xs">
           <div className="flex justify-between font-bold mb-1">
             <span>Read Quorum (R)</span>
             <span className="text-orange-600 font-mono">{readR} Nodes</span>
@@ -228,8 +228,8 @@ export function QuorumIntersectionDiagram() {
       </div>
 
       {/* Visual Cluster Nodes */}
-      <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-4 text-xs font-mono">
-        <div className="flex justify-between items-center mb-3 text-stone-700">
+      <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 text-xs font-mono">
+        <div className="flex justify-between items-center mb-3 text-[#555555]">
           <span>Replica Cluster Topology (\(N = {rfN}\))</span>
           <span
             className={`font-bold px-2 py-0.5 rounded ${
@@ -246,7 +246,7 @@ export function QuorumIntersectionDiagram() {
             const inReadSet = idx >= rfN - readR;
             const isOverlap = inWriteSet && inReadSet;
 
-            let badgeColor = "border-stone-200 bg-white text-stone-600";
+            let badgeColor = "border-[#E5E5E5] bg-white text-[#555555]";
             let roleLabel = "Not in Quorum";
 
             if (isOverlap) {
@@ -256,7 +256,7 @@ export function QuorumIntersectionDiagram() {
               badgeColor = "border-orange-300 bg-orange-50 text-orange-900";
               roleLabel = "Write Quorum Only";
             } else if (inReadSet) {
-              badgeColor = "border-blue-300 bg-blue-50 text-blue-900";
+              badgeColor = "border-[#D4D4D8] bg-[#FAFAFA] text-[#111111]";
               roleLabel = "Read Quorum Only";
             }
 
@@ -264,7 +264,7 @@ export function QuorumIntersectionDiagram() {
               <div key={idx} className={`p-3 rounded-lg border transition text-center ${badgeColor}`}>
                 <div className="font-bold text-xs">Node {String.fromCharCode(65 + idx)}</div>
                 <div className="text-[10px] mt-1">{roleLabel}</div>
-                <div className="mt-2 text-[10px] text-stone-400">
+                <div className="mt-2 text-[10px] text-neutral-400">
                   {isOverlap ? "Returns latest v8" : inWriteSet ? "Holds v8" : "Holds stale v7"}
                 </div>
               </div>
@@ -272,7 +272,7 @@ export function QuorumIntersectionDiagram() {
           })}
         </div>
 
-        <div className="mt-4 pt-3 border-t border-stone-200 flex flex-wrap justify-between items-center text-xs font-sans text-stone-600">
+        <div className="mt-4 pt-3 border-t border-[#E5E5E5] flex flex-wrap justify-between items-center text-xs font-sans text-[#555555]">
           <div>
             <strong>Calculation:</strong> \(R ({readR}) + W ({writeW}) = {readR + writeW}\) {isStrictQuorum ? ">" : "<="} \(N ({rfN})\)
           </div>
@@ -296,13 +296,13 @@ export function ReadRepairLifecycleDiagram() {
   const [step, setStep] = useState(1);
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
             Interactive Architecture Diagram 3
           </span>
-          <h4 className="text-sm font-bold text-stone-900">
+          <h4 className="text-sm font-bold text-[#111111]">
             Leaderless Quorum Write &amp; Read Repair Lifecycle
           </h4>
         </div>
@@ -318,7 +318,7 @@ export function ReadRepairLifecycleDiagram() {
           <button
             type="button"
             onClick={() => setStep(1)}
-            className="p-1 border border-stone-200 rounded-lg text-stone-500 hover:text-stone-900 cursor-pointer"
+            className="p-1 border border-[#E5E5E5] rounded-lg text-[#6B6B6B] hover:text-[#111111] cursor-pointer"
             title="Reset"
           >
             <RotateCcw size={14} />
@@ -326,14 +326,14 @@ export function ReadRepairLifecycleDiagram() {
         </div>
       </div>
 
-      <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-4 text-xs font-mono">
+      <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 text-xs font-mono">
         {step === 1 && (
           <div className="space-y-3 font-sans">
             <div className="p-3 rounded-lg border border-orange-200 bg-white">
               <span className="font-bold text-orange-600 text-xs block mb-1">
                 Step 1: Quorum Write (\(W=2, N=3\))
               </span>
-              <p className="text-xs text-stone-600">
+              <p className="text-xs text-[#555555]">
                 Client writes <code>title = &apos;Advanced System Design&apos; (v8)</code>. Coordinator sends writes to all 3 nodes. Node A and Node B acknowledge write. Node C encounters network packet drop and remains at stale <code>v7</code>.
               </p>
             </div>
@@ -350,20 +350,20 @@ export function ReadRepairLifecycleDiagram() {
 
         {step === 2 && (
           <div className="space-y-3 font-sans">
-            <div className="p-3 rounded-lg border border-blue-200 bg-white">
-              <span className="font-bold text-blue-600 text-xs block mb-1">
+            <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+              <span className="font-bold text-[#111111] text-xs block mb-1">
                 Step 2: Quorum Read (\(R=2, N=3\)) Discovers Inconsistency
               </span>
-              <p className="text-xs text-stone-600">
+              <p className="text-xs text-[#555555]">
                 A reader queries Node B and Node C. Node B responds with <code>v8</code>; Node C responds with <code>v7</code>. The Coordinator compares version vectors, identifies <code>v8</code> as authoritative, and returns <code>v8</code> to client.
               </p>
             </div>
             <div className="grid grid-cols-3 gap-2 text-center text-xs font-mono">
-              <div className="p-2 rounded bg-stone-100 border border-stone-200 opacity-40">Node A: Idle</div>
-              <div className="p-2 rounded bg-blue-50 border border-blue-300">Node B: Returns v8</div>
+              <div className="p-2 rounded bg-[#F4F4F5] border border-[#E5E5E5] opacity-40">Node A: Idle</div>
+              <div className="p-2 rounded bg-[#FAFAFA] border border-[#D4D4D8]">Node B: Returns v8</div>
               <div className="p-2 rounded bg-amber-50 border border-amber-300 text-amber-800">Node C: Returns v7</div>
             </div>
-            <div className="text-[11px] text-blue-800 font-bold">
+            <div className="text-[11px] text-[#111111] font-bold">
               Coordinator returns v8 to user (Zero stale read observed).
             </div>
           </div>
@@ -375,7 +375,7 @@ export function ReadRepairLifecycleDiagram() {
               <span className="font-bold text-emerald-600 text-xs block mb-1">
                 Step 3: Asynchronous Read Repair Dispatched to Node C
               </span>
-              <p className="text-xs text-stone-600">
+              <p className="text-xs text-[#555555]">
                 The coordinator asynchronously dispatches a background write to Node C containing <code>v8</code>. Node C applies the mutation, bringing the entire cluster back to 100% convergence.
               </p>
             </div>
@@ -404,24 +404,24 @@ export function ConcurrentWritesCasDiagram() {
   const [policy, setPolicy] = useState("cas"); // "lww" | "cas"
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
             Interactive Architecture Diagram 4
           </span>
-          <h4 className="text-sm font-bold text-stone-900">
+          <h4 className="text-sm font-bold text-[#111111]">
             Concurrent Writes: Last-Write-Wins (LWW) vs. Compare-and-Set (CAS)
           </h4>
         </div>
-        <div className="flex rounded-lg border border-stone-200 bg-stone-50 p-0.5 text-xs font-semibold">
+        <div className="flex rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] p-0.5 text-xs font-semibold">
           <button
             type="button"
             onClick={() => setPolicy("lww")}
             className={`px-3 py-1 rounded-md transition cursor-pointer ${
               policy === "lww"
                 ? "bg-white text-orange-600 shadow-xs font-bold"
-                : "text-stone-600 hover:text-stone-900"
+                : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             Last-Write-Wins (Timestamp Overwrite)
@@ -432,7 +432,7 @@ export function ConcurrentWritesCasDiagram() {
             className={`px-3 py-1 rounded-md transition cursor-pointer ${
               policy === "cas"
                 ? "bg-white text-orange-600 shadow-xs font-bold"
-                : "text-stone-600 hover:text-stone-900"
+                : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             Compare-and-Set / Optimistic Locking
@@ -440,20 +440,20 @@ export function ConcurrentWritesCasDiagram() {
         </div>
       </div>
 
-      <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-4 text-xs font-mono">
+      <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 text-xs font-mono">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 font-sans">
-          <div className="p-3 rounded-lg border border-stone-200 bg-white">
-            <span className="font-bold text-stone-900 block mb-1">Instructor Alice</span>
-            <p className="text-xs text-stone-600 mb-2">Reads grade <code>85 (v1)</code>. Updates grade to <code>92</code>.</p>
-            <div className="text-[11px] text-stone-500 font-mono">
+          <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+            <span className="font-bold text-[#111111] block mb-1">Instructor Alice</span>
+            <p className="text-xs text-[#555555] mb-2">Reads grade <code>85 (v1)</code>. Updates grade to <code>92</code>.</p>
+            <div className="text-[11px] text-[#6B6B6B] font-mono">
               Timestamp: 12:00:00.100 · Version expected: 1
             </div>
           </div>
 
-          <div className="p-3 rounded-lg border border-stone-200 bg-white">
-            <span className="font-bold text-stone-900 block mb-1">Instructor Bob</span>
-            <p className="text-xs text-stone-600 mb-2">Reads grade <code>85 (v1)</code>. Updates grade to <code>88</code>.</p>
-            <div className="text-[11px] text-stone-500 font-mono">
+          <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+            <span className="font-bold text-[#111111] block mb-1">Instructor Bob</span>
+            <p className="text-xs text-[#555555] mb-2">Reads grade <code>85 (v1)</code>. Updates grade to <code>88</code>.</p>
+            <div className="text-[11px] text-[#6B6B6B] font-mono">
               Timestamp: 12:00:00.105 (Clock skew: +5ms) · Version expected: 1
             </div>
           </div>

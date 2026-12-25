@@ -566,7 +566,7 @@ export default function DataEngineeringSecurity() {
   }, [quizAnswers, quizQuestions]);
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-stone-900 flex flex-col font-sans">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans">
       {/* Universal Module Navigation */}
       <ModuleNav currentModuleId="data-security-governance" />
 
@@ -574,46 +574,46 @@ export default function DataEngineeringSecurity() {
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {/* Course Breadcrumbs & Header */}
         <div className="mb-6">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-stone-500 mb-2">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#6B6B6B] mb-2">
             <button
               onClick={goBack}
-              className="hover:text-stone-900 transition-colors flex items-center gap-1"
+              className="hover:text-[#111111] transition-colors flex items-center gap-1"
             >
               <ArrowLeft size={12} />
               <span>Courses</span>
             </button>
             <span>/</span>
-            <span className="hover:text-stone-900">Data Engineering Master Course</span>
+            <span className="hover:text-[#111111]">Data Engineering Master Course</span>
             <span>/</span>
             <span className="text-orange-600 font-semibold">Module 20: Data Security, Governance & Privacy</span>
           </div>
 
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stone-200 pb-5">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-5">
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-orange-100 text-orange-700 border border-orange-200">
                   MODULE 20 · ADVANCED SECURITY ENGINEERING
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-stone-100 text-stone-700 border border-stone-300">
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-[#F4F4F5] text-[#555555] border border-[#D4D4D8]">
                   IAM · KMS · PII · RBAC · ABAC · DPDP · GDPR · NIST
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#111111] tracking-tight">
                 Data Security, Governance and Privacy
               </h1>
-              <p className="text-xs sm:text-sm text-stone-600 mt-1 max-w-3xl leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#555555] mt-1 max-w-3xl leading-relaxed">
                 Master enterprise data security architecture, automated PII discovery, Zero Trust identity access controls, AWS KMS envelope encryption, static & dynamic masking, privacy engineering (k-anonymity, differential privacy), audit trails with CloudTrail, global regulations (DPDP Act 2023, GDPR, CCPA, HIPAA), and RACI accountability.
               </p>
             </div>
 
             {/* Mode Switcher Pill Tabs */}
-            <div className="flex items-center gap-1 p-1 bg-stone-200/80 rounded-xl border border-stone-300 shadow-inner self-start md:self-auto">
+            <div className="flex items-center gap-1 p-1 bg-[#E5E5E5]/80 rounded-xl border border-[#D4D4D8] shadow-inner self-start md:self-auto">
               <button
                 onClick={() => setActiveTab("curriculum")}
                 className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all ${
                   activeTab === "curriculum"
-                    ? "bg-white text-stone-900 shadow-sm border border-stone-200 font-bold"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-sm border border-[#E5E5E5] font-bold"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <BookOpen size={14} className={activeTab === "curriculum" ? "text-orange-600" : ""} />
@@ -623,8 +623,8 @@ export default function DataEngineeringSecurity() {
                 onClick={() => setActiveTab("workbench")}
                 className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all ${
                   activeTab === "workbench"
-                    ? "bg-white text-stone-900 shadow-sm border border-stone-200 font-bold"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-sm border border-[#E5E5E5] font-bold"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <Cpu size={14} className={activeTab === "workbench" ? "text-orange-600" : ""} />
@@ -640,26 +640,26 @@ export default function DataEngineeringSecurity() {
         {activeTab === "curriculum" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Left Sidebar: Syllabus Navigator */}
-            <div className="lg:col-span-4 bg-white rounded-2xl border border-stone-200 p-4 shadow-sm space-y-4 sticky top-6">
-              <div className="flex items-center justify-between border-b border-stone-100 pb-3">
+            <div className="lg:col-span-4 bg-white rounded-2xl border border-[#E5E5E5] p-4 shadow-sm space-y-4 sticky top-6">
+              <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
                 <div className="flex items-center gap-2">
                   <Layers size={16} className="text-orange-600" />
-                  <span className="font-bold text-sm text-stone-800">Module 20 Syllabus</span>
+                  <span className="font-bold text-sm text-[#111111]">Module 20 Syllabus</span>
                 </div>
-                <span className="text-[11px] font-mono text-stone-500 bg-stone-100 px-2 py-0.5 rounded">
+                <span className="text-[11px] font-mono text-[#6B6B6B] bg-[#F4F4F5] px-2 py-0.5 rounded">
                   {filteredSections.length} / {securitySectionsMeta.length}
                 </span>
               </div>
 
               {/* Search Bar */}
               <div className="relative">
-                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
+                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />
                 <input
                   type="text"
                   placeholder="Search sections or topics..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl bg-stone-50 border border-stone-200 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 text-stone-800 placeholder-stone-400"
+                  className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 text-[#111111] placeholder-stone-400"
                 />
               </div>
 
@@ -672,7 +672,7 @@ export default function DataEngineeringSecurity() {
                     className={`text-[10px] font-mono px-2 py-1 rounded-md transition-colors ${
                       selectedCategory === cat
                         ? "bg-orange-600 text-white font-semibold"
-                        : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                        : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     {cat === "all" ? "All Categories" : cat.replace("Part ", "P")}
@@ -690,15 +690,15 @@ export default function DataEngineeringSecurity() {
                       onClick={() => setActiveSectionId(sec.id)}
                       className={`w-full text-left p-2.5 rounded-xl transition-all flex items-start gap-2.5 ${
                         isActive
-                          ? "bg-orange-50/80 border border-orange-200 text-stone-900 shadow-sm"
-                          : "hover:bg-stone-50 text-stone-600 border border-transparent"
+                          ? "bg-orange-50/80 border border-orange-200 text-[#111111] shadow-sm"
+                          : "hover:bg-[#FAFAFA] text-[#555555] border border-transparent"
                       }`}
                     >
                       <span
                         className={`text-[10px] font-mono px-1.5 py-0.5 rounded mt-0.5 shrink-0 ${
                           isActive
                             ? "bg-orange-600 text-white font-bold"
-                            : "bg-stone-100 text-stone-500"
+                            : "bg-[#F4F4F5] text-[#6B6B6B]"
                         }`}
                       >
                         {sec.id}
@@ -706,12 +706,12 @@ export default function DataEngineeringSecurity() {
                       <div className="flex-1 min-w-0">
                         <div
                           className={`text-xs leading-snug line-clamp-2 ${
-                            isActive ? "font-bold text-stone-900" : "font-medium"
+                            isActive ? "font-bold text-[#111111]" : "font-medium"
                           }`}
                         >
                           {sec.title}
                         </div>
-                        <div className="text-[10px] text-stone-400 truncate mt-0.5">
+                        <div className="text-[10px] text-neutral-400 truncate mt-0.5">
                           {sec.category}
                         </div>
                       </div>
@@ -725,7 +725,7 @@ export default function DataEngineeringSecurity() {
             </div>
 
             {/* Right Main Panel: Render Selected Verbatim Section */}
-            <div className="lg:col-span-8 bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+            <div className="lg:col-span-8 bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
               <SecuritySection sectionId={activeSectionId} />
             </div>
           </div>
@@ -737,13 +737,13 @@ export default function DataEngineeringSecurity() {
         {activeTab === "workbench" && (
           <div className="space-y-6">
             {/* Workbench Navigation Pill Header */}
-            <div className="flex flex-wrap items-center gap-2 border-b border-stone-200 pb-4">
+            <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">
               <button
                 onClick={() => setActiveWorkbench("classification_scanner")}
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
                   activeWorkbench === "classification_scanner"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-50"
+                    : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                 }`}
               >
                 <Search size={14} />
@@ -755,7 +755,7 @@ export default function DataEngineeringSecurity() {
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
                   activeWorkbench === "crypto_privacy_lab"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-50"
+                    : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                 }`}
               >
                 <Key size={14} />
@@ -767,7 +767,7 @@ export default function DataEngineeringSecurity() {
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
                   activeWorkbench === "envelope_encryption_sim"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-50"
+                    : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                 }`}
               >
                 <Lock size={14} />
@@ -779,7 +779,7 @@ export default function DataEngineeringSecurity() {
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
                   activeWorkbench === "access_policy_engine"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-50"
+                    : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                 }`}
               >
                 <UserCheck size={14} />
@@ -791,7 +791,7 @@ export default function DataEngineeringSecurity() {
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
                   activeWorkbench === "regulatory_dsr_orchestrator"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-50"
+                    : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                 }`}
               >
                 <Scale size={14} />
@@ -803,7 +803,7 @@ export default function DataEngineeringSecurity() {
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
                   activeWorkbench === "stride_threat_quiz"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-50"
+                    : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                 }`}
               >
                 <ShieldAlert size={14} />
@@ -815,15 +815,15 @@ export default function DataEngineeringSecurity() {
             {/* WORKBENCH 1: Data Classification & PII Discovery Scanner         */}
             {/* ---------------------------------------------------------------- */}
             {activeWorkbench === "classification_scanner" && (
-              <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
                   <div className="flex items-center justify-between">
                     <div>
-                      <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+                      <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
                         <Search size={18} className="text-orange-600" />
                         <span>Automated Data Classification & PII Discovery Scanner</span>
                       </h3>
-                      <p className="text-xs text-stone-600 mt-1">
+                      <p className="text-xs text-[#555555] mt-1">
                         Simulate AWS Macie & Microsoft Purview discovery engines inspecting raw datasets, identifying direct identifiers, calculating quasi-identifier linkability, and tagging sensitivity tiers.
                       </p>
                     </div>
@@ -839,8 +839,8 @@ export default function DataEngineeringSecurity() {
                 </div>
 
                 {/* Dataset Selector Tabs */}
-                <div className="flex items-center gap-2 border-b border-stone-100 pb-3">
-                  <span className="text-xs font-semibold text-stone-700 mr-2">Target Data Lake Zone:</span>
+                <div className="flex items-center gap-2 border-b border-[#E5E5E5] pb-3">
+                  <span className="text-xs font-semibold text-[#555555] mr-2">Target Data Lake Zone:</span>
                   {[
                     { id: "customers", label: "s3://lake-raw/customers.csv (PII)" },
                     { id: "orders", label: "s3://lake-raw/orders.csv (Financial)" },
@@ -854,8 +854,8 @@ export default function DataEngineeringSecurity() {
                       }}
                       className={`text-xs font-mono px-3 py-1.5 rounded-lg border transition-all ${
                         scanDataset === ds.id
-                          ? "bg-stone-900 text-white border-stone-900 font-bold"
-                          : "bg-stone-50 border-stone-200 text-stone-600 hover:bg-stone-100"
+                          ? "bg-[#111111] text-white border-[#111111] font-bold"
+                          : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                       }`}
                     >
                       {ds.label}
@@ -864,18 +864,18 @@ export default function DataEngineeringSecurity() {
                 </div>
 
                 {/* Raw Dataset Preview Table */}
-                <div className="overflow-x-auto rounded-xl border border-stone-200 bg-stone-50 [scrollbar-width:thin]">
+                <div className="overflow-x-auto rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] [scrollbar-width:thin]">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
-                      <tr className="bg-stone-200/70 text-stone-700 font-semibold border-b border-stone-200">
+                      <tr className="bg-[#E5E5E5]/70 text-[#555555] font-semibold border-b border-[#E5E5E5]">
                         {Object.keys(rawSampleRecords[scanDataset][0]).map((key) => (
-                          <th key={key} className="py-2.5 px-3 font-mono text-[11px] text-stone-800">
+                          <th key={key} className="py-2.5 px-3 font-mono text-[11px] text-[#111111]">
                             {key}
                           </th>
                         ))}
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200/50 text-stone-700 font-mono">
+                    <tbody className="divide-y divide-[#E5E5E5]/50 text-[#555555] font-mono">
                       {rawSampleRecords[scanDataset].map((row, idx) => (
                         <tr key={idx} className="hover:bg-orange-50/30 transition-colors">
                           {Object.values(row).map((val, cIdx) => (
@@ -901,7 +901,7 @@ export default function DataEngineeringSecurity() {
                           {scanDataset === "customers" ? "LEVEL 4: RESTRICTED" : scanDataset === "orders" ? "LEVEL 3: CONFIDENTIAL" : "LEVEL 2: INTERNAL"}
                         </span>
                       </div>
-                      <p className="text-xs text-stone-700 leading-relaxed">
+                      <p className="text-xs text-[#555555] leading-relaxed">
                         {scanDataset === "customers"
                           ? "Contains Direct PII (Name, Email, Phone), National Identifier (Aadhaar), and Protected Health Information (Diagnosis)."
                           : scanDataset === "orders"
@@ -919,19 +919,19 @@ export default function DataEngineeringSecurity() {
                           {scanDataset === "customers" ? "RE-IDENTIFICATION: 94.2%" : "LOW LINKAGE"}
                         </span>
                       </div>
-                      <p className="text-xs text-stone-700 leading-relaxed">
+                      <p className="text-xs text-[#555555] leading-relaxed">
                         {scanDataset === "customers"
                           ? "ZIP Code (411057) + Salary + Diagnosis allows triangulation against public electoral rolls without needing name."
                           : "Non-PII transaction aggregates prevent individual customer re-identification."}
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-stone-900 text-stone-200 space-y-2 font-mono text-xs">
+                    <div className="p-4 rounded-xl bg-[#111111] text-neutral-200 space-y-2 font-mono text-xs">
                       <div className="text-[11px] text-orange-400 font-bold uppercase flex items-center gap-1.5">
                         <ShieldCheck size={13} />
                         <span>Recommended Remediation</span>
                       </div>
-                      <ul className="space-y-1 text-[11px] text-stone-300 list-disc pl-4">
+                      <ul className="space-y-1 text-[11px] text-neutral-300 list-disc pl-4">
                         {scanDataset === "customers" ? (
                           <>
                             <li>Apply HMAC-SHA256 Tokenization to customer ID</li>
@@ -950,7 +950,7 @@ export default function DataEngineeringSecurity() {
                     </div>
                   </div>
                 ) : (
-                  <div className="p-8 text-center text-stone-500 font-mono text-xs border border-dashed border-stone-300 rounded-xl">
+                  <div className="p-8 text-center text-[#6B6B6B] font-mono text-xs border border-dashed border-[#D4D4D8] rounded-xl">
                     Click "Run Macie Discovery Scan" to execute automated pattern matching and entity recognition across columns.
                   </div>
                 )}
@@ -961,23 +961,23 @@ export default function DataEngineeringSecurity() {
             {/* WORKBENCH 2: Cryptographic Privacy Laboratory                    */}
             {/* ---------------------------------------------------------------- */}
             {activeWorkbench === "crypto_privacy_lab" && (
-              <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
-                  <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+                  <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
                     <Key size={18} className="text-orange-600" />
                     <span>Cryptographic Privacy Laboratory: HMAC, Masking & K-Anonymity</span>
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Compare keyed deterministic pseudonymization for analytical joins, dynamic runtime SQL redaction, and microdata k-anonymity generalization.
                   </p>
                 </div>
 
                 {/* Sub-tool Selector */}
-                <div className="flex items-center gap-2 border-b border-stone-200 pb-3">
+                <div className="flex items-center gap-2 border-b border-[#E5E5E5] pb-3">
                   <button
                     onClick={() => setCryptoTool("hmac")}
                     className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
-                      cryptoTool === "hmac" ? "bg-orange-600 text-white" : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                      cryptoTool === "hmac" ? "bg-orange-600 text-white" : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     1. Keyed HMAC-SHA256 Tokenizer
@@ -985,7 +985,7 @@ export default function DataEngineeringSecurity() {
                   <button
                     onClick={() => setCryptoTool("masking")}
                     className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
-                      cryptoTool === "masking" ? "bg-orange-600 text-white" : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                      cryptoTool === "masking" ? "bg-orange-600 text-white" : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     2. Dynamic SQL Obfuscator
@@ -993,7 +993,7 @@ export default function DataEngineeringSecurity() {
                   <button
                     onClick={() => setCryptoTool("kanonymity")}
                     className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
-                      cryptoTool === "kanonymity" ? "bg-orange-600 text-white" : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                      cryptoTool === "kanonymity" ? "bg-orange-600 text-white" : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     3. K-Anonymity Generalization
@@ -1005,25 +1005,25 @@ export default function DataEngineeringSecurity() {
                   <div className="space-y-4">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-semibold text-stone-700 mb-1">
+                        <label className="block text-xs font-semibold text-[#555555] mb-1">
                           Plaintext Identifier (Customer ID / PAN / SSN):
                         </label>
                         <input
                           type="text"
                           value={hmacInputId}
                           onChange={(e) => setHmacInputId(e.target.value)}
-                          className="w-full px-3 py-2 text-xs font-mono rounded-xl border border-stone-200 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                          className="w-full px-3 py-2 text-xs font-mono rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] focus:outline-none focus:ring-2 focus:ring-orange-500/20"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-stone-700 mb-1">
+                        <label className="block text-xs font-semibold text-[#555555] mb-1">
                           KMS Pseudonymization Secret Salt Key:
                         </label>
                         <input
                           type="text"
                           value={hmacSecretKey}
                           onChange={(e) => setHmacSecretKey(e.target.value)}
-                          className="w-full px-3 py-2 text-xs font-mono rounded-xl border border-stone-200 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                          className="w-full px-3 py-2 text-xs font-mono rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] focus:outline-none focus:ring-2 focus:ring-orange-500/20"
                         />
                       </div>
                     </div>
@@ -1047,13 +1047,13 @@ export default function DataEngineeringSecurity() {
                 {cryptoTool === "masking" && (
                   <div className="space-y-4">
                     <div className="flex items-center gap-3">
-                      <span className="text-xs font-semibold text-stone-700">Select Attribute to Mask:</span>
+                      <span className="text-xs font-semibold text-[#555555]">Select Attribute to Mask:</span>
                       {["phone", "email", "card"].map((t) => (
                         <button
                           key={t}
                           onClick={() => setMaskType(t)}
                           className={`text-xs px-3 py-1 rounded-lg border font-mono capitalize ${
-                            maskType === t ? "bg-orange-600 text-white font-bold" : "bg-stone-50 text-stone-700"
+                            maskType === t ? "bg-orange-600 text-white font-bold" : "bg-[#FAFAFA] text-[#555555]"
                           }`}
                         >
                           {t}
@@ -1062,9 +1062,9 @@ export default function DataEngineeringSecurity() {
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
-                        <span className="text-xs font-bold text-stone-800">Raw Storage (DBA Tier):</span>
-                        <div className="font-mono text-xs text-stone-900 bg-white p-2.5 rounded border border-stone-200">
+                      <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                        <span className="text-xs font-bold text-[#111111]">Raw Storage (DBA Tier):</span>
+                        <div className="font-mono text-xs text-[#111111] bg-white p-2.5 rounded border border-[#E5E5E5]">
                           {maskType === "phone" ? "+91 9876543210" : maskType === "email" ? "rahul.sharma@gmail.com" : "4532-8901-2345-1234"}
                         </div>
                       </div>
@@ -1079,7 +1079,7 @@ export default function DataEngineeringSecurity() {
 
                     <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs">
                       <span className="text-orange-400 font-bold">// PostgreSQL / Athena Dynamic Masking View DDL:</span>
-                      <pre className="mt-2 text-stone-300 overflow-x-auto">
+                      <pre className="mt-2 text-neutral-300 overflow-x-auto">
 {maskType === "phone"
   ? `CREATE VIEW analyst_customers AS\nSELECT customer_id, CONCAT('XXXXXX', RIGHT(phone, 4)) AS masked_phone FROM raw_customers;`
   : maskType === "email"
@@ -1093,16 +1093,16 @@ export default function DataEngineeringSecurity() {
                 {/* Sub-Tool 3: K-Anonymity */}
                 {cryptoTool === "kanonymity" && (
                   <div className="space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-stone-50 border border-stone-200">
+                    <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                       <div className="flex items-center gap-4">
                         <div>
-                          <label className="block text-[11px] font-bold text-stone-700 uppercase mb-1">
+                          <label className="block text-[11px] font-bold text-[#555555] uppercase mb-1">
                             Age Generalization:
                           </label>
                           <select
                             value={ageGeneralization}
                             onChange={(e) => setAgeGeneralization(e.target.value)}
-                            className="text-xs font-mono p-1.5 rounded-lg border border-stone-300 bg-white"
+                            className="text-xs font-mono p-1.5 rounded-lg border border-[#D4D4D8] bg-white"
                           >
                             <option value="exact">Exact (23, 24, 28...)</option>
                             <option value="bands">10-Year Bands (20-29, 40-49)</option>
@@ -1110,13 +1110,13 @@ export default function DataEngineeringSecurity() {
                         </div>
 
                         <div>
-                          <label className="block text-[11px] font-bold text-stone-700 uppercase mb-1">
+                          <label className="block text-[11px] font-bold text-[#555555] uppercase mb-1">
                             ZIP Code Suppression:
                           </label>
                           <select
                             value={zipSuppression}
                             onChange={(e) => setZipSuppression(e.target.value)}
-                            className="text-xs font-mono p-1.5 rounded-lg border border-stone-300 bg-white"
+                            className="text-xs font-mono p-1.5 rounded-lg border border-[#D4D4D8] bg-white"
                           >
                             <option value="full">Full ZIP (411057)</option>
                             <option value="prefix">3-Digit Prefix (411***)</option>
@@ -1125,7 +1125,7 @@ export default function DataEngineeringSecurity() {
                       </div>
 
                       <div className="text-right">
-                        <span className="text-[11px] font-mono text-stone-500 block">CURRENT GUARANTEE:</span>
+                        <span className="text-[11px] font-mono text-[#6B6B6B] block">CURRENT GUARANTEE:</span>
                         <span
                           className={`text-lg font-mono font-extrabold px-3 py-1 rounded-lg inline-block ${
                             calculatedKValue >= 3 ? "bg-emerald-100 text-emerald-800 border border-emerald-300" : "bg-red-100 text-red-800 border border-red-300"
@@ -1136,29 +1136,29 @@ export default function DataEngineeringSecurity() {
                       </div>
                     </div>
 
-                    <div className="overflow-x-auto rounded-xl border border-stone-200">
+                    <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
                       <table className="w-full text-left text-xs font-mono border-collapse">
                         <thead>
-                          <tr className="bg-stone-100 text-stone-800 border-b border-stone-200">
+                          <tr className="bg-[#F4F4F5] text-[#111111] border-b border-[#E5E5E5]">
                             <th className="py-2 px-3">Subject ID</th>
                             <th className="py-2 px-3">Generalized Age</th>
                             <th className="py-2 px-3">Suppressed ZIP</th>
                             <th className="py-2 px-3">Sensitive Attribute (Disease)</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-stone-100">
+                        <tbody className="divide-y divide-[#E5E5E5]">
                           {kAnonymityData.map((row) => (
                             <tr key={row.id} className="hover:bg-orange-50/20">
-                              <td className="py-2 px-3 font-semibold text-stone-500">{row.id}</td>
-                              <td className="py-2 px-3 text-stone-900">{row.displayAge}</td>
-                              <td className="py-2 px-3 text-stone-900">{row.displayZip}</td>
+                              <td className="py-2 px-3 font-semibold text-[#6B6B6B]">{row.id}</td>
+                              <td className="py-2 px-3 text-[#111111]">{row.displayAge}</td>
+                              <td className="py-2 px-3 text-[#111111]">{row.displayZip}</td>
                               <td className="py-2 px-3 text-orange-600 font-semibold">{row.disease}</td>
                             </tr>
                           ))}
                         </tbody>
                       </table>
                     </div>
-                    <p className="text-xs text-stone-600">
+                    <p className="text-xs text-[#555555]">
                       A release satisfies <strong>k-anonymity</strong> if every combination of quasi-identifiers (Age, ZIP) occurs at least <em>k</em> times. When <em>k=3</em>, an attacker linking demographic records cannot narrow an individual down to fewer than 3 potential candidates.
                     </p>
                   </div>
@@ -1170,14 +1170,14 @@ export default function DataEngineeringSecurity() {
             {/* WORKBENCH 3: Envelope Encryption & KMS Simulator                 */}
             {/* ---------------------------------------------------------------- */}
             {activeWorkbench === "envelope_encryption_sim" && (
-              <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+                    <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
                       <Lock size={18} className="text-orange-600" />
                       <span>AWS KMS Envelope Encryption & S3 Security Simulator</span>
                     </h3>
-                    <p className="text-xs text-stone-600 mt-1">
+                    <p className="text-xs text-[#555555] mt-1">
                       Simulate 2-tier envelope encryption: KMS master key (KEK) wraps local 256-bit data keys (DEK) to protect terabyte Parquet files without network saturation.
                     </p>
                   </div>
@@ -1192,11 +1192,11 @@ export default function DataEngineeringSecurity() {
                 </div>
 
                 {/* S3 & KMS Security Toggles */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-xl bg-stone-50 border border-stone-200 text-xs">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
                   <div className="flex items-center justify-between">
                     <div>
-                      <span className="font-bold text-stone-800 block">S3 Block Public Access</span>
-                      <span className="text-stone-500 text-[11px]">Enforce account-level block</span>
+                      <span className="font-bold text-[#111111] block">S3 Block Public Access</span>
+                      <span className="text-[#6B6B6B] text-[11px]">Enforce account-level block</span>
                     </div>
                     <button
                       onClick={() => setS3BlockPublicAccess(!s3BlockPublicAccess)}
@@ -1210,13 +1210,13 @@ export default function DataEngineeringSecurity() {
 
                   <div className="flex items-center justify-between">
                     <div>
-                      <span className="font-bold text-stone-800 block">KMS Automatic Rotation</span>
-                      <span className="text-stone-500 text-[11px]">365-day KEK rotation</span>
+                      <span className="font-bold text-[#111111] block">KMS Automatic Rotation</span>
+                      <span className="text-[#6B6B6B] text-[11px]">365-day KEK rotation</span>
                     </div>
                     <button
                       onClick={() => setKmsKeyRotationEnabled(!kmsKeyRotationEnabled)}
                       className={`px-2.5 py-1 rounded font-mono text-[11px] font-bold ${
-                        kmsKeyRotationEnabled ? "bg-emerald-600 text-white" : "bg-stone-300 text-stone-700"
+                        kmsKeyRotationEnabled ? "bg-emerald-600 text-white" : "bg-[#D4D4D8] text-[#555555]"
                       }`}
                     >
                       {kmsKeyRotationEnabled ? "ACTIVE" : "OFF"}
@@ -1225,10 +1225,10 @@ export default function DataEngineeringSecurity() {
 
                   <div className="flex items-center justify-between">
                     <div>
-                      <span className="font-bold text-stone-800 block">Current KMS CMK Key:</span>
-                      <span className="text-stone-500 text-[11px]">arn:aws:kms:ap-south-1...</span>
+                      <span className="font-bold text-[#111111] block">Current KMS CMK Key:</span>
+                      <span className="text-[#6B6B6B] text-[11px]">arn:aws:kms:ap-south-1...</span>
                     </div>
-                    <span className="px-2 py-0.5 rounded bg-stone-200 text-stone-800 font-mono text-[11px]">
+                    <span className="px-2 py-0.5 rounded bg-[#E5E5E5] text-[#111111] font-mono text-[11px]">
                       {currentKekVersion}
                     </span>
                   </div>
@@ -1267,20 +1267,20 @@ export default function DataEngineeringSecurity() {
                       className={`p-4 rounded-xl border transition-all ${
                         st.active
                           ? "bg-white border-orange-500 shadow-md ring-2 ring-orange-500/10"
-                          : "bg-stone-50 border-stone-200 opacity-60"
+                          : "bg-[#FAFAFA] border-[#E5E5E5] opacity-60"
                       }`}
                     >
                       <div className="flex items-center gap-2 mb-2">
                         <span
                           className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold font-mono ${
-                            st.active ? "bg-orange-600 text-white" : "bg-stone-200 text-stone-600"
+                            st.active ? "bg-orange-600 text-white" : "bg-[#E5E5E5] text-[#555555]"
                           }`}
                         >
                           {st.num}
                         </span>
-                        <span className="text-xs font-bold text-stone-900">{st.title}</span>
+                        <span className="text-xs font-bold text-[#111111]">{st.title}</span>
                       </div>
-                      <p className="text-[11px] text-stone-600 leading-relaxed">{st.desc}</p>
+                      <p className="text-[11px] text-[#555555] leading-relaxed">{st.desc}</p>
                     </div>
                   ))}
                 </div>
@@ -1291,7 +1291,7 @@ export default function DataEngineeringSecurity() {
                     <Terminal size={13} />
                     <span>S3 Object Encryption Metadata (x-amz-server-side-encryption-aws-kms-key-id)</span>
                   </div>
-                  <pre className="text-stone-300 text-[11px] overflow-x-auto leading-relaxed">
+                  <pre className="text-neutral-300 text-[11px] overflow-x-auto leading-relaxed">
 {`{
   "Bucket": "secure-ecommerce-lake-curated",
   "Key": "customers/year=2026/month=11/part-001.parquet",
@@ -1312,31 +1312,31 @@ export default function DataEngineeringSecurity() {
             {/* WORKBENCH 4: RBAC vs ABAC Unified Policy Engine                  */}
             {/* ---------------------------------------------------------------- */}
             {activeWorkbench === "access_policy_engine" && (
-              <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
-                  <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+                  <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
                     <UserCheck size={18} className="text-orange-600" />
                     <span>RBAC vs ABAC Dynamic Authorization Engine</span>
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Configure subject attributes (Role, Department, MFA, Network, Time) and evaluate real-time access decisions against target data resources.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                   {/* Left: Attributes Form */}
-                  <div className="lg:col-span-6 space-y-4 p-4 rounded-xl bg-stone-50 border border-stone-200 text-xs">
-                    <span className="font-bold text-stone-800 uppercase tracking-wider text-[11px] block border-b border-stone-200 pb-2">
+                  <div className="lg:col-span-6 space-y-4 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                    <span className="font-bold text-[#111111] uppercase tracking-wider text-[11px] block border-b border-[#E5E5E5] pb-2">
                       1. Subject & Environmental Attributes
                     </span>
 
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-[11px] font-semibold text-stone-700 mb-1">Caller Role (RBAC):</label>
+                        <label className="block text-[11px] font-semibold text-[#555555] mb-1">Caller Role (RBAC):</label>
                         <select
                           value={subjectRole}
                           onChange={(e) => setSubjectRole(e.target.value)}
-                          className="w-full text-xs font-mono p-2 rounded-lg border border-stone-300 bg-white"
+                          className="w-full text-xs font-mono p-2 rounded-lg border border-[#D4D4D8] bg-white"
                         >
                           <option value="analyst">Data Analyst</option>
                           <option value="engineer">Data Engineer</option>
@@ -1346,11 +1346,11 @@ export default function DataEngineeringSecurity() {
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-semibold text-stone-700 mb-1">Department (ABAC):</label>
+                        <label className="block text-[11px] font-semibold text-[#555555] mb-1">Department (ABAC):</label>
                         <select
                           value={subjectDept}
                           onChange={(e) => setSubjectDept(e.target.value)}
-                          className="w-full text-xs font-mono p-2 rounded-lg border border-stone-300 bg-white"
+                          className="w-full text-xs font-mono p-2 rounded-lg border border-[#D4D4D8] bg-white"
                         >
                           <option value="marketing">Marketing</option>
                           <option value="finance">Finance</option>
@@ -1361,11 +1361,11 @@ export default function DataEngineeringSecurity() {
 
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-[11px] font-semibold text-stone-700 mb-1">Network Origin:</label>
+                        <label className="block text-[11px] font-semibold text-[#555555] mb-1">Network Origin:</label>
                         <select
                           value={subjectNetwork}
                           onChange={(e) => setSubjectNetwork(e.target.value)}
-                          className="w-full text-xs font-mono p-2 rounded-lg border border-stone-300 bg-white"
+                          className="w-full text-xs font-mono p-2 rounded-lg border border-[#D4D4D8] bg-white"
                         >
                           <option value="corp_vpn">Corporate VPN (10.0.x.x)</option>
                           <option value="public_internet">Public Internet / Home WiFi</option>
@@ -1373,11 +1373,11 @@ export default function DataEngineeringSecurity() {
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-semibold text-stone-700 mb-1">Time of Access:</label>
+                        <label className="block text-[11px] font-semibold text-[#555555] mb-1">Time of Access:</label>
                         <select
                           value={subjectTime}
                           onChange={(e) => setSubjectTime(e.target.value)}
-                          className="w-full text-xs font-mono p-2 rounded-lg border border-stone-300 bg-white"
+                          className="w-full text-xs font-mono p-2 rounded-lg border border-[#D4D4D8] bg-white"
                         >
                           <option value="work_hours">Business Hours (09:00 - 18:00)</option>
                           <option value="after_hours">After Hours / Weekend</option>
@@ -1386,7 +1386,7 @@ export default function DataEngineeringSecurity() {
                     </div>
 
                     <div className="flex items-center justify-between pt-2">
-                      <span className="font-semibold text-stone-700">MFA Token Status:</span>
+                      <span className="font-semibold text-[#555555]">MFA Token Status:</span>
                       <button
                         onClick={() => setSubjectMfa(!subjectMfa)}
                         className={`px-3 py-1 rounded font-mono text-xs font-bold ${
@@ -1397,14 +1397,14 @@ export default function DataEngineeringSecurity() {
                       </button>
                     </div>
 
-                    <div className="pt-2 border-t border-stone-200">
-                      <label className="block text-[11px] font-bold text-stone-700 uppercase mb-1">
+                    <div className="pt-2 border-t border-[#E5E5E5]">
+                      <label className="block text-[11px] font-bold text-[#555555] uppercase mb-1">
                         2. Target Resource:
                       </label>
                       <select
                         value={targetResource}
                         onChange={(e) => setTargetResource(e.target.value)}
-                        className="w-full text-xs font-mono p-2 rounded-lg border border-stone-300 bg-white"
+                        className="w-full text-xs font-mono p-2 rounded-lg border border-[#D4D4D8] bg-white"
                       >
                         <option value="public_catalog">s3://lake/products/catalog.csv (Public)</option>
                         <option value="curated_sales">s3://lake/curated/sales_summary.parquet (Confidential)</option>
@@ -1433,17 +1433,17 @@ export default function DataEngineeringSecurity() {
                           ACCESS {policyEvaluation.decision}
                         </span>
                       </div>
-                      <p className="text-xs text-stone-700 max-w-md font-medium leading-relaxed">
+                      <p className="text-xs text-[#555555] max-w-md font-medium leading-relaxed">
                         {policyEvaluation.reason}
                       </p>
-                      <span className="mt-3 text-[10px] font-mono px-2.5 py-1 rounded bg-white/80 border border-stone-200 text-stone-600">
+                      <span className="mt-3 text-[10px] font-mono px-2.5 py-1 rounded bg-white/80 border border-[#E5E5E5] text-[#555555]">
                         Triggered Policy Rule: {policyEvaluation.layer}
                       </span>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-stone-900 text-stone-200 font-mono text-xs space-y-2">
+                    <div className="p-4 rounded-xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-2">
                       <span className="text-orange-400 font-bold">// Dynamic ABAC Evaluator Function:</span>
-                      <pre className="text-[11px] text-stone-300 overflow-x-auto leading-relaxed">
+                      <pre className="text-[11px] text-neutral-300 overflow-x-auto leading-relaxed">
 {`def evaluate_abac_request(subject, resource, env):
     # Rule 1: Zero Trust MFA enforcement
     if not subject.mfa_verified:
@@ -1466,22 +1466,22 @@ export default function DataEngineeringSecurity() {
             {/* WORKBENCH 5: Multi-Jurisdiction Regulatory Matrix & DSR Lab      */}
             {/* ---------------------------------------------------------------- */}
             {activeWorkbench === "regulatory_dsr_orchestrator" && (
-              <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
-                <div className="flex items-center justify-between border-b border-stone-200 pb-3">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
                   <div>
-                    <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+                    <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
                       <Scale size={18} className="text-orange-600" />
                       <span>Multi-Jurisdiction Regulatory Matrix & DSR Erasure Orchestrator</span>
                     </h3>
-                    <p className="text-xs text-stone-600 mt-1">
+                    <p className="text-xs text-[#555555] mt-1">
                       Compare global data privacy legislation and simulate automated Data Subject Request (DSR) "Right to Erasure" across multi-zone cloud pipelines with legal hold safeguards.
                     </p>
                   </div>
-                  <div className="flex items-center gap-1 p-1 bg-stone-100 rounded-lg border border-stone-200">
+                  <div className="flex items-center gap-1 p-1 bg-[#F4F4F5] rounded-lg border border-[#E5E5E5]">
                     <button
                       onClick={() => setActiveRegTab("matrix")}
                       className={`text-xs px-3 py-1 rounded font-semibold ${
-                        activeRegTab === "matrix" ? "bg-white text-stone-900 shadow-sm" : "text-stone-600"
+                        activeRegTab === "matrix" ? "bg-white text-[#111111] shadow-sm" : "text-[#555555]"
                       }`}
                     >
                       Regulatory Matrix
@@ -1489,7 +1489,7 @@ export default function DataEngineeringSecurity() {
                     <button
                       onClick={() => setActiveRegTab("dsr_orchestrator")}
                       className={`text-xs px-3 py-1 rounded font-semibold ${
-                        activeRegTab === "dsr_orchestrator" ? "bg-white text-stone-900 shadow-sm" : "text-stone-600"
+                        activeRegTab === "dsr_orchestrator" ? "bg-white text-[#111111] shadow-sm" : "text-[#555555]"
                       }`}
                     >
                       DSR Erasure Lab
@@ -1498,10 +1498,10 @@ export default function DataEngineeringSecurity() {
                 </div>
 
                 {activeRegTab === "matrix" && (
-                  <div className="overflow-x-auto rounded-xl border border-stone-200 [scrollbar-width:thin]">
+                  <div className="overflow-x-auto rounded-xl border border-[#E5E5E5] [scrollbar-width:thin]">
                     <table className="w-full text-left text-xs border-collapse">
                       <thead>
-                        <tr className="bg-stone-100 text-stone-800 font-semibold border-b border-stone-200">
+                        <tr className="bg-[#F4F4F5] text-[#111111] font-semibold border-b border-[#E5E5E5]">
                           <th className="py-2.5 px-3 font-mono">Regulation / Standard</th>
                           <th className="py-2.5 px-3 font-mono">Jurisdiction</th>
                           <th className="py-2.5 px-3 font-mono">Individual Term</th>
@@ -1510,9 +1510,9 @@ export default function DataEngineeringSecurity() {
                           <th className="py-2.5 px-3 font-mono">Max Statutory Penalty</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-100 text-stone-700">
+                      <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                         <tr className="hover:bg-orange-50/20">
-                          <td className="py-2.5 px-3 font-bold text-stone-900">DPDP Act, 2023</td>
+                          <td className="py-2.5 px-3 font-bold text-[#111111]">DPDP Act, 2023</td>
                           <td className="py-2.5 px-3">India</td>
                           <td className="py-2.5 px-3 font-mono text-orange-600 font-semibold">Data Principal</td>
                           <td className="py-2.5 px-3 font-mono">Data Fiduciary</td>
@@ -1520,7 +1520,7 @@ export default function DataEngineeringSecurity() {
                           <td className="py-2.5 px-3 font-semibold text-red-600">Up to ₹250 Crore per violation</td>
                         </tr>
                         <tr className="hover:bg-orange-50/20">
-                          <td className="py-2.5 px-3 font-bold text-stone-900">GDPR</td>
+                          <td className="py-2.5 px-3 font-bold text-[#111111]">GDPR</td>
                           <td className="py-2.5 px-3">European Union (EEA)</td>
                           <td className="py-2.5 px-3 font-mono text-orange-600 font-semibold">Data Subject</td>
                           <td className="py-2.5 px-3 font-mono">Data Controller</td>
@@ -1528,7 +1528,7 @@ export default function DataEngineeringSecurity() {
                           <td className="py-2.5 px-3 font-semibold text-red-600">€20M or 4% of global turnover</td>
                         </tr>
                         <tr className="hover:bg-orange-50/20">
-                          <td className="py-2.5 px-3 font-bold text-stone-900">CCPA / CPRA</td>
+                          <td className="py-2.5 px-3 font-bold text-[#111111]">CCPA / CPRA</td>
                           <td className="py-2.5 px-3">California, USA</td>
                           <td className="py-2.5 px-3 font-mono text-orange-600 font-semibold">Consumer</td>
                           <td className="py-2.5 px-3 font-mono">Business</td>
@@ -1536,7 +1536,7 @@ export default function DataEngineeringSecurity() {
                           <td className="py-2.5 px-3 font-semibold text-red-600">$7,500 per intentional violation</td>
                         </tr>
                         <tr className="hover:bg-orange-50/20">
-                          <td className="py-2.5 px-3 font-bold text-stone-900">HIPAA Security Rule</td>
+                          <td className="py-2.5 px-3 font-bold text-[#111111]">HIPAA Security Rule</td>
                           <td className="py-2.5 px-3">USA (Healthcare ePHI)</td>
                           <td className="py-2.5 px-3 font-mono text-orange-600 font-semibold">Patient / Individual</td>
                           <td className="py-2.5 px-3 font-mono">Covered Entity</td>
@@ -1544,7 +1544,7 @@ export default function DataEngineeringSecurity() {
                           <td className="py-2.5 px-3 font-semibold text-red-600">$1.9M+ annual tiered cap</td>
                         </tr>
                         <tr className="hover:bg-orange-50/20">
-                          <td className="py-2.5 px-3 font-bold text-stone-900">PCI DSS v4.0</td>
+                          <td className="py-2.5 px-3 font-bold text-[#111111]">PCI DSS v4.0</td>
                           <td className="py-2.5 px-3">Global (Cardholder Data)</td>
                           <td className="py-2.5 px-3 font-mono text-orange-600 font-semibold">Cardholder</td>
                           <td className="py-2.5 px-3 font-mono">Merchant / Processor</td>
@@ -1558,14 +1558,14 @@ export default function DataEngineeringSecurity() {
 
                 {activeRegTab === "dsr_orchestrator" && (
                   <div className="space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-stone-50 border border-stone-200">
+                    <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                       <div className="flex items-center gap-3">
-                        <label className="text-xs font-semibold text-stone-700">Target Data Principal ID:</label>
+                        <label className="text-xs font-semibold text-[#555555]">Target Data Principal ID:</label>
                         <input
                           type="text"
                           value={dsrCustomerId}
                           onChange={(e) => setDsrCustomerId(e.target.value)}
-                          className="px-3 py-1.5 text-xs font-mono rounded-lg border border-stone-300 bg-white"
+                          className="px-3 py-1.5 text-xs font-mono rounded-lg border border-[#D4D4D8] bg-white"
                         />
                       </div>
                       <button
@@ -1605,19 +1605,19 @@ export default function DataEngineeringSecurity() {
             {activeWorkbench === "stride_threat_quiz" && (
               <div className="space-y-6">
                 {/* STRIDE Studio */}
-                <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                   <div>
-                    <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+                    <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
                       <ShieldAlert size={18} className="text-orange-600" />
                       <span>STRIDE Threat Modeling Studio for Cloud Data Platforms</span>
                     </h3>
-                    <p className="text-xs text-stone-600 mt-1">
+                    <p className="text-xs text-[#555555] mt-1">
                       Translate security threats into enterprise engineering countermeasures across Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, and Elevation of Privilege.
                     </p>
                   </div>
 
                   {/* STRIDE Selector Pills */}
-                  <div className="flex flex-wrap items-center gap-2 border-b border-stone-200 pb-3">
+                  <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-3">
                     {[
                       { id: "S", label: "S - Spoofing" },
                       { id: "T", label: "T - Tampering" },
@@ -1632,7 +1632,7 @@ export default function DataEngineeringSecurity() {
                         className={`text-xs font-mono font-semibold px-3 py-1.5 rounded-lg border transition-all ${
                           selectedStrideThreat === btn.id
                             ? "bg-orange-600 text-white border-orange-600 shadow-sm"
-                            : "bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100"
+                            : "bg-[#FAFAFA] text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         {btn.label}
@@ -1646,10 +1646,10 @@ export default function DataEngineeringSecurity() {
                       <span className="text-xs font-bold uppercase font-mono text-red-800">
                         Threat Scenario & Business Impact:
                       </span>
-                      <h4 className="text-sm font-bold text-stone-900">
+                      <h4 className="text-sm font-bold text-[#111111]">
                         {strideDetails[selectedStrideThreat].name}
                       </h4>
-                      <p className="text-xs text-stone-700 leading-relaxed">
+                      <p className="text-xs text-[#555555] leading-relaxed">
                         {strideDetails[selectedStrideThreat].threat}
                       </p>
                       <div className="text-xs text-red-900 font-semibold bg-red-100/70 p-2.5 rounded-lg border border-red-200">
@@ -1657,12 +1657,12 @@ export default function DataEngineeringSecurity() {
                       </div>
                     </div>
 
-                    <div className="p-5 rounded-xl bg-stone-900 text-stone-200 space-y-3 border border-stone-800">
+                    <div className="p-5 rounded-xl bg-[#111111] text-neutral-200 space-y-3 border border-[#111111]">
                       <span className="text-xs font-bold uppercase font-mono text-orange-400 flex items-center gap-1.5">
                         <ShieldCheck size={14} />
                         <span>Recommended Engineering Countermeasures:</span>
                       </span>
-                      <p className="text-xs text-stone-300 leading-relaxed font-mono">
+                      <p className="text-xs text-neutral-300 leading-relaxed font-mono">
                         {strideDetails[selectedStrideThreat].countermeasures}
                       </p>
                     </div>
@@ -1670,14 +1670,14 @@ export default function DataEngineeringSecurity() {
                 </div>
 
                 {/* 15-Question Quiz Card */}
-                <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-4">
+                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                     <div>
-                      <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+                      <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
                         <Sparkles size={18} className="text-orange-600" />
                         <span>Module 20 Mastery Assessment: 15 Core Certification Questions</span>
                       </h3>
-                      <p className="text-xs text-stone-600 mt-1">
+                      <p className="text-xs text-[#555555] mt-1">
                         Test your knowledge across cryptography, Zero Trust, IAM least privilege, envelope encryption, masking views, global regulations, and governance RACI models.
                       </p>
                     </div>
@@ -1691,7 +1691,7 @@ export default function DataEngineeringSecurity() {
                             setShowQuizResults(false);
                             setQuizAnswers({});
                           }}
-                          className="px-3 py-1.5 bg-stone-800 text-white rounded-lg text-xs font-semibold hover:bg-stone-900"
+                          className="px-3 py-1.5 bg-[#262626] text-white rounded-lg text-xs font-semibold hover:bg-[#111111]"
                         >
                           Retry Assessment
                         </button>
@@ -1715,13 +1715,13 @@ export default function DataEngineeringSecurity() {
                       return (
                         <div
                           key={qIdx}
-                          className="p-4 sm:p-5 rounded-xl border border-stone-200 bg-stone-50/50 space-y-3"
+                          className="p-4 sm:p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-3"
                         >
                           <div className="flex items-start gap-2.5">
-                            <span className="w-5 h-5 rounded-full bg-stone-200 text-stone-700 font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                            <span className="w-5 h-5 rounded-full bg-[#E5E5E5] text-[#555555] font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                               {qIdx + 1}
                             </span>
-                            <h4 className="text-xs sm:text-sm font-bold text-stone-900 leading-snug">
+                            <h4 className="text-xs sm:text-sm font-bold text-[#111111] leading-snug">
                               {q.q}
                             </h4>
                           </div>
@@ -1729,7 +1729,7 @@ export default function DataEngineeringSecurity() {
                           <div className="grid grid-cols-1 gap-2 pl-7">
                             {q.options.map((opt, optIdx) => {
                               const isSelected = selectedOpt === optIdx;
-                              let btnClass = "bg-white border-stone-200 text-stone-700 hover:bg-stone-100";
+                              let btnClass = "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]";
 
                               if (isSubmitted) {
                                 if (optIdx === q.answer) {
@@ -1747,7 +1747,7 @@ export default function DataEngineeringSecurity() {
                                   onClick={() => handleSelectQuizAnswer(qIdx, optIdx)}
                                   className={`w-full text-left p-3 rounded-lg border text-xs transition-all flex items-start gap-2 ${btnClass}`}
                                 >
-                                  <span className="font-mono text-[11px] text-stone-400 shrink-0 mt-0.5">
+                                  <span className="font-mono text-[11px] text-neutral-400 shrink-0 mt-0.5">
                                     {String.fromCharCode(65 + optIdx)}.
                                   </span>
                                   <span className="leading-relaxed flex-1">{opt}</span>
@@ -1758,8 +1758,8 @@ export default function DataEngineeringSecurity() {
 
                           {isSubmitted && (
                             <div className="pl-7 pt-2">
-                              <div className="p-3 rounded-lg bg-stone-100 border border-stone-200 text-[11px] text-stone-700 leading-relaxed font-mono">
-                                <span className="font-bold text-stone-900 block mb-1">Technical Explanation:</span>
+                              <div className="p-3 rounded-lg bg-[#F4F4F5] border border-[#E5E5E5] text-[11px] text-[#555555] leading-relaxed font-mono">
+                                <span className="font-bold text-[#111111] block mb-1">Technical Explanation:</span>
                                 {q.exp}
                               </div>
                             </div>

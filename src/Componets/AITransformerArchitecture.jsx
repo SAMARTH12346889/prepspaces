@@ -143,33 +143,33 @@ export default function AITransformerArchitecture() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col antialiased selection:bg-[#f97316] selection:text-white pb-24">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col antialiased selection:bg-[#FF6B2C] selection:text-white pb-24">
       <ModuleNav track="ai" currentModuleId="transformers" />
 
       {/* Header Banner */}
-      <header className="border-b border-[#e7e3da] bg-[#f5f2eb]/70 px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <header className="border-b border-[#E5E5E5] bg-[#f5f2eb]/70 px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         <div className="max-w-6xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-mono font-bold uppercase tracking-wider mb-3 border border-orange-200">
             <Brain size={14} /> AI Engineering &bull; Module 06
           </div>
-          <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-stone-900">
+          <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#111111]">
             Transformer Architecture from Scratch
           </h1>
-          <p className="mt-2 text-stone-600 max-w-3xl text-sm sm:text-base leading-relaxed">
+          <p className="mt-2 text-[#555555] max-w-3xl text-sm sm:text-base leading-relaxed">
             Construct the architectural foundation of modern Artificial Intelligence from first principles in PyTorch: scaled dot-product attention, multi-head projection subspaces, sinusoidal positional encodings, causal masks, residual highways, cross-attention, and sequence-to-sequence translation.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-4 text-xs font-mono">
-            <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#e7e3da] text-stone-700 font-semibold shadow-2xs">
+            <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#E5E5E5] text-[#555555] font-semibold shadow-2xs">
               <Clock size={14} className="text-orange-600" /> 16-20 Guided Hours
             </span>
-            <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#e7e3da] text-stone-700 font-semibold shadow-2xs">
+            <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#E5E5E5] text-[#555555] font-semibold shadow-2xs">
               <Activity size={14} className="text-orange-600" /> 10 University Units
             </span>
-            <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#e7e3da] text-stone-700 font-semibold shadow-2xs">
+            <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#E5E5E5] text-[#555555] font-semibold shadow-2xs">
               <Terminal size={14} className="text-orange-600" /> 8 Practical Labs
             </span>
-            <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#e7e3da] text-stone-700 font-semibold shadow-2xs">
+            <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#E5E5E5] text-[#555555] font-semibold shadow-2xs">
               <Award size={14} className="text-orange-600" /> Neural Machine Translation Capstone
             </span>
           </div>
@@ -177,17 +177,17 @@ export default function AITransformerArchitecture() {
       </header>
 
       {/* Primary Tab Navigation */}
-      <div className="border-b border-[#e7e3da] bg-white sticky top-0 z-30 px-4 sm:px-6 lg:px-8 shadow-2xs">
+      <div className="border-b border-[#E5E5E5] bg-white sticky top-0 z-30 px-4 sm:px-6 lg:px-8 shadow-2xs">
         <div className="max-w-6xl mx-auto flex items-center gap-1 sm:gap-2 overflow-x-auto py-2.5 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden touch-pan-x min-w-0">
           <button
             onClick={() => setActiveTab("curriculum")}
             className={`shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap transition-all ${
               activeTab === "curriculum"
-                ? "bg-[#f97316] text-white shadow-xs font-bold"
-                : "text-stone-600 hover:text-stone-900 hover:bg-[#eae6df]"
+                ? "bg-[#FF6B2C] text-white shadow-xs font-bold"
+                : "text-[#555555] hover:text-[#111111] hover:bg-[#eae6df]"
             }`}
           >
-            <BookOpen size={16} className={activeTab === "curriculum" ? "text-white" : "text-stone-400"} />
+            <BookOpen size={16} className={activeTab === "curriculum" ? "text-white" : "text-neutral-400"} />
             Curriculum Explorer
           </button>
 
@@ -195,11 +195,11 @@ export default function AITransformerArchitecture() {
             onClick={() => setActiveTab("interactive-tools")}
             className={`shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap transition-all ${
               activeTab === "interactive-tools"
-                ? "bg-[#f97316] text-white shadow-xs font-bold"
-                : "text-stone-600 hover:text-stone-900 hover:bg-[#eae6df]"
+                ? "bg-[#FF6B2C] text-white shadow-xs font-bold"
+                : "text-[#555555] hover:text-[#111111] hover:bg-[#eae6df]"
             }`}
           >
-            <Sliders size={16} className={activeTab === "interactive-tools" ? "text-white" : "text-stone-400"} />
+            <Sliders size={16} className={activeTab === "interactive-tools" ? "text-white" : "text-neutral-400"} />
             5 Interactive Simulators
           </button>
 
@@ -207,11 +207,11 @@ export default function AITransformerArchitecture() {
             onClick={() => setActiveTab("labs")}
             className={`shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap transition-all ${
               activeTab === "labs"
-                ? "bg-[#f97316] text-white shadow-xs font-bold"
-                : "text-stone-600 hover:text-stone-900 hover:bg-[#eae6df]"
+                ? "bg-[#FF6B2C] text-white shadow-xs font-bold"
+                : "text-[#555555] hover:text-[#111111] hover:bg-[#eae6df]"
             }`}
           >
-            <Terminal size={16} className={activeTab === "labs" ? "text-white" : "text-stone-400"} />
+            <Terminal size={16} className={activeTab === "labs" ? "text-white" : "text-neutral-400"} />
             8 Practical Labs
           </button>
 
@@ -219,11 +219,11 @@ export default function AITransformerArchitecture() {
             onClick={() => setActiveTab("project")}
             className={`shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap transition-all ${
               activeTab === "project"
-                ? "bg-[#f97316] text-white shadow-xs font-bold"
-                : "text-stone-600 hover:text-stone-900 hover:bg-[#eae6df]"
+                ? "bg-[#FF6B2C] text-white shadow-xs font-bold"
+                : "text-[#555555] hover:text-[#111111] hover:bg-[#eae6df]"
             }`}
           >
-            <Award size={16} className={activeTab === "project" ? "text-white" : "text-stone-400"} />
+            <Award size={16} className={activeTab === "project" ? "text-white" : "text-neutral-400"} />
             Capstone Project
           </button>
 
@@ -231,11 +231,11 @@ export default function AITransformerArchitecture() {
             onClick={() => setActiveTab("interview")}
             className={`shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap transition-all ${
               activeTab === "interview"
-                ? "bg-[#f97316] text-white shadow-xs font-bold"
-                : "text-stone-600 hover:text-stone-900 hover:bg-[#eae6df]"
+                ? "bg-[#FF6B2C] text-white shadow-xs font-bold"
+                : "text-[#555555] hover:text-[#111111] hover:bg-[#eae6df]"
             }`}
           >
-            <MessageSquare size={16} className={activeTab === "interview" ? "text-white" : "text-stone-400"} />
+            <MessageSquare size={16} className={activeTab === "interview" ? "text-white" : "text-neutral-400"} />
             Interview Q&amp;A
           </button>
 
@@ -243,11 +243,11 @@ export default function AITransformerArchitecture() {
             onClick={() => setActiveTab("quiz")}
             className={`shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap transition-all ${
               activeTab === "quiz"
-                ? "bg-[#f97316] text-white shadow-xs font-bold"
-                : "text-stone-600 hover:text-stone-900 hover:bg-[#eae6df]"
+                ? "bg-[#FF6B2C] text-white shadow-xs font-bold"
+                : "text-[#555555] hover:text-[#111111] hover:bg-[#eae6df]"
             }`}
           >
-            <ShieldCheck size={16} className={activeTab === "quiz" ? "text-white" : "text-stone-400"} />
+            <ShieldCheck size={16} className={activeTab === "quiz" ? "text-white" : "text-neutral-400"} />
             Knowledge Assessment
           </button>
 
@@ -255,11 +255,11 @@ export default function AITransformerArchitecture() {
             onClick={() => setActiveTab("tracker")}
             className={`shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap transition-all ${
               activeTab === "tracker"
-                ? "bg-[#f97316] text-white shadow-xs font-bold"
-                : "text-stone-600 hover:text-stone-900 hover:bg-[#eae6df]"
+                ? "bg-[#FF6B2C] text-white shadow-xs font-bold"
+                : "text-[#555555] hover:text-[#111111] hover:bg-[#eae6df]"
             }`}
           >
-            <Target size={16} className={activeTab === "tracker" ? "text-white" : "text-stone-400"} />
+            <Target size={16} className={activeTab === "tracker" ? "text-white" : "text-neutral-400"} />
             Competencies ({checkedCompetencies.size}/18)
           </button>
 
@@ -267,11 +267,11 @@ export default function AITransformerArchitecture() {
             onClick={() => setActiveTab("resources")}
             className={`shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap transition-all ${
               activeTab === "resources"
-                ? "bg-[#f97316] text-white shadow-xs font-bold"
-                : "text-stone-600 hover:text-stone-900 hover:bg-[#eae6df]"
+                ? "bg-[#FF6B2C] text-white shadow-xs font-bold"
+                : "text-[#555555] hover:text-[#111111] hover:bg-[#eae6df]"
             }`}
           >
-            <ExternalLink size={16} className={activeTab === "resources" ? "text-white" : "text-stone-400"} />
+            <ExternalLink size={16} className={activeTab === "resources" ? "text-white" : "text-neutral-400"} />
             University Resources
           </button>
         </div>
@@ -285,12 +285,12 @@ export default function AITransformerArchitecture() {
         {activeTab === "curriculum" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Sidebar Navigation */}
-            <div className="lg:col-span-4 bg-white rounded-2xl border border-[#e7e3da] p-4 shadow-xs relative lg:sticky lg:top-20 max-h-72 sm:max-h-96 lg:max-h-[82vh] flex flex-col">
+            <div className="lg:col-span-4 bg-white rounded-2xl border border-[#E5E5E5] p-4 shadow-xs relative lg:sticky lg:top-20 max-h-72 sm:max-h-96 lg:max-h-[82vh] flex flex-col">
               <div className="mb-3">
-                <span className="text-[10px] font-mono uppercase font-bold text-stone-500 tracking-wider block">
+                <span className="text-[10px] font-mono uppercase font-bold text-[#6B6B6B] tracking-wider block">
                   Curriculum Navigator
                 </span>
-                <h3 className="text-sm font-bold text-stone-900">10 Transformer Units</h3>
+                <h3 className="text-sm font-bold text-[#111111]">10 Transformer Units</h3>
               </div>
 
               {/* Part Filter */}
@@ -298,7 +298,7 @@ export default function AITransformerArchitecture() {
                 <select
                   value={selectedPartFilter}
                   onChange={(e) => setSelectedPartFilter(e.target.value)}
-                  className="w-full text-xs font-mono font-medium bg-[#f5f2eb] border border-[#e7e3da] rounded-xl px-2.5 py-2 text-stone-800 focus:outline-none focus:ring-1 focus:ring-orange-500 cursor-pointer"
+                  className="w-full text-xs font-mono font-medium bg-[#f5f2eb] border border-[#E5E5E5] rounded-xl px-2.5 py-2 text-[#111111] focus:outline-none focus:ring-1 focus:ring-orange-500 cursor-pointer"
                 >
                   <option value="all">All Parts (10 Units)</option>
                   <option value="1">Part I: Attention &amp; Multi-Head (Units 1-3)</option>
@@ -323,21 +323,21 @@ export default function AITransformerArchitecture() {
                       className={`w-full text-left p-2.5 rounded-xl transition-all flex items-start gap-2.5 ${
                         isSelected
                           ? "bg-orange-50 border border-orange-200 text-orange-950 font-bold shadow-2xs"
-                          : "hover:bg-[#f5f2eb] text-stone-700 border border-transparent font-medium"
+                          : "hover:bg-[#f5f2eb] text-[#555555] border border-transparent font-medium"
                       }`}
                     >
                       <span
                         className={`text-[10px] font-mono px-1.5 py-0.5 rounded-md shrink-0 mt-0.5 ${
                           isSelected
                             ? "bg-orange-600 text-white font-bold"
-                            : "bg-[#eae6df] text-stone-600"
+                            : "bg-[#eae6df] text-[#555555]"
                         }`}
                       >
                         {unit.unitNumber.toString().padStart(2, "0")}
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="text-xs leading-snug line-clamp-1">{unit.title}</div>
-                        <div className="text-[10px] text-stone-500 font-mono mt-0.5 flex items-center justify-between">
+                        <div className="text-[10px] text-[#6B6B6B] font-mono mt-0.5 flex items-center justify-between">
                           <span>{unit.level}</span>
                           <span>{unit.duration}</span>
                         </div>
@@ -350,17 +350,17 @@ export default function AITransformerArchitecture() {
 
             {/* Detailed Unit View */}
             <div className="lg:col-span-8 space-y-6">
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-xs">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e7e3da] pb-3 mb-4">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3 mb-4">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 border border-orange-200">
                       Unit {activeUnit.unitNumber.toString().padStart(2, "0")}
                     </span>
-                    <span className="text-xs font-mono text-stone-500">
+                    <span className="text-xs font-mono text-[#6B6B6B]">
                       {activeUnit.part}
                     </span>
                   </div>
-                  <div className="flex items-center gap-3 text-xs font-mono text-stone-500">
+                  <div className="flex items-center gap-3 text-xs font-mono text-[#6B6B6B]">
                     <span className="flex items-center gap-1">
                       <Clock size={13} /> {activeUnit.duration}
                     </span>
@@ -369,10 +369,10 @@ export default function AITransformerArchitecture() {
                   </div>
                 </div>
 
-                <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 tracking-tight">
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] tracking-tight">
                   {activeUnit.title}
                 </h2>
-                <p className="mt-2 text-sm text-stone-600 leading-relaxed">
+                <p className="mt-2 text-sm text-[#555555] leading-relaxed">
                   {activeUnit.summary}
                 </p>
 
@@ -392,21 +392,21 @@ export default function AITransformerArchitecture() {
                 </div>
 
                 {/* Deep Dive Text */}
-                <div className="mt-6 prose prose-stone max-w-none text-xs sm:text-sm leading-relaxed text-stone-700 whitespace-pre-line font-sans border-t border-[#e7e3da] pt-6">
+                <div className="mt-6 prose prose-stone max-w-none text-xs sm:text-sm leading-relaxed text-[#555555] whitespace-pre-line font-sans border-t border-[#E5E5E5] pt-6">
                   {activeUnit.deepDiveText}
                 </div>
 
                 {/* Code Snippet Box */}
                 {activeUnit.codeSnippet && (
-                  <div className="mt-6 rounded-xl bg-stone-900 border border-stone-800 overflow-hidden shadow-sm">
-                    <div className="flex items-center justify-between px-4 py-2.5 bg-stone-950 border-b border-stone-800">
-                      <div className="flex items-center gap-2 text-xs font-mono text-stone-400">
+                  <div className="mt-6 rounded-xl bg-[#111111] border border-[#111111] overflow-hidden shadow-sm">
+                    <div className="flex items-center justify-between px-4 py-2.5 bg-[#111111] border-b border-[#111111]">
+                      <div className="flex items-center gap-2 text-xs font-mono text-neutral-400">
                         <FileCode size={14} className="text-orange-400" />
                         <span>PyTorch From-Scratch Implementation</span>
                       </div>
                       <button
                         onClick={() => handleCopyCode(activeUnit.codeSnippet, activeUnit.unitNumber)}
-                        className="px-2.5 py-1 rounded-md text-[11px] font-mono text-stone-300 hover:text-white bg-stone-800 hover:bg-stone-700 flex items-center gap-1.5 transition-all"
+                        className="px-2.5 py-1 rounded-md text-[11px] font-mono text-neutral-300 hover:text-white bg-[#262626] hover:bg-[#3F3F46] flex items-center gap-1.5 transition-all"
                       >
                         {copiedCodeIdx === activeUnit.unitNumber ? (
                           <>
@@ -419,7 +419,7 @@ export default function AITransformerArchitecture() {
                         )}
                       </button>
                     </div>
-                    <pre className="p-4 text-xs font-mono text-stone-200 overflow-x-auto leading-relaxed">
+                    <pre className="p-4 text-xs font-mono text-neutral-200 overflow-x-auto leading-relaxed">
                       <code>{activeUnit.codeSnippet}</code>
                     </pre>
                   </div>
@@ -427,13 +427,13 @@ export default function AITransformerArchitecture() {
 
                 {/* Critical Thinking Challenges */}
                 {activeUnit.challenges && activeUnit.challenges.length > 0 && (
-                  <div className="mt-6 p-4 rounded-xl bg-[#f5f2eb] border border-[#e7e3da]">
-                    <div className="text-xs font-mono uppercase font-bold text-stone-800 mb-2 flex items-center gap-1.5">
+                  <div className="mt-6 p-4 rounded-xl bg-[#f5f2eb] border border-[#E5E5E5]">
+                    <div className="text-xs font-mono uppercase font-bold text-[#111111] mb-2 flex items-center gap-1.5">
                       <Target size={14} className="text-orange-600" /> University Engineering Challenges:
                     </div>
                     <ul className="space-y-1.5">
                       {activeUnit.challenges.map((ch, cIdx) => (
-                        <li key={cIdx} className="text-xs text-stone-700 flex items-start gap-2">
+                        <li key={cIdx} className="text-xs text-[#555555] flex items-start gap-2">
                           <span className="font-mono text-orange-600 font-bold shrink-0">{cIdx + 1}.</span>
                           <span>{ch}</span>
                         </li>
@@ -443,15 +443,15 @@ export default function AITransformerArchitecture() {
                 )}
 
                 {/* Pagination footer */}
-                <div className="mt-8 pt-4 border-t border-[#e7e3da] flex items-center justify-between">
+                <div className="mt-8 pt-4 border-t border-[#E5E5E5] flex items-center justify-between">
                   <button
                     onClick={handlePrevUnit}
                     disabled={selectedUnitIdx === 0}
-                    className="px-3.5 py-2 rounded-xl border border-[#e7e3da] text-xs font-bold text-stone-700 hover:bg-[#f5f2eb] disabled:opacity-30 disabled:pointer-events-none flex items-center gap-1.5"
+                    className="px-3.5 py-2 rounded-xl border border-[#E5E5E5] text-xs font-bold text-[#555555] hover:bg-[#f5f2eb] disabled:opacity-30 disabled:pointer-events-none flex items-center gap-1.5"
                   >
                     <ArrowLeft size={14} /> Previous Unit
                   </button>
-                  <span className="text-xs font-mono text-stone-500">
+                  <span className="text-xs font-mono text-[#6B6B6B]">
                     {selectedUnitIdx + 1} of {TRANSFORMER_CURRICULUM_UNITS.length}
                   </span>
                   <button
@@ -472,14 +472,14 @@ export default function AITransformerArchitecture() {
         {/* ================================================================= */}
         {activeTab === "interactive-tools" && (
           <div className="space-y-8">
-            <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-xs">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-xs">
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600 bg-orange-50 px-2.5 py-1 rounded-full border border-orange-200">
                 Interactive Engineering Suite
               </span>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-2">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-2">
                 5 Interactive Transformer Simulators
               </h2>
-              <p className="text-sm text-stone-600 mt-1 max-w-3xl">
+              <p className="text-sm text-[#555555] mt-1 max-w-3xl">
                 Explore scaled dot-product attention mathematics, lower-triangular causal masks, multi-head tensor splitting, sinusoidal positional wave harmonics, and autoregressive generation step-by-step.
               </p>
             </div>
@@ -498,11 +498,11 @@ export default function AITransformerArchitecture() {
         {activeTab === "labs" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Labs list sidebar */}
-            <div className="lg:col-span-4 bg-white rounded-2xl border border-[#e7e3da] p-4 shadow-xs relative lg:sticky lg:top-20">
-              <div className="text-[10px] font-mono uppercase font-bold text-stone-500 tracking-wider mb-1">
+            <div className="lg:col-span-4 bg-white rounded-2xl border border-[#E5E5E5] p-4 shadow-xs relative lg:sticky lg:top-20">
+              <div className="text-[10px] font-mono uppercase font-bold text-[#6B6B6B] tracking-wider mb-1">
                 Practical Laboratories
               </div>
-              <h3 className="text-sm font-bold text-stone-900 mb-3">8 Hands-On PyTorch Labs</h3>
+              <h3 className="text-sm font-bold text-[#111111] mb-3">8 Hands-On PyTorch Labs</h3>
 
               <div className="space-y-1.5">
                 {TRANSFORMER_LABS.map((lab) => {
@@ -514,19 +514,19 @@ export default function AITransformerArchitecture() {
                       className={`w-full text-left p-2.5 rounded-xl transition-all flex items-start gap-2.5 ${
                         isSelected
                           ? "bg-orange-50 border border-orange-200 text-orange-950 font-bold shadow-2xs"
-                          : "hover:bg-[#f5f2eb] text-stone-700 border border-transparent font-medium"
+                          : "hover:bg-[#f5f2eb] text-[#555555] border border-transparent font-medium"
                       }`}
                     >
                       <span
                         className={`text-[10px] font-mono px-1.5 py-0.5 rounded-md shrink-0 mt-0.5 ${
-                          isSelected ? "bg-orange-600 text-white font-bold" : "bg-[#eae6df] text-stone-600"
+                          isSelected ? "bg-orange-600 text-white font-bold" : "bg-[#eae6df] text-[#555555]"
                         }`}
                       >
                         {lab.labNumber}
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="text-xs leading-snug line-clamp-1">{lab.title}</div>
-                        <div className="text-[10px] text-stone-500 font-mono mt-0.5 flex justify-between">
+                        <div className="text-[10px] text-[#6B6B6B] font-mono mt-0.5 flex justify-between">
                           <span>{lab.difficulty}</span>
                           <span>{lab.duration}</span>
                         </div>
@@ -538,48 +538,48 @@ export default function AITransformerArchitecture() {
             </div>
 
             {/* Selected Lab Details */}
-            <div className="lg:col-span-8 bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-xs space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e7e3da] pb-3">
+            <div className="lg:col-span-8 bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-xs space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 border border-orange-200">
                     Lab {activeLab.labNumber}
                   </span>
-                  <span className="text-xs font-mono text-stone-500">{activeLab.difficulty}</span>
+                  <span className="text-xs font-mono text-[#6B6B6B]">{activeLab.difficulty}</span>
                 </div>
-                <div className="text-xs font-mono text-stone-500 flex items-center gap-1">
+                <div className="text-xs font-mono text-[#6B6B6B] flex items-center gap-1">
                   <Clock size={13} /> {activeLab.duration}
                 </div>
               </div>
 
               <div>
-                <h2 className="text-xl font-extrabold text-stone-900">{activeLab.title}</h2>
+                <h2 className="text-xl font-extrabold text-[#111111]">{activeLab.title}</h2>
                 <p className="text-xs font-mono text-orange-700 mt-1">Tools: {activeLab.tools}</p>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#f5f2eb] border border-[#e7e3da]">
-                <div className="text-xs font-mono font-bold text-stone-800 uppercase tracking-wider mb-1">
+              <div className="p-3.5 rounded-xl bg-[#f5f2eb] border border-[#E5E5E5]">
+                <div className="text-xs font-mono font-bold text-[#111111] uppercase tracking-wider mb-1">
                   Learning Objective
                 </div>
-                <p className="text-xs text-stone-700 leading-relaxed">{activeLab.objective}</p>
+                <p className="text-xs text-[#555555] leading-relaxed">{activeLab.objective}</p>
               </div>
 
               <div>
-                <div className="text-xs font-mono font-bold text-stone-800 uppercase tracking-wider mb-1">
+                <div className="text-xs font-mono font-bold text-[#111111] uppercase tracking-wider mb-1">
                   Problem Statement
                 </div>
-                <p className="text-xs text-stone-700 leading-relaxed">{activeLab.problemStatement}</p>
+                <p className="text-xs text-[#555555] leading-relaxed">{activeLab.problemStatement}</p>
               </div>
 
               {/* Lab Code Block */}
-              <div className="rounded-xl bg-stone-900 border border-stone-800 overflow-hidden shadow-sm">
-                <div className="flex items-center justify-between px-4 py-2.5 bg-stone-950 border-b border-stone-800">
-                  <div className="flex items-center gap-2 text-xs font-mono text-stone-400">
+              <div className="rounded-xl bg-[#111111] border border-[#111111] overflow-hidden shadow-sm">
+                <div className="flex items-center justify-between px-4 py-2.5 bg-[#111111] border-b border-[#111111]">
+                  <div className="flex items-center gap-2 text-xs font-mono text-neutral-400">
                     <Terminal size={14} className="text-orange-400" />
                     <span>PyTorch Executable Script</span>
                   </div>
                   <button
                     onClick={handleCopyLabCode}
-                    className="px-2.5 py-1 rounded-md text-[11px] font-mono text-stone-300 hover:text-white bg-stone-800 hover:bg-stone-700 flex items-center gap-1.5 transition-all"
+                    className="px-2.5 py-1 rounded-md text-[11px] font-mono text-neutral-300 hover:text-white bg-[#262626] hover:bg-[#3F3F46] flex items-center gap-1.5 transition-all"
                   >
                     {copiedLabCode ? (
                       <>
@@ -592,7 +592,7 @@ export default function AITransformerArchitecture() {
                     )}
                   </button>
                 </div>
-                <pre className="p-4 text-xs font-mono text-stone-200 overflow-x-auto leading-relaxed">
+                <pre className="p-4 text-xs font-mono text-neutral-200 overflow-x-auto leading-relaxed">
                   <code>{activeLab.code}</code>
                 </pre>
               </div>
@@ -605,55 +605,55 @@ export default function AITransformerArchitecture() {
         {/* ================================================================= */}
         {activeTab === "project" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-xs">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-xs">
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600 bg-orange-50 px-2.5 py-1 rounded-full border border-orange-200">
                 Capstone Portfolio Project
               </span>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-2">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-2">
                 {TRANSFORMER_CAPSTONE.title}
               </h2>
-              <p className="text-sm text-stone-600 mt-2 leading-relaxed max-w-4xl">
+              <p className="text-sm text-[#555555] mt-2 leading-relaxed max-w-4xl">
                 {TRANSFORMER_CAPSTONE.overview}
               </p>
 
               <div className="mt-4 flex flex-wrap gap-3 text-xs font-mono">
-                <span className="px-3 py-1 rounded-lg bg-stone-100 text-stone-700 font-semibold border border-stone-200">
+                <span className="px-3 py-1 rounded-lg bg-[#F4F4F5] text-[#555555] font-semibold border border-[#E5E5E5]">
                   Duration: {TRANSFORMER_CAPSTONE.duration}
                 </span>
-                <span className="px-3 py-1 rounded-lg bg-stone-100 text-stone-700 font-semibold border border-stone-200">
+                <span className="px-3 py-1 rounded-lg bg-[#F4F4F5] text-[#555555] font-semibold border border-[#E5E5E5]">
                   Level: {TRANSFORMER_CAPSTONE.difficulty}
                 </span>
-                <span className="px-3 py-1 rounded-lg bg-stone-100 text-stone-700 font-semibold border border-stone-200">
+                <span className="px-3 py-1 rounded-lg bg-[#F4F4F5] text-[#555555] font-semibold border border-[#E5E5E5]">
                   Stack: PyTorch 2.0+, NumPy
                 </span>
               </div>
             </div>
 
             {/* 7 Implementation Phases */}
-            <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-xs">
-              <div className="text-xs font-mono uppercase font-bold text-stone-800 tracking-wider mb-4 flex items-center gap-1.5">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-xs">
+              <div className="text-xs font-mono uppercase font-bold text-[#111111] tracking-wider mb-4 flex items-center gap-1.5">
                 <ListOrdered size={16} className="text-orange-600" /> 7-Phase Engineering Blueprint
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {TRANSFORMER_CAPSTONE.phases.map((ph, idx) => (
-                  <div key={idx} className="p-3.5 rounded-xl border border-stone-200 bg-[#fbfaf8] hover:border-orange-200 transition-all">
-                    <div className="text-xs font-bold text-stone-900">{ph.name}</div>
-                    <div className="text-xs text-stone-600 mt-1 leading-relaxed">{ph.details}</div>
+                  <div key={idx} className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#fbfaf8] hover:border-orange-200 transition-all">
+                    <div className="text-xs font-bold text-[#111111]">{ph.name}</div>
+                    <div className="text-xs text-[#555555] mt-1 leading-relaxed">{ph.details}</div>
                   </div>
                 ))}
               </div>
             </div>
 
             {/* Runnable Script Box */}
-            <div className="rounded-2xl bg-stone-900 border border-stone-800 overflow-hidden shadow-sm">
-              <div className="flex items-center justify-between px-5 py-3 bg-stone-950 border-b border-stone-800">
-                <div className="flex items-center gap-2 text-xs font-mono text-stone-300">
+            <div className="rounded-2xl bg-[#111111] border border-[#111111] overflow-hidden shadow-sm">
+              <div className="flex items-center justify-between px-5 py-3 bg-[#111111] border-b border-[#111111]">
+                <div className="flex items-center gap-2 text-xs font-mono text-neutral-300">
                   <Terminal size={15} className="text-orange-400" />
                   <span>transformer_from_scratch.py (Full Complete Model)</span>
                 </div>
                 <button
                   onClick={handleCopyCapstoneCode}
-                  className="px-3 py-1.5 rounded-lg text-xs font-mono text-stone-200 hover:text-white bg-stone-800 hover:bg-stone-700 flex items-center gap-1.5 transition-all"
+                  className="px-3 py-1.5 rounded-lg text-xs font-mono text-neutral-200 hover:text-white bg-[#262626] hover:bg-[#3F3F46] flex items-center gap-1.5 transition-all"
                 >
                   {copiedCapstoneCode ? (
                     <>
@@ -666,22 +666,22 @@ export default function AITransformerArchitecture() {
                   )}
                 </button>
               </div>
-              <pre className="p-5 text-xs font-mono text-stone-200 overflow-x-auto leading-relaxed max-h-[550px] overflow-y-auto">
+              <pre className="p-5 text-xs font-mono text-neutral-200 overflow-x-auto leading-relaxed max-h-[550px] overflow-y-auto">
                 <code>{TRANSFORMER_CAPSTONE.runnableScript}</code>
               </pre>
             </div>
 
             {/* 100-Mark Rubric */}
-            <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-xs">
-              <div className="text-xs font-mono uppercase font-bold text-stone-800 tracking-wider mb-3 flex items-center gap-1.5">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-xs">
+              <div className="text-xs font-mono uppercase font-bold text-[#111111] tracking-wider mb-3 flex items-center gap-1.5">
                 <Award size={16} className="text-orange-600" /> 100-Mark University Evaluation Rubric
               </div>
-              <div className="divide-y divide-stone-100 text-xs">
+              <div className="divide-y divide-[#E5E5E5] text-xs">
                 {TRANSFORMER_CAPSTONE.rubric.map((r, i) => (
                   <div key={i} className="py-2.5 flex items-start justify-between gap-4">
                     <div>
-                      <div className="font-bold text-stone-900">{r.criterion}</div>
-                      <div className="text-stone-500 mt-0.5">{r.description}</div>
+                      <div className="font-bold text-[#111111]">{r.criterion}</div>
+                      <div className="text-[#6B6B6B] mt-0.5">{r.description}</div>
                     </div>
                     <span className="font-mono font-bold text-orange-600 bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200 shrink-0">
                       {r.weight}
@@ -698,27 +698,27 @@ export default function AITransformerArchitecture() {
         {/* ================================================================= */}
         {activeTab === "interview" && (
           <div className="space-y-4">
-            <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-xs mb-6">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-xs mb-6">
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600 bg-orange-50 px-2.5 py-1 rounded-full border border-orange-200">
                 Industry Assessment Prep
               </span>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-2">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-2">
                 Senior Transformer &amp; LLM Engineer Interview Questions
               </h2>
-              <p className="text-sm text-stone-600 mt-1 max-w-3xl">
+              <p className="text-sm text-[#555555] mt-1 max-w-3xl">
                 Technical questions focusing on attention mathematical proofs, KV cache mechanisms, FlashAttention IO-awareness, and Pre-LN vs Post-LN stability.
               </p>
             </div>
 
             {TRANSFORMER_INTERVIEW_QUESTIONS.map((item, idx) => (
-              <div key={idx} className="bg-white rounded-2xl border border-[#e7e3da] p-5 shadow-xs">
+              <div key={idx} className="bg-white rounded-2xl border border-[#E5E5E5] p-5 shadow-xs">
                 <div className="flex items-start gap-3">
-                  <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-stone-900 text-white shrink-0 mt-0.5">
+                  <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[#111111] text-white shrink-0 mt-0.5">
                     Q{idx + 1}
                   </span>
-                  <h3 className="text-sm font-bold text-stone-900 leading-snug">{item.q}</h3>
+                  <h3 className="text-sm font-bold text-[#111111] leading-snug">{item.q}</h3>
                 </div>
-                <div className="mt-3 pl-8 text-xs sm:text-sm text-stone-700 leading-relaxed border-l-2 border-orange-500">
+                <div className="mt-3 pl-8 text-xs sm:text-sm text-[#555555] leading-relaxed border-l-2 border-orange-500">
                   {item.a}
                 </div>
               </div>
@@ -731,15 +731,15 @@ export default function AITransformerArchitecture() {
         {/* ================================================================= */}
         {activeTab === "quiz" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-xs flex flex-wrap items-center justify-between gap-4">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-xs flex flex-wrap items-center justify-between gap-4">
               <div>
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600 bg-orange-50 px-2.5 py-1 rounded-full border border-orange-200">
                   Curriculum Mastery
                 </span>
-                <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                   Transformer Knowledge Assessment
                 </h2>
-                <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                <p className="text-xs sm:text-sm text-[#555555] mt-1">
                   10 comprehensive university-grade examination questions covering attention mechanics, masking, and architecture.
                 </p>
               </div>
@@ -747,7 +747,7 @@ export default function AITransformerArchitecture() {
               {showQuizResults ? (
                 <div className="flex items-center gap-3">
                   <div className="text-right">
-                    <div className="text-2xl font-black text-stone-900 font-mono">
+                    <div className="text-2xl font-black text-[#111111] font-mono">
                       {quizScore} / {TRANSFORMER_QUIZ_QUESTIONS.length}
                     </div>
                     <div className="text-[11px] font-bold text-orange-600">
@@ -756,7 +756,7 @@ export default function AITransformerArchitecture() {
                   </div>
                   <button
                     onClick={handleResetQuiz}
-                    className="px-3.5 py-2 rounded-xl border border-stone-300 text-xs font-bold hover:bg-stone-50 flex items-center gap-1.5"
+                    className="px-3.5 py-2 rounded-xl border border-[#D4D4D8] text-xs font-bold hover:bg-[#FAFAFA] flex items-center gap-1.5"
                   >
                     <RotateCcw size={14} /> Retry
                   </button>
@@ -779,16 +779,16 @@ export default function AITransformerArchitecture() {
                 const isCorrect = selectedOpt === q.answer;
 
                 return (
-                  <div key={q.id} className="bg-white rounded-2xl border border-[#e7e3da] p-5 shadow-xs">
+                  <div key={q.id} className="bg-white rounded-2xl border border-[#E5E5E5] p-5 shadow-xs">
                     <div className="text-xs font-mono font-bold text-orange-600 mb-1">
                       Question {q.id} of {TRANSFORMER_QUIZ_QUESTIONS.length}
                     </div>
-                    <h3 className="text-sm font-bold text-stone-900 leading-snug">{q.question}</h3>
+                    <h3 className="text-sm font-bold text-[#111111] leading-snug">{q.question}</h3>
 
                     <div className="mt-3 space-y-2">
                       {q.options.map((opt, optIdx) => {
                         const isChosen = selectedOpt === optIdx;
-                        let optionClasses = "bg-stone-50 border-stone-200 text-stone-700 hover:bg-stone-100";
+                        let optionClasses = "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]";
 
                         if (isChosen) {
                           optionClasses = "bg-orange-50 border-orange-400 text-orange-950 font-semibold";
@@ -819,7 +819,7 @@ export default function AITransformerArchitecture() {
                     </div>
 
                     {showQuizResults && (
-                      <div className="mt-3 p-3 rounded-xl bg-[#f5f2eb] border border-[#e7e3da] text-xs text-stone-700">
+                      <div className="mt-3 p-3 rounded-xl bg-[#f5f2eb] border border-[#E5E5E5] text-xs text-[#555555]">
                         <strong>Explanation:</strong> {q.explanation}
                       </div>
                     )}
@@ -835,21 +835,21 @@ export default function AITransformerArchitecture() {
         {/* ================================================================= */}
         {activeTab === "tracker" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-xs">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-xs">
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600 bg-orange-50 px-2.5 py-1 rounded-full border border-orange-200">
                 Self-Assessment
               </span>
               <div className="flex items-center justify-between mt-2">
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900">
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111]">
                     Module 06 Completion Tracker
                   </h2>
-                  <p className="text-sm text-stone-600 mt-1">
+                  <p className="text-sm text-[#555555] mt-1">
                     Track your engineering mastery across all 18 core competencies.
                   </p>
                 </div>
                 <div className="text-right">
-                  <div className="text-2xl font-black text-stone-900 font-mono">
+                  <div className="text-2xl font-black text-[#111111] font-mono">
                     {Math.round((checkedCompetencies.size / TRANSFORMER_COMPETENCIES.length) * 100)}%
                   </div>
                   <div className="text-[11px] font-bold text-orange-600">
@@ -859,7 +859,7 @@ export default function AITransformerArchitecture() {
               </div>
 
               {/* Progress bar */}
-              <div className="w-full bg-stone-100 h-2.5 rounded-full overflow-hidden mt-4 border border-stone-200">
+              <div className="w-full bg-[#F4F4F5] h-2.5 rounded-full overflow-hidden mt-4 border border-[#E5E5E5]">
                 <div
                   className="bg-orange-600 h-full transition-all duration-300"
                   style={{
@@ -869,14 +869,14 @@ export default function AITransformerArchitecture() {
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-xs">
-              <div className="divide-y divide-stone-100">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-xs">
+              <div className="divide-y divide-[#E5E5E5]">
                 {TRANSFORMER_COMPETENCIES.map((comp, idx) => {
                   const isChecked = checkedCompetencies.has(idx);
                   return (
                     <label
                       key={idx}
-                      className="py-3 flex items-start gap-3 cursor-pointer hover:bg-stone-50/50 px-2 rounded-lg transition-all"
+                      className="py-3 flex items-start gap-3 cursor-pointer hover:bg-[#FAFAFA]/50 px-2 rounded-lg transition-all"
                     >
                       <input
                         type="checkbox"
@@ -884,7 +884,7 @@ export default function AITransformerArchitecture() {
                         onChange={() => toggleCompetency(idx)}
                         className="mt-0.5 rounded text-orange-600 focus:ring-orange-500 h-4 w-4"
                       />
-                      <span className={`text-xs sm:text-sm ${isChecked ? "line-through text-stone-400" : "text-stone-800 font-medium"}`}>
+                      <span className={`text-xs sm:text-sm ${isChecked ? "line-through text-neutral-400" : "text-[#111111] font-medium"}`}>
                         {comp}
                       </span>
                     </label>
@@ -900,34 +900,34 @@ export default function AITransformerArchitecture() {
         {/* ================================================================= */}
         {activeTab === "resources" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-xs">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-xs">
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600 bg-orange-50 px-2.5 py-1 rounded-full border border-orange-200">
                 Academic Bibliography
               </span>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-2">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-2">
                 Authoritative Transformer Curricula &amp; Research Papers
               </h2>
-              <p className="text-sm text-stone-600 mt-1 max-w-3xl">
+              <p className="text-sm text-[#555555] mt-1 max-w-3xl">
                 Fundamental papers, annotated implementations, and lecture series from Stanford, Harvard, and PyTorch Research.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {TRANSFORMER_RESOURCES.map((res, idx) => (
-                <div key={idx} className="bg-white rounded-2xl border border-[#e7e3da] p-5 shadow-xs flex flex-col justify-between">
+                <div key={idx} className="bg-white rounded-2xl border border-[#E5E5E5] p-5 shadow-xs flex flex-col justify-between">
                   <div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-stone-100 text-stone-600 font-bold border border-stone-200">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555] font-bold border border-[#E5E5E5]">
                       {res.type}
                     </span>
-                    <h3 className="text-sm font-bold text-stone-900 mt-2">{res.title}</h3>
+                    <h3 className="text-sm font-bold text-[#111111] mt-2">{res.title}</h3>
                     <div className="text-xs text-orange-700 font-semibold font-mono mt-0.5">
                       {res.authors}
                     </div>
-                    <p className="text-xs text-stone-600 mt-2 leading-relaxed">
+                    <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                       {res.description}
                     </p>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-stone-100">
+                  <div className="mt-4 pt-3 border-t border-[#E5E5E5]">
                     <a
                       href={res.link}
                       target="_blank"

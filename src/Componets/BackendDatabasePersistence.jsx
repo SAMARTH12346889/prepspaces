@@ -223,12 +223,12 @@ CREATE TABLE enrollments (
   }, [selectedAnswers]);
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col antialiased selection:bg-[#f97316] selection:text-white pb-24">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col antialiased selection:bg-[#FF6B2C] selection:text-white pb-24">
       <ModuleNav track="backend-engineering" currentModuleId="database-persistence" />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
         {/* Module Header */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 mb-4">
             <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider flex items-center gap-1.5">
               <Server size={12} className="text-orange-600" />
@@ -239,20 +239,20 @@ CREATE TABLE enrollments (
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#18181b] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#111111] tracking-tight">
             Module 04 &mdash; Database Engineering and Backend Persistence
           </h1>
-          <p className="mt-3 text-sm sm:text-base md:text-lg leading-relaxed text-stone-600 max-w-4xl">
+          <p className="mt-3 text-sm sm:text-base md:text-lg leading-relaxed text-[#555555] max-w-4xl">
             Connect Spring Boot to PostgreSQL, design normalized relational schemas, model JPA/Hibernate relationships, enforce ACID transactions and database constraints, eliminate N+1 queries, run versioned migrations, and handle concurrent updates safely.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-stone-200 pt-6">
+          <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-[#E5E5E5] pt-6">
             <button
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-stone-900 text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#111111] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <BookOpen size={16} />
@@ -263,8 +263,8 @@ CREATE TABLE enrollments (
               onClick={() => setActiveTab("workbench")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "workbench"
-                  ? "bg-[#f97316] text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <Activity size={16} />
@@ -277,13 +277,13 @@ CREATE TABLE enrollments (
           <BackendDatabasePersistenceSections />
         ) : (
           <div className="space-y-8">
-            <div className="flex flex-wrap items-center gap-2 border-b border-stone-200 pb-4">
+            <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">
               <button
                 onClick={() => setActiveWorkbenchTab("concurrency")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "concurrency"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 1. Concurrency &amp; Locking
@@ -292,8 +292,8 @@ CREATE TABLE enrollments (
                 onClick={() => setActiveWorkbenchTab("nplus1")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "nplus1"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 2. N+1 Query Inspector
@@ -302,8 +302,8 @@ CREATE TABLE enrollments (
                 onClick={() => setActiveWorkbenchTab("migration")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "migration"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 3. Flyway SQL Migration
@@ -312,8 +312,8 @@ CREATE TABLE enrollments (
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 4. Knowledge Assessment (10 Qs)
@@ -321,12 +321,12 @@ CREATE TABLE enrollments (
             </div>
 
             {activeWorkbenchTab === "concurrency" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
                     Concurrency Control Explorer
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-1">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                     Preventing Race Conditions &amp; Lost Updates
                   </h2>
                 </div>
@@ -338,23 +338,23 @@ CREATE TABLE enrollments (
                       onClick={() => setSelectedStrategy(s)}
                       className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
                         selectedStrategy.id === s.id
-                          ? "border-[#f97316] bg-orange-50 text-orange-950 font-bold"
-                          : "border-stone-200 bg-stone-50 text-stone-700 hover:bg-stone-100"
+                          ? "border-[#FF6B2C] bg-orange-50 text-orange-950 font-bold"
+                          : "border-[#E5E5E5] bg-[#FAFAFA] text-[#555555] hover:bg-[#F4F4F5]"
                       }`}
                     >
                       <div className="text-sm font-bold">{s.name}</div>
-                      <div className="text-xs text-stone-600 font-normal mt-1">{s.useCase}</div>
+                      <div className="text-xs text-[#555555] font-normal mt-1">{s.useCase}</div>
                     </button>
                   ))}
                 </div>
 
-                <div className="p-5 rounded-2xl border border-stone-200 bg-stone-50 space-y-3">
-                  <div className="flex items-center gap-2 text-sm font-bold text-stone-900">
+                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-3">
+                  <div className="flex items-center gap-2 text-sm font-bold text-[#111111]">
                     <Zap size={16} className="text-orange-600" />
                     <span>{selectedStrategy.name}</span>
                   </div>
-                  <p className="text-xs sm:text-sm text-stone-700">{selectedStrategy.behavior}</p>
-                  <pre className="p-4 rounded-xl bg-stone-950 text-stone-100 font-mono text-xs overflow-x-auto">
+                  <p className="text-xs sm:text-sm text-[#555555]">{selectedStrategy.behavior}</p>
+                  <pre className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
                     {selectedStrategy.code}
                   </pre>
                 </div>
@@ -362,13 +362,13 @@ CREATE TABLE enrollments (
             )}
 
             {activeWorkbenchTab === "nplus1" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
                       ORM Query Performance
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                       N+1 Query Problem vs JOIN FETCH (100 Students)
                     </h2>
                   </div>
@@ -376,7 +376,7 @@ CREATE TABLE enrollments (
                     <button
                       onClick={() => setNPlusOneMode("naive")}
                       className={`px-4 py-2 rounded-xl text-xs font-bold cursor-pointer ${
-                        nPlusOneMode === "naive" ? "bg-rose-600 text-white" : "bg-stone-100 text-stone-700"
+                        nPlusOneMode === "naive" ? "bg-rose-600 text-white" : "bg-[#F4F4F5] text-[#555555]"
                       }`}
                     >
                       Naive Lazy Loop (101 Queries)
@@ -384,7 +384,7 @@ CREATE TABLE enrollments (
                     <button
                       onClick={() => setNPlusOneMode("optimized")}
                       className={`px-4 py-2 rounded-xl text-xs font-bold cursor-pointer ${
-                        nPlusOneMode === "optimized" ? "bg-emerald-600 text-white" : "bg-stone-100 text-stone-700"
+                        nPlusOneMode === "optimized" ? "bg-emerald-600 text-white" : "bg-[#F4F4F5] text-[#555555]"
                       }`}
                     >
                       JOIN FETCH (1 Query)
@@ -392,8 +392,8 @@ CREATE TABLE enrollments (
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl border border-stone-200 bg-stone-50 space-y-3">
-                  <div className="flex items-center gap-2 text-sm font-bold text-stone-900">
+                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-3">
+                  <div className="flex items-center gap-2 text-sm font-bold text-[#111111]">
                     <Database size={16} className="text-orange-600" />
                     <span>
                       {nPlusOneMode === "naive"
@@ -401,7 +401,7 @@ CREATE TABLE enrollments (
                         : "1 Optimized Fetch Query Executed"}
                     </span>
                   </div>
-                  <pre className="p-4 rounded-xl bg-stone-950 text-stone-100 font-mono text-xs overflow-x-auto leading-relaxed">
+                  <pre className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto leading-relaxed">
                     {nPlusOneMode === "naive"
                       ? `SELECT * FROM users;                     -- Query 1 (loads 100 users)
 SELECT * FROM enrollments WHERE user_id = 1; -- Query 2
@@ -420,40 +420,40 @@ List<User> findAllWithEnrollments();`}
             )}
 
             {activeWorkbenchTab === "migration" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
                       Schema Evolution
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                       Flyway PostgreSQL Schema Migration (V1__init_course_enrolment.sql)
                     </h2>
                   </div>
 
                   <button
                     onClick={handleCopyMigration}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-stone-900 text-white hover:bg-stone-800 text-xs font-semibold cursor-pointer shadow-xs transition-all"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#111111] text-white hover:bg-[#262626] text-xs font-semibold cursor-pointer shadow-xs transition-all"
                   >
                     {copiedMigration ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
                     <span>{copiedMigration ? "Copied!" : "Copy SQL Migration"}</span>
                   </button>
                 </div>
 
-                <pre className="p-5 rounded-2xl bg-stone-950 text-stone-100 font-mono text-xs overflow-x-auto leading-relaxed border border-stone-800">
+                <pre className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto leading-relaxed border border-[#111111]">
                   {flywaySql}
                 </pre>
               </div>
             )}
 
             {activeWorkbenchTab === "quiz" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
                     <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
                       Module 04 Knowledge Assessment
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                       Database Engineering &amp; Persistence Examination
                     </h2>
                   </div>
@@ -466,7 +466,7 @@ List<User> findAllWithEnrollments();`}
                     )}
                     <button
                       onClick={() => setShowResults(!showResults)}
-                      className="px-4 py-2 rounded-xl bg-[#f97316] text-white hover:bg-orange-600 text-xs font-semibold cursor-pointer shadow-xs transition-all"
+                      className="px-4 py-2 rounded-xl bg-[#FF6B2C] text-white hover:bg-orange-600 text-xs font-semibold cursor-pointer shadow-xs transition-all"
                     >
                       {showResults ? "Hide Explanations" : "Check Answers"}
                     </button>
@@ -479,12 +479,12 @@ List<User> findAllWithEnrollments();`}
                     const isCorrect = selected === q.correct;
 
                     return (
-                      <div key={q.id} className="p-5 rounded-2xl border border-stone-200 bg-stone-50/40 space-y-3">
-                        <div className="font-bold text-stone-900 text-sm">{q.question}</div>
+                      <div key={q.id} className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/40 space-y-3">
+                        <div className="font-bold text-[#111111] text-sm">{q.question}</div>
                         <div className="space-y-2">
                           {q.options.map((opt, oIdx) => {
                             const isChosen = selected === oIdx;
-                            let btnStyle = "border-stone-200 bg-white text-stone-700 hover:bg-stone-50";
+                            let btnStyle = "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]";
 
                             if (showResults) {
                               if (oIdx === q.correct) {
@@ -493,7 +493,7 @@ List<User> findAllWithEnrollments();`}
                                 btnStyle = "border-rose-300 bg-rose-50 text-rose-900";
                               }
                             } else if (isChosen) {
-                              btnStyle = "border-[#f97316] bg-orange-50 text-orange-950 font-semibold";
+                              btnStyle = "border-[#FF6B2C] bg-orange-50 text-orange-950 font-semibold";
                             }
 
                             return (
@@ -509,7 +509,7 @@ List<User> findAllWithEnrollments();`}
                         </div>
 
                         {showResults && (
-                          <div className={`p-3 rounded-xl text-xs ${isCorrect ? "bg-emerald-50 text-emerald-900 border border-emerald-200" : "bg-stone-100 text-stone-800 border border-stone-200"}`}>
+                          <div className={`p-3 rounded-xl text-xs ${isCorrect ? "bg-emerald-50 text-emerald-900 border border-emerald-200" : "bg-[#F4F4F5] text-[#111111] border border-[#E5E5E5]"}`}>
                             <strong>Explanation:</strong> {q.explanation}
                           </div>
                         )}
@@ -523,10 +523,10 @@ List<User> findAllWithEnrollments();`}
         )}
 
         {/* Bottom Nav */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/backend-engineering/spring-boot")}
-            className="flex items-center gap-2 text-stone-600 hover:text-stone-900 font-bold text-xs sm:text-sm cursor-pointer"
+            className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 3 &mdash; Java Backend Development with Spring Boot</span>

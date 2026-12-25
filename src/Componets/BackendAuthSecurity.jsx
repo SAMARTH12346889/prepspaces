@@ -222,12 +222,12 @@ public class SecurityConfig {
   const currentRotation = ROTATION_STEPS[rotationStep];
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col antialiased selection:bg-[#f97316] selection:text-white pb-24">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col antialiased selection:bg-[#FF6B2C] selection:text-white pb-24">
       <ModuleNav track="backend-engineering" currentModuleId="auth-security" />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
         {/* Module Header */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 mb-4">
             <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider flex items-center gap-1.5">
               <Server size={12} className="text-orange-600" />
@@ -238,20 +238,20 @@ public class SecurityConfig {
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#18181b] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#111111] tracking-tight">
             Module 05 &mdash; Authentication and Authorization Engineering
           </h1>
-          <p className="mt-3 text-sm sm:text-base md:text-lg leading-relaxed text-stone-600 max-w-4xl">
+          <p className="mt-3 text-sm sm:text-base md:text-lg leading-relaxed text-[#555555] max-w-4xl">
             Build secure backend authentication and access control using Spring Security, Argon2id/BCrypt password hashing, sessions, JWTs, refresh-token rotation, OAuth 2.0 &amp; OpenID Connect (PKCE), RBAC, and resource-level permissions.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-stone-200 pt-6">
+          <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-[#E5E5E5] pt-6">
             <button
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-stone-900 text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#111111] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <BookOpen size={16} />
@@ -262,8 +262,8 @@ public class SecurityConfig {
               onClick={() => setActiveTab("workbench")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "workbench"
-                  ? "bg-[#f97316] text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <Activity size={16} />
@@ -276,13 +276,13 @@ public class SecurityConfig {
           <BackendAuthSecuritySections />
         ) : (
           <div className="space-y-8">
-            <div className="flex flex-wrap items-center gap-2 border-b border-stone-200 pb-4">
+            <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">
               <button
                 onClick={() => setActiveWorkbenchTab("rotation")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "rotation"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 1. Refresh Token Rotation Simulator
@@ -291,8 +291,8 @@ public class SecurityConfig {
                 onClick={() => setActiveWorkbenchTab("models")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "models"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 2. Session vs JWT vs OIDC
@@ -301,8 +301,8 @@ public class SecurityConfig {
                 onClick={() => setActiveWorkbenchTab("config")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "config"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 3. Spring SecurityFilterChain
@@ -311,8 +311,8 @@ public class SecurityConfig {
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 4. Knowledge Assessment (10 Qs)
@@ -320,27 +320,27 @@ public class SecurityConfig {
             </div>
 
             {activeWorkbenchTab === "rotation" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
                       Token Security Simulator
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                       Refresh Token Rotation &amp; Reuse Detection
                     </h2>
                   </div>
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setRotationStep((prev) => (prev + 1) % ROTATION_STEPS.length)}
-                      className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#f97316] text-white hover:bg-orange-600 text-xs font-semibold cursor-pointer"
+                      className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FF6B2C] text-white hover:bg-orange-600 text-xs font-semibold cursor-pointer"
                     >
                       <Play size={14} />
                       <span>Next Step</span>
                     </button>
                     <button
                       onClick={() => setRotationStep(0)}
-                      className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-xs font-semibold cursor-pointer"
+                      className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] text-xs font-semibold cursor-pointer"
                     >
                       <RefreshCw size={14} />
                       <span>Reset</span>
@@ -355,8 +355,8 @@ public class SecurityConfig {
                       onClick={() => setRotationStep(idx)}
                       className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                         rotationStep === idx
-                          ? "border-[#f97316] bg-orange-50 text-orange-950 font-bold"
-                          : "border-stone-200 bg-stone-50 text-stone-700"
+                          ? "border-[#FF6B2C] bg-orange-50 text-orange-950 font-bold"
+                          : "border-[#E5E5E5] bg-[#FAFAFA] text-[#555555]"
                       }`}
                     >
                       <div className="text-[11px] font-mono">{s.status}</div>
@@ -365,13 +365,13 @@ public class SecurityConfig {
                   ))}
                 </div>
 
-                <div className="p-5 rounded-2xl border border-stone-200 bg-stone-50 space-y-3">
-                  <div className="flex items-center gap-2 text-sm font-bold text-stone-900">
+                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-3">
+                  <div className="flex items-center gap-2 text-sm font-bold text-[#111111]">
                     <Lock size={16} className="text-orange-600" />
                     <span>{currentRotation.title}</span>
                   </div>
-                  <p className="text-xs sm:text-sm text-stone-700">{currentRotation.detail}</p>
-                  <div className="p-3 rounded-xl bg-stone-950 text-stone-100 font-mono text-xs">
+                  <p className="text-xs sm:text-sm text-[#555555]">{currentRotation.detail}</p>
+                  <div className="p-3 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs">
                     {currentRotation.state}
                   </div>
                 </div>
@@ -379,7 +379,7 @@ public class SecurityConfig {
             )}
 
             {activeWorkbenchTab === "models" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div className="flex flex-wrap gap-2">
                   {[
                     ["jwt", "Stateless JWT Bearer"],
@@ -391,8 +391,8 @@ public class SecurityConfig {
                       onClick={() => setAuthModel(id)}
                       className={`px-4 py-2 rounded-xl text-xs font-bold cursor-pointer border ${
                         authModel === id
-                          ? "border-[#f97316] bg-orange-50 text-orange-950"
-                          : "border-stone-200 bg-stone-50 text-stone-700"
+                          ? "border-[#FF6B2C] bg-orange-50 text-orange-950"
+                          : "border-[#E5E5E5] bg-[#FAFAFA] text-[#555555]"
                       }`}
                     >
                       {label}
@@ -400,7 +400,7 @@ public class SecurityConfig {
                   ))}
                 </div>
 
-                <pre className="p-5 rounded-2xl bg-stone-950 text-stone-100 font-mono text-xs overflow-x-auto leading-relaxed">
+                <pre className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto leading-relaxed">
                   {authModel === "jwt"
                     ? `GET /api/student/courses HTTP/1.1
 Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...
@@ -416,40 +416,40 @@ Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...
             )}
 
             {activeWorkbenchTab === "config" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
                       Spring Security Configuration
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                       Stateless JWT SecurityFilterChain + RBAC
                     </h2>
                   </div>
 
                   <button
                     onClick={handleCopySecurity}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-stone-900 text-white hover:bg-stone-800 text-xs font-semibold cursor-pointer shadow-xs transition-all"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#111111] text-white hover:bg-[#262626] text-xs font-semibold cursor-pointer shadow-xs transition-all"
                   >
                     {copiedSecurity ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
                     <span>{copiedSecurity ? "Copied!" : "Copy SecurityConfig.java"}</span>
                   </button>
                 </div>
 
-                <pre className="p-5 rounded-2xl bg-stone-950 text-stone-100 font-mono text-xs overflow-x-auto leading-relaxed border border-stone-800">
+                <pre className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto leading-relaxed border border-[#111111]">
                   {securityConfigCode}
                 </pre>
               </div>
             )}
 
             {activeWorkbenchTab === "quiz" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
                     <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
                       Module 05 Knowledge Assessment
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                       Authentication &amp; Authorization Examination
                     </h2>
                   </div>
@@ -462,7 +462,7 @@ Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...
                     )}
                     <button
                       onClick={() => setShowResults(!showResults)}
-                      className="px-4 py-2 rounded-xl bg-[#f97316] text-white hover:bg-orange-600 text-xs font-semibold cursor-pointer shadow-xs transition-all"
+                      className="px-4 py-2 rounded-xl bg-[#FF6B2C] text-white hover:bg-orange-600 text-xs font-semibold cursor-pointer shadow-xs transition-all"
                     >
                       {showResults ? "Hide Explanations" : "Check Answers"}
                     </button>
@@ -475,12 +475,12 @@ Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...
                     const isCorrect = selected === q.correct;
 
                     return (
-                      <div key={q.id} className="p-5 rounded-2xl border border-stone-200 bg-stone-50/40 space-y-3">
-                        <div className="font-bold text-stone-900 text-sm">{q.question}</div>
+                      <div key={q.id} className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/40 space-y-3">
+                        <div className="font-bold text-[#111111] text-sm">{q.question}</div>
                         <div className="space-y-2">
                           {q.options.map((opt, oIdx) => {
                             const isChosen = selected === oIdx;
-                            let btnStyle = "border-stone-200 bg-white text-stone-700 hover:bg-stone-50";
+                            let btnStyle = "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]";
 
                             if (showResults) {
                               if (oIdx === q.correct) {
@@ -489,7 +489,7 @@ Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...
                                 btnStyle = "border-rose-300 bg-rose-50 text-rose-900";
                               }
                             } else if (isChosen) {
-                              btnStyle = "border-[#f97316] bg-orange-50 text-orange-950 font-semibold";
+                              btnStyle = "border-[#FF6B2C] bg-orange-50 text-orange-950 font-semibold";
                             }
 
                             return (
@@ -505,7 +505,7 @@ Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...
                         </div>
 
                         {showResults && (
-                          <div className={`p-3 rounded-xl text-xs ${isCorrect ? "bg-emerald-50 text-emerald-900 border border-emerald-200" : "bg-stone-100 text-stone-800 border border-stone-200"}`}>
+                          <div className={`p-3 rounded-xl text-xs ${isCorrect ? "bg-emerald-50 text-emerald-900 border border-emerald-200" : "bg-[#F4F4F5] text-[#111111] border border-[#E5E5E5]"}`}>
                             <strong>Explanation:</strong> {q.explanation}
                           </div>
                         )}
@@ -519,10 +519,10 @@ Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...
         )}
 
         {/* Bottom Nav */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/backend-engineering/database-persistence")}
-            className="flex items-center gap-2 text-stone-600 hover:text-stone-900 font-bold text-xs sm:text-sm cursor-pointer"
+            className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 4 &mdash; Database Engineering and Backend Persistence</span>

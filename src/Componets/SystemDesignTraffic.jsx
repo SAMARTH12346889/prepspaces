@@ -284,7 +284,7 @@ export default function SystemDesignTraffic() {
     return <ModuleErrorState track="system-design" currentModuleId="traffic" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] antialiased selection:bg-[#f97316] selection:text-white pb-24">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white pb-24">
       {/* Ambient background lighting */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute top-12 left-1/4 w-96 h-96 bg-orange-500/[0.04] rounded-full blur-[140px]" />
@@ -299,17 +299,17 @@ return (
         />
 
         {/* Hero Section */}
-        <div className="mb-8 rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 backdrop-blur-xl shadow-xs">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e7e3da] pb-6">
+        <div className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8  shadow-xs">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-6">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-orange-50 px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-orange-700 mb-2">
-                <Scale size={13} className="text-[#f97316]" />
+                <Scale size={13} className="text-[#FF6B2C]" />
                 <span>System Design Masterclass · Module 14</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-stone-900">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#111111]">
                 Load Balancing, Rate Limiting, Backpressure &amp; Traffic Management
               </h1>
-              <p className="mt-2 max-w-3xl text-xs sm:text-sm text-stone-600 leading-relaxed">
+              <p className="mt-2 max-w-3xl text-xs sm:text-sm text-[#555555] leading-relaxed">
                 Keeping a platform responsive when demand spikes from 100 to 5,000 requests per second.
                 Master Layer 4 vs. Layer 7 balancing, token-bucket rate limiting, Little&apos;s Law concurrency bounds,
                 producer backpressure, circuit breakers, and cascading failure defense.
@@ -318,7 +318,7 @@ return (
 
             {/* Quick Metadata Pill */}
             <div className="flex flex-wrap gap-2 text-xs font-mono">
-              <span className="px-3 py-1.5 rounded-xl bg-[#faf8f4] border border-stone-200 font-bold text-stone-700">
+              <span className="px-3 py-1.5 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] font-bold text-[#555555]">
                 Duration: 3 Weeks (35–45 hrs)
               </span>
               <span className="px-3 py-1.5 rounded-xl bg-orange-50 border border-orange-200 font-bold text-orange-700">
@@ -329,39 +329,39 @@ return (
 
           {/* Quick Stats Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6">
-            <div className="p-3 rounded-2xl border border-stone-200 bg-[#faf8f4]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">
+            <div className="p-3 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+              <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">
                 Load Balancing
               </span>
-              <span className="text-sm font-bold text-stone-900 mt-0.5 block">L4 vs. L7 Proxies</span>
-              <span className="text-[11px] text-stone-500">Connection &amp; Path Routing</span>
+              <span className="text-sm font-bold text-[#111111] mt-0.5 block">L4 vs. L7 Proxies</span>
+              <span className="text-[11px] text-[#6B6B6B]">Connection &amp; Path Routing</span>
             </div>
-            <div className="p-3 rounded-2xl border border-stone-200 bg-[#faf8f4]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">
+            <div className="p-3 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+              <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">
                 Rate Limiting
               </span>
-              <span className="text-sm font-bold text-stone-900 mt-0.5 block">Token &amp; Leaky Buckets</span>
-              <span className="text-[11px] text-stone-500">HTTP 429 Retry-After</span>
+              <span className="text-sm font-bold text-[#111111] mt-0.5 block">Token &amp; Leaky Buckets</span>
+              <span className="text-[11px] text-[#6B6B6B]">HTTP 429 Retry-After</span>
             </div>
-            <div className="p-3 rounded-2xl border border-stone-200 bg-[#faf8f4]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">
+            <div className="p-3 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+              <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">
                 Little&apos;s Law
               </span>
-              <span className="text-sm font-bold text-stone-900 mt-0.5 block">\(L = \lambda W\)</span>
-              <span className="text-[11px] text-stone-500">Concurrency vs. Rate Limits</span>
+              <span className="text-sm font-bold text-[#111111] mt-0.5 block">\(L = \lambda W\)</span>
+              <span className="text-[11px] text-[#6B6B6B]">Concurrency vs. Rate Limits</span>
             </div>
-            <div className="p-3 rounded-2xl border border-stone-200 bg-[#faf8f4]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">
+            <div className="p-3 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+              <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">
                 Fault Isolation
               </span>
-              <span className="text-sm font-bold text-stone-900 mt-0.5 block">Circuit Breakers</span>
-              <span className="text-[11px] text-stone-500">Closed &rarr; Open &rarr; Half-Open</span>
+              <span className="text-sm font-bold text-[#111111] mt-0.5 block">Circuit Breakers</span>
+              <span className="text-[11px] text-[#6B6B6B]">Closed &rarr; Open &rarr; Half-Open</span>
             </div>
           </div>
         </div>
 
         {/* Navigation Tabs Bar */}
-        <div className="mb-8 flex items-center gap-1.5 overflow-x-auto rounded-2xl border border-[#e7e3da] bg-white/80 p-1.5 shadow-2xs backdrop-blur-md">
+        <div className="mb-8 flex items-center gap-1.5 overflow-x-auto rounded-2xl border border-[#E5E5E5] bg-white/80 p-1.5 shadow-2xs ">
           {[
             { id: "curriculum", label: "Curriculum & Lessons", icon: BookOpen },
             { id: "simulators", label: "Interactive Simulators", icon: Zap },
@@ -379,8 +379,8 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "text-[#555555] hover:bg-[#F4F4F5] hover:text-[#111111]"
                 }`}
               >
                 <Icon size={14} />
@@ -396,7 +396,7 @@ return (
         {activeTab === "curriculum" && (
           <div className="space-y-8">
             {/* Week Selector Bar */}
-            <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-200 pb-4">
+            <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5] pb-4">
               <div className="flex items-center gap-2">
                 {[
                   { week: 1, title: "Week 1: Load Balancing & Routing Algorithms" },
@@ -414,15 +414,15 @@ return (
                     }}
                     className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                       activeWeek === w.week
-                        ? "bg-stone-900 text-white"
-                        : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-50"
+                        ? "bg-[#111111] text-white"
+                        : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                     }`}
                   >
                     {w.title}
                   </button>
                 ))}
               </div>
-              <span className="text-xs font-mono text-stone-500">
+              <span className="text-xs font-mono text-[#6B6B6B]">
                 13 Core Architectural Lessons
               </span>
             </div>
@@ -443,8 +443,8 @@ return (
                     onClick={() => setActiveLesson(l.id)}
                     className={`p-2.5 rounded-xl border text-left text-xs font-bold transition cursor-pointer ${
                       activeLesson === l.id
-                        ? "border-[#f97316] bg-orange-50 text-orange-900"
-                        : "border-stone-200 bg-white text-stone-700 hover:bg-stone-50"
+                        ? "border-[#FF6B2C] bg-orange-50 text-orange-900"
+                        : "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
                     }`}
                   >
                     {l.label}
@@ -464,8 +464,8 @@ return (
                     onClick={() => setActiveLesson(l.id)}
                     className={`p-2.5 rounded-xl border text-left text-xs font-bold transition cursor-pointer ${
                       activeLesson === l.id
-                        ? "border-[#f97316] bg-orange-50 text-orange-900"
-                        : "border-stone-200 bg-white text-stone-700 hover:bg-stone-50"
+                        ? "border-[#FF6B2C] bg-orange-50 text-orange-900"
+                        : "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
                     }`}
                   >
                     {l.label}
@@ -485,8 +485,8 @@ return (
                     onClick={() => setActiveLesson(l.id)}
                     className={`p-2.5 rounded-xl border text-left text-xs font-bold transition cursor-pointer ${
                       activeLesson === l.id
-                        ? "border-[#f97316] bg-orange-50 text-orange-900"
-                        : "border-stone-200 bg-white text-stone-700 hover:bg-stone-50"
+                        ? "border-[#FF6B2C] bg-orange-50 text-orange-900"
+                        : "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
                     }`}
                   >
                     {l.label}
@@ -495,20 +495,20 @@ return (
             </div>
 
             {/* ACTIVE LESSON VIEWPORT */}
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-xs space-y-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
               {/* LESSON 14.1 */}
               {activeLesson === "14.1" && (
                 <div className="space-y-5">
-                  <div className="border-b border-stone-200 pb-4">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                       Lesson 14.1 · Fundamentals
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                       The Four Connected Disciplines of Production Traffic Control
                     </h2>
                   </div>
 
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     Imagine PrepSpaces launches publicly. Hundreds of candidates practice AI interviews, recruiters search
                     for talent, and students access learning courses. When traffic spikes from 100 to 5,000 requests per second,
                     simply adding more backend servers helps only when the system can distribute work, protect constrained
@@ -516,42 +516,42 @@ return (
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                      <div className="flex items-center gap-2 mb-1.5 font-bold text-xs text-stone-900">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                      <div className="flex items-center gap-2 mb-1.5 font-bold text-xs text-[#111111]">
                         <Scale size={16} className="text-orange-600" />
                         <span>1. Load Balancing</span>
                       </div>
-                      <p className="text-xs text-stone-600">
+                      <p className="text-xs text-[#555555]">
                         Distributes requests across available backend instances so no single server carries an unfair share of the workload.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                      <div className="flex items-center gap-2 mb-1.5 font-bold text-xs text-stone-900">
-                        <Filter size={16} className="text-blue-600" />
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                      <div className="flex items-center gap-2 mb-1.5 font-bold text-xs text-[#111111]">
+                        <Filter size={16} className="text-[#111111]" />
                         <span>2. Rate Limiting</span>
                       </div>
-                      <p className="text-xs text-stone-600">
+                      <p className="text-xs text-[#555555]">
                         Controls how many requests or operations a client, tenant, or service can initiate within a defined policy.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                      <div className="flex items-center gap-2 mb-1.5 font-bold text-xs text-stone-900">
-                        <Inbox size={16} className="text-purple-600" />
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                      <div className="flex items-center gap-2 mb-1.5 font-bold text-xs text-[#111111]">
+                        <Inbox size={16} className="text-[#C2410C]" />
                         <span>3. Backpressure</span>
                       </div>
-                      <p className="text-xs text-stone-600">
+                      <p className="text-xs text-[#555555]">
                         Prevents a fast producer from overwhelming a slower consumer by regulating admission, concurrency, or submission rate.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                      <div className="flex items-center gap-2 mb-1.5 font-bold text-xs text-stone-900">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                      <div className="flex items-center gap-2 mb-1.5 font-bold text-xs text-[#111111]">
                         <ShieldCheck size={16} className="text-emerald-600" />
                         <span>4. Traffic Management</span>
                       </div>
-                      <p className="text-xs text-stone-600">
+                      <p className="text-xs text-[#555555]">
                         Decides which requests to admit, delay, prioritize, route, retry, shed, or reject when system capacity or health changes.
                       </p>
                     </div>
@@ -569,59 +569,59 @@ return (
               {/* LESSON 14.2 */}
               {activeLesson === "14.2" && (
                 <div className="space-y-5">
-                  <div className="border-b border-stone-200 pb-4">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                       Lesson 14.2 · Capacity &amp; Cost
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                       Requests Are Not Equal: Cost, Capacity &amp; Utilization Math
                     </h2>
                   </div>
 
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     Treating all HTTP requests identically is a fatal design mistake. Consider four typical PrepSpaces requests:
                   </p>
 
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs border border-stone-200 rounded-xl overflow-hidden font-mono">
-                      <thead className="bg-stone-100 text-stone-700 uppercase font-bold text-[10px]">
+                    <table className="w-full text-left text-xs border border-[#E5E5E5] rounded-xl overflow-hidden font-mono">
+                      <thead className="bg-[#F4F4F5] text-[#555555] uppercase font-bold text-[10px]">
                         <tr>
                           <th className="p-3 border-b">Request Endpoint</th>
                           <th className="p-3 border-b">Illustrative Cost</th>
                           <th className="p-3 border-b">Primary Bottleneck</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-200 text-stone-800">
+                      <tbody className="divide-y divide-[#E5E5E5] text-[#111111]">
                         <tr className="bg-white">
-                          <td className="p-3 font-bold text-stone-900">Load Course Catalogue</td>
+                          <td className="p-3 font-bold text-[#111111]">Load Course Catalogue</td>
                           <td className="p-3 text-emerald-600 font-bold">&lt; 5ms (Cached JSON)</td>
-                          <td className="p-3 text-stone-600">Network &amp; Edge CDN</td>
+                          <td className="p-3 text-[#555555]">Network &amp; Edge CDN</td>
                         </tr>
-                        <tr className="bg-stone-50/50">
-                          <td className="p-3 font-bold text-stone-900">Load Interview History</td>
+                        <tr className="bg-[#FAFAFA]/50">
+                          <td className="p-3 font-bold text-[#111111]">Load Interview History</td>
                           <td className="p-3 text-amber-600 font-bold">~40ms (SQL Query)</td>
-                          <td className="p-3 text-stone-600">DB Connections &amp; Index Scans</td>
+                          <td className="p-3 text-[#555555]">DB Connections &amp; Index Scans</td>
                         </tr>
                         <tr className="bg-white">
-                          <td className="p-3 font-bold text-stone-900">Evaluate Answer with AI</td>
-                          <td className="p-3 text-purple-600 font-bold">~2,500ms (LLM Inference)</td>
-                          <td className="p-3 text-stone-600">Provider Quota, GPU Latency &amp; Cost</td>
+                          <td className="p-3 font-bold text-[#111111]">Evaluate Answer with AI</td>
+                          <td className="p-3 text-[#C2410C] font-bold">~2,500ms (LLM Inference)</td>
+                          <td className="p-3 text-[#555555]">Provider Quota, GPU Latency &amp; Cost</td>
                         </tr>
-                        <tr className="bg-stone-50/50">
-                          <td className="p-3 font-bold text-stone-900">Generate Comprehensive Report</td>
+                        <tr className="bg-[#FAFAFA]/50">
+                          <td className="p-3 font-bold text-[#111111]">Generate Comprehensive Report</td>
                           <td className="p-3 text-red-600 font-bold">~15,000ms (Multi-step pipeline)</td>
-                          <td className="p-3 text-stone-600">Worker Pool, Queues &amp; Storage</td>
+                          <td className="p-3 text-[#555555]">Worker Pool, Queues &amp; Storage</td>
                         </tr>
                       </tbody>
                     </table>
                   </div>
 
-                  <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4] space-y-2 text-xs">
-                    <h4 className="font-bold text-stone-900">The Utilization Equation:</h4>
-                    <div className="p-3 rounded-lg bg-stone-900 text-stone-100 font-mono text-center text-sm">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] space-y-2 text-xs">
+                    <h4 className="font-bold text-[#111111]">The Utilization Equation:</h4>
+                    <div className="p-3 rounded-lg bg-[#111111] text-neutral-100 font-mono text-center text-sm">
                       {"Utilization = Offered Workload / Service Capacity"}
                     </div>
-                    <p className="text-stone-600">
+                    <p className="text-[#555555]">
                       When offered workload exceeds service capacity for an extended period, queues grow and latency skyrockets.
                       As latency rises, requests remain in-flight longer, consuming server threads, sockets, and memory until the node collapses.
                     </p>
@@ -632,24 +632,24 @@ return (
               {/* LESSON 14.3 */}
               {activeLesson === "14.3" && (
                 <div className="space-y-5">
-                  <div className="border-b border-stone-200 pb-4">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                       Lesson 14.3 · Architecture
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                       Layer 4 (Transport) vs. Layer 7 (Application) Load Balancing
                     </h2>
                   </div>
 
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     Load balancers operate at different layers of the OSI model, with critical trade-offs between
                     packet-processing speed and application-aware routing capabilities.
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                      <h4 className="font-bold text-xs text-stone-900 mb-2">Layer 4 Load Balancing (NLB)</h4>
-                      <ul className="text-xs text-stone-600 space-y-1.5 list-disc list-inside font-mono">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                      <h4 className="font-bold text-xs text-[#111111] mb-2">Layer 4 Load Balancing (NLB)</h4>
+                      <ul className="text-xs text-[#555555] space-y-1.5 list-disc list-inside font-mono">
                         <li>Operates at TCP / UDP layer.</li>
                         <li>Routes based on IP 5-tuple: (Source IP, Dest IP, Source Port, Dest Port, Protocol).</li>
                         <li>Does NOT decrypt TLS or inspect HTTP headers/cookies/paths.</li>
@@ -678,22 +678,22 @@ return (
               {/* LESSON 14.4 */}
               {activeLesson === "14.4" && (
                 <div className="space-y-5">
-                  <div className="border-b border-stone-200 pb-4">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                       Lesson 14.4 · Algorithms
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                       Load-Balancing Algorithms: Round Robin, Least Connections &amp; Hashing
                     </h2>
                   </div>
 
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     Selecting the right routing algorithm depends on request duration variance and backend homogeneity:
                   </p>
 
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs border border-stone-200 rounded-xl overflow-hidden font-mono">
-                      <thead className="bg-stone-100 text-stone-700 uppercase font-bold text-[10px]">
+                    <table className="w-full text-left text-xs border border-[#E5E5E5] rounded-xl overflow-hidden font-mono">
+                      <thead className="bg-[#F4F4F5] text-[#555555] uppercase font-bold text-[10px]">
                         <tr>
                           <th className="p-3 border-b">Algorithm</th>
                           <th className="p-3 border-b">Core Mechanism</th>
@@ -701,33 +701,33 @@ return (
                           <th className="p-3 border-b">Best Production Use</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-200 text-stone-800">
+                      <tbody className="divide-y divide-[#E5E5E5] text-[#111111]">
                         <tr className="bg-white">
-                          <td className="p-3 font-bold text-stone-900">Round Robin</td>
+                          <td className="p-3 font-bold text-[#111111]">Round Robin</td>
                           <td className="p-3">Cycles sequentially: A &rarr; B &rarr; C</td>
                           <td className="p-3 text-red-600">Ignores request processing cost</td>
                           <td className="p-3">Homogeneous stateless API servers</td>
                         </tr>
-                        <tr className="bg-stone-50/50">
-                          <td className="p-3 font-bold text-stone-900">Weighted Round Robin</td>
+                        <tr className="bg-[#FAFAFA]/50">
+                          <td className="p-3 font-bold text-[#111111]">Weighted Round Robin</td>
                           <td className="p-3">Allocates traffic by capacity ratio</td>
                           <td className="p-3 text-amber-600">Static; does not adapt dynamically</td>
                           <td className="p-3">Mixed-spec server fleets</td>
                         </tr>
                         <tr className="bg-white">
-                          <td className="p-3 font-bold text-stone-900">Least Connections</td>
+                          <td className="p-3 font-bold text-[#111111]">Least Connections</td>
                           <td className="p-3">Routes to node with fewest active conns</td>
-                          <td className="p-3 text-stone-600">Connection count != CPU utilization</td>
+                          <td className="p-3 text-[#555555]">Connection count != CPU utilization</td>
                           <td className="p-3">Long-lived connections (WebSockets, DB pools)</td>
                         </tr>
-                        <tr className="bg-stone-50/50">
-                          <td className="p-3 font-bold text-stone-900">Consistent Hashing</td>
+                        <tr className="bg-[#FAFAFA]/50">
+                          <td className="p-3 font-bold text-[#111111]">Consistent Hashing</td>
                           <td className="p-3">Hashes request key (user/tenant ID) to ring</td>
-                          <td className="p-3 text-stone-600">Hotspot risk if key distribution is skewed</td>
+                          <td className="p-3 text-[#555555]">Hotspot risk if key distribution is skewed</td>
                           <td className="p-3">Distributed caches &amp; session stickiness</td>
                         </tr>
                         <tr className="bg-white">
-                          <td className="p-3 font-bold text-stone-900">Power of Two Choices</td>
+                          <td className="p-3 font-bold text-[#111111]">Power of Two Choices</td>
                           <td className="p-3">Picks 2 random nodes, routes to less busy</td>
                           <td className="p-3 text-emerald-600">Near-optimal with zero central coordination</td>
                           <td className="p-3">Large-scale distributed microservices</td>
@@ -741,38 +741,38 @@ return (
               {/* LESSON 14.5 */}
               {activeLesson === "14.5" && (
                 <div className="space-y-5">
-                  <div className="border-b border-stone-200 pb-4">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                       Lesson 14.5 · High Availability
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                       Health Checks, Failover, Flapping &amp; Connection Draining
                     </h2>
                   </div>
 
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     A load balancer must dynamically isolate failing backends without causing cascading collapse.
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4] space-y-2">
-                      <h4 className="font-bold text-xs text-stone-900">Liveness vs. Readiness Probes</h4>
-                      <p className="text-xs text-stone-600 leading-relaxed">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] space-y-2">
+                      <h4 className="font-bold text-xs text-[#111111]">Liveness vs. Readiness Probes</h4>
+                      <p className="text-xs text-[#555555] leading-relaxed">
                         <strong>Liveness:</strong> Checks if the process is alive. If it fails, orchestrators reboot the container.<br />
                         <strong>Readiness:</strong> Checks if the instance is ready to receive traffic. If database pools are saturated or caches warming, it stops receiving traffic without being killed.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4] space-y-2">
-                      <h4 className="font-bold text-xs text-stone-900">Health-Check Flapping Storms</h4>
-                      <p className="text-xs text-stone-600 leading-relaxed">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] space-y-2">
+                      <h4 className="font-bold text-xs text-[#111111]">Health-Check Flapping Storms</h4>
+                      <p className="text-xs text-[#555555] leading-relaxed">
                         If health check thresholds are too aggressive, a minor latency blip causes servers to be removed.
                         Remaining servers take the full load, fail their checks, and drop out too. Use consecutive success/failure thresholds (e.g. 3 fails to remove, 5 passes to restore) and slow-start ramp-ups.
                       </p>
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl border border-stone-200 bg-stone-900 text-stone-100 font-mono text-xs space-y-2">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#111111] text-neutral-100 font-mono text-xs space-y-2">
                     <div className="text-orange-400 font-bold">// Graceful Connection Draining Workflow</div>
                     <div>1. Mark instance in State: DRAINING (stop routing new requests).</div>
                     <div>2. Allow in-flight requests to complete within configured deadline (e.g. 30 seconds).</div>
@@ -785,49 +785,49 @@ return (
               {/* LESSON 14.6 */}
               {activeLesson === "14.6" && (
                 <div className="space-y-5">
-                  <div className="border-b border-stone-200 pb-4">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                       Lesson 14.6 · Rate Limiting
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                       Rate Limiting Tiers: Edge, Gateway, Service &amp; Dependency
                     </h2>
                   </div>
 
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     Rate limiting must be enforced at multiple architectural tiers to protect against distinct failure modes:
                   </p>
 
                   <div className="space-y-3">
-                    <div className="p-3.5 rounded-xl border border-stone-200 bg-[#faf8f4] flex items-start gap-3">
-                      <span className="px-2 py-0.5 rounded bg-stone-200 font-mono text-[10px] font-bold text-stone-700">Tier 1</span>
+                    <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] flex items-start gap-3">
+                      <span className="px-2 py-0.5 rounded bg-[#E5E5E5] font-mono text-[10px] font-bold text-[#555555]">Tier 1</span>
                       <div>
-                        <strong className="text-xs text-stone-900 block">Edge / CDN Protection (Cloudflare / CloudFront)</strong>
-                        <span className="text-xs text-stone-600">Coarse IP-level DDoS defense, volumetric flood mitigation, TLS termination.</span>
+                        <strong className="text-xs text-[#111111] block">Edge / CDN Protection (Cloudflare / CloudFront)</strong>
+                        <span className="text-xs text-[#555555]">Coarse IP-level DDoS defense, volumetric flood mitigation, TLS termination.</span>
                       </div>
                     </div>
 
-                    <div className="p-3.5 rounded-xl border border-stone-200 bg-[#faf8f4] flex items-start gap-3">
+                    <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] flex items-start gap-3">
                       <span className="px-2 py-0.5 rounded bg-orange-200 font-mono text-[10px] font-bold text-orange-800">Tier 2</span>
                       <div>
-                        <strong className="text-xs text-stone-900 block">API Gateway (Envoy / Kong)</strong>
-                        <span className="text-xs text-stone-600">Per-user and per-tenant authenticated quotas. Inexpensive rejection before invoking app code.</span>
+                        <strong className="text-xs text-[#111111] block">API Gateway (Envoy / Kong)</strong>
+                        <span className="text-xs text-[#555555]">Per-user and per-tenant authenticated quotas. Inexpensive rejection before invoking app code.</span>
                       </div>
                     </div>
 
-                    <div className="p-3.5 rounded-xl border border-stone-200 bg-[#faf8f4] flex items-start gap-3">
-                      <span className="px-2 py-0.5 rounded bg-purple-200 font-mono text-[10px] font-bold text-purple-800">Tier 3</span>
+                    <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] flex items-start gap-3">
+                      <span className="px-2 py-0.5 rounded bg-[#FFD4C0] font-mono text-[10px] font-bold text-[#C2410C]">Tier 3</span>
                       <div>
-                        <strong className="text-xs text-stone-900 block">Application Service Layer</strong>
-                        <span className="text-xs text-stone-600">Business-level constraints: max 5 concurrent AI interviews per organization, database transaction budgets.</span>
+                        <strong className="text-xs text-[#111111] block">Application Service Layer</strong>
+                        <span className="text-xs text-[#555555]">Business-level constraints: max 5 concurrent AI interviews per organization, database transaction budgets.</span>
                       </div>
                     </div>
 
-                    <div className="p-3.5 rounded-xl border border-stone-200 bg-[#faf8f4] flex items-start gap-3">
+                    <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] flex items-start gap-3">
                       <span className="px-2 py-0.5 rounded bg-emerald-200 font-mono text-[10px] font-bold text-emerald-800">Tier 4</span>
                       <div>
-                        <strong className="text-xs text-stone-900 block">Outbound Dependency Client</strong>
-                        <span className="text-xs text-stone-600">Protects third-party API quotas (e.g. OpenAI rate limits) with client-side token buckets.</span>
+                        <strong className="text-xs text-[#111111] block">Outbound Dependency Client</strong>
+                        <span className="text-xs text-[#555555]">Protects third-party API quotas (e.g. OpenAI rate limits) with client-side token buckets.</span>
                       </div>
                     </div>
                   </div>
@@ -837,31 +837,31 @@ return (
               {/* LESSON 14.7 */}
               {activeLesson === "14.7" && (
                 <div className="space-y-5">
-                  <div className="border-b border-stone-200 pb-4">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                       Lesson 14.7 · Rate Limiting Algorithms
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                       Token Bucket, Leaky Bucket &amp; Sliding-Window Counters
                     </h2>
                   </div>
 
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     How you calculate rate limits dictates whether your API tolerates natural user bursts or causes premature rejections:
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4] space-y-2">
-                      <h4 className="font-bold text-xs text-stone-900">Token Bucket (Industry Standard)</h4>
-                      <p className="text-xs text-stone-600">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] space-y-2">
+                      <h4 className="font-bold text-xs text-[#111111]">Token Bucket (Industry Standard)</h4>
+                      <p className="text-xs text-[#555555]">
                         Tokens replenish at rate \(R\) up to capacity \(B\). Each request consumes 1 token.
                         Permits bursts of up to \(B\) requests if tokens exist. Perfect for interactive web APIs.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4] space-y-2">
-                      <h4 className="font-bold text-xs text-stone-900">Leaky Bucket</h4>
-                      <p className="text-xs text-stone-600">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] space-y-2">
+                      <h4 className="font-bold text-xs text-[#111111]">Leaky Bucket</h4>
+                      <p className="text-xs text-[#555555]">
                         Requests enter a bounded queue and leak out at a strictly constant rate.
                         Smooths traffic spikes into an even flow. Excess requests over queue capacity are dropped.
                       </p>
@@ -878,36 +878,36 @@ return (
               {/* LESSON 14.8 */}
               {activeLesson === "14.8" && (
                 <div className="space-y-5">
-                  <div className="border-b border-stone-200 pb-4">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                       Lesson 14.8 · Concurrency Limits
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                       Rate Limits vs. Concurrency Limits &amp; Little&apos;s Law
                     </h2>
                   </div>
 
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     A rate limit restricts arrival frequency (requests per second). A concurrency limit restricts
                     simultaneous work in flight (active threads, sockets, database connections).
                   </p>
 
-                  <div className="p-4 rounded-2xl bg-stone-900 text-stone-100 font-mono text-xs space-y-3">
+                  <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-3">
                     <div className="text-orange-400 font-bold text-sm">// Little&apos;s Law: L = \lambda \times W</div>
-                    <div className="text-stone-300">
+                    <div className="text-neutral-300">
                       Where:<br />
                       &nbsp;&nbsp;<strong>L</strong> = Average in-flight requests in system.<br />
                       &nbsp;&nbsp;<strong>\lambda</strong> = Admitted arrival rate (requests / second).<br />
                       &nbsp;&nbsp;<strong>W</strong> = Average duration spent in system (seconds).
                     </div>
-                    <div className="p-3 rounded-lg bg-stone-800 text-amber-300">
+                    <div className="p-3 rounded-lg bg-[#262626] text-amber-300">
                       Example: If arrival rate λ = 10 req/s and AI evaluation takes W = 20 s:<br />
                       L = 10 &times; 20 = 200 concurrent requests in flight!
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4] text-xs text-stone-700 space-y-2">
-                    <h4 className="font-bold text-stone-900">Why rate limits alone fail:</h4>
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] text-xs text-[#555555] space-y-2">
+                    <h4 className="font-bold text-[#111111]">Why rate limits alone fail:</h4>
                     <p>
                       If a downstream AI service slows down from 2s to 20s, a rate limit of 10 req/s continues admitting work.
                       In-flight operations multiply 10x, exhausting the server&apos;s thread pool and database connections.
@@ -920,23 +920,23 @@ return (
               {/* LESSON 14.9 */}
               {activeLesson === "14.9" && (
                 <div className="space-y-5">
-                  <div className="border-b border-stone-200 pb-4">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                       Lesson 14.9 · Distributed Architecture
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                       Local Rate Limiting vs. Global Distributed Quotas
                     </h2>
                   </div>
 
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     When running 10 API Gateway replicas, how should a &quot;100 requests per minute&quot; quota be enforced?
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4] space-y-2">
-                      <h4 className="font-bold text-xs text-stone-900">Local Rate Limits</h4>
-                      <p className="text-xs text-stone-600">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] space-y-2">
+                      <h4 className="font-bold text-xs text-[#111111]">Local Rate Limits</h4>
+                      <p className="text-xs text-[#555555]">
                         Each gateway instance manages its own in-memory token bucket. Zero network hops. Fast (~0.1ms).
                       </p>
                       <div className="text-[11px] text-amber-800 bg-amber-50 p-2 rounded border border-amber-200">
@@ -944,9 +944,9 @@ return (
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4] space-y-2">
-                      <h4 className="font-bold text-xs text-stone-900">Global Rate Limits</h4>
-                      <p className="text-xs text-stone-600">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] space-y-2">
+                      <h4 className="font-bold text-xs text-[#111111]">Global Rate Limits</h4>
+                      <p className="text-xs text-[#555555]">
                         Gateways synchronize counters using Redis or Envoy Rate Limit Service (RLS) via atomic Lua scripts.
                       </p>
                       <div className="text-[11px] text-emerald-800 bg-emerald-50 p-2 rounded border border-emerald-200">
@@ -960,16 +960,16 @@ return (
               {/* LESSON 14.10 */}
               {activeLesson === "14.10" && (
                 <div className="space-y-5">
-                  <div className="border-b border-stone-200 pb-4">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                       Lesson 14.10 · Pipeline Protection
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                       Backpressure: Bounded Queues, Producer Throttling &amp; Little&apos;s Law
                     </h2>
                   </div>
 
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     When interview submissions arrive at 400 events/sec but report workers process only 250 jobs/sec,
                     backlog grows by 150 jobs/sec (90,000 jobs in 10 minutes!).
                   </p>
@@ -987,16 +987,16 @@ return (
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs">
-                    <div className="p-3 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                      <span className="font-bold text-stone-900 block mb-1">1. Bounded Queues</span>
+                    <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                      <span className="font-bold text-[#111111] block mb-1">1. Bounded Queues</span>
                       Cap maximum depth (e.g. 5,000 jobs). Reject or drop new work once full.
                     </div>
-                    <div className="p-3 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                      <span className="font-bold text-stone-900 block mb-1">2. Producer Throttling</span>
+                    <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                      <span className="font-bold text-[#111111] block mb-1">2. Producer Throttling</span>
                       Force producers to slow down ingestion rate (TCP flow control or HTTP 429).
                     </div>
-                    <div className="p-3 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                      <span className="font-bold text-stone-900 block mb-1">3. HTTP 202 Accepted</span>
+                    <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                      <span className="font-bold text-[#111111] block mb-1">3. HTTP 202 Accepted</span>
                       Return 202 with job ID if accepted; return 503 Service Unavailable if queue is full.
                     </div>
                   </div>
@@ -1006,34 +1006,34 @@ return (
               {/* LESSON 14.11 */}
               {activeLesson === "14.11" && (
                 <div className="space-y-5">
-                  <div className="border-b border-stone-200 pb-4">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                       Lesson 14.11 · Cascading Failures
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                       Deadlines, Exponential Backoff, Jitter &amp; Circuit Breakers
                     </h2>
                   </div>
 
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     Uncontrolled retries are the primary amplifier of cascading outages. When a dependency slows down,
                     retries multiply traffic at the worst possible moment.
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4] space-y-2">
-                      <h4 className="font-bold text-xs text-stone-900">Exponential Backoff with Full Jitter</h4>
-                      <div className="p-2.5 rounded bg-stone-900 text-stone-100 font-mono text-[10px]">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] space-y-2">
+                      <h4 className="font-bold text-xs text-[#111111]">Exponential Backoff with Full Jitter</h4>
+                      <div className="p-2.5 rounded bg-[#111111] text-neutral-100 font-mono text-[10px]">
                         sleep = rand(0, min(max_backoff, base * 2 ^ attempt))
                       </div>
-                      <p className="text-xs text-stone-600">
+                      <p className="text-xs text-[#555555]">
                         Random jitter decorrelates retry bursts across clients, preventing synchronized traffic waves.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4] space-y-2">
-                      <h4 className="font-bold text-xs text-stone-900">Circuit Breakers</h4>
-                      <p className="text-xs text-stone-600">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] space-y-2">
+                      <h4 className="font-bold text-xs text-[#111111]">Circuit Breakers</h4>
+                      <p className="text-xs text-[#555555]">
                         Tracks failure rates. Trips to <code>OPEN</code> when errors spike, failing fast without hitting downstream.
                         Transitions to <code>HALF-OPEN</code> to probe recovery with canary requests.
                       </p>
@@ -1050,42 +1050,42 @@ return (
               {/* LESSON 14.12 */}
               {activeLesson === "14.12" && (
                 <div className="space-y-5">
-                  <div className="border-b border-stone-200 pb-4">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                       Lesson 14.12 · Fault Isolation
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                       Bulkheads, Load Shedding &amp; Graceful Degradation
                     </h2>
                   </div>
 
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     Under severe overload, a platform must shed non-critical work to preserve core business functionality:
                   </p>
 
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs border border-stone-200 rounded-xl overflow-hidden font-mono">
-                      <thead className="bg-stone-100 text-stone-700 uppercase font-bold text-[10px]">
+                    <table className="w-full text-left text-xs border border-[#E5E5E5] rounded-xl overflow-hidden font-mono">
+                      <thead className="bg-[#F4F4F5] text-[#555555] uppercase font-bold text-[10px]">
                         <tr>
                           <th className="p-3 border-b">Feature</th>
                           <th className="p-3 border-b">Degraded Behavior</th>
                           <th className="p-3 border-b">Business Rationale</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-200 text-stone-800">
+                      <tbody className="divide-y divide-[#E5E5E5] text-[#111111]">
                         <tr className="bg-white">
-                          <td className="p-3 font-bold text-stone-900">Course Catalogue</td>
+                          <td className="p-3 font-bold text-[#111111]">Course Catalogue</td>
                           <td className="p-3 text-emerald-700">Serve stale cache from Edge CDN</td>
                           <td className="p-3">Zero database traffic; users browse content normally</td>
                         </tr>
-                        <tr className="bg-stone-50/50">
-                          <td className="p-3 font-bold text-stone-900">Analytics Dashboard</td>
+                        <tr className="bg-[#FAFAFA]/50">
+                          <td className="p-3 font-bold text-[#111111]">Analytics Dashboard</td>
                           <td className="p-3 text-amber-700">Display 1-hour cached aggregates</td>
                           <td className="p-3">Saves massive OLAP query overhead</td>
                         </tr>
                         <tr className="bg-white">
-                          <td className="p-3 font-bold text-stone-900">AI Report Generation</td>
-                          <td className="p-3 text-purple-700">Queue task asynchronously with 202</td>
+                          <td className="p-3 font-bold text-[#111111]">AI Report Generation</td>
+                          <td className="p-3 text-[#C2410C]">Queue task asynchronously with 202</td>
                           <td className="p-3">Candidate informed report will arrive in 10 minutes</td>
                         </tr>
                         <tr className="bg-emerald-50/60">
@@ -1102,21 +1102,21 @@ return (
               {/* LESSON 14.13 */}
               {activeLesson === "14.13" && (
                 <div className="space-y-5">
-                  <div className="border-b border-stone-200 pb-4">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                       Lesson 14.13 · Production Architecture
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                       The Complete PrepSpaces Traffic-Management Architecture
                     </h2>
                   </div>
 
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     By combining edge caching, gateway rate limiting, application concurrency controls, bounded queues,
                     and circuit breakers, PrepSpaces forms 7 independent defense perimeters:
                   </p>
 
-                  <div className="p-4 rounded-2xl bg-stone-900 text-stone-100 font-mono text-xs space-y-2">
+                  <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-2">
                     <div className="text-orange-400 font-bold">// 7 Defense Perimeters</div>
                     <div>1. [Cloudflare Edge]: DDoS scrubbing, CDN caching, coarse IP flood limits.</div>
                     <div>2. [ALB / Gateway]: TLS termination, path routing, tenant token-bucket rate limiting.</div>
@@ -1138,23 +1138,23 @@ return (
         {activeTab === "simulators" && (
           <div className="space-y-8">
             {/* SIMULATOR 1: TOKEN BUCKET RATE LIMITER */}
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4 mb-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div>
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
                     Interactive Simulator 1
                   </span>
-                  <h3 className="text-lg sm:text-xl font-extrabold text-stone-900">
+                  <h3 className="text-lg sm:text-xl font-extrabold text-[#111111]">
                     Token Bucket Rate Limiter with Burst &amp; Refill Controls
                   </h3>
-                  <p className="text-xs text-stone-600 mt-0.5">
+                  <p className="text-xs text-[#555555] mt-0.5">
                     Configure bucket capacity and steady refill rate. Fire traffic bursts and observe token consumption and HTTP 429 rejections.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={resetRateLimiter}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-bold text-stone-700 hover:bg-stone-100 transition cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-xs font-bold text-[#555555] hover:bg-[#F4F4F5] transition cursor-pointer"
                 >
                   <RotateCcw size={13} />
                   <span>Reset</span>
@@ -1165,7 +1165,7 @@ return (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                 <div>
                   <div className="flex justify-between text-xs font-bold mb-1">
-                    <span className="text-stone-700">Bucket Capacity (Burst Limit):</span>
+                    <span className="text-[#555555]">Bucket Capacity (Burst Limit):</span>
                     <span className="font-mono text-orange-600">{bucketCapacity} tokens</span>
                   </div>
                   <input
@@ -1179,7 +1179,7 @@ return (
                 </div>
                 <div>
                   <div className="flex justify-between text-xs font-bold mb-1">
-                    <span className="text-stone-700">Refill Rate:</span>
+                    <span className="text-[#555555]">Refill Rate:</span>
                     <span className="font-mono text-orange-600">{refillRate} tokens/sec</span>
                   </div>
                   <input
@@ -1195,15 +1195,15 @@ return (
 
               {/* Live Status Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-                <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                  <span className="text-[10px] font-mono uppercase text-stone-500 font-bold block">Available Tokens</span>
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                  <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold block">Available Tokens</span>
                   <div className="flex items-baseline gap-2 mt-1">
-                    <span className="text-3xl font-extrabold text-stone-900 font-mono">
+                    <span className="text-3xl font-extrabold text-[#111111] font-mono">
                       {Math.floor(availableTokens)}
                     </span>
-                    <span className="text-xs text-stone-500 font-mono">/ {bucketCapacity}</span>
+                    <span className="text-xs text-[#6B6B6B] font-mono">/ {bucketCapacity}</span>
                   </div>
-                  <div className="w-full bg-stone-200 h-2 rounded-full overflow-hidden mt-2">
+                  <div className="w-full bg-[#E5E5E5] h-2 rounded-full overflow-hidden mt-2">
                     <div
                       className="bg-emerald-500 h-full transition-all duration-200"
                       style={{ width: `${(availableTokens / bucketCapacity) * 100}%` }}
@@ -1211,20 +1211,20 @@ return (
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                  <span className="text-[10px] font-mono uppercase text-stone-500 font-bold block">Admitted Requests</span>
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                  <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold block">Admitted Requests</span>
                   <span className="text-3xl font-extrabold text-emerald-700 font-mono mt-1 block">
                     {admittedRequests}
                   </span>
-                  <span className="text-[11px] text-stone-500">HTTP 200 OK passed to backend</span>
+                  <span className="text-[11px] text-[#6B6B6B]">HTTP 200 OK passed to backend</span>
                 </div>
 
-                <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                  <span className="text-[10px] font-mono uppercase text-stone-500 font-bold block">Throttled Requests</span>
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                  <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold block">Throttled Requests</span>
                   <span className="text-3xl font-extrabold text-red-600 font-mono mt-1 block">
                     {throttledRequests}
                   </span>
-                  <span className="text-[11px] text-stone-500">HTTP 429 Too Many Requests</span>
+                  <span className="text-[11px] text-[#6B6B6B]">HTTP 429 Too Many Requests</span>
                 </div>
               </div>
 
@@ -1233,7 +1233,7 @@ return (
                 <button
                   type="button"
                   onClick={() => sendClientRequests(1)}
-                  className="px-4 py-2 rounded-xl bg-stone-900 text-white text-xs font-bold hover:bg-stone-800 transition cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#262626] transition cursor-pointer"
                 >
                   Send 1 Request
                 </button>
@@ -1254,7 +1254,7 @@ return (
               </div>
 
               {/* Log Stream */}
-              <div className="rounded-2xl border border-stone-200 bg-stone-900 p-4 font-mono text-xs text-stone-100 max-h-36 overflow-y-auto space-y-1">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-[#111111] p-4 font-mono text-xs text-neutral-100 max-h-36 overflow-y-auto space-y-1">
                 {rateLimitLog.map((l, i) => (
                   <div
                     key={i}
@@ -1263,7 +1263,7 @@ return (
                         ? "text-red-400 font-bold"
                         : l.includes("200 OK")
                         ? "text-emerald-400"
-                        : "text-stone-300"
+                        : "text-neutral-300"
                     }
                   >
                     {l}
@@ -1273,23 +1273,23 @@ return (
             </div>
 
             {/* SIMULATOR 2: CIRCUIT BREAKER */}
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4 mb-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div>
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
                     Interactive Simulator 2
                   </span>
-                  <h3 className="text-lg sm:text-xl font-extrabold text-stone-900">
+                  <h3 className="text-lg sm:text-xl font-extrabold text-[#111111]">
                     Circuit Breaker &amp; Downstream Dependency Protector
                   </h3>
-                  <p className="text-xs text-stone-600 mt-0.5">
+                  <p className="text-xs text-[#555555] mt-0.5">
                     Simulate AI Provider timeouts. Watch consecutive errors trip the circuit to OPEN (fail fast in 1ms) and test recovery via HALF-OPEN.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={resetCircuit}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-bold text-stone-700 hover:bg-stone-100 transition cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-xs font-bold text-[#555555] hover:bg-[#F4F4F5] transition cursor-pointer"
                 >
                   <RotateCcw size={13} />
                   <span>Reset</span>
@@ -1302,36 +1302,36 @@ return (
                   className={`p-4 rounded-xl border text-center transition ${
                     circuitState === "CLOSED"
                       ? "bg-emerald-50 border-emerald-300 ring-2 ring-emerald-500 shadow-xs"
-                      : "bg-[#faf8f4] border-stone-200 opacity-50"
+                      : "bg-[#faf8f4] border-[#E5E5E5] opacity-50"
                   }`}
                 >
                   <span className="text-[10px] font-mono font-bold text-emerald-800 uppercase block">State 1</span>
                   <strong className="text-base text-emerald-950 mt-1 block">CLOSED</strong>
-                  <span className="text-[11px] text-stone-600">Normal forward flow</span>
+                  <span className="text-[11px] text-[#555555]">Normal forward flow</span>
                 </div>
 
                 <div
                   className={`p-4 rounded-xl border text-center transition ${
                     circuitState === "OPEN"
                       ? "bg-red-50 border-red-300 ring-2 ring-red-500 shadow-xs"
-                      : "bg-[#faf8f4] border-stone-200 opacity-50"
+                      : "bg-[#faf8f4] border-[#E5E5E5] opacity-50"
                   }`}
                 >
                   <span className="text-[10px] font-mono font-bold text-red-800 uppercase block">State 2</span>
                   <strong className="text-base text-red-950 mt-1 block">OPEN</strong>
-                  <span className="text-[11px] text-stone-600">Failing fast (1ms)</span>
+                  <span className="text-[11px] text-[#555555]">Failing fast (1ms)</span>
                 </div>
 
                 <div
                   className={`p-4 rounded-xl border text-center transition ${
                     circuitState === "HALF_OPEN"
                       ? "bg-amber-50 border-amber-300 ring-2 ring-amber-500 shadow-xs"
-                      : "bg-[#faf8f4] border-stone-200 opacity-50"
+                      : "bg-[#faf8f4] border-[#E5E5E5] opacity-50"
                   }`}
                 >
                   <span className="text-[10px] font-mono font-bold text-amber-800 uppercase block">State 3</span>
                   <strong className="text-base text-amber-950 mt-1 block">HALF-OPEN</strong>
-                  <span className="text-[11px] text-stone-600">Testing trial probe</span>
+                  <span className="text-[11px] text-[#555555]">Testing trial probe</span>
                 </div>
               </div>
 
@@ -1355,14 +1355,14 @@ return (
                   type="button"
                   onClick={triggerCooldownExpiry}
                   disabled={circuitState !== "OPEN"}
-                  className="px-4 py-2 rounded-xl bg-stone-900 text-white text-xs font-bold hover:bg-stone-800 transition cursor-pointer disabled:opacity-40"
+                  className="px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#262626] transition cursor-pointer disabled:opacity-40"
                 >
                   Fast-Forward Cooldown &rarr; HALF-OPEN
                 </button>
               </div>
 
               {/* Console Log */}
-              <div className="rounded-2xl border border-stone-200 bg-stone-900 p-4 font-mono text-xs text-stone-100 max-h-36 overflow-y-auto space-y-1">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-[#111111] p-4 font-mono text-xs text-neutral-100 max-h-36 overflow-y-auto space-y-1">
                 {circuitLog.map((log, idx) => (
                   <div
                     key={idx}
@@ -1373,7 +1373,7 @@ return (
                         ? "text-emerald-400 font-bold"
                         : log.includes("EXPIRED")
                         ? "text-amber-300"
-                        : "text-stone-300"
+                        : "text-neutral-300"
                     }
                   >
                     {log}
@@ -1383,16 +1383,16 @@ return (
             </div>
 
             {/* SIMULATOR 3: BACKPRESSURE & LITTLE'S LAW CALCULATOR */}
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4 mb-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div>
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
                     Interactive Simulator 3
                   </span>
-                  <h3 className="text-lg sm:text-xl font-extrabold text-stone-900">
+                  <h3 className="text-lg sm:text-xl font-extrabold text-[#111111]">
                     Backpressure, Queue Growth &amp; Little&apos;s Law Calculator
                   </h3>
-                  <p className="text-xs text-stone-600 mt-0.5">
+                  <p className="text-xs text-[#555555] mt-0.5">
                     Model producer arrival vs. consumer processing rates. Calculate Little&apos;s Law in-flight concurrency ($L = \lambda W$) and time to drain backlogs.
                   </p>
                 </div>
@@ -1402,7 +1402,7 @@ return (
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
                 <div>
                   <div className="flex justify-between text-xs font-bold mb-1">
-                    <span className="text-stone-700">Arrival Rate (\(\lambda\)):</span>
+                    <span className="text-[#555555]">Arrival Rate (\(\lambda\)):</span>
                     <span className="font-mono text-orange-600">{arrivalRate} jobs/s</span>
                   </div>
                   <input
@@ -1418,7 +1418,7 @@ return (
 
                 <div>
                   <div className="flex justify-between text-xs font-bold mb-1">
-                    <span className="text-stone-700">Worker Capacity:</span>
+                    <span className="text-[#555555]">Worker Capacity:</span>
                     <span className="font-mono text-orange-600">{processingRate} jobs/s</span>
                   </div>
                   <input
@@ -1434,7 +1434,7 @@ return (
 
                 <div>
                   <div className="flex justify-between text-xs font-bold mb-1">
-                    <span className="text-stone-700">Mean Job Duration (\(W\)):</span>
+                    <span className="text-[#555555]">Mean Job Duration (\(W\)):</span>
                     <span className="font-mono text-orange-600">{meanJobTime}s</span>
                   </div>
                   <input
@@ -1450,38 +1450,38 @@ return (
 
               {/* Computed Math Cards */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-4">
-                <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                  <span className="text-[10px] font-mono uppercase text-stone-500 font-bold block">Capacity Utilization</span>
-                  <span className="text-2xl font-extrabold text-stone-900 font-mono mt-1 block">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                  <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold block">Capacity Utilization</span>
+                  <span className="text-2xl font-extrabold text-[#111111] font-mono mt-1 block">
                     {backpressureMetrics.utilization}%
                   </span>
-                  <span className="text-[11px] text-stone-500">
+                  <span className="text-[11px] text-[#6B6B6B]">
                     {arrivalRate > processingRate ? "OVER CAPACITY!" : "Sustainable"}
                   </span>
                 </div>
 
-                <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                  <span className="text-[10px] font-mono uppercase text-stone-500 font-bold block">In-Flight Concurrency (L)</span>
-                  <span className="text-2xl font-extrabold text-stone-900 font-mono mt-1 block">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                  <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold block">In-Flight Concurrency (L)</span>
+                  <span className="text-2xl font-extrabold text-[#111111] font-mono mt-1 block">
                     {backpressureMetrics.inFlightConcurrency}
                   </span>
-                  <span className="text-[11px] text-stone-500">Little&apos;s Law \(L = \lambda W\)</span>
+                  <span className="text-[11px] text-[#6B6B6B]">Little&apos;s Law \(L = \lambda W\)</span>
                 </div>
 
-                <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                  <span className="text-[10px] font-mono uppercase text-stone-500 font-bold block">Backlog Growth (60s)</span>
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                  <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold block">Backlog Growth (60s)</span>
                   <span className="text-2xl font-extrabold text-orange-600 font-mono mt-1 block">
                     +{backpressureMetrics.backlog60s}
                   </span>
-                  <span className="text-[11px] text-stone-500">+{backpressureMetrics.netGrowthPerSec} jobs/sec</span>
+                  <span className="text-[11px] text-[#6B6B6B]">+{backpressureMetrics.netGrowthPerSec} jobs/sec</span>
                 </div>
 
-                <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                  <span className="text-[10px] font-mono uppercase text-stone-500 font-bold block">Time to Drain (at 100 rps)</span>
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                  <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold block">Time to Drain (at 100 rps)</span>
                   <span className="text-2xl font-extrabold text-emerald-700 font-mono mt-1 block">
                     {backpressureMetrics.timeToDrainCurrentBacklog}s
                   </span>
-                  <span className="text-[11px] text-stone-500">Recovery duration</span>
+                  <span className="text-[11px] text-[#6B6B6B]">Recovery duration</span>
                 </div>
               </div>
 
@@ -1510,14 +1510,14 @@ return (
         ====================================================================== */}
         {activeTab === "qa" && (
           <div className="space-y-6">
-            <div className="border-b border-stone-200 pb-4 mb-4">
+            <div className="border-b border-[#E5E5E5] pb-4 mb-4">
               <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                 Senior Staff &amp; Principal Questions
               </span>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                 Load Balancing, Rate Limiting &amp; Backpressure Interview Scenarios
               </h2>
-              <p className="text-xs sm:text-sm text-stone-600 mt-1">
+              <p className="text-xs sm:text-sm text-[#555555] mt-1">
                 Real-world high-throughput architectural trade-offs asked at Google, AWS, Meta, and Stripe.
               </p>
             </div>
@@ -1564,7 +1564,7 @@ return (
               return (
                 <div
                   key={qa.id}
-                  className="rounded-2xl border border-stone-200 bg-white p-5 shadow-2xs transition"
+                  className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-2xs transition"
                 >
                   <button
                     type="button"
@@ -1575,15 +1575,15 @@ return (
                       <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-orange-100 font-mono text-xs font-bold text-orange-700">
                         ?
                       </span>
-                      <h3 className="font-bold text-stone-900 text-sm sm:text-base">{qa.q}</h3>
+                      <h3 className="font-bold text-[#111111] text-sm sm:text-base">{qa.q}</h3>
                     </div>
-                    <span className="text-stone-400 font-mono text-xs font-bold">
+                    <span className="text-neutral-400 font-mono text-xs font-bold">
                       {isExpanded ? "−" : "+"}
                     </span>
                   </button>
 
                   <AccordionPanel isOpen={Boolean(isExpanded)}>
-                    <div className="mt-4 pt-4 border-t border-stone-100 text-xs sm:text-sm text-stone-700 leading-relaxed whitespace-pre-line pl-9">
+                    <div className="mt-4 pt-4 border-t border-[#E5E5E5] text-xs sm:text-sm text-[#555555] leading-relaxed whitespace-pre-line pl-9">
                       {qa.answer}
                     </div>
                   </AccordionPanel>
@@ -1598,22 +1598,22 @@ return (
         ====================================================================== */}
         {activeTab === "project" && (
           <div className="space-y-6">
-            <div className="border-b border-stone-200 pb-4 mb-4">
+            <div className="border-b border-[#E5E5E5] pb-4 mb-4">
               <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                 Production Engineering Milestone
               </span>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                 Final Project: Build a High-Throughput Traffic-Protection Simulator
               </h2>
-              <p className="text-xs sm:text-sm text-stone-600 mt-1">
+              <p className="text-xs sm:text-sm text-[#555555] mt-1">
                 Demonstrate how to distribute traffic, enforce rate limits, handle producer backpressure, and prevent cascading failure under 5,000 req/s load.
               </p>
             </div>
 
             {/* Progress Bar */}
-            <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
               <div className="flex items-center justify-between text-xs font-bold mb-2">
-                <span className="text-stone-700">Lab Deliverables Completion:</span>
+                <span className="text-[#555555]">Lab Deliverables Completion:</span>
                 <span className="text-orange-600 font-mono">
                   {Math.round(
                     (Object.values(projectChecklist).filter(Boolean).length /
@@ -1623,9 +1623,9 @@ return (
                   %
                 </span>
               </div>
-              <div className="w-full bg-stone-100 h-2.5 rounded-full overflow-hidden">
+              <div className="w-full bg-[#F4F4F5] h-2.5 rounded-full overflow-hidden">
                 <div
-                  className="bg-[#f97316] h-full transition-all duration-300"
+                  className="bg-[#FF6B2C] h-full transition-all duration-300"
                   style={{
                     width: `${
                       (Object.values(projectChecklist).filter(Boolean).length /
@@ -1711,8 +1711,8 @@ return (
                   ],
                 },
               ].map((sec, idx) => (
-                <div key={idx} className="rounded-2xl border border-stone-200 bg-white p-5 shadow-2xs">
-                  <h4 className="font-extrabold text-stone-900 text-sm mb-3 text-orange-600 font-mono">
+                <div key={idx} className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-2xs">
+                  <h4 className="font-extrabold text-[#111111] text-sm mb-3 text-orange-600 font-mono">
                     {sec.phase}
                   </h4>
                   <div className="space-y-3">
@@ -1720,7 +1720,7 @@ return (
                       <div
                         key={item.key}
                         onClick={() => toggleChecklist(item.key)}
-                        className="flex items-start gap-3 p-3 rounded-xl border border-stone-100 bg-[#faf8f4] hover:bg-stone-100 transition cursor-pointer"
+                        className="flex items-start gap-3 p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] hover:bg-[#F4F4F5] transition cursor-pointer"
                       >
                         <input
                           type="checkbox"
@@ -1729,8 +1729,8 @@ return (
                           className="mt-0.5 rounded text-orange-600 focus:ring-orange-500 cursor-pointer"
                         />
                         <div>
-                          <span className="font-bold text-xs text-stone-900 block">{item.title}</span>
-                          <span className="text-xs text-stone-600 mt-0.5 block">{item.desc}</span>
+                          <span className="font-bold text-xs text-[#111111] block">{item.title}</span>
+                          <span className="text-xs text-[#555555] mt-0.5 block">{item.desc}</span>
                         </div>
                       </div>
                     ))}
@@ -1746,14 +1746,14 @@ return (
         ====================================================================== */}
         {activeTab === "assessment" && (
           <div className="space-y-6">
-            <div className="border-b border-stone-200 pb-4 mb-4">
+            <div className="border-b border-[#E5E5E5] pb-4 mb-4">
               <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                 Verification &amp; Mastery
               </span>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                 Module 14 Knowledge Check: Traffic Control &amp; Reliability
               </h2>
-              <p className="text-xs sm:text-sm text-stone-600 mt-1">
+              <p className="text-xs sm:text-sm text-[#555555] mt-1">
                 Evaluate your architectural comprehension of load balancing, rate limiting, and backpressure.
               </p>
             </div>
@@ -1768,20 +1768,20 @@ return (
                 return (
                   <div
                     key={q.id}
-                    className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-xs"
+                    className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs"
                   >
                     <div className="flex items-start gap-3 mb-4">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-stone-900 font-mono text-xs font-bold text-white">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#111111] font-mono text-xs font-bold text-white">
                         {q.id}
                       </span>
-                      <h3 className="font-bold text-stone-900 text-sm sm:text-base leading-snug">
+                      <h3 className="font-bold text-[#111111] text-sm sm:text-base leading-snug">
                         {q.question}
                       </h3>
                     </div>
 
                     <div className="space-y-2 pl-9">
                       {q.options.map((opt, idx) => {
-                        let optBg = "border-stone-200 bg-[#faf8f4] text-stone-700 hover:bg-stone-100";
+                        let optBg = "border-[#E5E5E5] bg-[#faf8f4] text-[#555555] hover:bg-[#F4F4F5]";
                         if (quizSubmitted) {
                           if (idx === q.correct) {
                             optBg = "border-emerald-300 bg-emerald-50 text-emerald-950 font-bold";
@@ -1805,7 +1805,7 @@ return (
                     </div>
 
                     {quizSubmitted && (
-                      <div className="mt-4 pt-3 border-t border-stone-100 pl-9 text-xs text-stone-600 leading-relaxed">
+                      <div className="mt-4 pt-3 border-t border-[#E5E5E5] pl-9 text-xs text-[#555555] leading-relaxed">
                         <strong className={isCorrect ? "text-emerald-700" : "text-red-700"}>
                           {isCorrect ? "✓ Correct!" : "✗ Incorrect."}
                         </strong>{" "}
@@ -1818,10 +1818,10 @@ return (
             </div>
 
             {/* Submit / Reset Actions */}
-            <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs flex items-center justify-between flex-wrap gap-4">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs flex items-center justify-between flex-wrap gap-4">
               <div>
                 {quizSubmitted ? (
-                  <div className="text-xs sm:text-sm font-bold text-stone-900">
+                  <div className="text-xs sm:text-sm font-bold text-[#111111]">
                     Your Score:{" "}
                     <span className="text-orange-600 font-mono text-base">
                       {calculateScore()} / {quizQuestions.length}
@@ -1829,7 +1829,7 @@ return (
                     ({Math.round((calculateScore() / quizQuestions.length) * 100)}%)
                   </div>
                 ) : (
-                  <div className="text-xs text-stone-500">
+                  <div className="text-xs text-[#6B6B6B]">
                     Answer all 7 questions before submitting for feedback.
                   </div>
                 )}
@@ -1840,7 +1840,7 @@ return (
                   <button
                     type="button"
                     onClick={resetQuiz}
-                    className="px-4 py-2 rounded-xl border border-stone-200 bg-stone-50 text-xs font-bold text-stone-700 hover:bg-stone-100 transition cursor-pointer"
+                    className="px-4 py-2 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] text-xs font-bold text-[#555555] hover:bg-[#F4F4F5] transition cursor-pointer"
                   >
                     Retake Quiz
                   </button>
@@ -1849,7 +1849,7 @@ return (
                     type="button"
                     onClick={() => setQuizSubmitted(true)}
                     disabled={Object.keys(selectedAnswers).length < quizQuestions.length}
-                    className="px-5 py-2.5 rounded-xl bg-[#f97316] text-white text-xs font-bold hover:bg-[#ea580c] transition cursor-pointer disabled:opacity-50"
+                    className="px-5 py-2.5 rounded-xl bg-[#FF6B2C] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer disabled:opacity-50"
                   >
                     Submit Answers
                   </button>
@@ -1864,14 +1864,14 @@ return (
         ====================================================================== */}
         {activeTab === "reading" && (
           <div className="space-y-6">
-            <div className="border-b border-stone-200 pb-4 mb-4">
+            <div className="border-b border-[#E5E5E5] pb-4 mb-4">
               <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                 Academic &amp; Industry Literature
               </span>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                 Seminal Guides &amp; Production Engineering References
               </h2>
-              <p className="text-xs sm:text-sm text-stone-600 mt-1">
+              <p className="text-xs sm:text-sm text-[#555555] mt-1">
                 The authoritative foundations of traffic control, capacity engineering, and cascading failure defense.
               </p>
             </div>
@@ -1932,19 +1932,19 @@ return (
                   href={paper.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-5 rounded-2xl border border-stone-200 bg-white hover:border-orange-300 hover:shadow-xs transition group flex flex-col justify-between"
+                  className="p-5 rounded-2xl border border-[#E5E5E5] bg-white hover:border-orange-300 hover:shadow-xs transition group flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-center justify-between text-[10px] font-mono text-stone-500 mb-2">
+                    <div className="flex items-center justify-between text-[10px] font-mono text-[#6B6B6B] mb-2">
                       <span className="font-bold text-orange-600">Resource {paper.id}</span>
                       <span>{paper.source}</span>
                     </div>
-                    <h4 className="font-bold text-sm text-stone-900 group-hover:text-orange-600 transition">
+                    <h4 className="font-bold text-sm text-[#111111] group-hover:text-orange-600 transition">
                       {paper.title}
                     </h4>
-                    <p className="text-xs text-stone-600 mt-2 leading-relaxed">{paper.focus}</p>
+                    <p className="text-xs text-[#555555] mt-2 leading-relaxed">{paper.focus}</p>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs font-bold text-orange-600">
+                  <div className="mt-4 pt-3 border-t border-[#E5E5E5] flex items-center justify-between text-xs font-bold text-orange-600">
                     <span>Read Guide / Architecture Spec</span>
                     <ExternalLink size={13} />
                   </div>
@@ -1958,10 +1958,10 @@ return (
                 <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 block">
                   What You Mastered in Module 14
                 </span>
-                <span className="text-sm font-bold text-stone-900 block mt-0.5">
+                <span className="text-sm font-bold text-[#111111] block mt-0.5">
                   Load Balancing, Rate Limiting, Backpressure &amp; Traffic Management
                 </span>
-                <span className="text-xs text-stone-600 block mt-0.5">
+                <span className="text-xs text-[#555555] block mt-0.5">
                   You now know how to architect production traffic control using L4/L7 load balancers, token-bucket rate limiters, Little&apos;s Law concurrency bounds ($L = \lambda W$), bounded backpressure queues, circuit breakers, and load shedding.
                 </span>
               </div>
@@ -1984,7 +1984,7 @@ return (
                 <button
                   type="button"
                   onClick={() => navigate("/learning/system-design/scalability")}
-                  className="flex items-center gap-1.5 rounded-xl bg-[#f97316] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#ea580c] transition cursor-pointer"
+                  className="flex items-center gap-1.5 rounded-xl bg-[#FF6B2C] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#C2410C] transition cursor-pointer"
                 >
                   <span>Start Module 15 (Scalability &amp; Performance)</span>
                   <ArrowRight size={14} />

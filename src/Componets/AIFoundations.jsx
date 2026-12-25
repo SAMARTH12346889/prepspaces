@@ -40,6 +40,7 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import { AI_CURRICULUM_SECTIONS } from "./aiCurriculumData";
+import { renderInlineText, isScrapedArtifactLine } from "../utils/renderInlineFormatting";
 import {
   AITaxonomyDiagram,
   IntelligentAgentDiagram,
@@ -901,28 +902,22 @@ if __name__ == "__main__":
   };
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] antialiased selection:bg-[#f97316] selection:text-white pb-24">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white pb-24">
       {/* Top Module Navigation Bar */}
       <ModuleNav track="ai" currentModuleId="foundations" />
 
       {/* Hero Header Banner */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        <div className="rounded-2xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs mb-8">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e7e3da] pb-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+        <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs mb-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-5">
             <div>
-              <div className="flex items-center gap-2 mb-2">
-                <span className="rounded-full bg-orange-100 px-3 py-1 text-xs font-mono font-bold text-orange-700 flex items-center gap-1.5">
-                  <Brain size={14} />
-                  AI ENGINEERING &amp; GENERATIVE AI &bull; MODULE 01
-                </span>
-                <span className="rounded-full bg-stone-100 px-2.5 py-1 text-xs font-mono text-stone-600">
-                  University-Level Curriculum
-                </span>
-              </div>
-              <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-stone-900 tracking-tight break-words">
+              <p className="text-[13px] font-semibold text-[#555555] mb-2">
+                AI Engineering · Module 01 · Beginner to Intermediate
+              </p>
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#111111] tracking-tight break-words">
                 AI Engineering Foundations &amp; Python for AI
               </h1>
-              <p className="mt-2 text-stone-600 text-sm sm:text-base max-w-3xl leading-relaxed">
+              <p className="mt-2 text-[#555555] text-base max-w-3xl leading-relaxed">
                 Build the foundations of an AI Engineer. Progress from the principles of Artificial Intelligence and intelligent agent architectures to professional Python programming, NumPy numerical computing, Pandas data engineering, and an end-to-end student performance intelligence system.
               </p>
             </div>
@@ -930,18 +925,10 @@ if __name__ == "__main__":
             <div className="flex items-center gap-3">
               <button
                 type="button"
-                onClick={() => navigate("/learning")}
-                className="px-3.5 py-2 rounded-xl border border-stone-200 bg-white text-stone-700 text-xs font-bold hover:bg-stone-50 transition cursor-pointer flex items-center gap-1.5"
-              >
-                <ArrowLeft size={14} />
-                All Courses
-              </button>
-              <button
-                type="button"
                 onClick={() => setActiveTab("capstone")}
-                className="px-3.5 py-2 rounded-xl bg-orange-600 text-white text-xs font-bold hover:bg-orange-700 transition cursor-pointer flex items-center gap-1.5 shadow-xs"
+                className="px-4 py-2 rounded-xl border border-[#D4D4D8] bg-white text-[#111111] text-[14px] font-semibold hover:border-[#C2410C] transition cursor-pointer flex items-center gap-1.5"
               >
-                View Capstone Project
+                <span>View capstone</span>
                 <ArrowRight size={14} />
               </button>
             </div>
@@ -949,121 +936,54 @@ if __name__ == "__main__":
 
           {/* Module Meta Cards */}
           <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="rounded-xl bg-[#faf8f4] p-3 border border-[#e7e3da]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">Guided Duration</span>
-              <span className="text-xs sm:text-sm font-bold text-stone-900">30–36 Hours</span>
-              <span className="text-[10px] text-stone-500 block">12–15 practical lab hours</span>
+            <div className="rounded-xl bg-[#FAFAFA] p-3.5 border border-[#E5E5E5]">
+              <span className="text-[13px] text-[#555555] font-medium block">Duration</span>
+              <span className="text-[14px] font-bold text-[#111111]">30–36 hours</span>
             </div>
-            <div className="rounded-xl bg-[#faf8f4] p-3 border border-[#e7e3da]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">Difficulty Level</span>
-              <span className="text-xs sm:text-sm font-bold text-stone-900">Beginner &rarr; Intermediate</span>
-              <span className="text-[10px] text-stone-500 block">University standard</span>
+            <div className="rounded-xl bg-[#FAFAFA] p-3.5 border border-[#E5E5E5]">
+              <span className="text-[13px] text-[#555555] font-medium block">Level</span>
+              <span className="text-[14px] font-bold text-[#111111]">Beginner–Intermediate</span>
             </div>
-            <div className="rounded-xl bg-[#faf8f4] p-3 border border-[#e7e3da]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">Primary Toolchain</span>
-              <span className="text-xs sm:text-sm font-bold text-stone-900">Python 3.11+, NumPy, Pandas</span>
-              <span className="text-[10px] text-stone-500 block">Jupyter, VS Code, Colab</span>
+            <div className="rounded-xl bg-[#FAFAFA] p-3.5 border border-[#E5E5E5]">
+              <span className="text-[13px] text-[#555555] font-medium block">Toolchain</span>
+              <span className="text-[14px] font-bold text-[#111111]">Python, NumPy, Pandas</span>
             </div>
-            <div className="rounded-xl bg-[#faf8f4] p-3 border border-[#e7e3da]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">Pedagogical Style</span>
-              <span className="text-xs sm:text-sm font-bold text-stone-900">Theory + 7 Labs + Capstone</span>
-              <span className="text-[10px] text-stone-500 block">30 Curriculum Sections</span>
+            <div className="rounded-xl bg-[#FAFAFA] p-3.5 border border-[#E5E5E5]">
+              <span className="text-[13px] text-[#555555] font-medium block">Format</span>
+              <span className="text-[14px] font-bold text-[#111111]">Theory, 7 labs, capstone</span>
             </div>
           </div>
         </div>
 
-        {/* View Mode Navigation Tabs */}
-        <div className="flex overflow-x-auto gap-2 border-b border-[#e7e3da] pb-3 mb-8 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden touch-pan-x min-w-0">
-          <button
-            type="button"
-            onClick={() => setActiveTab("curriculum")}
-            className={`shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 ${
-              activeTab === "curriculum"
-                ? "bg-[#f97316] text-white shadow-xs font-bold"
-                : "bg-white text-stone-600 border border-[#e7e3da] hover:bg-stone-50 hover:text-stone-900"
-            }`}
-          >
-            <BookOpen size={16} className={activeTab === "curriculum" ? "text-white" : "text-stone-400"} />
-            Curriculum &amp; Theory (Sections 01–30)
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab("interactive-tools")}
-            className={`shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 ${
-              activeTab === "interactive-tools"
-                ? "bg-[#f97316] text-white shadow-xs font-bold"
-                : "bg-white text-stone-600 border border-[#e7e3da] hover:bg-stone-50 hover:text-stone-900"
-            }`}
-          >
-            <Sliders size={16} className={activeTab === "interactive-tools" ? "text-white" : "text-stone-400"} />
-            Interactive Simulators (5 Tools)
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab("labs")}
-            className={`shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 ${
-              activeTab === "labs"
-                ? "bg-[#f97316] text-white shadow-xs font-bold"
-                : "bg-white text-stone-600 border border-[#e7e3da] hover:bg-stone-50 hover:text-stone-900"
-            }`}
-          >
-            <Terminal size={16} className={activeTab === "labs" ? "text-white" : "text-stone-400"} />
-            Practical Labs (01–07)
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab("capstone")}
-            className={`shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 ${
-              activeTab === "capstone"
-                ? "bg-[#f97316] text-white shadow-xs font-bold"
-                : "bg-white text-stone-600 border border-[#e7e3da] hover:bg-stone-50 hover:text-stone-900"
-            }`}
-          >
-            <ShieldCheck size={16} className={activeTab === "capstone" ? "text-white" : "text-stone-400"} />
-            Capstone Project ({completedCount}/9)
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab("qa")}
-            className={`shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 ${
-              activeTab === "qa"
-                ? "bg-[#f97316] text-white shadow-xs font-bold"
-                : "bg-white text-stone-600 border border-[#e7e3da] hover:bg-stone-50 hover:text-stone-900"
-            }`}
-          >
-            <Sparkles size={16} className={activeTab === "qa" ? "text-white" : "text-stone-400"} />
-            Senior AI Interview Scenarios
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab("quiz")}
-            className={`shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 ${
-              activeTab === "quiz"
-                ? "bg-[#f97316] text-white shadow-xs font-bold"
-                : "bg-white text-stone-600 border border-[#e7e3da] hover:bg-stone-50 hover:text-stone-900"
-            }`}
-          >
-            <Award size={16} className={activeTab === "quiz" ? "text-white" : "text-stone-400"} />
-            Knowledge Assessment (15 MCQs)
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab("resources")}
-            className={`shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 ${
-              activeTab === "resources"
-                ? "bg-[#f97316] text-white shadow-xs font-bold"
-                : "bg-white text-stone-600 border border-[#e7e3da] hover:bg-stone-50 hover:text-stone-900"
-            }`}
-          >
-            <ExternalLink size={16} className={activeTab === "resources" ? "text-white" : "text-stone-400"} />
-            University References
-          </button>
+        {/* View Mode Navigation Tabs (wraps cleanly, orange underline active state) */}
+        <div className="flex flex-wrap gap-1 border-b border-[#E5E5E5] mb-8">
+          {[
+            { id: "curriculum", label: "Curriculum (01–30)", icon: BookOpen },
+            { id: "interactive-tools", label: "Simulators (5)", icon: Sliders },
+            { id: "labs", label: "Labs (01–07)", icon: Terminal },
+            { id: "capstone", label: `Capstone (${completedCount}/9)`, icon: ShieldCheck },
+            { id: "qa", label: "Interview Q&A", icon: Sparkles },
+            { id: "quiz", label: "Quiz (15)", icon: Award },
+            { id: "resources", label: "References", icon: ExternalLink },
+          ].map((tab) => {
+            const Icon = tab.icon;
+            const isActive = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                className={`px-3.5 py-2.5 text-[14px] font-semibold transition-colors cursor-pointer flex items-center gap-2 border-b-2 -mb-px ${
+                  isActive
+                    ? "border-[#C2410C] text-[#111111] font-bold"
+                    : "border-transparent text-[#555555] hover:text-[#111111] hover:border-[#D4D4D8]"
+                }`}
+              >
+                <Icon size={15} className={isActive ? "text-[#C2410C]" : "text-[#555555]"} aria-hidden="true" />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
         </div>
 
         {/* ========================================================================= */}
@@ -1072,13 +992,13 @@ if __name__ == "__main__":
         {activeTab === "curriculum" && (
           <div className="space-y-6">
             {/* Part Filter Bar */}
-            <div className="rounded-2xl border border-[#e7e3da] bg-white p-4 shadow-xs">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-4 shadow-xs">
               <div className="flex items-center justify-between flex-wrap gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-stone-500 uppercase tracking-wider flex items-center gap-1.5">
+                <span className="text-xs font-mono font-bold text-[#6B6B6B] uppercase tracking-wider flex items-center gap-1.5">
                   <ListOrdered size={14} className="text-orange-600" />
                   Filter by Learning Part:
                 </span>
-                <span className="text-xs text-stone-500 font-medium">
+                <span className="text-xs text-[#6B6B6B] font-medium">
                   Showing <strong>{filteredSections.length}</strong> of <strong>30</strong> Curriculum Sections
                 </span>
               </div>
@@ -1096,10 +1016,10 @@ if __name__ == "__main__":
                     key={filter.id}
                     type="button"
                     onClick={() => setSelectedPartFilter(filter.id)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-lg text-[13px] font-semibold transition cursor-pointer ${
                       selectedPartFilter === filter.id
-                        ? "bg-orange-600 text-white shadow-2xs"
-                        : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                        ? "bg-[#111111] text-white"
+                        : "bg-[#F4F4F5] text-[#111111] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     {filter.label}
@@ -1111,8 +1031,8 @@ if __name__ == "__main__":
             {/* Main Section Explorer Layout: Section Grid Selector + Full In-Depth Content Viewer */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               {/* Left Column: Quick Section List / Index */}
-              <div className="lg:col-span-4 rounded-2xl border border-[#e7e3da] bg-white p-4 shadow-xs max-h-72 sm:max-h-96 lg:max-h-[800px] overflow-y-auto">
-                <div className="text-xs font-mono font-bold text-stone-400 uppercase tracking-wider mb-3 px-1">
+              <div className="lg:col-span-4 rounded-2xl border border-[#E5E5E5] bg-white p-4 shadow-xs max-h-72 sm:max-h-96 lg:max-h-[800px] overflow-y-auto">
+                <div className="text-xs font-mono font-bold text-neutral-400 uppercase tracking-wider mb-3 px-1">
                   Table of Contents
                 </div>
                 <div className="space-y-1.5">
@@ -1127,21 +1047,21 @@ if __name__ == "__main__":
                         className={`w-full text-left p-2.5 rounded-xl transition cursor-pointer flex items-start gap-2.5 ${
                           isSelected
                             ? "bg-orange-50 border border-orange-200 text-orange-950 shadow-2xs font-bold"
-                            : "bg-transparent hover:bg-stone-50 border border-transparent text-stone-700"
+                            : "bg-transparent hover:bg-[#FAFAFA] border border-transparent text-[#555555]"
                         }`}
                       >
                         <span
                           className={`shrink-0 px-2 py-0.5 rounded text-[11px] font-mono font-bold ${
                             isSelected
                               ? "bg-orange-600 text-white"
-                              : "bg-stone-100 text-stone-600"
+                              : "bg-[#F4F4F5] text-[#555555]"
                           }`}
                         >
                           §{String(sec.sectionNum).padStart(2, "0")}
                         </span>
                         <div className="min-w-0 flex-1">
                           <div className="text-xs leading-snug line-clamp-1">{sec.title}</div>
-                          <div className="text-[10px] text-stone-400 font-normal mt-0.5 flex items-center gap-1.5">
+                          <div className="text-[10px] text-neutral-400 font-normal mt-0.5 flex items-center gap-1.5">
                             <Clock size={10} />
                             {sec.duration}
                           </div>
@@ -1153,11 +1073,11 @@ if __name__ == "__main__":
               </div>
 
               {/* Right Column: Full In-Depth Section Content Viewer */}
-              <div className="lg:col-span-8 rounded-2xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="lg:col-span-8 rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
                 {/* Section Header */}
-                <div className="border-b border-[#e7e3da] pb-6 mb-6">
+                <div className="border-b border-[#E5E5E5] pb-6 mb-6">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-mono font-bold text-stone-700">
+                    <span className="rounded-full bg-[#F4F4F5] px-2.5 py-0.5 text-xs font-mono font-bold text-[#555555]">
                       {activeSection.partName}
                     </span>
                     <span className="text-xs text-orange-700 font-mono font-bold flex items-center gap-1 bg-orange-50 px-2.5 py-0.5 rounded-full border border-orange-200">
@@ -1166,7 +1086,7 @@ if __name__ == "__main__":
                     </span>
                   </div>
 
-                  <h2 className="text-xl sm:text-2xl font-black text-stone-900 tracking-tight">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                     Section {String(activeSection.sectionNum).padStart(2, "0")} — {activeSection.title}
                   </h2>
                 </div>
@@ -1206,10 +1126,10 @@ if __name__ == "__main__":
                       className={`rounded-xl p-5 border ${
                         sub.isExercise
                           ? "bg-amber-50/70 border-amber-200 text-amber-950"
-                          : "bg-[#faf8f4] border-[#e7e3da]"
+                          : "bg-[#FAFAFA] border-[#E5E5E5]"
                       }`}
                     >
-                      <h3 className="text-sm sm:text-base font-bold text-stone-900 mb-3 flex items-center gap-2">
+                      <h3 className="text-sm sm:text-base font-bold text-[#111111] mb-3 flex items-center gap-2">
                         {sub.isExercise ? (
                           <span className="p-1 rounded bg-amber-200 text-amber-900">
                             <Terminal size={14} />
@@ -1221,30 +1141,34 @@ if __name__ == "__main__":
                       </h3>
 
                       {/* Paragraphs */}
-                      {sub.paragraphs.length > 0 && (
-                        <div className="space-y-2 text-xs sm:text-sm text-stone-700 leading-relaxed mb-3">
-                          {sub.paragraphs.map((p, pIdx) => (
-                            <p key={pIdx}>{p}</p>
-                          ))}
+                      {sub.paragraphs.filter((p) => !isScrapedArtifactLine(p)).length > 0 && (
+                        <div className="space-y-2 text-[15px] text-[#555555] leading-relaxed mb-3">
+                          {sub.paragraphs
+                            .filter((p) => !isScrapedArtifactLine(p))
+                            .map((p, pIdx) => (
+                              <p key={pIdx}>{renderInlineText(p)}</p>
+                            ))}
                         </div>
                       )}
 
                       {/* Bullets */}
-                      {sub.bullets.length > 0 && (
-                        <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm text-stone-700 mb-3">
-                          {sub.bullets.map((b, bIdx) => (
-                            <li key={bIdx}>{b}</li>
-                          ))}
+                      {sub.bullets.filter((b) => !isScrapedArtifactLine(b)).length > 0 && (
+                        <ul className="list-disc pl-5 space-y-1 text-[15px] text-[#555555] mb-3">
+                          {sub.bullets
+                            .filter((b) => !isScrapedArtifactLine(b))
+                            .map((b, bIdx) => (
+                              <li key={bIdx}>{renderInlineText(b)}</li>
+                            ))}
                         </ul>
                       )}
 
                       {/* Code Blocks */}
                       {sub.codeBlocks.length > 0 && (
-                        <div className="mt-3 relative rounded-xl border border-stone-800 bg-stone-950 p-4 text-emerald-400 font-mono text-xs overflow-x-auto">
+                        <div className="mt-3 relative rounded-xl border border-[#111111] bg-[#111111] p-4 text-emerald-400 font-mono text-xs overflow-x-auto">
                           <button
                             type="button"
                             onClick={() => handleCopyCode(sub.codeBlocks.join("\n"), `${activeSection.id}-${sIdx}`)}
-                            className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded bg-stone-800 hover:bg-stone-700 text-stone-300 text-[10px] font-mono flex items-center gap-1 cursor-pointer transition"
+                            className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded bg-[#262626] hover:bg-[#3F3F46] text-neutral-300 text-[10px] font-mono flex items-center gap-1 cursor-pointer transition"
                           >
                             {copiedCodeIdx === `${activeSection.id}-${sIdx}` ? (
                               <>
@@ -1258,7 +1182,7 @@ if __name__ == "__main__":
                               </>
                             )}
                           </button>
-                          <div className="text-stone-500 mb-2 select-none"># Python 3 Implementation</div>
+                          <div className="text-[#6B6B6B] mb-2 select-none"># Python 3 Implementation</div>
                           {sub.codeBlocks.map((line, cIdx) => (
                             <div key={cIdx} className="leading-relaxed">
                               {line}
@@ -1271,22 +1195,22 @@ if __name__ == "__main__":
                 </div>
 
                 {/* Section Navigation Buttons */}
-                <div className="mt-8 pt-6 border-t border-[#e7e3da] flex items-center justify-between gap-4">
+                <div className="mt-8 pt-6 border-t border-[#E5E5E5] flex items-center justify-between gap-4">
                   <button
                     type="button"
                     onClick={handlePrevSection}
                     disabled={selectedSectionIdx === 0}
                     className={`px-4 py-2 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 cursor-pointer ${
                       selectedSectionIdx === 0
-                        ? "opacity-40 cursor-not-allowed border-stone-200 bg-stone-50 text-stone-400"
-                        : "border-stone-200 bg-white text-stone-700 hover:bg-stone-50"
+                        ? "opacity-40 cursor-not-allowed border-[#E5E5E5] bg-[#FAFAFA] text-neutral-400"
+                        : "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
                     }`}
                   >
                     <ArrowLeft size={14} />
                     Previous: Section {selectedSectionIdx > 0 ? String(selectedSectionIdx).padStart(2, "0") : "--"}
                   </button>
 
-                  <span className="text-xs font-mono text-stone-400 font-medium">
+                  <span className="text-xs font-mono text-neutral-400 font-medium">
                     Section {selectedSectionIdx + 1} of {AI_CURRICULUM_SECTIONS.length}
                   </span>
 
@@ -1296,7 +1220,7 @@ if __name__ == "__main__":
                     disabled={selectedSectionIdx >= AI_CURRICULUM_SECTIONS.length - 1}
                     className={`px-4 py-2 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 cursor-pointer ${
                       selectedSectionIdx >= AI_CURRICULUM_SECTIONS.length - 1
-                        ? "opacity-40 cursor-not-allowed border-stone-200 bg-stone-50 text-stone-400"
+                        ? "opacity-40 cursor-not-allowed border-[#E5E5E5] bg-[#FAFAFA] text-neutral-400"
                         : "bg-orange-600 text-white hover:bg-orange-700 border-orange-600 shadow-2xs"
                     }`}
                   >
@@ -1314,12 +1238,12 @@ if __name__ == "__main__":
         {/* ========================================================================= */}
         {activeTab === "interactive-tools" && (
           <div className="space-y-8">
-            <div className="rounded-2xl border border-[#e7e3da] bg-white p-6 shadow-xs">
-              <h2 className="text-lg font-black text-stone-900 mb-1 flex items-center gap-2">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+              <h2 className="text-lg font-black text-[#111111] mb-1 flex items-center gap-2">
                 <Sliders size={18} className="text-orange-600" />
                 Hands-On Architectural Simulators &amp; Visualizers
               </h2>
-              <p className="text-xs sm:text-sm text-stone-600">
+              <p className="text-xs sm:text-sm text-[#555555]">
                 Explore the five core interactive computational models built specifically for this module. Test vectorization latency, normalization bounds, agent perception-action loops, taxonomy overlap, and the 11-stage AI engineering pipeline.
               </p>
             </div>
@@ -1338,7 +1262,7 @@ if __name__ == "__main__":
         {activeTab === "labs" && (
           <div className="space-y-6">
             {/* Lab Selector Tabs */}
-            <div className="flex overflow-x-auto no-scrollbar gap-2 border-b border-[#e7e3da] pb-3">
+            <div className="flex flex-wrap gap-2 border-b border-[#E5E5E5] pb-3">
               {practicalLabs.map((lab) => (
                 <button
                   key={lab.id}
@@ -1347,7 +1271,7 @@ if __name__ == "__main__":
                   className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
                     activeLabId === lab.id
                       ? "bg-orange-600 text-white shadow-2xs"
-                      : "bg-white text-stone-600 border border-[#e7e3da] hover:bg-stone-50"
+                      : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                   }`}
                 >
                   <Terminal size={14} />
@@ -1357,24 +1281,24 @@ if __name__ == "__main__":
             </div>
 
             {/* Current Lab Workspace Card */}
-            <div className="rounded-2xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e7e3da] pb-4 mb-6">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div>
                   <span className="text-xs font-mono font-bold text-orange-600 uppercase tracking-wider block mb-1">
                     Hands-On Practical Lab #{currentLab.number}
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-black text-stone-900 tracking-tight">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                     {currentLab.title}
                   </h2>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="text-xs font-mono text-stone-500 bg-stone-100 px-3 py-1 rounded-full">
+                  <span className="text-xs font-mono text-[#6B6B6B] bg-[#F4F4F5] px-3 py-1 rounded-full">
                     Duration: {currentLab.duration}
                   </span>
                   <button
                     type="button"
                     onClick={handleCopyLabCode}
-                    className="px-3.5 py-1.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-stone-700 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition shadow-2xs"
+                    className="px-3.5 py-1.5 rounded-xl border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] text-[#555555] text-xs font-bold flex items-center gap-1.5 cursor-pointer transition shadow-2xs"
                   >
                     {copiedLabCode ? (
                       <>
@@ -1399,12 +1323,12 @@ if __name__ == "__main__":
 
               {/* Lab Steps */}
               <div className="mb-6">
-                <h3 className="text-xs font-mono font-bold text-stone-400 uppercase tracking-wider mb-3">
+                <h3 className="text-xs font-mono font-bold text-neutral-400 uppercase tracking-wider mb-3">
                   Execution Checklist:
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {currentLab.steps.map((step, idx) => (
-                    <div key={idx} className="p-3 rounded-xl bg-[#faf8f4] border border-[#e7e3da] flex items-start gap-2.5 text-xs text-stone-700">
+                    <div key={idx} className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-start gap-2.5 text-xs text-[#555555]">
                       <span className="shrink-0 w-5 h-5 rounded-full bg-orange-100 text-orange-700 font-mono font-bold text-[11px] flex items-center justify-center">
                         {idx + 1}
                       </span>
@@ -1417,22 +1341,22 @@ if __name__ == "__main__":
               {/* Runnable Lab Python Code */}
               <div className="mb-6">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-mono font-bold text-stone-500 flex items-center gap-1.5">
+                  <span className="text-xs font-mono font-bold text-[#6B6B6B] flex items-center gap-1.5">
                     <FileCode size={14} className="text-emerald-600" />
                     Complete Executable Lab Implementation:
                   </span>
                 </div>
-                <div className="rounded-xl border border-stone-800 bg-stone-950 p-4 text-emerald-400 font-mono text-xs overflow-x-auto max-h-[380px] leading-relaxed">
+                <div className="rounded-xl border border-[#111111] bg-[#111111] p-4 text-emerald-400 font-mono text-xs overflow-x-auto max-h-[380px] leading-relaxed">
                   <pre>{currentLab.code}</pre>
                 </div>
               </div>
 
               {/* Expected Output */}
               <div>
-                <span className="text-xs font-mono font-bold text-stone-500 block mb-2">
+                <span className="text-xs font-mono font-bold text-[#6B6B6B] block mb-2">
                   Expected Console Output:
                 </span>
-                <div className="rounded-xl border border-stone-200 bg-stone-100 p-3.5 text-stone-800 font-mono text-xs overflow-x-auto">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-3.5 text-[#111111] font-mono text-xs overflow-x-auto">
                   <pre>{currentLab.expectedOutput}</pre>
                 </div>
               </div>
@@ -1446,16 +1370,16 @@ if __name__ == "__main__":
         {activeTab === "capstone" && (
           <div className="space-y-8">
             {/* Capstone Header */}
-            <div className="rounded-2xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e7e3da] pb-6 mb-6">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-6 mb-6">
                 <div>
                   <span className="text-xs font-mono font-bold text-orange-600 uppercase tracking-wider block mb-1">
                     Section 32 &bull; Portfolio-Ready Engineering Mini-Project
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-black text-stone-900 tracking-tight">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                     Student Performance Intelligence &amp; Risk Analysis System
                   </h2>
-                  <p className="mt-2 text-stone-600 text-xs sm:text-sm max-w-2xl leading-relaxed">
+                  <p className="mt-2 text-[#555555] text-xs sm:text-sm max-w-2xl leading-relaxed">
                     Integrate all core Python, NumPy, and Pandas engineering concepts into an end-to-end data processing and risk evaluation pipeline with structured JSON outputs.
                   </p>
                 </div>
@@ -1486,7 +1410,7 @@ if __name__ == "__main__":
 
               {/* Project Requirements Checklist */}
               <div className="mb-8">
-                <h3 className="text-xs font-mono font-bold text-stone-400 uppercase tracking-wider mb-4">
+                <h3 className="text-xs font-mono font-bold text-neutral-400 uppercase tracking-wider mb-4">
                   9 Project Implementation Milestones (Click to Track):
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -1508,11 +1432,11 @@ if __name__ == "__main__":
                       className={`p-3 rounded-xl border text-left transition cursor-pointer flex items-start gap-2.5 ${
                         projectChecklist[step.key]
                           ? "bg-emerald-50 border-emerald-300 text-emerald-950"
-                          : "bg-[#faf8f4] border-[#e7e3da] text-stone-700 hover:bg-stone-50"
+                          : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                       }`}
                     >
                       <span className={`mt-0.5 shrink-0 w-4 h-4 rounded-full flex items-center justify-center ${
-                        projectChecklist[step.key] ? "bg-emerald-600 text-white" : "border border-stone-300 bg-white"
+                        projectChecklist[step.key] ? "bg-emerald-600 text-white" : "border border-[#D4D4D8] bg-white"
                       }`}>
                         {projectChecklist[step.key] && <Check size={10} />}
                       </span>
@@ -1525,12 +1449,12 @@ if __name__ == "__main__":
               {/* Complete Copyable Capstone Code */}
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-mono font-bold text-stone-500 flex items-center gap-1.5">
+                  <span className="text-xs font-mono font-bold text-[#6B6B6B] flex items-center gap-1.5">
                     <FileCode size={14} className="text-emerald-600" />
                     Complete 250-Line Runnable Mini-Capstone Code:
                   </span>
                 </div>
-                <div className="rounded-xl border border-stone-800 bg-stone-950 p-4 text-emerald-400 font-mono text-xs overflow-x-auto max-h-[480px] leading-relaxed">
+                <div className="rounded-xl border border-[#111111] bg-[#111111] p-4 text-emerald-400 font-mono text-xs overflow-x-auto max-h-[480px] leading-relaxed">
                   <pre>{fullProjectScript}</pre>
                 </div>
               </div>
@@ -1543,12 +1467,12 @@ if __name__ == "__main__":
         {/* ========================================================================= */}
         {activeTab === "qa" && (
           <div className="space-y-4">
-            <div className="rounded-2xl border border-[#e7e3da] bg-white p-6 shadow-xs mb-6">
-              <h2 className="text-lg font-black text-stone-900 mb-1 flex items-center gap-2">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs mb-6">
+              <h2 className="text-lg font-black text-[#111111] mb-1 flex items-center gap-2">
                 <Sparkles size={18} className="text-orange-600" />
                 Senior AI Engineering Technical Scenarios
               </h2>
-              <p className="text-xs sm:text-sm text-stone-600">
+              <p className="text-xs sm:text-sm text-[#555555]">
                 In-depth engineering trade-off evaluations drawn from senior technical interviews at Google, Meta, OpenAI, and leading AI startups.
               </p>
             </div>
@@ -1556,31 +1480,31 @@ if __name__ == "__main__":
             {qaScenarios.map((scenario) => {
               const isOpen = expandedQA[scenario.id];
               return (
-                <div key={scenario.id} className="rounded-2xl border border-[#e7e3da] bg-white shadow-xs overflow-hidden">
+                <div key={scenario.id} className="rounded-2xl border border-[#E5E5E5] bg-white shadow-xs overflow-hidden">
                   <button
                     type="button"
                     onClick={() => toggleQA(scenario.id)}
-                    className="w-full text-left p-5 sm:p-6 flex items-start justify-between gap-4 cursor-pointer hover:bg-stone-50/50 transition"
+                    className="w-full text-left p-5 sm:p-6 flex items-start justify-between gap-4 cursor-pointer hover:bg-[#FAFAFA]/50 transition"
                   >
                     <div>
                       <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block mb-1">
                         Production Scenario
                       </span>
-                      <h3 className="text-sm sm:text-base font-bold text-stone-900">
+                      <h3 className="text-sm sm:text-base font-bold text-[#111111]">
                         {scenario.title}
                       </h3>
-                      <p className="text-xs text-stone-500 mt-1 italic">
+                      <p className="text-xs text-[#6B6B6B] mt-1 italic">
                         Context: {scenario.context}
                       </p>
                     </div>
-                    <span className="p-1 rounded-lg bg-stone-100 text-stone-500 shrink-0 mt-1">
+                    <span className="p-1 rounded-lg bg-[#F4F4F5] text-[#6B6B6B] shrink-0 mt-1">
                       {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                     </span>
                   </button>
 
                   <AccordionPanel isOpen={Boolean(isOpen)}>
-                    <div className="p-5 sm:p-6 bg-[#faf8f4] border-t border-[#e7e3da] text-xs sm:text-sm text-stone-700 leading-relaxed">
-                      <strong className="text-stone-900 block font-mono text-xs uppercase mb-2">
+                    <div className="p-5 sm:p-6 bg-[#FAFAFA] border-t border-[#E5E5E5] text-xs sm:text-sm text-[#555555] leading-relaxed">
+                      <strong className="text-[#111111] block font-mono text-xs uppercase mb-2">
                         Senior Architectural Explanation &amp; Industry Standards:
                       </strong>
                       <p>{scenario.answer}</p>
@@ -1597,16 +1521,16 @@ if __name__ == "__main__":
         {/* ========================================================================= */}
         {activeTab === "quiz" && (
           <div className="space-y-6">
-            <div className="rounded-2xl border border-[#e7e3da] bg-white p-6 shadow-xs">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <span className="text-xs font-mono font-bold text-orange-600 uppercase tracking-wider block mb-1">
                     Section 33 &bull; Academic Knowledge Assessment
                   </span>
-                  <h2 className="text-xl font-black text-stone-900">
+                  <h2 className="text-xl font-black text-[#111111]">
                     Comprehensive Module 01 Knowledge Evaluation
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                  <p className="text-xs sm:text-sm text-[#555555] mt-1">
                     15 rigorous multiple choice questions covering AI foundations, Python runtime internals, NumPy SIMD, and Pandas data engineering.
                   </p>
                 </div>
@@ -1621,7 +1545,7 @@ if __name__ == "__main__":
                     <button
                       type="button"
                       onClick={resetQuiz}
-                      className="px-3.5 py-2 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-stone-700 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                      className="px-3.5 py-2 rounded-xl border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] text-[#555555] text-xs font-bold flex items-center gap-1.5 cursor-pointer"
                     >
                       <RotateCcw size={14} />
                       Retake Quiz
@@ -1634,7 +1558,7 @@ if __name__ == "__main__":
                     disabled={Object.keys(selectedAnswers).length === 0}
                     className={`px-5 py-2.5 rounded-xl font-bold text-xs transition cursor-pointer ${
                       Object.keys(selectedAnswers).length === 0
-                        ? "bg-stone-200 text-stone-400 cursor-not-allowed"
+                        ? "bg-[#E5E5E5] text-neutral-400 cursor-not-allowed"
                         : "bg-orange-600 text-white hover:bg-orange-700 shadow-2xs"
                     }`}
                   >
@@ -1650,12 +1574,12 @@ if __name__ == "__main__":
                 const userAns = selectedAnswers[q.id];
                 const isCorrect = userAns === q.correct;
                 return (
-                  <div key={q.id} className="rounded-2xl border border-[#e7e3da] bg-white p-5 sm:p-6 shadow-xs">
+                  <div key={q.id} className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
                     <div className="flex items-start gap-3 mb-4">
-                      <span className="shrink-0 w-6 h-6 rounded-full bg-stone-100 text-stone-700 font-mono font-bold text-xs flex items-center justify-center">
+                      <span className="shrink-0 w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-mono font-bold text-xs flex items-center justify-center">
                         {idx + 1}
                       </span>
-                      <h3 className="text-xs sm:text-sm font-bold text-stone-900 leading-relaxed">
+                      <h3 className="text-xs sm:text-sm font-bold text-[#111111] leading-relaxed">
                         {q.question}
                       </h3>
                     </div>
@@ -1663,14 +1587,14 @@ if __name__ == "__main__":
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pl-9">
                       {q.options.map((opt, oIdx) => {
                         const isSelected = userAns === oIdx;
-                        let btnStyle = "border-stone-200 bg-[#faf8f4] text-stone-700 hover:bg-stone-100";
+                        let btnStyle = "border-[#E5E5E5] bg-[#FAFAFA] text-[#555555] hover:bg-[#F4F4F5]";
                         if (quizSubmitted) {
                           if (oIdx === q.correct) {
                             btnStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
                           } else if (isSelected && !isCorrect) {
                             btnStyle = "border-rose-400 bg-rose-50 text-rose-950";
                           } else {
-                            btnStyle = "border-stone-200 bg-white opacity-50";
+                            btnStyle = "border-[#E5E5E5] bg-white opacity-50";
                           }
                         } else if (isSelected) {
                           btnStyle = "border-orange-500 bg-orange-50 text-orange-950 font-bold";
@@ -1683,7 +1607,7 @@ if __name__ == "__main__":
                             onClick={() => handleSelectAnswer(q.id, oIdx)}
                             className={`p-3 rounded-xl border text-left text-xs leading-relaxed transition cursor-pointer flex items-start gap-2 ${btnStyle}`}
                           >
-                            <span className="font-mono font-bold text-[11px] text-stone-400 mt-0.5">
+                            <span className="font-mono font-bold text-[11px] text-neutral-400 mt-0.5">
                               {String.fromCharCode(65 + oIdx)}.
                             </span>
                             <span>{opt}</span>
@@ -1714,12 +1638,12 @@ if __name__ == "__main__":
         {/* ========================================================================= */}
         {activeTab === "resources" && (
           <div className="space-y-4">
-            <div className="rounded-2xl border border-[#e7e3da] bg-white p-6 shadow-xs mb-6">
-              <h2 className="text-lg font-black text-stone-900 mb-1 flex items-center gap-2">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs mb-6">
+              <h2 className="text-lg font-black text-[#111111] mb-1 flex items-center gap-2">
                 <BookOpen size={18} className="text-orange-600" />
                 Part X &bull; Academic &amp; University-Level Learning Resources
               </h2>
-              <p className="text-xs sm:text-sm text-stone-600">
+              <p className="text-xs sm:text-sm text-[#555555]">
                 Foundational textbooks, official documentation, and open academic courses underpinning this module&apos;s curriculum.
               </p>
             </div>
@@ -1763,16 +1687,16 @@ if __name__ == "__main__":
                   link: "https://pandas.pydata.org/docs/",
                 },
               ].map((res, idx) => (
-                <div key={idx} className="rounded-2xl border border-[#e7e3da] bg-white p-5 sm:p-6 shadow-xs flex flex-col justify-between">
+                <div key={idx} className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs flex flex-col justify-between">
                   <div>
                     <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block mb-1">
                       Academic Reference #{idx + 1}
                     </span>
-                    <h3 className="text-sm sm:text-base font-bold text-stone-900 mb-1">
+                    <h3 className="text-sm sm:text-base font-bold text-[#111111] mb-1">
                       {res.title}
                     </h3>
-                    <span className="text-xs text-stone-500 font-medium block mb-2">{res.author}</span>
-                    <p className="text-xs text-stone-600 leading-relaxed mb-4">{res.desc}</p>
+                    <span className="text-xs text-[#6B6B6B] font-medium block mb-2">{res.author}</span>
+                    <p className="text-xs text-[#555555] leading-relaxed mb-4">{res.desc}</p>
                   </div>
                   <a
                     href={res.link}

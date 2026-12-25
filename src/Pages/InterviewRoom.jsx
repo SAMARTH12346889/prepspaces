@@ -31,6 +31,7 @@ import {
   User,
   Lock,
   MessageSquarePlus,
+  Monitor,
 } from "lucide-react";
 import {
   extractQuestionSpeechText,
@@ -41,6 +42,7 @@ import { useSafeBack } from "../utils/navigation";
 import { SHOW_INTERVIEWS } from "../config/features";
 import InterviewComingSoon from "./InterviewComingSoon";
 import Logo from "../Componets/Logo";
+import { cleanModuleDescription } from "../utils/platformStats";
 import {
   allocateInterviewQuestions,
   evaluateAnswerWithRubric,
@@ -88,6 +90,17 @@ import {
   releaseTabInstanceLock,
   createIntegrityReporter,
 } from "../services/integrityService";
+import {
+  SURFACE_LABELS,
+  isScreenShareSupported,
+  requestScreenShare,
+} from "../services/screenShareService";
+import { createVisionMonitor } from "../services/proctoringVisionService";
+import {
+  MONITOR_CHECK_LIMITATIONS_NOTE,
+  checkMultipleMonitors,
+  subscribeToMonitorChanges,
+} from "../services/monitorCheckService";
 
 const isLocalDevHost =
   typeof window !== "undefined" &&
@@ -526,7 +539,7 @@ class InterviewErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#f6f4ee] flex flex-col items-center justify-center p-6 text-center text-[#18181b]">
+        <div className="min-h-screen bg-[#FAFAFA] flex flex-col items-center justify-center p-6 text-center text-[#111111]">
           <div className="max-w-md w-full rounded-2xl border border-rose-200 bg-white p-6 shadow-xl space-y-4">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-rose-100 text-rose-600">
               <AlertCircle size={24} />
@@ -543,7 +556,7 @@ class InterviewErrorBoundary extends React.Component {
             <div className="flex gap-2 pt-2">
               <button
                 onClick={() => this.setState({ hasError: false, error: null })}
-                className="flex-1 rounded-xl bg-[#f97316] hover:bg-[#ea580c] text-white py-2.5 text-xs font-bold transition shadow-sm"
+                className="flex-1 rounded-xl bg-[#c2410c] hover:bg-[#9a3412] text-white py-2.5 text-[14px] font-bold transition shadow-sm cursor-pointer"
               >
                 Retry Room
               </button>
@@ -978,6 +991,237 @@ function InterviewRoomInner() {
   const wasFullscreenActiveRef = useRef(false);
   const camInterruptedRef = useRef(false);
   const micInterruptedRef = useRef(false);
+
+  // Phase 3 Advanced Proctoring state (opt-in via employer proctoringPolicy; inert by default)
+  const [screenShareActive, setScreenShareActive] = useState(false);
+  const [screenShareSurface, setScreenShareSurface] = useState(null);
+  const [screenShareError, setScreenShareError] = useState("");
+  const [screenSharePauseNotice, setScreenSharePauseNotice] = useState("");
+  const [monitorCheckResult, setMonitorCheckResult] = useState(null);
+  const [monitorChecking, setMonitorChecking] = useState(false);
+  const [visionStatus, setVisionStatus] = useState("idle");
+  const screenShareHandleRef = useRef(null);
+  const visionMonitorRef = useRef(null);
+  const monitorCleanupRef = useRef(null);
+  const handleEndInterviewRef = useRef(null);
+
+  const proctoringPolicy = session?.proctoringPolicy || null;
+  const screenShareMode = proctoringPolicy?.screenSharing?.mode || "disabled";
+  const screenShareAllowedSurfaces = Array.isArray(proctoringPolicy?.screenSharing?.allowedSurfaces)
+    ? proctoringPolicy.screenSharing.allowedSurfaces
+    : ["monitor", "window", "browser"];
+  const screenShareEnforceAction = proctoringPolicy?.screenSharing?.enforceAction || "warn_and_pause";
+  const isVisionEnabledByPolicy = Boolean(
+    proctoringPolicy?.faceDetection?.enabled || proctoringPolicy?.phoneDetection?.enabled
+  );
+  const isMonitorCheckEnabledByPolicy = Boolean(proctoringPolicy?.monitorCheck?.enabled);
+  const hasAnyPhase3Policy =
+    screenShareMode !== "disabled" || isVisionEnabledByPolicy || isMonitorCheckEnabledByPolicy;
+
+  const stopPhase3Monitors = useCallback(({ silentScreenShare = true } = {}) => {
+    try {
+      visionMonitorRef.current?.stop?.();
+    } catch {}
+    visionMonitorRef.current = null;
+    try {
+      monitorCleanupRef.current?.();
+    } catch {}
+    monitorCleanupRef.current = null;
+    try {
+      screenShareHandleRef.current?.stop?.({ silent: silentScreenShare });
+    } catch {}
+    screenShareHandleRef.current = null;
+    setScreenShareActive(false);
+    setScreenShareSurface(null);
+  }, []);
+
+  const handleStartScreenShare = useCallback(async () => {
+    setScreenShareError("");
+    const qIdx = activeSessionRef.current?.currentQuestionIndex || 0;
+    const handle = await requestScreenShare({
+      allowedSurfaces: screenShareAllowedSurfaces,
+      requireCompatibleSurface: screenShareMode === "required",
+      onStarted: ({ surface, surfaceVerified, compatible }) => {
+        setScreenShareActive(true);
+        setScreenShareSurface(surface);
+        setScreenShareError("");
+        setScreenSharePauseNotice("");
+        integrityReporterRef.current?.report("SCREEN_SHARE_STARTED", {
+          questionIndex: qIdx,
+          detectionSource: "screen_capture_api",
+          metadata: {
+            surface,
+            allowedSurfaces: screenShareAllowedSurfaces,
+            policyMode: screenShareMode,
+            state: surfaceVerified ? (compatible ? "compatible" : "incompatible") : "unverified",
+          },
+        });
+      },
+      onIncompatible: ({ surface, allowedSurfaces }) => {
+        const msg = `Selected capture surface (${SURFACE_LABELS[surface] || surface}) is not allowed by this interview policy.`;
+        setScreenShareError(msg);
+        integrityReporterRef.current?.report("SCREEN_SHARE_INCOMPATIBLE_SURFACE", {
+          questionIndex: qIdx,
+          detectionSource: "screen_capture_api",
+          metadata: {
+            surface,
+            allowedSurfaces,
+            policyMode: screenShareMode,
+            enforceAction: screenShareEnforceAction,
+          },
+        });
+      },
+      onPermissionDenied: ({ errorName, reason }) => {
+        setScreenShareActive(false);
+        setScreenShareSurface(null);
+        setScreenShareError("Screen sharing permission was denied or cancelled.");
+        integrityReporterRef.current?.report("SCREEN_SHARE_PERMISSION_DENIED", {
+          questionIndex: qIdx,
+          detectionSource: "screen_capture_api",
+          metadata: { errorName, reason, policyMode: screenShareMode },
+        });
+      },
+      onStopped: ({ surface, durationMs, reason }) => {
+        setScreenShareActive(false);
+        setScreenShareSurface(null);
+        screenShareHandleRef.current = null;
+        if (isEndingRef.current) return;
+        const currQIdx = activeSessionRef.current?.currentQuestionIndex || 0;
+        integrityReporterRef.current?.report("SCREEN_SHARE_STOPPED", {
+          questionIndex: currQIdx,
+          durationMs,
+          detectionSource: "screen_capture_api",
+          metadata: { surface, reason, policyMode: screenShareMode, enforceAction: screenShareEnforceAction },
+        });
+        if (
+          activeTabRef.current === "interview" &&
+          !textOnlyModeRef.current &&
+          screenShareMode === "required"
+        ) {
+          if (screenShareEnforceAction === "end_session") {
+            integrityReporterRef.current?.report("SCREEN_SHARE_POLICY_ENFORCED", {
+              questionIndex: currQIdx,
+              detectionSource: "session_coordinator",
+              metadata: { reason: "required_screen_share_stopped", enforceAction: "end_session" },
+            });
+            handleEndInterviewRef.current?.("USER_CONFIRMED_LEAVE_FULLSCREEN");
+          } else if (screenShareEnforceAction === "warn_and_pause") {
+            setScreenSharePauseNotice(
+              "Required screen sharing stopped. Resume sharing an allowed surface to continue this interview."
+            );
+            isExitWarningOpenRef.current = true;
+            setShowExitWarning(true);
+            setIsInterviewPaused(true);
+            pauseStartTimeRef.current = Date.now();
+            setExitEvents((prev) => [
+              ...prev,
+              { type: "SCREEN_SHARE_STOPPED", timestamp: new Date().toISOString(), questionIndex: currQIdx },
+            ]);
+          }
+        }
+      },
+    });
+    if (handle.ok) {
+      screenShareHandleRef.current = handle;
+      return true;
+    }
+    if (handle.status === "unsupported") {
+      setScreenShareError(handle.message);
+    } else if (handle.status === "incompatible_surface" || handle.status === "error") {
+      setScreenShareError(handle.message);
+    }
+    return false;
+  }, [screenShareAllowedSurfaces, screenShareMode, screenShareEnforceAction]);
+
+  const handleRunMonitorCheck = useCallback(async () => {
+    setMonitorChecking(true);
+    try {
+      const result = await checkMultipleMonitors();
+      setMonitorCheckResult(result);
+      const qIdx = activeSessionRef.current?.currentQuestionIndex || 0;
+      integrityReporterRef.current?.report(result.eventType, {
+        questionIndex: qIdx,
+        detectionSource: result.detectionSource,
+        metadata: {
+          browserSupported: result.browserSupported,
+          permissionState: result.permissionState,
+          ...(result.displayCount !== null ? { displayCount: result.displayCount } : {}),
+          ...(result.isExtended !== null ? { isExtended: result.isExtended } : {}),
+          ...(result.errorName ? { errorName: result.errorName } : {}),
+        },
+      });
+      if (result.screenDetails) {
+        try {
+          monitorCleanupRef.current?.();
+        } catch {}
+        monitorCleanupRef.current = subscribeToMonitorChanges(result.screenDetails, (chg) => {
+          setMonitorCheckResult((prev) => (prev ? { ...prev, ...chg } : chg));
+          integrityReporterRef.current?.report(chg.eventType, {
+            questionIndex: activeSessionRef.current?.currentQuestionIndex || 0,
+            detectionSource: chg.detectionSource,
+            metadata: { displayCount: chg.displayCount, isExtended: chg.isExtended },
+          });
+        });
+      }
+      return result;
+    } finally {
+      setMonitorChecking(false);
+    }
+  }, []);
+
+  // Flush offline-queued integrity events when browser reconnects
+  useEffect(() => {
+    const onOnline = () => {
+      integrityReporterRef.current?.flushPending?.().catch(() => {});
+    };
+    window.addEventListener("online", onOnline);
+    return () => window.removeEventListener("online", onOnline);
+  }, []);
+
+  // On-device MediaPipe vision monitor (runs ONLY when enabled by policy + consent granted + active Voice/Video)
+  useEffect(() => {
+    if (
+      activeTab !== "interview" ||
+      session?.status !== "ACTIVE" ||
+      textOnlyMode ||
+      !isVisionEnabledByPolicy ||
+      !integrityConsent
+    ) {
+      return;
+    }
+
+    const monitor = createVisionMonitor({
+      getVideoEl: () => cameraVideoRef.current,
+      policy: proctoringPolicy,
+      onStatusChange: ({ status }) => setVisionStatus(status),
+      onEvent: (evt) => {
+        integrityReporterRef.current?.report(evt.type, {
+          questionIndex: activeSessionRef.current?.currentQuestionIndex || 0,
+          incidentId: evt.incidentId,
+          confidence: evt.confidence,
+          durationMs: evt.durationMs,
+          detectionSource: evt.detectionSource,
+          metadata: evt.metadata,
+        });
+      },
+    });
+    visionMonitorRef.current = monitor;
+    monitor.start().catch(() => {});
+
+    return () => {
+      monitor.stop();
+      if (visionMonitorRef.current === monitor) {
+        visionMonitorRef.current = null;
+      }
+    };
+  }, [activeTab, session?.status, textOnlyMode, isVisionEnabledByPolicy, integrityConsent, proctoringPolicy]);
+
+  // Teardown Phase 3 monitors on unmount
+  useEffect(() => {
+    return () => {
+      stopPhase3Monitors({ silentScreenShare: true });
+    };
+  }, [stopPhase3Monitors]);
 
   // Keep integrity reporter bound to the active session ID
   useEffect(() => {
@@ -3293,6 +3537,15 @@ function InterviewRoomInner() {
   );
 
   const handleContinueInterview = async () => {
+    // Phase 3: If paused because required screen sharing stopped, require re-sharing first
+    if (screenShareMode === "required" && !textOnlyModeRef.current && !screenShareHandleRef.current) {
+      const shareOk = await handleStartScreenShare();
+      if (!shareOk) {
+        return;
+      }
+    }
+    setScreenSharePauseNotice("");
+
     // Adjust session & active 60s question deadline by the duration paused
     if (pauseStartTimeRef.current) {
       const pausedDuration = Date.now() - pauseStartTimeRef.current;
@@ -3358,6 +3611,7 @@ function InterviewRoomInner() {
         }
 
         // 1. Clean Media & State Teardown Before Redirect
+        stopPhase3Monitors({ silentScreenShare: true });
         stopQuestionAudio(false);
         stopListening(true);
         await exitFullscreen();
@@ -3542,6 +3796,8 @@ function InterviewRoomInner() {
     },
     [session, currentQuestion, transcript, interimTranscript, micError, stopListening, exitFullscreen, navigate, stopQuestionAudio, buildInterviewHeaders, syncPendingInterviewFeedback]
   );
+
+  handleEndInterviewRef.current = handleEndInterview;
 
   const handleConfirmLeaveInterview = async () => {
     isExitWarningOpenRef.current = false;
@@ -3864,7 +4120,7 @@ function InterviewRoomInner() {
   };
 
   /* =========================================================
-     START INTERVIEW (VOICE OR ZERO-PERMISSION TEXT MODE)
+     START INTERVIEW (VOICE OR TEXT MODE)
   ========================================================= */
   const proceedToActiveInterview = useCallback(
     (
@@ -3981,6 +4237,17 @@ function InterviewRoomInner() {
         "Please confirm the session monitoring notice before starting your Voice/Video interview."
       );
       return;
+    }
+
+    // Phase 3: If employer policy requires screen sharing in Voice/Video mode, require an active compatible share
+    if (!isTextMode && screenShareMode === "required" && !screenShareHandleRef.current) {
+      const shareOk = await handleStartScreenShare();
+      if (!shareOk) {
+        setScreenShareError(
+          (prev) => prev || "Screen sharing is required before starting this interview."
+        );
+        return;
+      }
     }
 
     startingInterviewRef.current = true;
@@ -5237,24 +5504,23 @@ function InterviewRoomInner() {
 
     if (isFeedbackLocked) {
       return (
-        <div className="min-h-screen bg-[#f6f4ee] text-zinc-900 font-sans">
-          <header className="sticky top-0 z-30 bg-[#faf8f4]/95 backdrop-blur-md border-b border-[#e7e3da]">
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div className="min-h-screen bg-[#FAFAFA] text-[#111111] font-sans">
+          <header className="sticky top-0 z-30 bg-white border-b border-[#E5E5E5]">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
                 <button
                   type="button"
                   onClick={() => goBack("/dashboard")}
-                  className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-xl bg-white border border-[#e7e3da] hover:border-zinc-400 text-xs sm:text-sm font-medium text-zinc-700 cursor-pointer transition-colors"
+                  className="ps-btn ps-btn-ghost min-h-[36px] px-3 text-[13px]"
                 >
                   <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                   <span>Back</span>
                 </button>
+                <span className="h-4 w-px bg-[#E5E5E5] shrink-0" aria-hidden="true" />
                 <div className="flex items-center gap-2 min-w-0">
-                  <div className="w-7 h-7 rounded-lg bg-[#f97316] flex items-center justify-center text-white text-xs font-extrabold shrink-0">
-                    P
-                  </div>
-                  <span className="font-bold text-sm sm:text-base text-zinc-900 block truncate">
-                    PrepSpaces Interview Report
+                  <Logo size="xs" markOnly className="shrink-0" />
+                  <span className="font-semibold text-[14px] text-[#111111] block truncate">
+                    Interview Report
                   </span>
                 </div>
               </div>
@@ -5262,7 +5528,7 @@ function InterviewRoomInner() {
                 <button
                   type="button"
                   onClick={handleRetake}
-                  className="inline-flex items-center gap-1.5 px-3.5 min-h-[38px] rounded-xl bg-zinc-900 hover:bg-[#f97316] text-white text-xs font-bold transition-colors cursor-pointer"
+                  className="ps-btn ps-btn-primary min-h-[36px] px-3.5 text-[13px]"
                 >
                   <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                   <span className="hidden sm:inline">New Interview</span>
@@ -5272,7 +5538,7 @@ function InterviewRoomInner() {
                   <button
                     type="button"
                     onClick={() => logout()}
-                    className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-xl bg-white border border-[#e7e3da] hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-xs font-semibold text-zinc-700 transition-colors cursor-pointer"
+                    className="ps-btn ps-btn-secondary min-h-[36px] px-3 text-[13px]"
                     title="Sign out"
                   >
                     <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
@@ -5283,23 +5549,24 @@ function InterviewRoomInner() {
             </div>
           </header>
 
-          <main className="max-w-2xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
-            <div className="bg-white rounded-3xl border border-[#e7e3da] shadow-sm p-6 sm:p-10 text-center space-y-5">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#18181b] text-[#f97316] shadow-xs">
-                <Lock className="w-6 h-6" aria-hidden="true" />
+          <main className="max-w-lg mx-auto px-4 sm:px-6 py-12 sm:py-20 ps-page-enter">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] shadow-[0_1px_2px_rgba(17,17,17,0.03),0_12px_32px_-16px_rgba(17,17,17,0.08)] p-6 sm:p-8 text-center space-y-5">
+              <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-lg bg-[#FFF4EE] border border-[#FFD4C0] text-[#FF6B2C]">
+                <Lock className="w-5 h-5" aria-hidden="true" />
               </div>
               <div className="space-y-2">
-                <span className="inline-block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#ea580c]">
-                  PrepSpaces Voice • Feedback Required
-                </span>
-                <h1 className="text-xl sm:text-2xl font-extrabold text-[#18181b] tracking-tight">
-                  Your Interview Report Is Ready
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#555555]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#FF6B2C]" aria-hidden="true" />
+                  <span>PrepSpaces Voice · Feedback Required</span>
+                </div>
+                <h1 className="text-[22px] sm:text-[24px] font-bold text-[#111111] tracking-[-0.02em]">
+                  Your interview report is ready
                 </h1>
-                <p className="text-xs sm:text-sm text-stone-600 max-w-md mx-auto leading-relaxed">
+                <p className="text-[14px] text-[#555555] max-w-sm mx-auto leading-relaxed">
                   Please share quick feedback on your interview experience to unlock your full AI interview report, question evaluations, and study plan.
                 </p>
               </div>
-              <div className="pt-1 flex flex-wrap items-center justify-center gap-3">
+              <div className="pt-1 flex flex-col sm:flex-row items-center justify-center gap-2.5">
                 <button
                   type="button"
                   onClick={() =>
@@ -5310,7 +5577,7 @@ function InterviewRoomInner() {
                       interviewId: pendingInterviewFeedbackId,
                     })
                   }
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-6 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f97316] focus-visible:ring-offset-2 transition cursor-pointer"
+                  className="ps-btn ps-btn-primary w-full sm:w-auto"
                 >
                   <MessageSquarePlus className="w-4 h-4" aria-hidden="true" />
                   <span>Share Feedback to Unlock Report</span>
@@ -5341,7 +5608,7 @@ function InterviewRoomInner() {
           onBack={() => goBack("/dashboard")}
           onLogout={() => logout()}
         />
-        <div className="bg-[#f6f4ee] px-4 sm:px-6 pb-10">
+        <div className="bg-[#FAFAFA] px-4 sm:px-6 pb-10">
           <div className="max-w-6xl mx-auto">
             <FeedbackInvitationBanner
               contextKey="interview_report"
@@ -5377,51 +5644,51 @@ function InterviewRoomInner() {
         : [q1.feedback || "Add concrete architecture trade-offs and edge-case details in your next answer."];
 
     return (
-      <div className="min-h-screen bg-[#f6f4ee] px-3 sm:px-4 py-5 sm:py-8 text-[#18181b] md:px-12 selection:bg-[#f97316] selection:text-white">
-        <div className="mx-auto max-w-3xl space-y-5">
+      <div className="min-h-screen bg-[#FAFAFA] px-4 py-6 sm:py-10 text-[#111111] selection:bg-[#FF6B2C]/20 selection:text-[#111111]">
+        <div className="mx-auto max-w-3xl space-y-5 ps-page-enter">
           <div className="flex items-center justify-between gap-2">
             <Link
               to="/learning"
-              className="flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#e7e3da] bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 hover:border-orange-300 hover:text-[#f97316] transition shadow-2xs"
+              className="ps-btn ps-btn-secondary min-h-[40px] px-3.5 text-[13px]"
             >
-              <ArrowLeft size={15} />
+              <ArrowLeft size={15} aria-hidden="true" />
               <span>Browse courses</span>
             </Link>
-            <Logo size="xs" suffix="Trial Report" />
+            <Logo size="xs" />
           </div>
 
-          <div className="rounded-3xl border border-[#e7e3da] bg-white p-5 sm:p-8 shadow-sm space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[#e7e3da] pb-4">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-[0_1px_2px_rgba(17,17,17,0.03)] space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[#E5E5E5] pb-5">
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-800">
-                  <CheckCircle2 size={12} />
+                <span className="inline-flex items-center gap-1.5 rounded-md border border-[#FFD4C0] bg-[#FFF4EE] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#C2410C]">
+                  <CheckCircle2 size={12} aria-hidden="true" />
                   <span>Question 1 Feedback Preview</span>
                 </span>
-                <h1 className="mt-2.5 text-xl sm:text-2xl font-extrabold tracking-tight text-[#18181b]">
+                <h1 className="mt-2.5 text-[22px] sm:text-[24px] font-bold tracking-[-0.02em] text-[#111111]">
                   Great start — here is your Question 1 summary
                 </h1>
               </div>
 
-              <div className="rounded-2xl border border-orange-200 bg-orange-50/70 px-5 py-3 text-center shrink-0">
-                <span className="block font-mono text-[10px] font-bold uppercase tracking-wider text-stone-500">
+              <div className="rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] px-5 py-3 text-center shrink-0">
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6B6B6B]">
                   Q1 Score
                 </span>
-                <span className="font-mono text-2xl sm:text-3xl font-extrabold text-[#ea580c]">
+                <span className="text-[28px] font-bold text-[#111111] tabular-nums leading-tight">
                   {q1.score_100 ?? Math.round(((q1.rating_0_4 ?? q1Score) / 4) * 100)}
                 </span>
-                <span className="font-mono text-xs font-semibold text-stone-500"> / 100</span>
+                <span className="text-[13px] font-medium text-[#6B6B6B]"> / 100</span>
               </div>
             </div>
 
             {q1.questionText && (
-              <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-4 space-y-1.5">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-stone-500">
+              <div className="rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] p-4 space-y-1.5">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6B6B6B]">
                   Question 1
                 </p>
-                <p className="text-sm font-bold text-[#18181b]">{q1.questionText}</p>
+                <p className="text-[15px] font-semibold text-[#111111]">{q1.questionText}</p>
                 {q1.candidateTranscript && (
-                  <p className="pt-1.5 text-xs text-stone-600 leading-relaxed">
-                    <span className="font-semibold text-stone-800">Your answer: </span>
+                  <p className="pt-1.5 text-[13px] text-[#555555] leading-relaxed">
+                    <span className="font-semibold text-[#111111]">Your answer: </span>
                     {q1.candidateTranscript}
                   </p>
                 )}
@@ -5429,28 +5696,28 @@ function InterviewRoomInner() {
             )}
 
             <div className="grid sm:grid-cols-2 gap-3.5">
-              <div className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 space-y-2">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-800">
+              <div className="rounded-lg border border-emerald-200 bg-emerald-50/50 p-4 space-y-2">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-emerald-800">
                   Strengths Detected
                 </p>
-                <ul className="space-y-1.5 text-xs text-stone-700">
+                <ul className="space-y-1.5 text-[13px] text-[#111111]">
                   {strengths.slice(0, 3).map((item, idx) => (
                     <li key={idx} className="flex items-start gap-2">
-                      <CheckCircle2 size={14} className="shrink-0 mt-0.5 text-emerald-600" />
+                      <CheckCircle2 size={14} className="shrink-0 mt-0.5 text-emerald-600" aria-hidden="true" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="rounded-2xl border border-amber-200 bg-amber-50/50 p-4 space-y-2">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-amber-900">
+              <div className="rounded-lg border border-[#FFD4C0] bg-[#FFF4EE] p-4 space-y-2">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#C2410C]">
                   What to Improve
                 </p>
-                <ul className="space-y-1.5 text-xs text-stone-700">
+                <ul className="space-y-1.5 text-[13px] text-[#111111]">
                   {improvements.slice(0, 3).map((item, idx) => (
                     <li key={idx} className="flex items-start gap-2">
-                      <Sparkles size={14} className="shrink-0 mt-0.5 text-[#ea580c]" />
+                      <Sparkles size={14} className="shrink-0 mt-0.5 text-[#FF6B2C]" aria-hidden="true" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -5459,8 +5726,8 @@ function InterviewRoomInner() {
             </div>
 
             {q1.expectedAnswer && (
-              <div className="rounded-xl border border-stone-200 bg-stone-50 p-3.5 text-xs text-stone-700 leading-relaxed">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-stone-500 block mb-1">
+              <div className="rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-[13px] text-[#555555] leading-relaxed">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6B6B6B] block mb-1">
                   Expected Technical Focus
                 </span>
                 {q1.expectedAnswer}
@@ -5468,40 +5735,40 @@ function InterviewRoomInner() {
             )}
 
             {/* Primary Sign-In Gate */}
-            <div className="rounded-2xl border-2 border-orange-200 bg-gradient-to-br from-orange-50/90 via-white to-amber-50/50 p-5 sm:p-6 text-center space-y-4">
-              <div className="space-y-1">
-                <h2 className="text-lg sm:text-xl font-extrabold text-[#18181b]">
-                  Sign in with Google to save the full report and continue.
+            <div className="rounded-xl border border-[#111111] bg-[#111111] text-white p-6 text-center space-y-4">
+              <div className="space-y-1.5">
+                <h2 className="text-[19px] sm:text-[21px] font-bold tracking-[-0.02em] text-white">
+                  Sign in to save the full report and continue
                 </h2>
-                <p className="text-xs sm:text-sm text-stone-600 max-w-lg mx-auto">
+                <p className="text-[14px] text-neutral-300 max-w-lg mx-auto">
                   Your Question 1 answer is saved right now. Sign in once to merge this session into your account and continue to Questions 2 and 3.
                 </p>
               </div>
 
               {inlineAuthError && (
-                <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-medium text-rose-700">
+                <div className="rounded-lg border border-red-400/40 bg-red-500/15 px-3.5 py-2 text-[13px] font-medium text-red-200">
                   {inlineAuthError}
                 </div>
               )}
 
               <div ref={googleGateRef} className="min-h-[46px] flex justify-center items-center" />
 
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
                 <Link
                   to="/login"
                   state={{ from: "/interview?resumeGuest=1" }}
                   onClick={() => saveAuthReturnTarget("/interview?resumeGuest=1")}
-                  className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-[#e7e3da] bg-white px-5 py-2.5 text-xs font-bold text-stone-800 hover:border-orange-300 hover:text-[#ea580c] transition shadow-2xs"
+                  className="inline-flex min-h-[42px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-white px-5 py-2 text-[14px] font-semibold text-[#111111] hover:bg-neutral-100 transition-colors"
                 >
-                  <User size={14} />
+                  <User size={14} aria-hidden="true" />
                   <span>Continue with Email or Sign In</span>
                 </Link>
                 <button
                   type="button"
                   onClick={handleRetake}
-                  className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-semibold text-stone-500 hover:text-stone-800 transition cursor-pointer"
+                  className="inline-flex min-h-[42px] w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg border border-white/20 bg-white/5 hover:bg-white/10 px-4 py-2 text-[13px] font-medium text-neutral-200 hover:text-white transition-colors cursor-pointer"
                 >
-                  <RotateCcw size={13} />
+                  <RotateCcw size={13} aria-hidden="true" />
                   <span>Restart with another track</span>
                 </button>
               </div>
@@ -5525,37 +5792,37 @@ function InterviewRoomInner() {
       milestoneLevelTotal - (session?.maxQuestions || DEFAULT_SESSION_QUESTIONS)
     );
     return (
-      <div className="min-h-screen bg-[#f6f4ee] px-3 sm:px-4 py-8 text-[#18181b] md:px-12 flex items-center justify-center">
-        <div className="w-full max-w-xl rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-sm text-center space-y-5">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-800">
-            <Award size={14} />
+      <div className="min-h-screen bg-[#FAFAFA] px-4 py-8 text-[#111111] flex items-center justify-center ps-page-enter">
+        <div className="w-full max-w-lg rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-[0_1px_2px_rgba(17,17,17,0.03),0_12px_32px_-16px_rgba(17,17,17,0.08)] text-center space-y-5">
+          <div className="inline-flex items-center gap-1.5 rounded-md border border-[#FFD4C0] bg-[#FFF4EE] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#C2410C]">
+            <Award size={13} aria-hidden="true" />
             <span>Sprint Milestone</span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#18181b]">
-            3-Question Sprint Complete
+          <h1 className="text-[24px] sm:text-[26px] font-bold tracking-[-0.025em] text-[#111111]">
+            3-question sprint complete
           </h1>
-          <p className="text-xs sm:text-sm text-stone-600 leading-relaxed max-w-md mx-auto">
+          <p className="text-[14px] text-[#555555] leading-relaxed max-w-md mx-auto">
             You completed {answersRef.current.length} of {milestoneLevelTotal} questions on{" "}
-            <span className="font-semibold text-stone-800">{currentCourse.title}</span>. View your detailed report right now, or keep going for the remaining {remainingQuestionsCount} {remainingQuestionsCount === 1 ? "question" : "questions"}.
+            <span className="font-semibold text-[#111111]">{currentCourse.title}</span>. View your detailed report right now, or keep going for the remaining {remainingQuestionsCount} {remainingQuestionsCount === 1 ? "question" : "questions"}.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
             <button
               type="button"
               onClick={() => handleEndInterview("MAX_QUESTIONS_REACHED", answersRef.current)}
-              className="flex min-h-[48px] w-full sm:w-auto flex-1 items-center justify-center gap-2 rounded-2xl bg-[#f97316] hover:bg-[#ea580c] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-orange-500/20 transition cursor-pointer"
+              className="ps-btn ps-btn-primary w-full sm:w-auto flex-1 min-h-[44px]"
             >
               <span>Finish &amp; View Report</span>
-              <ChevronRight size={17} />
+              <ChevronRight size={16} aria-hidden="true" />
             </button>
             <button
               type="button"
               onClick={handleKeepGoing}
-              className="flex min-h-[48px] w-full sm:w-auto flex-1 items-center justify-center gap-2 rounded-2xl border border-[#e7e3da] bg-[#faf8f4] hover:border-orange-300 px-6 py-3 text-sm font-bold text-stone-800 transition cursor-pointer"
+              className="ps-btn ps-btn-secondary w-full sm:w-auto flex-1 min-h-[44px]"
             >
-              <Sparkles size={16} className="text-[#ea580c]" />
-              <span>Keep going (+{remainingQuestionsCount} {remainingQuestionsCount === 1 ? "question" : "questions"})</span>
+              <Sparkles size={15} className="text-[#FF6B2C]" aria-hidden="true" />
+              <span>Keep going (+{remainingQuestionsCount})</span>
             </button>
           </div>
         </div>
@@ -5587,20 +5854,24 @@ function InterviewRoomInner() {
       });
     };
 
-    return (
-      <div className="min-h-screen bg-[#f6f4ee] px-3 sm:px-4 py-4 sm:py-8 text-[#18181b] md:px-12 selection:bg-[#f97316] selection:text-white">
-        <div className="relative z-10 mx-auto max-w-5xl">
-          {/* Header */}
-          <div className="mb-5 sm:mb-8 flex items-center justify-between gap-2">
-            <button
-              onClick={() => navigate("/")}
-              className="flex min-h-[44px] items-center gap-1.5 sm:gap-2 rounded-xl border border-[#e7e3da] bg-white/80 px-3 sm:px-4 py-2 text-xs font-semibold text-stone-700 hover:border-orange-300 hover:text-[#f97316] transition shadow-sm backdrop-blur-md whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <ArrowLeft size={16} />
-              <span>Back<span className="hidden min-[420px]:inline"> to Overview</span></span>
-            </button>
+    const cleanSetupDescription = prefill.promptFocusQuestion
+      ? `Focused prompt: "${prefill.promptFocusQuestion}"`
+      : cleanModuleDescription(selectedModuleObj?.description) || currentCourse.description;
 
-            <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+    return (
+      <div className="min-h-screen bg-[#FAFAFA] px-4 py-6 sm:py-10 text-[#111111] selection:bg-[#FF6B2C]/20 selection:text-[#111111]">
+        <div className="mx-auto max-w-[1120px] space-y-6 ps-page-enter">
+          {/* Header */}
+          <div className="flex items-center justify-between gap-4">
+            <Link
+              to="/"
+              aria-label="PrepSpaces home"
+              className="inline-flex min-h-[44px] items-center shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c]"
+            >
+              <Logo size="sm" />
+            </Link>
+
+            <div className="flex items-center gap-3 shrink-0">
               {auth?.isAuthenticated ? (
                 <button
                   type="button"
@@ -5609,35 +5880,34 @@ function InterviewRoomInner() {
                     e.stopPropagation();
                     logout();
                   }}
-                  title="Log Out"
-                  className="flex min-h-[44px] items-center gap-1 rounded-xl border border-[#e7e3da] bg-white/90 px-2.5 py-1.5 sm:py-2 text-xs font-semibold text-stone-600 hover:text-red-600 hover:border-red-200 transition shadow-2xs cursor-pointer active:scale-95 whitespace-nowrap shrink-0"
+                  title="Sign out"
+                  className="ps-btn ps-btn-ghost"
                 >
-                  <LogOut size={13} />
-                  <span>Log Out</span>
+                  <LogOut size={15} aria-hidden="true" />
+                  <span>Sign out</span>
                 </button>
               ) : (
                 <Link
                   to="/login"
                   state={{ from: `${location.pathname}${location.search}` }}
                   onClick={() => saveAuthReturnTarget(`${location.pathname}${location.search}`)}
-                  className="flex min-h-[44px] items-center gap-1.5 rounded-xl border border-orange-200 bg-orange-50/90 px-3 py-1.5 sm:py-2 text-xs font-semibold text-[#ea580c] hover:bg-orange-100 transition shadow-2xs whitespace-nowrap shrink-0"
+                  className="ps-btn ps-btn-ghost"
                 >
-                  <User size={13} />
-                  <span>Sign In</span>
+                  <User size={15} aria-hidden="true" />
+                  <span>Sign in</span>
                 </Link>
               )}
-              <Logo size="sm" suffix="Interview" />
             </div>
           </div>
 
           {resumableSession && (
-            <div className="mb-6 rounded-3xl border border-orange-200 bg-orange-50/80 p-4 sm:p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <p className="text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c]">
-                  In-Progress Session Saved
+                <p className="text-[14px] font-semibold text-[#c2410c]">
+                  In-progress session saved
                 </p>
-                <p className="mt-0.5 text-xs sm:text-sm font-semibold text-[#18181b]">
-                  Continue your {resumableSession.track || resumableSession.role || "AI Interview"} session (Question {Math.min((resumableSession.currentQuestionIndex || 0) + 1, resumableSession.levelTotalQuestions || resumableSession.maxQuestions || DEFAULT_SESSION_QUESTIONS)} of {resumableSession.levelTotalQuestions || resumableSession.maxQuestions || DEFAULT_SESSION_QUESTIONS})?
+                <p className="mt-0.5 text-[15px] font-semibold text-[#111111]">
+                  Continue your {resumableSession.track || resumableSession.role || "interview"} session (Question {Math.min((resumableSession.currentQuestionIndex || 0) + 1, resumableSession.levelTotalQuestions || resumableSession.maxQuestions || DEFAULT_SESSION_QUESTIONS)} of {resumableSession.levelTotalQuestions || resumableSession.maxQuestions || DEFAULT_SESSION_QUESTIONS})?
                 </p>
               </div>
               <div className="flex items-center gap-2 shrink-0">
@@ -5675,30 +5945,30 @@ function InterviewRoomInner() {
                       stopListening(false);
                     }
                   }}
-                  className="min-h-[40px] rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-4 py-2 text-xs font-bold text-white transition cursor-pointer"
+                  className="ps-btn ps-btn-primary"
                 >
-                  Resume Session
+                  Resume session
                 </button>
                 <button
                   type="button"
                   onClick={() => setResumableSession(null)}
-                  className="min-h-[40px] rounded-xl border border-[#e7e3da] bg-white px-3.5 py-2 text-xs font-semibold text-stone-600 hover:text-stone-900 transition cursor-pointer"
+                  className="ps-btn ps-btn-ghost"
                 >
-                  Start Fresh
+                  Start fresh
                 </button>
               </div>
             </div>
           )}
 
           {guestQuotaError && (
-            <div className="mb-6 rounded-3xl border-2 border-amber-300 bg-white p-5 sm:p-6 shadow-sm space-y-4">
+            <div className="rounded-2xl border border-amber-300 bg-white p-6 space-y-4">
               <div className="flex items-start gap-3">
-                <AlertCircle size={20} className="shrink-0 mt-0.5 text-amber-600" />
+                <AlertCircle size={20} className="shrink-0 mt-0.5 text-amber-700" />
                 <div className="space-y-1">
-                  <h2 className="text-base font-extrabold text-[#18181b]">
-                    Guest Trial Quota Reached
+                  <h2 className="text-[18px] font-semibold text-[#111111]">
+                    Free trial limit reached
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">{guestQuotaError}</p>
+                  <p className="text-[15px] text-[#555555] leading-[1.6]">{guestQuotaError}</p>
                 </div>
               </div>
               <div className="flex flex-col sm:flex-row items-center gap-3">
@@ -5707,180 +5977,37 @@ function InterviewRoomInner() {
                   to="/login"
                   state={{ from: location.pathname + location.search }}
                   onClick={() => saveAuthReturnTarget(location.pathname + location.search)}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition"
+                  className="ps-btn ps-btn-primary"
                 >
                   <span>Sign in with Google or Email</span>
-                  <ChevronRight size={15} />
+                  <ChevronRight size={16} aria-hidden="true" />
                 </Link>
               </div>
             </div>
           )}
 
-          <div className="grid md:grid-cols-2 gap-5 sm:gap-8 items-start">
-            {/* Left Panel: Mode Explanation, Microphone Privacy Notice & Optional Camera Preview */}
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-7 shadow-sm space-y-5">
-              {textOnlyMode ? (
-                <div className="rounded-2xl border border-orange-200 bg-orange-50/70 p-5 space-y-3">
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#ea580c] border border-orange-200 shadow-2xs">
-                      <MessageSquare size={20} />
-                    </div>
-                    <div>
-                      <p className="text-sm font-extrabold text-[#18181b]">Text-Only Mode Selected</p>
-                      <p className="text-xs text-stone-600">No microphone or camera permission needed</p>
-                    </div>
-                  </div>
-                  <p className="text-xs text-stone-600 leading-relaxed">
-                    Read each interview question and type your response directly. Instant rubric grading works identically without audio or fullscreen requirements.
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Main Setup Form (Clean 4-step primary flow + collapsed Advanced options) */}
+            <div className="lg:col-span-7 rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6 shadow-[0_1px_2px_rgba(17,17,17,0.03)]">
+              <div className="space-y-1.5">
+                <h1 className="text-[28px] sm:text-[32px] font-bold text-[#111111] tracking-[-0.025em] leading-tight">
+                  Set up your interview
+                </h1>
+                <p className="text-[15px] text-[#555555] leading-[1.55]">
+                  {cleanSetupDescription}
+                </p>
+              </div>
+
+              <div className="space-y-5">
+                {/* 1. Track / Topic (Category + dependent Topic selector) */}
+                <div className="space-y-3">
+                  <p className="text-[15px] font-semibold text-[#111111]">
+                    1. Interview track or topic
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => setTextOnlyMode(false)}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#e7e3da] bg-white px-4 py-2 text-xs font-bold text-stone-700 hover:border-orange-300 hover:text-[#ea580c] transition cursor-pointer"
-                  >
-                    <Mic size={14} />
-                    <span>Switch back to Voice Mode</span>
-                  </button>
-                </div>
-              ) : (
-                <div className="space-y-4">
-                  {/* Pre-permission microphone explanation BEFORE browser prompt */}
-                  <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-4 sm:p-5 space-y-2.5">
-                    <div className="flex items-center gap-2.5">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-100 text-[#ea580c]">
-                        <Mic size={18} />
-                      </div>
-                      <div>
-                        <p className="text-sm font-extrabold text-[#18181b]">
-                          Voice/Video: Camera &amp; Mic Required
-                        </p>
-                        <p className="text-[11px] text-stone-500 font-medium">
-                          Validated only for Voice/Video — Text Mode needs no camera or mic
-                        </p>
-                      </div>
-                    </div>
-                    <p className="text-xs text-stone-600 leading-relaxed">
-                      A working camera and microphone are required to simulate real technical interviews. Media stays live in your browser session and raw audio or video is not stored persistently.
-                    </p>
-                    <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] font-mono">
-                      <span className={`rounded-lg px-2.5 py-1 border ${micReady ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-amber-200 bg-amber-50 text-amber-800"}`}>
-                        {micReady ? "Mic Ready" : "Mic Required"}
-                      </span>
-                      <span className={`rounded-lg px-2.5 py-1 border ${cameraReady ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-amber-200 bg-amber-50 text-amber-800"}`}>
-                        {cameraReady ? "Camera Ready" : "Camera Required"}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Required Camera Preview */}
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#27272a] bg-[#18181b] shadow-lg">
-                    <video
-                      ref={setCameraVideoNode}
-                      autoPlay
-                      muted
-                      playsInline
-                      onLoadedMetadata={(e) => e.target.play().catch(() => {})}
-                      className="h-full w-full object-cover scale-x-[-1]"
-                    />
-                    {!cameraReady && (
-                      <div className="absolute inset-0 flex items-center justify-center bg-[#18181b]/90 p-4 text-center text-white">
-                        <div className="space-y-2">
-                          <Video size={26} className="mx-auto text-[#f97316]" />
-                          <p className="text-xs font-semibold">
-                            {cameraError || "Click Allow Camera & Mic below to validate both devices."}
-                          </p>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              )}
-
-              {!textOnlyMode && (permissionError || micError || cameraError) && (
-                <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-800 space-y-3">
-                  <div className="flex items-start gap-2.5">
-                    <AlertCircle size={16} className="shrink-0 mt-0.5 text-rose-600" />
-                    <div>
-                      <p className="font-bold">Camera &amp; Microphone Required</p>
-                      <p className="mt-1 leading-relaxed">{permissionError || micError || cameraError}</p>
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    <button
-                      type="button"
-                      onClick={() => startCamera()}
-                      className="min-h-[44px] rounded-xl bg-[#f97316] px-4 py-2 text-xs font-bold text-white hover:bg-[#ea580c] transition cursor-pointer"
-                    >
-                      Retry Camera &amp; Mic Check
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              <div className="space-y-2 pt-1 text-xs font-medium text-stone-700 border-t border-stone-100">
-                <div className="flex items-center gap-2.5">
-                  <CheckCircle2 size={15} className="text-[#ea580c] shrink-0" />
-                  <span>Default sprint: 3 questions (3 min) with Keep going option</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <CheckCircle2 size={15} className="text-[#ea580c] shrink-0" />
-                  <span>Instant Question 1 feedback preview before signing in</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Panel: Short 2-Tap Setup & Dual Mode Launch */}
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-sm">
-              <div className="inline-flex items-center gap-2 rounded-lg bg-orange-50 border border-orange-200 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#ea580c] mb-3.5">
-                <BookOpen size={13} />
-                <span>{currentCourse.badge || currentCourse.title}</span>
-              </div>
-
-              <h1 className="text-2xl md:text-3xl font-extrabold text-[#18181b] tracking-tight">
-                {currentCourse.title} Mock Interview
-              </h1>
-
-              <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
-                {prefill.promptFocusQuestion
-                  ? `Focused prompt: "${prefill.promptFocusQuestion}"`
-                  : selectedModuleObj?.description || currentCourse.description}
-              </p>
-
-              {/* Short Setup */}
-              <div className="mt-5 space-y-4">
-                {/* Tap 1: Role / Track / Category / Company Selector */}
-                <div>
-                  <span className="block text-[11px] font-bold uppercase tracking-wider text-stone-700 font-mono mb-2">
-                    1. Pick Role or Track
-                  </span>
-                  <div className="flex flex-wrap gap-1.5 mb-2.5">
-                    {PREPSPACES_COURSES.slice(0, 6).map((course) => {
-                      const active = selectedCourse === course.id;
-                      return (
-                        <button
-                          key={course.id}
-                          type="button"
-                          onClick={() => {
-                            setSelectedSubtype("all");
-                            handleCategorySelect(course.id);
-                          }}
-                          className={`min-h-[38px] rounded-xl border px-3 py-1.5 text-[11px] font-bold transition cursor-pointer ${
-                            active
-                              ? "border-[#f97316] bg-orange-50 text-[#ea580c] shadow-2xs"
-                              : "border-stone-200 bg-stone-50/70 text-stone-700 hover:border-orange-300"
-                          }`}
-                        >
-                          {course.title.replace(/\s*&\s*Generative AI$/i, "")}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {/* Category Group Filter (+ Company Selector when Company-Specific active) */}
-                  <div className={`grid gap-2.5 mb-2.5 ${selectedCourse === "company-specific" ? "sm:grid-cols-2" : "sm:grid-cols-1"}`}>
-                    <div>
-                      <label htmlFor="subtype-selector" className="sr-only">
-                        Interview Type
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="space-y-1.5">
+                      <label htmlFor="subtype-selector" className="block text-[14px] font-medium text-[#555555]">
+                        Category
                       </label>
                       <select
                         id="subtype-selector"
@@ -5895,9 +6022,9 @@ function InterviewRoomInner() {
                             }
                           }
                         }}
-                        className="w-full min-h-[44px] rounded-xl border border-stone-200 bg-stone-50/70 px-3 py-2 text-xs font-semibold text-stone-800 outline-none transition focus:border-orange-500 focus:bg-white cursor-pointer"
+                        className="ps-input w-full bg-[#FAFAFA] cursor-pointer text-[15px]"
                       >
-                        <option value="all">All Interview Categories ({ALL_INTERVIEW_CATEGORIES.length})</option>
+                        <option value="all">All categories ({ALL_INTERVIEW_CATEGORIES.length})</option>
                         {INTERVIEW_SUBTYPES.map((st) => (
                           <option key={st.id} value={st.id}>
                             {st.label}
@@ -5906,45 +6033,15 @@ function InterviewRoomInner() {
                       </select>
                     </div>
 
-                    {selectedCourse === "company-specific" && (
-                      <div>
-                        <label htmlFor="company-selector" className="sr-only">
-                          Target Company Simulation
-                        </label>
-                        <select
-                          id="company-selector"
-                          value={selectedCompany}
-                          onChange={(e) => {
-                            const nextComp = e.target.value;
-                            setSelectedCompany(nextComp);
-                            handleCategorySelect("company-specific", nextComp);
-                          }}
-                          className="w-full min-h-[44px] rounded-xl border border-stone-200 bg-stone-50/70 px-3 py-2 text-xs font-semibold text-stone-800 outline-none transition focus:border-orange-500 focus:bg-white cursor-pointer"
-                        >
-                          {["Global Tech Companies", "Indian IT Companies", "Indian Product Companies and Startups"].map((grp) => (
-                            <optgroup key={grp} label={grp}>
-                              {COMPANY_PROFILES.filter((comp) => comp.group === grp).map((comp) => (
-                                <option key={comp.id} value={comp.id}>
-                                  {comp.name} ({grp.replace(" Companies", "")})
-                                </option>
-                              ))}
-                            </optgroup>
-                          ))}
-                        </select>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="grid sm:grid-cols-2 gap-2.5">
-                    <div>
-                      <label htmlFor="course-selector" className="sr-only">
-                        All Tracks
+                    <div className="space-y-1.5">
+                      <label htmlFor="course-selector" className="block text-[14px] font-medium text-[#555555]">
+                        Topic
                       </label>
                       <select
                         id="course-selector"
                         value={selectedCourse}
                         onChange={(e) => handleCategorySelect(e.target.value)}
-                        className="w-full min-h-[44px] rounded-xl border border-stone-200 bg-stone-50/70 px-3 py-2 text-xs font-semibold text-stone-800 outline-none transition focus:border-orange-500 focus:bg-white cursor-pointer"
+                        className="ps-input w-full bg-[#FAFAFA] cursor-pointer text-[15px]"
                       >
                         {INTERVIEW_SUBTYPES.map((st) => {
                           const groupCats = availableCategories.filter((c) => c.subtype === st.id);
@@ -5961,114 +6058,258 @@ function InterviewRoomInner() {
                         })}
                       </select>
                     </div>
-
-                    <div>
-                      <label htmlFor="module-selector" className="sr-only">
-                        Focus Module
-                      </label>
-                      <select
-                        id="module-selector"
-                        value={selectedModule}
-                        onChange={(e) => {
-                          const newModuleId = e.target.value;
-                          setSelectedModule(newModuleId);
-                          setSelectedSubtopic("all");
-                          initializeSession(selectedCourse, newModuleId, selectedLevel, { subtopicId: "all" });
-                        }}
-                        className="w-full min-h-[44px] rounded-xl border border-stone-200 bg-stone-50/70 px-3 py-2 text-xs font-semibold text-stone-800 outline-none transition focus:border-orange-500 focus:bg-white cursor-pointer"
-                      >
-                        {(currentCourse.modules || []).map((m) => (
-                          <option key={m.id} value={m.id}>
-                            {m.title}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
                   </div>
 
-                  {/* Role, Interview Round, Difficulty & Subtopic Refinement */}
-                  <div className={`grid gap-2.5 mt-2.5 ${availableSubtopics.length > 0 ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
-                    <div>
-                      <label htmlFor="role-selector" className="sr-only">
-                        Target Role
+                  {selectedCourse === "company-specific" && (
+                    <div className="space-y-1.5">
+                      <label htmlFor="company-selector" className="block text-[14px] font-medium text-[#555555]">
+                        Company practice profile (independent simulation)
                       </label>
                       <select
-                        id="role-selector"
-                        value={selectedRole}
+                        id="company-selector"
+                        value={selectedCompany}
                         onChange={(e) => {
-                          const nextRole = e.target.value;
-                          setSelectedRole(nextRole);
-                          setSelectedRound("all");
-                          initializeSession(selectedCourse, selectedModule, selectedLevel, {
-                            role: nextRole,
-                            interviewRound: "all",
-                          });
+                          const nextComp = e.target.value;
+                          setSelectedCompany(nextComp);
+                          handleCategorySelect("company-specific", nextComp);
                         }}
-                        className="w-full min-h-[44px] rounded-xl border border-stone-200 bg-stone-50/70 px-3 py-2 text-xs font-semibold text-stone-800 outline-none transition focus:border-orange-500 focus:bg-white cursor-pointer"
+                        className="ps-input w-full bg-[#FAFAFA] cursor-pointer text-[15px]"
                       >
-                        <option value="">Role: Auto / Default</option>
-                        {availableRoles.map((r) => (
-                          <option key={r} value={r}>
-                            {r}
-                          </option>
+                        {["Global Tech Companies", "Indian IT Companies", "Indian Product Companies and Startups"].map((grp) => (
+                          <optgroup key={grp} label={grp}>
+                            {COMPANY_PROFILES.filter((comp) => comp.group === grp).map((comp) => (
+                              <option key={comp.id} value={comp.id}>
+                                {comp.name}
+                              </option>
+                            ))}
+                          </optgroup>
                         ))}
                       </select>
                     </div>
+                  )}
+                </div>
 
-                    <div>
-                      <label htmlFor="round-selector" className="sr-only">
-                        Interview Round
-                      </label>
-                      <select
-                        id="round-selector"
-                        value={selectedRound}
-                        onChange={(e) => {
-                          const nextRound = e.target.value;
-                          setSelectedRound(nextRound);
-                          initializeSession(selectedCourse, selectedModule, selectedLevel, {
-                            interviewRound: nextRound,
-                          });
-                        }}
-                        className="w-full min-h-[44px] rounded-xl border border-stone-200 bg-stone-50/70 px-3 py-2 text-xs font-semibold text-stone-800 outline-none transition focus:border-orange-500 focus:bg-white cursor-pointer"
-                      >
-                        <option value="all">Round: All / Mixed</option>
-                        {availableRounds.map((rd) => (
-                          <option key={rd.id} value={rd.id}>
-                            {rd.label}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
+                {/* 2. Experience Level */}
+                <div className="space-y-2.5">
+                  <p className="text-[14px] font-semibold text-[#111111]">
+                    2. Experience level
+                  </p>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 items-stretch">
+                    {levelOptions.map((lvl) => {
+                      const active = selectedExperience === lvl.id;
+                      const legacyLvl = lvl.legacyId || "mid";
+                      return (
+                        <button
+                          key={lvl.id}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => {
+                            setSelectedExperience(lvl.id);
+                            setSelectedLevel(legacyLvl);
+                            initializeSession(selectedCourse, selectedModule, legacyLvl, {
+                              experienceLevel: lvl.id,
+                            });
+                          }}
+                          className={`flex flex-col justify-start min-h-[76px] h-full rounded-lg border px-3 py-2.5 text-left cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B2C] ${
+                            active
+                              ? "border-[#111111] bg-[#FFF4EE] text-[#111111] ring-1 ring-[#FF6B2C]/60"
+                              : "border-[#E5E5E5] bg-[#FAFAFA] text-[#555555] hover:border-[#D4D4D8] hover:bg-white"
+                          }`}
+                        >
+                          <span className="block text-[13px] font-semibold text-[#111111] leading-snug">{lvl.label}</span>
+                          <span className="block mt-1 text-[12px] text-[#555555] leading-snug">{lvl.hint}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
 
-                    <div>
-                      <label htmlFor="difficulty-selector" className="sr-only">
-                        Difficulty
-                      </label>
-                      <select
-                        id="difficulty-selector"
-                        value={selectedDifficulty}
-                        onChange={(e) => {
-                          const nextDiff = e.target.value;
-                          setSelectedDifficulty(nextDiff);
-                          initializeSession(selectedCourse, selectedModule, selectedLevel, {
-                            difficulty: nextDiff,
-                          });
-                        }}
-                        className="w-full min-h-[44px] rounded-xl border border-stone-200 bg-stone-50/70 px-3 py-2 text-xs font-semibold text-stone-800 outline-none transition focus:border-orange-500 focus:bg-white cursor-pointer"
-                      >
-                        <option value="adaptive">Difficulty: Adaptive</option>
-                        {DIFFICULTY_LEVELS.map((d) => (
-                          <option key={d.id} value={d.id}>
-                            Difficulty: {d.label}
-                          </option>
-                        ))}
-                      </select>
+                {/* 3. Answer Mode (Text or Video) */}
+                <div className="space-y-2.5">
+                  <p className="text-[14px] font-semibold text-[#111111]">
+                    3. Answer mode
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-stretch">
+                    <button
+                      type="button"
+                      aria-pressed={textOnlyMode}
+                      onClick={() => {
+                        setTextOnlyMode(true);
+                        textOnlyModeRef.current = true;
+                      }}
+                      className={`flex flex-col justify-start min-h-[68px] rounded-lg border px-4 py-3 text-left cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B2C] ${
+                        textOnlyMode
+                          ? "border-[#111111] bg-[#FFF4EE] ring-1 ring-[#FF6B2C]/50"
+                          : "border-[#E5E5E5] bg-[#FAFAFA] hover:border-[#D4D4D8] hover:bg-white"
+                      }`}
+                    >
+                      <span className="flex items-center gap-2 text-[14px] font-semibold text-[#111111]">
+                        <MessageSquare size={15} className={textOnlyMode ? "text-[#C2410C]" : "text-[#555555]"} aria-hidden="true" />
+                        <span>Text mode</span>
+                      </span>
+                      <span className="block mt-0.5 text-[12px] text-[#555555]">
+                        No mic or camera
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      aria-pressed={!textOnlyMode}
+                      onClick={() => {
+                        setTextOnlyMode(false);
+                        textOnlyModeRef.current = false;
+                        setIncludeCameraPreview(true);
+                      }}
+                      className={`flex flex-col justify-start min-h-[68px] rounded-lg border px-4 py-3 text-left cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B2C] ${
+                        !textOnlyMode
+                          ? "border-[#111111] bg-[#FFF4EE] ring-1 ring-[#FF6B2C]/50"
+                          : "border-[#E5E5E5] bg-[#FAFAFA] hover:border-[#D4D4D8] hover:bg-white"
+                      }`}
+                    >
+                      <span className="flex items-center gap-2 text-[14px] font-semibold text-[#111111]">
+                        <Video size={15} className={!textOnlyMode ? "text-[#C2410C]" : "text-[#555555]"} aria-hidden="true" />
+                        <span>Video mode</span>
+                      </span>
+                      <span className="block mt-0.5 text-[12px] text-[#555555]">
+                        Camera &amp; mic stage
+                      </span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Collapsed Advanced Options */}
+                <details className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] group">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 min-h-[44px] text-[15px] font-semibold text-[#111111] hover:bg-stone-100/70 rounded-xl [&::-webkit-details-marker]:hidden">
+                    <span className="flex flex-wrap items-center gap-2">
+                      <span>Advanced options</span>
+                      {(() => {
+                        const count =
+                          (selectedRole ? 1 : 0) +
+                          (selectedRound && selectedRound !== "all" ? 1 : 0) +
+                          (selectedDifficulty && selectedDifficulty !== "adaptive" ? 1 : 0) +
+                          (selectedModule && selectedModule !== "all" ? 1 : 0) +
+                          (selectedSubtopic && selectedSubtopic !== "all" ? 1 : 0);
+                        return count > 0 ? (
+                          <span className="text-[14px] font-normal text-[#c2410c]">
+                            ({count} customized)
+                          </span>
+                        ) : null;
+                      })()}
+                    </span>
+                    <ChevronDown
+                      size={18}
+                      aria-hidden="true"
+                      className="shrink-0 text-[#555555] group-open:rotate-180 group-open:text-[#c2410c]"
+                    />
+                  </summary>
+
+                  <div className="border-t border-[#E5E5E5] p-4 space-y-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="space-y-1.5">
+                        <label htmlFor="role-selector" className="block text-[14px] font-medium text-[#555555]">
+                          Target role
+                        </label>
+                        <select
+                          id="role-selector"
+                          value={selectedRole}
+                          onChange={(e) => {
+                            const nextRole = e.target.value;
+                            setSelectedRole(nextRole);
+                            setSelectedRound("all");
+                            initializeSession(selectedCourse, selectedModule, selectedLevel, {
+                              role: nextRole,
+                              interviewRound: "all",
+                            });
+                          }}
+                          className="ps-input w-full bg-white cursor-pointer text-[15px]"
+                        >
+                          <option value="">Auto (recommended for topic)</option>
+                          {availableRoles.map((r) => (
+                            <option key={r} value={r}>
+                              {r}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label htmlFor="round-selector" className="block text-[14px] font-medium text-[#555555]">
+                          Interview round
+                        </label>
+                        <select
+                          id="round-selector"
+                          value={selectedRound}
+                          onChange={(e) => {
+                            const nextRound = e.target.value;
+                            setSelectedRound(nextRound);
+                            initializeSession(selectedCourse, selectedModule, selectedLevel, {
+                              interviewRound: nextRound,
+                            });
+                          }}
+                          className="ps-input w-full bg-white cursor-pointer text-[15px]"
+                        >
+                          <option value="all">Mixed rounds</option>
+                          {availableRounds.map((rd) => (
+                            <option key={rd.id} value={rd.id}>
+                              {rd.label}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label htmlFor="difficulty-selector" className="block text-[14px] font-medium text-[#555555]">
+                          Difficulty override
+                        </label>
+                        <select
+                          id="difficulty-selector"
+                          value={selectedDifficulty}
+                          onChange={(e) => {
+                            const nextDiff = e.target.value;
+                            setSelectedDifficulty(nextDiff);
+                            initializeSession(selectedCourse, selectedModule, selectedLevel, {
+                              difficulty: nextDiff,
+                            });
+                          }}
+                          className="ps-input w-full bg-white cursor-pointer text-[15px]"
+                        >
+                          <option value="adaptive">Match experience level</option>
+                          {DIFFICULTY_LEVELS.map((d) => (
+                            <option key={d.id} value={d.id}>
+                              {d.label}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label htmlFor="module-selector" className="block text-[14px] font-medium text-[#555555]">
+                          Focus module
+                        </label>
+                        <select
+                          id="module-selector"
+                          value={selectedModule}
+                          onChange={(e) => {
+                            const newModuleId = e.target.value;
+                            setSelectedModule(newModuleId);
+                            setSelectedSubtopic("all");
+                            initializeSession(selectedCourse, newModuleId, selectedLevel, { subtopicId: "all" });
+                          }}
+                          className="ps-input w-full bg-white cursor-pointer text-[15px]"
+                        >
+                          {(currentCourse.modules || []).map((m) => (
+                            <option key={m.id} value={m.id}>
+                              {m.title}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
                     </div>
 
                     {availableSubtopics.length > 0 && (
-                      <div>
-                        <label htmlFor="subtopic-selector" className="sr-only">
-                          Focus Subtopic
+                      <div className="space-y-1.5">
+                        <label htmlFor="subtopic-selector" className="block text-[14px] font-medium text-[#555555]">
+                          Focus subtopic
                         </label>
                         <select
                           id="subtopic-selector"
@@ -6080,9 +6321,9 @@ function InterviewRoomInner() {
                               subtopicId: nextSub,
                             });
                           }}
-                          className="w-full min-h-[44px] rounded-xl border border-stone-200 bg-stone-50/70 px-3 py-2 text-xs font-semibold text-stone-800 outline-none transition focus:border-orange-500 focus:bg-white cursor-pointer"
+                          className="ps-input w-full bg-white cursor-pointer text-[15px]"
                         >
-                          <option value="all">All Subtopics ({availableSubtopics.length})</option>
+                          <option value="all">All subtopics ({availableSubtopics.length})</option>
                           {availableSubtopics.map((st) => (
                             <option key={st.id} value={st.id}>
                               {st.title}
@@ -6091,66 +6332,31 @@ function InterviewRoomInner() {
                         </select>
                       </div>
                     )}
-                  </div>
-                </div>
 
-                {/* Tap 2: Experience Level */}
-                <div>
-                  <span className="block text-[11px] font-bold uppercase tracking-wider text-stone-700 font-mono mb-2">
-                    2. Experience Level
-                  </span>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                    {levelOptions.map((lvl) => {
-                      const active = selectedExperience === lvl.id;
-                      const legacyLvl = lvl.legacyId || "mid";
-                      return (
-                        <button
-                          key={lvl.id}
-                          type="button"
-                          onClick={() => {
-                            setSelectedExperience(lvl.id);
-                            setSelectedLevel(legacyLvl);
-                            initializeSession(selectedCourse, selectedModule, legacyLvl, {
-                              experienceLevel: lvl.id,
-                            });
-                          }}
-                          className={`min-h-[44px] rounded-xl border px-2.5 py-2 text-left transition cursor-pointer ${
-                            active
-                              ? "border-[#f97316] bg-orange-50 text-[#ea580c] ring-1 ring-orange-200"
-                              : "border-stone-200 bg-stone-50/60 text-stone-700 hover:border-orange-300"
-                          }`}
-                        >
-                          <span className="block text-xs font-extrabold">{lvl.label}</span>
-                          <span className="block text-[10px] text-stone-500">{lvl.hint}</span>
-                        </button>
-                      );
-                    })}
+                    <ResumeJdPanel
+                      apiUrl={API_URL}
+                      buildInterviewHeaders={buildInterviewHeaders}
+                      role={selectedRole}
+                      difficulty={selectedDifficulty}
+                      onProfileChange={(nextProfile) => {
+                        const active = Boolean(nextProfile);
+                        personalizationActiveRef.current = active;
+                        answersRef.current = [];
+                        setCurrentQuestion(null);
+                        initializeSession(selectedCourse, selectedModule, selectedLevel, {
+                          usePersonalization: active,
+                        });
+                      }}
+                    />
                   </div>
-                </div>
-
-                {/* Phase 2: Optional collapsed-by-default Resume + JD Personalization */}
-                <ResumeJdPanel
-                  apiUrl={API_URL}
-                  buildInterviewHeaders={buildInterviewHeaders}
-                  role={selectedRole}
-                  difficulty={selectedDifficulty}
-                  onProfileChange={(nextProfile) => {
-                    const active = Boolean(nextProfile);
-                    personalizationActiveRef.current = active;
-                    answersRef.current = [];
-                    setCurrentQuestion(null);
-                    initializeSession(selectedCourse, selectedModule, selectedLevel, {
-                      usePersonalization: active,
-                    });
-                  }}
-                />
+                </details>
               </div>
 
               {queueError && (
-                <div className="mt-4 rounded-2xl border border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-900 flex items-start gap-2.5">
-                  <AlertCircle size={16} className="shrink-0 mt-0.5 text-amber-700" />
+                <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-[14px] text-amber-900 flex items-start gap-2.5">
+                  <AlertCircle size={18} className="shrink-0 mt-0.5 text-amber-700" />
                   <div>
-                    <p className="font-bold">Interview Capacity Reached</p>
+                    <p className="font-semibold">Interview capacity reached</p>
                     <p className="mt-0.5 leading-relaxed">{queueError}</p>
                   </div>
                 </div>
@@ -6159,27 +6365,19 @@ function InterviewRoomInner() {
               {sessionConflictError && (
                 <div
                   role="alert"
-                  className="mt-4 rounded-2xl border border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-900 flex items-start gap-2.5"
+                  className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-[14px] text-amber-900 flex items-start gap-2.5"
                 >
-                  <AlertCircle size={16} className="shrink-0 mt-0.5 text-amber-700" />
+                  <AlertCircle size={18} className="shrink-0 mt-0.5 text-amber-700" />
                   <div>
-                    <p className="font-bold">Session Active Elsewhere</p>
+                    <p className="font-semibold">Session active elsewhere</p>
                     <p className="mt-0.5 leading-relaxed">{sessionConflictError}</p>
                   </div>
                 </div>
               )}
 
-              <div className="mt-5 rounded-2xl border border-[#e7e3da] bg-[#faf8f4] p-3.5 sm:p-4 space-y-2.5">
-                <div className="flex items-start gap-2.5">
-                  <ShieldCheck size={16} className="shrink-0 mt-0.5 text-[#ea580c]" />
-                  <div className="space-y-1 text-[11px] sm:text-xs text-stone-600 leading-relaxed">
-                    <p className="font-bold text-[#18181b]">Session Integrity Notice</p>
-                    <p>
-                      Tab changes, fullscreen exits, and camera/microphone interruptions may be recorded in your session summary. Technical interruptions are separated from navigation events, and raw audio or video is not permanently stored.
-                    </p>
-                  </div>
-                </div>
-                <label className="flex items-start gap-2.5 pt-1 cursor-pointer select-none">
+              {/* Concise Integrity / Privacy Consent */}
+              <div className="border-t border-[#E5E5E5] pt-5 space-y-3">
+                <label className="flex items-start gap-3 cursor-pointer select-none">
                   <input
                     type="checkbox"
                     checked={integrityConsent}
@@ -6189,103 +6387,213 @@ function InterviewRoomInner() {
                       integrityConsentRef.current = next;
                       if (next) setIntegrityConsentError("");
                     }}
-                    className="mt-0.5 h-4 w-4 rounded border-stone-300 text-[#f97316] focus:ring-[#f97316] accent-[#f97316] cursor-pointer"
+                    className="mt-1 h-4 w-4 shrink-0 rounded border-stone-300 accent-[#c2410c] cursor-pointer"
                   />
-                  <span className="text-[11px] sm:text-xs font-medium text-stone-700 leading-snug">
+                  <span className="text-[14px] text-[#555555] leading-[1.5]">
                     {textOnlyMode
-                      ? "Optional: I consent to recording tab-switch events in my interview summary."
-                      : "I understand and consent to basic session integrity monitoring during this interview."}
+                      ? "Optional: record tab-switch events in my interview summary."
+                      : "I consent to basic session integrity monitoring (tab switches and device status). Raw audio and video are not stored persistently."}
                   </span>
                 </label>
+
+                {hasAnyPhase3Policy && !textOnlyMode && (
+                  <p className="text-[14px] text-[#555555] pl-7">
+                    Additional on-device checks enabled by policy:
+                    {screenShareMode !== "disabled" ? ` screen sharing (${screenShareMode})` : ""}
+                    {proctoringPolicy?.faceDetection?.enabled ? " · multiple-face check" : ""}
+                    {proctoringPolicy?.phoneDetection?.enabled ? " · phone check" : ""}
+                    {isMonitorCheckEnabledByPolicy ? " · display check" : ""}.
+                  </p>
+                )}
+
+                {!textOnlyMode && screenShareMode !== "disabled" && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] px-4 py-3 text-[14px]">
+                    <span className="inline-flex items-center gap-2 font-medium text-[#111111]">
+                      <Monitor size={15} className="text-[#555555]" aria-hidden="true" />
+                      {screenShareActive
+                        ? `Sharing: ${SURFACE_LABELS[screenShareSurface] || screenShareSurface || "Active"}`
+                        : screenShareMode === "required"
+                        ? "Screen sharing required"
+                        : "Optional screen sharing"}
+                    </span>
+                    {isScreenShareSupported() ? (
+                      <button
+                        type="button"
+                        onClick={handleStartScreenShare}
+                        className="ps-btn ps-btn-ghost min-h-[38px]"
+                      >
+                        {screenShareActive ? "Change screen" : "Share screen"}
+                      </button>
+                    ) : (
+                      <span className="text-[#555555]">Unsupported browser</span>
+                    )}
+                    {screenShareError && (
+                      <p role="alert" className="w-full text-[14px] font-semibold text-amber-800">
+                        {screenShareError}
+                      </p>
+                    )}
+                  </div>
+                )}
+
+                {!textOnlyMode && isMonitorCheckEnabledByPolicy && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] px-4 py-3 text-[14px]">
+                    <span className="text-[#555555]">
+                      {monitorCheckResult ? monitorCheckResult.message : "Optional display check"}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleRunMonitorCheck}
+                      disabled={monitorChecking}
+                      className="ps-btn ps-btn-ghost min-h-[38px] disabled:opacity-60"
+                    >
+                      {monitorChecking ? "Checking..." : monitorCheckResult ? "Re-check" : "Check displays"}
+                    </button>
+                    {monitorCheckResult?.status === "unsupported" && (
+                      <p className="w-full text-[14px] text-[#555555]">
+                        {MONITOR_CHECK_LIMITATIONS_NOTE}
+                      </p>
+                    )}
+                  </div>
+                )}
+
                 {integrityConsentError && !textOnlyMode && (
-                  <p role="alert" className="text-[11px] font-semibold text-amber-800 pl-6">
+                  <p role="alert" className="text-[14px] font-semibold text-amber-800 pl-7">
                     {integrityConsentError}
                   </p>
                 )}
               </div>
 
-              <div className="mt-6 pt-5 border-t border-[#e7e3da] space-y-2.5">
+              {/* 4. Launch Action */}
+              <div className="space-y-3 pt-1">
                 {queueState.isQueued ? (
-                  <div className="rounded-2xl border border-orange-200 bg-orange-50/80 p-4 shadow-sm">
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="flex items-center gap-1.5 text-xs font-bold text-orange-800">
-                        <Loader2 size={15} className="animate-spin text-orange-600" />
+                  <div className="rounded-xl border border-orange-200 bg-orange-50 p-4 space-y-2">
+                    <div className="flex items-center justify-between gap-2 text-[14px] font-semibold text-[#111111]">
+                      <span className="flex items-center gap-2">
+                        <Loader2 size={16} className="animate-spin text-[#c2410c]" />
                         {queueState.admittedConfirmation
-                          ? "Slot Confirmed — Starting Interview"
-                          : "Waiting for Next Available Slot"}
+                          ? "Slot confirmed — starting interview"
+                          : "Waiting for next available slot"}
                       </span>
-                      <span className="rounded-md bg-orange-200/80 px-2 py-0.5 text-[11px] font-mono font-bold text-orange-950">
+                      <span className="tabular-nums text-[#c2410c]">
                         {queueState.admittedConfirmation
-                          ? "ADMITTED"
-                          : `Position #${queueState.position} of ${queueState.total}`}
+                          ? "Admitted"
+                          : `#${queueState.position} of ${queueState.total}`}
                       </span>
                     </div>
-                    <p className="text-xs text-stone-600 leading-relaxed">
+                    <p className="text-[14px] text-[#555555]">
                       {queueState.admittedConfirmation
-                        ? "You have been admitted! Preparing your interview room now."
-                        : `All active interview slots are currently occupied (${queueState.candidatesAhead ?? Math.max(0, (queueState.position || 1) - 1)} candidate(s) ahead of you). You will be admitted automatically the instant an active session finishes.`}
+                        ? "Preparing your interview room now."
+                        : `Ahead: ${queueState.candidatesAhead ?? Math.max(0, (queueState.position || 1) - 1)} · Est. wait: ~${queueState.estimatedWaitSeconds || 45}s`}
                     </p>
-                    <div className="mt-3.5 flex items-center justify-between text-xs text-stone-500 font-mono">
-                      <span>
-                        {queueState.admittedConfirmation
-                          ? "Status: Admitted"
-                          : `Ahead: ${queueState.candidatesAhead ?? Math.max(0, (queueState.position || 1) - 1)} · Est. wait: ~${queueState.estimatedWaitSeconds || 45}s`}
-                      </span>
-                      {!queueState.admittedConfirmation && (
-                        <button
-                          type="button"
-                          onClick={handleLeaveQueue}
-                          className="text-xs font-semibold text-stone-600 hover:text-stone-900 underline underline-offset-2 cursor-pointer transition"
-                        >
-                          Leave Queue
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                ) : (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => handleStartInterview({ mode: textOnlyMode ? "text" : "voice" })}
-                      disabled={sessionLoading || Boolean(guestQuotaError)}
-                      className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-[#f97316] hover:bg-[#ea580c] px-6 py-3.5 text-sm font-bold text-white shadow-xl shadow-orange-500/20 transition hover:scale-[1.01] active:scale-95 disabled:opacity-50 cursor-pointer"
-                    >
-                      {sessionLoading ? (
-                        <>
-                          <Loader2 size={18} className="animate-spin" />
-                          <span>Preparing Session...</span>
-                        </>
-                      ) : textOnlyMode ? (
-                        <>
-                          <MessageSquare size={17} />
-                          <span>Start Text-Only Interview</span>
-                          <ChevronRight size={18} />
-                        </>
-                      ) : (
-                        <>
-                          <Video size={17} />
-                          <Mic size={17} />
-                          <span>{micReady && cameraReady ? "Start Voice/Video Interview" : "Allow Camera & Mic & Start"}</span>
-                          <ChevronRight size={18} />
-                        </>
-                      )}
-                    </button>
-
-                    {!textOnlyMode && (
+                    {!queueState.admittedConfirmation && (
                       <button
                         type="button"
-                        onClick={handleStartTextOnlyInterview}
-                        disabled={sessionLoading || Boolean(guestQuotaError)}
-                        className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl border border-[#e7e3da] bg-[#faf8f4] hover:border-orange-300 px-5 py-2.5 text-xs font-bold text-stone-700 hover:text-[#ea580c] transition disabled:opacity-50 cursor-pointer"
+                        onClick={handleLeaveQueue}
+                        className="text-[14px] font-semibold text-[#111111] underline underline-offset-2 cursor-pointer"
                       >
-                        <MessageSquare size={15} />
-                        <span>Start Text Interview (no mic, no camera)</span>
+                        Leave queue
                       </button>
                     )}
-                  </>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => handleStartInterview({ mode: textOnlyMode ? "text" : "voice" })}
+                    disabled={sessionLoading || Boolean(guestQuotaError)}
+                    className="ps-btn ps-btn-primary w-full min-h-[48px] text-[16px] disabled:opacity-50"
+                  >
+                    {sessionLoading ? (
+                      <>
+                        <Loader2 size={18} className="animate-spin" />
+                        <span>Preparing session...</span>
+                      </>
+                    ) : textOnlyMode ? (
+                      <>
+                        <MessageSquare size={17} aria-hidden="true" />
+                        <span>Start text interview</span>
+                        <ChevronRight size={18} aria-hidden="true" />
+                      </>
+                    ) : (
+                      <>
+                        <Mic size={17} aria-hidden="true" />
+                        <span>{micReady && cameraReady ? "Start voice interview" : "Allow camera & mic and start"}</span>
+                        <ChevronRight size={18} aria-hidden="true" />
+                      </>
+                    )}
+                  </button>
                 )}
+
+                <p className="text-[14px] text-[#555555]">
+                  Standard sprint: {DEFAULT_SESSION_QUESTIONS} questions ({QUESTION_WINDOW_SECONDS}s each). Your first question is free—no sign-up required.
+                </p>
               </div>
             </div>
+
+            {/* Right Sidebar: Session Summary / Device Setup (camera preview ONLY in Voice mode!) */}
+            <aside className="lg:col-span-5 space-y-5">
+              {textOnlyMode ? (
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 space-y-3 ps-tab-panel-enter">
+                  <h2 className="text-[18px] font-semibold text-[#111111]">
+                    Text mode selected
+                  </h2>
+                  <p className="text-[14px] text-[#555555] leading-[1.6]">
+                    No microphone or camera is required. Read each question and type your response directly to receive the same score and rubric feedback.
+                  </p>
+                </div>
+              ) : (
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 space-y-4 ps-tab-panel-enter">
+                  <div className="space-y-1">
+                    <h2 className="text-[18px] font-semibold text-[#111111]">
+                      Camera &amp; microphone check
+                    </h2>
+                    <p className="text-[14px] text-[#555555] leading-[1.5]">
+                      Voice/Video mode checks both devices before starting. Prefer not to use them? Switch to Text mode.
+                    </p>
+                  </div>
+
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-[#262626] bg-[#111111]">
+                    <video
+                      ref={setCameraVideoNode}
+                      autoPlay
+                      muted
+                      playsInline
+                      onLoadedMetadata={(e) => e.target.play().catch(() => {})}
+                      className="h-full w-full object-cover scale-x-[-1]"
+                    />
+                    {!cameraReady && (
+                      <div className="absolute inset-0 flex items-center justify-center bg-[#111111]/90 p-4 text-center text-white">
+                        <div className="space-y-2">
+                          <Video size={24} className="mx-auto text-[#FF6B2C]" aria-hidden="true" />
+                          <p className="text-[14px]">
+                            {cameraError || "Camera preview activates when you allow access."}
+                          </p>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3 text-[14px] text-[#555555]">
+                    <span>Mic: <strong className="text-[#111111]">{micReady ? "Ready" : "Not checked"}</strong></span>
+                    <span aria-hidden="true">·</span>
+                    <span>Camera: <strong className="text-[#111111]">{cameraReady ? "Ready" : "Not checked"}</strong></span>
+                  </div>
+
+                  {(permissionError || micError || cameraError) && (
+                    <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-[14px] text-rose-900 space-y-2.5">
+                      <p className="font-semibold">Camera &amp; microphone access needed</p>
+                      <p className="leading-relaxed">{permissionError || micError || cameraError}</p>
+                      <button
+                        type="button"
+                        onClick={() => startCamera()}
+                        className="ps-btn ps-btn-secondary min-h-[40px]"
+                      >
+                        Retry device check
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+            </aside>
           </div>
         </div>
       </div>
@@ -6324,54 +6632,75 @@ function InterviewRoomInner() {
       transcriptionFailureRef.current ||
       (micEnabledRef.current && Boolean(micError)));
 
+  const isVideoMode = !textOnlyMode && (includeCameraPreview || cameraEnabled);
+  const progressPercent = Math.min(
+    100,
+    Math.max(0, Math.round(((Math.min(currentIdx + 1, levelTotalQuestions)) / Math.max(1, levelTotalQuestions)) * 100))
+  );
+  const activeModeLabel = textOnlyMode
+    ? "Text mode"
+    : isVideoMode
+    ? "Video mode"
+    : isFullscreen
+    ? "Voice · Full-screen"
+    : "Voice mode";
+  const waveBarHeights = [14, 24, 38, 20, 46, 30, 42, 18, 34, 22, 44, 26, 16];
+
   return (
-    <div className="relative min-h-screen min-h-[100dvh] lg:h-[100dvh] w-full overflow-x-hidden lg:overflow-hidden bg-[#f6f4ee] text-[#18181b] flex flex-col selection:bg-[#f97316] selection:text-white">
-      {/* Background ambient lighting */}
-      <div className="pointer-events-none fixed -top-40 left-1/4 h-96 w-96 rounded-full bg-orange-500/[0.04] blur-[140px]" />
-      <div className="pointer-events-none fixed bottom-10 right-10 h-80 w-80 rounded-full bg-amber-500/[0.04] blur-[130px]" />
-
-      {/* Header (Compact 58-62px sticky on mobile, fixed/shrink-0 on desktop) */}
-      <header className="sticky top-0 lg:relative z-20 h-[58px] sm:h-[62px] shrink-0 border-b border-[#e7e3da] bg-white/95 backdrop-blur-xl px-3 sm:px-4 md:px-6">
-        <div className="flex h-full items-center justify-between gap-2">
-          <div className="sm:hidden shrink-0">
-            <Logo size="xs" />
+    <div className="relative min-h-screen min-h-[100dvh] lg:h-[100dvh] w-full overflow-x-hidden lg:overflow-hidden bg-[#FAFAFA] text-[#111111] flex flex-col selection:bg-[#FF6B2C]/20 selection:text-[#111111] ps-page-enter">
+      {/* Unified System A Studio Header */}
+      <header className="sticky top-0 lg:relative z-20 h-14 shrink-0 border-b border-[#E5E5E5] bg-white px-4 sm:px-6">
+        <div className="mx-auto flex h-full max-w-[1280px] items-center justify-between gap-3">
+          {/* Left: Logo mark + Track title */}
+          <div className="flex items-center gap-3 min-w-0">
+            <Link to="/" aria-label="PrepSpaces home" className="shrink-0 flex items-center">
+              <Logo size="xs" markOnly className="sm:hidden" />
+              <Logo size="sm" className="hidden sm:inline-flex" />
+            </Link>
+            <span className="h-4 w-px bg-[#E5E5E5] shrink-0" aria-hidden="true" />
+            <span className="text-[13px] sm:text-[14px] font-semibold text-[#111111] truncate max-w-[160px] sm:max-w-[260px] lg:max-w-[360px]">
+              {session?.track || currentQuestion?.topic || "AI Engineering"}
+            </span>
           </div>
-          <div className="hidden sm:block shrink-0">
-            <Logo size="sm" />
-          </div>
 
-          {/* Center Timer & Session info */}
-          <div className="flex items-center gap-2 md:gap-4 min-w-0">
-            <div className="hidden md:flex items-center gap-2 rounded-full border border-[#e7e3da] bg-stone-50/80 px-3.5 py-1 shadow-2xs max-w-[200px] xl:max-w-[300px]">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-stone-700 truncate">
-                {session?.track || currentQuestion?.topic || "AI Engineering Track"}
-              </span>
+          {/* Center / Right: Timer, Question Counter, Mode Badge & Actions */}
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <div className="flex items-center gap-1.5 rounded-md border border-[#E5E5E5] bg-[#FAFAFA] px-2.5 py-1 text-[12px] font-semibold text-[#111111] tabular-nums shrink-0 whitespace-nowrap">
+              <Clock className="h-3.5 w-3.5 text-[#FF6B2C]" aria-hidden="true" />
+              <span>{formatTimer(timeRemaining)}</span>
             </div>
 
-            <div className="flex items-center gap-1.5 sm:gap-2 rounded-full border border-orange-200/80 bg-orange-50/60 px-2.5 sm:px-3.5 py-1 text-xs font-semibold text-stone-700 shrink-0 whitespace-nowrap">
-              <Clock className="h-3.5 w-3.5 text-[#ea580c]" />
-              <span className="font-mono font-bold text-stone-900">{formatTimer(timeRemaining)}</span>
-            </div>
-          </div>
-
-          {/* Right Mode indicator & Auth control */}
-          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
-            <div
-              className={`hidden sm:flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider border whitespace-nowrap shrink-0 ${
-                textOnlyMode
-                  ? "bg-orange-50 text-[#ea580c] border-orange-200"
-                  : isFullscreen
-                  ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                  : "bg-amber-50 text-amber-700 border-amber-200"
-              }`}
+            <span
+              data-testid="active-question-progress"
+              className="rounded-md border border-[#E5E5E5] bg-white px-2.5 py-1 text-[12px] font-semibold text-[#111111] tabular-nums whitespace-nowrap shrink-0"
             >
+              {currentQuestion?.isFollowUp
+                ? `Follow-up · Q${Math.min(currentIdx + 1, levelTotalQuestions)}/${levelTotalQuestions}`
+                : `Q${Math.min(currentIdx + 1, levelTotalQuestions)} / ${levelTotalQuestions}`}
+            </span>
+
+            <span className="hidden md:inline-flex items-center gap-1.5 rounded-md border border-[#E5E5E5] bg-[#FAFAFA] px-2.5 py-1 text-[12px] font-medium text-[#555555] whitespace-nowrap shrink-0">
               <span
                 className={`h-1.5 w-1.5 rounded-full ${
-                  textOnlyMode ? "bg-[#f97316]" : isFullscreen ? "bg-emerald-500" : "bg-amber-500 animate-pulse"
+                  textOnlyMode
+                    ? "bg-[#FF6B2C]"
+                    : micEnabled && turnState === "USER_LISTENING"
+                    ? "bg-emerald-500 ps-live-dot"
+                    : "bg-[#FF6B2C]"
                 }`}
+                aria-hidden="true"
               />
-              <span>{textOnlyMode ? "Text-Only Mode" : isFullscreen ? "Full-Screen" : "Voice Mode"}</span>
-            </div>
+              <span>{activeModeLabel}</span>
+            </span>
+
+            <button
+              type="button"
+              onClick={() => handleEndInterview("USER_ENDED")}
+              className="hidden sm:inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#E5E5E5] bg-white px-3 py-1 text-[12px] font-semibold text-[#555555] hover:border-red-300 hover:bg-red-50 hover:text-red-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              <PhoneOff className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>End</span>
+            </button>
 
             {auth?.isAuthenticated ? (
               <button
@@ -6382,557 +6711,573 @@ function InterviewRoomInner() {
                   logout();
                 }}
                 title="Leave and Log Out"
-                className="flex min-h-[38px] items-center gap-1 rounded-xl border border-[#e7e3da] bg-white px-2.5 py-1.5 text-xs font-semibold text-stone-600 hover:text-red-600 hover:border-red-200 transition shadow-2xs cursor-pointer active:scale-95 whitespace-nowrap shrink-0"
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#E5E5E5] bg-white px-2.5 sm:px-3 py-1 text-[12px] font-medium text-[#555555] hover:border-[#111111] hover:text-[#111111] transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
-                <LogOut size={13} />
-                <span className="hidden sm:inline">Log Out</span>
+                <LogOut size={13} aria-hidden="true" />
+                <span className="hidden sm:inline">Log out</span>
               </button>
             ) : (
-              <div className="flex items-center gap-1.5 shrink-0">
-                <span className="hidden sm:inline-flex items-center rounded-full border border-orange-200 bg-orange-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#ea580c]">
-                  Guest Q1 Preview
-                </span>
-                <Link
-                  to="/login"
-                  state={{ from: `${location.pathname}${location.search}` }}
-                  onClick={() => saveAuthReturnTarget(`${location.pathname}${location.search}`)}
-                  className="flex min-h-[38px] items-center gap-1 rounded-xl border border-[#e7e3da] bg-white px-2.5 py-1.5 text-xs font-semibold text-stone-700 hover:border-orange-300 hover:text-[#f97316] transition shadow-2xs whitespace-nowrap shrink-0"
-                >
-                  <User size={13} />
-                  <span>Sign In</span>
-                </Link>
-              </div>
+              <Link
+                to="/login"
+                state={{ from: `${location.pathname}${location.search}` }}
+                onClick={() => saveAuthReturnTarget(`${location.pathname}${location.search}`)}
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#E5E5E5] bg-white px-2.5 sm:px-3 py-1 text-[12px] font-medium text-[#111111] hover:border-[#111111] transition-colors whitespace-nowrap shrink-0"
+              >
+                <User size={13} aria-hidden="true" />
+                <span>Sign in</span>
+              </Link>
             )}
           </div>
         </div>
       </header>
 
+      {/* Thin question progress bar */}
+      <div className="h-[2px] w-full bg-[#E5E5E5] shrink-0" aria-hidden="true">
+        <div
+          className="h-full bg-[#FF6B2C] transition-[width] duration-300 ease-out"
+          style={{ width: `${progressPercent}%` }}
+        />
+      </div>
+
       {sessionConflictError && (
         <div
           role="alert"
-          className="shrink-0 bg-amber-50 border-b border-amber-200 px-4 py-2 text-xs text-amber-900 flex items-center justify-center gap-2"
+          className="shrink-0 bg-amber-50 border-b border-amber-200 px-4 py-2 text-[12px] text-amber-900 flex items-center justify-center gap-2"
         >
-          <AlertCircle size={14} className="shrink-0 text-amber-700" />
+          <AlertCircle size={14} className="shrink-0 text-amber-700" aria-hidden="true" />
           <span>{sessionConflictError}</span>
         </div>
       )}
 
-      {/* Centralized AI Service Cooldown / Fallback Notification Banner */}
       {serviceCooldownNotice && (
-        <div className="relative z-20 border-b border-amber-300 bg-amber-50 px-4 py-2 text-center text-xs font-medium text-amber-900 flex items-center justify-center gap-2">
-          <AlertCircle size={15} className="shrink-0 text-amber-600 animate-pulse" />
+        <div className="relative z-20 border-b border-amber-200 bg-amber-50 px-4 py-2 text-center text-[12px] font-medium text-amber-900 flex items-center justify-center gap-2">
+          <AlertCircle size={14} className="shrink-0 text-amber-700" aria-hidden="true" />
           <span>{serviceCooldownNotice}</span>
           <button
+            type="button"
             onClick={() => setServiceCooldownNotice("")}
-            className="ml-2 rounded px-1.5 py-0.5 text-[10px] font-bold text-amber-800 hover:bg-amber-100 transition cursor-pointer shrink-0"
+            className="ml-2 rounded px-1.5 py-0.5 text-[11px] font-semibold text-amber-800 hover:bg-amber-100 transition cursor-pointer shrink-0"
           >
             Dismiss
           </button>
         </div>
       )}
 
-      {/* Main Grid: Text-Only single-column focus or Voice/Camera 50/50 split-screen */}
-      <main
-        className={`relative z-10 flex-1 lg:min-h-0 w-full lg:overflow-hidden ${
-          textOnlyMode ? "mx-auto max-w-4xl flex flex-col px-2 sm:px-6 py-3 sm:py-4" : "grid grid-cols-1 lg:grid-cols-2"
-        }`}
-      >
-        {/* ===================================================
-            LEFT PANEL: VOICE STUDIO OR OPTIONAL CAMERA FEED
-        =================================================== */}
-        {!textOnlyMode && (
-          <section className="lg:h-full lg:min-h-0 flex flex-col border-b lg:border-b-0 lg:border-r border-[#e7e3da] bg-[#faf8f4]/40 p-2.5 sm:p-4 lg:p-5 lg:overflow-hidden">
-            {includeCameraPreview || cameraEnabled ? (
-              <div className="h-[200px] sm:h-[260px] md:h-[300px] lg:h-auto lg:flex-1 lg:min-h-0 relative flex items-center justify-center overflow-hidden rounded-2xl md:rounded-3xl border border-[#27272a] bg-[#18181b] shadow-xl">
-                {/* Top Overlay: Camera & Mic Status Badges */}
-                <div className="absolute top-3.5 left-3.5 right-3.5 z-20 flex items-center justify-between pointer-events-none">
-                  <div className="flex items-center gap-2 rounded-xl bg-black/65 px-3 py-1.5 backdrop-blur-md border border-white/10 text-[11px] font-mono text-white">
-                    <span
-                      className={`h-2 w-2 rounded-full ${
-                        cameraEnabled && cameraReady
-                          ? "bg-emerald-400 animate-pulse shadow-sm shadow-emerald-400/80"
-                          : "bg-rose-500"
-                      }`}
-                    />
-                    <span className="font-semibold">
-                      {cameraEnabled && cameraReady ? "Camera Active" : "Camera Muted"}
+      {/* Main Studio Frame */}
+      <main className="relative z-10 flex-1 lg:min-h-0 w-full flex flex-col items-center lg:overflow-hidden px-3 sm:px-6 py-4 sm:py-6">
+        <div
+          className={`w-full flex-1 lg:min-h-0 overflow-hidden rounded-xl border border-[#E5E5E5] bg-white shadow-[0_1px_2px_rgba(17,17,17,0.04),0_8px_24px_-16px_rgba(17,17,17,0.08)] flex flex-col ${
+            textOnlyMode
+              ? "max-w-[780px]"
+              : "max-w-[1160px] lg:grid lg:grid-cols-12 lg:divide-x divide-y lg:divide-y-0 divide-[#E5E5E5]"
+          }`}
+        >
+          {/* ===================================================
+              LEFT STAGE: VOICE STUDIO OR VIDEO PREVIEW
+          =================================================== */}
+          {!textOnlyMode && (
+            <section
+              aria-label={isVideoMode ? "Video interview stage" : "AI voice interviewer studio"}
+              className="lg:col-span-5 lg:h-full lg:min-h-0 flex flex-col bg-[#111111] text-white justify-between"
+            >
+              {isVideoMode ? (
+                /* VIDEO MODE STAGE */
+                <div className="relative flex-1 min-h-[240px] sm:min-h-[300px] lg:min-h-0 flex items-center justify-center overflow-hidden bg-[#111111]">
+                  {/* Top status pills */}
+                  <div className="absolute top-3.5 left-3.5 right-3.5 z-20 flex items-center justify-between gap-2 pointer-events-none">
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-black/70 border border-white/10 px-2.5 py-1 text-[11px] font-medium text-neutral-100">
+                      <span
+                        className={`h-1.5 w-1.5 rounded-full ${
+                          cameraEnabled && cameraReady ? "bg-emerald-400 ps-live-dot" : "bg-[#FF6B2C]"
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <span>{cameraEnabled && cameraReady ? "Camera active" : "Camera paused"}</span>
                     </span>
-                  </div>
 
-                  <div className="flex items-center gap-2 rounded-xl bg-black/65 px-3 py-1.5 backdrop-blur-md border border-white/10 text-[11px] font-mono text-stone-200">
-                    <Mic
-                      size={13}
-                      className={
-                        micError
-                          ? "text-rose-400"
-                          : !micReady
-                          ? "text-amber-400"
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-black/70 border border-white/10 px-2.5 py-1 text-[11px] font-medium text-neutral-100">
+                      <Mic
+                        size={12}
+                        className={
+                          micError
+                            ? "text-red-400"
+                            : isPlayingQuestion || turnState === "AI_SPEAKING"
+                            ? "text-[#FF6B2C]"
+                            : micEnabled
+                            ? "text-emerald-400"
+                            : "text-neutral-400"
+                        }
+                        aria-hidden="true"
+                      />
+                      <span>
+                        {micError
+                          ? "Mic error"
                           : isPlayingQuestion || turnState === "AI_SPEAKING"
-                          ? "text-amber-400 animate-pulse"
-                          : micEnabled && turnState === "USER_LISTENING"
-                          ? "text-emerald-400"
-                          : "text-rose-400"
-                      }
-                    />
-                    <span className={micError ? "text-rose-300 font-semibold" : ""}>
-                      {micError
-                        ? "Mic Error"
-                        : !micReady
-                        ? "Mic Disconnected"
-                        : isPlayingQuestion || turnState === "AI_SPEAKING"
-                        ? "AI Speaking (Mic Paused)"
-                        : micEnabled && turnState === "USER_LISTENING"
-                        ? "Mic Active"
-                        : "Muted"}
+                          ? "AI speaking"
+                          : micEnabled
+                          ? "Mic active"
+                          : "Mic muted"}
+                      </span>
                     </span>
                   </div>
-                </div>
 
-                {/* Video Viewport */}
-                <div className="relative w-full h-full flex items-center justify-center overflow-hidden p-1">
+                  {/* Mirrored video feed */}
                   <video
                     ref={setCameraVideoNode}
                     autoPlay
                     playsInline
                     muted
-                    className="max-h-full max-w-full w-full h-full object-contain scale-x-[-1]"
+                    className="h-full w-full object-cover scale-x-[-1]"
                   />
-                </div>
 
-                {!cameraEnabled && (
-                  <div className="absolute inset-0 z-30 flex items-center justify-center bg-[#18181b]/95 backdrop-blur-md">
-                    <div className="text-center text-white p-6">
-                      <VideoOff size={42} className="mx-auto text-rose-400 mb-2.5" />
-                      <p className="text-sm font-bold">Camera Paused</p>
-                      <p className="text-xs text-stone-400 mt-1 max-w-xs">
-                        Click the camera button below to turn your video preview back on
+                  {/* Camera Off / Preview Placeholder */}
+                  {(!cameraEnabled || !cameraReady) && (
+                    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#111111] px-6 text-center">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#FF6B2C] mb-3">
+                        {cameraEnabled ? <Video size={22} aria-hidden="true" /> : <VideoOff size={22} aria-hidden="true" />}
+                      </div>
+                      <p className="text-[14px] font-semibold text-white">
+                        {cameraEnabled ? "Camera preview ready" : "Camera paused"}
+                      </p>
+                      <p className="mt-1 text-[12px] text-neutral-400 max-w-[26ch] leading-relaxed">
+                        {cameraEnabled
+                          ? "Allow camera access to show your video preview."
+                          : "Toggle the camera button below to turn your preview back on."}
+                      </p>
+                    </div>
+                  )}
+
+                  {/* Bottom candidate chip */}
+                  <div className="absolute bottom-3.5 left-3.5 z-20 inline-flex items-center gap-1.5 rounded-md bg-black/70 border border-white/10 px-2.5 py-1 text-[11px] font-medium text-neutral-200">
+                    <span
+                      className={`h-1.5 w-1.5 rounded-full ${
+                        cameraEnabled && cameraReady ? "bg-emerald-400" : "bg-neutral-500"
+                      }`}
+                      aria-hidden="true"
+                    />
+                    <span>You (Candidate)</span>
+                  </div>
+                </div>
+              ) : (
+                /* VOICE-ONLY MODE STUDIO (matches approved homepage InterviewProductDemo) */
+                <div className="flex-1 min-h-[240px] lg:min-h-0 flex flex-col justify-between p-5 sm:p-6">
+                  <div className="flex items-center justify-between gap-2 text-[12px] text-neutral-300">
+                    <span className="inline-flex items-center gap-2 font-medium text-white">
+                      <span className="h-2 w-2 rounded-full bg-[#FF6B2C] ps-live-dot" aria-hidden="true" />
+                      <span>AI Interviewer</span>
+                    </span>
+                    <span className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[11px] font-medium text-neutral-200">
+                      {isPlayingQuestion || turnState === "AI_SPEAKING"
+                        ? "Speaking"
+                        : micEnabled && turnState === "USER_LISTENING"
+                        ? "Listening"
+                        : "Mic muted"}
+                    </span>
+                  </div>
+
+                  <div className="my-8 flex flex-col items-center gap-4 text-center">
+                    <div className="flex h-12 items-end justify-center gap-1.5" aria-hidden="true">
+                      {waveBarHeights.map((height, index) => (
+                        <span
+                          key={index}
+                          className={`w-1 rounded-full transition-colors ${
+                            isPlayingQuestion || turnState === "AI_SPEAKING" || micEnabled
+                              ? "ps-wave-bar " + (index % 3 === 0 ? "bg-[#FF6B2C]" : "bg-neutral-500")
+                              : "bg-neutral-700"
+                          }`}
+                          style={{
+                            height: `${height}px`,
+                            "--ps-wave-delay": `${(index % 5) * 180}ms`,
+                          }}
+                        />
+                      ))}
+                    </div>
+                    <div className="space-y-1">
+                      <p className="text-[14px] font-semibold text-white">
+                        {isPlayingQuestion || turnState === "AI_SPEAKING"
+                          ? "AI Interviewer is speaking"
+                          : micEnabled && turnState === "USER_LISTENING"
+                          ? "Listening to your answer"
+                          : "Microphone is muted"}
+                      </p>
+                      <p className="text-[12px] text-neutral-400 max-w-[28ch] leading-relaxed mx-auto">
+                        Voice-only studio. Speak naturally or edit the live transcript on the right.
                       </p>
                     </div>
                   </div>
-                )}
 
-                <div className="absolute bottom-3.5 left-3.5 z-20 rounded-xl bg-black/65 px-3 py-1 backdrop-blur-md text-[11px] font-mono text-stone-300 flex items-center gap-1.5 border border-white/5">
-                  <span className={`h-1.5 w-1.5 rounded-full ${cameraEnabled && cameraReady ? "bg-emerald-400" : "bg-rose-400"}`} />
-                  <span>You (Candidate)</span>
-                </div>
-              </div>
-            ) : (
-              <div className="h-[190px] sm:h-[240px] lg:h-auto lg:flex-1 lg:min-h-0 relative flex flex-col items-center justify-center overflow-hidden rounded-2xl md:rounded-3xl border border-[#e7e3da] bg-white p-6 text-center shadow-sm">
-                <div
-                  className={`flex h-20 w-20 items-center justify-center rounded-full border-2 transition ${
-                    isPlayingQuestion || turnState === "AI_SPEAKING"
-                      ? "border-amber-300 bg-amber-50 text-amber-600 animate-pulse"
-                      : micEnabled && turnState === "USER_LISTENING"
-                      ? "border-emerald-300 bg-emerald-50 text-emerald-600 shadow-md shadow-emerald-500/10"
-                      : "border-orange-200 bg-orange-50 text-[#ea580c]"
-                  }`}
-                >
-                  {micEnabled ? <Mic size={34} /> : <MicOff size={34} />}
-                </div>
-                <p className="mt-4 text-sm font-extrabold text-[#18181b]">
-                  {isPlayingQuestion || turnState === "AI_SPEAKING"
-                    ? "AI Interviewer is speaking..."
-                    : micEnabled && turnState === "USER_LISTENING"
-                    ? "Voice-Only Interview Active — Listening"
-                    : "Voice-Only Mode (Mic Muted)"}
-                </p>
-                <p className="mt-1.5 text-xs text-stone-500 max-w-xs leading-relaxed">
-                  Camera and microphone are required during the interview.
-                </p>
-              </div>
-            )}
-
-            {/* Centered Media Controls Bar */}
-            <div className="shrink-0 pt-3 pb-0.5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-              {/* End Interview */}
-              <button
-                onClick={() => handleEndInterview("USER_ENDED")}
-                className="flex min-h-[44px] h-11 items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-5 text-xs font-bold text-rose-600 shadow-2xs transition hover:bg-rose-100 active:scale-95 cursor-pointer"
-              >
-                <PhoneOff className="h-4 w-4" />
-                <span>End</span>
-              </button>
-            </div>
-          </section>
-        )}
-
-        {/* ===================================================
-            RIGHT PANEL: AI INTERVIEWER WORKSPACE
-        =================================================== */}
-        <aside
-          className={`flex-1 lg:h-full lg:min-h-0 flex flex-col bg-white lg:overflow-hidden ${
-            textOnlyMode ? "rounded-3xl border border-[#e7e3da] shadow-sm" : ""
-          }`}
-        >
-          {/* Top Subheader */}
-          <div className="shrink-0 border-b border-[#e7e3da] px-4 py-3 sm:px-6 sm:py-3.5 bg-[#faf8f4]/70">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#f97316] to-[#ea580c] text-white shadow-xs shrink-0">
-                  <Sparkles className="h-4 w-4 text-white" />
-                </div>
-                <div className="min-w-0">
-                  <h2 className="text-sm font-bold text-[#18181b] truncate">
-                    Prepspaces AI Interviewer
-                  </h2>
-                  {textOnlyMode && (
-                    <p className="text-[11px] text-stone-500">
-                      Text-Only Mode • No mic or camera active
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2 shrink-0">
-                {textOnlyMode && (
-                  <button
-                    type="button"
-                    onClick={() => handleEndInterview("USER_ENDED")}
-                    className="flex min-h-[36px] items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-bold text-rose-600 hover:bg-rose-100 transition cursor-pointer"
-                  >
-                    <PhoneOff className="h-3.5 w-3.5" />
-                    <span>End</span>
-                  </button>
-                )}
-                <span
-                  data-testid="active-question-progress"
-                  className="font-mono text-xs font-bold text-[#ea580c] bg-orange-50 border border-orange-200/80 px-3 py-1 rounded-lg shadow-2xs"
-                >
-                  {currentQuestion?.isFollowUp
-                    ? `Follow-Up • Q${Math.min(currentIdx + 1, levelTotalQuestions)} / ${levelTotalQuestions}`
-                    : `Q${Math.min(currentIdx + 1, levelTotalQuestions)} / ${levelTotalQuestions}`}
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Scrollable Content Body */}
-          <div className="flex-1 lg:min-h-0 lg:overflow-y-auto px-3.5 py-3.5 sm:px-6 sm:py-4 space-y-3.5 sm:space-y-4">
-            {currentQuestion ? (
-              <>
-                {/* Question Details Card */}
-                <div className="rounded-2xl border border-[#e7e3da] bg-[#faf8f4]/60 p-4 sm:p-5 shadow-2xs space-y-3">
-                  <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      {currentQuestion.isFollowUp && (
-                        <span
-                          data-testid="live-followup-badge"
-                          className="inline-block rounded-full border border-[#ea580c] bg-[#f97316] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white"
-                        >
-                          Live Follow-up to Q{Math.min(currentIdx + 1, maxQuestions)}
-                        </span>
-                      )}
-                      <span className="inline-block rounded-full border border-orange-200 bg-orange-50 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-orange-700">
-                        {currentQuestion.topic || currentQuestion.questionType || "AI TECHNICAL"}
-                      </span>
-                      {currentQuestion.difficulty && (
-                        <span className={`inline-block rounded-full border px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider ${
-                          currentQuestion.difficulty === "hard"
-                            ? "bg-rose-50 text-rose-700 border-rose-200"
-                            : currentQuestion.difficulty === "medium"
-                            ? "bg-amber-50 text-amber-700 border-amber-200"
-                            : "bg-emerald-50 text-emerald-700 border-emerald-200"
-                        }`}>
-                          {currentQuestion.difficulty}
-                        </span>
-                      )}
-                    </div>
-
-                    <button
-                      type="button"
-                      data-testid="listen-question-btn"
-                      onClick={playQuestionAudio}
-                      aria-busy={ttsStatus === "loading"}
-                      aria-disabled={ttsStatus === "loading"}
-                      className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-orange-200 bg-white px-3 py-1.5 sm:py-1 text-[11px] font-semibold text-stone-700 hover:border-orange-400 hover:text-[#f97316] transition shadow-2xs cursor-pointer whitespace-nowrap"
-                      title={
-                        ttsStatus === "loading"
-                          ? "Generating question audio..."
-                          : ttsStatus === "playing"
-                          ? "Pause question audio"
-                          : ttsStatus === "paused"
-                          ? "Resume question audio"
-                          : ttsStatus === "ended"
-                          ? "Replay question audio"
-                          : "Play question audio with text-to-speech"
-                      }
-                    >
-                      {ttsStatus === "loading" ? (
-                        <>
-                          <Loader2 size={13} className="text-[#f97316] animate-spin" />
-                          <span className="text-[#f97316] font-bold">Loading Audio...</span>
-                        </>
-                      ) : ttsStatus === "playing" ? (
-                        <>
-                          <Pause size={13} className="text-[#f97316]" />
-                          <span className="text-[#f97316] font-bold">Pause Audio</span>
-                        </>
-                      ) : ttsStatus === "paused" ? (
-                        <>
-                          <Play size={13} className="text-[#f97316]" />
-                          <span className="text-[#f97316] font-bold">Resume Audio</span>
-                        </>
-                      ) : ttsStatus === "ended" ? (
-                        <>
-                          <RotateCcw size={13} className="text-stone-500" />
-                          <span>Replay Question</span>
-                        </>
-                      ) : (
-                        <>
-                          <Volume2 size={13} className="text-stone-500" />
-                          <span>Listen to Question</span>
-                        </>
-                      )}
-                    </button>
+                  <div className="text-[11px] text-neutral-500 text-center">
+                    Spoken responses are evaluated on the same rubric as typed answers.
                   </div>
-
-                  {ttsBlockedNotice && (
-                    <div className="rounded-xl border border-amber-200 bg-amber-50/90 px-3 py-2 text-[11px] text-amber-900 flex items-center justify-between gap-2">
-                      <span className="leading-snug">{ttsBlockedNotice}</span>
-                      <button
-                        type="button"
-                        onClick={() => playQuestionAudio()}
-                        className="shrink-0 rounded-lg bg-[#f97316] px-2.5 py-1 text-[10px] font-bold text-white hover:bg-[#ea580c] transition cursor-pointer whitespace-nowrap"
-                      >
-                        Retry Audio
-                      </button>
-                    </div>
-                  )}
-
-                  <h1
-                    data-testid="active-question-text"
-                    className="text-base sm:text-lg lg:text-xl font-bold leading-snug tracking-tight text-[#18181b]"
-                  >
-                    {currentQuestion.questionText}
-                  </h1>
-
-                  {currentQuestion.context && (
-                    <div className="text-xs text-stone-600 leading-relaxed bg-white p-3.5 rounded-xl border border-[#e7e3da] shadow-2xs">
-                      <span className="font-semibold text-stone-800">💡 Context: </span>
-                      {currentQuestion.context}
-                    </div>
-                  )}
                 </div>
+              )}
 
-                {/* Live Spoken or Written Response Card */}
-                <div className="rounded-2xl border border-[#e7e3da] bg-white p-4 sm:p-5 shadow-2xs space-y-3">
-                  <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#e7e3da]/70">
-                    <div className="flex flex-wrap items-center gap-2 min-w-0">
-                      <MessageSquare className="h-4 w-4 text-[#ea580c] shrink-0" />
-                      <h3 className="font-bold text-sm text-[#18181b] whitespace-nowrap">
-                        {textOnlyMode ? "Your Written Response" : "Live Spoken Response"}
-                      </h3>
-                      {textOnlyMode ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 px-2.5 py-0.5 text-[10px] font-bold text-[#ea580c] border border-orange-200">
-                          <span>Typed Mode</span>
-                        </span>
-                      ) : isPlayingQuestion || turnState === "AI_SPEAKING" ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-800 border border-amber-200/90 shadow-2xs animate-pulse">
-                          <Volume2 className="h-3.5 w-3.5 text-amber-600 animate-bounce" />
-                          <span>AI is speaking... (Mic paused)</span>
-                        </span>
-                      ) : micEnabled && turnState === "USER_LISTENING" ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700 border border-emerald-300 shadow-2xs animate-in fade-in duration-200">
-                          <span className="relative flex h-2 w-2">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              {/* Bottom Media Controls Bar — End centered (Mute/Camera hidden per 3e9b03b) */}
+              <div className="shrink-0 border-t border-white/10 bg-[#0A0A0A] px-4 py-3 flex items-center justify-center">
+                <button
+                  type="button"
+                  onClick={() => handleEndInterview("USER_ENDED")}
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-red-500/40 bg-red-500/15 px-5 text-[12px] font-semibold text-red-300 hover:bg-red-600 hover:text-white hover:border-red-600 transition-colors cursor-pointer"
+                >
+                  <PhoneOff size={14} aria-hidden="true" />
+                  <span>End</span>
+                </button>
+              </div>
+            </section>
+          )}
+
+          {/* ===================================================
+              RIGHT / PRIMARY PANEL: QUESTION & RESPONSE WORKSPACE
+          =================================================== */}
+          <section
+            aria-label="Question and answer workspace"
+            className={`${
+              textOnlyMode ? "flex-1" : "lg:col-span-7"
+            } lg:h-full lg:min-h-0 flex flex-col bg-white lg:overflow-hidden`}
+          >
+            {/* Scrollable Question + Answer Area */}
+            <div className="flex-1 lg:min-h-0 lg:overflow-y-auto px-5 sm:px-7 py-5 sm:py-6 space-y-5">
+              {currentQuestion ? (
+                <>
+                  {/* Question Block */}
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <div className="flex items-center gap-2 flex-wrap min-w-0">
+                        {currentQuestion.isFollowUp && (
+                          <span
+                            data-testid="live-followup-badge"
+                            className="inline-flex items-center rounded-md bg-[#111111] px-2 py-0.5 text-[11px] font-semibold text-white"
+                          >
+                            Follow-up · Q{Math.min(currentIdx + 1, maxQuestions)}
                           </span>
-                          <span>Listening — Your turn to speak</span>
+                        )}
+                        <span className="text-[12px] font-semibold text-[#C2410C]">
+                          {currentQuestion.topic || currentQuestion.questionType || "Technical"}
                         </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-2.5 py-0.5 text-[10px] font-semibold text-stone-600 border border-stone-200">
-                          <MicOff className="h-3 w-3 text-stone-400" />
-                          <span>Muted</span>
-                        </span>
-                      )}
+                        {currentQuestion.difficulty && (
+                          <>
+                            <span className="text-[#D4D4D8]" aria-hidden="true">·</span>
+                            <span className="text-[12px] font-medium text-[#555555] capitalize">
+                              {currentQuestion.difficulty}
+                            </span>
+                          </>
+                        )}
+                      </div>
 
-                      {isWhisperTranscribing && !textOnlyMode && (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 px-2.5 py-0.5 text-[10px] font-bold text-[#f97316] border border-orange-200/80 animate-in fade-in duration-150">
-                          <span className="h-2 w-2 rounded-full bg-[#f97316] animate-pulse" />
-                          <span>Transcribing...</span>
-                        </span>
-                      )}
+                      <div className="flex items-center gap-2 shrink-0">
+                        <button
+                          type="button"
+                          data-testid="listen-question-btn"
+                          onClick={playQuestionAudio}
+                          aria-busy={ttsStatus === "loading"}
+                          aria-disabled={ttsStatus === "loading"}
+                          className="inline-flex min-h-[32px] items-center gap-1.5 rounded-md border border-[#E5E5E5] bg-[#FAFAFA] px-2.5 py-1 text-[12px] font-medium text-[#555555] hover:border-[#111111] hover:text-[#111111] transition-colors cursor-pointer whitespace-nowrap"
+                          title={
+                            ttsStatus === "loading"
+                              ? "Generating question audio..."
+                              : ttsStatus === "playing"
+                              ? "Pause question audio"
+                              : ttsStatus === "paused"
+                              ? "Resume question audio"
+                              : ttsStatus === "ended"
+                              ? "Replay question audio"
+                              : "Play question audio"
+                          }
+                        >
+                          {ttsStatus === "loading" ? (
+                            <>
+                              <Loader2 size={13} className="text-[#FF6B2C] animate-spin" aria-hidden="true" />
+                              <span className="text-[#111111]">Loading...</span>
+                            </>
+                          ) : ttsStatus === "playing" ? (
+                            <>
+                              <Pause size={13} className="text-[#FF6B2C]" aria-hidden="true" />
+                              <span className="text-[#111111]">Pause audio</span>
+                            </>
+                          ) : ttsStatus === "paused" ? (
+                            <>
+                              <Play size={13} className="text-[#FF6B2C]" aria-hidden="true" />
+                              <span className="text-[#111111]">Resume audio</span>
+                            </>
+                          ) : ttsStatus === "ended" ? (
+                            <>
+                              <RotateCcw size={13} aria-hidden="true" />
+                              <span>Replay</span>
+                            </>
+                          ) : (
+                            <>
+                              <Volume2 size={13} aria-hidden="true" />
+                              <span>Audio prompt</span>
+                            </>
+                          )}
+                        </button>
+
+                        {textOnlyMode && (
+                          <button
+                            type="button"
+                            onClick={() => handleEndInterview("USER_ENDED")}
+                            className="sm:hidden inline-flex min-h-[32px] items-center gap-1 rounded-md border border-[#E5E5E5] bg-white px-2.5 text-[12px] font-semibold text-[#555555] hover:text-red-700 hover:border-red-300 transition-colors cursor-pointer"
+                          >
+                            <PhoneOff className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>End</span>
+                          </button>
+                        )}
+                      </div>
                     </div>
 
-                    {transcript && !isQuestionLocked && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setTranscript("");
-                          setInterimTranscript("");
-                          finalTranscriptRef.current = "";
-                        }}
-                        className="text-xs text-stone-400 hover:text-stone-700 font-medium underline cursor-pointer px-1 py-0.5"
-                        title="Clear response"
-                      >
-                        Clear
-                      </button>
+                    {ttsBlockedNotice && (
+                      <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[12px] text-amber-900 flex items-center justify-between gap-2">
+                        <span className="leading-snug">{ttsBlockedNotice}</span>
+                        <button
+                          type="button"
+                          onClick={() => playQuestionAudio()}
+                          className="shrink-0 rounded-md bg-[#111111] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#262626] transition-colors cursor-pointer whitespace-nowrap"
+                        >
+                          Retry
+                        </button>
+                      </div>
+                    )}
+
+                    <h1
+                      data-testid="active-question-text"
+                      className="text-[19px] sm:text-[22px] font-bold leading-[1.35] tracking-[-0.02em] text-[#111111]"
+                    >
+                      {currentQuestion.questionText}
+                    </h1>
+
+                    {currentQuestion.context && (
+                      <p className="text-[13px] text-[#555555] leading-relaxed border-l-2 border-[#E5E5E5] pl-3">
+                        {currentQuestion.context}
+                      </p>
                     )}
                   </div>
 
-                  {/* AI Speaking Banner with Skip Option (voice mode only) */}
-                  {!textOnlyMode && (isPlayingQuestion || turnState === "AI_SPEAKING") && (
-                    <div className="flex items-center justify-between gap-2 rounded-xl border border-amber-200/90 bg-amber-50/80 px-3.5 py-2 text-xs text-amber-900 animate-in fade-in duration-150">
-                      <div className="flex items-center gap-2 min-w-0">
-                        <Volume2 className="h-4 w-4 text-amber-600 shrink-0 animate-pulse" />
-                        <span className="truncate">
-                          <strong>AI is speaking...</strong> Mic paused to prevent audio feedback. Your turn to speak begins in a moment.
-                        </span>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => stopQuestionAudio(true)}
-                        className="rounded-lg bg-amber-600 hover:bg-amber-700 text-white px-2.5 py-1 text-[11px] font-bold transition shadow-2xs cursor-pointer shrink-0"
-                      >
-                        Skip to My Turn
-                      </button>
-                    </div>
-                  )}
+                  <div className="border-t border-[#E5E5E5]" />
 
-                  {!textOnlyMode && (micError || cameraError) && (
-                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50/90 px-3 py-2 text-xs text-rose-800">
-                      <div className="flex items-center gap-1.5 min-w-0 flex-1">
-                        <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
-                        <span className="leading-snug">{micError || cameraError}</span>
+                  {/* Response Input Area */}
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-2 min-w-0">
+                        <label
+                          htmlFor="interview-answer-input"
+                          className="text-[13px] font-semibold text-[#111111] whitespace-nowrap"
+                        >
+                          {textOnlyMode ? "Your written answer" : "Live transcript"}
+                        </label>
+                        {textOnlyMode ? (
+                          <span className="text-[12px] text-[#6B6B6B]">
+                            No microphone or camera active
+                          </span>
+                        ) : isPlayingQuestion || turnState === "AI_SPEAKING" ? (
+                          <span className="inline-flex items-center gap-1.5 rounded-md border border-[#FFD4C0] bg-[#FFF4EE] px-2 py-0.5 text-[11px] font-semibold text-[#C2410C]">
+                            <Volume2 className="h-3 w-3" aria-hidden="true" />
+                            <span>AI speaking · mic paused</span>
+                          </span>
+                        ) : micEnabled && turnState === "USER_LISTENING" ? (
+                          <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
+                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 ps-live-dot" aria-hidden="true" />
+                            <span>Listening</span>
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 rounded-md border border-[#E5E5E5] bg-[#FAFAFA] px-2 py-0.5 text-[11px] font-medium text-[#555555]">
+                            <MicOff className="h-3 w-3" aria-hidden="true" />
+                            <span>Muted</span>
+                          </span>
+                        )}
+
+                        {isWhisperTranscribing && !textOnlyMode && (
+                          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#C2410C]">
+                            <Loader2 size={11} className="animate-spin" aria-hidden="true" />
+                            <span>Transcribing...</span>
+                          </span>
+                        )}
                       </div>
-                      <div className="flex items-center gap-1.5 shrink-0">
+
+                      <div className="flex items-center gap-3 shrink-0">
+                        <span className="text-[12px] text-[#6B6B6B] tabular-nums">
+                          {currentDraftWords} {currentDraftWords === 1 ? "word" : "words"}
+                        </span>
+                        {transcript && !isQuestionLocked && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setTranscript("");
+                              setInterimTranscript("");
+                              finalTranscriptRef.current = "";
+                            }}
+                            className="text-[12px] font-medium text-[#555555] hover:text-[#111111] underline underline-offset-2 cursor-pointer"
+                            title="Clear response"
+                          >
+                            Clear
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* AI Speaking Banner (Voice/Video only) */}
+                    {!textOnlyMode && (isPlayingQuestion || turnState === "AI_SPEAKING") && (
+                      <div className="flex items-center justify-between gap-2 rounded-lg border border-[#FFD4C0] bg-[#FFF4EE] px-3 py-2 text-[12px] text-[#111111]">
+                        <span className="truncate">
+                          <strong>AI is speaking.</strong> Mic is paused until the prompt finishes.
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => stopQuestionAudio(true)}
+                          className="rounded-md bg-[#111111] hover:bg-[#262626] text-white px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer shrink-0"
+                        >
+                          Skip
+                        </button>
+                      </div>
+                    )}
+
+                    {/* Device Error Banner (Voice/Video only) */}
+                    {!textOnlyMode && (micError || cameraError) && (
+                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[12px] text-red-800">
+                        <div className="flex items-center gap-1.5 min-w-0 flex-1">
+                          <AlertCircle className="h-3.5 w-3.5 shrink-0 text-red-600" aria-hidden="true" />
+                          <span className="leading-snug">{micError || cameraError}</span>
+                        </div>
                         <button
                           type="button"
                           onClick={() => startCamera()}
-                          className="rounded-lg bg-[#f97316] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#ea580c] transition cursor-pointer"
+                          className="rounded-md bg-[#111111] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#262626] transition-colors cursor-pointer shrink-0"
                         >
-                          Reconnect Camera &amp; Mic
+                          Reconnect
                         </button>
                       </div>
-                    </div>
-                  )}
+                    )}
 
-                  {!textOnlyMode && !micEnabled && !micError && !isPlayingQuestion && turnState !== "AI_SPEAKING" && (
-                    <div className="flex items-center justify-between gap-2 rounded-xl border border-orange-200/90 bg-orange-50/80 px-3.5 py-2 text-xs text-stone-800 animate-in fade-in duration-150">
-                      <div className="flex items-center gap-2 min-w-0">
-                        <MicOff className="h-4 w-4 text-[#ea580c] shrink-0" />
-                        <span className="truncate">Microphone is off. Click <strong>Start Mic</strong> to resume speaking.</span>
+                    {/* Mic Muted Prompt (Voice/Video only) */}
+                    {!textOnlyMode && !micEnabled && !micError && !isPlayingQuestion && turnState !== "AI_SPEAKING" && (
+                      <div className="flex items-center justify-between gap-2 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] px-3 py-2 text-[12px] text-[#555555]">
+                        <span className="truncate">Microphone is muted. Unmute to continue speaking, or type below.</span>
+                        <button
+                          type="button"
+                          onClick={toggleMic}
+                          className="inline-flex items-center gap-1 rounded-md bg-[#111111] hover:bg-[#262626] text-white px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer shrink-0"
+                        >
+                          <Mic size={12} aria-hidden="true" />
+                          <span>Unmute</span>
+                        </button>
                       </div>
-                      <button
-                        type="button"
-                        onClick={toggleMic}
-                        className="rounded-lg bg-[#f97316] hover:bg-[#ea580c] text-white px-3 py-1.5 text-xs font-bold transition shadow-2xs cursor-pointer flex items-center gap-1.5 shrink-0"
-                      >
-                        <Mic size={13} />
-                        <span>Start Mic</span>
-                      </button>
-                    </div>
-                  )}
+                    )}
 
-                  <textarea
-                    rows={textOnlyMode ? 8 : 6}
-                    readOnly={isQuestionLocked || isSubmittingAnswer}
-                    value={
-                      transcript
-                        ? (interimTranscript ? `${transcript} ${interimTranscript}` : transcript)
-                        : (interimTranscript || "")
-                    }
-                    onChange={(e) => {
-                      setTranscript(e.target.value);
-                      finalTranscriptRef.current = e.target.value;
-                      if (submitValidationNotice) {
-                        const wc = e.target.value.trim().split(/\s+/).filter(Boolean).length;
-                        if (wc >= 3) setSubmitValidationNotice("");
+                    <textarea
+                      id="interview-answer-input"
+                      rows={textOnlyMode ? 7 : 5}
+                      readOnly={isQuestionLocked || isSubmittingAnswer}
+                      value={
+                        transcript
+                          ? (interimTranscript ? `${transcript} ${interimTranscript}` : transcript)
+                          : (interimTranscript || "")
                       }
-                      if (!micEnabledRef.current && e.target.value.trim().length > 0) {
-                        trackTextModeSelected("typed_input");
+                      onChange={(e) => {
+                        setTranscript(e.target.value);
+                        finalTranscriptRef.current = e.target.value;
+                        if (submitValidationNotice) {
+                          const wc = e.target.value.trim().split(/\s+/).filter(Boolean).length;
+                          if (wc >= 3) setSubmitValidationNotice("");
+                        }
+                        if (!micEnabledRef.current && e.target.value.trim().length > 0) {
+                          trackTextModeSelected("typed_input");
+                        }
+                      }}
+                      placeholder={
+                        textOnlyMode
+                          ? "Outline your reasoning, trade-offs, and key edge cases..."
+                          : isPlayingQuestion || turnState === "AI_SPEAKING"
+                          ? "AI is reading the prompt — your transcript will appear here, or type anytime..."
+                          : "Start speaking — your answer transcribes live here, or edit directly..."
                       }
-                    }}
-                    placeholder={
-                      textOnlyMode
-                        ? "Type your structured technical answer here..."
-                        : isPlayingQuestion || turnState === "AI_SPEAKING"
-                        ? "AI is speaking the question... (Mic opens automatically when finished, or type now)"
-                        : "Listening — Your turn to speak, or type here..."
-                    }
-                    className="w-full resize-none rounded-xl border border-stone-200/80 bg-[#faf8f4]/60 p-3.5 text-sm text-stone-800 leading-relaxed outline-none placeholder:text-stone-400 focus:bg-white focus:border-[#f97316] focus:ring-1 focus:ring-orange-300 transition"
-                  />
+                      className="w-full resize-y rounded-lg border border-[#D4D4D8] bg-[#FAFAFA] p-3.5 text-[14px] text-[#111111] leading-[1.6] outline-none placeholder:text-[#6B6B6B] focus:bg-white focus:border-[#111111] focus:ring-2 focus:ring-[#FF6B2C]/25 transition-colors"
+                    />
 
-                  {interimTranscript && !textOnlyMode && (
-                    <div className="flex items-center gap-2 px-1 text-xs text-stone-500 italic animate-in fade-in duration-150">
-                      <span className="h-2 w-2 rounded-full bg-[#f97316] animate-pulse shrink-0" />
-                      <span className="truncate">Hearing: &ldquo;{interimTranscript}&rdquo;</span>
-                    </div>
-                  )}
-                </div>
-              </>
-            ) : (
-              <div className="p-8 text-center space-y-3">
-                <Loader2 className="h-5 w-5 animate-spin text-[#ea580c] mx-auto" />
-                <p className="text-stone-500 text-xs font-mono">Loading question...</p>
-                <button
-                  type="button"
-                  onClick={handleRetake}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#e7e3da] bg-[#faf8f4] hover:border-orange-300 px-3.5 py-2 text-xs font-bold text-stone-700 hover:text-[#ea580c] transition cursor-pointer"
-                >
-                  <ArrowLeft size={13} />
-                  <span>Choose Course &amp; Restart</span>
-                </button>
-              </div>
-            )}
-          </div>
-
-          {/* Action Bar (Pinned cleanly at bottom of Right Panel) */}
-          <div className="shrink-0 border-t border-[#e7e3da] p-3.5 sm:p-4 bg-[#faf8f4]/95 backdrop-blur-md space-y-2">
-            {isMinTimeLocked ? (
-              <p
-                role="status"
-                data-testid="min-response-lock-notice"
-                className="text-center text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-1.5 flex items-center justify-center gap-2 flex-wrap"
-              >
-                <span>Please spend at least 30 seconds answering this question before submitting.</span>
-                <span
-                  data-testid="min-response-countdown"
-                  className="font-mono font-bold text-[#ea580c] tabular-nums"
-                >
-                  ({minSubmitRemaining}s)
-                </span>
-              </p>
-            ) : submitValidationNotice ? (
-              <p
-                role="alert"
-                className="text-center text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-1.5"
-              >
-                {submitValidationNotice}
-              </p>
-            ) : null}
-            <button
-              ref={submitBtnRef}
-              type="button"
-              data-testid="submit-answer-btn"
-              onClick={() => handleSubmitAnswer({ timedOutAuto: false })}
-              disabled={!currentQuestion || isSubmittingAnswer || isQuestionLocked || isMinTimeLocked}
-              className={`flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-[#f97316] hover:bg-[#ea580c] px-5 py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition hover:scale-[1.01] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer ${
-                !canManuallySubmit && !isMinTimeLocked ? "opacity-75" : ""
-              }`}
-            >
-              {isSubmittingAnswer ? (
-                <>
-                  <Loader2 size={16} className="animate-spin" />
-                  <span>Evaluating Answer...</span>
+                    {interimTranscript && !textOnlyMode && (
+                      <div className="flex items-center gap-2 text-[12px] text-[#555555]">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#FF6B2C] ps-live-dot shrink-0" aria-hidden="true" />
+                        <span className="truncate italic">Hearing: &ldquo;{interimTranscript}&rdquo;</span>
+                      </div>
+                    )}
+                  </div>
                 </>
               ) : (
-                <>
-                  <span>
-                    {!auth?.isAuthenticated && currentIdx === 0 && !currentQuestion?.isFollowUp
-                      ? "Submit Q1 & View Feedback Preview"
-                      : isFinalQuestion && maxQuestions === DEFAULT_SESSION_QUESTIONS && !currentQuestion?.isFollowUp && auth?.isAuthenticated
-                        ? "Submit & Complete 3-Question Sprint"
-                        : isFinalQuestion
-                          ? "Submit & View Results"
-                          : "Submit Answer & Next Question"}
-                  </span>
-                  <ChevronRight size={16} />
-                </>
+                <div className="py-12 text-center space-y-3">
+                  <Loader2 className="h-5 w-5 animate-spin text-[#FF6B2C] mx-auto" aria-hidden="true" />
+                  <p className="text-[13px] text-[#555555]">Loading question...</p>
+                  <button
+                    type="button"
+                    onClick={handleRetake}
+                    className="ps-btn ps-btn-secondary min-h-[38px] text-[13px]"
+                  >
+                    <ArrowLeft size={14} aria-hidden="true" />
+                    <span>Choose track &amp; restart</span>
+                  </button>
+                </div>
               )}
-            </button>
-          </div>
-        </aside>
+            </div>
+
+            {/* Pinned Action Bar */}
+            <div className="shrink-0 border-t border-[#E5E5E5] bg-[#FAFAFA] px-5 sm:px-7 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div className="min-w-0">
+                {isMinTimeLocked ? (
+                  <p
+                    role="status"
+                    data-testid="min-response-lock-notice"
+                    className="text-[12px] text-[#555555] flex items-center gap-1.5"
+                  >
+                    <Clock size={13} className="text-[#FF6B2C] shrink-0" aria-hidden="true" />
+                    <span>
+                      Spend at least 30s before submitting{" "}
+                      <strong
+                        data-testid="min-response-countdown"
+                        className="font-semibold text-[#111111] tabular-nums"
+                      >
+                        ({minSubmitRemaining}s)
+                      </strong>
+                    </span>
+                  </p>
+                ) : submitValidationNotice ? (
+                  <p role="alert" className="text-[12px] font-medium text-red-700">
+                    {submitValidationNotice}
+                  </p>
+                ) : (
+                  <p className="text-[12px] text-[#6B6B6B]">
+                    {isFinalQuestion ? "Final question — report generates right after submit." : "Ready when you are."}
+                  </p>
+                )}
+              </div>
+
+              <button
+                ref={submitBtnRef}
+                type="button"
+                data-testid="submit-answer-btn"
+                onClick={() => handleSubmitAnswer({ timedOutAuto: false })}
+                disabled={!currentQuestion || isSubmittingAnswer || isQuestionLocked || isMinTimeLocked}
+                className="inline-flex min-h-[42px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#111111] hover:bg-[#262626] px-5 py-2 text-[14px] font-semibold text-white transition-colors active:scale-[0.99] disabled:bg-[#E5E5E5] disabled:text-[#6B6B6B] disabled:cursor-not-allowed cursor-pointer shrink-0 whitespace-nowrap"
+              >
+                {isSubmittingAnswer ? (
+                  <>
+                    <Loader2 size={15} className="animate-spin" aria-hidden="true" />
+                    <span>Evaluating...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>
+                      {!auth?.isAuthenticated && currentIdx === 0 && !currentQuestion?.isFollowUp
+                        ? "Submit Q1 & Preview Feedback"
+                        : isFinalQuestion && maxQuestions === DEFAULT_SESSION_QUESTIONS && !currentQuestion?.isFollowUp && auth?.isAuthenticated
+                        ? "Submit & Complete Sprint"
+                        : isFinalQuestion
+                        ? "Submit & View Results"
+                        : "Submit & Next Question"}
+                    </span>
+                    <ChevronRight size={15} aria-hidden="true" />
+                  </>
+                )}
+              </button>
+            </div>
+          </section>
+        </div>
       </main>
 
       {/* ===================================================
@@ -6940,55 +7285,55 @@ function InterviewRoomInner() {
           Objective: ESC Key Detection & Exit Warning Protection
       =================================================== */}
       {showExitWarning && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4 animate-in fade-in duration-200">
-          <div className="relative w-full max-w-lg rounded-3xl border border-stone-200 bg-white p-6 md:p-8 shadow-2xl text-center space-y-5 animate-in zoom-in-95 duration-200">
-            {/* Warning Icon */}
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600 border border-amber-500/20">
-              <AlertCircle size={28} />
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#111111]/55 p-4 ps-modal-backdrop">
+          <div className="relative w-full max-w-md rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-7 shadow-[0_24px_64px_-12px_rgba(17,17,17,0.22)] text-center space-y-4 ps-modal-panel">
+            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-lg bg-[#FFF4EE] border border-[#FFD4C0] text-[#FF6B2C]">
+              <AlertCircle size={22} aria-hidden="true" />
             </div>
 
-            {/* Status Badge */}
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-amber-800">
-              <span>Interview Session Paused</span>
+            <div className="inline-flex items-center gap-1.5 rounded-md bg-[#FAFAFA] border border-[#E5E5E5] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#555555]">
+              <span>Session Paused</span>
             </div>
 
-            {/* Title */}
-            <h2 className="text-xl md:text-2xl font-black text-[#18181b] tracking-tight">
-              Are you sure you want to leave the interview?
+            <h2 className="text-[20px] sm:text-[22px] font-bold text-[#111111] tracking-[-0.02em]">
+              Leave the interview?
             </h2>
 
-            {/* Message */}
-            <p className="text-xs md:text-sm text-stone-600 leading-relaxed max-w-md mx-auto">
-              You are currently in an active interview. Leaving full-screen mode may interrupt your interview session. Are you sure you want to exit?
+            <p className="text-[14px] text-[#555555] leading-relaxed">
+              {screenSharePauseNotice ||
+                "Leaving full-screen mode may interrupt your active interview session."}
             </p>
+            {screenSharePauseNotice && screenShareError && (
+              <p role="alert" className="text-[12px] font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+                {screenShareError}
+              </p>
+            )}
 
-            {/* Proctoring monitoring event display */}
             {exitEvents.length > 0 && (
-              <div className="rounded-xl bg-stone-50 border border-stone-200/80 px-4 py-2 text-[11px] font-mono text-stone-500 flex items-center justify-between">
-                <span>Monitoring Event:</span>
-                <span className="font-bold text-amber-700 uppercase">
+              <div className="rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] px-3.5 py-2 text-[12px] text-[#555555] flex items-center justify-between">
+                <span>Monitoring event</span>
+                <span className="font-semibold text-[#111111] uppercase">
                   {exitEvents[exitEvents.length - 1].type.replace("_", " ")}
                 </span>
               </div>
             )}
 
-            {/* Action Buttons */}
-            <div className="flex flex-col-reverse sm:flex-row items-center justify-center gap-3 pt-2">
+            <div className="flex flex-col-reverse sm:flex-row items-center justify-center gap-2.5 pt-2">
               <button
                 type="button"
                 onClick={handleConfirmLeaveInterview}
-                className="w-full sm:w-auto rounded-2xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 py-3.5 px-5 text-xs md:text-sm font-bold transition active:scale-95 cursor-pointer"
+                className="ps-btn ps-btn-secondary w-full sm:w-auto text-red-700 hover:border-red-300 hover:bg-red-50"
               >
-                Leave Interview
+                Leave interview
               </button>
 
               <button
                 type="button"
                 onClick={handleContinueInterview}
-                className="w-full sm:flex-1 rounded-2xl bg-[#f97316] hover:bg-[#ea580c] py-3.5 px-6 text-xs md:text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition active:scale-95 cursor-pointer flex items-center justify-center gap-2"
+                className="ps-btn ps-btn-primary w-full sm:flex-1"
               >
-                <span>Continue Interview</span>
-                <ChevronRight size={16} />
+                <span>{screenSharePauseNotice ? "Resume screen share" : "Continue interview"}</span>
+                <ChevronRight size={15} aria-hidden="true" />
               </button>
             </div>
           </div>

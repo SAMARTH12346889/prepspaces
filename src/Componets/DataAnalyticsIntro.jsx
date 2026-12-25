@@ -242,12 +242,12 @@ export default function DataAnalyticsIntro() {
   const activeStage = LIFECYCLE_STAGES.find((s) => s.id === selectedStage) || LIFECYCLE_STAGES[0];
 
   return (
-    <div className="min-h-screen bg-[#faf8f4] text-[#18181b] font-sans">
+    <div className="min-h-screen bg-[#faf8f4] text-[#111111] font-sans">
       <ModuleNav track="data-analytics" currentModuleId="intro-data-analytics-bi" />
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
         {/* Header */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 mb-4">
             <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-orange-700">
               DA M1 &middot; Phase 1 — Foundation
@@ -257,20 +257,20 @@ export default function DataAnalyticsIntro() {
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#18181b] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#111111] tracking-tight">
             DA M1 &mdash; Introduction to Data Analytics &amp; Business Intelligence
           </h1>
-          <p className="mt-3 text-sm sm:text-base md:text-lg leading-relaxed text-stone-600 max-w-4xl">
+          <p className="mt-3 text-sm sm:text-base md:text-lg leading-relaxed text-[#555555] max-w-4xl">
             Beginner to Intermediate &middot; University-level curriculum. Learn how organizations transform raw business data into meaningful insights, KPIs, and evidence-based decisions across the 8-stage Business Analytics Lifecycle.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-stone-200 pt-6">
+          <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-[#E5E5E5] pt-6">
             <button
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-stone-900 text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#111111] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <BookOpen size={16} />
@@ -281,8 +281,8 @@ export default function DataAnalyticsIntro() {
               onClick={() => setActiveTab("workbench")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "workbench"
-                  ? "bg-[#f97316] text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <BarChart3 size={16} />
@@ -295,13 +295,13 @@ export default function DataAnalyticsIntro() {
           <DataAnalyticsIntroSections />
         ) : (
           <div className="space-y-8">
-            <div className="flex flex-wrap items-center gap-2 border-b border-stone-200 pb-4">
+            <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">
               <button
                 onClick={() => setActiveWorkbenchTab("lifecycle")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "lifecycle"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 1. Business Analytics Lifecycle
@@ -310,8 +310,8 @@ export default function DataAnalyticsIntro() {
                 onClick={() => setActiveWorkbenchTab("lab")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "lab"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 2. DA M1 Practical Lab Checklist
@@ -320,8 +320,8 @@ export default function DataAnalyticsIntro() {
                 onClick={() => setActiveWorkbenchTab("formulas")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "formulas"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 3. KPI &amp; Lab Calculations
@@ -330,8 +330,8 @@ export default function DataAnalyticsIntro() {
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 4. Knowledge Assessment (10 Questions)
@@ -339,10 +339,10 @@ export default function DataAnalyticsIntro() {
             </div>
 
             {activeWorkbenchTab === "lifecycle" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
                 <div className="flex items-center gap-2">
-                  <Layers className="text-[#f97316]" size={20} />
-                  <h2 className="text-lg sm:text-xl font-bold text-[#18181b]">
+                  <Layers className="text-[#FF6B2C]" size={20} />
+                  <h2 className="text-lg sm:text-xl font-bold text-[#111111]">
                     Business Analytics Lifecycle Explorer
                   </h2>
                 </div>
@@ -354,23 +354,23 @@ export default function DataAnalyticsIntro() {
                       onClick={() => setSelectedStage(stage.id)}
                       className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
                         selectedStage === stage.id
-                          ? "border-[#f97316] bg-orange-50/70 shadow-xs"
-                          : "border-stone-200 bg-stone-50 hover:bg-stone-100"
+                          ? "border-[#FF6B2C] bg-orange-50/70 shadow-xs"
+                          : "border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5]"
                       }`}
                     >
-                      <div className="font-bold text-sm text-stone-900">{stage.title}</div>
-                      <div className="text-xs text-stone-600 mt-1">{stage.summary}</div>
+                      <div className="font-bold text-sm text-[#111111]">{stage.title}</div>
+                      <div className="text-xs text-[#555555] mt-1">{stage.summary}</div>
                     </button>
                   ))}
                 </div>
 
-                <div className="rounded-2xl border border-stone-200 bg-stone-50 p-5 space-y-3">
-                  <div className="font-bold text-stone-900 text-sm sm:text-base">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 space-y-3">
+                  <div className="font-bold text-[#111111] text-sm sm:text-base">
                     {activeStage.title} &mdash; Key Mechanics
                   </div>
                   <ul className="space-y-2">
                     {activeStage.details.map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-stone-700">
+                      <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-[#555555]">
                         <CheckCircle2 size={16} className="text-emerald-600 shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </li>
@@ -381,15 +381,15 @@ export default function DataAnalyticsIntro() {
             )}
 
             {activeWorkbenchTab === "lab" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div className="flex items-center gap-2">
-                    <ListChecks className="text-[#f97316]" size={20} />
-                    <h2 className="text-lg sm:text-xl font-bold text-[#18181b]">
+                    <ListChecks className="text-[#FF6B2C]" size={20} />
+                    <h2 className="text-lg sm:text-xl font-bold text-[#111111]">
                       DA M1 Lab &mdash; Business Performance Investigation
                     </h2>
                   </div>
-                  <span className="rounded-full bg-stone-100 border border-stone-200 px-3 py-1 text-xs font-bold text-stone-700">
+                  <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-xs font-bold text-[#555555]">
                     {completedLabItems} / {LAB_CHECKLIST_ITEMS.length} Completed
                   </span>
                 </div>
@@ -404,14 +404,14 @@ export default function DataAnalyticsIntro() {
                         className={`w-full flex items-center gap-3 p-4 rounded-2xl border text-left transition-all cursor-pointer ${
                           checked
                             ? "border-emerald-300 bg-emerald-50/70"
-                            : "border-stone-200 bg-stone-50 hover:bg-stone-100"
+                            : "border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         <CheckCircle2
                           size={18}
-                          className={checked ? "text-emerald-600 shrink-0" : "text-stone-300 shrink-0"}
+                          className={checked ? "text-emerald-600 shrink-0" : "text-neutral-300 shrink-0"}
                         />
-                        <span className={`text-xs sm:text-sm font-medium ${checked ? "text-emerald-950" : "text-stone-700"}`}>
+                        <span className={`text-xs sm:text-sm font-medium ${checked ? "text-emerald-950" : "text-[#555555]"}`}>
                           {item.label}
                         </span>
                       </button>
@@ -422,25 +422,25 @@ export default function DataAnalyticsIntro() {
             )}
 
             {activeWorkbenchTab === "formulas" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-4">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-4">
                 <div className="flex items-center gap-2">
-                  <TrendingUp className="text-[#f97316]" size={20} />
-                  <h2 className="text-lg sm:text-xl font-bold text-[#18181b]">
+                  <TrendingUp className="text-[#FF6B2C]" size={20} />
+                  <h2 className="text-lg sm:text-xl font-bold text-[#111111]">
                     DA M1 Lab &mdash; Business Metrics &amp; Calculations Reference
                   </h2>
                 </div>
-                <div className="rounded-2xl bg-stone-900 text-stone-100 p-5 font-mono text-xs overflow-x-auto">
+                <div className="rounded-2xl bg-[#111111] text-neutral-100 p-5 font-mono text-xs overflow-x-auto">
                   <pre className="whitespace-pre leading-relaxed">{LAB_FORMULAS_SNIPPET}</pre>
                 </div>
               </div>
             )}
 
             {activeWorkbenchTab === "quiz" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div className="flex items-center gap-2">
-                    <HelpCircle className="text-[#f97316]" size={20} />
-                    <h2 className="text-lg sm:text-xl font-bold text-[#18181b]">
+                    <HelpCircle className="text-[#FF6B2C]" size={20} />
+                    <h2 className="text-lg sm:text-xl font-bold text-[#111111]">
                       DA M1 &mdash; Knowledge Assessment
                     </h2>
                   </div>
@@ -452,7 +452,7 @@ export default function DataAnalyticsIntro() {
                       </span>
                       <button
                         onClick={handleResetQuiz}
-                        className="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold cursor-pointer"
+                        className="px-4 py-2 rounded-xl bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555] text-xs font-bold cursor-pointer"
                       >
                         Retry Quiz
                       </button>
@@ -461,7 +461,7 @@ export default function DataAnalyticsIntro() {
                     <button
                       onClick={handleSubmitQuiz}
                       disabled={Object.keys(answers).length < QUIZ_QUESTIONS.length}
-                      className="px-5 py-2.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] disabled:opacity-50 text-white text-xs sm:text-sm font-bold cursor-pointer"
+                      className="px-5 py-2.5 rounded-xl bg-[#FF6B2C] hover:bg-[#C2410C] disabled:opacity-50 text-white text-xs sm:text-sm font-bold cursor-pointer"
                     >
                       Submit Assessment ({Object.keys(answers).length}/{QUIZ_QUESTIONS.length})
                     </button>
@@ -473,15 +473,15 @@ export default function DataAnalyticsIntro() {
                     const userChoice = answers[q.id];
                     const isCorrect = userChoice === q.correctIndex;
                     return (
-                      <div key={q.id} className="rounded-2xl border border-stone-200 p-5 space-y-3 bg-stone-50/50">
-                        <div className="font-bold text-sm sm:text-base text-stone-900">
+                      <div key={q.id} className="rounded-2xl border border-[#E5E5E5] p-5 space-y-3 bg-[#FAFAFA]/50">
+                        <div className="font-bold text-sm sm:text-base text-[#111111]">
                           Q{idx + 1}. {q.question}
                         </div>
 
                         <div className="space-y-2">
                           {q.options.map((opt, optIdx) => {
                             const selected = userChoice === optIdx;
-                            let btnStyle = "border-stone-200 bg-white text-stone-700 hover:bg-stone-50";
+                            let btnStyle = "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]";
                             if (showResults) {
                               if (optIdx === q.correctIndex) {
                                 btnStyle = "border-emerald-400 bg-emerald-50 text-emerald-900 font-semibold";
@@ -489,7 +489,7 @@ export default function DataAnalyticsIntro() {
                                 btnStyle = "border-rose-300 bg-rose-50 text-rose-900";
                               }
                             } else if (selected) {
-                              btnStyle = "border-[#f97316] bg-orange-50 text-stone-900 font-semibold";
+                              btnStyle = "border-[#FF6B2C] bg-orange-50 text-[#111111] font-semibold";
                             }
 
                             return (
@@ -515,7 +515,7 @@ export default function DataAnalyticsIntro() {
                             className={`p-3 rounded-xl text-xs ${
                               isCorrect
                                 ? "bg-emerald-50 text-emerald-900 border border-emerald-200"
-                                : "bg-stone-100 text-stone-800 border border-stone-200"
+                                : "bg-[#F4F4F5] text-[#111111] border border-[#E5E5E5]"
                             }`}
                           >
                             <strong>Explanation:</strong> {q.explanation}
@@ -531,10 +531,10 @@ export default function DataAnalyticsIntro() {
         )}
 
         {/* Footer Navigation */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-stone-200">
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-[#E5E5E5]">
           <button
             onClick={() => navigate("/learning")}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 text-xs sm:text-sm font-semibold cursor-pointer"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA] text-xs sm:text-sm font-semibold cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Back to Learning Tracks</span>
@@ -542,7 +542,7 @@ export default function DataAnalyticsIntro() {
 
           <button
             onClick={() => navigate("/learning/data-analytics/business-problem-solving-kpi-frameworks")}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] text-white text-xs sm:text-sm font-semibold cursor-pointer shadow-xs"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF6B2C] hover:bg-[#C2410C] text-white text-xs sm:text-sm font-semibold cursor-pointer shadow-xs"
           >
             <span>Next: DA M2 — Business Problem Solving &amp; KPIs</span>
             <ArrowRight size={16} />

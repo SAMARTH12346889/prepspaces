@@ -328,14 +328,14 @@ export default function MachineLearningPipelines() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col antialiased selection:bg-[#f97316] selection:text-white pb-24">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col antialiased selection:bg-[#FF6B2C] selection:text-white pb-24">
       {/* Top Navigation Bar */}
       <ModuleNav track="machine-learning" currentModuleId="ml-pipelines" />
 
       {/* Main Container */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
         {/* Module Header Card */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
           <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-orange-100/40 via-amber-100/20 to-transparent rounded-full blur-3xl -z-10 pointer-events-none" />
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -344,24 +344,24 @@ export default function MachineLearningPipelines() {
                 <Workflow size={13} className="text-orange-600" />
                 <span>MODULE 14: SCIKIT-LEARN &bull; AUTOMATED ML WORKFLOWS &bull; MLOPS</span>
               </div>
-              <h1 className="text-2xl sm:text-4xl font-black text-stone-900 tracking-tight">
+              <h1 className="text-2xl sm:text-4xl font-black text-[#111111] tracking-tight">
                 ML Pipelines &amp; Workflow Automation
               </h1>
-              <p className="text-stone-600 text-sm sm:text-base max-w-3xl leading-relaxed">
+              <p className="text-[#555555] text-sm sm:text-base max-w-3xl leading-relaxed">
                 Master production machine learning pipelines and workflow automation: Scikit-learn Pipeline architecture, ColumnTransformer multi-branch preprocessing, Custom Transformers with BaseEstimator and TransformerMixin, FunctionTransformer, pipeline cross-validation, hyperparameter tuning with GridSearchCV and RandomizedSearchCV via double underscore syntax, preventing preprocessing leakage, model persistence (Joblib, Pickle, skops, ONNX), and automated end-to-end retraining scripts.
               </p>
             </div>
 
             <div className="flex flex-wrap sm:flex-col gap-2 shrink-0">
-              <div className="px-3.5 py-2 rounded-xl bg-stone-50 border border-stone-200 text-stone-700 text-xs font-mono font-medium flex items-center gap-2">
+              <div className="px-3.5 py-2 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-[#555555] text-xs font-mono font-medium flex items-center gap-2">
                 <Layers size={14} className="text-orange-600" />
                 <span>26 Core Topics</span>
               </div>
-              <div className="px-3.5 py-2 rounded-xl bg-stone-50 border border-stone-200 text-stone-700 text-xs font-mono font-medium flex items-center gap-2">
+              <div className="px-3.5 py-2 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-[#555555] text-xs font-mono font-medium flex items-center gap-2">
                 <Sliders size={14} className="text-amber-600" />
                 <span>4 Interactive Labs</span>
               </div>
-              <div className="px-3.5 py-2 rounded-xl bg-stone-50 border border-stone-200 text-stone-700 text-xs font-mono font-medium flex items-center gap-2">
+              <div className="px-3.5 py-2 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-[#555555] text-xs font-mono font-medium flex items-center gap-2">
                 <Award size={14} className="text-emerald-600" />
                 <span>10 Assessment MCQs</span>
               </div>
@@ -369,14 +369,14 @@ export default function MachineLearningPipelines() {
           </div>
 
           {/* Primary View Switcher: Curriculum vs Workbench */}
-          <div className="mt-8 pt-6 border-t border-stone-100 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-2 bg-stone-100/80 p-1 rounded-2xl border border-stone-200">
+          <div className="mt-8 pt-6 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-2 bg-[#F4F4F5]/80 p-1 rounded-2xl border border-[#E5E5E5]">
               <button
                 onClick={() => setActiveTab("curriculum")}
                 className={`flex items-center gap-2 px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   activeTab === "curriculum"
-                    ? "bg-white text-stone-900 shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <BookOpen size={16} />
@@ -386,8 +386,8 @@ export default function MachineLearningPipelines() {
                 onClick={() => setActiveTab("workbench")}
                 className={`flex items-center gap-2 px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   activeTab === "workbench"
-                    ? "bg-white text-stone-900 shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <Terminal size={16} />
@@ -398,7 +398,7 @@ export default function MachineLearningPipelines() {
               </button>
             </div>
 
-            <div className="text-xs text-stone-500 font-mono">
+            <div className="text-xs text-[#6B6B6B] font-mono">
               Machine Learning Track &bull; MLOps Architecture Core
             </div>
           </div>
@@ -415,13 +415,13 @@ export default function MachineLearningPipelines() {
         {activeTab === "workbench" && (
           <div className="space-y-6">
             {/* Workbench Navigation Sub-Tabs */}
-            <div className="flex flex-wrap items-center gap-2 border-b border-stone-200 pb-4">
+            <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">
               <button
                 onClick={() => setActiveWorkbenchTab("dag_sim")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
                   activeWorkbenchTab === "dag_sim"
-                    ? "bg-stone-900 text-white shadow-xs"
-                    : "bg-white text-stone-600 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#111111] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 <Workflow size={15} />
@@ -432,8 +432,8 @@ export default function MachineLearningPipelines() {
                 onClick={() => setActiveWorkbenchTab("grid_lab")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
                   activeWorkbenchTab === "grid_lab"
-                    ? "bg-stone-900 text-white shadow-xs"
-                    : "bg-white text-stone-600 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#111111] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 <Sliders size={15} />
@@ -444,8 +444,8 @@ export default function MachineLearningPipelines() {
                 onClick={() => setActiveWorkbenchTab("leakage_diag")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
                   activeWorkbenchTab === "leakage_diag"
-                    ? "bg-stone-900 text-white shadow-xs"
-                    : "bg-white text-stone-600 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#111111] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 <ShieldAlert size={15} />
@@ -456,8 +456,8 @@ export default function MachineLearningPipelines() {
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-stone-900 text-white shadow-xs"
-                    : "bg-white text-stone-600 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#111111] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 <CheckSquare size={15} />
@@ -467,22 +467,22 @@ export default function MachineLearningPipelines() {
 
             {/* LAB 1: PIPELINE DAG ARCHITECTURE */}
             {activeWorkbenchTab === "dag_sim" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200 mb-2">
                     <Workflow size={13} />
                     <span>LAB 1: DIRECTED ACYCLIC GRAPH (DAG) INSPECTOR</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     Live Data Flow Through ColumnTransformer &amp; Estimator
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#555555] mt-1 leading-relaxed">
                     Click through each stage of the automated pipeline to trace how a raw incoming customer observation is split, imputed, standardized, encoded, filtered, and scored without manual intervention.
                   </p>
                 </div>
 
                 {/* Pipeline Flow Checkpoint Selector */}
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 grid grid-cols-2 sm:grid-cols-5 gap-2">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] grid grid-cols-2 sm:grid-cols-5 gap-2">
                   {[
                     { id: "raw", name: "0. Raw Ingest", icon: Database },
                     { id: "impute", name: "1. Imputation", icon: Activity },
@@ -497,8 +497,8 @@ export default function MachineLearningPipelines() {
                         onClick={() => setSelectedCheckpoint(step.id)}
                         className={`p-3 rounded-xl border text-xs font-bold transition-all cursor-pointer flex flex-col items-center gap-1.5 ${
                           selectedCheckpoint === step.id
-                            ? "bg-stone-900 text-white border-stone-900 shadow-xs"
-                            : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                            ? "bg-[#111111] text-white border-[#111111] shadow-xs"
+                            : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         <Icon size={16} />
@@ -511,29 +511,29 @@ export default function MachineLearningPipelines() {
                 {/* Checkpoint Detail Card */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                   {/* Left: Metadata & Architecture */}
-                  <div className="lg:col-span-5 p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-4">
+                  <div className="lg:col-span-5 p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
                     <div>
                       <span className="text-[11px] font-mono text-orange-600 uppercase font-bold block">
                         Pipeline Node Inspector
                       </span>
-                      <h4 className="text-base font-bold text-stone-900 mt-1">{checkpointDetails.title}</h4>
-                      <p className="text-xs text-stone-600 mt-1 leading-relaxed">{checkpointDetails.desc}</p>
+                      <h4 className="text-base font-bold text-[#111111] mt-1">{checkpointDetails.title}</h4>
+                      <p className="text-xs text-[#555555] mt-1 leading-relaxed">{checkpointDetails.desc}</p>
                     </div>
 
-                    <div className="p-3 bg-white rounded-xl border border-stone-200 space-y-1">
-                      <span className="text-[10px] font-mono uppercase text-stone-400 block">Output Tensor Shape</span>
-                      <span className="text-xs font-mono font-bold text-stone-900">{checkpointDetails.shape}</span>
+                    <div className="p-3 bg-white rounded-xl border border-[#E5E5E5] space-y-1">
+                      <span className="text-[10px] font-mono uppercase text-neutral-400 block">Output Tensor Shape</span>
+                      <span className="text-xs font-mono font-bold text-[#111111]">{checkpointDetails.shape}</span>
                     </div>
 
-                    <div className="space-y-2 pt-2 border-t border-stone-200">
-                      <span className="text-xs font-mono font-bold text-stone-700 block">Switch Final Estimator:</span>
+                    <div className="space-y-2 pt-2 border-t border-[#E5E5E5]">
+                      <span className="text-xs font-mono font-bold text-[#555555] block">Switch Final Estimator:</span>
                       <div className="grid grid-cols-2 gap-2">
                         <button
                           onClick={() => setActiveModelType("logistic")}
                           className={`py-2 px-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                             activeModelType === "logistic"
                               ? "bg-orange-600 text-white border-orange-600 shadow-xs"
-                              : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                              : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                           }`}
                         >
                           Logistic Regression
@@ -543,7 +543,7 @@ export default function MachineLearningPipelines() {
                           className={`py-2 px-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                             activeModelType === "rf"
                               ? "bg-orange-600 text-white border-orange-600 shadow-xs"
-                              : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                              : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                           }`}
                         >
                           Random Forest
@@ -553,19 +553,19 @@ export default function MachineLearningPipelines() {
                   </div>
 
                   {/* Right: State JSON Payload */}
-                  <div className="lg:col-span-7 p-5 rounded-2xl bg-stone-900 text-white space-y-3 font-mono text-xs">
-                    <div className="flex justify-between items-center border-b border-stone-800 pb-2">
+                  <div className="lg:col-span-7 p-5 rounded-2xl bg-[#111111] text-white space-y-3 font-mono text-xs">
+                    <div className="flex justify-between items-center border-b border-[#111111] pb-2">
                       <span className="text-orange-400 font-bold uppercase text-[11px]">
                         Internal State Tensor ({selectedCheckpoint.toUpperCase()})
                       </span>
-                      <span className="text-[10px] text-stone-400">JSON Serialization</span>
+                      <span className="text-[10px] text-neutral-400">JSON Serialization</span>
                     </div>
 
-                    <pre className="text-emerald-300 text-xs overflow-x-auto leading-relaxed p-2 bg-stone-950 rounded-xl border border-stone-800">
+                    <pre className="text-emerald-300 text-xs overflow-x-auto leading-relaxed p-2 bg-[#111111] rounded-xl border border-[#111111]">
                       {JSON.stringify(checkpointDetails.payload, null, 2)}
                     </pre>
 
-                    <div className="text-[11px] text-stone-400 font-sans leading-relaxed">
+                    <div className="text-[11px] text-neutral-400 font-sans leading-relaxed">
                       Notice: Calling <code className="text-white font-mono">pipeline.predict(sample)</code> executes all upstream checkpoints instantaneously under the hood. No manual scaling or encoding required!
                     </div>
                   </div>
@@ -575,31 +575,31 @@ export default function MachineLearningPipelines() {
 
             {/* LAB 2: NESTED GRID SEARCH */}
             {activeWorkbenchTab === "grid_lab" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200 mb-2">
                     <Sliders size={13} />
                     <span>LAB 2: NESTED HYPERPARAMETER OPTIMIZATION</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     GridSearchCV with Double Underscore Routing
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#555555] mt-1 leading-relaxed">
                     Tune estimator parameters alongside preprocessing transformers in a single unified grid search. Observe how setting scaler to <em>passthrough</em> degrades linear/SVM models while leaving decision tree ensembles unhindered.
                   </p>
                 </div>
 
                 {/* Grid Controls */}
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
                   <div className="space-y-1.5">
-                    <span className="text-xs font-mono font-bold text-stone-700 block">Candidate Model:</span>
+                    <span className="text-xs font-mono font-bold text-[#555555] block">Candidate Model:</span>
                     <div className="grid grid-cols-3 gap-1.5">
                       <button
                         onClick={() => setGridModel("logistic")}
                         className={`py-2 px-1 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           gridModel === "logistic"
-                            ? "bg-stone-900 text-white border-stone-900 shadow-xs"
-                            : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                            ? "bg-[#111111] text-white border-[#111111] shadow-xs"
+                            : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         Logistic
@@ -608,8 +608,8 @@ export default function MachineLearningPipelines() {
                         onClick={() => setGridModel("rf")}
                         className={`py-2 px-1 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           gridModel === "rf"
-                            ? "bg-stone-900 text-white border-stone-900 shadow-xs"
-                            : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                            ? "bg-[#111111] text-white border-[#111111] shadow-xs"
+                            : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         RandomForest
@@ -618,8 +618,8 @@ export default function MachineLearningPipelines() {
                         onClick={() => setGridModel("svm")}
                         className={`py-2 px-1 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           gridModel === "svm"
-                            ? "bg-stone-900 text-white border-stone-900 shadow-xs"
-                            : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                            ? "bg-[#111111] text-white border-[#111111] shadow-xs"
+                            : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         SVM (RBF)
@@ -629,7 +629,7 @@ export default function MachineLearningPipelines() {
 
                   {gridModel !== "rf" ? (
                     <div className="space-y-1.5">
-                      <span className="text-xs font-mono font-bold text-stone-700 block">classifier__C:</span>
+                      <span className="text-xs font-mono font-bold text-[#555555] block">classifier__C:</span>
                       <div className="grid grid-cols-3 gap-1.5">
                         {[0.1, 1.0, 10.0].map((c) => (
                           <button
@@ -638,7 +638,7 @@ export default function MachineLearningPipelines() {
                             className={`py-2 px-1 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                               gridC === c
                                 ? "bg-orange-600 text-white border-orange-600 shadow-xs"
-                                : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                                : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                             }`}
                           >
                             C={c}
@@ -648,7 +648,7 @@ export default function MachineLearningPipelines() {
                     </div>
                   ) : (
                     <div className="space-y-1.5">
-                      <span className="text-xs font-mono font-bold text-stone-700 block">classifier__n_estimators:</span>
+                      <span className="text-xs font-mono font-bold text-[#555555] block">classifier__n_estimators:</span>
                       <div className="grid grid-cols-2 gap-1.5">
                         {[150, 250].map((n) => (
                           <button
@@ -657,7 +657,7 @@ export default function MachineLearningPipelines() {
                             className={`py-2 px-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                               gridTrees === n
                                 ? "bg-orange-600 text-white border-orange-600 shadow-xs"
-                                : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                                : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                             }`}
                           >
                             {n} Trees
@@ -668,14 +668,14 @@ export default function MachineLearningPipelines() {
                   )}
 
                   <div className="space-y-1.5">
-                    <span className="text-xs font-mono font-bold text-stone-700 block">preprocessor__numeric__scaler:</span>
+                    <span className="text-xs font-mono font-bold text-[#555555] block">preprocessor__numeric__scaler:</span>
                     <div className="grid grid-cols-2 gap-1.5">
                       <button
                         onClick={() => setGridScaler("standard")}
                         className={`py-2 px-1 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           gridScaler === "standard"
-                            ? "bg-sky-600 text-white border-sky-600 shadow-xs"
-                            : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                            ? "bg-[#262626] text-white border-[#3F3F46] shadow-xs"
+                            : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         StandardScaler()
@@ -685,7 +685,7 @@ export default function MachineLearningPipelines() {
                         className={`py-2 px-1 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           gridScaler === "passthrough"
                             ? "bg-amber-600 text-white border-amber-600 shadow-xs"
-                            : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                            : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         "passthrough"
@@ -696,36 +696,36 @@ export default function MachineLearningPipelines() {
 
                 {/* Score Summary & 5-Fold Cross-Validation Matrix */}
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-                  <div className="md:col-span-5 p-5 rounded-2xl bg-stone-900 text-white space-y-3">
+                  <div className="md:col-span-5 p-5 rounded-2xl bg-[#111111] text-white space-y-3">
                     <span className="text-xs font-mono font-bold text-orange-400 uppercase tracking-wider block">
                       GridSearchCV Winning Configuration
                     </span>
                     <div className="text-4xl font-black text-white">
-                      {gridSearchResult.meanScore}% <span className="text-xs text-stone-400 font-mono font-normal">ROC-AUC</span>
+                      {gridSearchResult.meanScore}% <span className="text-xs text-neutral-400 font-mono font-normal">ROC-AUC</span>
                     </div>
                     <div className="text-xs font-mono text-emerald-400">
                       &plusmn; {gridSearchResult.stdScore}% Standard Error across 5 Folds
                     </div>
 
-                    <div className="p-3 bg-stone-950 rounded-xl border border-stone-800 text-[11px] font-mono text-stone-300 break-all">
+                    <div className="p-3 bg-[#111111] rounded-xl border border-[#111111] text-[11px] font-mono text-neutral-300 break-all">
                       {gridSearchResult.paramPath}
                     </div>
                   </div>
 
-                  <div className="md:col-span-7 p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
-                    <span className="text-xs font-mono font-bold text-stone-700 uppercase tracking-wider block">
+                  <div className="md:col-span-7 p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                    <span className="text-xs font-mono font-bold text-[#555555] uppercase tracking-wider block">
                       5-Fold Stratified Validation Breakdown
                     </span>
                     <div className="grid grid-cols-5 gap-2">
                       {gridSearchResult.folds.map((fold, idx) => (
-                        <div key={idx} className="p-3 rounded-xl bg-white border border-stone-200 text-center space-y-1">
-                          <span className="text-[10px] font-mono text-stone-400 block">Fold {idx + 1}</span>
-                          <span className="text-sm font-black text-stone-900 font-mono">{fold}</span>
+                        <div key={idx} className="p-3 rounded-xl bg-white border border-[#E5E5E5] text-center space-y-1">
+                          <span className="text-[10px] font-mono text-neutral-400 block">Fold {idx + 1}</span>
+                          <span className="text-sm font-black text-[#111111] font-mono">{fold}</span>
                         </div>
                       ))}
                     </div>
-                    <p className="text-xs text-stone-600 font-sans leading-relaxed pt-2">
-                      When <code className="bg-stone-200 px-1 rounded text-[11px] font-mono">refit=True</code> is set, Scikit-learn automatically retrains the winning configuration on 100% of the training dataset, packing the complete pipeline into <code className="bg-stone-200 px-1 rounded text-[11px] font-mono">search.best_estimator_</code>.
+                    <p className="text-xs text-[#555555] font-sans leading-relaxed pt-2">
+                      When <code className="bg-[#E5E5E5] px-1 rounded text-[11px] font-mono">refit=True</code> is set, Scikit-learn automatically retrains the winning configuration on 100% of the training dataset, packing the complete pipeline into <code className="bg-[#E5E5E5] px-1 rounded text-[11px] font-mono">search.best_estimator_</code>.
                     </p>
                   </div>
                 </div>
@@ -734,16 +734,16 @@ export default function MachineLearningPipelines() {
 
             {/* LAB 3: DATA LEAKAGE DIAGNOSTIC */}
             {activeWorkbenchTab === "leakage_diag" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200 mb-2">
                     <ShieldAlert size={13} />
                     <span>LAB 3: DATA LEAKAGE SIMULATION BENCH</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     Pre-Split Transformation Leakage vs Encapsulated Pipeline
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#555555] mt-1 leading-relaxed">
                     Witness the danger of fitting scalers, imputers, or feature selectors prior to cross-validation splits. See how naive workflows generate deceptive validation scores that collapse in production.
                   </p>
                 </div>
@@ -755,7 +755,7 @@ export default function MachineLearningPipelines() {
                     className={`flex-1 py-3 px-4 rounded-xl border text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center justify-center gap-2 ${
                       diagnosticMode === "naive"
                         ? "bg-rose-600 text-white border-rose-600 shadow-xs"
-                        : "bg-white text-stone-700 border-stone-200 hover:bg-stone-50"
+                        : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#FAFAFA]"
                     }`}
                   >
                     <AlertTriangle size={16} />
@@ -766,7 +766,7 @@ export default function MachineLearningPipelines() {
                     className={`flex-1 py-3 px-4 rounded-xl border text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center justify-center gap-2 ${
                       diagnosticMode === "pipeline"
                         ? "bg-emerald-600 text-white border-emerald-600 shadow-xs"
-                        : "bg-white text-stone-700 border-stone-200 hover:bg-stone-50"
+                        : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#FAFAFA]"
                     }`}
                   >
                     <CheckCircle2 size={16} />
@@ -776,20 +776,20 @@ export default function MachineLearningPipelines() {
 
                 {/* Score Comparison Display */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-4">
-                    <span className="text-xs font-mono font-bold text-stone-700 uppercase block">
+                  <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+                    <span className="text-xs font-mono font-bold text-[#555555] uppercase block">
                       Cross-Validation Performance vs Production Reality
                     </span>
 
                     <div className="space-y-3">
                       <div>
-                        <div className="flex justify-between text-xs font-mono text-stone-600 mb-1">
+                        <div className="flex justify-between text-xs font-mono text-[#555555] mb-1">
                           <span>Reported CV Validation Score:</span>
                           <span className={`font-black ${diagnosticMode === "naive" ? "text-rose-600" : "text-emerald-600"}`}>
                             {diagnosticMode === "naive" ? "95.4% (Deceptive Illusion!)" : "86.8% (Honest Estimate)"}
                           </span>
                         </div>
-                        <div className="w-full h-3 rounded-full bg-stone-200 overflow-hidden">
+                        <div className="w-full h-3 rounded-full bg-[#E5E5E5] overflow-hidden">
                           <div
                             className={`h-full rounded-full transition-all ${
                               diagnosticMode === "naive" ? "bg-rose-500 w-[95%]" : "bg-emerald-500 w-[87%]"
@@ -799,13 +799,13 @@ export default function MachineLearningPipelines() {
                       </div>
 
                       <div>
-                        <div className="flex justify-between text-xs font-mono text-stone-600 mb-1">
+                        <div className="flex justify-between text-xs font-mono text-[#555555] mb-1">
                           <span>Actual Unseen Production Test Score:</span>
                           <span className={`font-black ${diagnosticMode === "naive" ? "text-rose-700" : "text-emerald-700"}`}>
                             {diagnosticMode === "naive" ? "79.1% (-16.3% Collapse!)" : "86.4% (Rock-solid Stability)"}
                           </span>
                         </div>
-                        <div className="w-full h-3 rounded-full bg-stone-200 overflow-hidden">
+                        <div className="w-full h-3 rounded-full bg-[#E5E5E5] overflow-hidden">
                           <div
                             className={`h-full rounded-full transition-all ${
                               diagnosticMode === "naive" ? "bg-rose-700 w-[79%]" : "bg-emerald-700 w-[86%]"
@@ -816,26 +816,26 @@ export default function MachineLearningPipelines() {
                     </div>
                   </div>
 
-                  <div className="p-5 rounded-2xl bg-stone-900 text-white space-y-3 text-xs font-mono">
+                  <div className="p-5 rounded-2xl bg-[#111111] text-white space-y-3 text-xs font-mono">
                     <span className="text-orange-400 uppercase font-bold block">
                       Code Execution Trace Analysis
                     </span>
                     {diagnosticMode === "naive" ? (
-                      <div className="space-y-2 text-stone-300">
+                      <div className="space-y-2 text-neutral-300">
                         <div className="text-rose-400 font-bold">// CRITICAL LEAKAGE FLAW:</div>
                         <div>X_scaled = StandardScaler().fit_transform(X) # LETHAL</div>
                         <div># Validation fold samples were included in mean &amp; std!</div>
                         <div>scores = cross_val_score(model, X_scaled, y, cv=5)</div>
-                        <p className="text-stone-400 font-sans pt-2">
+                        <p className="text-neutral-400 font-sans pt-2">
                           Because test distributions contaminated training, the model cheated during validation, causing massive model failure upon deployment.
                         </p>
                       </div>
                     ) : (
-                      <div className="space-y-2 text-stone-300">
+                      <div className="space-y-2 text-neutral-300">
                         <div className="text-emerald-400 font-bold">// LEAK-FREE PIPELINE ENCAPSULATION:</div>
                         <div>pipe = Pipeline([("scaler", StandardScaler()), ("model", model)])</div>
                         <div>scores = cross_val_score(pipe, X, y, cv=5) # 100% SECURE</div>
-                        <p className="text-stone-400 font-sans pt-2">
+                        <p className="text-neutral-400 font-sans pt-2">
                           During every fold iteration, StandardScaler is fitted strictly on 80% training data, providing an authentic, deployable generalization guarantee.
                         </p>
                       </div>
@@ -847,24 +847,24 @@ export default function MachineLearningPipelines() {
 
             {/* LAB 4: ASSESSMENT EXAM (10 QUESTIONS) */}
             {activeWorkbenchTab === "quiz" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-5">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-5">
                   <div>
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200 mb-2">
                       <Award size={13} />
                       <span>MODULE 14 CERTIFICATION EXAM</span>
                     </div>
-                    <h3 className="text-xl font-bold text-stone-900">
+                    <h3 className="text-xl font-bold text-[#111111]">
                       Machine Learning Pipelines &amp; Automation Assessment
                     </h3>
-                    <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                    <p className="text-xs sm:text-sm text-[#555555] mt-1">
                       10 comprehensive multi-choice questions assessing your mastery of Scikit-learn Pipeline architecture, ColumnTransformer design, Custom Transformers, leakage elimination, and model persistence.
                     </p>
                   </div>
 
                   {showResults && (
                     <div className="text-right">
-                      <span className="text-xs font-mono text-stone-500 block">Exam Score</span>
+                      <span className="text-xs font-mono text-[#6B6B6B] block">Exam Score</span>
                       <span className="text-xl font-black text-orange-600">
                         {calculateScore()} / {quizQuestions.length} ({calculateScore() * 10}%)
                       </span>
@@ -874,12 +874,12 @@ export default function MachineLearningPipelines() {
 
                 <div className="space-y-6">
                   {quizQuestions.map((q, idx) => (
-                    <div key={q.id} className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
+                    <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                       <div className="flex items-start gap-3">
                         <span className="rounded-lg bg-orange-100 text-orange-700 px-2.5 py-1 text-xs font-mono font-bold shrink-0">
                           Q{idx + 1}
                         </span>
-                        <h4 className="text-sm font-bold text-stone-900 pt-0.5">{q.question}</h4>
+                        <h4 className="text-sm font-bold text-[#111111] pt-0.5">{q.question}</h4>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
@@ -887,12 +887,12 @@ export default function MachineLearningPipelines() {
                           const isSelected = selectedAnswers[q.id] === optIdx;
                           const isCorrect = q.correct === optIdx;
 
-                          let btnStyle = "bg-white border-stone-200 text-stone-700 hover:bg-stone-100";
+                          let btnStyle = "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]";
                           if (showResults) {
                             if (isCorrect) btnStyle = "bg-emerald-50 border-emerald-300 text-emerald-900 font-bold";
                             else if (isSelected) btnStyle = "bg-rose-50 border-rose-300 text-rose-900 line-through";
                           } else if (isSelected) {
-                            btnStyle = "bg-stone-900 border-stone-900 text-white font-bold";
+                            btnStyle = "bg-[#111111] border-[#111111] text-white font-bold";
                           }
 
                           return (
@@ -908,7 +908,7 @@ export default function MachineLearningPipelines() {
                       </div>
 
                       {showResults && (
-                        <div className="p-3 bg-stone-100 rounded-xl text-xs text-stone-700 font-sans border border-stone-200">
+                        <div className="p-3 bg-[#F4F4F5] rounded-xl text-xs text-[#555555] font-sans border border-[#E5E5E5]">
                           <strong>Explanation:</strong> {q.explanation}
                         </div>
                       )}
@@ -916,13 +916,13 @@ export default function MachineLearningPipelines() {
                   ))}
                 </div>
 
-                <div className="flex justify-end gap-3 pt-4 border-t border-stone-200">
+                <div className="flex justify-end gap-3 pt-4 border-t border-[#E5E5E5]">
                   <button
                     onClick={() => {
                       setSelectedAnswers({});
                       setShowResults(false);
                     }}
-                    className="px-5 py-2.5 rounded-xl border border-stone-200 text-stone-600 hover:bg-stone-100 font-bold text-xs cursor-pointer"
+                    className="px-5 py-2.5 rounded-xl border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5] font-bold text-xs cursor-pointer"
                   >
                     Reset Answers
                   </button>
@@ -939,10 +939,10 @@ export default function MachineLearningPipelines() {
         )}
 
         {/* Bottom Nav: Previous Module / Return Overview */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/machine-learning/feature-engineering")}
-            className="flex items-center gap-2 text-stone-600 hover:text-stone-900 font-bold text-xs sm:text-sm cursor-pointer"
+            className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 13 &mdash; Feature Engineering &amp; Preprocessing</span>

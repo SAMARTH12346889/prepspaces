@@ -37,13 +37,13 @@ export function VectorCosineSimilarityTool() {
   const by = cy - vecB.y * scale;
 
   return (
-    <div className="rounded-2xl border border-[#e7e3da] bg-white p-6 shadow-xs">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e7e3da] pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block">
             Linear Algebra Simulator 01
           </span>
-          <h3 className="text-base font-bold text-stone-900">
+          <h3 className="text-base font-bold text-[#111111]">
             Vector Dot Product &amp; Cosine Similarity Explorer
           </h3>
         </div>
@@ -56,16 +56,16 @@ export function VectorCosineSimilarityTool() {
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
         {/* Vector SVG Canvas */}
-        <div className="md:col-span-6 flex flex-col items-center justify-center bg-[#faf8f4] rounded-xl p-4 border border-[#e7e3da]">
+        <div className="md:col-span-6 flex flex-col items-center justify-center bg-[#faf8f4] rounded-xl p-4 border border-[#E5E5E5]">
           <svg width="300" height="300" className="overflow-visible">
             {/* Grid Lines */}
             <line x1="10" y1="150" x2="290" y2="150" stroke="#e2ded4" strokeWidth="1" />
             <line x1="150" y1="10" x2="150" y2="290" stroke="#e2ded4" strokeWidth="1" />
 
             {/* Vector A (Orange) */}
-            <line x1={cx} y1={cy} x2={ax} y2={ay} stroke="#ea580c" strokeWidth="3" markerEnd="url(#arrow-orange)" />
-            <circle cx={ax} cy={ay} r="4" fill="#ea580c" />
-            <text x={ax + 8} y={ay - 6} fill="#ea580c" fontSize="11" fontFamily="monospace" fontWeight="bold">
+            <line x1={cx} y1={cy} x2={ax} y2={ay} stroke="#C2410C" strokeWidth="3" markerEnd="url(#arrow-orange)" />
+            <circle cx={ax} cy={ay} r="4" fill="#C2410C" />
+            <text x={ax + 8} y={ay - 6} fill="#C2410C" fontSize="11" fontFamily="monospace" fontWeight="bold">
               A ({vecA.x}, {vecA.y})
             </text>
 
@@ -84,7 +84,7 @@ export function VectorCosineSimilarityTool() {
 
             <defs>
               <marker id="arrow-orange" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c" />
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#C2410C" />
               </marker>
               <marker id="arrow-blue" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 0 L 10 5 L 0 10 z" fill="#0284c7" />
@@ -95,8 +95,8 @@ export function VectorCosineSimilarityTool() {
             <span className="flex items-center gap-1.5 text-orange-600 font-bold">
               <span className="w-2.5 h-2.5 rounded-full bg-orange-600 inline-block" /> Vector A
             </span>
-            <span className="flex items-center gap-1.5 text-sky-600 font-bold">
-              <span className="w-2.5 h-2.5 rounded-full bg-sky-600 inline-block" /> Vector B
+            <span className="flex items-center gap-1.5 text-[#111111] font-bold">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#262626] inline-block" /> Vector B
             </span>
           </div>
         </div>
@@ -107,7 +107,7 @@ export function VectorCosineSimilarityTool() {
             <div>
               <div className="flex justify-between text-xs font-mono mb-1">
                 <span className="text-orange-700 font-bold">Vector A: X = {vecA.x}, Y = {vecA.y}</span>
-                <span className="text-stone-400">||A|| = {metrics.magA}</span>
+                <span className="text-neutral-400">||A|| = {metrics.magA}</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <input
@@ -133,8 +133,8 @@ export function VectorCosineSimilarityTool() {
 
             <div>
               <div className="flex justify-between text-xs font-mono mb-1">
-                <span className="text-sky-700 font-bold">Vector B: X = {vecB.x}, Y = {vecB.y}</span>
-                <span className="text-stone-400">||B|| = {metrics.magB}</span>
+                <span className="text-[#111111] font-bold">Vector B: X = {vecB.x}, Y = {vecB.y}</span>
+                <span className="text-neutral-400">||B|| = {metrics.magB}</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <input
@@ -144,7 +144,7 @@ export function VectorCosineSimilarityTool() {
                   step="1"
                   value={vecB.x}
                   onChange={(e) => setVecB((prev) => ({ ...prev, x: parseFloat(e.target.value) }))}
-                  className="w-full accent-sky-600 cursor-pointer"
+                  className="w-full accent-[#111111] cursor-pointer"
                 />
                 <input
                   type="range"
@@ -153,28 +153,28 @@ export function VectorCosineSimilarityTool() {
                   step="1"
                   value={vecB.y}
                   onChange={(e) => setVecB((prev) => ({ ...prev, y: parseFloat(e.target.value) }))}
-                  className="w-full accent-sky-600 cursor-pointer"
+                  className="w-full accent-[#111111] cursor-pointer"
                 />
               </div>
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center text-xs">
-            <div className="p-2.5 rounded-xl bg-[#faf8f4] border border-[#e7e3da]">
-              <span className="text-[10px] text-stone-400 font-mono block">Dot Product</span>
-              <strong className="text-sm font-mono text-stone-900">{metrics.dot}</strong>
+            <div className="p-2.5 rounded-xl bg-[#faf8f4] border border-[#E5E5E5]">
+              <span className="text-[10px] text-neutral-400 font-mono block">Dot Product</span>
+              <strong className="text-sm font-mono text-[#111111]">{metrics.dot}</strong>
             </div>
-            <div className="p-2.5 rounded-xl bg-[#faf8f4] border border-[#e7e3da]">
-              <span className="text-[10px] text-stone-400 font-mono block">Cosine Similarity</span>
+            <div className="p-2.5 rounded-xl bg-[#faf8f4] border border-[#E5E5E5]">
+              <span className="text-[10px] text-neutral-400 font-mono block">Cosine Similarity</span>
               <strong className="text-sm font-mono text-emerald-600">{metrics.cosSim}</strong>
             </div>
-            <div className="p-2.5 rounded-xl bg-[#faf8f4] border border-[#e7e3da]">
-              <span className="text-[10px] text-stone-400 font-mono block">Enclosed Angle</span>
-              <strong className="text-sm font-mono text-stone-900">{metrics.angleDeg}&deg;</strong>
+            <div className="p-2.5 rounded-xl bg-[#faf8f4] border border-[#E5E5E5]">
+              <span className="text-[10px] text-neutral-400 font-mono block">Enclosed Angle</span>
+              <strong className="text-sm font-mono text-[#111111]">{metrics.angleDeg}&deg;</strong>
             </div>
           </div>
 
-          <p className="text-xs text-stone-600 leading-relaxed bg-amber-50/70 p-3 rounded-xl border border-amber-200">
+          <p className="text-xs text-[#555555] leading-relaxed bg-amber-50/70 p-3 rounded-xl border border-amber-200">
             <strong>Key AI Insight:</strong> When embeddings have cosine similarity of 1.0, they point in identical directions (high semantic similarity). When orthogonal (&theta; = 90&deg;), dot product is 0.0 (uncorrelated).
           </p>
         </div>
@@ -207,22 +207,22 @@ export function MatrixLayerDimensionTool() {
   }, [batchSize, inFeatures, outFeatures]);
 
   return (
-    <div className="rounded-2xl border border-[#e7e3da] bg-white p-6 shadow-xs">
-      <div className="border-b border-[#e7e3da] pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+      <div className="border-b border-[#E5E5E5] pb-3 mb-4">
         <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block">
           Linear Algebra Simulator 02
         </span>
-        <h3 className="text-base font-bold text-stone-900">
+        <h3 className="text-base font-bold text-[#111111]">
           Neural Network Dense Layer Dimension &amp; FLOPs Calculator
         </h3>
-        <p className="text-xs text-stone-600 mt-0.5">
+        <p className="text-xs text-[#555555] mt-0.5">
           Calculates tensor shape transformations for <code>X @ W + b</code> across batch processing.
         </p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
         <div>
-          <label className="text-xs font-mono font-bold text-stone-700 block mb-1">
+          <label className="text-xs font-mono font-bold text-[#555555] block mb-1">
             Batch Size (M): {batchSize}
           </label>
           <input
@@ -236,7 +236,7 @@ export function MatrixLayerDimensionTool() {
           />
         </div>
         <div>
-          <label className="text-xs font-mono font-bold text-stone-700 block mb-1">
+          <label className="text-xs font-mono font-bold text-[#555555] block mb-1">
             Input Dim (K): {inFeatures}
           </label>
           <input
@@ -250,7 +250,7 @@ export function MatrixLayerDimensionTool() {
           />
         </div>
         <div>
-          <label className="text-xs font-mono font-bold text-stone-700 block mb-1">
+          <label className="text-xs font-mono font-bold text-[#555555] block mb-1">
             Output Dim (P): {outFeatures}
           </label>
           <input
@@ -266,22 +266,22 @@ export function MatrixLayerDimensionTool() {
       </div>
 
       {/* Tensor Formula Visualization */}
-      <div className="flex flex-wrap items-center justify-center gap-3 p-4 rounded-xl bg-[#faf8f4] border border-[#e7e3da] text-xs font-mono mb-4 text-center">
-        <div className="p-2 rounded bg-white border border-stone-200">
-          <span className="text-stone-400 block text-[10px]">Input Tensor X</span>
-          <strong className="text-stone-900 font-bold">({batchSize} &times; {inFeatures})</strong>
+      <div className="flex flex-wrap items-center justify-center gap-3 p-4 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] text-xs font-mono mb-4 text-center">
+        <div className="p-2 rounded bg-white border border-[#E5E5E5]">
+          <span className="text-neutral-400 block text-[10px]">Input Tensor X</span>
+          <strong className="text-[#111111] font-bold">({batchSize} &times; {inFeatures})</strong>
         </div>
-        <span className="text-stone-400 font-bold">&times;</span>
-        <div className="p-2 rounded bg-white border border-stone-200">
-          <span className="text-stone-400 block text-[10px]">Weights W</span>
+        <span className="text-neutral-400 font-bold">&times;</span>
+        <div className="p-2 rounded bg-white border border-[#E5E5E5]">
+          <span className="text-neutral-400 block text-[10px]">Weights W</span>
           <strong className="text-orange-600 font-bold">({inFeatures} &times; {outFeatures})</strong>
         </div>
-        <span className="text-stone-400 font-bold">+</span>
-        <div className="p-2 rounded bg-white border border-stone-200">
-          <span className="text-stone-400 block text-[10px]">Bias b</span>
-          <strong className="text-stone-900 font-bold">(1 &times; {outFeatures})</strong>
+        <span className="text-neutral-400 font-bold">+</span>
+        <div className="p-2 rounded bg-white border border-[#E5E5E5]">
+          <span className="text-neutral-400 block text-[10px]">Bias b</span>
+          <strong className="text-[#111111] font-bold">(1 &times; {outFeatures})</strong>
         </div>
-        <span className="text-stone-400 font-bold">=</span>
+        <span className="text-neutral-400 font-bold">=</span>
         <div className="p-2 rounded bg-emerald-50 border border-emerald-300">
           <span className="text-emerald-700 block text-[10px]">Output Tensor Y</span>
           <strong className="text-emerald-900 font-bold">({batchSize} &times; {outFeatures})</strong>
@@ -289,20 +289,20 @@ export function MatrixLayerDimensionTool() {
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
-        <div className="p-2.5 rounded-xl bg-white border border-stone-200">
-          <span className="text-[10px] text-stone-400 font-mono block">Weight Parameters</span>
-          <strong className="text-sm font-mono text-stone-900">{stats.weightsCount}</strong>
+        <div className="p-2.5 rounded-xl bg-white border border-[#E5E5E5]">
+          <span className="text-[10px] text-neutral-400 font-mono block">Weight Parameters</span>
+          <strong className="text-sm font-mono text-[#111111]">{stats.weightsCount}</strong>
         </div>
-        <div className="p-2.5 rounded-xl bg-white border border-stone-200">
-          <span className="text-[10px] text-stone-400 font-mono block">Biases</span>
-          <strong className="text-sm font-mono text-stone-900">{stats.biasesCount}</strong>
+        <div className="p-2.5 rounded-xl bg-white border border-[#E5E5E5]">
+          <span className="text-[10px] text-neutral-400 font-mono block">Biases</span>
+          <strong className="text-sm font-mono text-[#111111]">{stats.biasesCount}</strong>
         </div>
-        <div className="p-2.5 rounded-xl bg-white border border-stone-200">
-          <span className="text-[10px] text-stone-400 font-mono block">Total Parameters</span>
+        <div className="p-2.5 rounded-xl bg-white border border-[#E5E5E5]">
+          <span className="text-[10px] text-neutral-400 font-mono block">Total Parameters</span>
           <strong className="text-sm font-mono text-orange-600">{stats.totalParams}</strong>
         </div>
-        <div className="p-2.5 rounded-xl bg-white border border-stone-200">
-          <span className="text-[10px] text-stone-400 font-mono block">Compute Workload</span>
+        <div className="p-2.5 rounded-xl bg-white border border-[#E5E5E5]">
+          <span className="text-[10px] text-neutral-400 font-mono block">Compute Workload</span>
           <strong className="text-sm font-mono text-emerald-600">{stats.gflops}</strong>
         </div>
       </div>
@@ -343,18 +343,18 @@ export function DerivativeTangentVisualizer() {
   const svgY2 = cy - tanY2 * scaleY;
 
   return (
-    <div className="rounded-2xl border border-[#e7e3da] bg-white p-6 shadow-xs">
-      <div className="border-b border-[#e7e3da] pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+      <div className="border-b border-[#E5E5E5] pb-3 mb-4">
         <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block">
           Calculus Simulator 03
         </span>
-        <h3 className="text-base font-bold text-stone-900">
+        <h3 className="text-base font-bold text-[#111111]">
           Instantaneous Rate of Change &amp; Tangent Slope (f(x) = x&sup2;)
         </h3>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-        <div className="md:col-span-6 flex flex-col items-center justify-center bg-[#faf8f4] rounded-xl p-4 border border-[#e7e3da]">
+        <div className="md:col-span-6 flex flex-col items-center justify-center bg-[#faf8f4] rounded-xl p-4 border border-[#E5E5E5]">
           <svg width="300" height="240" className="overflow-visible">
             {/* Axis */}
             <line x1="20" y1={cy} x2="280" y2={cy} stroke="#d6d3d1" strokeWidth="1" />
@@ -375,11 +375,11 @@ export function DerivativeTangentVisualizer() {
             />
 
             {/* Tangent line */}
-            <line x1={svgX1} y1={svgY1} x2={svgX2} y2={svgY2} stroke="#ea580c" strokeWidth="2.5" strokeDasharray="3 3" />
+            <line x1={svgX1} y1={svgY1} x2={svgX2} y2={svgY2} stroke="#C2410C" strokeWidth="2.5" strokeDasharray="3 3" />
 
             {/* Point of evaluation */}
-            <circle cx={px} cy={py} r="5" fill="#ea580c" />
-            <text x={px + 8} y={py - 8} fill="#ea580c" fontSize="11" fontFamily="monospace" fontWeight="bold">
+            <circle cx={px} cy={py} r="5" fill="#C2410C" />
+            <text x={px + 8} y={py - 8} fill="#C2410C" fontSize="11" fontFamily="monospace" fontWeight="bold">
               ({xVal.toFixed(1)}, {fx.toFixed(2)})
             </text>
           </svg>
@@ -388,8 +388,8 @@ export function DerivativeTangentVisualizer() {
         <div className="md:col-span-6 space-y-4">
           <div>
             <div className="flex justify-between text-xs font-mono mb-1">
-              <span className="text-stone-700 font-bold">Input x: {xVal.toFixed(2)}</span>
-              <span className="text-stone-400">f({xVal.toFixed(2)}) = {fx.toFixed(3)}</span>
+              <span className="text-[#555555] font-bold">Input x: {xVal.toFixed(2)}</span>
+              <span className="text-neutral-400">f({xVal.toFixed(2)}) = {fx.toFixed(3)}</span>
             </div>
             <input
               type="range"
@@ -403,13 +403,13 @@ export function DerivativeTangentVisualizer() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div className="p-3 rounded-xl bg-[#faf8f4] border border-[#e7e3da]">
-              <span className="text-[10px] text-stone-400 font-mono block">Analytical Derivative f&apos;(x) = 2x</span>
+            <div className="p-3 rounded-xl bg-[#faf8f4] border border-[#E5E5E5]">
+              <span className="text-[10px] text-neutral-400 font-mono block">Analytical Derivative f&apos;(x) = 2x</span>
               <strong className="text-base font-mono text-orange-600">{analyticalSlope.toFixed(4)}</strong>
             </div>
-            <div className="p-3 rounded-xl bg-[#faf8f4] border border-[#e7e3da]">
-              <span className="text-[10px] text-stone-400 font-mono block">Numerical Secant (h = {hStep})</span>
-              <strong className="text-base font-mono text-stone-900">{numericalSlope.toFixed(4)}</strong>
+            <div className="p-3 rounded-xl bg-[#faf8f4] border border-[#E5E5E5]">
+              <span className="text-[10px] text-neutral-400 font-mono block">Numerical Secant (h = {hStep})</span>
+              <strong className="text-base font-mono text-[#111111]">{numericalSlope.toFixed(4)}</strong>
             </div>
           </div>
 
@@ -447,13 +447,13 @@ export function GradientDescentSimulator() {
   const isDiverged = Math.abs(finalState.w) > 20;
 
   return (
-    <div className="rounded-2xl border border-[#e7e3da] bg-white p-6 shadow-xs">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e7e3da] pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block">
             Optimization Simulator 04
           </span>
-          <h3 className="text-base font-bold text-stone-900">
+          <h3 className="text-base font-bold text-[#111111]">
             Gradient Descent Trajectory on Loss J(w) = (w - 3)&sup2;
           </h3>
         </div>
@@ -467,7 +467,7 @@ export function GradientDescentSimulator() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
         <div>
           <div className="flex justify-between text-xs font-mono mb-1">
-            <span className="text-stone-700 font-bold">Learning Rate (&eta;): {lr.toFixed(2)}</span>
+            <span className="text-[#555555] font-bold">Learning Rate (&eta;): {lr.toFixed(2)}</span>
           </div>
           <input
             type="range"
@@ -481,7 +481,7 @@ export function GradientDescentSimulator() {
         </div>
         <div>
           <div className="flex justify-between text-xs font-mono mb-1">
-            <span className="text-stone-700 font-bold">Initial Weight (w&₀): {initialW.toFixed(1)}</span>
+            <span className="text-[#555555] font-bold">Initial Weight (w&₀): {initialW.toFixed(1)}</span>
           </div>
           <input
             type="range"
@@ -495,7 +495,7 @@ export function GradientDescentSimulator() {
         </div>
         <div>
           <div className="flex justify-between text-xs font-mono mb-1">
-            <span className="text-stone-700 font-bold">Iterations: {stepCount}</span>
+            <span className="text-[#555555] font-bold">Iterations: {stepCount}</span>
           </div>
           <input
             type="range"
@@ -510,22 +510,22 @@ export function GradientDescentSimulator() {
       </div>
 
       {/* Trajectory Table / Progress */}
-      <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-4 text-xs font-mono max-h-48 overflow-y-auto">
-        <div className="grid grid-cols-3 font-bold text-stone-400 border-b border-stone-200 pb-1 mb-2">
+      <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 text-xs font-mono max-h-48 overflow-y-auto">
+        <div className="grid grid-cols-3 font-bold text-neutral-400 border-b border-[#E5E5E5] pb-1 mb-2">
           <span>Iteration</span>
           <span>Parameter (w)</span>
           <span>Loss J(w)</span>
         </div>
         {trajectory.map((pt) => (
-          <div key={pt.step} className="grid grid-cols-3 py-0.5 text-stone-700 border-b border-stone-100 last:border-0">
+          <div key={pt.step} className="grid grid-cols-3 py-0.5 text-[#555555] border-b border-[#E5E5E5] last:border-0">
             <span>Step {pt.step}</span>
-            <span className="font-bold text-stone-900">{pt.w.toFixed(4)}</span>
+            <span className="font-bold text-[#111111]">{pt.w.toFixed(4)}</span>
             <span className="text-orange-600">{pt.loss.toFixed(6)}</span>
           </div>
         ))}
       </div>
 
-      <p className="mt-3 text-xs text-stone-500">
+      <p className="mt-3 text-xs text-[#6B6B6B]">
         Try setting &eta; &gt; 1.0 to witness numerical instability and divergence! When &eta; = 0.1, the parameter steadily slides down the negative gradient toward minimum 3.0.
       </p>
     </div>
@@ -570,23 +570,23 @@ export function CentralLimitTheoremSimulator() {
   const maxBin = Math.max(...bins, 1);
 
   return (
-    <div className="rounded-2xl border border-[#e7e3da] bg-white p-6 shadow-xs">
-      <div className="border-b border-[#e7e3da] pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+      <div className="border-b border-[#E5E5E5] pb-3 mb-4">
         <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block">
           Probability &amp; Statistics Simulator 05
         </span>
-        <h3 className="text-base font-bold text-stone-900">
+        <h3 className="text-base font-bold text-[#111111]">
           Central Limit Theorem (CLT) from a Skewed Population
         </h3>
-        <p className="text-xs text-stone-600 mt-0.5">
+        <p className="text-xs text-[#555555] mt-0.5">
           Draws 500 samples of size <strong>N = {sampleSize}</strong> from an asymmetrical exponential distribution.
         </p>
       </div>
 
       <div className="mb-4">
         <div className="flex justify-between text-xs font-mono mb-1">
-          <span className="text-stone-700 font-bold">Sample Size (N): {sampleSize}</span>
-          <span className="text-stone-400">Mean of Sample Means: {meanOfMeans} (True &mu; = 10.0)</span>
+          <span className="text-[#555555] font-bold">Sample Size (N): {sampleSize}</span>
+          <span className="text-neutral-400">Mean of Sample Means: {meanOfMeans} (True &mu; = 10.0)</span>
         </div>
         <input
           type="range"
@@ -600,13 +600,13 @@ export function CentralLimitTheoremSimulator() {
       </div>
 
       {/* Histogram Bins Visualizer */}
-      <div className="p-4 rounded-xl bg-[#faf8f4] border border-[#e7e3da]">
+      <div className="p-4 rounded-xl bg-[#faf8f4] border border-[#E5E5E5]">
         <div className="h-32 flex items-end gap-1.5 sm:gap-2">
           {bins.map((count, idx) => {
             const heightPct = (count / maxBin) * 100;
             return (
               <div key={idx} className="flex-1 flex flex-col items-center gap-1 h-full justify-end">
-                <span className="text-[9px] font-mono text-stone-400">{count}</span>
+                <span className="text-[9px] font-mono text-neutral-400">{count}</span>
                 <div
                   style={{ height: `${heightPct}%` }}
                   className="w-full bg-orange-600/80 hover:bg-orange-600 transition-all rounded-t"
@@ -615,14 +615,14 @@ export function CentralLimitTheoremSimulator() {
             );
           })}
         </div>
-        <div className="flex justify-between text-[10px] font-mono text-stone-400 mt-2">
+        <div className="flex justify-between text-[10px] font-mono text-neutral-400 mt-2">
           <span>&larr; Smaller Sample Means</span>
           <span>&mu; &approx; 10.0</span>
           <span>Larger Sample Means &rarr;</span>
         </div>
       </div>
 
-      <p className="mt-3 text-xs text-stone-600 leading-relaxed">
+      <p className="mt-3 text-xs text-[#555555] leading-relaxed">
         <strong>The Central Limit Theorem:</strong> Even though the underlying population is extremely right-skewed, the sampling distribution of the mean rapidly assumes a symmetrical, bell-shaped Gaussian distribution as sample size <code>N</code> increases.
       </p>
     </div>

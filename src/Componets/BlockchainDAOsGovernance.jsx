@@ -845,14 +845,14 @@ export default function BlockchainDAOsGovernance() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-neutral-900 pb-28 sm:pb-36 selection:bg-amber-500 selection:text-white overflow-x-hidden">
+    <div className="min-h-screen bg-[#FAFAFA] text-neutral-900 pb-28 sm:pb-36 selection:bg-amber-500 selection:text-white overflow-x-hidden">
       <ModuleNav track="blockchain" currentModuleId="daos-governance" />
       {/* Module Mode & Tabs Bar */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 mt-1 sm:mt-2">
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#e7e3da] rounded-2xl p-2.5 sm:p-3 shadow-2xs backdrop-blur-md">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#E5E5E5] rounded-2xl p-2.5 sm:p-3 shadow-2xs ">
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 pl-1 hidden sm:inline">View Mode:</span>
-            <div className="flex items-center gap-1 bg-[#f6f4ee] p-1 rounded-xl border border-[#e7e3da] text-xs font-bold">
+            <div className="flex items-center gap-1 bg-[#FAFAFA] p-1 rounded-xl border border-[#E5E5E5] text-xs font-bold">
               <button
                 type="button"
                 onClick={() => setActiveTab("theory")}
@@ -1170,8 +1170,8 @@ export default function BlockchainDAOsGovernance() {
                 </div>
 
                 {/* Quadratic Voting Result */}
-                <div className="p-4 rounded-xl bg-purple-50 border border-purple-200 space-y-2 font-mono text-xs">
-                  <div className="flex justify-between font-bold text-purple-950">
+                <div className="p-4 rounded-xl bg-[#FFF4EE] border border-[#FFD4C0] space-y-2 font-mono text-xs">
+                  <div className="flex justify-between font-bold text-[#9A3412]">
                     <span>2. Quadratic Voting (Votes = &radic;Credits)</span>
                     <span className="text-emerald-700 font-bold">Community Dominates</span>
                   </div>
@@ -1179,7 +1179,7 @@ export default function BlockchainDAOsGovernance() {
                     <div className="h-full bg-emerald-600" style={{ width: `${quadCommunityShare}%` }} />
                     <div className="h-full bg-red-600" style={{ width: `${100 - quadCommunityShare}%` }} />
                   </div>
-                  <div className="flex justify-between text-[11px] text-purple-900">
+                  <div className="flex justify-between text-[11px] text-[#9A3412]">
                     <span>Community: {Math.round(quadCommunityVotes).toLocaleString()} votes ({quadCommunityShare.toFixed(1)}%)</span>
                     <span>Whale: {Math.round(quadWhaleVotes).toLocaleString()} votes ({(100 - quadWhaleShare).toFixed(1)}%)</span>
                   </div>
@@ -1341,7 +1341,7 @@ export default function BlockchainDAOsGovernance() {
 
             {govAttackMode === "trojan" && (
               <div className="space-y-4">
-                <div className="p-4 rounded-xl bg-purple-50 border border-purple-200 text-xs font-mono text-purple-950 leading-relaxed">
+                <div className="p-4 rounded-xl bg-[#FFF4EE] border border-[#FFD4C0] text-xs font-mono text-[#9A3412] leading-relaxed">
                   <strong>Trojan Horse Payload:</strong> Attacker submits proposal titled "Community Grant: Fund Developer Documentation". However, the encoded calldata target is <code>DAOTreasury</code> with an unauthorized transfer of 100,000 PSG.
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
@@ -1366,7 +1366,7 @@ export default function BlockchainDAOsGovernance() {
 
             {govAttackMode === "turnout" && (
               <div className="space-y-4">
-                <div className="p-4 rounded-xl bg-blue-50 border border-blue-200 text-xs font-mono text-blue-950 leading-relaxed">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs font-mono text-[#111111] leading-relaxed">
                   <strong>Low-Turnout Minority Takeover:</strong> During a holiday period, normal voter turnout drops to only 15,000 votes. An attacker controlling 35,000 votes (3.5% of total supply) submits a malicious proposal.
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
@@ -3358,7 +3358,7 @@ contract DAOTreasury is Ownable {
         <section id="assessment" className="space-y-16">
           {/* Part 19.A: Senior DAO Architect Interview Questions */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 text-purple-900 text-xs font-mono font-bold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF4EE] text-[#9A3412] text-xs font-mono font-bold tracking-wide">
               <span>PART 19.A</span>
               <span>•</span>
               <span>SENIOR ARCHITECT INTERVIEWS</span>
@@ -3547,7 +3547,7 @@ contract DAOTreasury is Ownable {
         <section id="tracker" className="space-y-16">
           {/* Official Resources Table */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-mono font-bold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold tracking-wide">
               <span>PRIMARY LITERATURE</span>
               <span>•</span>
               <span>OFFICIAL GOVERNANCE RESOURCES</span>
@@ -3628,7 +3628,7 @@ contract DAOTreasury is Ownable {
           </div>
 
           {/* Module 21 Final Learning Outcomes */}
-          <div className="p-8 rounded-3xl bg-neutral-900 text-neutral-100 space-y-6">
+          <div className="p-8 rounded-xl bg-neutral-900 text-neutral-100 space-y-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-400 text-xs font-mono font-bold tracking-wide">
               <span>EXECUTIVE SUMMARY</span>
               <span>•</span>

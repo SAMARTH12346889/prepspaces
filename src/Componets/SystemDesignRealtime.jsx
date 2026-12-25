@@ -266,23 +266,23 @@ Mitigations:
     return <ModuleErrorState track="system-design" currentModuleId="realtime" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-stone-900 font-sans antialiased">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] font-sans antialiased">
       {/* Top Breadcrumb & Title Header */}
-      <div className="border-b border-stone-200 bg-[#faf8f4]">
+      <div className="border-b border-[#E5E5E5] bg-[#faf8f4]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-orange-700">
                 <span>System Design Masterclass</span>
-                <span className="text-stone-400">/</span>
+                <span className="text-neutral-400">/</span>
                 <span>Advanced Distributed Systems</span>
-                <span className="text-stone-400">/</span>
+                <span className="text-neutral-400">/</span>
                 <span>Weeks 37–38</span>
               </div>
-              <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold text-stone-900">
+              <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold text-[#111111]">
                 Module 19: Real-Time Systems, WebSockets, Presence, and Notifications
               </h1>
-              <p className="mt-1 text-sm text-stone-700 max-w-3xl">
+              <p className="mt-1 text-sm text-[#555555] max-w-3xl">
                 Master the architectural principles of instantaneous, low-latency applications:
                 protocol selection, horizontal WebSocket scaling, distributed presence leases, durable
                 notification pipelines, backpressure, and edge reconnection recovery.
@@ -293,15 +293,15 @@ return (
                 <Radio className="w-3.5 h-3.5 mr-1 text-orange-600" />
                 Real-Time Systems
               </span>
-              <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-stone-100 text-stone-700 border border-stone-200">
-                <Clock className="w-3.5 h-3.5 mr-1 text-stone-500" />
+              <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
+                <Clock className="w-3.5 h-3.5 mr-1 text-[#6B6B6B]" />
                 2 Weeks · 30–40 Hours
               </span>
             </div>
           </div>
 
           {/* Module Navigation Tabs */}
-          <div className="mt-6 flex flex-wrap gap-2 border-b border-stone-200 pb-px">
+          <div className="mt-6 flex flex-wrap gap-2 border-b border-[#E5E5E5] pb-px">
             {[
               { id: "curriculum", label: "Curriculum & Lessons", icon: BookOpen },
               { id: "simulators", label: "Interactive Simulators", icon: Sliders },
@@ -317,11 +317,11 @@ return (
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-lg transition-all border-b-2 ${
                     activeTab === tab.id
-                      ? "border-orange-600 bg-white text-stone-900 shadow-sm"
-                      : "border-transparent text-stone-700 hover:text-stone-900 hover:bg-stone-100/60"
+                      ? "border-orange-600 bg-white text-[#111111] shadow-sm"
+                      : "border-transparent text-[#555555] hover:text-[#111111] hover:bg-[#F4F4F5]/60"
                   }`}
                 >
-                  <Icon className={`w-4 h-4 ${activeTab === tab.id ? "text-orange-600" : "text-stone-500"}`} />
+                  <Icon className={`w-4 h-4 ${activeTab === tab.id ? "text-orange-600" : "text-[#6B6B6B]"}`} />
                   {tab.label}
                 </button>
               );
@@ -344,8 +344,8 @@ return (
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
             {/* Sidebar Lesson Picker */}
             <div className="lg:col-span-1 space-y-4">
-              <div className="p-4 rounded-xl bg-white border border-stone-200">
-                <div className="text-xs font-bold uppercase tracking-wider text-stone-700 mb-3 flex items-center justify-between">
+              <div className="p-4 rounded-xl bg-white border border-[#E5E5E5]">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#555555] mb-3 flex items-center justify-between">
                   <span>Syllabus Breakdown</span>
                   <span className="text-orange-600 font-mono">11 Lessons</span>
                 </div>
@@ -368,8 +368,8 @@ return (
                       onClick={() => setActiveLesson(lesson.id)}
                       className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium transition-all ${
                         activeLesson === lesson.id
-                          ? "bg-stone-900 text-white font-semibold"
-                          : "text-stone-700 hover:bg-stone-100 hover:text-stone-900"
+                          ? "bg-[#111111] text-white font-semibold"
+                          : "text-[#555555] hover:bg-[#F4F4F5] hover:text-[#111111]"
                       }`}
                     >
                       {lesson.title}
@@ -397,31 +397,31 @@ return (
             <div className="lg:col-span-3 space-y-6">
               {/* LESSON 19.1 */}
               {activeLesson === "19.1" && (
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 space-y-4">
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
                     <span>Lesson 19.1</span>
                     <span>•</span>
                     <span>Introduction</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Module Overview: The Mechanics of Instantaneous Systems
                   </h2>
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     How do you design an application where updates appear instantly without users
                     refreshing the page? Modern applications need real-time communication for live
                     interviews, collaborative editing, chat, multiplayer experiences, trading
                     platforms, and operational dashboards.
                   </p>
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     These applications must deliver updates quickly while handling thousands of
                     concurrent connections, temporary network failures, server restarts, duplicate
                     events, and users who go offline.
                   </p>
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#555555] mb-2">
                       Core Learning Objectives
                     </h3>
-                    <ul className="space-y-1.5 text-xs text-stone-700 list-disc list-inside">
+                    <ul className="space-y-1.5 text-xs text-[#555555] list-disc list-inside">
                       <li>Compare HTTP short polling, long polling, Server-Sent Events (SSE), and WebSockets.</li>
                       <li>Design bidirectional event protocols with versioned schemas and commands vs. events.</li>
                       <li>Estimate concurrent connections, message throughput, bandwidth, and server memory capacity.</li>
@@ -438,47 +438,47 @@ return (
 
               {/* LESSON 19.2 */}
               {activeLesson === "19.2" && (
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 space-y-4">
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
                     <span>Lesson 19.2</span>
                     <span>•</span>
                     <span>Fundamentals</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">What Is a Real-Time System?</h2>
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <h2 className="text-2xl font-bold text-[#111111]">What Is a Real-Time System?</h2>
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     A real-time application delivers updates in response to events with sufficiently low
                     delay for its intended use case. Examples include a candidate seeing a new interview
                     question, a recruiter receiving a candidate's completed report notification, or a
                     live dashboard updating when a job changes status.
                   </p>
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     <strong>Real-time does not necessarily mean zero latency.</strong> It means the
                     system's latency is low enough for the required user experience.
                   </p>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <div className="p-3 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="text-xs font-bold text-stone-900">Near-Real-Time Updates</div>
-                      <p className="text-xs text-stone-700 mt-1">
+                    <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="text-xs font-bold text-[#111111]">Near-Real-Time Updates</div>
+                      <p className="text-xs text-[#555555] mt-1">
                         Refreshes data periodically or streams with a small delay (1s–5s). Dashboards,
                         order tracking, analytics, and notification counts.
                       </p>
                     </div>
-                    <div className="p-3 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="text-xs font-bold text-stone-900">Interactive Real-Time</div>
-                      <p className="text-xs text-stone-700 mt-1">
+                    <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="text-xs font-bold text-[#111111]">Interactive Real-Time</div>
+                      <p className="text-xs text-[#555555] mt-1">
                         Exchanges events while users are actively interacting (&lt;100ms). Chat, live
                         interview code editors, collaborative tools, and presence.
                       </p>
                     </div>
-                    <div className="p-3 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="text-xs font-bold text-stone-900">Hard vs. Soft Real-Time</div>
-                      <p className="text-xs text-stone-700 mt-1">
+                    <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="text-xs font-bold text-[#111111]">Hard vs. Soft Real-Time</div>
+                      <p className="text-xs text-[#555555] mt-1">
                         Hard real-time has strict timing constraints (flight control). Soft real-time
                         tolerates occasional deadline misses with slight quality degradation (audio/video).
                       </p>
                     </div>
                   </div>
-                  <p className="text-xs text-stone-700 italic">
+                  <p className="text-xs text-[#555555] italic">
                     For a typical SaaS platform such as PrepSpaces, the primary challenge is low-latency
                     interactive communication rather than hard real-time safety guarantees.
                   </p>
@@ -487,16 +487,16 @@ return (
 
               {/* LESSON 19.3 */}
               {activeLesson === "19.3" && (
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 space-y-4">
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
                     <span>Lesson 19.3</span>
                     <span>•</span>
                     <span>Protocols</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Choosing a Communication Protocol
                   </h2>
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     Not every real-time feature needs WebSockets. The protocol should match the direction
                     of communication, latency requirement, connection count, and delivery semantics.
                   </p>
@@ -507,23 +507,23 @@ return (
 
               {/* LESSON 19.4 */}
               {activeLesson === "19.4" && (
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 space-y-4">
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
                     <span>Lesson 19.4</span>
                     <span>•</span>
                     <span>Protocol Design</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Designing a WebSocket Event Protocol & Envelope
                   </h2>
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     A raw WebSocket delivers an unstructured byte stream. A production system requires an
                     agreed event envelope specifying message ID, event type, schema version, timestamp,
                     and payload.
                   </p>
-                  <div className="p-4 rounded-xl bg-stone-900 text-stone-100 font-mono text-xs overflow-x-auto">
+                  <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
                     <pre className="text-orange-300 mb-1">// Standardized Event Envelope Schema</pre>
-                    <pre className="text-stone-200">{`{
+                    <pre className="text-neutral-200">{`{
   "eventId": "evt_93821",
   "type": "interview.question.updated",
   "version": 1,
@@ -537,21 +537,21 @@ return (
 }`}</pre>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                    <div className="p-3 rounded-lg border border-stone-200 bg-stone-50">
-                      <div className="font-bold text-stone-900">Commands vs. Events</div>
-                      <p className="text-stone-700 mt-1">
+                    <div className="p-3 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="font-bold text-[#111111]">Commands vs. Events</div>
+                      <p className="text-[#555555] mt-1">
                         <strong>Command:</strong> A client request that something happen (e.g.{" "}
                         <code className="text-orange-700">interview.answer.submit</code>). The server
                         validates auth, applies DB state changes, and only then emits an event.
                       </p>
-                      <p className="text-stone-700 mt-1">
+                      <p className="text-[#555555] mt-1">
                         <strong>Event:</strong> A server declaration that something has happened (e.g.{" "}
                         <code className="text-emerald-700">interview.answer.saved</code>).
                       </p>
                     </div>
-                    <div className="p-3 rounded-lg border border-stone-200 bg-stone-50">
-                      <div className="font-bold text-stone-900">Golden Security Rule</div>
-                      <p className="text-stone-700 mt-1">
+                    <div className="p-3 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="font-bold text-[#111111]">Golden Security Rule</div>
+                      <p className="text-[#555555] mt-1">
                         Never let a client directly declare a trusted business outcome by sending an
                         event such as <code className="text-rose-700">payment.completed</code> or{" "}
                         <code className="text-rose-700">interview.passed</code> and accepting it as
@@ -564,44 +564,44 @@ return (
 
               {/* LESSON 19.5 */}
               {activeLesson === "19.5" && (
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 space-y-4">
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
                     <span>Lesson 19.5</span>
                     <span>•</span>
                     <span>Capacity Planning</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Capacity Planning & Mathematical Modeling
                   </h2>
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     Persistent connections consume resources even when clients send very few messages.
                     Capacity planning must account for connection count, heartbeat traffic, message
                     rates, message sizes, TLS overhead, memory usage, and fan-out.
                   </p>
 
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-3 text-xs">
-                    <div className="font-bold text-stone-900 text-sm">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3 text-xs">
+                    <div className="font-bold text-[#111111] text-sm">
                       Worked Example: 10,000 Concurrent Users
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                      <div className="p-2 rounded bg-white border border-stone-200">
-                        <span className="text-stone-700">Connections:</span>{" "}
+                      <div className="p-2 rounded bg-white border border-[#E5E5E5]">
+                        <span className="text-[#555555]">Connections:</span>{" "}
                         <strong>10,000</strong>
                       </div>
-                      <div className="p-2 rounded bg-white border border-stone-200">
-                        <span className="text-stone-700">Client Msgs/s:</span>{" "}
+                      <div className="p-2 rounded bg-white border border-[#E5E5E5]">
+                        <span className="text-[#555555]">Client Msgs/s:</span>{" "}
                         <strong>0.2 msg/s</strong>
                       </div>
-                      <div className="p-2 rounded bg-white border border-stone-200">
-                        <span className="text-stone-700">Server Msgs/s:</span>{" "}
+                      <div className="p-2 rounded bg-white border border-[#E5E5E5]">
+                        <span className="text-[#555555]">Server Msgs/s:</span>{" "}
                         <strong>0.5 msg/s</strong>
                       </div>
-                      <div className="p-2 rounded bg-white border border-stone-200">
-                        <span className="text-stone-700">Avg Payload:</span>{" "}
+                      <div className="p-2 rounded bg-white border border-[#E5E5E5]">
+                        <span className="text-[#555555]">Avg Payload:</span>{" "}
                         <strong>1 KB</strong>
                       </div>
                     </div>
-                    <div className="space-y-1 text-stone-800">
+                    <div className="space-y-1 text-[#111111]">
                       <div>
                         • Client-to-server rate: 10,000 × 0.2 = 2,000 msgs/sec
                       </div>
@@ -617,7 +617,7 @@ return (
                     </div>
                   </div>
 
-                  <p className="text-xs text-stone-700">
+                  <p className="text-xs text-[#555555]">
                     Explore dynamic values for any scale using the interactive calculator below.
                   </p>
                 </div>
@@ -625,16 +625,16 @@ return (
 
               {/* LESSON 19.6 */}
               {activeLesson === "19.6" && (
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 space-y-4">
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
                     <span>Lesson 19.6</span>
                     <span>•</span>
                     <span>Scale-Out Architecture</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Real-Time Architecture at Scale: Multi-Node Fan-Out
                   </h2>
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     A single WebSocket server cannot handle hundreds of thousands of connections. In a
                     scaled environment, Candidate Alice connects to Node 1, while Recruiter Sarah
                     connects to Node 2. When Alice types code, Node 1 must forward the event to Node 2
@@ -647,16 +647,16 @@ return (
 
               {/* LESSON 19.7 */}
               {activeLesson === "19.7" && (
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 space-y-4">
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
                     <span>Lesson 19.7</span>
                     <span>•</span>
                     <span>Presence Engineering</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Designing Presence: Online, Offline, and Expiring Leases
                   </h2>
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     Presence should be treated as a <em>short-lived, approximate lease</em> rather than a
                     permanent database flag like <code className="text-rose-700">users.is_online = true</code>.
                     If a laptop goes to sleep or drops Wi-Fi, no clean disconnect is sent. Leases
@@ -669,24 +669,24 @@ return (
 
               {/* LESSON 19.8 */}
               {activeLesson === "19.8" && (
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 space-y-4">
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
                     <span>Lesson 19.8</span>
                     <span>•</span>
                     <span>Notifications</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Notifications: Real-Time Delivery vs. Durable Storage
                   </h2>
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     A notification system has two distinct responsibilities:
                     1. <strong>Remember</strong> that an important event happened (Durable storage).
                     2. <strong>Deliver</strong> an update to the user through an appropriate channel
                     (WebSocket, Push, or Email).
                   </p>
-                  <div className="p-4 rounded-xl bg-stone-900 text-stone-100 font-mono text-xs overflow-x-auto">
+                  <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
                     <pre className="text-emerald-400 mb-1">-- PostgreSQL Durable Notification Schema</pre>
-                    <pre className="text-stone-200">{`CREATE TABLE notifications (
+                    <pre className="text-neutral-200">{`CREATE TABLE notifications (
   notification_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   tenant_id UUID NOT NULL REFERENCES tenants(id),
   recipient_user_id UUID NOT NULL REFERENCES users(id),
@@ -712,38 +712,38 @@ WHERE read_at IS NULL;`}</pre>
 
               {/* LESSON 19.9 */}
               {activeLesson === "19.9" && (
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 space-y-4">
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
                     <span>Lesson 19.9</span>
                     <span>•</span>
                     <span>Fault Tolerance</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Reliability: Reconnection, Ordering, and Backpressure
                   </h2>
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     Long-lived connections will inevitably disconnect. Devices sleep, Wi-Fi resets, and
                     servers restart. A resilient architecture handles reconnect storms, message
                     ordering, and slow consumer memory leaks.
                   </p>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-                    <div className="p-3 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="font-bold text-stone-900">Exponential Backoff & Jitter</div>
-                      <p className="text-stone-700 mt-1">
+                    <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="font-bold text-[#111111]">Exponential Backoff & Jitter</div>
+                      <p className="text-[#555555] mt-1">
                         Retry with exponential backoff: delay = rand(0, min(30s, 2^attempt)).
                         Jitter spreads reconnect spikes after node restarts, preventing Thundering Herds.
                       </p>
                     </div>
-                    <div className="p-3 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="font-bold text-stone-900">Cursor Replay vs Snapshot</div>
-                      <p className="text-stone-700 mt-1">
+                    <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="font-bold text-[#111111]">Cursor Replay vs Snapshot</div>
+                      <p className="text-[#555555] mt-1">
                         If offline &lt; 30s, replay delta from <code className="text-orange-700">lastEventId</code>.
                         If offline &gt; 5 mins, instruct client to fetch fresh snapshot from REST/GraphQL.
                       </p>
                     </div>
-                    <div className="p-3 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="font-bold text-stone-900">Bounded Backpressure</div>
-                      <p className="text-stone-700 mt-1">
+                    <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="font-bold text-[#111111]">Bounded Backpressure</div>
+                      <p className="text-[#555555] mt-1">
                         Cap outbound socket buffer at 100 msgs. Drop transient typing indicators, coalesce
                         rapid counters, and disconnect uncooperative slow clients.
                       </p>
@@ -754,56 +754,56 @@ WHERE read_at IS NULL;`}</pre>
 
               {/* LESSON 19.10 */}
               {activeLesson === "19.10" && (
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 space-y-4">
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
                     <span>Lesson 19.10</span>
                     <span>•</span>
                     <span>Security</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Security for WebSockets (OWASP Guidelines)
                   </h2>
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     WebSockets introduce security risks because the TCP connection remains open long
                     after the initial handshake. Essential security controls include:
                   </p>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                    <div className="p-3 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="font-bold text-stone-900 flex items-center gap-1.5">
+                    <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="font-bold text-[#111111] flex items-center gap-1.5">
                         <Shield className="w-4 h-4 text-emerald-600" />
                         Origin Header Validation (Anti-CSWSH)
                       </div>
-                      <p className="text-stone-700 mt-1">
+                      <p className="text-[#555555] mt-1">
                         Browsers send the Origin header during handshake. Validate it against an explicit
                         allowlist to prevent Cross-Site WebSocket Hijacking.
                       </p>
                     </div>
-                    <div className="p-3 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="font-bold text-stone-900 flex items-center gap-1.5">
-                        <Shield className="w-4 h-4 text-blue-600" />
+                    <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="font-bold text-[#111111] flex items-center gap-1.5">
+                        <Shield className="w-4 h-4 text-[#111111]" />
                         Room Authorization Guards
                       </div>
-                      <p className="text-stone-700 mt-1">
+                      <p className="text-[#555555] mt-1">
                         Never trust room names sent by clients. Verify tenant membership and interview
-                        permissions before joining <code className="text-stone-900">interview:5001</code>.
+                        permissions before joining <code className="text-[#111111]">interview:5001</code>.
                       </p>
                     </div>
-                    <div className="p-3 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="font-bold text-stone-900 flex items-center gap-1.5">
+                    <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="font-bold text-[#111111] flex items-center gap-1.5">
                         <Shield className="w-4 h-4 text-orange-600" />
                         Periodic Session Revalidation
                       </div>
-                      <p className="text-stone-700 mt-1">
+                      <p className="text-[#555555] mt-1">
                         A persistent connection can outlive a user's login session. Periodically check
                         token validity or listen to revocation topics to kill revoked sockets.
                       </p>
                     </div>
-                    <div className="p-3 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="font-bold text-stone-900 flex items-center gap-1.5">
+                    <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="font-bold text-[#111111] flex items-center gap-1.5">
                         <Shield className="w-4 h-4 text-rose-600" />
                         Payload Schema Validation
                       </div>
-                      <p className="text-stone-700 mt-1">
+                      <p className="text-[#555555] mt-1">
                         Enforce strict JSON schema validation (Zod/Joi) and strict byte size limits (e.g.
                         max 64 KB) to reject malformed or denial-of-service frames.
                       </p>
@@ -814,29 +814,29 @@ WHERE read_at IS NULL;`}</pre>
 
               {/* LESSON 19.11 */}
               {activeLesson === "19.11" && (
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 space-y-4">
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
                     <span>Lesson 19.11</span>
                     <span>•</span>
                     <span>Case Study</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Practical Case Study: Real-Time PrepSpaces
                   </h2>
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     How PrepSpaces integrates real-time systems across live interview rooms, AI
                     evaluation streaming, and recruiter notification feeds:
                   </p>
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-3 text-xs">
-                    <div className="font-bold text-stone-900">PrepSpaces Production Pipeline:</div>
-                    <ol className="space-y-2 list-decimal list-inside text-stone-700">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3 text-xs">
+                    <div className="font-bold text-[#111111]">PrepSpaces Production Pipeline:</div>
+                    <ol className="space-y-2 list-decimal list-inside text-[#555555]">
                       <li>
                         <strong>Candidate types code:</strong> Dispatched over authenticated WSS with
                         room ID <code className="text-orange-700">interview:5001</code>.
                       </li>
                       <li>
                         <strong>WebSocket Gateway:</strong> Node 1 validates session JWT and publishes
-                        delta to Redis Pub/Sub channel <code className="text-stone-900">interview:5001:keystrokes</code>.
+                        delta to Redis Pub/Sub channel <code className="text-[#111111]">interview:5001:keystrokes</code>.
                       </li>
                       <li>
                         <strong>Recruiter receives update:</strong> Node 2 receives Redis packet and
@@ -864,17 +864,17 @@ WHERE read_at IS NULL;`}</pre>
         {activeTab === "simulators" && (
           <div className="space-y-8">
             {/* CAPACITY CALCULATOR */}
-            <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-6">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4 mb-6">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-6">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div>
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-100 text-orange-800 mb-1">
                     <SlidersHorizontal className="w-3.5 h-3.5 text-orange-600" />
                     Interactive Capacity Planner
                   </span>
-                  <h3 className="text-lg font-bold text-stone-900">
+                  <h3 className="text-lg font-bold text-[#111111]">
                     Real-Time Bandwidth, Throughput & Infrastructure Sizing Calculator
                   </h3>
-                  <p className="text-xs text-stone-700 mt-0.5">
+                  <p className="text-xs text-[#555555] mt-0.5">
                     Model concurrent connections, packet rates, raw bandwidth, memory footprints, and
                     server cluster count.
                   </p>
@@ -884,7 +884,7 @@ WHERE read_at IS NULL;`}</pre>
               {/* Sliders Grid */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
                 <div className="space-y-2">
-                  <div className="flex justify-between text-xs font-semibold text-stone-900">
+                  <div className="flex justify-between text-xs font-semibold text-[#111111]">
                     <span>Concurrent Connections (N):</span>
                     <span className="font-mono text-orange-600 font-bold">
                       {concurrentUsers.toLocaleString()} users
@@ -899,7 +899,7 @@ WHERE read_at IS NULL;`}</pre>
                     onChange={(e) => setConcurrentUsers(Number(e.target.value))}
                     className="w-full accent-orange-600"
                   />
-                  <div className="flex justify-between text-[10px] text-stone-700">
+                  <div className="flex justify-between text-[10px] text-[#555555]">
                     <span>1k</span>
                     <span>50k</span>
                     <span>100k</span>
@@ -907,7 +907,7 @@ WHERE read_at IS NULL;`}</pre>
                 </div>
 
                 <div className="space-y-2">
-                  <div className="flex justify-between text-xs font-semibold text-stone-900">
+                  <div className="flex justify-between text-xs font-semibold text-[#111111]">
                     <span>Client Msgs / sec:</span>
                     <span className="font-mono text-orange-600 font-bold">{clientMsgsPerSec} msg/s</span>
                   </div>
@@ -920,7 +920,7 @@ WHERE read_at IS NULL;`}</pre>
                     onChange={(e) => setClientMsgsPerSec(Number(e.target.value))}
                     className="w-full accent-orange-600"
                   />
-                  <div className="flex justify-between text-[10px] text-stone-700">
+                  <div className="flex justify-between text-[10px] text-[#555555]">
                     <span>0.05 (sparse)</span>
                     <span>1.0</span>
                     <span>2.0 (typing)</span>
@@ -928,7 +928,7 @@ WHERE read_at IS NULL;`}</pre>
                 </div>
 
                 <div className="space-y-2">
-                  <div className="flex justify-between text-xs font-semibold text-stone-900">
+                  <div className="flex justify-between text-xs font-semibold text-[#111111]">
                     <span>Server Msgs / sec / client:</span>
                     <span className="font-mono text-orange-600 font-bold">{serverMsgsPerSec} msg/s</span>
                   </div>
@@ -941,7 +941,7 @@ WHERE read_at IS NULL;`}</pre>
                     onChange={(e) => setServerMsgsPerSec(Number(e.target.value))}
                     className="w-full accent-orange-600"
                   />
-                  <div className="flex justify-between text-[10px] text-stone-700">
+                  <div className="flex justify-between text-[10px] text-[#555555]">
                     <span>0.1 (low)</span>
                     <span>2.5</span>
                     <span>5.0 (high)</span>
@@ -949,7 +949,7 @@ WHERE read_at IS NULL;`}</pre>
                 </div>
 
                 <div className="space-y-2">
-                  <div className="flex justify-between text-xs font-semibold text-stone-900">
+                  <div className="flex justify-between text-xs font-semibold text-[#111111]">
                     <span>Average Payload Size:</span>
                     <span className="font-mono text-orange-600 font-bold">{payloadSizeKb} KB</span>
                   </div>
@@ -962,7 +962,7 @@ WHERE read_at IS NULL;`}</pre>
                     onChange={(e) => setPayloadSizeKb(Number(e.target.value))}
                     className="w-full accent-orange-600"
                   />
-                  <div className="flex justify-between text-[10px] text-stone-700">
+                  <div className="flex justify-between text-[10px] text-[#555555]">
                     <span>0.2 KB</span>
                     <span>2.5 KB</span>
                     <span>5.0 KB</span>
@@ -970,7 +970,7 @@ WHERE read_at IS NULL;`}</pre>
                 </div>
 
                 <div className="space-y-2">
-                  <div className="flex justify-between text-xs font-semibold text-stone-900">
+                  <div className="flex justify-between text-xs font-semibold text-[#111111]">
                     <span>Capacity Headroom Buffer:</span>
                     <span className="font-mono text-orange-600 font-bold">{headroomPct}%</span>
                   </div>
@@ -983,7 +983,7 @@ WHERE read_at IS NULL;`}</pre>
                     onChange={(e) => setHeadroomPct(Number(e.target.value))}
                     className="w-full accent-orange-600"
                   />
-                  <div className="flex justify-between text-[10px] text-stone-700">
+                  <div className="flex justify-between text-[10px] text-[#555555]">
                     <span>10% (lean)</span>
                     <span>30% (standard)</span>
                     <span>100% (2x)</span>
@@ -991,7 +991,7 @@ WHERE read_at IS NULL;`}</pre>
                 </div>
 
                 <div className="space-y-2">
-                  <div className="flex justify-between text-xs font-semibold text-stone-900">
+                  <div className="flex justify-between text-xs font-semibold text-[#111111]">
                     <span>Max Conns / Node:</span>
                     <span className="font-mono text-orange-600 font-bold">{maxConnsPerNode} conns</span>
                   </div>
@@ -1004,7 +1004,7 @@ WHERE read_at IS NULL;`}</pre>
                     onChange={(e) => setMaxConnsPerNode(Number(e.target.value))}
                     className="w-full accent-orange-600"
                   />
-                  <div className="flex justify-between text-[10px] text-stone-700">
+                  <div className="flex justify-between text-[10px] text-[#555555]">
                     <span>1k</span>
                     <span>5k</span>
                     <span>10k</span>
@@ -1013,29 +1013,29 @@ WHERE read_at IS NULL;`}</pre>
               </div>
 
               {/* Calculated Outputs Cards */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 p-4 rounded-xl bg-white border border-stone-200">
-                <div className="p-3 rounded-lg bg-stone-50 border border-stone-100">
-                  <div className="text-[11px] font-medium text-stone-700">Client Inbound PPS</div>
-                  <div className="text-xl font-bold font-mono text-stone-900 mt-0.5">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 p-4 rounded-xl bg-white border border-[#E5E5E5]">
+                <div className="p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="text-[11px] font-medium text-[#555555]">Client Inbound PPS</div>
+                  <div className="text-xl font-bold font-mono text-[#111111] mt-0.5">
                     {clientInboundRps.toLocaleString()} <span className="text-xs font-normal">msgs/s</span>
                   </div>
                 </div>
-                <div className="p-3 rounded-lg bg-stone-50 border border-stone-100">
-                  <div className="text-[11px] font-medium text-stone-700">Server Outbound PPS</div>
-                  <div className="text-xl font-bold font-mono text-stone-900 mt-0.5">
+                <div className="p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="text-[11px] font-medium text-[#555555]">Server Outbound PPS</div>
+                  <div className="text-xl font-bold font-mono text-[#111111] mt-0.5">
                     {serverOutboundRps.toLocaleString()} <span className="text-xs font-normal">msgs/s</span>
                   </div>
                 </div>
-                <div className="p-3 rounded-lg bg-stone-50 border border-stone-100">
-                  <div className="text-[11px] font-medium text-stone-700">Provisioned Bandwidth</div>
+                <div className="p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="text-[11px] font-medium text-[#555555]">Provisioned Bandwidth</div>
                   <div className="text-xl font-bold font-mono text-orange-600 mt-0.5">
                     {provisionedBandwidthMbps} <span className="text-xs font-normal">Mbps</span>
                   </div>
-                  <div className="text-[10px] text-stone-700">Raw: {rawBandwidthMbps.toFixed(1)} Mbps</div>
+                  <div className="text-[10px] text-[#555555]">Raw: {rawBandwidthMbps.toFixed(1)} Mbps</div>
                 </div>
-                <div className="p-3 rounded-lg bg-stone-50 border border-stone-100">
-                  <div className="text-[11px] font-medium text-stone-700">Estimated Sockets RAM & Nodes</div>
-                  <div className="text-xl font-bold font-mono text-stone-900 mt-0.5">
+                <div className="p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="text-[11px] font-medium text-[#555555]">Estimated Sockets RAM & Nodes</div>
+                  <div className="text-xl font-bold font-mono text-[#111111] mt-0.5">
                     {totalRamGb} GB <span className="text-xs font-normal">/ {estimatedNodes} nodes</span>
                   </div>
                 </div>
@@ -1056,11 +1056,11 @@ WHERE read_at IS NULL;`}</pre>
             ===================================================================== */}
         {activeTab === "qa" && (
           <div className="space-y-4">
-            <div className="p-4 rounded-xl bg-white border border-stone-200 mb-6">
-              <h3 className="text-lg font-bold text-stone-900">
+            <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] mb-6">
+              <h3 className="text-lg font-bold text-[#111111]">
                 15 Senior System Design Interview Questions & Model Answers
               </h3>
-              <p className="text-xs text-stone-700 mt-1">
+              <p className="text-xs text-[#555555] mt-1">
                 Rigorous architectural justifications covering protocols, horizontal scaling,
                 outbox patterns, presence leases, reconnect storms, and security.
               </p>
@@ -1070,22 +1070,22 @@ WHERE read_at IS NULL;`}</pre>
               {interviewQuestions.map((qa) => (
                 <div
                   key={qa.id}
-                  className="rounded-xl border border-stone-200 bg-white overflow-hidden transition-all"
+                  className="rounded-xl border border-[#E5E5E5] bg-white overflow-hidden transition-all"
                 >
                   <button
                     onClick={() => toggleQA(qa.id)}
-                    className="w-full text-left p-4 flex items-center justify-between gap-3 hover:bg-stone-50 transition-colors"
+                    className="w-full text-left p-4 flex items-center justify-between gap-3 hover:bg-[#FAFAFA] transition-colors"
                   >
                     <div>
-                      <h4 className="text-sm font-bold text-stone-900">{qa.question}</h4>
-                      <p className="text-xs text-stone-700 mt-0.5">{qa.summary}</p>
+                      <h4 className="text-sm font-bold text-[#111111]">{qa.question}</h4>
+                      <p className="text-xs text-[#555555] mt-0.5">{qa.summary}</p>
                     </div>
                     <span className="text-xs font-bold text-orange-600 px-2 py-1 rounded bg-orange-50 border border-orange-200">
                       {expandedQA[qa.id] ? "Collapse" : "Expand"}
                     </span>
                   </button>
                   <AccordionPanel isOpen={Boolean(expandedQA[qa.id])}>
-                    <div className="p-4 border-t border-stone-100 bg-[#faf8f4] text-xs text-stone-800 leading-relaxed font-mono whitespace-pre-wrap">
+                    <div className="p-4 border-t border-[#E5E5E5] bg-[#faf8f4] text-xs text-[#111111] leading-relaxed font-mono whitespace-pre-wrap">
                       {qa.answer}
                     </div>
                   </AccordionPanel>
@@ -1110,9 +1110,9 @@ WHERE read_at IS NULL;`}</pre>
             ===================================================================== */}
         {activeTab === "assignments" && (
           <div className="space-y-6">
-            <div className="p-4 rounded-xl bg-white border border-stone-200 mb-6">
-              <h3 className="text-lg font-bold text-stone-900">5 Hands-On Production Labs & Deliverables</h3>
-              <p className="text-xs text-stone-700 mt-1">
+            <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] mb-6">
+              <h3 className="text-lg font-bold text-[#111111]">5 Hands-On Production Labs & Deliverables</h3>
+              <p className="text-xs text-[#555555] mt-1">
                 Step-by-step engineering exercises testing protocol selection, presence TTLs,
                 transactional outboxes, and multi-node Redis pub/sub.
               </p>
@@ -1120,112 +1120,112 @@ WHERE read_at IS NULL;`}</pre>
 
             <div className="grid grid-cols-1 gap-4">
               {/* LAB 1 */}
-              <div className="p-5 rounded-2xl bg-white border border-stone-200">
+              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5]">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-bold text-orange-600 uppercase tracking-wider">
                     Lab 1 · Protocol Selection
                   </span>
-                  <span className="text-xs font-mono text-stone-700">Architecture Decision</span>
+                  <span className="text-xs font-mono text-[#555555]">Architecture Decision</span>
                 </div>
-                <h4 className="text-base font-bold text-stone-900">
+                <h4 className="text-base font-bold text-[#111111]">
                   Transport Selection for PrepSpaces Workflows
                 </h4>
-                <p className="text-xs text-stone-700 mt-1">
+                <p className="text-xs text-[#555555] mt-1">
                   Design communication for a live interview room, a recruiter dashboard, and an
                   offline report-ready notification. Compare WebSockets, SSE, polling, and browser push.
                   Explain which transport each feature needs and how it recovers after disconnection.
                 </p>
-                <div className="mt-3 p-3 rounded-lg bg-stone-50 border border-stone-200 text-xs">
-                  <strong className="text-stone-900">Deliverable:</strong> A protocol decision table and
+                <div className="mt-3 p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                  <strong className="text-[#111111]">Deliverable:</strong> A protocol decision table and
                   a request-flow diagram documenting fallback mechanisms when connections drop.
                 </div>
               </div>
 
               {/* LAB 2 */}
-              <div className="p-5 rounded-2xl bg-white border border-stone-200">
+              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5]">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-bold text-orange-600 uppercase tracking-wider">
                     Lab 2 · WebSocket Server
                   </span>
-                  <span className="text-xs font-mono text-stone-700">Implementation & Auth</span>
+                  <span className="text-xs font-mono text-[#555555]">Implementation & Auth</span>
                 </div>
-                <h4 className="text-base font-bold text-stone-900">
+                <h4 className="text-base font-bold text-[#111111]">
                   Build an Authenticated Real-Time Channel with Rate Limiting
                 </h4>
-                <p className="text-xs text-stone-700 mt-1">
+                <p className="text-xs text-[#555555] mt-1">
                   Implement a WebSocket endpoint that validates sessions during handshake, validates
                   event schemas with Zod, applies per-user message rate limits, and authorizes room
                   subscriptions (e.g. preventing tenant A from joining tenant B's interview room).
                 </p>
-                <div className="mt-3 p-3 rounded-lg bg-stone-50 border border-stone-200 text-xs">
-                  <strong className="text-stone-900">Deliverable:</strong> Server and client code plus
+                <div className="mt-3 p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                  <strong className="text-[#111111]">Deliverable:</strong> Server and client code plus
                   positive and negative security tests simulating CSWSH attacks and invalid room joins.
                 </div>
               </div>
 
               {/* LAB 3 */}
-              <div className="p-5 rounded-2xl bg-white border border-stone-200">
+              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5]">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-bold text-orange-600 uppercase tracking-wider">
                     Lab 3 · Presence Engineering
                   </span>
-                  <span className="text-xs font-mono text-stone-700">Leases & Heartbeats</span>
+                  <span className="text-xs font-mono text-[#555555]">Leases & Heartbeats</span>
                 </div>
-                <h4 className="text-base font-bold text-stone-900">
+                <h4 className="text-base font-bold text-[#111111]">
                   Implement Distributed Online Presence with Redis TTLs
                 </h4>
-                <p className="text-xs text-stone-700 mt-1">
+                <p className="text-xs text-[#555555] mt-1">
                   Track multiple connections per user using heartbeat renewal and expiring leases. Test
                   browser termination, sudden Wi-Fi disconnect, server restart, multiple tabs, and
                   reconnects.
                 </p>
-                <div className="mt-3 p-3 rounded-lg bg-stone-50 border border-stone-200 text-xs">
-                  <strong className="text-stone-900">Deliverable:</strong> A presence state model, Redis
+                <div className="mt-3 p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                  <strong className="text-[#111111]">Deliverable:</strong> A presence state model, Redis
                   key schema, and a test report covering stale-presence edge cases.
                 </div>
               </div>
 
               {/* LAB 4 */}
-              <div className="p-5 rounded-2xl bg-white border border-stone-200">
+              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5]">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-bold text-orange-600 uppercase tracking-wider">
                     Lab 4 · Notifications
                   </span>
-                  <span className="text-xs font-mono text-stone-700">Durable Delivery Pipeline</span>
+                  <span className="text-xs font-mono text-[#555555]">Durable Delivery Pipeline</span>
                 </div>
-                <h4 className="text-base font-bold text-stone-900">
+                <h4 className="text-base font-bold text-[#111111]">
                   Design Durable Notification Storage & In-App Broadcast
                 </h4>
-                <p className="text-xs text-stone-700 mt-1">
+                <p className="text-xs text-[#555555] mt-1">
                   Store notification records durably, broadcast real-time updates over WebSockets, and
                   support unread counts, read state synchronization across tabs, retries, and idempotent
                   processing. Disconnect the client during delivery and demonstrate how notifications
                   are recovered.
                 </p>
-                <div className="mt-3 p-3 rounded-lg bg-stone-50 border border-stone-200 text-xs">
-                  <strong className="text-stone-900">Deliverable:</strong> A relational database schema,
+                <div className="mt-3 p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                  <strong className="text-[#111111]">Deliverable:</strong> A relational database schema,
                   delivery state machine, and replay or reconciliation strategy.
                 </div>
               </div>
 
               {/* LAB 5 */}
-              <div className="p-5 rounded-2xl bg-white border border-stone-200">
+              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5]">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-bold text-orange-600 uppercase tracking-wider">
                     Lab 5 · Horizontal Scaling
                   </span>
-                  <span className="text-xs font-mono text-stone-700">Redis Pub/Sub Cluster</span>
+                  <span className="text-xs font-mono text-[#555555]">Redis Pub/Sub Cluster</span>
                 </div>
-                <h4 className="text-base font-bold text-stone-900">
+                <h4 className="text-base font-bold text-[#111111]">
                   Run a Multi-Server Real-Time Scale Test
                 </h4>
-                <p className="text-xs text-stone-700 mt-1">
+                <p className="text-xs text-[#555555] mt-1">
                   Connect clients across multiple server instances bridged by Redis Pub/Sub. Test
                   connection distribution across instances, cross-node broadcasting, graceful
                   shutdown, and reconnect storms under load.
                 </p>
-                <div className="mt-3 p-3 rounded-lg bg-stone-50 border border-stone-200 text-xs">
-                  <strong className="text-stone-900">Deliverable:</strong> A capacity report measuring
+                <div className="mt-3 p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                  <strong className="text-[#111111]">Deliverable:</strong> A capacity report measuring
                   concurrent connections, message throughput, p95 latency, and a scale-out architecture
                   proposal.
                 </div>
@@ -1238,18 +1238,18 @@ WHERE read_at IS NULL;`}</pre>
             TAB 5: KNOWLEDGE CHECK QUIZ (7 QUESTIONS)
             ===================================================================== */}
         {activeTab === "assessment" && (
-          <div className="p-6 rounded-2xl bg-white border border-stone-200 space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
+          <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
               <div>
-                <h3 className="text-xl font-bold text-stone-900">Module 19 Knowledge Check</h3>
-                <p className="text-xs text-stone-700 mt-0.5">
+                <h3 className="text-xl font-bold text-[#111111]">Module 19 Knowledge Check</h3>
+                <p className="text-xs text-[#555555] mt-0.5">
                   7 questions assessing transports, Redis Pub/Sub limitations, presence leases, and
                   backpressure.
                 </p>
               </div>
               {quizSubmitted && (
                 <div className="flex items-center gap-3">
-                  <span className="text-sm font-bold text-stone-900">
+                  <span className="text-sm font-bold text-[#111111]">
                     Your Score:{" "}
                     <span className="text-orange-600 font-mono">
                       {calculateScore()} / {quizQuestions.length}
@@ -1257,7 +1257,7 @@ WHERE read_at IS NULL;`}</pre>
                   </span>
                   <button
                     onClick={resetQuiz}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-stone-800 transition-colors"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#111111] transition-colors"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     Reset Quiz
@@ -1271,21 +1271,21 @@ WHERE read_at IS NULL;`}</pre>
                 const selected = selectedAnswers[q.id];
                 const isCorrect = selected === q.correctIndex;
                 return (
-                  <div key={q.id} className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                    <h4 className="text-sm font-bold text-stone-900 mb-3">{q.question}</h4>
+                  <div key={q.id} className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                    <h4 className="text-sm font-bold text-[#111111] mb-3">{q.question}</h4>
                     <div className="space-y-2">
                       {q.options.map((opt, optIdx) => {
-                        let btnStyle = "border-stone-200 bg-white text-stone-800 hover:bg-stone-50";
+                        let btnStyle = "border-[#E5E5E5] bg-white text-[#111111] hover:bg-[#FAFAFA]";
                         if (quizSubmitted) {
                           if (optIdx === q.correctIndex) {
                             btnStyle = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
                           } else if (selected === optIdx) {
                             btnStyle = "border-rose-500 bg-rose-50 text-rose-900";
                           } else {
-                            btnStyle = "border-stone-200 bg-white text-stone-500 opacity-60";
+                            btnStyle = "border-[#E5E5E5] bg-white text-[#6B6B6B] opacity-60";
                           }
                         } else if (selected === optIdx) {
-                          btnStyle = "border-stone-900 bg-stone-900 text-white font-medium";
+                          btnStyle = "border-[#111111] bg-[#111111] text-white font-medium";
                         }
 
                         return (
@@ -1320,21 +1320,21 @@ WHERE read_at IS NULL;`}</pre>
             </div>
 
             {!quizSubmitted ? (
-              <div className="flex justify-end pt-4 border-t border-stone-200">
+              <div className="flex justify-end pt-4 border-t border-[#E5E5E5]">
                 <button
                   onClick={() => setQuizSubmitted(true)}
                   disabled={Object.keys(selectedAnswers).length < quizQuestions.length}
                   className={`px-6 py-2.5 rounded-xl text-xs font-bold text-white transition-all shadow-sm ${
                     Object.keys(selectedAnswers).length === quizQuestions.length
                       ? "bg-orange-600 hover:bg-orange-700 cursor-pointer"
-                      : "bg-stone-300 cursor-not-allowed"
+                      : "bg-[#D4D4D8] cursor-not-allowed"
                   }`}
                 >
                   Submit Answers & View Explanations
                 </button>
               </div>
             ) : (
-              <div className="p-4 rounded-xl bg-stone-100 text-center text-xs text-stone-700 font-medium">
+              <div className="p-4 rounded-xl bg-[#F4F4F5] text-center text-xs text-[#555555] font-medium">
                 {calculateScore() === quizQuestions.length ? (
                   <span className="text-emerald-700 font-bold">
                     🎉 Outstanding! You mastered all real-time systems and WebSocket concepts!
@@ -1352,18 +1352,18 @@ WHERE read_at IS NULL;`}</pre>
             ===================================================================== */}
         {activeTab === "reading" && (
           <div className="space-y-6">
-            <div className="p-4 rounded-xl bg-white border border-stone-200 mb-6">
-              <h3 className="text-lg font-bold text-stone-900">Recommended Technical Reading</h3>
-              <p className="text-xs text-stone-700 mt-1">
+            <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] mb-6">
+              <h3 className="text-lg font-bold text-[#111111]">Recommended Technical Reading</h3>
+              <p className="text-xs text-[#555555] mt-1">
                 Official specifications, architecture guides, and cheat sheets for real-time systems.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="p-4 rounded-xl bg-white border border-stone-200 flex flex-col justify-between">
+              <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] flex flex-col justify-between">
                 <div>
-                  <h4 className="text-sm font-bold text-stone-900">MDN — WebSockets & Server-Sent Events</h4>
-                  <p className="text-xs text-stone-700 mt-1">
+                  <h4 className="text-sm font-bold text-[#111111]">MDN — WebSockets & Server-Sent Events</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Understand native browser APIs, bidirectional WebSocket frames, and HTTP/2
                     server-to-client event streaming.
                   </p>
@@ -1373,7 +1373,7 @@ WHERE read_at IS NULL;`}</pre>
                     href="https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-900 text-white hover:bg-stone-800"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111111] text-white hover:bg-[#262626]"
                   >
                     MDN WebSockets Guide <ExternalLink className="w-3 h-3" />
                   </a>
@@ -1381,17 +1381,17 @@ WHERE read_at IS NULL;`}</pre>
                     href="https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-stone-800 hover:bg-stone-200"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F4F4F5] text-[#111111] hover:bg-[#E5E5E5]"
                   >
                     MDN SSE Guide <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-white border border-stone-200 flex flex-col justify-between">
+              <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] flex flex-col justify-between">
                 <div>
-                  <h4 className="text-sm font-bold text-stone-900">Socket.IO — Scaling & Adapters</h4>
-                  <p className="text-xs text-stone-700 mt-1">
+                  <h4 className="text-sm font-bold text-[#111111]">Socket.IO — Scaling & Adapters</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Learn how logical rooms, connection routing, and multi-node clusters fan out
                     messages through the Redis adapter.
                   </p>
@@ -1401,7 +1401,7 @@ WHERE read_at IS NULL;`}</pre>
                     href="https://socket.io/docs/v4/redis-adapter/"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-900 text-white hover:bg-stone-800"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111111] text-white hover:bg-[#262626]"
                   >
                     Redis Adapter Guide <ExternalLink className="w-3 h-3" />
                   </a>
@@ -1409,17 +1409,17 @@ WHERE read_at IS NULL;`}</pre>
                     href="https://socket.io/docs/v4/adapter/"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-stone-800 hover:bg-stone-200"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F4F4F5] text-[#111111] hover:bg-[#E5E5E5]"
                   >
                     Explore Adapters <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-white border border-stone-200 flex flex-col justify-between">
+              <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] flex flex-col justify-between">
                 <div>
-                  <h4 className="text-sm font-bold text-stone-900">OWASP — WebSocket Security Cheat Sheet</h4>
-                  <p className="text-xs text-stone-700 mt-1">
+                  <h4 className="text-sm font-bold text-[#111111]">OWASP — WebSocket Security Cheat Sheet</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Study Origin validation to prevent CSWSH, authentication during handshake, message
                     authorization, and rate limiting.
                   </p>
@@ -1429,17 +1429,17 @@ WHERE read_at IS NULL;`}</pre>
                     href="https://cheatsheetseries.owasp.org/cheatsheets/WebSocket_Security_Cheat_Sheet.html"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-900 text-white hover:bg-stone-800"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111111] text-white hover:bg-[#262626]"
                   >
                     OWASP WebSocket Security <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-white border border-stone-200 flex flex-col justify-between">
+              <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] flex flex-col justify-between">
                 <div>
-                  <h4 className="text-sm font-bold text-stone-900">Redis — Pub/Sub and Streams</h4>
-                  <p className="text-xs text-stone-700 mt-1">
+                  <h4 className="text-sm font-bold text-[#111111]">Redis — Pub/Sub and Streams</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Compare transient in-memory fan-out with retained message logs, consumer groups, and
                     offset replay.
                   </p>
@@ -1449,7 +1449,7 @@ WHERE read_at IS NULL;`}</pre>
                     href="https://redis.io/docs/latest/develop/use-cases/pub-sub/"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-900 text-white hover:bg-stone-800"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111111] text-white hover:bg-[#262626]"
                   >
                     Redis Pub/Sub Guide <ExternalLink className="w-3 h-3" />
                   </a>
@@ -1457,7 +1457,7 @@ WHERE read_at IS NULL;`}</pre>
                     href="https://redis.io/docs/latest/develop/use-cases/streaming/"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-stone-800 hover:bg-stone-200"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F4F4F5] text-[#111111] hover:bg-[#E5E5E5]"
                   >
                     Redis Streams Guide <ExternalLink className="w-3 h-3" />
                   </a>
@@ -1470,17 +1470,17 @@ WHERE read_at IS NULL;`}</pre>
         {/* =====================================================================
             MODULE COMPLETION & "WHAT COMES NEXT" BANNER
             ===================================================================== */}
-        <div className="mt-12 p-6 rounded-2xl bg-[#faf8f4] border border-stone-200">
+        <div className="mt-12 p-6 rounded-2xl bg-[#faf8f4] border border-[#E5E5E5]">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                 Module 19 Completion Criteria Met
               </div>
-              <h3 className="text-lg font-bold text-stone-900">
+              <h3 className="text-lg font-bold text-[#111111]">
                 You Have Mastered Real-Time Distributed Architecture
               </h3>
-              <p className="text-xs text-stone-700 mt-1 max-w-2xl leading-relaxed">
+              <p className="text-xs text-[#555555] mt-1 max-w-2xl leading-relaxed">
                 You now possess the complete toolkit to select real-time transports, scale WebSockets
                 across server clusters, engineer heartbeat presence leases, implement durable outbox
                 notifications, and recover state after edge disconnections.
@@ -1489,14 +1489,14 @@ WHERE read_at IS NULL;`}</pre>
             <div className="flex flex-wrap items-center gap-3">
               <button
                 onClick={() => navigate("/learning/system-design/security")}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-stone-300 text-stone-700 hover:bg-stone-100 transition-colors"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-[#D4D4D8] text-[#555555] hover:bg-[#F4F4F5] transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 Previous: Module 18 (Security)
               </button>
               <button
                 onClick={() => navigate("/learning/system-design/search")}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#f97316] text-white shadow-xs hover:bg-[#ea580c] transition cursor-pointer"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#FF6B2C] text-white shadow-xs hover:bg-[#C2410C] transition cursor-pointer"
               >
                 <span>Next: Module 20 (Search & Discovery)</span>
                 <ArrowRight className="w-3.5 h-3.5" />

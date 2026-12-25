@@ -84,13 +84,13 @@ export function CircuitBreakerDiagram() {
   };
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
             Resilience Pattern Simulator
           </span>
-          <h4 className="font-extrabold text-stone-900 text-sm">
+          <h4 className="font-extrabold text-[#111111] text-sm">
             Circuit Breaker Dynamic State Machine
           </h4>
         </div>
@@ -109,7 +109,7 @@ export function CircuitBreakerDiagram() {
           <button
             type="button"
             onClick={resetAll}
-            className="p-1.5 rounded-lg border border-stone-200 bg-white hover:bg-stone-50 text-stone-600 text-xs flex items-center gap-1 cursor-pointer"
+            className="p-1.5 rounded-lg border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] text-[#555555] text-xs flex items-center gap-1 cursor-pointer"
             title="Reset"
           >
             <RotateCcw size={13} />
@@ -124,14 +124,14 @@ export function CircuitBreakerDiagram() {
           className={`p-4 rounded-xl border text-center transition ${
             state === "CLOSED"
               ? "bg-emerald-50 border-emerald-400 ring-2 ring-emerald-500 shadow-xs"
-              : "bg-white border-stone-200 opacity-50"
+              : "bg-white border-[#E5E5E5] opacity-50"
           }`}
         >
           <div className="flex items-center justify-center gap-1.5 text-emerald-700 font-bold text-xs mb-1">
             <CheckCircle2 size={15} />
             <span>1. CLOSED</span>
           </div>
-          <span className="text-[11px] text-stone-600 block leading-tight">
+          <span className="text-[11px] text-[#555555] block leading-tight">
             Traffic flows normally. Failures increment counter ({failureCount}/{failureThreshold}).
           </span>
         </div>
@@ -141,14 +141,14 @@ export function CircuitBreakerDiagram() {
           className={`p-4 rounded-xl border text-center transition ${
             state === "OPEN"
               ? "bg-red-50 border-red-400 ring-2 ring-red-500 shadow-xs"
-              : "bg-white border-stone-200 opacity-50"
+              : "bg-white border-[#E5E5E5] opacity-50"
           }`}
         >
           <div className="flex items-center justify-center gap-1.5 text-red-700 font-bold text-xs mb-1">
             <XCircle size={15} />
             <span>2. OPEN</span>
           </div>
-          <span className="text-[11px] text-stone-600 block leading-tight">
+          <span className="text-[11px] text-[#555555] block leading-tight">
             Fails fast immediately. Diverts requests to safe fallback / cached data.
           </span>
         </div>
@@ -158,22 +158,22 @@ export function CircuitBreakerDiagram() {
           className={`p-4 rounded-xl border text-center transition ${
             state === "HALF_OPEN"
               ? "bg-amber-50 border-amber-400 ring-2 ring-amber-500 shadow-xs"
-              : "bg-white border-stone-200 opacity-50"
+              : "bg-white border-[#E5E5E5] opacity-50"
           }`}
         >
           <div className="flex items-center justify-center gap-1.5 text-amber-700 font-bold text-xs mb-1">
             <AlertTriangle size={15} />
             <span>3. HALF-OPEN</span>
           </div>
-          <span className="text-[11px] text-stone-600 block leading-tight">
+          <span className="text-[11px] text-[#555555] block leading-tight">
             Trial probes test recovery ({successCount}/{successThreshold} successes to heal).
           </span>
         </div>
       </div>
 
       {/* Simulator Action Controls */}
-      <div className="p-4 rounded-xl bg-white border border-stone-200 mb-4 space-y-3">
-        <span className="text-xs font-bold text-stone-900 block">
+      <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] mb-4 space-y-3">
+        <span className="text-xs font-bold text-[#111111] block">
           Inject Real-Time Requests to External Dependency (e.g. AI Provider):
         </span>
         <div className="flex flex-wrap items-center gap-2">
@@ -207,10 +207,10 @@ export function CircuitBreakerDiagram() {
       </div>
 
       {/* Live State Explanation */}
-      <div className="p-3 rounded-xl bg-stone-100 text-xs text-stone-700 font-mono space-y-1">
+      <div className="p-3 rounded-xl bg-[#F4F4F5] text-xs text-[#555555] font-mono space-y-1">
         <div>
           Current Action:{" "}
-          <strong className="text-stone-900">
+          <strong className="text-[#111111]">
             {state === "CLOSED"
               ? "Forwarding calls directly to upstream AI provider API."
               : state === "OPEN"
@@ -290,18 +290,18 @@ export function DistributedTraceDiagram() {
   const totalDuration = 1950; // Total 1,950 ms
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
             OpenTelemetry Distributed Trace
           </span>
-          <h4 className="font-extrabold text-stone-900 text-sm">
+          <h4 className="font-extrabold text-[#111111] text-sm">
             Critical Path Latency Waterfall Analysis
           </h4>
         </div>
         <div className="flex items-center gap-2 text-xs font-mono">
-          <span className="px-2.5 py-1 rounded-lg bg-stone-200 text-stone-800 font-bold">
+          <span className="px-2.5 py-1 rounded-lg bg-[#E5E5E5] text-[#111111] font-bold">
             Total Trace: {totalDuration} ms
           </span>
           <span className="px-2.5 py-1 rounded-lg bg-red-100 text-red-800 font-bold">
@@ -324,11 +324,11 @@ export function DistributedTraceDiagram() {
               className={`p-3 rounded-xl border transition cursor-pointer ${
                 isSelected
                   ? "bg-white border-orange-400 ring-2 ring-orange-500 shadow-xs"
-                  : "bg-white border-stone-200 hover:border-stone-300"
+                  : "bg-white border-[#E5E5E5] hover:border-[#D4D4D8]"
               }`}
             >
               <div className="flex items-center justify-between text-xs mb-1.5">
-                <span className="font-bold text-stone-900 flex items-center gap-1.5">
+                <span className="font-bold text-[#111111] flex items-center gap-1.5">
                   <span
                     className={`w-2 h-2 rounded-full ${
                       span.isBottleneck ? "bg-red-500 animate-pulse" : "bg-emerald-500"
@@ -336,16 +336,16 @@ export function DistributedTraceDiagram() {
                   />
                   {span.name}
                 </span>
-                <span className="font-mono text-stone-600 font-bold">{span.durationMs} ms</span>
+                <span className="font-mono text-[#555555] font-bold">{span.durationMs} ms</span>
               </div>
 
               {/* Progress Bar Track */}
-              <div className="w-full h-3 rounded-full bg-stone-100 overflow-hidden relative">
+              <div className="w-full h-3 rounded-full bg-[#F4F4F5] overflow-hidden relative">
                 <div
                   className={`h-full rounded-full transition-all duration-300 ${
                     span.isBottleneck
                       ? "bg-gradient-to-r from-red-500 to-orange-500"
-                      : "bg-stone-700"
+                      : "bg-[#3F3F46]"
                   }`}
                   style={{
                     marginLeft: `${leftPercent}%`,
@@ -360,30 +360,30 @@ export function DistributedTraceDiagram() {
 
       {/* Selected Span Detail Card */}
       {selectedSpan && (
-        <div className="p-4 rounded-xl bg-white border border-stone-200 text-xs space-y-2">
+        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] text-xs space-y-2">
           {(() => {
             const span = spans.find((s) => s.id === selectedSpan);
             return (
               <>
-                <div className="flex items-center justify-between border-b border-stone-100 pb-2">
-                  <span className="font-bold text-stone-900 text-sm">{span.name}</span>
-                  <span className="font-mono px-2 py-0.5 rounded bg-stone-100 text-stone-700">
+                <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-2">
+                  <span className="font-bold text-[#111111] text-sm">{span.name}</span>
+                  <span className="font-mono px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555]">
                     Service: {span.service}
                   </span>
                 </div>
-                <p className="text-stone-600">{span.details}</p>
+                <p className="text-[#555555]">{span.details}</p>
                 <div className="grid grid-cols-3 gap-2 font-mono text-[11px] pt-1">
-                  <div className="p-2 rounded bg-stone-50 border border-stone-100">
-                    <span className="text-stone-400 block text-[10px]">Start Offset</span>
-                    <span className="font-bold text-stone-800">+{span.offsetMs} ms</span>
+                  <div className="p-2 rounded bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-neutral-400 block text-[10px]">Start Offset</span>
+                    <span className="font-bold text-[#111111]">+{span.offsetMs} ms</span>
                   </div>
-                  <div className="p-2 rounded bg-stone-50 border border-stone-100">
-                    <span className="text-stone-400 block text-[10px]">Duration</span>
-                    <span className="font-bold text-stone-800">{span.durationMs} ms</span>
+                  <div className="p-2 rounded bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-neutral-400 block text-[10px]">Duration</span>
+                    <span className="font-bold text-[#111111]">{span.durationMs} ms</span>
                   </div>
-                  <div className="p-2 rounded bg-stone-50 border border-stone-100">
-                    <span className="text-stone-400 block text-[10px]">Status</span>
-                    <span className="font-bold text-stone-800">{span.status}</span>
+                  <div className="p-2 rounded bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-neutral-400 block text-[10px]">Status</span>
+                    <span className="font-bold text-[#111111]">{span.status}</span>
                   </div>
                 </div>
               </>
@@ -424,13 +424,13 @@ export function ErrorBudgetDiagram() {
       : { label: "RED: Full Release Freeze (Reliability Work Only)", color: "text-red-700 bg-red-50 border-red-300" };
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
             Google SRE Error Budget Engine
           </span>
-          <h4 className="font-extrabold text-stone-900 text-sm">
+          <h4 className="font-extrabold text-[#111111] text-sm">
             Availability Target, Downtime Budget &amp; Release Policy
           </h4>
         </div>
@@ -442,14 +442,14 @@ export function ErrorBudgetDiagram() {
       {/* Control Sliders */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
         <div className="space-y-1">
-          <label className="text-xs font-bold text-stone-700 flex justify-between">
+          <label className="text-xs font-bold text-[#555555] flex justify-between">
             <span>Availability Target (SLO)</span>
             <span className="font-mono text-orange-600 font-bold">{targetAvailability}%</span>
           </label>
           <select
             value={targetAvailability}
             onChange={(e) => setTargetAvailability(Number(e.target.value))}
-            className="w-full text-xs font-mono p-2 rounded-lg border border-stone-200 bg-white cursor-pointer"
+            className="w-full text-xs font-mono p-2 rounded-lg border border-[#E5E5E5] bg-white cursor-pointer"
           >
             <option value={99.0}>99.0% (Two 9s &bull; 7h 12m downtime/mo)</option>
             <option value={99.5}>99.5% (Two and a half 9s &bull; 3h 36m downtime/mo)</option>
@@ -461,9 +461,9 @@ export function ErrorBudgetDiagram() {
         </div>
 
         <div className="space-y-1">
-          <label className="text-xs font-bold text-stone-700 flex justify-between">
+          <label className="text-xs font-bold text-[#555555] flex justify-between">
             <span>Monthly Request Volume</span>
-            <span className="font-mono text-stone-800">{(totalMonthlyRequests / 1e6).toFixed(1)}M</span>
+            <span className="font-mono text-[#111111]">{(totalMonthlyRequests / 1e6).toFixed(1)}M</span>
           </label>
           <input
             type="range"
@@ -477,7 +477,7 @@ export function ErrorBudgetDiagram() {
         </div>
 
         <div className="space-y-1">
-          <label className="text-xs font-bold text-stone-700 flex justify-between">
+          <label className="text-xs font-bold text-[#555555] flex justify-between">
             <span>Simulated Failed Requests</span>
             <span className="font-mono text-red-600 font-bold">{actualFailedRequests.toLocaleString()}</span>
           </label>
@@ -494,17 +494,17 @@ export function ErrorBudgetDiagram() {
       </div>
 
       {/* Metrics Card */}
-      <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 p-4 rounded-xl bg-white border border-stone-200 text-xs font-mono mb-4">
-        <div className="p-3 rounded-lg bg-stone-50 border border-stone-100">
-          <span className="text-[10px] text-stone-500 block">Downtime Budget</span>
-          <span className="text-base font-bold text-stone-900">{downtimeAllowedMinutes} mins/mo</span>
+      <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 p-4 rounded-xl bg-white border border-[#E5E5E5] text-xs font-mono mb-4">
+        <div className="p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
+          <span className="text-[10px] text-[#6B6B6B] block">Downtime Budget</span>
+          <span className="text-base font-bold text-[#111111]">{downtimeAllowedMinutes} mins/mo</span>
         </div>
-        <div className="p-3 rounded-lg bg-stone-50 border border-stone-100">
-          <span className="text-[10px] text-stone-500 block">Allowed Failed Requests</span>
-          <span className="text-base font-bold text-stone-900">{allowedFailedRequests.toLocaleString()}</span>
+        <div className="p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
+          <span className="text-[10px] text-[#6B6B6B] block">Allowed Failed Requests</span>
+          <span className="text-base font-bold text-[#111111]">{allowedFailedRequests.toLocaleString()}</span>
         </div>
-        <div className="p-3 rounded-lg bg-stone-50 border border-stone-100">
-          <span className="text-[10px] text-stone-500 block">Budget Consumed</span>
+        <div className="p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
+          <span className="text-[10px] text-[#6B6B6B] block">Budget Consumed</span>
           <span
             className={`text-base font-bold ${
               budgetConsumedPercent > 100 ? "text-red-700" : "text-emerald-700"
@@ -513,9 +513,9 @@ export function ErrorBudgetDiagram() {
             {budgetConsumedPercent}%
           </span>
         </div>
-        <div className="p-3 rounded-lg bg-stone-50 border border-stone-100">
-          <span className="text-[10px] text-stone-500 block">Budget Remaining</span>
-          <span className="text-base font-bold text-stone-800">
+        <div className="p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
+          <span className="text-[10px] text-[#6B6B6B] block">Budget Remaining</span>
+          <span className="text-base font-bold text-[#111111]">
             {Math.max(0, allowedFailedRequests - actualFailedRequests).toLocaleString()} reqs
           </span>
         </div>
@@ -523,11 +523,11 @@ export function ErrorBudgetDiagram() {
 
       {/* Visual Budget Meter */}
       <div className="space-y-1.5">
-        <div className="flex items-center justify-between text-xs font-bold text-stone-700">
+        <div className="flex items-center justify-between text-xs font-bold text-[#555555]">
           <span>Error Budget Burn Progress</span>
           <span className="font-mono">{budgetConsumedPercent}% Consumed</span>
         </div>
-        <div className="w-full h-3 rounded-full bg-stone-200 overflow-hidden">
+        <div className="w-full h-3 rounded-full bg-[#E5E5E5] overflow-hidden">
           <div
             className={`h-full rounded-full transition-all duration-300 ${
               budgetConsumedPercent <= 75

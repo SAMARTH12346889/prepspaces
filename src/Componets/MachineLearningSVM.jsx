@@ -339,13 +339,13 @@ export default function MachineLearningSVM() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col antialiased selection:bg-[#f97316] selection:text-white pb-24">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col antialiased selection:bg-[#FF6B2C] selection:text-white pb-24">
       {/* Top Module Navigation */}
       <ModuleNav track="machine-learning" currentModuleId="svm" />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
         {/* Module Header Badge & Title */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 mb-4">
             <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider flex items-center gap-1.5">
               <Sparkles size={12} className="text-orange-600" />
@@ -356,21 +356,21 @@ export default function MachineLearningSVM() {
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#18181b] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#111111] tracking-tight">
             Module 10 &mdash; Support Vector Machines (SVM)
           </h1>
-          <p className="mt-3 text-sm sm:text-base md:text-lg leading-relaxed text-stone-600 max-w-4xl">
+          <p className="mt-3 text-sm sm:text-base md:text-lg leading-relaxed text-[#555555] max-w-4xl">
             Master maximum-margin hyperplane classification and Support Vector Regression (SVR). Understand support vectors with non-zero dual Lagrange multipliers, Hard vs Soft-Margin formulations with slack variables (&xi;), Hinge loss optimization, regularization trade-offs with C, the non-linear Kernel Trick (Linear, Polynomial, RBF, Sigmoid), &epsilon;-insensitive error tubes, and Scikit-learn LinearSVC vs SVC pipeline architectures.
           </p>
 
           {/* Mode Switcher Tabs */}
-          <div className="mt-8 flex items-center gap-3 border-t border-stone-200 pt-6">
+          <div className="mt-8 flex items-center gap-3 border-t border-[#E5E5E5] pt-6">
             <button
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-stone-900 text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#111111] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <BookOpen size={16} />
@@ -381,8 +381,8 @@ export default function MachineLearningSVM() {
               onClick={() => setActiveTab("workbench")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "workbench"
-                  ? "bg-[#f97316] text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <Sparkles size={16} />
@@ -398,13 +398,13 @@ export default function MachineLearningSVM() {
         {activeTab === "workbench" && (
           <div className="space-y-8">
             {/* Sub-workbench selector */}
-            <div className="flex flex-wrap gap-2 p-1.5 bg-stone-200/60 rounded-2xl w-fit text-xs font-mono">
+            <div className="flex flex-wrap gap-2 p-1.5 bg-[#E5E5E5]/60 rounded-2xl w-fit text-xs font-mono">
               <button
                 onClick={() => setActiveWorkbenchTab("hyperplane_sim")}
                 className={`px-4 py-2 rounded-xl transition-all cursor-pointer ${
                   activeWorkbenchTab === "hyperplane_sim"
-                    ? "bg-white text-stone-900 font-bold shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] font-bold shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 1. Hyperplane &amp; Margin Simulator
@@ -413,8 +413,8 @@ export default function MachineLearningSVM() {
                 onClick={() => setActiveWorkbenchTab("kernel_lab")}
                 className={`px-4 py-2 rounded-xl transition-all cursor-pointer ${
                   activeWorkbenchTab === "kernel_lab"
-                    ? "bg-white text-stone-900 font-bold shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] font-bold shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 2. Kernel Trick &amp; Non-linear Lab
@@ -423,8 +423,8 @@ export default function MachineLearningSVM() {
                 onClick={() => setActiveWorkbenchTab("svr_tube")}
                 className={`px-4 py-2 rounded-xl transition-all cursor-pointer ${
                   activeWorkbenchTab === "svr_tube"
-                    ? "bg-white text-stone-900 font-bold shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] font-bold shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 3. SVR &Epsilon;-Insensitive Tube
@@ -433,8 +433,8 @@ export default function MachineLearningSVM() {
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`px-4 py-2 rounded-xl transition-all cursor-pointer ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-white text-stone-900 font-bold shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] font-bold shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 4. Module 10 Assessment Exam
@@ -443,13 +443,13 @@ export default function MachineLearningSVM() {
 
             {/* BENCH 1: HYPERPLANE & MARGIN SIMULATOR */}
             {activeWorkbenchTab === "hyperplane_sim" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
-                    <h3 className="text-lg font-bold text-stone-900">
+                    <h3 className="text-lg font-bold text-[#111111]">
                       Maximum-Margin &amp; Soft-Margin Hyperplane Simulator
                     </h3>
-                    <p className="text-xs text-stone-500 mt-0.5">
+                    <p className="text-xs text-[#6B6B6B] mt-0.5">
                       Adjust regularization penalty C to observe the geometric trade-off between margin width 2/||w||, slack violations, and support vector density.
                     </p>
                   </div>
@@ -460,7 +460,7 @@ export default function MachineLearningSVM() {
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                   {/* Controls */}
-                  <div className="space-y-5 bg-stone-50 p-5 rounded-2xl border border-stone-200">
+                  <div className="space-y-5 bg-[#FAFAFA] p-5 rounded-2xl border border-[#E5E5E5]">
                     <div>
                       <div className="flex justify-between text-xs font-mono font-bold mb-1">
                         <span>Penalty Parameter C:</span>
@@ -475,14 +475,14 @@ export default function MachineLearningSVM() {
                         onChange={(e) => setCValue(parseFloat(e.target.value))}
                         className="w-full accent-orange-600 cursor-pointer"
                       />
-                      <div className="flex justify-between text-[10px] text-stone-400 font-mono mt-1">
+                      <div className="flex justify-between text-[10px] text-neutral-400 font-mono mt-1">
                         <span>0.01 (Wider margin / High Bias)</span>
                         <span>50 (Narrow margin / Overfit)</span>
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-mono font-bold text-stone-700 mb-2">
+                      <label className="block text-xs font-mono font-bold text-[#555555] mb-2">
                         Dataset Boundary Noise:
                       </label>
                       <div className="grid grid-cols-3 gap-2 text-xs">
@@ -492,8 +492,8 @@ export default function MachineLearningSVM() {
                             onClick={() => setNoiseLevel(mode)}
                             className={`py-2 rounded-xl font-bold capitalize cursor-pointer border ${
                               noiseLevel === mode
-                                ? "bg-stone-900 text-white border-stone-900"
-                                : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                                ? "bg-[#111111] text-white border-[#111111]"
+                                : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                             }`}
                           >
                             {mode}
@@ -502,34 +502,34 @@ export default function MachineLearningSVM() {
                       </div>
                     </div>
 
-                    <div className="pt-3 border-t border-stone-200 space-y-2 text-xs font-mono">
+                    <div className="pt-3 border-t border-[#E5E5E5] space-y-2 text-xs font-mono">
                       <div className="flex justify-between">
-                        <span className="text-stone-500">Margin Width (2 / ||w||):</span>
-                        <span className="font-bold text-stone-900">{hyperplaneMetrics.marginWidth} units</span>
+                        <span className="text-[#6B6B6B]">Margin Width (2 / ||w||):</span>
+                        <span className="font-bold text-[#111111]">{hyperplaneMetrics.marginWidth} units</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-stone-500">Weight Vector Norm (||w||):</span>
-                        <span className="font-bold text-stone-900">{hyperplaneMetrics.wNorm}</span>
+                        <span className="text-[#6B6B6B]">Weight Vector Norm (||w||):</span>
+                        <span className="font-bold text-[#111111]">{hyperplaneMetrics.wNorm}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-stone-500">Support Vectors (α &gt; 0):</span>
+                        <span className="text-[#6B6B6B]">Support Vectors (α &gt; 0):</span>
                         <span className="font-bold text-orange-700">{hyperplaneMetrics.svCount} samples</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-stone-500">Slack Violations (Σ ξ):</span>
+                        <span className="text-[#6B6B6B]">Slack Violations (Σ ξ):</span>
                         <span className="font-bold text-rose-700">{hyperplaneMetrics.slackViolations}</span>
                       </div>
                     </div>
                   </div>
 
                   {/* SVG Geometric Visualization */}
-                  <div className="lg:col-span-2 bg-[#1c1917] p-5 rounded-2xl border border-stone-800 text-white flex flex-col justify-between">
+                  <div className="lg:col-span-2 bg-[#1c1917] p-5 rounded-2xl border border-[#111111] text-white flex flex-col justify-between">
                     <div className="flex justify-between items-center text-xs font-mono mb-2">
                       <span className="text-orange-400 font-bold"># SVM Decision Space &amp; Margin Geometry</span>
-                      <span className="text-stone-400">wᵀx + b = 0 &bull; Margin = {hyperplaneMetrics.marginWidth}</span>
+                      <span className="text-neutral-400">wᵀx + b = 0 &bull; Margin = {hyperplaneMetrics.marginWidth}</span>
                     </div>
 
-                    <div className="relative w-full h-64 bg-stone-900/60 rounded-xl border border-stone-800 overflow-hidden flex items-center justify-center">
+                    <div className="relative w-full h-64 bg-[#111111]/60 rounded-xl border border-[#111111] overflow-hidden flex items-center justify-center">
                       <svg viewBox="0 0 400 240" className="w-full h-full">
                         {/* Shaded Margin Strip */}
                         <polygon
@@ -554,7 +554,7 @@ export default function MachineLearningSVM() {
                           y1="120"
                           x2="400"
                           y2="40"
-                          stroke="#f97316"
+                          stroke="#FF6B2C"
                           strokeWidth="2.5"
                         />
 
@@ -592,19 +592,19 @@ export default function MachineLearningSVM() {
                         <rect x="235" y={35 + hyperplaneMetrics.marginWidth * 18} width="10" height="10" fill="#fb923c" />
 
                         {/* Labels */}
-                        <text x="15" y="105" fill="#f97316" fontSize="11" fontFamily="monospace">Hyperplane: wᵀx+b=0</text>
+                        <text x="15" y="105" fill="#FF6B2C" fontSize="11" fontFamily="monospace">Hyperplane: wᵀx+b=0</text>
                         <text x="15" y={105 - hyperplaneMetrics.marginWidth * 18} fill="#38bdf8" fontSize="10" fontFamily="monospace">Positive Margin (+1)</text>
                         <text x="15" y={140 + hyperplaneMetrics.marginWidth * 18} fill="#fb923c" fontSize="10" fontFamily="monospace">Negative Margin (-1)</text>
                       </svg>
                     </div>
 
                     <div className="grid grid-cols-2 gap-3 mt-4 text-xs font-mono">
-                      <div className="bg-stone-800/80 p-3 rounded-xl border border-stone-700">
-                        <span className="text-stone-400 block">Training Accuracy:</span>
+                      <div className="bg-[#262626]/80 p-3 rounded-xl border border-[#3F3F46]">
+                        <span className="text-neutral-400 block">Training Accuracy:</span>
                         <span className="text-base font-bold text-emerald-400">{hyperplaneMetrics.trainAcc}%</span>
                       </div>
-                      <div className="bg-stone-800/80 p-3 rounded-xl border border-stone-700">
-                        <span className="text-stone-400 block">Generalization (Test Acc):</span>
+                      <div className="bg-[#262626]/80 p-3 rounded-xl border border-[#3F3F46]">
+                        <span className="text-neutral-400 block">Generalization (Test Acc):</span>
                         <span className="text-base font-bold text-orange-400">{hyperplaneMetrics.testAcc}%</span>
                       </div>
                     </div>
@@ -615,12 +615,12 @@ export default function MachineLearningSVM() {
 
             {/* BENCH 2: KERNEL TRICK & NON-LINEAR LAB */}
             {activeWorkbenchTab === "kernel_lab" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
-                  <h3 className="text-lg font-bold text-stone-900">
+                  <h3 className="text-lg font-bold text-[#111111]">
                     Kernel Trick &amp; Non-linear Projection Lab
                   </h3>
-                  <p className="text-xs text-stone-500 mt-0.5">
+                  <p className="text-xs text-[#6B6B6B] mt-0.5">
                     Compare inner product mappings across Linear, Polynomial, Radial Basis Function (RBF), and Sigmoid kernels.
                   </p>
                 </div>
@@ -638,7 +638,7 @@ export default function MachineLearningSVM() {
                       className={`px-4 py-2 rounded-xl text-xs font-mono font-bold cursor-pointer transition-all border ${
                         selectedKernel === k.id
                           ? "bg-orange-600 text-white border-orange-600 shadow-xs"
-                          : "bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100"
+                          : "bg-[#FAFAFA] text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                       }`}
                     >
                       {k.label}
@@ -648,8 +648,8 @@ export default function MachineLearningSVM() {
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   {/* Parameter sliders */}
-                  <div className="space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200 text-xs font-mono">
-                    <h4 className="font-bold text-stone-900 text-sm font-sans">Active Kernel Hyperparameters</h4>
+                  <div className="space-y-4 bg-[#FAFAFA] p-5 rounded-2xl border border-[#E5E5E5] text-xs font-mono">
+                    <h4 className="font-bold text-[#111111] text-sm font-sans">Active Kernel Hyperparameters</h4>
 
                     {selectedKernel !== "linear" && (
                       <div>
@@ -666,7 +666,7 @@ export default function MachineLearningSVM() {
                           onChange={(e) => setGamma(parseFloat(e.target.value))}
                           className="w-full accent-orange-600 cursor-pointer"
                         />
-                        <span className="text-[10px] text-stone-500 block mt-1 font-sans">
+                        <span className="text-[10px] text-[#6B6B6B] block mt-1 font-sans">
                           {gamma < 0.2 ? "Wide influence radius (Smooth boundary)" : gamma > 1.5 ? "Localized Gaussian islands (High variance)" : "Optimal balanced influence radius"}
                         </span>
                       </div>
@@ -690,9 +690,9 @@ export default function MachineLearningSVM() {
                       </div>
                     )}
 
-                    <div className="pt-3 border-t border-stone-200 space-y-1 text-stone-600 font-sans">
+                    <div className="pt-3 border-t border-[#E5E5E5] space-y-1 text-[#555555] font-sans">
                       <div><strong>Active Kernel Formula:</strong></div>
-                      <div className="font-mono bg-white p-2 rounded-lg border border-stone-200 text-orange-700">
+                      <div className="font-mono bg-white p-2 rounded-lg border border-[#E5E5E5] text-orange-700">
                         {kernelDetails.formula}
                       </div>
                     </div>
@@ -700,10 +700,10 @@ export default function MachineLearningSVM() {
 
                   {/* Mathematical & Architectural Card */}
                   <div className="md:col-span-2 space-y-3">
-                    <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs">
-                      <span className="font-mono text-stone-400 uppercase text-[10px] block">Transformed Space Representation</span>
-                      <span className="font-bold text-stone-900 text-sm block mt-0.5">{kernelDetails.spaceDim}</span>
-                      <p className="text-stone-600 mt-1">
+                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                      <span className="font-mono text-neutral-400 uppercase text-[10px] block">Transformed Space Representation</span>
+                      <span className="font-bold text-[#111111] text-sm block mt-0.5">{kernelDetails.spaceDim}</span>
+                      <p className="text-[#555555] mt-1">
                         <strong>Decision Boundary Geometry:</strong> {kernelDetails.boundaryType}
                       </p>
                     </div>
@@ -711,16 +711,16 @@ export default function MachineLearningSVM() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                       <div className="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200">
                         <span className="font-bold text-emerald-950 block mb-1">Core Strengths</span>
-                        <p className="text-stone-600 leading-relaxed">{kernelDetails.pros}</p>
+                        <p className="text-[#555555] leading-relaxed">{kernelDetails.pros}</p>
                       </div>
 
                       <div className="p-4 rounded-2xl bg-rose-50/50 border border-rose-200">
                         <span className="font-bold text-rose-950 block mb-1">Engineering Limitations</span>
-                        <p className="text-stone-600 leading-relaxed">{kernelDetails.cons}</p>
+                        <p className="text-[#555555] leading-relaxed">{kernelDetails.cons}</p>
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-stone-900 text-stone-200 text-xs font-mono">
+                    <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 text-xs font-mono">
                       <div className="text-orange-400 font-bold mb-1">Recommended Production Usage:</div>
                       <div>{kernelDetails.bestFor}</div>
                     </div>
@@ -731,19 +731,19 @@ export default function MachineLearningSVM() {
 
             {/* BENCH 3: SUPPORT VECTOR REGRESSION (SVR) ε-TUBE */}
             {activeWorkbenchTab === "svr_tube" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
-                  <h3 className="text-lg font-bold text-stone-900">
+                  <h3 className="text-lg font-bold text-[#111111]">
                     Support Vector Regression (SVR) &Epsilon;-Insensitive Tube Explorer
                   </h3>
-                  <p className="text-xs text-stone-500 mt-0.5">
+                  <p className="text-xs text-[#6B6B6B] mt-0.5">
                     Observe how errors inside the &plusmn;&epsilon; tube incur zero penalty, while observations outside act as support vectors contributing to the dual prediction.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                   {/* Controls */}
-                  <div className="space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200 text-xs font-mono">
+                  <div className="space-y-4 bg-[#FAFAFA] p-5 rounded-2xl border border-[#E5E5E5] text-xs font-mono">
                     <div>
                       <div className="flex justify-between font-bold mb-1">
                         <span>Tube Width &Epsilon; (epsilon):</span>
@@ -758,40 +758,40 @@ export default function MachineLearningSVM() {
                         onChange={(e) => setEpsilonTube(parseFloat(e.target.value))}
                         className="w-full accent-orange-600 cursor-pointer"
                       />
-                      <div className="flex justify-between text-[10px] text-stone-400 mt-1">
+                      <div className="flex justify-between text-[10px] text-neutral-400 mt-1">
                         <span>0.05 (Tight tube / Many SVs)</span>
                         <span>0.80 (Wide tube / High Sparsity)</span>
                       </div>
                     </div>
 
-                    <div className="pt-3 border-t border-stone-200 space-y-2">
+                    <div className="pt-3 border-t border-[#E5E5E5] space-y-2">
                       <div className="flex justify-between">
-                        <span className="text-stone-500">In-Tube Points (Zero Loss):</span>
+                        <span className="text-[#6B6B6B]">In-Tube Points (Zero Loss):</span>
                         <span className="font-bold text-emerald-700">{svrMetrics.insideCount} / 20</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-stone-500">Support Vectors (Slack &gt; 0):</span>
+                        <span className="text-[#6B6B6B]">Support Vectors (Slack &gt; 0):</span>
                         <span className="font-bold text-rose-700">{svrMetrics.outsideCount} / 20</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-stone-500">Dual Solution Sparsity:</span>
-                        <span className="font-bold text-stone-900">{svrMetrics.sparsity}%</span>
+                        <span className="text-[#6B6B6B]">Dual Solution Sparsity:</span>
+                        <span className="font-bold text-[#111111]">{svrMetrics.sparsity}%</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-stone-500">Mean &Epsilon;-Insensitive Loss:</span>
+                        <span className="text-[#6B6B6B]">Mean &Epsilon;-Insensitive Loss:</span>
                         <span className="font-bold text-orange-700">{svrMetrics.meanEpsLoss}</span>
                       </div>
                     </div>
                   </div>
 
                   {/* SVR SVG Visualization */}
-                  <div className="lg:col-span-2 bg-[#1c1917] p-5 rounded-2xl border border-stone-800 text-white flex flex-col justify-between">
+                  <div className="lg:col-span-2 bg-[#1c1917] p-5 rounded-2xl border border-[#111111] text-white flex flex-col justify-between">
                     <div className="flex justify-between items-center text-xs font-mono mb-2">
                       <span className="text-orange-400 font-bold"># SVR Prediction Tube &amp; Slack Residuals</span>
-                      <span className="text-stone-400">Loss = max(0, |y - &ycirc;| - {epsilonTube})</span>
+                      <span className="text-neutral-400">Loss = max(0, |y - &ycirc;| - {epsilonTube})</span>
                     </div>
 
-                    <div className="relative w-full h-64 bg-stone-900/60 rounded-xl border border-stone-800 overflow-hidden flex items-center justify-center">
+                    <div className="relative w-full h-64 bg-[#111111]/60 rounded-xl border border-[#111111] overflow-hidden flex items-center justify-center">
                       <svg viewBox="0 0 420 220" className="w-full h-full">
                         {/* Shaded Epsilon Tube */}
                         <polygon
@@ -816,7 +816,7 @@ export default function MachineLearningSVM() {
                           y1="185"
                           x2="400"
                           y2="30"
-                          stroke="#f97316"
+                          stroke="#FF6B2C"
                           strokeWidth="2.5"
                         />
 
@@ -863,12 +863,12 @@ export default function MachineLearningSVM() {
                         })}
 
                         <text x="30" y="30" fill="#22c55e" fontSize="10" fontFamily="monospace">Upper Tube (+&epsilon;)</text>
-                        <text x="30" y="55" fill="#f97316" fontSize="11" fontFamily="monospace">f(x) SVR Predictor</text>
+                        <text x="30" y="55" fill="#FF6B2C" fontSize="11" fontFamily="monospace">f(x) SVR Predictor</text>
                         <text x="30" y="80" fill="#22c55e" fontSize="10" fontFamily="monospace">Lower Tube (-&epsilon;)</text>
                       </svg>
                     </div>
 
-                    <div className="flex items-center justify-between text-xs font-mono text-stone-400 mt-2">
+                    <div className="flex items-center justify-between text-xs font-mono text-neutral-400 mt-2">
                       <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Green = Inside Tube (0 Loss)</span>
                       <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> Red = Support Vector (Slack Penalty &xi;)</span>
                     </div>
@@ -879,19 +879,19 @@ export default function MachineLearningSVM() {
 
             {/* BENCH 4: ASSESSMENT EXAM */}
             {activeWorkbenchTab === "quiz" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="flex items-center justify-between border-b border-stone-200 pb-4">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-4">
                   <div>
-                    <h3 className="text-lg font-bold text-stone-900">
+                    <h3 className="text-lg font-bold text-[#111111]">
                       Module 10 Support Vector Machines Assessment
                     </h3>
-                    <p className="text-xs text-stone-500 mt-0.5">
+                    <p className="text-xs text-[#6B6B6B] mt-0.5">
                       Verify your mastery of SVM geometry, dual formulations, slack variables, and kernel tricks.
                     </p>
                   </div>
                   {showResults && (
                     <div className="text-right">
-                      <span className="text-xs font-mono text-stone-500 block">Exam Score</span>
+                      <span className="text-xs font-mono text-[#6B6B6B] block">Exam Score</span>
                       <span className="text-xl font-black text-orange-600">
                         {calculateScore()} / {quizQuestions.length} ({calculateScore() * 10}%)
                       </span>
@@ -901,12 +901,12 @@ export default function MachineLearningSVM() {
 
                 <div className="space-y-6">
                   {quizQuestions.map((q, idx) => (
-                    <div key={q.id} className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
+                    <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                       <div className="flex items-start gap-3">
                         <span className="rounded-lg bg-orange-100 text-orange-700 px-2.5 py-1 text-xs font-mono font-bold shrink-0">
                           Q{idx + 1}
                         </span>
-                        <h4 className="text-sm font-bold text-stone-900 pt-0.5">{q.question}</h4>
+                        <h4 className="text-sm font-bold text-[#111111] pt-0.5">{q.question}</h4>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
@@ -914,12 +914,12 @@ export default function MachineLearningSVM() {
                           const isSelected = selectedAnswers[q.id] === optIdx;
                           const isCorrect = q.correct === optIdx;
 
-                          let btnStyle = "bg-white border-stone-200 text-stone-700 hover:bg-stone-100";
+                          let btnStyle = "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]";
                           if (showResults) {
                             if (isCorrect) btnStyle = "bg-emerald-50 border-emerald-300 text-emerald-900 font-bold";
                             else if (isSelected) btnStyle = "bg-rose-50 border-rose-300 text-rose-900 line-through";
                           } else if (isSelected) {
-                            btnStyle = "bg-stone-900 border-stone-900 text-white font-bold";
+                            btnStyle = "bg-[#111111] border-[#111111] text-white font-bold";
                           }
 
                           return (
@@ -935,7 +935,7 @@ export default function MachineLearningSVM() {
                       </div>
 
                       {showResults && (
-                        <div className="p-3 bg-stone-100 rounded-xl text-xs text-stone-700 font-sans border border-stone-200">
+                        <div className="p-3 bg-[#F4F4F5] rounded-xl text-xs text-[#555555] font-sans border border-[#E5E5E5]">
                           <strong>Explanation:</strong> {q.explanation}
                         </div>
                       )}
@@ -943,13 +943,13 @@ export default function MachineLearningSVM() {
                   ))}
                 </div>
 
-                <div className="flex justify-end gap-3 pt-4 border-t border-stone-200">
+                <div className="flex justify-end gap-3 pt-4 border-t border-[#E5E5E5]">
                   <button
                     onClick={() => {
                       setSelectedAnswers({});
                       setShowResults(false);
                     }}
-                    className="px-5 py-2.5 rounded-xl border border-stone-200 text-stone-600 hover:bg-stone-100 font-bold text-xs cursor-pointer"
+                    className="px-5 py-2.5 rounded-xl border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5] font-bold text-xs cursor-pointer"
                   >
                     Reset Answers
                   </button>
@@ -966,10 +966,10 @@ export default function MachineLearningSVM() {
         )}
 
         {/* Bottom Nav: Previous Module / Return Overview */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/machine-learning/ensemble-learning")}
-            className="flex items-center gap-2 text-stone-600 hover:text-stone-900 font-bold text-xs sm:text-sm cursor-pointer"
+            className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 9 &mdash; Ensemble Learning &amp; Boosting</span>

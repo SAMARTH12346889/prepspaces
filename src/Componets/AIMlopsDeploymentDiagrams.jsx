@@ -99,14 +99,14 @@ export function CanaryVsBlueGreenDeploymentSimulator() {
   const errRateV2 = requestsV2 > 0 ? ((errorsV2 / requestsV2) * 100).toFixed(1) : "0.0";
 
   return (
-    <div className="bg-stone-900 border border-stone-800 rounded-xl p-5 text-stone-200">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-800 gap-3">
+    <div className="bg-[#111111] border border-[#111111] rounded-xl p-5 text-neutral-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#111111] gap-3">
         <div>
           <h3 className="text-lg font-semibold text-white flex items-center gap-2">
             <Server className="w-5 h-5 text-amber-400" />
             Canary vs Blue-Green Deployment Simulator
           </h3>
-          <p className="text-xs text-stone-400 mt-1">
+          <p className="text-xs text-neutral-400 mt-1">
             Simulate progressive traffic splitting, observe error rate telemetry, and test automated circuit breaker rollbacks.
           </p>
         </div>
@@ -123,7 +123,7 @@ export function CanaryVsBlueGreenDeploymentSimulator() {
           </button>
           <button
             onClick={handleReset}
-            className="px-3 py-1.5 text-xs rounded bg-stone-800 hover:bg-stone-700 text-stone-300 font-medium flex items-center gap-1"
+            className="px-3 py-1.5 text-xs rounded bg-[#262626] hover:bg-[#3F3F46] text-neutral-300 font-medium flex items-center gap-1"
           >
             <RotateCcw size={14} /> Reset
           </button>
@@ -132,7 +132,7 @@ export function CanaryVsBlueGreenDeploymentSimulator() {
 
       {/* Strategy Selector Tabs */}
       <div className="flex flex-wrap items-center justify-between gap-3 my-4">
-        <div className="flex bg-stone-950 p-1 rounded-lg border border-stone-800 text-xs">
+        <div className="flex bg-[#111111] p-1 rounded-lg border border-[#111111] text-xs">
           {[
             { id: "canary", label: "Canary (Gradual Split)" },
             { id: "blue-green", label: "Blue-Green (Instant Switch)" },
@@ -146,7 +146,7 @@ export function CanaryVsBlueGreenDeploymentSimulator() {
                 setRollbackTriggered(false);
               }}
               className={`px-3 py-1 rounded font-bold transition-all ${
-                strategy === tab.id ? "bg-amber-600 text-white" : "text-stone-400 hover:text-white"
+                strategy === tab.id ? "bg-amber-600 text-white" : "text-neutral-400 hover:text-white"
               }`}
             >
               {tab.label}
@@ -165,9 +165,9 @@ export function CanaryVsBlueGreenDeploymentSimulator() {
 
       {/* Dynamic Strategy Configuration Bar */}
       {strategy === "canary" && (
-        <div className="p-3 bg-stone-950 rounded-lg border border-stone-800 my-4 text-xs font-mono">
+        <div className="p-3 bg-[#111111] rounded-lg border border-[#111111] my-4 text-xs font-mono">
           <div className="flex justify-between items-center mb-1.5">
-            <span className="text-stone-400">Canary Traffic Weight (v2 Candidate):</span>
+            <span className="text-neutral-400">Canary Traffic Weight (v2 Candidate):</span>
             <span className="text-amber-400 font-bold">{canaryWeight}% to v2 · {100 - canaryWeight}% to v1</span>
           </div>
           <input
@@ -186,13 +186,13 @@ export function CanaryVsBlueGreenDeploymentSimulator() {
       )}
 
       {strategy === "blue-green" && (
-        <div className="p-3 bg-stone-950 rounded-lg border border-stone-800 my-4 flex items-center justify-between text-xs font-mono">
-          <span className="text-stone-400">Active Live Environment:</span>
+        <div className="p-3 bg-[#111111] rounded-lg border border-[#111111] my-4 flex items-center justify-between text-xs font-mono">
+          <span className="text-neutral-400">Active Live Environment:</span>
           <div className="flex items-center gap-2">
             <button
               onClick={() => setActiveVersion("v1")}
               className={`px-3 py-1 rounded font-bold transition-all ${
-                activeVersion === "v1" ? "bg-sky-600 text-white" : "bg-stone-800 text-stone-400"
+                activeVersion === "v1" ? "bg-[#262626] text-white" : "bg-[#262626] text-neutral-400"
               }`}
             >
               Blue (v1 Production)
@@ -200,7 +200,7 @@ export function CanaryVsBlueGreenDeploymentSimulator() {
             <button
               onClick={() => setActiveVersion("v2")}
               className={`px-3 py-1 rounded font-bold transition-all ${
-                activeVersion === "v2" ? "bg-emerald-600 text-white" : "bg-stone-800 text-stone-400"
+                activeVersion === "v2" ? "bg-emerald-600 text-white" : "bg-[#262626] text-neutral-400"
               }`}
             >
               Green (v2 Candidate)
@@ -222,35 +222,35 @@ export function CanaryVsBlueGreenDeploymentSimulator() {
       {/* Version Telemetry Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
         {/* Model v1 Champion */}
-        <div className="p-4 bg-stone-950 rounded-xl border border-stone-800">
-          <div className="flex justify-between items-center pb-2 mb-3 border-b border-stone-800">
+        <div className="p-4 bg-[#111111] rounded-xl border border-[#111111]">
+          <div className="flex justify-between items-center pb-2 mb-3 border-b border-[#111111]">
             <span className="text-white font-bold flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span>
+              <span className="w-2.5 h-2.5 rounded-full bg-[#3F3F46] inline-block"></span>
               Model v1 (@champion)
             </span>
-            <span className="px-2 py-0.5 rounded bg-sky-950 text-sky-400 border border-sky-800 text-[10px] font-bold uppercase">
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-neutral-300 border border-[#3F3F46] text-[10px] font-bold uppercase">
               Stable
             </span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
-            <div className="p-2 bg-stone-900 rounded border border-stone-800">
-              <span className="text-[10px] text-stone-500 block">Requests</span>
+            <div className="p-2 bg-[#111111] rounded border border-[#111111]">
+              <span className="text-[10px] text-[#6B6B6B] block">Requests</span>
               <span className="text-sm font-bold text-white">{requestsV1}</span>
             </div>
-            <div className="p-2 bg-stone-900 rounded border border-stone-800">
-              <span className="text-[10px] text-stone-500 block">5xx Errors</span>
-              <span className="text-sm font-bold text-stone-300">{errorsV1}</span>
+            <div className="p-2 bg-[#111111] rounded border border-[#111111]">
+              <span className="text-[10px] text-[#6B6B6B] block">5xx Errors</span>
+              <span className="text-sm font-bold text-neutral-300">{errorsV1}</span>
             </div>
-            <div className="p-2 bg-stone-900 rounded border border-stone-800">
-              <span className="text-[10px] text-stone-500 block">Error Rate</span>
+            <div className="p-2 bg-[#111111] rounded border border-[#111111]">
+              <span className="text-[10px] text-[#6B6B6B] block">Error Rate</span>
               <span className="text-sm font-bold text-emerald-400">{errRateV1}%</span>
             </div>
           </div>
         </div>
 
         {/* Model v2 Challenger */}
-        <div className="p-4 bg-stone-950 rounded-xl border border-stone-800">
-          <div className="flex justify-between items-center pb-2 mb-3 border-b border-stone-800">
+        <div className="p-4 bg-[#111111] rounded-xl border border-[#111111]">
+          <div className="flex justify-between items-center pb-2 mb-3 border-b border-[#111111]">
             <span className="text-white font-bold flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>
               Model v2 (@challenger)
@@ -260,16 +260,16 @@ export function CanaryVsBlueGreenDeploymentSimulator() {
             </span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
-            <div className="p-2 bg-stone-900 rounded border border-stone-800">
-              <span className="text-[10px] text-stone-500 block">Requests</span>
+            <div className="p-2 bg-[#111111] rounded border border-[#111111]">
+              <span className="text-[10px] text-[#6B6B6B] block">Requests</span>
               <span className="text-sm font-bold text-white">{requestsV2}</span>
             </div>
-            <div className="p-2 bg-stone-900 rounded border border-stone-800">
-              <span className="text-[10px] text-stone-500 block">5xx Errors</span>
+            <div className="p-2 bg-[#111111] rounded border border-[#111111]">
+              <span className="text-[10px] text-[#6B6B6B] block">5xx Errors</span>
               <span className="text-sm font-bold text-rose-400">{errorsV2}</span>
             </div>
-            <div className="p-2 bg-stone-900 rounded border border-stone-800">
-              <span className="text-[10px] text-stone-500 block">Error Rate</span>
+            <div className="p-2 bg-[#111111] rounded border border-[#111111]">
+              <span className="text-[10px] text-[#6B6B6B] block">Error Rate</span>
               <span className={`text-sm font-bold ${Number(errRateV2) > 2 ? "text-rose-400" : "text-amber-400"}`}>
                 {errRateV2}%
               </span>
@@ -297,14 +297,14 @@ export function DataDriftEvidentlyDistributionVisualizer() {
   const isRetrainingRecommended = Number(psiScore) > 0.25;
 
   return (
-    <div className="bg-stone-900 border border-stone-800 rounded-xl p-5 text-stone-200">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-800 gap-3">
+    <div className="bg-[#111111] border border-[#111111] rounded-xl p-5 text-neutral-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#111111] gap-3">
         <div>
           <h3 className="text-lg font-semibold text-white flex items-center gap-2">
             <Activity className="w-5 h-5 text-emerald-400" />
             Evidently AI Statistical Data Drift Analyzer
           </h3>
-          <p className="text-xs text-stone-400 mt-1">
+          <p className="text-xs text-neutral-400 mt-1">
             Compare baseline training distributions against production traffic and compute Kolmogorov-Smirnov &amp; PSI statistics.
           </p>
         </div>
@@ -322,9 +322,9 @@ export function DataDriftEvidentlyDistributionVisualizer() {
       </div>
 
       {/* Drift Severity Slider */}
-      <div className="p-3 bg-stone-950 rounded-lg border border-stone-800 my-4 text-xs font-mono">
+      <div className="p-3 bg-[#111111] rounded-lg border border-[#111111] my-4 text-xs font-mono">
         <div className="flex justify-between items-center mb-1.5">
-          <span className="text-stone-400">Simulate Production Distribution Shift:</span>
+          <span className="text-neutral-400">Simulate Production Distribution Shift:</span>
           <span className="text-emerald-400 font-bold">{driftSeverity}% Shift</span>
         </div>
         <input
@@ -338,8 +338,8 @@ export function DataDriftEvidentlyDistributionVisualizer() {
       </div>
 
       {/* Distribution Comparison Chart */}
-      <div className="p-4 bg-stone-950 rounded-xl border border-stone-800 my-4 font-mono text-xs">
-        <div className="flex justify-between text-stone-500 text-[10px] uppercase pb-2 mb-3 border-b border-stone-800">
+      <div className="p-4 bg-[#111111] rounded-xl border border-[#111111] my-4 font-mono text-xs">
+        <div className="flex justify-between text-[#6B6B6B] text-[10px] uppercase pb-2 mb-3 border-b border-[#111111]">
           <span>Feature: Prompt Token Length Distribution (Bins)</span>
           <span>Baseline Reference vs Production Traffic</span>
         </div>
@@ -352,14 +352,14 @@ export function DataDriftEvidentlyDistributionVisualizer() {
           ].map((bin, idx) => (
             <div key={idx}>
               <div className="flex justify-between text-[11px] mb-1">
-                <span className="text-stone-300">{bin.label}</span>
-                <span className="text-stone-500">Ref: {bin.base}% · Prod: {bin.prod.toFixed(0)}%</span>
+                <span className="text-neutral-300">{bin.label}</span>
+                <span className="text-[#6B6B6B]">Ref: {bin.base}% · Prod: {bin.prod.toFixed(0)}%</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <div className="h-2.5 bg-stone-800 rounded-full overflow-hidden">
-                  <div className="h-full bg-sky-500 rounded-full" style={{ width: `${bin.base}%` }}></div>
+                <div className="h-2.5 bg-[#262626] rounded-full overflow-hidden">
+                  <div className="h-full bg-[#3F3F46] rounded-full" style={{ width: `${bin.base}%` }}></div>
                 </div>
-                <div className="h-2.5 bg-stone-800 rounded-full overflow-hidden">
+                <div className="h-2.5 bg-[#262626] rounded-full overflow-hidden">
                   <div
                     className={`h-full rounded-full ${isDriftDetected ? "bg-amber-500" : "bg-emerald-500"}`}
                     style={{ width: `${bin.prod}%` }}
@@ -373,19 +373,19 @@ export function DataDriftEvidentlyDistributionVisualizer() {
 
       {/* Statistical Metrics Scoreboard */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
-        <div className="p-3 bg-stone-950 rounded-lg border border-stone-800">
-          <span className="text-stone-500 text-[10px] block uppercase">KS Statistic ($D$)</span>
+        <div className="p-3 bg-[#111111] rounded-lg border border-[#111111]">
+          <span className="text-[#6B6B6B] text-[10px] block uppercase">KS Statistic ($D$)</span>
           <span className="text-white font-bold text-sm">{ksStatistic}</span>
         </div>
-        <div className="p-3 bg-stone-950 rounded-lg border border-stone-800">
-          <span className="text-stone-500 text-[10px] block uppercase">p-Value ($\alpha = 0.05$)</span>
+        <div className="p-3 bg-[#111111] rounded-lg border border-[#111111]">
+          <span className="text-[#6B6B6B] text-[10px] block uppercase">p-Value ($\alpha = 0.05$)</span>
           <span className={`text-sm font-bold ${isDriftDetected ? "text-rose-400 font-bold" : "text-emerald-400"}`}>
             {pValue}
           </span>
         </div>
-        <div className="p-3 bg-stone-950 rounded-lg border border-stone-800">
-          <span className="text-stone-500 text-[10px] block uppercase">Population Stability (PSI)</span>
-          <span className={`text-sm font-bold ${isRetrainingRecommended ? "text-amber-400" : "text-sky-400"}`}>
+        <div className="p-3 bg-[#111111] rounded-lg border border-[#111111]">
+          <span className="text-[#6B6B6B] text-[10px] block uppercase">Population Stability (PSI)</span>
+          <span className={`text-sm font-bold ${isRetrainingRecommended ? "text-amber-400" : "text-neutral-300"}`}>
             {psiScore} {isRetrainingRecommended && "(Retrain!)"}
           </span>
         </div>
@@ -452,19 +452,19 @@ export function MlflowExperimentRunComparator() {
   const activeRun = runs.find((r) => r.id === selectedRunId);
 
   return (
-    <div className="bg-stone-900 border border-stone-800 rounded-xl p-5 text-stone-200">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-800 gap-3">
+    <div className="bg-[#111111] border border-[#111111] rounded-xl p-5 text-neutral-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#111111] gap-3">
         <div>
           <h3 className="text-lg font-semibold text-white flex items-center gap-2">
-            <Layers className="w-5 h-5 text-sky-400" />
+            <Layers className="w-5 h-5 text-neutral-300" />
             MLflow Experiment Tracking &amp; Model Registry
           </h3>
-          <p className="text-xs text-stone-400 mt-1">
+          <p className="text-xs text-neutral-400 mt-1">
             Compare training hyperparameters, evaluate validation loss vs F1 score, and promote top runs to the @champion alias.
           </p>
         </div>
         <div className="text-xs font-mono">
-          <span className="text-stone-400">Production Model: </span>
+          <span className="text-neutral-400">Production Model: </span>
           <span className="text-emerald-400 font-bold bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800">
             @champion -&gt; {championRunId}
           </span>
@@ -482,8 +482,8 @@ export function MlflowExperimentRunComparator() {
               onClick={() => setSelectedRunId(r.id)}
               className={`p-3 rounded-xl border text-left transition-all ${
                 isSelected
-                  ? "bg-sky-950/40 border-sky-600 text-sky-100"
-                  : "bg-stone-950 border-stone-800 text-stone-400 hover:border-stone-700"
+                  ? "bg-[#111111]/40 border-[#3F3F46] text-neutral-100"
+                  : "bg-[#111111] border-[#111111] text-neutral-400 hover:border-[#3F3F46]"
               }`}
             >
               <div className="flex justify-between items-center text-[10px] mb-1">
@@ -491,7 +491,7 @@ export function MlflowExperimentRunComparator() {
                 {isChampion && <span className="text-emerald-400 font-bold">@CHAMPION</span>}
               </div>
               <div className="font-bold text-white text-[11px] truncate">{r.name}</div>
-              <div className="mt-2 text-[10px] text-stone-500">
+              <div className="mt-2 text-[10px] text-[#6B6B6B]">
                 F1: <span className="text-emerald-400 font-bold">{r.f1Score}</span> · Loss: {r.evalLoss}
               </div>
             </button>
@@ -500,10 +500,10 @@ export function MlflowExperimentRunComparator() {
       </div>
 
       {/* Selected Run Inspection Panel */}
-      <div className="p-4 bg-stone-950 rounded-xl border border-stone-800 font-mono text-xs">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 mb-3 border-b border-stone-800 gap-2">
+      <div className="p-4 bg-[#111111] rounded-xl border border-[#111111] font-mono text-xs">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 mb-3 border-b border-[#111111] gap-2">
           <div>
-            <span className="text-[10px] text-stone-500 uppercase block">Selected Run Lineage</span>
+            <span className="text-[10px] text-[#6B6B6B] uppercase block">Selected Run Lineage</span>
             <span className="text-white font-bold text-sm">{activeRun.name}</span>
           </div>
           <button
@@ -516,20 +516,20 @@ export function MlflowExperimentRunComparator() {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-          <div className="p-2.5 bg-stone-900 rounded border border-stone-800">
-            <span className="text-[10px] text-stone-500 block">Learning Rate</span>
+          <div className="p-2.5 bg-[#111111] rounded border border-[#111111]">
+            <span className="text-[10px] text-[#6B6B6B] block">Learning Rate</span>
             <span className="text-white font-bold">{activeRun.lr}</span>
           </div>
-          <div className="p-2.5 bg-stone-900 rounded border border-stone-800">
-            <span className="text-[10px] text-stone-500 block">LoRA Rank ($r$)</span>
+          <div className="p-2.5 bg-[#111111] rounded border border-[#111111]">
+            <span className="text-[10px] text-[#6B6B6B] block">LoRA Rank ($r$)</span>
             <span className="text-white font-bold">{activeRun.rank}</span>
           </div>
-          <div className="p-2.5 bg-stone-900 rounded border border-stone-800">
-            <span className="text-[10px] text-stone-500 block">Validation F1 Score</span>
+          <div className="p-2.5 bg-[#111111] rounded border border-[#111111]">
+            <span className="text-[10px] text-[#6B6B6B] block">Validation F1 Score</span>
             <span className="text-emerald-400 font-bold">{activeRun.f1Score}</span>
           </div>
-          <div className="p-2.5 bg-stone-900 rounded border border-stone-800">
-            <span className="text-[10px] text-stone-500 block">GPU VRAM Used</span>
+          <div className="p-2.5 bg-[#111111] rounded border border-[#111111]">
+            <span className="text-[10px] text-[#6B6B6B] block">GPU VRAM Used</span>
             <span className="text-amber-400 font-bold">{activeRun.vramGb} GB</span>
           </div>
         </div>
@@ -561,29 +561,29 @@ export function DvcDagPipelineVisualizer() {
   };
 
   return (
-    <div className="bg-stone-900 border border-stone-800 rounded-xl p-5 text-stone-200">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-800 gap-3">
+    <div className="bg-[#111111] border border-[#111111] rounded-xl p-5 text-neutral-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#111111] gap-3">
         <div>
           <h3 className="text-lg font-semibold text-white flex items-center gap-2">
             <GitBranch className="w-5 h-5 text-amber-400" />
             DVC Directed Acyclic Graph (DAG) &amp; 'dvc repro' Visualizer
           </h3>
-          <p className="text-xs text-stone-400 mt-1">
+          <p className="text-xs text-neutral-400 mt-1">
             Modify a dependency and observe which downstream pipeline stages execute vs load from cache.
           </p>
         </div>
         <div className="text-xs font-mono">
-          <code className="text-amber-400 bg-stone-950 px-2 py-1 rounded border border-stone-800">$ dvc repro</code>
+          <code className="text-amber-400 bg-[#111111] px-2 py-1 rounded border border-[#111111]">$ dvc repro</code>
         </div>
       </div>
 
       {/* Dependency Modifier Selector */}
-      <div className="p-3 bg-stone-950 rounded-lg border border-stone-800 my-4 text-xs font-mono">
-        <label className="text-stone-400 block mb-1">Simulate Code / Data Modification:</label>
+      <div className="p-3 bg-[#111111] rounded-lg border border-[#111111] my-4 text-xs font-mono">
+        <label className="text-neutral-400 block mb-1">Simulate Code / Data Modification:</label>
         <select
           value={modifiedFile}
           onChange={(e) => setModifiedFile(e.target.value)}
-          className="w-full bg-stone-900 border border-stone-700 rounded px-2.5 py-1.5 text-white font-mono"
+          className="w-full bg-[#111111] border border-[#3F3F46] rounded px-2.5 py-1.5 text-white font-mono"
         >
           <option value="raw_dataset.json">data/raw_dataset.json (New training questions added)</option>
           <option value="clean.py">src/clean.py (Modified text preprocessing tokenizer logic)</option>
@@ -606,10 +606,10 @@ export function DvcDagPipelineVisualizer() {
               }`}
             >
               <div>
-                <span className="text-[10px] text-stone-400 block mb-1">Stage</span>
+                <span className="text-[10px] text-neutral-400 block mb-1">Stage</span>
                 <span className="font-bold text-white text-[11px] block">{stage.name}</span>
               </div>
-              <div className="mt-3 pt-2 border-t border-stone-800">
+              <div className="mt-3 pt-2 border-t border-[#111111]">
                 {executes ? (
                   <span className="text-amber-400 font-bold flex items-center gap-1 text-[10px]">
                     <Zap size={12} /> RECOMPUTES (deps changed)
@@ -636,22 +636,22 @@ export function DockerImageMultiStageLayerInspector() {
   const [isMultiStage, setIsMultiStage] = useState(true);
 
   return (
-    <div className="bg-stone-900 border border-stone-800 rounded-xl p-5 text-stone-200">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-800 gap-3">
+    <div className="bg-[#111111] border border-[#111111] rounded-xl p-5 text-neutral-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#111111] gap-3">
         <div>
           <h3 className="text-lg font-semibold text-white flex items-center gap-2">
-            <HardDrive className="w-5 h-5 text-purple-400" />
+            <HardDrive className="w-5 h-5 text-[#FF8A57]" />
             Docker Image Layer Inspector: Monolithic vs Multi-Stage
           </h3>
-          <p className="text-xs text-stone-400 mt-1">
+          <p className="text-xs text-neutral-400 mt-1">
             Compare final container image footprints and understand how layer separation accelerates build caching.
           </p>
         </div>
-        <div className="flex bg-stone-950 p-1 rounded-lg border border-stone-800 text-xs">
+        <div className="flex bg-[#111111] p-1 rounded-lg border border-[#111111] text-xs">
           <button
             onClick={() => setIsMultiStage(false)}
             className={`px-3 py-1 rounded font-bold transition-all ${
-              !isMultiStage ? "bg-rose-700 text-white" : "text-stone-400 hover:text-white"
+              !isMultiStage ? "bg-rose-700 text-white" : "text-neutral-400 hover:text-white"
             }`}
           >
             Naive Monolithic (1.9 GB)
@@ -659,7 +659,7 @@ export function DockerImageMultiStageLayerInspector() {
           <button
             onClick={() => setIsMultiStage(true)}
             className={`px-3 py-1 rounded font-bold transition-all ${
-              isMultiStage ? "bg-emerald-600 text-white" : "text-stone-400 hover:text-white"
+              isMultiStage ? "bg-emerald-600 text-white" : "text-neutral-400 hover:text-white"
             }`}
           >
             Multi-Stage Slim (215 MB)
@@ -671,17 +671,17 @@ export function DockerImageMultiStageLayerInspector() {
       <div className="space-y-2 my-4 font-mono text-xs">
         {isMultiStage ? (
           <>
-            <div className="p-2.5 rounded-lg bg-stone-950 border border-stone-800 flex justify-between items-center">
-              <span className="text-stone-300">FROM python:3.12-slim (Base OS &amp; CPython runtime)</span>
-              <span className="text-stone-500">128 MB</span>
+            <div className="p-2.5 rounded-lg bg-[#111111] border border-[#111111] flex justify-between items-center">
+              <span className="text-neutral-300">FROM python:3.12-slim (Base OS &amp; CPython runtime)</span>
+              <span className="text-[#6B6B6B]">128 MB</span>
             </div>
-            <div className="p-2.5 rounded-lg bg-stone-950 border border-stone-800 flex justify-between items-center">
+            <div className="p-2.5 rounded-lg bg-[#111111] border border-[#111111] flex justify-between items-center">
               <span className="text-emerald-400">COPY --from=builder /install /usr/local (Only compiled wheels)</span>
               <span className="text-emerald-400 font-bold">82 MB</span>
             </div>
-            <div className="p-2.5 rounded-lg bg-stone-950 border border-stone-800 flex justify-between items-center">
-              <span className="text-sky-300">COPY app/ ./app/ (Python source code)</span>
-              <span className="text-stone-500">5 MB</span>
+            <div className="p-2.5 rounded-lg bg-[#111111] border border-[#111111] flex justify-between items-center">
+              <span className="text-neutral-300">COPY app/ ./app/ (Python source code)</span>
+              <span className="text-[#6B6B6B]">5 MB</span>
             </div>
             <div className="p-2.5 rounded-lg bg-emerald-950/40 border border-emerald-700 flex justify-between items-center font-bold text-emerald-200">
               <span>Total Production Image Size</span>
@@ -690,21 +690,21 @@ export function DockerImageMultiStageLayerInspector() {
           </>
         ) : (
           <>
-            <div className="p-2.5 rounded-lg bg-stone-950 border border-stone-800 flex justify-between items-center">
-              <span className="text-stone-300">FROM python:3.12 (Full base with build essentials)</span>
-              <span className="text-stone-500">890 MB</span>
+            <div className="p-2.5 rounded-lg bg-[#111111] border border-[#111111] flex justify-between items-center">
+              <span className="text-neutral-300">FROM python:3.12 (Full base with build essentials)</span>
+              <span className="text-[#6B6B6B]">890 MB</span>
             </div>
-            <div className="p-2.5 rounded-lg bg-stone-950 border border-stone-800 flex justify-between items-center">
+            <div className="p-2.5 rounded-lg bg-[#111111] border border-[#111111] flex justify-between items-center">
               <span className="text-rose-400">RUN apt-get install gcc g++ git (Compilers &amp; build tools)</span>
               <span className="text-rose-400 font-bold">480 MB (Security Risk!)</span>
             </div>
-            <div className="p-2.5 rounded-lg bg-stone-950 border border-stone-800 flex justify-between items-center">
+            <div className="p-2.5 rounded-lg bg-[#111111] border border-[#111111] flex justify-between items-center">
               <span className="text-rose-400">RUN pip install -r requirements.txt (Wheels + Pip cache)</span>
               <span className="text-rose-400 font-bold">520 MB</span>
             </div>
-            <div className="p-2.5 rounded-lg bg-stone-950 border border-stone-800 flex justify-between items-center">
-              <span className="text-stone-300">COPY . . (Unfiltered source + test files)</span>
-              <span className="text-stone-500">35 MB</span>
+            <div className="p-2.5 rounded-lg bg-[#111111] border border-[#111111] flex justify-between items-center">
+              <span className="text-neutral-300">COPY . . (Unfiltered source + test files)</span>
+              <span className="text-[#6B6B6B]">35 MB</span>
             </div>
             <div className="p-2.5 rounded-lg bg-rose-950/40 border border-rose-700 flex justify-between items-center font-bold text-rose-200">
               <span>Total Monolithic Image Size</span>

@@ -561,7 +561,7 @@ Execution Time: 0.068 ms`,
   }, [interviewFilter]);
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-stone-900 flex flex-col font-sans selection:bg-orange-500/20 selection:text-orange-900">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-orange-500/20 selection:text-orange-900">
       {/* Top Universal Module Navigation Bar */}
       <ModuleNav
         currentModuleId="sql"
@@ -574,17 +574,17 @@ Execution Time: 0.068 ms`,
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow">
         {/* Header Breadcrumb & Mode Switcher */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-          <div className="flex items-center gap-2 text-xs sm:text-sm text-stone-500 font-medium">
+          <div className="flex items-center gap-2 text-xs sm:text-sm text-[#6B6B6B] font-medium">
             <span
               onClick={() => navigate("/learning")}
-              className="cursor-pointer hover:text-stone-900 transition-colors"
+              className="cursor-pointer hover:text-[#111111] transition-colors"
             >
               Curriculum
             </span>
             <span>/</span>
             <span
               onClick={() => navigate("/courses/data-engineering")}
-              className="cursor-pointer hover:text-stone-900 transition-colors"
+              className="cursor-pointer hover:text-[#111111] transition-colors"
             >
               Data Engineering
             </span>
@@ -593,13 +593,13 @@ Execution Time: 0.068 ms`,
           </div>
 
           {/* Mode Pill Switcher */}
-          <div className="flex items-center bg-stone-200/70 p-1 rounded-2xl self-start md:self-auto border border-stone-300/60 shadow-inner">
+          <div className="flex items-center bg-[#E5E5E5]/70 p-1 rounded-2xl self-start md:self-auto border border-[#D4D4D8]/60 shadow-inner">
             <button
               onClick={() => setActiveTab("curriculum")}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
                 activeTab === "curriculum"
-                  ? "bg-white text-stone-900 shadow-sm"
-                  : "text-stone-600 hover:text-stone-900"
+                  ? "bg-white text-[#111111] shadow-sm"
+                  : "text-[#555555] hover:text-[#111111]"
               }`}
             >
               Specification & Blueprints
@@ -609,7 +609,7 @@ Execution Time: 0.068 ms`,
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 ${
                 activeTab === "workbench"
                   ? "bg-white text-orange-600 shadow-sm"
-                  : "text-stone-600 hover:text-stone-900"
+                  : "text-[#555555] hover:text-[#111111]"
               }`}
             >
               <Database className="w-3.5 h-3.5" />
@@ -619,14 +619,14 @@ Execution Time: 0.068 ms`,
         </div>
 
         {/* HERO BANNER */}
-        <div className="bg-white rounded-3xl p-6 sm:p-10 border border-stone-200/90 shadow-sm mb-8 relative overflow-hidden">
+        <div className="bg-white rounded-xl p-6 sm:p-10 border border-[#E5E5E5]/90 shadow-sm mb-8 relative overflow-hidden">
           <div className="absolute -right-12 -top-12 w-64 h-64 bg-orange-500/5 rounded-full blur-3xl pointer-events-none" />
           
           <div className="flex flex-wrap items-center gap-2 mb-3">
             <span className="px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-orange-100 text-orange-800 border border-orange-200">
               DATA ENGINEERING MASTER COURSE · MODULE 3
             </span>
-            <span className="px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-stone-100 text-stone-700 border border-stone-200">
+            <span className="px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
               DATABASE ENGINEERING · INTERMEDIATE TO ADVANCED
             </span>
             <span className="px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
@@ -634,30 +634,30 @@ Execution Time: 0.068 ms`,
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-stone-900 mb-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#111111] mb-4">
             Module 3 — Advanced SQL and Relational Database Systems
           </h1>
 
-          <p className="text-stone-600 text-base sm:text-lg max-w-4xl leading-relaxed mb-6">
+          <p className="text-[#555555] text-base sm:text-lg max-w-4xl leading-relaxed mb-6">
             Master the database engine powering mission-critical data platforms. From relational data models, normal forms (1NF–3NF), DDL/DML, and multi-table joins to recursive CTEs, window functions, ACID transactions, MVCC snapshots, B-tree/GIN/BRIN indexing, EXPLAIN ANALYZE execution plans, and production query optimization on PostgreSQL.
           </p>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-stone-100 text-xs sm:text-sm">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-[#E5E5E5] text-xs sm:text-sm">
             <div>
-              <span className="text-stone-600 block">Primary Database</span>
-              <span className="font-bold text-stone-900">PostgreSQL 16+</span>
+              <span className="text-[#555555] block">Primary Database</span>
+              <span className="font-bold text-[#111111]">PostgreSQL 16+</span>
             </div>
             <div>
-              <span className="text-stone-600 block">Query Capabilities</span>
-              <span className="font-bold text-stone-900">CTEs, Windowing, Recursion</span>
+              <span className="text-[#555555] block">Query Capabilities</span>
+              <span className="font-bold text-[#111111]">CTEs, Windowing, Recursion</span>
             </div>
             <div>
-              <span className="text-stone-600 block">Storage & Engine</span>
-              <span className="font-bold text-stone-900">ACID, MVCC, WAL, Locks</span>
+              <span className="text-[#555555] block">Storage & Engine</span>
+              <span className="font-bold text-[#111111]">ACID, MVCC, WAL, Locks</span>
             </div>
             <div>
-              <span className="text-stone-600 block">Optimization Tools</span>
-              <span className="font-bold text-stone-900">EXPLAIN ANALYZE, B-tree/GIN</span>
+              <span className="text-[#555555] block">Optimization Tools</span>
+              <span className="font-bold text-[#111111]">EXPLAIN ANALYZE, B-tree/GIN</span>
             </div>
           </div>
         </div>
@@ -681,7 +681,7 @@ Execution Time: 0.068 ms`,
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                   activeWorkbench === "sql_studio"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white text-stone-600 border border-stone-200 hover:text-stone-900"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
                 }`}
               >
                 <Table className="w-3.5 h-3.5" /> 1. SQL Query Studio
@@ -692,7 +692,7 @@ Execution Time: 0.068 ms`,
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                   activeWorkbench === "explain_plan"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white text-stone-600 border border-stone-200 hover:text-stone-900"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
                 }`}
               >
                 <Activity className="w-3.5 h-3.5" /> 2. EXPLAIN Plan Analyzer
@@ -703,7 +703,7 @@ Execution Time: 0.068 ms`,
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                   activeWorkbench === "recursive_tree"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white text-stone-600 border border-stone-200 hover:text-stone-900"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
                 }`}
               >
                 <Network className="w-3.5 h-3.5" /> 3. Recursive Tree Explorer
@@ -714,7 +714,7 @@ Execution Time: 0.068 ms`,
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                   activeWorkbench === "quiz"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white text-stone-600 border border-stone-200 hover:text-stone-900"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
                 }`}
               >
                 <HelpCircle className="w-3.5 h-3.5" /> 4. Knowledge Quiz (15 Qs)
@@ -725,7 +725,7 @@ Execution Time: 0.068 ms`,
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                   activeWorkbench === "labs"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white text-stone-600 border border-stone-200 hover:text-stone-900"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
                 }`}
               >
                 <CheckSquare className="w-3.5 h-3.5" /> 5. Labs & Capstone Tracker
@@ -736,7 +736,7 @@ Execution Time: 0.068 ms`,
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                   activeWorkbench === "interview"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white text-stone-600 border border-stone-200 hover:text-stone-900"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
                 }`}
               >
                 <ShieldCheck className="w-3.5 h-3.5" /> 6. Interview Vault (25+)
@@ -745,19 +745,19 @@ Execution Time: 0.068 ms`,
 
             {/* WORKBENCH 1: INTERACTIVE SQL QUERY STUDIO */}
             {activeWorkbench === "sql_studio" && (
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-100">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                   <div>
-                    <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+                    <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                       <Table className="w-5 h-5 text-orange-600" />
                       PostgreSQL Interactive Query Studio
                     </h3>
-                    <p className="text-xs text-stone-600 mt-1">
+                    <p className="text-xs text-[#555555] mt-1">
                       Execute analytical SQL queries against the preloaded ShopSmart database schema with instant tabular results.
                     </p>
                   </div>
-                  <div className="text-xs font-mono text-stone-600">
-                    Database: <strong className="text-stone-800">ecommerce_db</strong>
+                  <div className="text-xs font-mono text-[#555555]">
+                    Database: <strong className="text-[#111111]">ecommerce_db</strong>
                   </div>
                 </div>
 
@@ -770,7 +770,7 @@ Execution Time: 0.068 ms`,
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
                         selectedQueryId === q.id
                           ? "bg-orange-600 text-white shadow-sm"
-                          : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                          : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
                       {q.name}
@@ -780,7 +780,7 @@ Execution Time: 0.068 ms`,
 
                 {/* SQL Code Display */}
                 <div>
-                  <div className="flex items-center justify-between bg-stone-800 px-4 py-2 rounded-t-2xl text-xs text-stone-300 font-mono">
+                  <div className="flex items-center justify-between bg-[#262626] px-4 py-2 rounded-t-2xl text-xs text-neutral-300 font-mono">
                     <span>SQL Query</span>
                     <button
                       onClick={() => handleCopy(currentQuery.sql, currentQuery.id)}
@@ -790,45 +790,45 @@ Execution Time: 0.068 ms`,
                       {copiedId === currentQuery.id ? "Copied" : "Copy SQL"}
                     </button>
                   </div>
-                  <pre className="bg-stone-900 text-stone-100 p-4 rounded-b-2xl font-mono text-xs overflow-x-auto [scrollbar-width:thin]">
+                  <pre className="bg-[#111111] text-neutral-100 p-4 rounded-b-2xl font-mono text-xs overflow-x-auto [scrollbar-width:thin]">
                     {currentQuery.sql}
                   </pre>
                 </div>
 
                 {/* Execution Stats Bar */}
-                <div className="flex flex-wrap items-center gap-6 p-4 bg-stone-50 rounded-2xl border border-stone-200 text-xs">
+                <div className="flex flex-wrap items-center gap-6 p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] text-xs">
                   <div>
-                    <span className="text-stone-600 block">Rows Returned</span>
-                    <span className="font-bold text-stone-900">{currentQuery.stats.rows}</span>
+                    <span className="text-[#555555] block">Rows Returned</span>
+                    <span className="font-bold text-[#111111]">{currentQuery.stats.rows}</span>
                   </div>
                   <div>
-                    <span className="text-stone-600 block">Execution Time</span>
+                    <span className="text-[#555555] block">Execution Time</span>
                     <span className="font-bold text-emerald-600">{currentQuery.stats.executionTime}</span>
                   </div>
                   <div>
-                    <span className="text-stone-600 block">Shared Buffers</span>
+                    <span className="text-[#555555] block">Shared Buffers</span>
                     <span className="font-bold text-orange-600">{currentQuery.stats.bufferHits} hits (100% cache hit)</span>
                   </div>
                 </div>
 
                 {/* Result Table */}
                 <div>
-                  <h4 className="text-xs font-bold uppercase text-stone-700 tracking-wider mb-2">Query Output</h4>
+                  <h4 className="text-xs font-bold uppercase text-[#555555] tracking-wider mb-2">Query Output</h4>
                   {currentQuery.results.length > 0 ? (
-                    <div className="overflow-x-auto [scrollbar-width:thin] border border-stone-200 rounded-2xl">
+                    <div className="overflow-x-auto [scrollbar-width:thin] border border-[#E5E5E5] rounded-2xl">
                       <table className="w-full text-xs text-left border-collapse">
-                        <thead className="bg-stone-100 text-stone-800 font-bold border-b border-stone-200">
+                        <thead className="bg-[#F4F4F5] text-[#111111] font-bold border-b border-[#E5E5E5]">
                           <tr>
                             {Object.keys(currentQuery.results[0]).map((col, idx) => (
                               <th key={idx} className="p-3 font-mono">{col}</th>
                             ))}
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-stone-100">
+                        <tbody className="divide-y divide-[#E5E5E5]">
                           {currentQuery.results.map((row, rIdx) => (
-                            <tr key={rIdx} className="hover:bg-stone-50">
+                            <tr key={rIdx} className="hover:bg-[#FAFAFA]">
                               {Object.values(row).map((val, cIdx) => (
-                                <td key={cIdx} className="p-3 font-mono text-stone-700">{String(val)}</td>
+                                <td key={cIdx} className="p-3 font-mono text-[#555555]">{String(val)}</td>
                               ))}
                             </tr>
                           ))}
@@ -836,7 +836,7 @@ Execution Time: 0.068 ms`,
                       </table>
                     </div>
                   ) : (
-                    <div className="p-8 text-center text-xs text-stone-600 bg-stone-50 rounded-2xl border border-stone-200 italic">
+                    <div className="p-8 text-center text-xs text-[#555555] bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] italic">
                       Zero matching rows returned (All registered customers have placed orders).
                     </div>
                   )}
@@ -846,13 +846,13 @@ Execution Time: 0.068 ms`,
 
             {/* WORKBENCH 2: EXPLAIN PLAN ANALYZER */}
             {activeWorkbench === "explain_plan" && (
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-6">
-                <div className="pb-4 border-b border-stone-100">
-                  <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="pb-4 border-b border-[#E5E5E5]">
+                  <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                     <Activity className="w-5 h-5 text-orange-600" />
                     Interactive EXPLAIN (ANALYZE, BUFFERS) Plan Inspector
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Study how the PostgreSQL cost-based query optimizer selects between Index Scans, Sequential Scans, and Hash Joins.
                   </p>
                 </div>
@@ -861,7 +861,7 @@ Execution Time: 0.068 ms`,
                   <button
                     onClick={() => setSelectedPlanType("index_scan")}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
-                      selectedPlanType === "index_scan" ? "bg-orange-600 text-white" : "bg-stone-100 text-stone-700"
+                      selectedPlanType === "index_scan" ? "bg-orange-600 text-white" : "bg-[#F4F4F5] text-[#555555]"
                     }`}
                   >
                     Index Scan (B-Tree Seek)
@@ -869,7 +869,7 @@ Execution Time: 0.068 ms`,
                   <button
                     onClick={() => setSelectedPlanType("seq_scan")}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
-                      selectedPlanType === "seq_scan" ? "bg-orange-600 text-white" : "bg-stone-100 text-stone-700"
+                      selectedPlanType === "seq_scan" ? "bg-orange-600 text-white" : "bg-[#F4F4F5] text-[#555555]"
                     }`}
                   >
                     Sequential Scan (Table Scan)
@@ -877,7 +877,7 @@ Execution Time: 0.068 ms`,
                   <button
                     onClick={() => setSelectedPlanType("hash_join")}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
-                      selectedPlanType === "hash_join" ? "bg-orange-600 text-white" : "bg-stone-100 text-stone-700"
+                      selectedPlanType === "hash_join" ? "bg-orange-600 text-white" : "bg-[#F4F4F5] text-[#555555]"
                     }`}
                   >
                     Hash Join (work_mem)
@@ -885,22 +885,22 @@ Execution Time: 0.068 ms`,
                 </div>
 
                 <div>
-                  <span className="text-xs font-bold text-stone-700 block mb-1">Target Query:</span>
-                  <div className="p-3 bg-stone-900 text-stone-200 rounded-xl font-mono text-xs">
+                  <span className="text-xs font-bold text-[#555555] block mb-1">Target Query:</span>
+                  <div className="p-3 bg-[#111111] text-neutral-200 rounded-xl font-mono text-xs">
                     {explainPlans[selectedPlanType].sql}
                   </div>
                 </div>
 
                 <div>
-                  <span className="text-xs font-bold text-stone-700 block mb-1">PostgreSQL Execution Plan Output:</span>
-                  <pre className="p-4 bg-stone-950 text-emerald-400 rounded-2xl font-mono text-xs overflow-x-auto [scrollbar-width:thin] leading-relaxed">
+                  <span className="text-xs font-bold text-[#555555] block mb-1">PostgreSQL Execution Plan Output:</span>
+                  <pre className="p-4 bg-[#111111] text-emerald-400 rounded-2xl font-mono text-xs overflow-x-auto [scrollbar-width:thin] leading-relaxed">
                     {explainPlans[selectedPlanType].rawPlan}
                   </pre>
                 </div>
 
-                <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200">
-                  <h4 className="text-xs font-bold text-stone-800 mb-2">Optimizer Decision Analysis:</h4>
-                  <ul className="text-xs text-stone-700 space-y-1.5 list-disc pl-4">
+                <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                  <h4 className="text-xs font-bold text-[#111111] mb-2">Optimizer Decision Analysis:</h4>
+                  <ul className="text-xs text-[#555555] space-y-1.5 list-disc pl-4">
                     {explainPlans[selectedPlanType].analysis.map((pt, i) => (
                       <li key={i}>{pt}</li>
                     ))}
@@ -911,20 +911,20 @@ Execution Time: 0.068 ms`,
 
             {/* WORKBENCH 3: RECURSIVE CTE EXPLORER */}
             {activeWorkbench === "recursive_tree" && (
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-6">
-                <div className="pb-4 border-b border-stone-100">
-                  <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="pb-4 border-b border-[#E5E5E5]">
+                  <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                     <Network className="w-5 h-5 text-orange-600" />
                     Interactive Recursive CTE Hierarchy Tree
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Visualize how the Recursive CTE evaluates anchor members and traverses employee-manager relationships.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <h4 className="text-xs font-bold uppercase text-stone-700 tracking-wider mb-2">Organization Tree Nodes</h4>
+                    <h4 className="text-xs font-bold uppercase text-[#555555] tracking-wider mb-2">Organization Tree Nodes</h4>
                     {employeeHierarchy.map(emp => (
                       <div
                         key={emp.id}
@@ -932,42 +932,42 @@ Execution Time: 0.068 ms`,
                         className={`p-3 rounded-2xl border cursor-pointer transition-all flex items-center justify-between ${
                           expandedEmployeeId === emp.id
                             ? "bg-orange-50 border-orange-300 ring-2 ring-orange-500/20"
-                            : "bg-stone-50 border-stone-200 hover:bg-stone-100"
+                            : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                         style={{ marginLeft: `${(emp.level - 1) * 16}px` }}
                       >
                         <div>
-                          <span className="font-bold text-xs text-stone-900">{emp.name}</span>
-                          <span className="text-[11px] text-stone-600 block">{emp.title}</span>
+                          <span className="font-bold text-xs text-[#111111]">{emp.name}</span>
+                          <span className="text-[11px] text-[#555555] block">{emp.title}</span>
                         </div>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-white border border-stone-300 text-stone-700">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-white border border-[#D4D4D8] text-[#555555]">
                           Level {emp.level}
                         </span>
                       </div>
                     ))}
                   </div>
 
-                  <div className="p-5 bg-stone-50 rounded-2xl border border-stone-200 text-xs">
-                    <h4 className="font-bold text-stone-900 mb-3">Selected Node Trace</h4>
+                  <div className="p-5 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] text-xs">
+                    <h4 className="font-bold text-[#111111] mb-3">Selected Node Trace</h4>
                     {(() => {
                       const sel = employeeHierarchy.find(e => e.id === expandedEmployeeId) || employeeHierarchy[0];
                       return (
                         <div className="space-y-3 font-mono">
                           <div>
-                            <span className="text-stone-600 block">Full Hierarchy Path:</span>
+                            <span className="text-[#555555] block">Full Hierarchy Path:</span>
                             <span className="font-bold text-orange-600 text-sm">{sel.path}</span>
                           </div>
                           <div>
-                            <span className="text-stone-600 block">Hierarchy Depth:</span>
-                            <span className="font-bold text-stone-900">Level {sel.level}</span>
+                            <span className="text-[#555555] block">Hierarchy Depth:</span>
+                            <span className="font-bold text-[#111111]">Level {sel.level}</span>
                           </div>
                           <div>
-                            <span className="text-stone-600 block">Reports To:</span>
-                            <span className="font-bold text-stone-900">
+                            <span className="text-[#555555] block">Reports To:</span>
+                            <span className="font-bold text-[#111111]">
                               {sel.managerId ? employeeHierarchy.find(e => e.id === sel.managerId)?.name : "None (Root Anchor Member)"}
                             </span>
                           </div>
-                          <div className="pt-3 border-t border-stone-200 text-stone-600 font-sans text-xs">
+                          <div className="pt-3 border-t border-[#E5E5E5] text-[#555555] font-sans text-xs">
                             The recursive CTE reached this record in iteration #{sel.level}.
                           </div>
                         </div>
@@ -980,19 +980,19 @@ Execution Time: 0.068 ms`,
 
             {/* WORKBENCH 4: ASSESSMENT QUIZ (15 Qs) */}
             {activeWorkbench === "quiz" && (
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-100">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                   <div>
-                    <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+                    <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                       <HelpCircle className="w-5 h-5 text-orange-600" />
                       Module 3 Knowledge Assessment (15 Questions)
                     </h3>
-                    <p className="text-xs text-stone-600 mt-1">
+                    <p className="text-xs text-[#555555] mt-1">
                       Validate your mastery of relational databases, query execution, indexing, window functions, and ACID isolation.
                     </p>
                   </div>
                   <div className="flex items-center gap-2 self-start sm:self-auto">
-                    <span className="text-xs font-bold text-stone-600">
+                    <span className="text-xs font-bold text-[#555555]">
                       {Object.keys(userAnswers).length} / {quizQuestions.length} Answered
                     </span>
                     {showResults && (
@@ -1015,18 +1015,18 @@ Execution Time: 0.068 ms`,
                             ? isCorrect
                               ? "bg-emerald-50/50 border-emerald-200"
                               : "bg-rose-50/50 border-rose-200"
-                            : "bg-stone-50 border-stone-200"
+                            : "bg-[#FAFAFA] border-[#E5E5E5]"
                         }`}
                       >
-                        <h4 className="font-bold text-stone-900 text-sm mb-3">
+                        <h4 className="font-bold text-[#111111] text-sm mb-3">
                           {q.id}. {q.question}
                         </h4>
                         
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                           {q.options.map((opt, optIdx) => {
-                            let btnStyle = "bg-white border-stone-200 text-stone-700 hover:bg-stone-100";
+                            let btnStyle = "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]";
                             if (selected === optIdx) {
-                              btnStyle = "bg-stone-900 text-white font-bold border-stone-900";
+                              btnStyle = "bg-[#111111] text-white font-bold border-[#111111]";
                             }
                             if (showResults) {
                               if (optIdx === q.correctIndex) {
@@ -1049,7 +1049,7 @@ Execution Time: 0.068 ms`,
                         </div>
 
                         {showResults && (
-                          <div className="mt-3 pt-3 border-t border-stone-200/60 text-xs text-stone-600">
+                          <div className="mt-3 pt-3 border-t border-[#E5E5E5]/60 text-xs text-[#555555]">
                             <strong>Explanation:</strong> {q.explanation}
                           </div>
                         )}
@@ -1058,13 +1058,13 @@ Execution Time: 0.068 ms`,
                   })}
                 </div>
 
-                <div className="flex items-center justify-between pt-4 border-t border-stone-100">
+                <div className="flex items-center justify-between pt-4 border-t border-[#E5E5E5]">
                   <button
                     onClick={() => {
                       setUserAnswers({});
                       setShowResults(false);
                     }}
-                    className="px-4 py-2 rounded-xl border border-stone-200 text-xs font-bold text-stone-700 hover:bg-stone-50"
+                    className="px-4 py-2 rounded-xl border border-[#E5E5E5] text-xs font-bold text-[#555555] hover:bg-[#FAFAFA]"
                   >
                     Reset Answers
                   </button>
@@ -1080,13 +1080,13 @@ Execution Time: 0.068 ms`,
 
             {/* WORKBENCH 5: LABS & CAPSTONE TRACKER */}
             {activeWorkbench === "labs" && (
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-6">
-                <div className="pb-4 border-b border-stone-100">
-                  <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="pb-4 border-b border-[#E5E5E5]">
+                  <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                     <CheckSquare className="w-5 h-5 text-orange-600" />
                     Practical Labs & Major Capstone Tracker
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Track your progress through Labs 1–7 and the complete E-Commerce Analytics Capstone Project.
                   </p>
                 </div>
@@ -1111,19 +1111,19 @@ Execution Time: 0.068 ms`,
                       className={`p-4 rounded-2xl border cursor-pointer transition-all flex items-start gap-3 ${
                         completedLabs[lab.id]
                           ? "bg-emerald-50/50 border-emerald-200"
-                          : "bg-stone-50 border-stone-200 hover:bg-stone-100"
+                          : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                       }`}
                     >
                       <button className="mt-0.5">
                         {completedLabs[lab.id] ? (
                           <CheckCircle2 className="w-5 h-5 text-emerald-600" />
                         ) : (
-                          <Square className="w-5 h-5 text-stone-400" />
+                          <Square className="w-5 h-5 text-neutral-400" />
                         )}
                       </button>
                       <div>
-                        <h4 className="font-bold text-xs sm:text-sm text-stone-900">{lab.title}</h4>
-                        <p className="text-xs text-stone-600 mt-1">{lab.desc}</p>
+                        <h4 className="font-bold text-xs sm:text-sm text-[#111111]">{lab.title}</h4>
+                        <p className="text-xs text-[#555555] mt-1">{lab.desc}</p>
                       </div>
                     </div>
                   ))}
@@ -1133,14 +1133,14 @@ Execution Time: 0.068 ms`,
 
             {/* WORKBENCH 6: INTERVIEW QUESTIONS VAULT */}
             {activeWorkbench === "interview" && (
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-100">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                   <div>
-                    <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+                    <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                       <ShieldCheck className="w-5 h-5 text-orange-600" />
                       SQL & Database Engineering Interview Vault
                     </h3>
-                    <p className="text-xs text-stone-600 mt-1">
+                    <p className="text-xs text-[#555555] mt-1">
                       Targeted technical questions covering ACID, MVCC, Indexing, and Query Optimization.
                     </p>
                   </div>
@@ -1152,7 +1152,7 @@ Execution Time: 0.068 ms`,
                         className={`px-2.5 py-1 rounded-lg font-bold capitalize transition-all ${
                           interviewFilter === cat
                             ? "bg-orange-600 text-white"
-                            : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                            : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                         }`}
                       >
                         {cat === "sql_basics" ? "SQL Basics" : cat === "db_programming" ? "DB Programming" : cat}
@@ -1167,24 +1167,24 @@ Execution Time: 0.068 ms`,
                     return (
                       <div
                         key={q.id}
-                        className="rounded-2xl border border-stone-200 overflow-hidden bg-stone-50"
+                        className="rounded-2xl border border-[#E5E5E5] overflow-hidden bg-[#FAFAFA]"
                       >
                         <button
                           onClick={() => setExpandedInterviewQuestion(isExpanded ? null : q.id)}
-                          className="w-full p-4 text-left flex items-center justify-between gap-4 hover:bg-stone-100/70 transition-colors"
+                          className="w-full p-4 text-left flex items-center justify-between gap-4 hover:bg-[#F4F4F5]/70 transition-colors"
                         >
-                          <span className="font-bold text-xs sm:text-sm text-stone-900">
+                          <span className="font-bold text-xs sm:text-sm text-[#111111]">
                             {q.id}. {q.question}
                           </span>
                           {isExpanded ? (
-                            <ChevronUp className="w-4 h-4 text-stone-600 flex-shrink-0" />
+                            <ChevronUp className="w-4 h-4 text-[#555555] flex-shrink-0" />
                           ) : (
-                            <ChevronDown className="w-4 h-4 text-stone-600 flex-shrink-0" />
+                            <ChevronDown className="w-4 h-4 text-[#555555] flex-shrink-0" />
                           )}
                         </button>
 
                         <AccordionPanel isOpen={Boolean(isExpanded)}>
-                          <div className="p-4 pt-0 text-xs sm:text-sm text-stone-700 leading-relaxed border-t border-stone-100 bg-white">
+                          <div className="p-4 pt-0 text-xs sm:text-sm text-[#555555] leading-relaxed border-t border-[#E5E5E5] bg-white">
                             <p className="mt-2">{q.answer}</p>
                           </div>
                         </AccordionPanel>

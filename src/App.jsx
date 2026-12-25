@@ -12,6 +12,7 @@ const TermsOfService = React.lazy(() => import("./Pages/TermsOfService"));
 import { AuthProvider } from "./context/AuthContext";
 const Learning = React.lazy(() => import("./Pages/Learning"));
 const AIInterviewLanding = React.lazy(() => import("./Pages/AIInterviewLanding"));
+const InterviewsDirectory = React.lazy(() => import("./Pages/InterviewsDirectory"));
 const CoreTracksSeoPage = React.lazy(() => import("./Pages/seo/CoreTracksSeoPage"));
 const ProgrammingSeoPage = React.lazy(() => import("./Pages/seo/ProgrammingSeoPage"));
 const FrontendBackendSeoPage = React.lazy(() => import("./Pages/seo/FrontendBackendSeoPage"));
@@ -324,6 +325,8 @@ import AppErrorBoundary from "./Componets/AppErrorBoundary";
 import SeoManager from "./Componets/SeoManager";
 import CookieConsentBanner from "./Componets/CookieConsentBanner";
 import ContentExperienceShell from "./Componets/ContentExperienceShell";
+import GlobalLessonHeader from "./Componets/GlobalLessonHeader";
+const TrackOverview = React.lazy(() => import("./Pages/TrackOverview"));
 import ProtectedRoute from "./Componets/ProtectedRoute";
 import PublicOnlyRoute from "./Componets/PublicOnlyRoute";
 import { FeedbackProvider } from "./context/FeedbackContext";
@@ -377,6 +380,7 @@ function App() {
         <AuthProvider>
         <NavigationProvider>
           <FeedbackProvider>
+          <GlobalLessonHeader />
           <React.Suspense fallback={<ModuleLoadingSkeleton />}>
             <Routes>
             {/* LANDING PAGE */}
@@ -964,9 +968,9 @@ function App() {
             <Route path="/learning/cloud/advanced" element={<CloudAdvanced />} />
 
             {/* DEVOPS & SRE TRACK - MODULE 1: LINUX FOR DEVOPS & SEO ALIAS */}
-            <Route path="/learn/devops" element={<Navigate to="/learning/devops/linux" replace />} />
+            <Route path="/learn/devops" element={<Navigate to="/learning/devops" replace />} />
             <Route path="/learning/devops/linux" element={<DevOpsLinux />} />
-            <Route path="/learning/devops" element={<Navigate to="/learning/devops/linux" replace />} />
+            <Route path="/learning/devops" element={<TrackOverview trackId="devops" />} />
 
             {/* DEVOPS & SRE TRACK - MODULE 2: GIT & ENGINEERING WORKFLOW */}
             <Route path="/learning/devops/git" element={<DevOpsGit />} />
@@ -2423,6 +2427,7 @@ function App() {
 
             {/* SEO / AEO / GEO PUBLIC PAGES */}
             <Route path="/ai-interview" element={<AIInterviewLanding />} />
+            <Route path="/interviews" element={<InterviewsDirectory />} />
             <Route
               path="/ai-interview/database/sql-dmbs"
               element={<Navigate to="/ai-interview/database/sql-dbms" replace />}
@@ -2448,7 +2453,7 @@ function App() {
           </React.Suspense>
           <FeedbackFloatingButton />
           <FeedbackModal />
-          </FeedbackProvider>
+              </FeedbackProvider>
         </NavigationProvider>
   </AuthProvider>
 </SmartBrowserRouter>

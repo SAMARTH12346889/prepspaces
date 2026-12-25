@@ -249,13 +249,13 @@ export default function MachineLearningAdvancedRegression() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col antialiased selection:bg-[#f97316] selection:text-white pb-24">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col antialiased selection:bg-[#FF6B2C] selection:text-white pb-24">
       {/* Top Module Navigation */}
       <ModuleNav track="machine-learning" currentModuleId="advanced-regression" />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
         {/* Module Header Badge & Title */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 mb-4">
             <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider flex items-center gap-1.5">
               <Sparkles size={12} className="text-orange-600" />
@@ -266,21 +266,21 @@ export default function MachineLearningAdvancedRegression() {
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#18181b] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#111111] tracking-tight">
             Module 6 &mdash; Advanced Regression &amp; Regularization
           </h1>
-          <p className="mt-3 text-sm sm:text-base md:text-lg leading-relaxed text-stone-600 max-w-4xl">
+          <p className="mt-3 text-sm sm:text-base md:text-lg leading-relaxed text-[#555555] max-w-4xl">
             Master nonlinear feature engineering and complexity control. Build polynomial regression models, implement Ridge (L2), Lasso (L1), and Elastic Net, investigate multicollinearity with VIF, execute leak-free cross-validation with GridSearchCV, and balance the bias-variance tradeoff.
           </p>
 
           {/* Mode Switcher Tabs */}
-          <div className="mt-8 flex items-center gap-3 border-t border-stone-200 pt-6">
+          <div className="mt-8 flex items-center gap-3 border-t border-[#E5E5E5] pt-6">
             <button
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-stone-900 text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#111111] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <BookOpen size={16} />
@@ -291,8 +291,8 @@ export default function MachineLearningAdvancedRegression() {
               onClick={() => setActiveTab("workbench")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "workbench"
-                  ? "bg-[#f97316] text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <Sparkles size={16} />
@@ -308,13 +308,13 @@ export default function MachineLearningAdvancedRegression() {
         {activeTab === "workbench" && (
           <div className="space-y-8">
             {/* Sub-workbench selector */}
-            <div className="flex flex-wrap gap-2 p-1.5 bg-stone-200/60 rounded-2xl w-fit text-xs font-mono">
+            <div className="flex flex-wrap gap-2 p-1.5 bg-[#E5E5E5]/60 rounded-2xl w-fit text-xs font-mono">
               <button
                 onClick={() => setActiveWorkbenchTab("poly_simulator")}
                 className={`px-4 py-2 rounded-xl transition-all cursor-pointer ${
                   activeWorkbenchTab === "poly_simulator"
-                    ? "bg-white text-stone-900 font-bold shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] font-bold shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 1. Polynomial Flexibility
@@ -323,8 +323,8 @@ export default function MachineLearningAdvancedRegression() {
                 onClick={() => setActiveWorkbenchTab("regularization")}
                 className={`px-4 py-2 rounded-xl transition-all cursor-pointer ${
                   activeWorkbenchTab === "regularization"
-                    ? "bg-white text-stone-900 font-bold shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] font-bold shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 2. Ridge vs Lasso vs Elastic Net
@@ -333,8 +333,8 @@ export default function MachineLearningAdvancedRegression() {
                 onClick={() => setActiveWorkbenchTab("bias_variance")}
                 className={`px-4 py-2 rounded-xl transition-all cursor-pointer ${
                   activeWorkbenchTab === "bias_variance"
-                    ? "bg-white text-stone-900 font-bold shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] font-bold shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 3. Bias-Variance Curve
@@ -343,8 +343,8 @@ export default function MachineLearningAdvancedRegression() {
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`px-4 py-2 rounded-xl transition-all cursor-pointer ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-white text-stone-900 font-bold shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] font-bold shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 4. Knowledge Assessment
@@ -353,12 +353,12 @@ export default function MachineLearningAdvancedRegression() {
 
             {/* BENCH 1: POLYNOMIAL SIMULATOR */}
             {activeWorkbenchTab === "poly_simulator" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
-                  <h3 className="text-lg font-bold text-stone-900">
+                  <h3 className="text-lg font-bold text-[#111111]">
                     Polynomial Degree &amp; Overfitting Simulator
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                  <p className="text-xs sm:text-sm text-[#555555] mt-1">
                     Select a polynomial degree to observe how feature complexity impacts training error versus out-of-sample generalization error.
                   </p>
                 </div>
@@ -372,7 +372,7 @@ export default function MachineLearningAdvancedRegression() {
                       className={`px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer ${
                         polyDegree === deg
                           ? "bg-orange-600 text-white shadow-xs"
-                          : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                          : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
                       Degree {deg} {deg === 2 && "(Optimal)"}
@@ -382,28 +382,28 @@ export default function MachineLearningAdvancedRegression() {
 
                 {/* Metrics Card */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs text-stone-500 font-mono uppercase">Training RMSE</span>
-                    <div className="text-xl font-black text-stone-900 font-mono mt-1">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs text-[#6B6B6B] font-mono uppercase">Training RMSE</span>
+                    <div className="text-xl font-black text-[#111111] font-mono mt-1">
                       {polyData.trainRmse.toFixed(2)}
                     </div>
-                    <span className="text-[11px] text-stone-500">In-sample fit</span>
+                    <span className="text-[11px] text-[#6B6B6B]">In-sample fit</span>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs text-stone-500 font-mono uppercase">Testing RMSE</span>
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs text-[#6B6B6B] font-mono uppercase">Testing RMSE</span>
                     <div className={`text-xl font-black font-mono mt-1 ${polyData.testRmse > 5 ? "text-rose-600" : "text-emerald-700"}`}>
                       {polyData.testRmse.toFixed(2)}
                     </div>
-                    <span className="text-[11px] text-stone-500">Generalization on unseen data</span>
+                    <span className="text-[11px] text-[#6B6B6B]">Generalization on unseen data</span>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs text-stone-500 font-mono uppercase">Model Parameters</span>
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs text-[#6B6B6B] font-mono uppercase">Model Parameters</span>
                     <div className="text-xl font-black text-orange-700 font-mono mt-1">
                       {polyData.params} weights
                     </div>
-                    <span className="text-[11px] text-stone-500">β₀ + β₁x + ... + β_d x^d</span>
+                    <span className="text-[11px] text-[#6B6B6B]">β₀ + β₁x + ... + β_d x^d</span>
                   </div>
                 </div>
 
@@ -426,12 +426,12 @@ export default function MachineLearningAdvancedRegression() {
 
             {/* BENCH 2: REGULARIZATION EXPLORER */}
             {activeWorkbenchTab === "regularization" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
-                  <h3 className="text-lg font-bold text-stone-900">
+                  <h3 className="text-lg font-bold text-[#111111]">
                     Regularization Penalty Explorer: Ridge vs Lasso vs Elastic Net
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                  <p className="text-xs sm:text-sm text-[#555555] mt-1">
                     Compare how L2 shrinkage (Ridge) keeps all coefficients smooth, whereas L1 shrinkage (Lasso) forces noise features to exact zero.
                   </p>
                 </div>
@@ -449,18 +449,18 @@ export default function MachineLearningAdvancedRegression() {
                       className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
                         regModel === alg.id
                           ? "border-orange-500 bg-orange-50/50 shadow-xs"
-                          : "border-stone-200 hover:border-stone-300 bg-white"
+                          : "border-[#E5E5E5] hover:border-[#D4D4D8] bg-white"
                       }`}
                     >
-                      <div className="font-bold text-xs text-stone-900">{alg.name}</div>
-                      <div className="text-[11px] text-stone-500 mt-1 leading-snug">{alg.desc}</div>
+                      <div className="font-bold text-xs text-[#111111]">{alg.name}</div>
+                      <div className="text-[11px] text-[#6B6B6B] mt-1 leading-snug">{alg.desc}</div>
                     </button>
                   ))}
                 </div>
 
                 {/* Alpha Slider */}
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2 text-xs">
-                  <div className="flex justify-between font-bold text-stone-900">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs">
+                  <div className="flex justify-between font-bold text-[#111111]">
                     <span>Regularization Strength (α / Lambda):</span>
                     <span className="font-mono text-orange-700">{alpha.toFixed(2)}</span>
                   </div>
@@ -473,7 +473,7 @@ export default function MachineLearningAdvancedRegression() {
                     onChange={(e) => setAlpha(parseFloat(e.target.value))}
                     className="w-full cursor-pointer accent-orange-600"
                   />
-                  <div className="flex justify-between text-[10px] text-stone-500 font-mono">
+                  <div className="flex justify-between text-[10px] text-[#6B6B6B] font-mono">
                     <span>0.05 (OLS-like)</span>
                     <span>5.0 (Moderate Shrinkage)</span>
                     <span>10.0 (Strong Penalty)</span>
@@ -481,10 +481,10 @@ export default function MachineLearningAdvancedRegression() {
                 </div>
 
                 {regModel === "elastic" && (
-                  <div className="p-4 rounded-2xl bg-purple-50/50 border border-purple-200 space-y-2 text-xs">
-                    <div className="flex justify-between font-bold text-purple-950">
+                  <div className="p-4 rounded-2xl bg-[#FFF4EE] border border-[#FFD4C0] space-y-2 text-xs">
+                    <div className="flex justify-between font-bold text-[#9A3412]">
                       <span>Elastic Net L1 Ratio (r):</span>
-                      <span className="font-mono text-purple-700">{l1Ratio.toFixed(2)} ({l1Ratio * 100}% L1, {(1 - l1Ratio) * 100}% L2)</span>
+                      <span className="font-mono text-[#C2410C]">{l1Ratio.toFixed(2)} ({l1Ratio * 100}% L1, {(1 - l1Ratio) * 100}% L2)</span>
                     </div>
                     <input
                       type="range"
@@ -493,15 +493,15 @@ export default function MachineLearningAdvancedRegression() {
                       step="0.05"
                       value={l1Ratio}
                       onChange={(e) => setL1Ratio(parseFloat(e.target.value))}
-                      className="w-full cursor-pointer accent-purple-600"
+                      className="w-full cursor-pointer accent-[#FF6B2C]"
                     />
                   </div>
                 )}
 
                 {/* Coefficients Table */}
-                <div className="overflow-x-auto border border-stone-200 rounded-2xl">
+                <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl">
                   <table className="w-full text-left text-xs font-mono">
-                    <thead className="bg-stone-100 text-stone-800 font-bold border-b border-stone-200">
+                    <thead className="bg-[#F4F4F5] text-[#111111] font-bold border-b border-[#E5E5E5]">
                       <tr>
                         <th className="p-3">Feature Name</th>
                         <th className="p-3">Unconstrained OLS</th>
@@ -509,12 +509,12 @@ export default function MachineLearningAdvancedRegression() {
                         <th className="p-3">Sparsity Status</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200 text-stone-700">
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                       {regCoefficients.map((f, i) => (
-                        <tr key={i} className="hover:bg-stone-50">
-                          <td className="p-3 font-semibold text-stone-900">{f.name}</td>
+                        <tr key={i} className="hover:bg-[#FAFAFA]">
+                          <td className="p-3 font-semibold text-[#111111]">{f.name}</td>
                           <td className="p-3">{f.trueWeight.toLocaleString()}</td>
-                          <td className="p-3 font-bold text-stone-900">{f.currentWeight.toLocaleString()}</td>
+                          <td className="p-3 font-bold text-[#111111]">{f.currentWeight.toLocaleString()}</td>
                           <td className="p-3">
                             {f.currentWeight === 0 ? (
                               <span className="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold text-[10px]">
@@ -536,18 +536,18 @@ export default function MachineLearningAdvancedRegression() {
 
             {/* BENCH 3: BIAS-VARIANCE COMPLEXITY */}
             {activeWorkbenchTab === "bias_variance" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
-                  <h3 className="text-lg font-bold text-stone-900">
+                  <h3 className="text-lg font-bold text-[#111111]">
                     Bias-Variance Tradeoff Explorer
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                  <p className="text-xs sm:text-sm text-[#555555] mt-1">
                     Expected Error = Bias² + Variance + Irreducible Noise. Adjust model complexity to see the U-shaped expected error curve.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2 text-xs">
-                  <div className="flex justify-between font-bold text-stone-900">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs">
+                  <div className="flex justify-between font-bold text-[#111111]">
                     <span>Model Complexity / Degrees of Freedom:</span>
                     <span className="font-mono text-orange-700">{complexitySlider}%</span>
                   </div>
@@ -559,7 +559,7 @@ export default function MachineLearningAdvancedRegression() {
                     onChange={(e) => setComplexitySlider(parseInt(e.target.value))}
                     className="w-full cursor-pointer accent-orange-600"
                   />
-                  <div className="flex justify-between text-[10px] text-stone-500 font-mono">
+                  <div className="flex justify-between text-[10px] text-[#6B6B6B] font-mono">
                     <span>Low (High Bias / Straight Line)</span>
                     <span>Balanced</span>
                     <span>High (High Variance / Overfit)</span>
@@ -567,17 +567,17 @@ export default function MachineLearningAdvancedRegression() {
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-stone-500 block mb-1">Bias²</span>
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-[#6B6B6B] block mb-1">Bias²</span>
                     <span className="text-lg font-black text-rose-600">{biasVarianceMetrics.biasSq}</span>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-stone-500 block mb-1">Variance</span>
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-[#6B6B6B] block mb-1">Variance</span>
                     <span className="text-lg font-black text-amber-600">{biasVarianceMetrics.variance}</span>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-stone-500 block mb-1">Irreducible Noise (σ²)</span>
-                    <span className="text-lg font-black text-stone-600">{biasVarianceMetrics.noise}</span>
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-[#6B6B6B] block mb-1">Irreducible Noise (σ²)</span>
+                    <span className="text-lg font-black text-[#555555]">{biasVarianceMetrics.noise}</span>
                   </div>
                   <div className="p-4 rounded-2xl bg-orange-50 border border-orange-200">
                     <span className="text-orange-950 font-bold block mb-1">Total Expected Loss</span>
@@ -585,7 +585,7 @@ export default function MachineLearningAdvancedRegression() {
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-100 border border-stone-200 text-xs font-semibold text-stone-800">
+                <div className="p-4 rounded-2xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs font-semibold text-[#111111]">
                   Current Regime: <span className="font-bold text-orange-700">{biasVarianceMetrics.regime}</span>
                 </div>
               </div>
@@ -593,11 +593,11 @@ export default function MachineLearningAdvancedRegression() {
 
             {/* BENCH 4: ASSESSMENT QUIZ */}
             {activeWorkbenchTab === "quiz" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="flex items-center justify-between pb-4 border-b border-stone-200">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="flex items-center justify-between pb-4 border-b border-[#E5E5E5]">
                   <div>
-                    <h3 className="text-lg font-bold text-stone-900">Module 6 Knowledge Assessment</h3>
-                    <p className="text-xs text-stone-500 mt-1">10 questions covering polynomial modeling, regularization, and bias-variance tradeoff.</p>
+                    <h3 className="text-lg font-bold text-[#111111]">Module 6 Knowledge Assessment</h3>
+                    <p className="text-xs text-[#6B6B6B] mt-1">10 questions covering polynomial modeling, regularization, and bias-variance tradeoff.</p>
                   </div>
                   {showResults && (
                     <div className="px-4 py-2 rounded-2xl bg-orange-50 border border-orange-200 text-orange-800 font-mono text-sm font-bold">
@@ -612,15 +612,15 @@ export default function MachineLearningAdvancedRegression() {
                     const isCorrect = selected === q.correct;
 
                     return (
-                      <div key={q.id} className="p-5 rounded-2xl border border-stone-200/80 space-y-3">
-                        <div className="font-semibold text-sm text-stone-900">
+                      <div key={q.id} className="p-5 rounded-2xl border border-[#E5E5E5]/80 space-y-3">
+                        <div className="font-semibold text-sm text-[#111111]">
                           {idx + 1}. {q.question}
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                           {q.options.map((opt, optIdx) => {
                             const isChosen = selected === optIdx;
-                            let btnStyle = "bg-stone-50 border-stone-200 text-stone-700 hover:bg-stone-100";
+                            let btnStyle = "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]";
 
                             if (showResults) {
                               if (optIdx === q.correct) {
@@ -654,7 +654,7 @@ export default function MachineLearningAdvancedRegression() {
                   })}
                 </div>
 
-                <div className="flex items-center justify-between pt-4 border-t border-stone-200">
+                <div className="flex items-center justify-between pt-4 border-t border-[#E5E5E5]">
                   <button
                     onClick={() => setShowResults(!showResults)}
                     className="px-6 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm cursor-pointer shadow-xs"
@@ -666,7 +666,7 @@ export default function MachineLearningAdvancedRegression() {
                       setSelectedAnswers({});
                       setShowResults(false);
                     }}
-                    className="text-xs font-semibold text-stone-500 hover:text-stone-800 cursor-pointer"
+                    className="text-xs font-semibold text-[#6B6B6B] hover:text-[#111111] cursor-pointer"
                   >
                     Clear All
                   </button>
@@ -677,10 +677,10 @@ export default function MachineLearningAdvancedRegression() {
         )}
 
         {/* Bottom Nav: Previous Module / Next Step */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/machine-learning/regression")}
-            className="flex items-center gap-2 text-stone-600 hover:text-stone-900 font-bold text-xs sm:text-sm cursor-pointer"
+            className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 5 &mdash; Regression Analysis &amp; Linear Models</span>

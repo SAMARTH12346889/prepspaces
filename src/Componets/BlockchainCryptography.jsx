@@ -722,20 +722,20 @@ if __name__ == "__main__":
   };
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] antialiased selection:bg-[#f97316] selection:text-white pb-20 overflow-x-hidden">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white pb-20 overflow-x-hidden">
       {/* Top Contextual Navigation Bar */}
       <ModuleNav track="blockchain" currentModuleId="cryptography" />
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 sm:mt-6">
         {/* Module Header Banner */}
-        <header className="rounded-3xl border border-[#e7e3da] bg-white/90 backdrop-blur-xl p-6 sm:p-8 md:p-10 shadow-xs mb-8">
+        <header className="rounded-xl border border-[#E5E5E5] bg-white/90  p-6 sm:p-8 md:p-10 shadow-xs mb-8">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <div className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-orange-50/90 px-3.5 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-[#ea580c]">
-              <Key size={13} className="text-[#f97316]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-orange-50/90 px-3.5 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-[#C2410C]">
+              <Key size={13} className="text-[#FF6B2C]" />
               <span>Module 2 &bull; Blockchain Cryptography &amp; PKI</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-mono font-bold text-stone-500 bg-stone-100 px-2.5 py-1 rounded-full">
+              <span className="text-[11px] font-mono font-bold text-[#6B6B6B] bg-[#F4F4F5] px-2.5 py-1 rounded-full">
                 10–12 Hours Learning Time
               </span>
               <span className="text-[11px] font-mono font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2.5 py-1 rounded-full">
@@ -744,42 +744,42 @@ if __name__ == "__main__":
             </div>
           </div>
 
-          <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#18181b] mb-4">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#111111] mb-4">
             Cryptography Fundamentals for Blockchain
           </h1>
 
-          <p className="max-w-4xl text-sm sm:text-base leading-relaxed text-stone-600 mb-6">
+          <p className="max-w-4xl text-sm sm:text-base leading-relaxed text-[#555555] mb-6">
             Understand how blockchain protocols leverage pure mathematics and cryptographic primitives—one-way collision-resistant hashing, finite groups, elliptic-curve scalar multiplication (secp256k1), ECDSA transaction signatures, and binary Merkle trees—to establish data integrity, prove transaction authorization, derive decentralized accounts, and verify large collections of records with logarithmic efficiency.
           </p>
 
           {/* Academic Foundation Badges */}
-          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#e7e3da] text-xs text-stone-500">
-            <span className="font-bold text-stone-700">University Curriculum Roots:</span>
-            <span className="bg-stone-50 border border-stone-200 px-2.5 py-0.5 rounded-md font-mono text-[11px]">
+          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#E5E5E5] text-xs text-[#6B6B6B]">
+            <span className="font-bold text-[#555555]">University Curriculum Roots:</span>
+            <span className="bg-[#FAFAFA] border border-[#E5E5E5] px-2.5 py-0.5 rounded-md font-mono text-[11px]">
               Stanford CS255
             </span>
-            <span className="bg-stone-50 border border-stone-200 px-2.5 py-0.5 rounded-md font-mono text-[11px]">
+            <span className="bg-[#FAFAFA] border border-[#E5E5E5] px-2.5 py-0.5 rounded-md font-mono text-[11px]">
               MIT 6.875
             </span>
-            <span className="bg-stone-50 border border-stone-200 px-2.5 py-0.5 rounded-md font-mono text-[11px]">
+            <span className="bg-[#FAFAFA] border border-[#E5E5E5] px-2.5 py-0.5 rounded-md font-mono text-[11px]">
               UC Berkeley
             </span>
-            <span className="bg-stone-50 border border-stone-200 px-2.5 py-0.5 rounded-md font-mono text-[11px]">
+            <span className="bg-[#FAFAFA] border border-[#E5E5E5] px-2.5 py-0.5 rounded-md font-mono text-[11px]">
               Cornell
             </span>
-            <span className="bg-stone-50 border border-stone-200 px-2.5 py-0.5 rounded-md font-mono text-[11px]">
+            <span className="bg-[#FAFAFA] border border-[#E5E5E5] px-2.5 py-0.5 rounded-md font-mono text-[11px]">
               NIST FIPS 180-4 / 186-5
             </span>
           </div>
 
           {/* Navigation Tabs Bar */}
-          <div className="flex flex-wrap items-center gap-2 mt-8 pt-6 border-t border-[#e7e3da]">
+          <div className="flex flex-wrap items-center gap-2 mt-8 pt-6 border-t border-[#E5E5E5]">
             <button
               onClick={() => setActiveTab("theory")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeTab === "theory"
-                  ? "bg-[#f97316] text-white shadow-xs"
-                  : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <BookOpen size={14} />
@@ -790,8 +790,8 @@ if __name__ == "__main__":
               onClick={() => setActiveTab("interactive-tools")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeTab === "interactive-tools"
-                  ? "bg-[#f97316] text-white shadow-xs"
-                  : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <Cpu size={14} />
@@ -802,8 +802,8 @@ if __name__ == "__main__":
               onClick={() => setActiveTab("python-code")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeTab === "python-code"
-                  ? "bg-[#f97316] text-white shadow-xs"
-                  : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <Terminal size={14} />
@@ -814,8 +814,8 @@ if __name__ == "__main__":
               onClick={() => setActiveTab("quiz")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeTab === "quiz"
-                  ? "bg-[#f97316] text-white shadow-xs"
-                  : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <HelpCircle size={14} />
@@ -826,8 +826,8 @@ if __name__ == "__main__":
               onClick={() => setActiveTab("checklist")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeTab === "checklist"
-                  ? "bg-[#f97316] text-white shadow-xs"
-                  : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <CheckSquare size={14} />
@@ -842,45 +842,45 @@ if __name__ == "__main__":
         {activeTab === "theory" && (
           <div className="space-y-8">
             {/* Academic Pedagogy Overview */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-amber-700 mb-2">
                 <Award size={15} />
                 <span>1. University Curriculum Foundation</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 Academic Framework & Pedagogical Objectives
               </h2>
-              <p className="text-sm text-stone-600 leading-relaxed mb-6">
+              <p className="text-sm text-[#555555] leading-relaxed mb-6">
                 This module synthesizes foundational cryptography from leading university computer science programs with the exact mathematical primitives and standards adopted by live production networks (Bitcoin, Ethereum, and NIST).
               </p>
 
-              <div className="overflow-x-auto rounded-2xl border border-[#e7e3da]">
+              <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
                 <table className="w-full text-left text-xs sm:text-sm">
-                  <thead className="bg-stone-50 border-b border-[#e7e3da] text-stone-700 font-bold">
+                  <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] text-[#555555] font-bold">
                     <tr>
                       <th className="p-3 sm:p-4">Institution / Authority</th>
                       <th className="p-3 sm:p-4">Cryptographic Concepts Incorporated</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#e7e3da] text-stone-600">
-                    <tr className="hover:bg-stone-50/50">
-                      <td className="p-3 sm:p-4 font-bold text-stone-900">Stanford University (CS255)</td>
+                  <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
+                    <tr className="hover:bg-[#FAFAFA]/50">
+                      <td className="p-3 sm:p-4 font-bold text-[#111111]">Stanford University (CS255)</td>
                       <td className="p-3 sm:p-4">Collision-resistant hashing, public-key cryptography, digital signatures, ECC secp256k1, and secure key management.</td>
                     </tr>
-                    <tr className="hover:bg-stone-50/50">
-                      <td className="p-3 sm:p-4 font-bold text-stone-900">MIT (Foundations of Cryptography)</td>
+                    <tr className="hover:bg-[#FAFAFA]/50">
+                      <td className="p-3 sm:p-4 font-bold text-[#111111]">MIT (Foundations of Cryptography)</td>
                       <td className="p-3 sm:p-4">Mathematical foundations, finite groups, discrete logarithm security reductions, and formal signature models.</td>
                     </tr>
-                    <tr className="hover:bg-stone-50/50">
-                      <td className="p-3 sm:p-4 font-bold text-stone-900">UC Berkeley</td>
+                    <tr className="hover:bg-[#FAFAFA]/50">
+                      <td className="p-3 sm:p-4 font-bold text-[#111111]">UC Berkeley</td>
                       <td className="p-3 sm:p-4">Applied cryptography, distributed systems security, Byzantine fault tolerance, and zero-knowledge primitives.</td>
                     </tr>
-                    <tr className="hover:bg-stone-50/50">
-                      <td className="p-3 sm:p-4 font-bold text-stone-900">Cornell University</td>
+                    <tr className="hover:bg-[#FAFAFA]/50">
+                      <td className="p-3 sm:p-4 font-bold text-[#111111]">Cornell University</td>
                       <td className="p-3 sm:p-4">Cryptographic protocols, hash-based data structures, Merkle inclusion proofs, and ledger consistency.</td>
                     </tr>
-                    <tr className="hover:bg-stone-50/50">
-                      <td className="p-3 sm:p-4 font-bold text-stone-900">NIST (FIPS 180-4 / 186-5)</td>
+                    <tr className="hover:bg-[#FAFAFA]/50">
+                      <td className="p-3 sm:p-4 font-bold text-[#111111]">NIST (FIPS 180-4 / 186-5)</td>
                       <td className="p-3 sm:p-4">Secure Hash Standard (SHA-256), Digital Signature Standard (ECDSA), and post-quantum standardization (FIPS 204/205).</td>
                     </tr>
                   </tbody>
@@ -889,70 +889,70 @@ if __name__ == "__main__":
             </section>
 
             {/* PART 1: Mathematical Foundations */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Binary size={15} />
                 <span>Part 1 — Mathematical Foundations of Cryptography</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 2.1 Introduction to Cryptography in Blockchain
               </h2>
-              <p className="text-sm text-stone-600 leading-relaxed mb-4">
+              <p className="text-sm text-[#555555] leading-relaxed mb-4">
                 Cryptography is the science of protecting information using mathematical techniques. In decentralized systems where there is no central administrator to trust, cryptographic verification allows nodes to independently verify that transactions obey protocol invariants.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-6">
-                <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50/50">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
                   <span className="font-mono text-[10px] font-bold uppercase text-amber-700">Pillar 1</span>
-                  <h4 className="font-bold text-xs text-stone-900 mt-1 mb-1">Confidentiality</h4>
-                  <p className="text-xs text-stone-600">Preventing unauthorized parties from reading sensitive data (off-chain privacy).</p>
+                  <h4 className="font-bold text-xs text-[#111111] mt-1 mb-1">Confidentiality</h4>
+                  <p className="text-xs text-[#555555]">Preventing unauthorized parties from reading sensitive data (off-chain privacy).</p>
                 </div>
-                <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50/50">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
                   <span className="font-mono text-[10px] font-bold uppercase text-amber-700">Pillar 2</span>
-                  <h4 className="font-bold text-xs text-stone-900 mt-1 mb-1">Integrity</h4>
-                  <p className="text-xs text-stone-600">Detecting any unauthorized modifications or tampering in recorded transactions.</p>
+                  <h4 className="font-bold text-xs text-[#111111] mt-1 mb-1">Integrity</h4>
+                  <p className="text-xs text-[#555555]">Detecting any unauthorized modifications or tampering in recorded transactions.</p>
                 </div>
-                <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50/50">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
                   <span className="font-mono text-[10px] font-bold uppercase text-amber-700">Pillar 3</span>
-                  <h4 className="font-bold text-xs text-stone-900 mt-1 mb-1">Authentication</h4>
-                  <p className="text-xs text-stone-600">Proving mathematically that an operation was authorized by the corresponding key holder.</p>
+                  <h4 className="font-bold text-xs text-[#111111] mt-1 mb-1">Authentication</h4>
+                  <p className="text-xs text-[#555555]">Proving mathematically that an operation was authorized by the corresponding key holder.</p>
                 </div>
-                <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50/50">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
                   <span className="font-mono text-[10px] font-bold uppercase text-amber-700">Pillar 4</span>
-                  <h4 className="font-bold text-xs text-stone-900 mt-1 mb-1">Non-Repudiation</h4>
-                  <p className="text-xs text-stone-600">Providing irrefutable mathematical evidence of transaction origination under legal frameworks.</p>
+                  <h4 className="font-bold text-xs text-[#111111] mt-1 mb-1">Non-Repudiation</h4>
+                  <p className="text-xs text-[#555555]">Providing irrefutable mathematical evidence of transaction origination under legal frameworks.</p>
                 </div>
               </div>
 
               {/* Four Building Blocks Table */}
-              <h3 className="text-base font-bold text-stone-900 mb-3">The Four Cryptographic Building Blocks</h3>
-              <div className="overflow-x-auto rounded-2xl border border-[#e7e3da] mb-6">
+              <h3 className="text-base font-bold text-[#111111] mb-3">The Four Cryptographic Building Blocks</h3>
+              <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5] mb-6">
                 <table className="w-full text-left text-xs sm:text-sm">
-                  <thead className="bg-stone-50 border-b border-[#e7e3da] text-stone-700 font-bold">
+                  <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] text-[#555555] font-bold">
                     <tr>
                       <th className="p-3">Component</th>
                       <th className="p-3">Primary Purpose</th>
                       <th className="p-3">Blockchain Role</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#e7e3da] text-stone-600">
+                  <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                     <tr>
-                      <td className="p-3 font-bold text-stone-900">Hash Functions</td>
+                      <td className="p-3 font-bold text-[#111111]">Hash Functions</td>
                       <td className="p-3">Detect changes and create fixed-size data fingerprints</td>
                       <td className="p-3">Block IDs, previous block linking, Merkle roots, txids</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-bold text-stone-900">Symmetric Encryption</td>
+                      <td className="p-3 font-bold text-[#111111]">Symmetric Encryption</td>
                       <td className="p-3">Protect information confidentiality using a shared secret</td>
                       <td className="p-3">Off-chain storage encryption, private enterprise data</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-bold text-stone-900">Asymmetric Cryptography</td>
+                      <td className="p-3 font-bold text-[#111111]">Asymmetric Cryptography</td>
                       <td className="p-3">Mathematically related public and private key pairs</td>
                       <td className="p-3">Account identity generation, PKI, key exchange</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-bold text-stone-900">Digital Signatures</td>
+                      <td className="p-3 font-bold text-[#111111]">Digital Signatures</td>
                       <td className="p-3">Prove authorization and verify signed payloads</td>
                       <td className="p-3">Authorizing asset transfers and smart contract interactions</td>
                     </tr>
@@ -965,62 +965,62 @@ if __name__ == "__main__":
               </div>
 
               {/* 2.2 Mathematical Foundations */}
-              <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 2.2 Mathematical Foundations Required for Cryptography
               </h2>
               <div className="space-y-4">
-                <div className="p-5 rounded-2xl border border-stone-200 bg-stone-50/60">
-                  <h4 className="font-bold text-xs uppercase tracking-wider text-stone-900 mb-2">
+                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
+                  <h4 className="font-bold text-xs uppercase tracking-wider text-[#111111] mb-2">
                     A. Binary Representation &amp; Bitwise Operations
                   </h4>
-                  <p className="text-xs text-stone-600 leading-relaxed">
-                    Computers process data as binary digits (bits: 0 and 1). Eight bits constitute a byte. For example, decimal 10 is binary <code className="font-mono bg-white px-1.5 py-0.5 rounded border border-stone-200">00001010</code>. Cryptographic algorithms operate on raw bytes, bitwise rotations, XOR operations, and finite field transformations.
+                  <p className="text-xs text-[#555555] leading-relaxed">
+                    Computers process data as binary digits (bits: 0 and 1). Eight bits constitute a byte. For example, decimal 10 is binary <code className="font-mono bg-white px-1.5 py-0.5 rounded border border-[#E5E5E5]">00001010</code>. Cryptographic algorithms operate on raw bytes, bitwise rotations, XOR operations, and finite field transformations.
                   </p>
                 </div>
 
-                <div className="p-5 rounded-2xl border border-stone-200 bg-stone-50/60">
-                  <h4 className="font-bold text-xs uppercase tracking-wider text-stone-900 mb-2">
+                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
+                  <h4 className="font-bold text-xs uppercase tracking-wider text-[#111111] mb-2">
                     B. Modular Arithmetic (Clock Mathematics)
                   </h4>
-                  <p className="text-xs text-stone-600 leading-relaxed mb-2">
+                  <p className="text-xs text-[#555555] leading-relaxed mb-2">
                     Modular arithmetic deals with division remainders inside a finite ring. Notation: \(a \bmod n = r\).
                   </p>
-                  <div className="bg-stone-900 text-stone-100 p-3 rounded-xl font-mono text-xs mb-2">
+                  <div className="bg-[#111111] text-neutral-100 p-3 rounded-xl font-mono text-xs mb-2">
                     <div>17 mod 5 = 2   (since 17 = 5 * 3 + 2)</div>
                     <div>29 mod 7 = 1   (since 29 = 7 * 4 + 1)</div>
                     <div>(8 + 9) mod 11 = 6</div>
                     <div>(7 * 8) mod 11 = 1</div>
                   </div>
-                  <p className="text-xs text-stone-600">
+                  <p className="text-xs text-[#555555]">
                     Why it matters: Cryptography performs calculations within bounded ranges where operations in the forward direction are trivial, but reversing them is computationally intractable.
                   </p>
                 </div>
 
-                <div className="p-5 rounded-2xl border border-stone-200 bg-stone-50/60">
-                  <h4 className="font-bold text-xs uppercase tracking-wider text-stone-900 mb-2">
+                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
+                  <h4 className="font-bold text-xs uppercase tracking-wider text-[#111111] mb-2">
                     C. Modular Inverse &amp; Prime Numbers
                   </h4>
-                  <p className="text-xs text-stone-600 leading-relaxed mb-2">
+                  <p className="text-xs text-[#555555] leading-relaxed mb-2">
                     The modular inverse of \(a\) modulo \(n\) is an integer \(x\) satisfying \(a \cdot x \equiv 1 \pmod n\).
                   </p>
-                  <div className="bg-stone-900 text-stone-100 p-3 rounded-xl font-mono text-xs mb-2">
+                  <div className="bg-[#111111] text-neutral-100 p-3 rounded-xl font-mono text-xs mb-2">
                     <div>Example: Find 3^-1 mod 11:</div>
                     <div>3 * 4 = 12</div>
                     <div>12 mod 11 = 1  =&gt;  3^-1 mod 11 = 4</div>
                   </div>
-                  <p className="text-xs text-stone-600">
+                  <p className="text-xs text-[#555555]">
                     A prime number \(p\) has exactly two positive divisors: 1 and itself. When the modulus \(p\) is prime, every non-zero integer has a unique modular inverse, forming a Galois Field \(GF(p)\).
                   </p>
                 </div>
 
-                <div className="p-5 rounded-2xl border border-stone-200 bg-stone-50/60">
-                  <h4 className="font-bold text-xs uppercase tracking-wider text-stone-900 mb-2">
+                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
+                  <h4 className="font-bold text-xs uppercase tracking-wider text-[#111111] mb-2">
                     D. Mathematical Groups &amp; Elliptic Curves
                   </h4>
-                  <p className="text-xs text-stone-600 leading-relaxed mb-2">
+                  <p className="text-xs text-[#555555] leading-relaxed mb-2">
                     A group \((G, \star)\) satisfies 4 axioms: <strong>Closure</strong>, <strong>Associativity</strong>, <strong>Identity Element</strong>, and <strong>Inverse Element</strong>.
                   </p>
-                  <p className="text-xs text-stone-600 leading-relaxed">
+                  <p className="text-xs text-[#555555] leading-relaxed">
                     Elliptic-curve cryptography defines a group over the set of points on a curve. Point scalar multiplication \(Q = d \cdot G\) adds generator point \(G\) to itself \(d\) times. Computing \(Q\) from \(d\) is efficient; finding \(d\) given \(Q\) and \(G\) requires solving the Elliptic Curve Discrete Logarithm Problem (ECDLP)—believed to be computationally infeasible.
                   </p>
                 </div>
@@ -1028,75 +1028,75 @@ if __name__ == "__main__":
             </section>
 
             {/* PART 2: Cryptographic Hash Functions */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Hash size={15} />
                 <span>Part 2 — Cryptographic Hash Functions</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 2.3 &amp; 2.4 Cryptographic Hash Function Properties
               </h2>
-              <p className="text-sm text-stone-600 leading-relaxed mb-4">
+              <p className="text-sm text-[#555555] leading-relaxed mb-4">
                 A cryptographic hash function \(H(x) = y\) maps an arbitrary-length message to a fixed-length digest. In blockchain, it anchors transactions into permanent commitments.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-6">
-                <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50/50">
-                  <h4 className="font-bold text-xs text-stone-900 mb-1">Preimage Resistance</h4>
-                  <p className="text-xs text-stone-600">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
+                  <h4 className="font-bold text-xs text-[#111111] mb-1">Preimage Resistance</h4>
+                  <p className="text-xs text-[#555555]">
                     Given \(y\), finding any \(x\) such that \(H(x) = y\) requires brute-forcing \(\approx 2^{256}\) operations for SHA-256.
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50/50">
-                  <h4 className="font-bold text-xs text-stone-900 mb-1">Second-Preimage Resistance</h4>
-                  <p className="text-xs text-stone-600">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
+                  <h4 className="font-bold text-xs text-[#111111] mb-1">Second-Preimage Resistance</h4>
+                  <p className="text-xs text-[#555555]">
                     Given input \(x_1\), it is computationally infeasible to find a distinct \(x_2 \neq x_1\) with \(H(x_1) = H(x_2)\).
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50/50">
-                  <h4 className="font-bold text-xs text-stone-900 mb-1">Collision Resistance</h4>
-                  <p className="text-xs text-stone-600">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
+                  <h4 className="font-bold text-xs text-[#111111] mb-1">Collision Resistance</h4>
+                  <p className="text-xs text-[#555555]">
                     Finding any pair \(A \neq B\) with \(H(A) = H(B)\) requires \(\approx 2^{128}\) operations via the Birthday Paradox.
                   </p>
                 </div>
               </div>
 
               {/* SHA-256 vs Keccak-256 Comparison Table */}
-              <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mt-8 mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-8 mb-4">
                 2.5 &amp; 2.6 SHA-256 vs. Keccak-256 (Bitcoin vs. Ethereum)
               </h2>
-              <div className="overflow-x-auto rounded-2xl border border-[#e7e3da] mb-6">
+              <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5] mb-6">
                 <table className="w-full text-left text-xs sm:text-sm">
-                  <thead className="bg-stone-50 border-b border-[#e7e3da] text-stone-700 font-bold">
+                  <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] text-[#555555] font-bold">
                     <tr>
                       <th className="p-3">Feature</th>
                       <th className="p-3">SHA-256</th>
                       <th className="p-3">Keccak-256</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#e7e3da] text-stone-600">
+                  <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                     <tr>
-                      <td className="p-3 font-bold text-stone-900">Cryptographic Family</td>
+                      <td className="p-3 font-bold text-[#111111]">Cryptographic Family</td>
                       <td className="p-3">SHA-2 (NIST FIPS 180-4)</td>
                       <td className="p-3">Keccak (Pre-standardized submission)</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-bold text-stone-900">Output Digest Size</td>
+                      <td className="p-3 font-bold text-[#111111]">Output Digest Size</td>
                       <td className="p-3">256 bits (32 bytes, 64 hex characters)</td>
                       <td className="p-3">256 bits (32 bytes, 64 hex characters)</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-bold text-stone-900">Internal Construction</td>
+                      <td className="p-3 font-bold text-[#111111]">Internal Construction</td>
                       <td className="p-3">Merkle–Damgård block compression</td>
                       <td className="p-3">Sponge construction (Absorbing + Squeezing)</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-bold text-stone-900">Primary Ecosystem</td>
+                      <td className="p-3 font-bold text-[#111111]">Primary Ecosystem</td>
                       <td className="p-3">Bitcoin (Block headers, TxIDs, Double-SHA-256)</td>
                       <td className="p-3">Ethereum (Account address derivation, EVM opcodes)</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-bold text-stone-900">Python Standard Library</td>
+                      <td className="p-3 font-bold text-[#111111]">Python Standard Library</td>
                       <td className="p-3"><code className="font-mono text-xs">hashlib.sha256()</code></td>
                       <td className="p-3"><code className="font-mono text-xs">Crypto.Hash.keccak (pycryptodome)</code></td>
                     </tr>
@@ -1121,41 +1121,41 @@ if __name__ == "__main__":
             </section>
 
             {/* PART 3 & 4: Keys & Asymmetric Cryptography */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Key size={15} />
                 <span>Part 3 &amp; 4 — Symmetric, Asymmetric &amp; Key Concepts</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 2.7 &amp; 2.8 Symmetric vs. Asymmetric Cryptography
               </h2>
-              <div className="overflow-x-auto rounded-2xl border border-[#e7e3da] mb-6">
+              <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5] mb-6">
                 <table className="w-full text-left text-xs sm:text-sm">
-                  <thead className="bg-stone-50 border-b border-[#e7e3da] text-stone-700 font-bold">
+                  <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] text-[#555555] font-bold">
                     <tr>
                       <th className="p-3">Parameter</th>
                       <th className="p-3">Symmetric Encryption (e.g. AES, ChaCha20)</th>
                       <th className="p-3">Asymmetric Cryptography (e.g. ECC, RSA)</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#e7e3da] text-stone-600">
+                  <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                     <tr>
-                      <td className="p-3 font-bold text-stone-900">Key Model</td>
+                      <td className="p-3 font-bold text-[#111111]">Key Model</td>
                       <td className="p-3">Single shared secret key</td>
                       <td className="p-3">Mathematically bound Public/Private key pair</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-bold text-stone-900">Computational Speed</td>
+                      <td className="p-3 font-bold text-[#111111]">Computational Speed</td>
                       <td className="p-3">Hardware-accelerated, gigabytes per second</td>
                       <td className="p-3">Computationally intensive modular/elliptic operations</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-bold text-stone-900">Key Distribution</td>
+                      <td className="p-3 font-bold text-[#111111]">Key Distribution</td>
                       <td className="p-3">Must be pre-shared over secure out-of-band channel</td>
                       <td className="p-3">Public key can be broadcast openly to the entire internet</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-bold text-stone-900">Blockchain Use Case</td>
+                      <td className="p-3 font-bold text-[#111111]">Blockchain Use Case</td>
                       <td className="p-3">Encrypting confidential off-chain documents/IPFS files</td>
                       <td className="p-3">Authorizing transactions, signing payloads, account derivation</td>
                     </tr>
@@ -1164,51 +1164,51 @@ if __name__ == "__main__":
               </div>
 
               {/* 2.9 Public Key Relationship */}
-              <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mt-8 mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-8 mb-4">
                 2.9 Public Key and Private Key Mathematical Relationship
               </h2>
               <div className="rounded-2xl border border-amber-200 bg-amber-50/50 p-5 mb-4">
                 <span className="block font-mono text-xs font-bold text-amber-900 mb-1">Elliptic Curve Point Multiplication:</span>
-                <div className="font-mono text-sm sm:text-base font-bold text-stone-900 mb-2 bg-white p-3 rounded-xl border border-amber-200/80 inline-block">
+                <div className="font-mono text-sm sm:text-base font-bold text-[#111111] mb-2 bg-white p-3 rounded-xl border border-amber-200/80 inline-block">
                   {"Q = d * G"}
                 </div>
-                <p className="text-xs text-stone-700 leading-relaxed">
+                <p className="text-xs text-[#555555] leading-relaxed">
                   Where \(d\) is the private key (a secret 256-bit scalar integer \(1 \le d &lt; n\)), \(G\) is the standardized base generator point on the curve, and \(Q\) is the resulting public key coordinate pair \((x_Q, y_Q)\).
                 </p>
               </div>
             </section>
 
             {/* PART 5: Elliptic Curve Cryptography & ECDSA */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <GitBranch size={15} />
                 <span>Part 5 — Elliptic Curve Cryptography &amp; ECDSA</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 2.10 Elliptic Curve Cryptography (secp256k1)
               </h2>
-              <p className="text-sm text-stone-600 leading-relaxed mb-4">
+              <p className="text-sm text-[#555555] leading-relaxed mb-4">
                 Both Bitcoin and Ethereum adopt the <strong>secp256k1</strong> Koblitz curve specified by Certicom. Calculations are performed over the finite prime field <span className="font-mono font-bold">F_p</span>:
               </p>
 
-              <div className="bg-stone-900 text-stone-100 p-4 rounded-2xl font-mono text-xs mb-6">
+              <div className="bg-[#111111] text-neutral-100 p-4 rounded-2xl font-mono text-xs mb-6">
                 <div className="text-amber-400 font-bold mb-1">secp256k1 Curve Equation:</div>
                 <div className="text-sm mb-2">{"y^2 ≡ x^3 + 7 (mod p)"}</div>
-                <div className="text-stone-400 text-[11px]">
+                <div className="text-neutral-400 text-[11px]">
                   Prime p = 2^256 - 2^32 - 977 (a 256-bit prime chosen for fast computation)
                 </div>
               </div>
 
               {/* 2.11 ECDSA Math */}
-              <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mt-6 mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-6 mb-4">
                 2.11 ECDSA Signing &amp; Verification Mechanics
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                <div className="p-5 rounded-2xl border border-stone-200 bg-stone-50/60">
+                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
                   <h4 className="font-bold text-xs uppercase tracking-wider text-amber-800 mb-2">
                     Signing Algorithm (Sender Alice)
                   </h4>
-                  <ol className="text-xs text-stone-700 space-y-2 list-decimal pl-4 leading-relaxed">
+                  <ol className="text-xs text-[#555555] space-y-2 list-decimal pl-4 leading-relaxed">
                     <li>Calculate message hash integer <span className="font-mono font-bold">z = SHA256(message)</span>.</li>
                     <li>Generate a cryptographically secure ephemeral nonce <span className="font-mono">k</span> (where <span className="font-mono">1 ≤ k &lt; n</span>).</li>
                     <li>Compute curve point <span className="font-mono">R = k · G = (x_R, y_R)</span>.</li>
@@ -1218,11 +1218,11 @@ if __name__ == "__main__":
                   </ol>
                 </div>
 
-                <div className="p-5 rounded-2xl border border-stone-200 bg-stone-50/60">
+                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
                   <h4 className="font-bold text-xs uppercase tracking-wider text-amber-800 mb-2">
                     Verification Algorithm (Any Node)
                   </h4>
-                  <ol className="text-xs text-stone-700 space-y-2 list-decimal pl-4 leading-relaxed">
+                  <ol className="text-xs text-[#555555] space-y-2 list-decimal pl-4 leading-relaxed">
                     <li>Verify signature integers <span className="font-mono">r, s ∈ [1, n-1]</span>.</li>
                     <li>Calculate message hash integer <span className="font-mono font-bold">z = SHA256(message)</span>.</li>
                     <li>Compute modular inverse <span className="font-mono font-bold">{"w = s^(-1) mod n"}</span>.</li>
@@ -1247,24 +1247,24 @@ if __name__ == "__main__":
               </div>
 
               {/* 2.12 Digital Signatures */}
-              <div className="pt-6 border-t border-stone-100">
-                <h3 className="text-xl sm:text-2xl font-bold text-[#18181b] mb-4">
+              <div className="pt-6 border-t border-[#E5E5E5]">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   2.12 Digital Signatures &amp; Transaction Authentication
                 </h3>
-                <p className="text-sm text-stone-600 leading-relaxed mb-4">
+                <p className="text-sm text-[#555555] leading-relaxed mb-4">
                   A digital signature is a cryptographic value generated using a private key that can be verified by any participant using the corresponding public key. In decentralized blockchains, digital signatures replace wet signatures and passwords, establishing irrefutable mathematical proof of authorization:
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs mb-4">
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
-                    <strong className="block text-stone-900 mb-1">1. Authentication</strong>
+                  <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+                    <strong className="block text-[#111111] mb-1">1. Authentication</strong>
                     Guarantees the transaction was originated by the rightful owner of the private key.
                   </div>
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
-                    <strong className="block text-stone-900 mb-1">2. Non-Repudiation</strong>
+                  <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+                    <strong className="block text-[#111111] mb-1">2. Non-Repudiation</strong>
                     The signer cannot later deny having authorized the transaction once committed to the ledger.
                   </div>
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
-                    <strong className="block text-stone-900 mb-1">3. Message Integrity</strong>
+                  <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+                    <strong className="block text-[#111111] mb-1">3. Message Integrity</strong>
                     Any modification to recipient, amount, or nonce alters the hash, immediately invalidating the signature.
                   </div>
                 </div>
@@ -1272,19 +1272,19 @@ if __name__ == "__main__":
             </section>
 
             {/* PART 6 & 7: HD Wallets & Address Derivation */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Globe size={15} />
                 <span>Part 6 &amp; 7 — HD Wallets &amp; Blockchain Address Generation</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 2.13 Hierarchical Deterministic (HD) Wallets (BIP-32/BIP-39/BIP-44)
               </h2>
-              <p className="text-sm text-stone-600 leading-relaxed mb-4">
+              <p className="text-sm text-[#555555] leading-relaxed mb-4">
                 Modern wallets do not generate random independent keys for every transaction. Instead, a single seed creates an entire infinite tree of child keys:
               </p>
 
-              <div className="bg-stone-900 text-stone-200 p-4 rounded-2xl font-mono text-xs mb-6 overflow-x-auto">
+              <div className="bg-[#111111] text-neutral-200 p-4 rounded-2xl font-mono text-xs mb-6 overflow-x-auto">
                 <div className="text-amber-400 font-bold mb-1">HD Wallet Derivation Pipeline:</div>
                 <div>Entropy (128-256 bits) -&gt; Mnemonic Phrase (12-24 words) -&gt; Seed (PBKDF2-HMAC-SHA512)</div>
                 <div>  -&gt; Master Extended Private Key (m) + Master Chain Code</div>
@@ -1293,15 +1293,15 @@ if __name__ == "__main__":
               </div>
 
               {/* 2.14 Address Derivation */}
-              <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mt-8 mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-8 mb-4">
                 2.14 Ethereum vs. Bitcoin Address Generation
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                <div className="p-5 rounded-2xl border border-stone-200 bg-stone-50/60">
+                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
                   <h4 className="font-bold text-xs uppercase tracking-wider text-amber-800 mb-2">
                     Ethereum EOA Address Derivation
                   </h4>
-                  <ol className="text-xs text-stone-700 space-y-2 list-decimal pl-4 leading-relaxed">
+                  <ol className="text-xs text-[#555555] space-y-2 list-decimal pl-4 leading-relaxed">
                     <li>Private key scalar \(d\).</li>
                     <li>Compute secp256k1 public key point \(Q = d \cdot G = (x, y)\).</li>
                     <li>Serialize uncompressed 65 bytes: <code className="font-mono bg-white px-1">0x04 || X || Y</code>.</li>
@@ -1312,11 +1312,11 @@ if __name__ == "__main__":
                   </ol>
                 </div>
 
-                <div className="p-5 rounded-2xl border border-stone-200 bg-stone-50/60">
+                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
                   <h4 className="font-bold text-xs uppercase tracking-wider text-amber-800 mb-2">
                     Bitcoin P2PKH Address Derivation
                   </h4>
-                  <ol className="text-xs text-stone-700 space-y-2 list-decimal pl-4 leading-relaxed">
+                  <ol className="text-xs text-[#555555] space-y-2 list-decimal pl-4 leading-relaxed">
                     <li>Private key scalar <span className="font-mono">d</span>.</li>
                     <li>Compute secp256k1 public key.</li>
                     <li>Compute SHA-256 of public key bytes.</li>
@@ -1330,19 +1330,19 @@ if __name__ == "__main__":
             </section>
 
             {/* PART 8: Merkle Trees & Proofs */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Layers size={15} />
                 <span>Part 8 — Merkle Trees &amp; Inclusion Proofs</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 2.15, 2.16 &amp; 2.17 Binary Merkle Trees &amp; Sibling Proofs
               </h2>
-              <p className="text-sm text-stone-600 leading-relaxed mb-4">
+              <p className="text-sm text-[#555555] leading-relaxed mb-4">
                 A Merkle tree organizes transaction hashes into a balanced binary tree where every parent node is the hash of its children: <span className="font-mono font-bold">{"H_AB = H(H_A || H_B)"}</span>. The single root commitments in block headers allow light clients to verify transactions in <span className="font-mono font-bold">O(log₂ N)</span> time without downloading the whole block.
               </p>
 
-              <div className="bg-stone-900 text-stone-200 p-5 rounded-2xl font-mono text-xs mb-6 overflow-x-auto leading-relaxed">
+              <div className="bg-[#111111] text-neutral-200 p-5 rounded-2xl font-mono text-xs mb-6 overflow-x-auto leading-relaxed">
                 <div className="text-amber-400 font-bold mb-2">Merkle Tree Architecture (4 Leaves):</div>
                 <pre className="overflow-x-auto [scrollbar-width:thin]">{`                       [ Merkle Root: H(AB + CD) ]
                                    /      \\
@@ -1351,22 +1351,22 @@ if __name__ == "__main__":
                    [ H_A ]    [ H_B ]    [ H_C ]    [ H_D ]
                       |          |          |          |
                     TX A       TX B       TX C       TX D`}</pre>
-                <div className="text-stone-400 text-[11px] mt-2">
+                <div className="text-neutral-400 text-[11px] mt-2">
                   To verify TX C: verifier only needs TX C, sibling H_D, and sibling H_AB!
                   Path check: H( H_AB + H(H(TX_C) + H_D) ) == Expected Root.
                 </div>
               </div>
 
-              <div className="rounded-xl border border-stone-200 bg-stone-50 p-4 text-xs text-stone-700">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-xs text-[#555555]">
                 <strong>Ethereum State Architecture Note:</strong> Ethereum uses modified <strong>Merkle Patricia Tries (MPT)</strong> rather than plain binary Merkle trees to store account states, storage, and transaction receipts, enabling authenticated key-value lookups.
               </div>
 
               {/* 2.18 Hash-Based Data Integrity */}
-              <div className="pt-6 border-t border-stone-100">
-                <h3 className="text-xl sm:text-2xl font-bold text-[#18181b] mb-4">
+              <div className="pt-6 border-t border-[#E5E5E5]">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   2.18 Hash-Based Data Integrity &amp; Verification
                 </h3>
-                <p className="text-sm text-stone-600 leading-relaxed mb-4">
+                <p className="text-sm text-[#555555] leading-relaxed mb-4">
                   Data integrity ensures that records remain identical to their original creation and have not undergone accidental bit rot, network transmission corruption, or intentional tampering.
                 </p>
                 <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/80 text-xs text-amber-950">
@@ -1381,48 +1381,48 @@ if __name__ == "__main__":
             </section>
 
             {/* PART 10 & 11: Security, CSPRNG & Vulnerabilities */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Shield size={15} />
                 <span>Part 10 &amp; 11 — Secure Randomness &amp; Vulnerability Matrix</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 2.19 &amp; 2.20 Cryptographic Vulnerabilities &amp; Engineering Pitfalls
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 mb-6">
-                <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50/50">
-                  <h4 className="font-bold text-xs text-stone-900 mb-1">1. Weak Randomness (PRNG)</h4>
-                  <p className="text-xs text-stone-600">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
+                  <h4 className="font-bold text-xs text-[#111111] mb-1">1. Weak Randomness (PRNG)</h4>
+                  <p className="text-xs text-[#555555]">
                     Using <code className="font-mono text-red-600">random.randint</code> or timestamp seeds allows attackers to reconstruct private keys. Always use OS entropy (<code className="font-mono text-emerald-700">secrets</code>).
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50/50">
-                  <h4 className="font-bold text-xs text-stone-900 mb-1">2. Private Key Leakage</h4>
-                  <p className="text-xs text-stone-600">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
+                  <h4 className="font-bold text-xs text-[#111111] mb-1">2. Private Key Leakage</h4>
+                  <p className="text-xs text-[#555555]">
                     Hardcoding keys in repositories, public Docker images, frontend React bundles, or server log files.
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50/50">
-                  <h4 className="font-bold text-xs text-stone-900 mb-1">3. Nonce Reuse in ECDSA</h4>
-                  <p className="text-xs text-stone-600">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
+                  <h4 className="font-bold text-xs text-[#111111] mb-1">3. Nonce Reuse in ECDSA</h4>
+                  <p className="text-xs text-[#555555]">
                     Signing two distinct payloads with identical \(k\) reveals private key \(d\) via elementary subtraction.
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50/50">
-                  <h4 className="font-bold text-xs text-stone-900 mb-1">4. Broken Hash Functions</h4>
-                  <p className="text-xs text-stone-600">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
+                  <h4 className="font-bold text-xs text-[#111111] mb-1">4. Broken Hash Functions</h4>
+                  <p className="text-xs text-[#555555]">
                     Using MD5 or SHA-1 with practical collision attacks. Only use protocol-mandated SHA-256 and Keccak-256.
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50/50">
-                  <h4 className="font-bold text-xs text-stone-900 mb-1">5. Signature Malleability</h4>
-                  <p className="text-xs text-stone-600">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
+                  <h4 className="font-bold text-xs text-[#111111] mb-1">5. Signature Malleability</h4>
+                  <p className="text-xs text-[#555555]">
                     Both \((r, s)\) and \((r, n - s)\) are valid ECDSA signatures. Protocols enforce low-\(s\) canonicalization.
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50/50">
-                  <h4 className="font-bold text-xs text-stone-900 mb-1">6. Post-Quantum Horizon</h4>
-                  <p className="text-xs text-stone-600">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
+                  <h4 className="font-bold text-xs text-[#111111] mb-1">6. Post-Quantum Horizon</h4>
+                  <p className="text-xs text-[#555555]">
                     Future large-scale quantum computers running Shor's algorithm could solve ECDLP. NIST standardized FIPS 204/205.
                   </p>
                 </div>
@@ -1430,115 +1430,115 @@ if __name__ == "__main__":
             </section>
 
             {/* PART 12: Practical Lab Architecture */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-4">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-1">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-4">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <Terminal size={15} />
                 <span>Part 12 — Practical Programming Implementation</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                 2.21 Practical Lab: Implement Cryptographic Functions Using Python
               </h2>
-              <p className="text-sm text-stone-600 leading-relaxed">
+              <p className="text-sm text-[#555555] leading-relaxed">
                 Students implement a complete, standalone cryptographic suite in Python with zero third-party blockchain dependencies using only standard library modules (<code className="font-mono">hashlib</code>, <code className="font-mono">secrets</code>, <code className="font-mono">hmac</code>) and <code className="font-mono">cryptography</code> for secp256k1 curves.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
-                  <strong className="block text-stone-900 mb-1">Hashing &amp; Address Pipeline</strong>
+                <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+                  <strong className="block text-[#111111] mb-1">Hashing &amp; Address Pipeline</strong>
                   Implements SHA-256, Keccak-256 (via standard sha3 or pure Python), uncompressed 65-byte public key serialization, and Ethereum 20-byte address extraction.
                 </div>
-                <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
-                  <strong className="block text-stone-900 mb-1">Merkle Proof Engine</strong>
+                <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+                  <strong className="block text-[#111111] mb-1">Merkle Proof Engine</strong>
                   Binary Merkle tree construction with domain separation prefixes (<code className="font-mono">\x00</code> for leaves, <code className="font-mono">\x01</code> for branches), odd leaf replication, and logarithmic sibling proof verification.
                 </div>
               </div>
               <div className="pt-2">
-                <span className="text-xs text-stone-500">
+                <span className="text-xs text-[#6B6B6B]">
                   The complete copyable script and execution steps are available in the <strong>Python Cryptography Lab Tab</strong>.
                 </span>
               </div>
             </section>
 
             {/* PART 13: Additional Hands-on Assignments */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-4">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-1">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-4">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <FileCode size={15} />
                 <span>Part 13 — Hands-On Engineering Assignments</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                 2.22 Additional Hands-on Assignments
               </h2>
               <div className="space-y-3 text-xs">
-                <div className="p-3.5 bg-stone-50 rounded-xl border border-stone-200">
-                  <strong className="text-stone-900 block font-bold mb-1">Assignment 1 — Hash Algorithm Showdown</strong>
+                <div className="p-3.5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+                  <strong className="text-[#111111] block font-bold mb-1">Assignment 1 — Hash Algorithm Showdown</strong>
                   Create a script computing SHA-256, SHA3-256, Keccak-256, and Double-SHA-256 over identical inputs. Compare padding differences and document why Keccak-256 is distinct from standardized SHA3-256.
                 </div>
-                <div className="p-3.5 bg-stone-50 rounded-xl border border-stone-200">
-                  <strong className="text-stone-900 block font-bold mb-1">Assignment 2 — Digital Signature Authentication</strong>
+                <div className="p-3.5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+                  <strong className="text-[#111111] block font-bold mb-1">Assignment 2 — Digital Signature Authentication</strong>
                   Build an offline authentication service: generate secp256k1 keypairs, sign structured payment payloads, tamper with payload amounts, and verify signature rejection.
                 </div>
-                <div className="p-3.5 bg-stone-50 rounded-xl border border-stone-200">
-                  <strong className="text-stone-900 block font-bold mb-1">Assignment 3 — Dual Address Derivation Pipeline</strong>
+                <div className="p-3.5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+                  <strong className="text-[#111111] block font-bold mb-1">Assignment 3 — Dual Address Derivation Pipeline</strong>
                   Take a raw 256-bit private key scalar and derive both its Ethereum 0x hex address and its Bitcoin Base58Check P2PKH address, verifying checksum algorithms.
                 </div>
-                <div className="p-3.5 bg-stone-50 rounded-xl border border-stone-200">
-                  <strong className="text-stone-900 block font-bold mb-1">Assignment 4 — Merkle Proof Verification Under Tampering</strong>
+                <div className="p-3.5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+                  <strong className="text-[#111111] block font-bold mb-1">Assignment 4 — Merkle Proof Verification Under Tampering</strong>
                   Build an 8-leaf Merkle tree, extract an inclusion proof for leaf #5, alter leaf #5's payload by 1 character, and verify that the calculated root fails to match the block commitment.
                 </div>
-                <div className="p-3.5 bg-stone-50 rounded-xl border border-stone-200">
-                  <strong className="text-stone-900 block font-bold mb-1">Assignment 5 — Deterministic Nonce Reuse Exploit Simulation</strong>
+                <div className="p-3.5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+                  <strong className="text-[#111111] block font-bold mb-1">Assignment 5 — Deterministic Nonce Reuse Exploit Simulation</strong>
                   Mathematically demonstrate private key extraction when two distinct messages are signed with identical ephemeral nonces $k$, proving the vulnerability of naive PRNGs.
                 </div>
               </div>
             </section>
 
             {/* PART 14 & 15: Assessment, References & Outcomes */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-1">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <Award size={15} />
                 <span>Part 14 &amp; 15 — Assessment, Academic Standards &amp; Competencies</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                 2.23, 2.24, 2.25 &amp; 2.26 Assessment, References &amp; Final Outcomes
               </h2>
 
               {/* 2.23 */}
               <div>
-                <h3 className="text-base font-bold text-[#18181b]">
+                <h3 className="text-base font-bold text-[#111111]">
                   2.23 Module 2 Knowledge Assessment (12 Questions)
                 </h3>
-                <p className="mt-1 text-xs text-stone-600 leading-relaxed">
+                <p className="mt-1 text-xs text-[#555555] leading-relaxed">
                   Students complete a 12-question rigorous technical examination covering hash pre-image properties, modular arithmetic, ECDSA (r, s) verification, nonce reuse attacks, HD derivation paths, and Merkle tree inclusion logic. Available in the <strong>Knowledge Quiz Tab</strong>.
                 </p>
               </div>
 
               {/* 2.24 */}
-              <div className="pt-4 border-t border-stone-100">
-                <h3 className="text-base font-bold text-[#18181b] mb-2">
+              <div className="pt-4 border-t border-[#E5E5E5]">
+                <h3 className="text-base font-bold text-[#111111] mb-2">
                   2.24 Official University and Technical References
                 </h3>
                 <div className="overflow-x-auto text-xs">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="border-b border-stone-200 bg-stone-50">
-                        <th className="p-2.5 font-bold text-stone-800">Resource / Institution</th>
-                        <th className="p-2.5 font-bold text-stone-800">Key Conceptual Contribution</th>
+                      <tr className="border-b border-[#E5E5E5] bg-[#FAFAFA]">
+                        <th className="p-2.5 font-bold text-[#111111]">Resource / Institution</th>
+                        <th className="p-2.5 font-bold text-[#111111]">Key Conceptual Contribution</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-100 text-stone-600">
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                       <tr>
-                        <td className="p-2.5 font-bold text-stone-900">Stanford CS255 (Introduction to Cryptography)</td>
+                        <td className="p-2.5 font-bold text-[#111111]">Stanford CS255 (Introduction to Cryptography)</td>
                         <td className="p-2.5">Hash functions, symmetric and asymmetric cryptography, digital signatures, ECC, and key management.</td>
                       </tr>
                       <tr>
-                        <td className="p-2.5 font-bold text-stone-900">MIT (Foundations of Cryptography)</td>
+                        <td className="p-2.5 font-bold text-[#111111]">MIT (Foundations of Cryptography)</td>
                         <td className="p-2.5">Mathematical foundations, finite groups, cryptographic security definitions, and signature hardness proofs.</td>
                       </tr>
                       <tr>
-                        <td className="p-2.5 font-bold text-stone-900">NIST (FIPS 180-4 / 186-5)</td>
+                        <td className="p-2.5 font-bold text-[#111111]">NIST (FIPS 180-4 / 186-5)</td>
                         <td className="p-2.5">Federal standards for secure hash algorithms (SHA) and digital signature standards (ECDSA).</td>
                       </tr>
                       <tr>
-                        <td className="p-2.5 font-bold text-stone-900">Bitcoin BIP-32 / BIP-39 Specification</td>
+                        <td className="p-2.5 font-bold text-[#111111]">Bitcoin BIP-32 / BIP-39 Specification</td>
                         <td className="p-2.5">Hierarchical Deterministic wallets, mnemonic entropy encoding, and master child key derivation.</td>
                       </tr>
                     </tbody>
@@ -1547,36 +1547,36 @@ if __name__ == "__main__":
               </div>
 
               {/* 2.25 */}
-              <div className="pt-4 border-t border-stone-100">
-                <h3 className="text-base font-bold text-[#18181b] mb-1">
+              <div className="pt-4 border-t border-[#E5E5E5]">
+                <h3 className="text-base font-bold text-[#111111] mb-1">
                   2.25 Module 2 Completion Tracker (24 Core Competencies)
                 </h3>
-                <p className="text-xs text-stone-600">
+                <p className="text-xs text-[#555555]">
                   Track your mastery across all 24 required learning outcomes in the <strong>Learning Tracker Tab</strong>.
                 </p>
               </div>
 
               {/* 2.26 */}
-              <div className="pt-4 border-t border-stone-100">
-                <h3 className="text-base font-bold text-[#18181b] mb-2">
+              <div className="pt-4 border-t border-[#E5E5E5]">
+                <h3 className="text-base font-bold text-[#111111] mb-2">
                   2.26 Final Learning Outcomes &amp; Next Module Progression
                 </h3>
-                <p className="text-xs text-stone-600 leading-relaxed mb-4">
+                <p className="text-xs text-[#555555] leading-relaxed mb-4">
                   Graduates of Module 2 possess complete mathematical and practical fluency with one-way hashing, elliptic curve discrete logarithms, digital signature authentication, and logarithmic Merkle tree proofs.
                 </p>
-                <div className="rounded-2xl bg-gradient-to-br from-stone-900 via-stone-950 to-orange-950 p-6 text-white">
+                <div className="rounded-2xl bg-gradient-to-br from-[#111111] via-[#111111] to-orange-950 p-6 text-white">
                   <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-orange-400 block mb-1">
                     Up Next in Track
                   </span>
                   <h4 className="text-lg font-bold">
                     Module 3 — Distributed Systems &amp; Consensus Mechanisms
                   </h4>
-                  <p className="text-xs text-stone-300 mt-2 leading-relaxed">
+                  <p className="text-xs text-neutral-300 mt-2 leading-relaxed">
                     Explore how independent network nodes communicate, coordinate, tolerate Byzantine failures, and reach agreement on transaction ordering without central coordinators.
                   </p>
                   <button
                     onClick={() => navigate("/learning/blockchain/consensus")}
-                    className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#f97316] text-white text-xs font-bold hover:bg-[#ea580c] transition cursor-pointer"
+                    className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FF6B2C] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer"
                   >
                     <span>Proceed to Module 3: Distributed Consensus</span>
                     <ArrowRight size={14} />
@@ -1593,11 +1593,11 @@ if __name__ == "__main__":
         {activeTab === "interactive-tools" && (
           <div className="space-y-8">
             {/* Interactive Tool 1: Live Merkle Tree Builder & Sibling Path Inspector */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div>
                   <span className="font-mono text-xs font-bold uppercase tracking-wider text-amber-700">Interactive Tool 1</span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                     Live Binary Merkle Tree Builder &amp; Proof Inspector
                   </h2>
                 </div>
@@ -1611,20 +1611,20 @@ if __name__ == "__main__":
                     ]);
                     setSelectedLeafIndex(2);
                   }}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 text-xs font-bold text-stone-700 hover:bg-stone-50 transition cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E5E5E5] text-xs font-bold text-[#555555] hover:bg-[#FAFAFA] transition cursor-pointer"
                 >
                   <RefreshCw size={13} />
                   <span>Reset Default 4 Leaves</span>
                 </button>
               </div>
 
-              <p className="text-xs sm:text-sm text-stone-600 mb-6 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#555555] mb-6 leading-relaxed">
                 Add or remove transactions below. Observe how the leaf hashes, intermediate pairwise hashes, and top-level Merkle Root recompute in real time. Click any leaf transaction to highlight its logarithmic sibling proof path!
               </p>
 
               {/* Transactions List & Add Controls */}
-              <div className="mb-6 p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                <label className="block text-xs font-bold text-stone-800 mb-2">
+              <div className="mb-6 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <label className="block text-xs font-bold text-[#111111] mb-2">
                   Committed Transactions ({merkleTransactions.length} Leaves):
                 </label>
                 <div className="flex flex-wrap gap-2 mb-3">
@@ -1636,8 +1636,8 @@ if __name__ == "__main__":
                         onClick={() => setSelectedLeafIndex(idx)}
                         className={`flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-mono cursor-pointer transition-all ${
                           isSelected
-                            ? "bg-[#f97316] text-white shadow-xs font-bold"
-                            : "bg-white border border-stone-300 text-stone-700 hover:border-orange-300"
+                            ? "bg-[#FF6B2C] text-white shadow-xs font-bold"
+                            : "bg-white border border-[#D4D4D8] text-[#555555] hover:border-orange-300"
                         }`}
                       >
                         <span>#{idx}: {tx}</span>
@@ -1647,7 +1647,7 @@ if __name__ == "__main__":
                               e.stopPropagation();
                               handleRemoveTransaction(idx);
                             }}
-                            className="hover:text-red-300 text-stone-400 font-bold ml-1 cursor-pointer"
+                            className="hover:text-red-300 text-neutral-400 font-bold ml-1 cursor-pointer"
                             title="Remove transaction"
                           >
                             &times;
@@ -1664,7 +1664,7 @@ if __name__ == "__main__":
                     value={newTxInput}
                     onChange={(e) => setNewTxInput(e.target.value)}
                     placeholder="e.g. Eve sends Frank 75"
-                    className="flex-1 p-2 rounded-xl border border-stone-300 bg-white font-mono text-xs focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                    className="flex-1 p-2 rounded-xl border border-[#D4D4D8] bg-white font-mono text-xs focus:outline-none focus:ring-2 focus:ring-orange-500/20"
                     onKeyDown={(e) => e.key === "Enter" && handleAddTransaction()}
                   />
                   <button
@@ -1677,7 +1677,7 @@ if __name__ == "__main__":
               </div>
 
               {/* Merkle Root Highlight Box */}
-              <div className="p-4 rounded-2xl bg-stone-900 text-stone-100 font-mono text-xs mb-6">
+              <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs mb-6">
                 <span className="text-amber-400 block text-[10px] uppercase tracking-wider mb-1">
                   Merkle Root (Committed in Block Header):
                 </span>
@@ -1695,8 +1695,8 @@ if __name__ == "__main__":
                   const isLeafLevel = lvlIdx === 0;
 
                   return (
-                    <div key={lvlIdx} className="p-4 rounded-2xl border border-stone-200 bg-stone-50/50">
-                      <div className="text-[11px] font-mono font-bold uppercase text-stone-600 mb-2">
+                    <div key={lvlIdx} className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
+                      <div className="text-[11px] font-mono font-bold uppercase text-[#555555] mb-2">
                         {isRootLevel ? "Level Root (Top)" : isLeafLevel ? "Level 0 (Leaf Hashes)" : `Level ${lvlIdx} (Intermediate)`}
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2">
@@ -1705,10 +1705,10 @@ if __name__ == "__main__":
                           return (
                             <div
                               key={nodeIdx}
-                              className="p-2.5 rounded-xl bg-white border border-stone-200 font-mono text-[11px]"
+                              className="p-2.5 rounded-xl bg-white border border-[#E5E5E5] font-mono text-[11px]"
                             >
-                              <div className="text-stone-400 text-[10px]">Node [{lvlIdx}][{nodeIdx}]</div>
-                              <div className="font-bold text-stone-800 truncate" title={hashStr}>
+                              <div className="text-neutral-400 text-[10px]">Node [{lvlIdx}][{nodeIdx}]</div>
+                              <div className="font-bold text-[#111111] truncate" title={hashStr}>
                                 {hashStr.slice(0, 16)}...
                               </div>
                             </div>
@@ -1742,11 +1742,11 @@ if __name__ == "__main__":
             </section>
 
             {/* Interactive Tool 2: Live Address Derivation Playground */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div>
                   <span className="font-mono text-xs font-bold uppercase tracking-wider text-amber-700">Interactive Tool 2</span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                     Live Private Key &amp; Address Derivation Simulator
                   </h2>
                 </div>
@@ -1759,30 +1759,30 @@ if __name__ == "__main__":
                 </button>
               </div>
 
-              <p className="text-xs sm:text-sm text-stone-600 mb-6 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#555555] mb-6 leading-relaxed">
                 Watch how a 256-bit private key scalar performs elliptic curve point multiplication \(Q = d \cdot G\), serializes uncompressed coordinates, and branches into Ethereum's Keccak-256 vs. Bitcoin's Double-Hash addresses!
               </p>
 
               <div className="space-y-4 font-mono text-xs">
                 {/* 1. Private Key Input */}
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                  <label className="block text-[11px] font-bold text-stone-700 uppercase mb-1">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <label className="block text-[11px] font-bold text-[#555555] uppercase mb-1">
                     1. Private Key (256-bit Secret Scalar d):
                   </label>
                   <input
                     type="text"
                     value={simPrivateKey}
                     onChange={(e) => setSimPrivateKey(e.target.value)}
-                    className="w-full p-2.5 rounded-xl border border-stone-300 bg-white font-mono text-xs focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                    className="w-full p-2.5 rounded-xl border border-[#D4D4D8] bg-white font-mono text-xs focus:outline-none focus:ring-2 focus:ring-orange-500/20"
                   />
                 </div>
 
                 {/* 2. secp256k1 Public Key */}
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                  <span className="block text-[11px] font-bold text-stone-700 uppercase mb-1">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <span className="block text-[11px] font-bold text-[#555555] uppercase mb-1">
                     2. secp256k1 Public Key Point Q = d * G (65-Byte Uncompressed):
                   </span>
-                  <div className="break-all bg-white p-2.5 rounded-xl border border-stone-300 text-stone-800">
+                  <div className="break-all bg-white p-2.5 rounded-xl border border-[#D4D4D8] text-[#111111]">
                     {derivedKeys.uncompressedPubKey}
                   </div>
                 </div>
@@ -1793,7 +1793,7 @@ if __name__ == "__main__":
                     <span className="block text-xs font-bold text-amber-900 uppercase tracking-wider mb-2">
                       Ethereum Address Derivation:
                     </span>
-                    <p className="text-[11px] text-stone-600 mb-2">
+                    <p className="text-[11px] text-[#555555] mb-2">
                       Formula: <code className="bg-white px-1 py-0.5 rounded">0x + Last20Bytes(Keccak256(pubKey[1:]))</code>
                     </p>
                     <div className="p-3 bg-white rounded-xl border border-amber-300 font-bold text-amber-950 break-all text-sm">
@@ -1805,7 +1805,7 @@ if __name__ == "__main__":
                     <span className="block text-xs font-bold text-orange-900 uppercase tracking-wider mb-2">
                       Bitcoin P2PKH Address Derivation:
                     </span>
-                    <p className="text-[11px] text-stone-600 mb-2">
+                    <p className="text-[11px] text-[#555555] mb-2">
                       Formula: <code className="bg-white px-1 py-0.5 rounded">Base58Check(0x00 || RIPEMD160(SHA256(pubKey)))</code>
                     </p>
                     <div className="p-3 bg-white rounded-xl border border-orange-300 font-bold text-orange-950 break-all text-sm">
@@ -1817,12 +1817,12 @@ if __name__ == "__main__":
             </section>
 
             {/* Interactive Tool 3: Hash Function Showdown */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <span className="font-mono text-xs font-bold uppercase tracking-wider text-amber-700">Interactive Tool 3</span>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mb-2">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-2">
                 Cryptographic Hash Showdown (SHA-256 vs. Keccak-256 vs. SHA3-256)
               </h2>
-              <p className="text-xs sm:text-sm text-stone-600 mb-4 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#555555] mb-4 leading-relaxed">
                 Test any input string. Notice how Keccak-256 (Ethereum) and SHA3-256 (NIST) yield completely different outputs due to domain-separation padding!
               </p>
 
@@ -1832,23 +1832,23 @@ if __name__ == "__main__":
                   value={hashInput}
                   onChange={(e) => setHashInput(e.target.value)}
                   placeholder="Enter message..."
-                  className="w-full p-3 rounded-xl border border-stone-300 font-mono text-sm bg-stone-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                  className="w-full p-3 rounded-xl border border-[#D4D4D8] font-mono text-sm bg-[#FAFAFA] focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500/20"
                 />
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 font-mono text-xs">
-                  <div className="p-3.5 rounded-xl bg-stone-900 text-stone-200">
-                    <span className="text-stone-400 block text-[10px] uppercase">SHA-256 (Bitcoin):</span>
+                  <div className="p-3.5 rounded-xl bg-[#111111] text-neutral-200">
+                    <span className="text-neutral-400 block text-[10px] uppercase">SHA-256 (Bitcoin):</span>
                     <div className="text-emerald-400 break-all">{sha256Digest}</div>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-stone-900 text-stone-200">
-                    <span className="text-stone-400 block text-[10px] uppercase">Double SHA-256 (Bitcoin Block Hash):</span>
+                  <div className="p-3.5 rounded-xl bg-[#111111] text-neutral-200">
+                    <span className="text-neutral-400 block text-[10px] uppercase">Double SHA-256 (Bitcoin Block Hash):</span>
                     <div className="text-emerald-400 break-all">{doubleSha256Digest}</div>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-stone-900 text-stone-200">
+                  <div className="p-3.5 rounded-xl bg-[#111111] text-neutral-200">
                     <span className="text-amber-400 block text-[10px] uppercase">Keccak-256 (Ethereum Standard):</span>
                     <div className="text-amber-300 break-all">{keccakDigest}</div>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-stone-900 text-stone-200">
+                  <div className="p-3.5 rounded-xl bg-[#111111] text-neutral-200">
                     <span className="text-orange-400 block text-[10px] uppercase">Standardized SHA3-256 (NIST FIPS 202):</span>
                     <div className="text-orange-300 break-all">{sha3Digest}</div>
                   </div>
@@ -1863,11 +1863,11 @@ if __name__ == "__main__":
            ========================================================================= */}
         {activeTab === "python-code" && (
           <div className="space-y-6">
-            <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div>
                   <span className="font-mono text-xs font-bold uppercase tracking-wider text-amber-700">Part 12 — Practical Lab</span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                     Building the Blockchain Cryptography Toolkit in Python
                   </h2>
                 </div>
@@ -1880,48 +1880,48 @@ if __name__ == "__main__":
                 </button>
               </div>
 
-              <p className="text-xs sm:text-sm text-stone-600 mb-6 leading-relaxed">
-                This comprehensive Python script implements production-grade cryptography using <code className="bg-stone-100 px-1 rounded text-stone-800">cryptography</code> and <code className="bg-stone-100 px-1 rounded text-stone-800">pycryptodome</code>: SHA-256, Keccak-256, secp256k1 key generation, ECDSA signing and verification, Ethereum address derivation, and binary Merkle tree proofs with domain separation.
+              <p className="text-xs sm:text-sm text-[#555555] mb-6 leading-relaxed">
+                This comprehensive Python script implements production-grade cryptography using <code className="bg-[#F4F4F5] px-1 rounded text-[#111111]">cryptography</code> and <code className="bg-[#F4F4F5] px-1 rounded text-[#111111]">pycryptodome</code>: SHA-256, Keccak-256, secp256k1 key generation, ECDSA signing and verification, Ethereum address derivation, and binary Merkle tree proofs with domain separation.
               </p>
 
-              <div className="relative rounded-2xl bg-stone-950 p-4 sm:p-6 text-stone-200 font-mono text-xs overflow-x-auto shadow-inner">
+              <div className="relative rounded-2xl bg-[#111111] p-4 sm:p-6 text-neutral-200 font-mono text-xs overflow-x-auto shadow-inner">
                 <pre className="leading-relaxed overflow-x-auto [scrollbar-width:thin]">
                   <code>{pythonLabCode}</code>
                 </pre>
               </div>
 
               {/* Lab Execution Instructions & Section 2.21 Tech Requirements */}
-              <div className="mt-8 border-t border-stone-200 pt-6">
-                <h3 className="text-base font-bold text-stone-900 mb-3">
+              <div className="mt-8 border-t border-[#E5E5E5] pt-6">
+                <h3 className="text-base font-bold text-[#111111] mb-3">
                   2.21 Lab Execution &amp; Technical Requirements
                 </h3>
-                <div className="overflow-x-auto rounded-2xl border border-stone-200 mb-6">
+                <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5] mb-6">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-stone-50 border-b border-stone-200 font-bold text-stone-700">
+                    <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] font-bold text-[#555555]">
                       <tr>
                         <th className="p-2.5">Component</th>
                         <th className="p-2.5">Technology Specification</th>
                         <th className="p-2.5">Role</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200 text-stone-600">
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                       <tr>
-                        <td className="p-2.5 font-bold text-stone-900">Programming Language</td>
+                        <td className="p-2.5 font-bold text-[#111111]">Programming Language</td>
                         <td className="p-2.5 font-mono">Python 3.10+</td>
                         <td className="p-2.5">Core implementation language</td>
                       </tr>
                       <tr>
-                        <td className="p-2.5 font-bold text-stone-900">Elliptic Curve &amp; Signatures</td>
+                        <td className="p-2.5 font-bold text-[#111111]">Elliptic Curve &amp; Signatures</td>
                         <td className="p-2.5 font-mono">cryptography (pyca/cryptography)</td>
                         <td className="p-2.5">secp256k1 key generation, ECDSA signing, and validation</td>
                       </tr>
                       <tr>
-                        <td className="p-2.5 font-bold text-stone-900">Ethereum Hashing</td>
+                        <td className="p-2.5 font-bold text-[#111111]">Ethereum Hashing</td>
                         <td className="p-2.5 font-mono">pycryptodome (Crypto.Hash.keccak)</td>
                         <td className="p-2.5">Accurate Keccak-256 address derivation</td>
                       </tr>
                       <tr>
-                        <td className="p-2.5 font-bold text-stone-900">Secure Randomness</td>
+                        <td className="p-2.5 font-bold text-[#111111]">Secure Randomness</td>
                         <td className="p-2.5 font-mono">secrets (Python standard library)</td>
                         <td className="p-2.5">CSPRNG entropy for keys and nonces</td>
                       </tr>
@@ -1929,13 +1929,13 @@ if __name__ == "__main__":
                   </table>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs">
-                  <h4 className="font-bold text-stone-900 mb-1">Terminal Execution:</h4>
-                  <div className="bg-stone-900 text-stone-100 p-2.5 rounded-xl font-mono text-xs mb-2">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                  <h4 className="font-bold text-[#111111] mb-1">Terminal Execution:</h4>
+                  <div className="bg-[#111111] text-neutral-100 p-2.5 rounded-xl font-mono text-xs mb-2">
                     pip install cryptography pycryptodome<br />
                     python cryptography_lab.py
                   </div>
-                  <p className="text-stone-600">
+                  <p className="text-[#555555]">
                     Expected output demonstrates valid signatures, failure on tampered payloads, derived 0x Ethereum address, and successful Merkle proof verification.
                   </p>
                 </div>
@@ -1949,17 +1949,17 @@ if __name__ == "__main__":
            ========================================================================= */}
         {activeTab === "quiz" && (
           <div className="space-y-6">
-            <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                 <div>
                   <span className="font-mono text-xs font-bold uppercase tracking-wider text-amber-700">Part 14 — Section 2.23</span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                     Module 2 Knowledge Assessment (12 Questions)
                   </h2>
                 </div>
                 <div className="text-right">
-                  <span className="text-xs font-mono font-bold text-stone-500">Score: {score} / 12</span>
-                  <div className="text-xs font-bold text-stone-800">
+                  <span className="text-xs font-mono font-bold text-[#6B6B6B]">Score: {score} / 12</span>
+                  <div className="text-xs font-bold text-[#111111]">
                     {Object.keys(selectedAnswers).length} of 12 Answered
                   </div>
                 </div>
@@ -1992,14 +1992,14 @@ if __name__ == "__main__":
                   return (
                     <div
                       key={q.id}
-                      className="p-5 rounded-2xl border border-stone-200 bg-stone-50/40 hover:bg-stone-50/80 transition"
+                      className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/40 hover:bg-[#FAFAFA]/80 transition"
                     >
-                      <h4 className="font-bold text-sm text-stone-900 mb-3">{q.question}</h4>
+                      <h4 className="font-bold text-sm text-[#111111] mb-3">{q.question}</h4>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
                         {q.options.map((opt, oIdx) => {
                           const isOptionSelected = selected === oIdx;
-                          let btnStyle = "bg-white border-stone-200 text-stone-700 hover:border-orange-300";
+                          let btnStyle = "bg-white border-[#E5E5E5] text-[#555555] hover:border-orange-300";
 
                           if (quizSubmitted) {
                             if (oIdx === q.correctIndex) {
@@ -2008,7 +2008,7 @@ if __name__ == "__main__":
                               btnStyle = "bg-rose-100 border-rose-500 text-rose-950 font-bold";
                             }
                           } else if (isOptionSelected) {
-                            btnStyle = "bg-orange-50 border-[#f97316] text-[#ea580c] font-bold";
+                            btnStyle = "bg-orange-50 border-[#FF6B2C] text-[#C2410C] font-bold";
                           }
 
                           return (
@@ -2027,8 +2027,8 @@ if __name__ == "__main__":
                       </div>
 
                       {quizSubmitted && (
-                        <div className="mt-3 p-3 rounded-xl bg-white border border-stone-200 text-xs text-stone-600 leading-relaxed">
-                          <strong className="text-stone-900 block mb-0.5">Explanation:</strong>
+                        <div className="mt-3 p-3 rounded-xl bg-white border border-[#E5E5E5] text-xs text-[#555555] leading-relaxed">
+                          <strong className="text-[#111111] block mb-0.5">Explanation:</strong>
                           {q.explanation}
                         </div>
                       )}
@@ -2037,15 +2037,15 @@ if __name__ == "__main__":
                 })}
               </div>
 
-              <div className="mt-8 flex items-center justify-between pt-6 border-t border-stone-200">
+              <div className="mt-8 flex items-center justify-between pt-6 border-t border-[#E5E5E5]">
                 {!quizSubmitted ? (
                   <button
                     onClick={handleSubmitQuiz}
                     disabled={Object.keys(selectedAnswers).length < 12}
                     className={`px-6 py-3 rounded-xl text-xs font-bold transition shadow-xs ${
                       Object.keys(selectedAnswers).length === 12
-                        ? "bg-[#f97316] text-white hover:bg-[#ea580c] cursor-pointer"
-                        : "bg-stone-200 text-stone-400 cursor-not-allowed"
+                        ? "bg-[#FF6B2C] text-white hover:bg-[#C2410C] cursor-pointer"
+                        : "bg-[#E5E5E5] text-neutral-400 cursor-not-allowed"
                     }`}
                   >
                     Submit Assessment (12 Questions)
@@ -2053,7 +2053,7 @@ if __name__ == "__main__":
                 ) : (
                   <button
                     onClick={handleRetakeQuiz}
-                    className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl border border-stone-300 text-xs font-bold text-stone-700 hover:bg-stone-50 transition cursor-pointer"
+                    className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl border border-[#D4D4D8] text-xs font-bold text-[#555555] hover:bg-[#FAFAFA] transition cursor-pointer"
                   >
                     <RefreshCw size={14} />
                     <span>Retake Quiz</span>
@@ -2069,11 +2069,11 @@ if __name__ == "__main__":
            ========================================================================= */}
         {activeTab === "checklist" && (
           <div className="space-y-6">
-            <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                 <div>
                   <span className="font-mono text-xs font-bold uppercase tracking-wider text-amber-700">Part 15 — Section 2.25</span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                     Module 2 Competency &amp; Completion Tracker
                   </h2>
                 </div>
@@ -2085,7 +2085,7 @@ if __name__ == "__main__":
               </div>
 
               {/* Progress Bar */}
-              <div className="w-full bg-stone-100 rounded-full h-3 mb-6 overflow-hidden border border-stone-200">
+              <div className="w-full bg-[#F4F4F5] rounded-full h-3 mb-6 overflow-hidden border border-[#E5E5E5]">
                 <div
                   className="bg-gradient-to-r from-orange-500 to-amber-600 h-full rounded-full transition-all duration-500"
                   style={{ width: `${progressPercent}%` }}
@@ -2102,13 +2102,13 @@ if __name__ == "__main__":
                       className={`p-3.5 rounded-2xl border transition cursor-pointer flex items-center gap-3 ${
                         isChecked
                           ? "bg-emerald-50/70 border-emerald-200 text-emerald-950 font-medium"
-                          : "bg-stone-50/50 border-stone-200 text-stone-700 hover:bg-white"
+                          : "bg-[#FAFAFA]/50 border-[#E5E5E5] text-[#555555] hover:bg-white"
                       }`}
                     >
                       {isChecked ? (
                         <CheckSquare size={18} className="text-emerald-600 shrink-0" />
                       ) : (
-                        <Square size={18} className="text-stone-400 shrink-0" />
+                        <Square size={18} className="text-neutral-400 shrink-0" />
                       )}
                       <span className="text-xs leading-snug">{item}</span>
                     </div>
@@ -2117,13 +2117,13 @@ if __name__ == "__main__":
               </div>
 
               {/* Next Module Preview */}
-              <div className="rounded-2xl border border-stone-200 bg-stone-50 p-6 flex flex-wrap items-center justify-between gap-4">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-6 flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <span className="text-[10px] font-mono font-bold uppercase text-orange-700">Up Next &bull; Module 3</span>
-                  <h3 className="text-base font-bold text-stone-900 mt-0.5">
+                  <h3 className="text-base font-bold text-[#111111] mt-0.5">
                     Bitcoin Architecture, Transactions and the UTXO Model
                   </h3>
-                  <p className="text-xs text-stone-600 max-w-xl mt-1 leading-relaxed">
+                  <p className="text-xs text-[#555555] max-w-xl mt-1 leading-relaxed">
                     Investigate Bitcoin's internal architecture, transaction inputs and outputs, UTXO set validation, transaction serialization, Bitcoin Script, fees, mempools, and the end-to-end transaction lifecycle.
                   </p>
                 </div>

@@ -113,14 +113,14 @@ export function InvertedIndexDiagram() {
     .sort((a, b) => b.finalScore - a.finalScore);
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-100 text-orange-800 mb-1">
             <Search className="w-3.5 h-3.5 text-orange-600" />
             Inverted Index & Scoring
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             Query Tokenizer, Postings List & Weighted Scoring Evaluator
           </h4>
         </div>
@@ -131,8 +131,8 @@ export function InvertedIndexDiagram() {
               onClick={() => setSearchQuery(q)}
               className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${
                 searchQuery === q
-                  ? "bg-stone-900 text-white shadow-xs"
-                  : "bg-white border border-stone-200 text-stone-600 hover:bg-stone-100"
+                  ? "bg-[#111111] text-white shadow-xs"
+                  : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
               }`}
             >
               {q}
@@ -143,22 +143,22 @@ export function InvertedIndexDiagram() {
 
       {/* Query Bar & Weights Tuner */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-4">
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <label className="text-xs font-semibold text-stone-700 block mb-1">Search Query</label>
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <label className="text-xs font-semibold text-[#555555] block mb-1">Search Query</label>
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full text-xs font-mono p-2 border border-stone-300 rounded-lg bg-stone-50 text-stone-900"
+            className="w-full text-xs font-mono p-2 border border-[#D4D4D8] rounded-lg bg-[#FAFAFA] text-[#111111]"
             placeholder="Type search terms..."
           />
-          <div className="text-[10px] text-stone-700 mt-1">
+          <div className="text-[10px] text-[#555555] mt-1">
             Parsed Tokens: <code className="text-orange-700">{JSON.stringify(queryTerms)}</code>
           </div>
         </div>
 
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="flex justify-between text-xs font-medium text-stone-700">
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="flex justify-between text-xs font-medium text-[#555555]">
             <span>Title Weight (w_t):</span>
             <span className="font-mono font-bold text-orange-600">{titleWeight}</span>
           </div>
@@ -173,8 +173,8 @@ export function InvertedIndexDiagram() {
           />
         </div>
 
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="flex justify-between text-xs font-medium text-stone-700">
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="flex justify-between text-xs font-medium text-[#555555]">
             <span>Skill Match (w_s):</span>
             <span className="font-mono font-bold text-orange-600">{skillWeight}</span>
           </div>
@@ -189,8 +189,8 @@ export function InvertedIndexDiagram() {
           />
         </div>
 
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="flex justify-between text-xs font-medium text-stone-700">
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="flex justify-between text-xs font-medium text-[#555555]">
             <span>Freshness Decay (w_f):</span>
             <span className="font-mono font-bold text-orange-600">{freshnessWeight}</span>
           </div>
@@ -209,8 +209,8 @@ export function InvertedIndexDiagram() {
       {/* Inverted Index Representation vs Ranked Results */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Postings List View */}
-        <div className="p-4 rounded-xl bg-stone-900 text-stone-100 font-mono text-xs">
-          <div className="flex items-center justify-between pb-2 mb-2 border-b border-stone-800 text-stone-400 text-[11px]">
+        <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs">
+          <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#111111] text-neutral-400 text-[11px]">
             <span>Inverted Index Postings Dictionary</span>
             <span>Index Status: Ready</span>
           </div>
@@ -232,15 +232,15 @@ export function InvertedIndexDiagram() {
               <span className="text-emerald-400">[job_101 (skill)]</span>
             </div>
           </div>
-          <div className="mt-3 pt-2 border-t border-stone-800 text-[10px] text-stone-400">
+          <div className="mt-3 pt-2 border-t border-[#111111] text-[10px] text-neutral-400">
             <strong>Retrieval vs Ranking:</strong> Inverted index performs instant \(O(1)\) term
             intersection. Scoring formula \(Score = w_t T + w_s S + w_f F\) ranks matched documents.
           </div>
         </div>
 
         {/* Ranked Results Output */}
-        <div className="p-4 rounded-xl bg-white border border-stone-200">
-          <div className="text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="text-xs font-bold uppercase tracking-wider text-[#555555] mb-2">
             Ranked Candidate Results ({scoredDocs.length} matches)
           </div>
           <div className="space-y-2">
@@ -248,16 +248,16 @@ export function InvertedIndexDiagram() {
               scoredDocs.map((doc, idx) => (
                 <div
                   key={doc.id}
-                  className="p-2.5 rounded-lg border border-stone-200 bg-stone-50 flex items-center justify-between"
+                  className="p-2.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] flex items-center justify-between"
                 >
                   <div>
-                    <div className="text-xs font-bold text-stone-900 flex items-center gap-1.5">
-                      <span className="w-4 h-4 rounded-full bg-stone-200 text-stone-700 flex items-center justify-center text-[10px]">
+                    <div className="text-xs font-bold text-[#111111] flex items-center gap-1.5">
+                      <span className="w-4 h-4 rounded-full bg-[#E5E5E5] text-[#555555] flex items-center justify-center text-[10px]">
                         {idx + 1}
                       </span>
                       {doc.title}
                     </div>
-                    <div className="text-[11px] text-stone-700 mt-0.5">
+                    <div className="text-[11px] text-[#555555] mt-0.5">
                       {doc.skills.join(", ")} • {doc.location} • {doc.daysAgo}d ago
                     </div>
                   </div>
@@ -265,14 +265,14 @@ export function InvertedIndexDiagram() {
                     <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-orange-100 text-orange-800">
                       Score: {doc.finalScore}
                     </span>
-                    <div className="text-[10px] text-stone-700 mt-0.5">
+                    <div className="text-[10px] text-[#555555] mt-0.5">
                       T:{doc.normTitle} S:{doc.normSkill} F:{doc.normFreshness}
                     </div>
                   </div>
                 </div>
               ))
             ) : (
-              <div className="p-4 text-center text-xs text-stone-700 italic">
+              <div className="p-4 text-center text-xs text-[#555555] italic">
                 No matching documents found in inverted index for query.
               </div>
             )}
@@ -303,14 +303,14 @@ export function FeedFanoutDiagram() {
   const readQueriesPerSec = ((activeReaders * readPerUserDay) / 86400).toFixed(1);
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-1">
             <Share2 className="w-3.5 h-3.5 text-emerald-600" />
             Feed Architecture Tradeoff Matrix
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             Fan-Out-on-Write vs. Fan-Out-on-Read Capacity & Amplification
           </h4>
         </div>
@@ -320,7 +320,7 @@ export function FeedFanoutDiagram() {
               setFollowersCount(200000);
               setPostsPerHour(20);
             }}
-            className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-900 text-white shadow-xs"
+            className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#111111] text-white shadow-xs"
           >
             PrepSpaces Course Blast (200k Followers)
           </button>
@@ -329,7 +329,7 @@ export function FeedFanoutDiagram() {
               setFollowersCount(1500);
               setPostsPerHour(2);
             }}
-            className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-stone-300 text-stone-700 hover:bg-stone-100"
+            className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-[#D4D4D8] text-[#555555] hover:bg-[#F4F4F5]"
           >
             Standard Instructor (1.5k Followers)
           </button>
@@ -338,8 +338,8 @@ export function FeedFanoutDiagram() {
 
       {/* Interactive Controls */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-4">
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="flex justify-between text-xs font-semibold text-stone-800">
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="flex justify-between text-xs font-semibold text-[#111111]">
             <span>Publisher Followers:</span>
             <span className="font-mono text-orange-600 font-bold">{followersCount.toLocaleString()}</span>
           </div>
@@ -354,8 +354,8 @@ export function FeedFanoutDiagram() {
           />
         </div>
 
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="flex justify-between text-xs font-semibold text-stone-800">
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="flex justify-between text-xs font-semibold text-[#111111]">
             <span>Announcements / Hour:</span>
             <span className="font-mono text-orange-600 font-bold">{postsPerHour} posts</span>
           </div>
@@ -370,8 +370,8 @@ export function FeedFanoutDiagram() {
           />
         </div>
 
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="flex justify-between text-xs font-semibold text-stone-800">
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="flex justify-between text-xs font-semibold text-[#111111]">
             <span>Active Readers:</span>
             <span className="font-mono text-orange-600 font-bold">{activeReaders.toLocaleString()}</span>
           </div>
@@ -386,8 +386,8 @@ export function FeedFanoutDiagram() {
           />
         </div>
 
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="flex justify-between text-xs font-semibold text-stone-800">
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="flex justify-between text-xs font-semibold text-[#111111]">
             <span>Daily Feeds Read / User:</span>
             <span className="font-mono text-orange-600 font-bold">{readPerUserDay} reads</span>
           </div>
@@ -406,13 +406,13 @@ export function FeedFanoutDiagram() {
       {/* Comparison Grid: Write vs Read vs Hybrid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* Pattern A: Fan-Out-on-Write */}
-        <div className="p-4 rounded-xl bg-white border border-stone-200 flex flex-col justify-between">
+        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] flex flex-col justify-between">
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-stone-700 flex items-center justify-between">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#555555] flex items-center justify-between">
               <span>Pattern A: Fan-Out-on-Write</span>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 font-bold">Push</span>
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#F4F4F5] text-[#111111] font-bold">Push</span>
             </div>
-            <div className="mt-3 space-y-1.5 text-xs text-stone-700">
+            <div className="mt-3 space-y-1.5 text-xs text-[#555555]">
               <div>
                 <strong>Write Amplification:</strong>{" "}
                 <span className="font-mono text-rose-600 font-bold">
@@ -428,20 +428,20 @@ export function FeedFanoutDiagram() {
               </div>
             </div>
           </div>
-          <p className="text-[11px] text-stone-700 mt-3 pt-2 border-t border-stone-100">
+          <p className="text-[11px] text-[#555555] mt-3 pt-2 border-t border-[#E5E5E5]">
             Optimal for standard publishers with &lt; 5k followers. Suffers severe write lag for
             celebrity/enterprise accounts.
           </p>
         </div>
 
         {/* Pattern B: Fan-Out-on-Read */}
-        <div className="p-4 rounded-xl bg-white border border-stone-200 flex flex-col justify-between">
+        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] flex flex-col justify-between">
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-stone-700 flex items-center justify-between">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#555555] flex items-center justify-between">
               <span>Pattern B: Fan-Out-on-Read</span>
               <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">Pull</span>
             </div>
-            <div className="mt-3 space-y-1.5 text-xs text-stone-700">
+            <div className="mt-3 space-y-1.5 text-xs text-[#555555]">
               <div>
                 <strong>Write Amplification:</strong>{" "}
                 <span className="font-mono text-emerald-600 font-bold">Zero (1 DB write per post)</span>
@@ -455,14 +455,14 @@ export function FeedFanoutDiagram() {
               </div>
             </div>
           </div>
-          <p className="text-[11px] text-stone-700 mt-3 pt-2 border-t border-stone-100">
+          <p className="text-[11px] text-[#555555] mt-3 pt-2 border-t border-[#E5E5E5]">
             Optimal for inactive users or massive publishers (200k+ followers) where writing to all
             inboxes would cause worker backlogs.
           </p>
         </div>
 
         {/* Pattern C: Hybrid Architecture */}
-        <div className="p-4 rounded-xl bg-stone-900 text-stone-100 flex flex-col justify-between">
+        <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 flex flex-col justify-between">
           <div>
             <div className="text-xs font-bold uppercase tracking-wider text-orange-400 flex items-center justify-between">
               <span>Pattern C: Hybrid Fan-Out</span>
@@ -470,7 +470,7 @@ export function FeedFanoutDiagram() {
                 Industry Best Practice
               </span>
             </div>
-            <div className="mt-3 space-y-1.5 text-xs text-stone-300">
+            <div className="mt-3 space-y-1.5 text-xs text-neutral-300">
               <div>
                 • <strong>Standard Creators:</strong> Push into follower inboxes on write.
               </div>
@@ -482,7 +482,7 @@ export function FeedFanoutDiagram() {
               </div>
             </div>
           </div>
-          <p className="text-[11px] text-stone-400 mt-3 pt-2 border-t border-stone-800">
+          <p className="text-[11px] text-neutral-400 mt-3 pt-2 border-t border-[#111111]">
             PrepSpaces uses Hybrid Fan-Out: course announcements merge dynamically, while peer
             study activity precomputes into candidate timelines.
           </p>
@@ -546,14 +546,14 @@ export function CdnSecurityDiagram() {
   const curr = assetConfigs[assetType];
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 mb-1">
-            <Globe className="w-3.5 h-3.5 text-blue-600" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#111111] mb-1">
+            <Globe className="w-3.5 h-3.5 text-[#111111]" />
             Content Delivery & Edge Security
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             CDN Cache Invalidation, Headers & Time-Limited Signed URLs
           </h4>
         </div>
@@ -567,8 +567,8 @@ export function CdnSecurityDiagram() {
               }}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 assetType === key
-                  ? "bg-stone-900 text-white shadow-xs"
-                  : "bg-white border border-stone-200 text-stone-600 hover:bg-stone-100"
+                  ? "bg-[#111111] text-white shadow-xs"
+                  : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
               }`}
             >
               {a.name.split(" (")[0]}
@@ -579,14 +579,14 @@ export function CdnSecurityDiagram() {
 
       {/* Asset Properties Card */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="text-xs text-stone-700 font-medium">Asset Classification</div>
-          <div className="text-sm font-bold text-stone-900 mt-0.5">{curr.category}</div>
-          <div className="text-xs text-stone-700 mt-1">{curr.name}</div>
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="text-xs text-[#555555] font-medium">Asset Classification</div>
+          <div className="text-sm font-bold text-[#111111] mt-0.5">{curr.category}</div>
+          <div className="text-xs text-[#555555] mt-1">{curr.name}</div>
         </div>
 
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="text-xs text-stone-700 font-medium">CDN Edge Cache Status</div>
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="text-xs text-[#555555] font-medium">CDN Edge Cache Status</div>
           <div className="text-sm font-bold mt-0.5 flex items-center gap-1.5">
             {curr.edgeCacheable ? (
               <>
@@ -600,58 +600,58 @@ export function CdnSecurityDiagram() {
               </>
             )}
           </div>
-          <div className="text-[11px] text-stone-700 mt-1 font-mono">
+          <div className="text-[11px] text-[#555555] mt-1 font-mono">
             Signed URL Required: {curr.signedUrl ? "YES" : "NO"}
           </div>
         </div>
 
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="text-xs text-stone-700 font-medium">Data Leakage Risk</div>
-          <div className="text-xs text-stone-800 font-medium mt-0.5">{curr.risk}</div>
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="text-xs text-[#555555] font-medium">Data Leakage Risk</div>
+          <div className="text-xs text-[#111111] font-medium mt-0.5">{curr.risk}</div>
         </div>
       </div>
 
       {/* Signed URL Simulation Playground */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="p-4 rounded-xl bg-white border border-stone-200 flex flex-col justify-between">
+        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] flex flex-col justify-between">
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#555555] mb-2">
               HTTP Response Headers (Origin & CDN)
             </div>
-            <div className="p-2.5 rounded bg-stone-50 border border-stone-200 font-mono text-xs text-stone-800 space-y-1">
+            <div className="p-2.5 rounded bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs text-[#111111] space-y-1">
               <div>HTTP/2 200 OK</div>
               <div>
-                <span className="text-stone-700 font-bold">Cache-Control:</span>{" "}
+                <span className="text-[#555555] font-bold">Cache-Control:</span>{" "}
                 <span className="text-orange-700 font-semibold">{curr.cacheControl}</span>
               </div>
               <div>
-                <span className="text-stone-700 font-bold">CF-Cache-Status:</span>{" "}
-                <span className={curr.edgeCacheable ? "text-emerald-700 font-bold" : "text-stone-700"}>
+                <span className="text-[#555555] font-bold">CF-Cache-Status:</span>{" "}
+                <span className={curr.edgeCacheable ? "text-emerald-700 font-bold" : "text-[#555555]"}>
                   {curr.edgeCacheable ? "HIT (3ms Edge Latency)" : "BYPASS (Routed to Origin S3)"}
                 </span>
               </div>
             </div>
           </div>
-          <p className="text-[11px] text-stone-700 mt-3 pt-2 border-t border-stone-100">
+          <p className="text-[11px] text-[#555555] mt-3 pt-2 border-t border-[#E5E5E5]">
             <strong>Key Rule:</strong> A CDN cache key must include all variance dimensions. Never
             allow shared proxies to cache responses carrying personalized or tenant-scoped data.
           </p>
         </div>
 
         {/* Signed URL Playground */}
-        <div className="p-4 rounded-xl bg-stone-900 text-stone-100 font-mono text-xs flex flex-col justify-between">
+        <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between pb-2 mb-2 border-b border-stone-800 text-stone-400 text-[11px]">
+            <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#111111] text-neutral-400 text-[11px]">
               <span>Signed URL Token Generator</span>
               <span className="text-orange-400">HMAC-SHA256</span>
             </div>
             {curr.signedUrl ? (
               <div className="space-y-2">
-                <div className="text-[11px] text-stone-300 break-all leading-tight bg-stone-800/80 p-2 rounded">
+                <div className="text-[11px] text-neutral-300 break-all leading-tight bg-[#262626]/80 p-2 rounded">
                   https://cdn.prepspaces.com/private/reports/5001.pdf?
                   <span className="text-orange-400">Expires={Math.floor(Date.now() / 1000) + urlTtl}</span>&
                   <span className="text-emerald-400">Signature=d3b07384d113edec49eaa6238ad5ff00</span>&
-                  <span className="text-blue-400">Key-Pair-Id=K3F9A1B2C</span>
+                  <span className="text-neutral-300">Key-Pair-Id=K3F9A1B2C</span>
                 </div>
                 <div className="flex items-center gap-2 pt-1">
                   <button
@@ -659,23 +659,23 @@ export function CdnSecurityDiagram() {
                     className={`px-2.5 py-1 rounded text-xs font-sans font-medium transition-all ${
                       tokenExpired
                         ? "bg-rose-600 text-white"
-                        : "bg-stone-800 hover:bg-stone-700 text-stone-200"
+                        : "bg-[#262626] hover:bg-[#3F3F46] text-neutral-200"
                     }`}
                   >
                     {tokenExpired ? "Status: Token Expired (403)" : "Simulate TTL Expiration"}
                   </button>
-                  <span className="text-[11px] text-stone-400">
+                  <span className="text-[11px] text-neutral-400">
                     TTL Window: {urlTtl}s
                   </span>
                 </div>
               </div>
             ) : (
-              <div className="text-stone-400 text-xs italic py-4">
+              <div className="text-neutral-400 text-xs italic py-4">
                 Public asset. Served directly from CDN edge cache without HMAC signing or bearer token.
               </div>
             )}
           </div>
-          <div className="mt-3 pt-2 border-t border-stone-800 text-[10px] text-stone-400">
+          <div className="mt-3 pt-2 border-t border-[#111111] text-[10px] text-neutral-400">
             Signed URLs are bearer tokens: generate them on demand after server-side tenant authorization.
           </div>
         </div>

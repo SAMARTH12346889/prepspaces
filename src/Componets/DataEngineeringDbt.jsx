@@ -609,13 +609,13 @@ export default function DataEngineeringDbt() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-stone-900 pb-28">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] pb-28">
       {/* Top Banner Navigation */}
-      <header className="border-b border-[#e7e3da] bg-white/90 backdrop-blur-md sticky top-0 z-30">
+      <header className="border-b border-[#E5E5E5] bg-white/90  sticky top-0 z-30">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
           <button
             onClick={goBack}
-            className="inline-flex items-center gap-2 text-stone-600 hover:text-stone-900 transition-colors text-xs sm:text-sm font-semibold"
+            className="inline-flex items-center gap-2 text-[#555555] hover:text-[#111111] transition-colors text-xs sm:text-sm font-semibold"
           >
             <ArrowLeft size={16} />
             <span>Data Engineering Master Course</span>
@@ -629,18 +629,18 @@ export default function DataEngineeringDbt() {
       </header>
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-b from-[#f2efe9] to-[#f6f4ee] border-b border-[#e7e3da] py-10 sm:py-14">
+      <section className="bg-gradient-to-b from-[#f2efe9] to-[#FAFAFA] border-b border-[#E5E5E5] py-10 sm:py-14">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="px-2.5 py-0.5 rounded-full bg-orange-500/10 text-[#f97316] text-xs font-bold uppercase tracking-wider font-mono">
+            <span className="px-2.5 py-0.5 rounded-full bg-orange-500/10 text-[#FF6B2C] text-xs font-bold uppercase tracking-wider font-mono">
               Course Module 13
             </span>
-            <span className="text-xs text-stone-500 font-mono">SQL Transformation, Data Modeling & Quality</span>
+            <span className="text-xs text-[#6B6B6B] font-mono">SQL Transformation, Data Modeling & Quality</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-stone-900 tracking-tight leading-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#111111] tracking-tight leading-tight">
             Analytics Engineering and dbt
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-stone-700 max-w-3xl leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-[#555555] max-w-3xl leading-relaxed">
             Transform raw warehouse tables into reliable, tested, documented, and business-ready analytical datasets
             using dbt Core & v2, modular SQL modeling, view/table/incremental materializations, SCD Type 2 snapshots,
             data testing, Jinja macros, and automated Slim CI/CD pipelines.
@@ -648,30 +648,30 @@ export default function DataEngineeringDbt() {
 
           {/* Quick Metrics Bar */}
           <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-4xl">
-            <div className="bg-white/80 backdrop-blur-xs border border-[#e7e3da] rounded-xl p-3.5 shadow-2xs">
-              <div className="text-xs font-mono text-stone-500 uppercase">Framework</div>
-              <div className="text-lg font-bold text-stone-900 mt-0.5 flex items-center gap-1.5">
+            <div className="bg-white/80  border border-[#E5E5E5] rounded-xl p-3.5 shadow-2xs">
+              <div className="text-xs font-mono text-[#6B6B6B] uppercase">Framework</div>
+              <div className="text-lg font-bold text-[#111111] mt-0.5 flex items-center gap-1.5">
                 <Boxes size={18} className="text-orange-500" />
                 dbt Core & v2
               </div>
             </div>
-            <div className="bg-white/80 backdrop-blur-xs border border-[#e7e3da] rounded-xl p-3.5 shadow-2xs">
-              <div className="text-xs font-mono text-stone-500 uppercase">Architecture</div>
-              <div className="text-lg font-bold text-stone-900 mt-0.5 flex items-center gap-1.5">
+            <div className="bg-white/80  border border-[#E5E5E5] rounded-xl p-3.5 shadow-2xs">
+              <div className="text-xs font-mono text-[#6B6B6B] uppercase">Architecture</div>
+              <div className="text-lg font-bold text-[#111111] mt-0.5 flex items-center gap-1.5">
                 <GitBranch size={18} className="text-orange-500" />
                 Staging → Int → Marts
               </div>
             </div>
-            <div className="bg-white/80 backdrop-blur-xs border border-[#e7e3da] rounded-xl p-3.5 shadow-2xs">
-              <div className="text-xs font-mono text-stone-500 uppercase">Interactive Labs</div>
-              <div className="text-lg font-bold text-stone-900 mt-0.5 flex items-center gap-1.5">
+            <div className="bg-white/80  border border-[#E5E5E5] rounded-xl p-3.5 shadow-2xs">
+              <div className="text-xs font-mono text-[#6B6B6B] uppercase">Interactive Labs</div>
+              <div className="text-lg font-bold text-[#111111] mt-0.5 flex items-center gap-1.5">
                 <Zap size={18} className="text-orange-500" />
                 6 Workbenches
               </div>
             </div>
-            <div className="bg-white/80 backdrop-blur-xs border border-[#e7e3da] rounded-xl p-3.5 shadow-2xs">
-              <div className="text-xs font-mono text-stone-500 uppercase">Mastery Check</div>
-              <div className="text-lg font-bold text-stone-900 mt-0.5 flex items-center gap-1.5">
+            <div className="bg-white/80  border border-[#E5E5E5] rounded-xl p-3.5 shadow-2xs">
+              <div className="text-xs font-mono text-[#6B6B6B] uppercase">Mastery Check</div>
+              <div className="text-lg font-bold text-[#111111] mt-0.5 flex items-center gap-1.5">
                 <CheckCircle2 size={18} className="text-orange-500" />
                 15 Quiz Questions
               </div>
@@ -679,13 +679,13 @@ export default function DataEngineeringDbt() {
           </div>
 
           {/* Mode Switcher Tabs */}
-          <div className="mt-8 flex items-center gap-3 border-b border-stone-300">
+          <div className="mt-8 flex items-center gap-3 border-b border-[#D4D4D8]">
             <button
               onClick={() => setActiveTab("curriculum")}
               className={`pb-3 px-2 text-sm sm:text-base font-bold transition-all relative ${
                 activeTab === "curriculum"
-                  ? "text-stone-900 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-orange-500"
-                  : "text-stone-500 hover:text-stone-800"
+                  ? "text-[#111111] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-orange-500"
+                  : "text-[#6B6B6B] hover:text-[#111111]"
               }`}
             >
               <span className="flex items-center gap-2">
@@ -697,8 +697,8 @@ export default function DataEngineeringDbt() {
               onClick={() => setActiveTab("workbench")}
               className={`pb-3 px-2 text-sm sm:text-base font-bold transition-all relative ${
                 activeTab === "workbench"
-                  ? "text-stone-900 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-orange-500"
-                  : "text-stone-500 hover:text-stone-800"
+                  ? "text-[#111111] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-orange-500"
+                  : "text-[#6B6B6B] hover:text-[#111111]"
               }`}
             >
               <span className="flex items-center gap-2">
@@ -719,7 +719,7 @@ export default function DataEngineeringDbt() {
         ) : (
           <div className="space-y-8">
             {/* Workbench Navigation Pills */}
-            <div className="flex flex-wrap items-center gap-2 pb-2 border-b border-[#e7e3da]">
+            <div className="flex flex-wrap items-center gap-2 pb-2 border-b border-[#E5E5E5]">
               {[
                 { id: "lineage_dag", label: "1. Model DAG & Lineage", icon: Workflow },
                 { id: "materialization_sim", label: "2. Materializations & Incremental", icon: Layers },
@@ -737,7 +737,7 @@ export default function DataEngineeringDbt() {
                     className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
                       isActive
                         ? "bg-orange-500 text-white shadow-sm"
-                        : "bg-white text-stone-700 hover:bg-stone-100 border border-[#e7e3da]"
+                        : "bg-white text-[#555555] hover:bg-[#F4F4F5] border border-[#E5E5E5]"
                     }`}
                   >
                     <Icon size={14} />
@@ -751,25 +751,25 @@ export default function DataEngineeringDbt() {
             {/* WORKBENCH 1: dbt Model DAG & Lineage Visualizer */}
             {/* ============================================================= */}
             {activeWorkbench === "lineage_dag" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono text-orange-600 uppercase font-bold">
                     <span>Workbench 1</span>
                     <span>•</span>
                     <span>Model Lineage & Selection Graph</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     dbt Model DAG & Dependency Lineage Visualizer
                   </h2>
-                  <p className="text-stone-600 text-xs sm:text-sm mt-1">
+                  <p className="text-[#555555] text-xs sm:text-sm mt-1">
                     Explore the complete 3-tier Analytics Engineering DAG: raw sources $\rightarrow$ staging views $\rightarrow$ intermediate ephemeral models $\rightarrow$ reporting marts. Test selection operators (`+model`, `model+`).
                   </p>
                 </div>
 
                 {/* Selection Syntax Toolbar */}
-                <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#e7e3da] flex flex-wrap items-center justify-between gap-4">
+                <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-bold text-stone-600">Model Selector:</span>
+                    <span className="text-xs font-bold text-[#555555]">Model Selector:</span>
                     {[
                       { id: "all", label: "dbt build (All Models)" },
                       { id: "stg_orders+", label: "dbt build --select stg_orders+" },
@@ -781,8 +781,8 @@ export default function DataEngineeringDbt() {
                         onClick={() => setSelectionSyntax(btn.id)}
                         className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-colors ${
                           selectionSyntax === btn.id
-                            ? "bg-stone-900 text-white shadow-xs"
-                            : "bg-white border border-[#e7e3da] text-stone-700 hover:bg-stone-100"
+                            ? "bg-[#111111] text-white shadow-xs"
+                            : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         {btn.label}
@@ -790,7 +790,7 @@ export default function DataEngineeringDbt() {
                     ))}
                   </div>
 
-                  <span className="text-xs font-mono text-stone-500">
+                  <span className="text-xs font-mono text-[#6B6B6B]">
                     Active Nodes: {activeNodes.size} of {dbtModels.length}
                   </span>
                 </div>
@@ -843,11 +843,11 @@ export default function DataEngineeringDbt() {
                             className={`p-2.5 rounded-xl border cursor-pointer transition-all ${
                               isSelected ? "ring-2 ring-orange-500" : ""
                             } ${
-                              isActive ? "bg-blue-950/60 border-blue-800 text-blue-200" : "bg-neutral-950/40 border-neutral-800 text-neutral-600 opacity-40"
+                              isActive ? "bg-[#111111]/60 border-[#3F3F46] text-neutral-100" : "bg-neutral-950/40 border-neutral-800 text-neutral-600 opacity-40"
                             }`}
                           >
                             <div className="font-bold">{m.label}</div>
-                            <div className="text-[10px] text-blue-300">{m.materialization}</div>
+                            <div className="text-[10px] text-neutral-300">{m.materialization}</div>
                           </div>
                         );
                       })}
@@ -869,11 +869,11 @@ export default function DataEngineeringDbt() {
                             className={`p-2.5 rounded-xl border cursor-pointer transition-all ${
                               isSelected ? "ring-2 ring-orange-500" : ""
                             } ${
-                              isActive ? "bg-purple-950/60 border-purple-800 text-purple-200" : "bg-neutral-950/40 border-neutral-800 text-neutral-600 opacity-40"
+                              isActive ? "bg-[#9A3412]/60 border-[#C2410C] text-[#FFD4C0]" : "bg-neutral-950/40 border-neutral-800 text-neutral-600 opacity-40"
                             }`}
                           >
                             <div className="font-bold">{m.label}</div>
-                            <div className="text-[10px] text-purple-300">{m.materialization} (CTE)</div>
+                            <div className="text-[10px] text-[#FFD4C0]">{m.materialization} (CTE)</div>
                           </div>
                         );
                       })}
@@ -937,17 +937,17 @@ export default function DataEngineeringDbt() {
                 {selectedModelId && (() => {
                   const m = dbtModels.find(x => x.id === selectedModelId);
                   return (
-                    <div className="p-4 rounded-xl bg-stone-50 border border-[#e7e3da] space-y-3">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <span className="font-bold font-mono text-stone-900 text-sm">
+                          <span className="font-bold font-mono text-[#111111] text-sm">
                             Model Inspector: {m.label}
                           </span>
                           <span className="px-2 py-0.5 rounded text-[10px] font-mono uppercase bg-orange-100 text-orange-800 font-bold">
                             {m.layer} · {m.materialization}
                           </span>
                         </div>
-                        <span className="text-xs font-mono text-stone-500">
+                        <span className="text-xs font-mono text-[#6B6B6B]">
                           Upstream: {m.upstream.length > 0 ? m.upstream.join(", ") : "None (Root Source)"}
                         </span>
                       </div>
@@ -972,17 +972,17 @@ export default function DataEngineeringDbt() {
             {/* WORKBENCH 2: Materialization Comparator & Incremental Sim */}
             {/* ============================================================= */}
             {activeWorkbench === "materialization_sim" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono text-orange-600 uppercase font-bold">
                     <span>Workbench 2</span>
                     <span>•</span>
                     <span>Storage vs Compute Engineering</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     Materialization Strategies & Incremental Processing
                   </h2>
-                  <p className="text-stone-600 text-xs sm:text-sm mt-1">
+                  <p className="text-[#555555] text-xs sm:text-sm mt-1">
                     Compare the 5 dbt materializations and test incremental merge strategies, lookback windows, and `--full-refresh` operations on 500 million transaction datasets.
                   </p>
                 </div>
@@ -996,7 +996,7 @@ export default function DataEngineeringDbt() {
                       className={`px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold transition-all ${
                         selectedMatType === mat
                           ? "bg-orange-500 text-white shadow-xs"
-                          : "bg-stone-100 text-stone-700 hover:bg-stone-200 border border-stone-200"
+                          : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5] border border-[#E5E5E5]"
                       }`}
                     >
                       {mat}
@@ -1012,20 +1012,20 @@ export default function DataEngineeringDbt() {
                       <div className="font-bold text-orange-900 text-base">{info.title}</div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                         <div>
-                          <strong className="block text-stone-900">Warehouse Persistence:</strong>
-                          <span className="text-stone-700">{info.persistence}</span>
+                          <strong className="block text-[#111111]">Warehouse Persistence:</strong>
+                          <span className="text-[#555555]">{info.persistence}</span>
                         </div>
                         <div>
-                          <strong className="block text-stone-900">Query Performance:</strong>
-                          <span className="text-stone-700">{info.queryPerf}</span>
+                          <strong className="block text-[#111111]">Query Performance:</strong>
+                          <span className="text-[#555555]">{info.queryPerf}</span>
                         </div>
                         <div>
-                          <strong className="block text-stone-900">Storage Consumption:</strong>
-                          <span className="text-stone-700">{info.storageCost}</span>
+                          <strong className="block text-[#111111]">Storage Consumption:</strong>
+                          <span className="text-[#555555]">{info.storageCost}</span>
                         </div>
                         <div>
-                          <strong className="block text-stone-900">Recommended Use Cases:</strong>
-                          <span className="text-stone-700">{info.bestFor}</span>
+                          <strong className="block text-[#111111]">Recommended Use Cases:</strong>
+                          <span className="text-[#555555]">{info.bestFor}</span>
                         </div>
                       </div>
                     </div>
@@ -1033,20 +1033,20 @@ export default function DataEngineeringDbt() {
                 })()}
 
                 {/* Incremental Simulation Engine */}
-                <div className="p-5 rounded-2xl bg-[#faf8f5] border border-[#e7e3da] space-y-4">
+                <div className="p-5 rounded-2xl bg-[#faf8f5] border border-[#E5E5E5] space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="font-bold text-stone-900 text-sm flex items-center gap-2">
+                    <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
                       <Zap size={16} className="text-orange-500" />
                       Incremental Run Simulation (500M Row Historical Table)
                     </h3>
-                    <span className="px-2.5 py-0.5 rounded font-mono text-[10px] font-bold uppercase bg-stone-200 text-stone-800">
+                    <span className="px-2.5 py-0.5 rounded font-mono text-[10px] font-bold uppercase bg-[#E5E5E5] text-[#111111]">
                       Strategy: {incrementalStrategy}
                     </span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
-                      <label className="text-xs font-bold text-stone-700 block mb-1">
+                      <label className="text-xs font-bold text-[#555555] block mb-1">
                         Incoming Batch: {(incomingBatchSize / 1000).toLocaleString()}k records
                       </label>
                       <input
@@ -1061,13 +1061,13 @@ export default function DataEngineeringDbt() {
                     </div>
 
                     <div>
-                      <label className="text-xs font-bold text-stone-700 block mb-1">
+                      <label className="text-xs font-bold text-[#555555] block mb-1">
                         Incremental Strategy:
                       </label>
                       <select
                         value={incrementalStrategy}
                         onChange={(e) => setIncrementalStrategy(e.target.value)}
-                        className="w-full bg-white border border-[#e7e3da] rounded px-2.5 py-1.5 text-xs font-semibold text-stone-900 focus:outline-hidden"
+                        className="w-full bg-white border border-[#E5E5E5] rounded px-2.5 py-1.5 text-xs font-semibold text-[#111111] focus:outline-hidden"
                       >
                         <option value="merge">merge (PostgreSQL / Snowflake MERGE)</option>
                         <option value="delete+insert">delete+insert (Warehouse partition swap)</option>
@@ -1076,7 +1076,7 @@ export default function DataEngineeringDbt() {
                     </div>
 
                     <div className="space-y-2 pt-1">
-                      <label className="flex items-center gap-2 text-xs font-bold text-stone-800 cursor-pointer">
+                      <label className="flex items-center gap-2 text-xs font-bold text-[#111111] cursor-pointer">
                         <input
                           type="checkbox"
                           checked={useLookbackWindow}
@@ -1086,7 +1086,7 @@ export default function DataEngineeringDbt() {
                         <span>3-Day Lookback Window (Late Data)</span>
                       </label>
 
-                      <label className="flex items-center gap-2 text-xs font-bold text-stone-800 cursor-pointer">
+                      <label className="flex items-center gap-2 text-xs font-bold text-[#111111] cursor-pointer">
                         <input
                           type="checkbox"
                           checked={isFullRefresh}
@@ -1115,9 +1115,9 @@ WHERE updated_at >= (
 {% endif %}`}`}</code></pre>
                   </div>
 
-                  <div className="p-3 rounded-lg bg-white border border-[#e7e3da] text-xs font-mono flex items-center justify-between">
+                  <div className="p-3 rounded-lg bg-white border border-[#E5E5E5] text-xs font-mono flex items-center justify-between">
                     <span>Estimated Records Processed:</span>
-                    <span className="font-bold text-stone-900">
+                    <span className="font-bold text-[#111111]">
                       {isFullRefresh
                         ? "500,000,000 rows (FULL TABLE REBUILD)"
                         : `${(incomingBatchSize + (useLookbackWindow ? 45000 : 0)).toLocaleString()} rows (INCREMENTAL MERGE)`}
@@ -1131,29 +1131,29 @@ WHERE updated_at >= (
             {/* WORKBENCH 3: SCD Type 2 Snapshot Machine */}
             {/* ============================================================= */}
             {activeWorkbench === "snapshot_scd" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono text-orange-600 uppercase font-bold">
                     <span>Workbench 3</span>
                     <span>•</span>
                     <span>Slowly Changing Dimensions</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     SCD Type 2 Snapshot Machine (`dbt snapshot`)
                   </h2>
-                  <p className="text-stone-600 text-xs sm:text-sm mt-1">
+                  <p className="text-[#555555] text-xs sm:text-sm mt-1">
                     Trace historical customer address mutations over time using validity windows (`dbt_valid_from` to `dbt_valid_to`) without overwriting legacy dimensions.
                   </p>
                 </div>
 
                 {/* Strategy Selector */}
-                <div className="flex items-center justify-between p-4 rounded-xl bg-[#faf8f5] border border-[#e7e3da]">
+                <div className="flex items-center justify-between p-4 rounded-xl bg-[#faf8f5] border border-[#E5E5E5]">
                   <div className="flex items-center gap-4 text-xs font-mono">
-                    <span className="font-bold text-stone-700">Snapshot Strategy:</span>
+                    <span className="font-bold text-[#555555]">Snapshot Strategy:</span>
                     <button
                       onClick={() => setSnapshotStrategy("timestamp")}
                       className={`px-3 py-1 rounded-lg font-semibold ${
-                        snapshotStrategy === "timestamp" ? "bg-orange-500 text-white" : "bg-white border text-stone-700"
+                        snapshotStrategy === "timestamp" ? "bg-orange-500 text-white" : "bg-white border text-[#555555]"
                       }`}
                     >
                       timestamp (updated_at)
@@ -1161,25 +1161,25 @@ WHERE updated_at >= (
                     <button
                       onClick={() => setSnapshotStrategy("check")}
                       className={`px-3 py-1 rounded-lg font-semibold ${
-                        snapshotStrategy === "check" ? "bg-orange-500 text-white" : "bg-white border text-stone-700"
+                        snapshotStrategy === "check" ? "bg-orange-500 text-white" : "bg-white border text-[#555555]"
                       }`}
                     >
                       check (check_cols: ['city', 'email'])
                     </button>
                   </div>
 
-                  <span className="text-xs text-stone-500 font-mono">
-                    Target Schema: <code className="text-stone-800">analytics.snapshots</code>
+                  <span className="text-xs text-[#6B6B6B] font-mono">
+                    Target Schema: <code className="text-[#111111]">analytics.snapshots</code>
                   </span>
                 </div>
 
                 {/* Interactive Time Travel Slider */}
-                <div className="p-4 rounded-xl bg-stone-50 border border-[#e7e3da] space-y-3">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                   <div className="flex items-center justify-between text-xs font-mono">
-                    <span className="font-bold text-stone-800">
+                    <span className="font-bold text-[#111111]">
                       Simulate Querying as of Historical Date: <code className="text-orange-600 font-black">{selectedCalendarDate}</code>
                     </span>
-                    <span className="font-bold text-stone-700">
+                    <span className="font-bold text-[#555555]">
                       Customer C001 (Amit) Location: <span className="text-emerald-700">{historicalActiveCity}</span>
                     </span>
                   </div>
@@ -1191,8 +1191,8 @@ WHERE updated_at >= (
                         onClick={() => setSelectedCalendarDate(date)}
                         className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-colors ${
                           selectedCalendarDate === date
-                            ? "bg-stone-900 text-white"
-                            : "bg-white border border-[#e7e3da] text-stone-700 hover:bg-stone-200"
+                            ? "bg-[#111111] text-white"
+                            : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#E5E5E5]"
                         }`}
                       >
                         {date}
@@ -1202,9 +1202,9 @@ WHERE updated_at >= (
                 </div>
 
                 {/* Snapshot Table Representation */}
-                <div className="overflow-x-auto rounded-xl border border-[#e7e3da] bg-white shadow-2xs">
+                <div className="overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-2xs">
                   <table className="w-full text-left text-xs sm:text-sm font-mono">
-                    <thead className="bg-[#faf8f5] text-stone-900 border-b border-[#e7e3da] font-semibold">
+                    <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                       <tr>
                         <th className="px-4 py-3">dbt_scd_id</th>
                         <th className="px-4 py-3">customer_id</th>
@@ -1215,25 +1215,25 @@ WHERE updated_at >= (
                         <th className="px-4 py-3">Record Status</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#e7e3da]">
+                    <tbody className="divide-y divide-[#E5E5E5]">
                       {customerHistoryRecords.map(rec => (
                         <tr
                           key={rec.scd_id}
                           className={rec.is_current ? "bg-emerald-50/40" : "bg-white"}
                         >
-                          <td className="px-4 py-2.5 text-stone-500">{rec.scd_id}</td>
-                          <td className="px-4 py-2.5 font-bold text-stone-900">{rec.customer_id}</td>
-                          <td className="px-4 py-2.5 text-stone-700">{rec.name}</td>
+                          <td className="px-4 py-2.5 text-[#6B6B6B]">{rec.scd_id}</td>
+                          <td className="px-4 py-2.5 font-bold text-[#111111]">{rec.customer_id}</td>
+                          <td className="px-4 py-2.5 text-[#555555]">{rec.name}</td>
                           <td className="px-4 py-2.5 font-bold text-orange-600">{rec.city}</td>
-                          <td className="px-4 py-2.5 text-stone-700">{rec.valid_from}</td>
-                          <td className="px-4 py-2.5 text-stone-700">{rec.valid_to}</td>
+                          <td className="px-4 py-2.5 text-[#555555]">{rec.valid_from}</td>
+                          <td className="px-4 py-2.5 text-[#555555]">{rec.valid_to}</td>
                           <td className="px-4 py-2.5">
                             {rec.is_current ? (
                               <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">
                                 Current (SCD2 Active)
                               </span>
                             ) : (
-                              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-stone-200 text-stone-700">
+                              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#E5E5E5] text-[#555555]">
                                 Historical Expired
                               </span>
                             )}
@@ -1250,23 +1250,23 @@ WHERE updated_at >= (
             {/* WORKBENCH 4: Data Testing & Quality Assertion Engine */}
             {/* ============================================================= */}
             {activeWorkbench === "testing_engine" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono text-orange-600 uppercase font-bold">
                     <span>Workbench 4</span>
                     <span>•</span>
                     <span>Automated Quality Verification</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     dbt Test Engine: Generic & Singular Assertions
                   </h2>
-                  <p className="text-stone-600 text-xs sm:text-sm mt-1">
+                  <p className="text-[#555555] text-xs sm:text-sm mt-1">
                     Verify data assumptions with the 4 core generic tests (`unique`, `not_null`, `accepted_values`, `relationships`) and domain-specific singular assertions.
                   </p>
                 </div>
 
                 {/* Controls */}
-                <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#e7e3da] flex flex-wrap items-center justify-between gap-4">
+                <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
                     <button
                       onClick={handleRunTests}
@@ -1283,22 +1283,22 @@ WHERE updated_at >= (
                       className={`px-3.5 py-2 rounded-xl font-bold text-xs transition-colors border ${
                         corruptDataInjected
                           ? "bg-rose-100 border-rose-300 text-rose-900"
-                          : "bg-white border-stone-300 text-stone-700 hover:bg-stone-100"
+                          : "bg-white border-[#D4D4D8] text-[#555555] hover:bg-[#F4F4F5]"
                       }`}
                     >
                       {corruptDataInjected ? "Corrupt Row Injected (Duplicate order_id=101)" : "Inject Corrupt Duplicate Row"}
                     </button>
                   </div>
 
-                  <span className="text-xs font-mono text-stone-500">
+                  <span className="text-xs font-mono text-[#6B6B6B]">
                     Rule: Returning 0 rows = Test Passes
                   </span>
                 </div>
 
                 {/* Test Table Grid */}
-                <div className="overflow-x-auto rounded-xl border border-[#e7e3da] bg-white">
+                <div className="overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
                   <table className="w-full text-left text-xs sm:text-sm font-mono">
-                    <thead className="bg-[#faf8f5] text-stone-900 border-b border-[#e7e3da] font-semibold">
+                    <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                       <tr>
                         <th className="px-4 py-3">Test Name</th>
                         <th className="px-4 py-3">Type</th>
@@ -1307,12 +1307,12 @@ WHERE updated_at >= (
                         <th className="px-4 py-3">Status</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#e7e3da]">
+                    <tbody className="divide-y divide-[#E5E5E5]">
                       {testDefinitions.map(test => (
-                        <tr key={test.name} className="hover:bg-stone-50">
-                          <td className="px-4 py-2.5 font-bold text-stone-900">{test.name}</td>
-                          <td className="px-4 py-2.5 text-stone-600">{test.type}</td>
-                          <td className="px-4 py-2.5 text-stone-800">{test.target}</td>
+                        <tr key={test.name} className="hover:bg-[#FAFAFA]">
+                          <td className="px-4 py-2.5 font-bold text-[#111111]">{test.name}</td>
+                          <td className="px-4 py-2.5 text-[#555555]">{test.type}</td>
+                          <td className="px-4 py-2.5 text-[#111111]">{test.target}</td>
                           <td className="px-4 py-2.5">
                             <span className={`px-2 py-0.5 rounded text-[10px] uppercase font-bold ${
                               test.severity === "error" ? "bg-rose-100 text-rose-800" : "bg-amber-100 text-amber-800"
@@ -1356,24 +1356,24 @@ WHERE updated_at >= (
             {/* WORKBENCH 5: Jinja Templating & Macro Studio */}
             {/* ============================================================= */}
             {activeWorkbench === "jinja_macros" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono text-orange-600 uppercase font-bold">
                     <span>Workbench 5</span>
                     <span>•</span>
                     <span>Dynamic SQL Generation</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     Jinja Templating & Reusable Macro Studio
                   </h2>
-                  <p className="text-stone-600 text-xs sm:text-sm mt-1">
+                  <p className="text-[#555555] text-xs sm:text-sm mt-1">
                     Observe how Jinja loops (&#123;% for %&#125;) dynamically generate repetitive SQL pivot aggregations across selectable payment methods without code duplication.
                   </p>
                 </div>
 
                 {/* Payment Methods Checkboxes */}
-                <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#e7e3da] space-y-2">
-                  <div className="text-xs font-bold text-stone-700">
+                <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#E5E5E5] space-y-2">
+                  <div className="text-xs font-bold text-[#555555]">
                     Select Payment Methods to Pivot:
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
@@ -1384,7 +1384,7 @@ WHERE updated_at >= (
                         className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-colors ${
                           selectedMethods.includes(m)
                             ? "bg-orange-500 text-white shadow-xs"
-                            : "bg-white border border-[#e7e3da] text-stone-700 hover:bg-stone-100"
+                            : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         {selectedMethods.includes(m) ? `✓ ${m}` : `+ ${m}`}
@@ -1429,17 +1429,17 @@ GROUP BY customer_id;`}</code></pre>
             {activeWorkbench === "slim_ci_quiz" && (
               <div className="space-y-8">
                 {/* Slim CI Workflow Visualizer */}
-                <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                   <div>
                     <div className="flex items-center gap-2 text-xs font-mono text-orange-600 uppercase font-bold">
                       <span>Workbench 6</span>
                       <span>•</span>
                       <span>Production Deployment</span>
                     </div>
-                    <h2 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                       Slim CI / CD Pipeline Simulator
                     </h2>
-                    <p className="text-stone-600 text-xs sm:text-sm mt-1">
+                    <p className="text-[#555555] text-xs sm:text-sm mt-1">
                       See how state-based model selection (`state:modified+`) and `--defer` build only modified models in isolated PR schemas (`dbt_pr_142`), saving 90% of CI runtime and warehouse costs.
                     </p>
                   </div>
@@ -1457,8 +1457,8 @@ GROUP BY customer_id;`}</code></pre>
                         onClick={() => setCiStep(st.step)}
                         className={`p-3.5 rounded-xl border text-left transition-all ${
                           ciStep === st.step
-                            ? "bg-stone-900 text-white shadow-xs"
-                            : "bg-[#faf8f5] text-stone-700 hover:bg-stone-200 border-[#e7e3da]"
+                            ? "bg-[#111111] text-white shadow-xs"
+                            : "bg-[#faf8f5] text-[#555555] hover:bg-[#E5E5E5] border-[#E5E5E5]"
                         }`}
                       >
                         <div className="font-bold text-sm mb-1">{st.title}</div>
@@ -1480,13 +1480,13 @@ GROUP BY customer_id;`}</code></pre>
                 </div>
 
                 {/* 15 Comprehensive Assessment Quiz */}
-                <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <div className="text-xs font-mono text-orange-600 uppercase font-bold">
                         Curriculum Mastery Check
                       </div>
-                      <h2 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                      <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                         15-Question Analytics Engineering Assessment
                       </h2>
                     </div>
@@ -1504,15 +1504,15 @@ GROUP BY customer_id;`}</code></pre>
                       return (
                         <div
                           key={q.id}
-                          className="p-5 rounded-xl bg-[#faf8f5] border border-[#e7e3da] space-y-3"
+                          className="p-5 rounded-xl bg-[#faf8f5] border border-[#E5E5E5] space-y-3"
                         >
-                          <div className="font-bold text-stone-900 text-sm sm:text-base">
+                          <div className="font-bold text-[#111111] text-sm sm:text-base">
                             {q.q}
                           </div>
                           <div className="space-y-2">
                             {q.options.map((opt, optIdx) => {
                               const isThisSelected = selected === optIdx;
-                              let btnStyle = "bg-white hover:bg-stone-100 text-stone-800 border-stone-200";
+                              let btnStyle = "bg-white hover:bg-[#F4F4F5] text-[#111111] border-[#E5E5E5]";
                               if (showResults) {
                                 if (optIdx === q.correct) {
                                   btnStyle = "bg-emerald-50 text-emerald-950 border-emerald-400 font-bold";
@@ -1555,8 +1555,8 @@ GROUP BY customer_id;`}</code></pre>
                     })}
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#e7e3da]">
-                    <div className="text-xs text-stone-500 font-mono">
+                  <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#E5E5E5]">
+                    <div className="text-xs text-[#6B6B6B] font-mono">
                       Answered: {Object.keys(userAnswers).length} / 15 questions
                     </div>
                     <div className="flex items-center gap-2">
@@ -1571,7 +1571,7 @@ GROUP BY customer_id;`}</code></pre>
                       ) : (
                         <button
                           onClick={handleResetQuiz}
-                          className="px-5 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-900 text-white font-bold text-sm transition-colors"
+                          className="px-5 py-2.5 rounded-xl bg-[#262626] hover:bg-[#111111] text-white font-bold text-sm transition-colors"
                         >
                           Retake Quiz
                         </button>
@@ -1585,10 +1585,10 @@ GROUP BY customer_id;`}</code></pre>
         )}
 
         {/* Course Progression Footer Navigation */}
-        <div className="mt-12 pt-8 border-t border-[#e7e3da] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-12 pt-8 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/data-engineering/airflow-orchestration")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#e7e3da] text-stone-700 hover:text-stone-900 hover:bg-stone-50 text-xs sm:text-sm font-semibold transition-all shadow-2xs"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#E5E5E5] text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA] text-xs sm:text-sm font-semibold transition-all shadow-2xs"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 12 · Apache Airflow</span>
@@ -1596,7 +1596,7 @@ GROUP BY customer_id;`}</code></pre>
 
           <button
             onClick={() => navigate("/courses/data-engineering")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-stone-900 hover:bg-black text-white text-xs sm:text-sm font-semibold transition-all shadow-sm"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-black text-white text-xs sm:text-sm font-semibold transition-all shadow-sm"
           >
             <span>Next: Module 14 · Real-Time Data Streaming with Apache Kafka</span>
             <ArrowRight size={16} />
@@ -1605,7 +1605,7 @@ GROUP BY customer_id;`}</code></pre>
       </main>
 
       {/* Universal Module Navigation Footer */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#e7e3da] shadow-lg">
+      <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/95  border-t border-[#E5E5E5] shadow-lg">
         <ModuleNav />
       </div>
     </div>

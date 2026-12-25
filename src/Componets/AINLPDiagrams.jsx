@@ -77,36 +77,36 @@ export function TextPreprocessingPlayground() {
   }, [inputText, stripHtml, stripUrls, lowercase, stripPunct, negationFolding]);
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-xs">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
       <div className="flex items-center gap-2 mb-3">
         <span className="p-2 rounded-xl bg-orange-100 text-orange-600">
           <Sliders size={18} />
         </span>
         <div>
-          <h3 className="text-base font-bold text-stone-900">
+          <h3 className="text-base font-bold text-[#111111]">
             Interactive Text Preprocessing & Negation Folding Playground
           </h3>
-          <p className="text-xs text-stone-500">
+          <p className="text-xs text-[#6B6B6B]">
             Test regular expressions, sanitization flags, and contextual negation windowing in real-time.
           </p>
         </div>
       </div>
 
       <div className="mt-4">
-        <label className="text-xs font-mono font-bold text-stone-700 uppercase tracking-wider block mb-1">
+        <label className="text-xs font-mono font-bold text-[#555555] uppercase tracking-wider block mb-1">
           Raw Input Document
         </label>
         <textarea
           rows={3}
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
-          className="w-full text-xs sm:text-sm p-3 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-orange-500 font-mono bg-stone-50"
+          className="w-full text-xs sm:text-sm p-3 rounded-xl border border-[#D4D4D8] focus:outline-none focus:ring-2 focus:ring-orange-500 font-mono bg-[#FAFAFA]"
         />
       </div>
 
       {/* Control Switches */}
       <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-        <label className="flex items-center gap-2 text-xs font-semibold text-stone-700 bg-stone-50 p-2.5 rounded-xl border border-stone-200 cursor-pointer">
+        <label className="flex items-center gap-2 text-xs font-semibold text-[#555555] bg-[#FAFAFA] p-2.5 rounded-xl border border-[#E5E5E5] cursor-pointer">
           <input
             type="checkbox"
             checked={stripHtml}
@@ -115,7 +115,7 @@ export function TextPreprocessingPlayground() {
           />
           Strip HTML Tags
         </label>
-        <label className="flex items-center gap-2 text-xs font-semibold text-stone-700 bg-stone-50 p-2.5 rounded-xl border border-stone-200 cursor-pointer">
+        <label className="flex items-center gap-2 text-xs font-semibold text-[#555555] bg-[#FAFAFA] p-2.5 rounded-xl border border-[#E5E5E5] cursor-pointer">
           <input
             type="checkbox"
             checked={stripUrls}
@@ -124,7 +124,7 @@ export function TextPreprocessingPlayground() {
           />
           Strip URLs & Links
         </label>
-        <label className="flex items-center gap-2 text-xs font-semibold text-stone-700 bg-stone-50 p-2.5 rounded-xl border border-stone-200 cursor-pointer">
+        <label className="flex items-center gap-2 text-xs font-semibold text-[#555555] bg-[#FAFAFA] p-2.5 rounded-xl border border-[#E5E5E5] cursor-pointer">
           <input
             type="checkbox"
             checked={lowercase}
@@ -133,7 +133,7 @@ export function TextPreprocessingPlayground() {
           />
           Lowercase String
         </label>
-        <label className="flex items-center gap-2 text-xs font-semibold text-stone-700 bg-stone-50 p-2.5 rounded-xl border border-stone-200 cursor-pointer">
+        <label className="flex items-center gap-2 text-xs font-semibold text-[#555555] bg-[#FAFAFA] p-2.5 rounded-xl border border-[#E5E5E5] cursor-pointer">
           <input
             type="checkbox"
             checked={stripPunct}
@@ -154,14 +154,14 @@ export function TextPreprocessingPlayground() {
       </div>
 
       {/* Output Display */}
-      <div className="mt-5 p-4 rounded-xl bg-stone-900 text-stone-100 font-mono text-xs">
-        <div className="flex items-center justify-between border-b border-stone-800 pb-2 mb-2 text-stone-400">
+      <div className="mt-5 p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs">
+        <div className="flex items-center justify-between border-b border-[#111111] pb-2 mb-2 text-neutral-400">
           <span>Engineered Token Stream ({processed.count} tokens)</span>
           {processed.negatedCount > 0 && (
             <span className="text-orange-400 font-bold">{processed.negatedCount} Negated Tokens</span>
           )}
         </div>
-        <p className="leading-relaxed text-stone-200">{processed.cleanedText || "(Empty String)"}</p>
+        <p className="leading-relaxed text-neutral-200">{processed.cleanedText || "(Empty String)"}</p>
       </div>
 
       <div className="mt-3 flex flex-wrap gap-1.5">
@@ -171,7 +171,7 @@ export function TextPreprocessingPlayground() {
             className={`px-2 py-0.5 rounded-md text-xs font-mono font-medium ${
               tok.startsWith("NOT_")
                 ? "bg-red-100 text-red-700 border border-red-200"
-                : "bg-stone-100 text-stone-700 border border-stone-200"
+                : "bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]"
             }`}
           >
             {tok}
@@ -232,17 +232,17 @@ export function BPEVisualizerTool() {
   };
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-xs">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
           <span className="p-2 rounded-xl bg-orange-100 text-orange-600">
             <Layers size={18} />
           </span>
           <div>
-            <h3 className="text-base font-bold text-stone-900">
+            <h3 className="text-base font-bold text-[#111111]">
               Byte Pair Encoding (BPE) Subword Merge Visualizer
             </h3>
-            <p className="text-xs text-stone-500">
+            <p className="text-xs text-[#6B6B6B]">
               Step through iterative pair frequency extraction and vocabulary compression.
             </p>
           </div>
@@ -257,7 +257,7 @@ export function BPEVisualizerTool() {
           </button>
           <button
             onClick={handleReset}
-            className="p-1.5 rounded-xl border border-stone-200 text-stone-600 hover:bg-stone-50 text-xs"
+            className="p-1.5 rounded-xl border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA] text-xs"
             title="Reset Corpus"
           >
             <RotateCcw size={15} />
@@ -267,14 +267,14 @@ export function BPEVisualizerTool() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
         {/* Current Corpus Representation */}
-        <div className="rounded-xl border border-stone-200 bg-stone-50 p-3.5">
-          <div className="text-xs font-mono font-bold text-stone-700 uppercase tracking-wider mb-2">
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-3.5">
+          <div className="text-xs font-mono font-bold text-[#555555] uppercase tracking-wider mb-2">
             Segmented Training Corpus (Step {stepCount})
           </div>
           <div className="space-y-1.5 font-mono text-xs">
             {corpus.map((item, idx) => (
-              <div key={idx} className="flex items-center justify-between bg-white p-2 rounded-lg border border-stone-200">
-                <span className="text-stone-900">{item.word}</span>
+              <div key={idx} className="flex items-center justify-between bg-white p-2 rounded-lg border border-[#E5E5E5]">
+                <span className="text-[#111111]">{item.word}</span>
                 <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-orange-50 text-orange-700">
                   freq: {item.freq}
                 </span>
@@ -284,8 +284,8 @@ export function BPEVisualizerTool() {
         </div>
 
         {/* Candidate Pair Frequencies */}
-        <div className="rounded-xl border border-stone-200 bg-stone-50 p-3.5">
-          <div className="text-xs font-mono font-bold text-stone-700 uppercase tracking-wider mb-2">
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-3.5">
+          <div className="text-xs font-mono font-bold text-[#555555] uppercase tracking-wider mb-2">
             Adjacent Pair Co-Occurrence Stats
           </div>
           <div className="space-y-1.5 font-mono text-xs max-h-48 overflow-y-auto">
@@ -295,7 +295,7 @@ export function BPEVisualizerTool() {
                 className={`flex items-center justify-between p-2 rounded-lg border ${
                   idx === 0
                     ? "bg-orange-100/70 border-orange-300 text-orange-950 font-bold"
-                    : "bg-white border-stone-200 text-stone-700"
+                    : "bg-white border-[#E5E5E5] text-[#555555]"
                 }`}
               >
                 <span>'{pair}'</span>
@@ -308,13 +308,13 @@ export function BPEVisualizerTool() {
 
       {/* Merges History */}
       {merges.length > 0 && (
-        <div className="mt-4 p-3 rounded-xl bg-stone-900 text-stone-200 text-xs font-mono">
-          <div className="text-stone-400 font-bold uppercase tracking-wider mb-1 text-[11px]">
+        <div className="mt-4 p-3 rounded-xl bg-[#111111] text-neutral-200 text-xs font-mono">
+          <div className="text-neutral-400 font-bold uppercase tracking-wider mb-1 text-[11px]">
             Learned BPE Merge Operations:
           </div>
           <div className="flex flex-wrap gap-2">
             {merges.map((m, i) => (
-              <span key={i} className="px-2 py-1 rounded bg-stone-800 border border-stone-700 text-orange-300">
+              <span key={i} className="px-2 py-1 rounded bg-[#262626] border border-[#3F3F46] text-orange-300">
                 Step {i + 1}: '{m.pair}' &rarr; <strong>'{m.replacement}'</strong>
               </span>
             ))}
@@ -376,16 +376,16 @@ export function TFIDFExplorer() {
     .sort((a, b) => b[1] - a[1]);
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-xs">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
       <div className="flex items-center gap-2 mb-3">
         <span className="p-2 rounded-xl bg-orange-100 text-orange-600">
           <Database size={18} />
         </span>
         <div>
-          <h3 className="text-base font-bold text-stone-900">
+          <h3 className="text-base font-bold text-[#111111]">
             TF-IDF Term Weight & Document Space Explorer
           </h3>
-          <p className="text-xs text-stone-500">
+          <p className="text-xs text-[#6B6B6B]">
             Understand how Term Frequency and Smoothed Inverse Document Frequency penalize ubiquitous words and elevate discriminative terms.
           </p>
         </div>
@@ -393,7 +393,7 @@ export function TFIDFExplorer() {
 
       {/* Select Document */}
       <div className="mt-4 space-y-2">
-        <label className="text-xs font-mono font-bold text-stone-700 uppercase tracking-wider block">
+        <label className="text-xs font-mono font-bold text-[#555555] uppercase tracking-wider block">
           Select Document from Corpus
         </label>
         {documents.map((doc, idx) => (
@@ -403,7 +403,7 @@ export function TFIDFExplorer() {
             className={`w-full text-left p-3 rounded-xl border text-xs sm:text-sm font-mono transition-all ${
               selectedDocIdx === idx
                 ? "bg-orange-50 border-orange-300 text-orange-950 font-bold shadow-2xs"
-                : "bg-stone-50 border-stone-200 text-stone-700 hover:bg-stone-100"
+                : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
             }`}
           >
             <strong>Doc {idx + 1}:</strong> "{doc}"
@@ -412,17 +412,17 @@ export function TFIDFExplorer() {
       </div>
 
       {/* TF-IDF Weights Table */}
-      <div className="mt-5 rounded-xl border border-stone-200 overflow-hidden">
-        <div className="bg-stone-100 px-4 py-2 text-xs font-mono font-bold text-stone-700 flex justify-between">
+      <div className="mt-5 rounded-xl border border-[#E5E5E5] overflow-hidden">
+        <div className="bg-[#F4F4F5] px-4 py-2 text-xs font-mono font-bold text-[#555555] flex justify-between">
           <span>Term</span>
           <span>Doc Freq (DF)</span>
           <span>TF-IDF Weight</span>
         </div>
-        <div className="divide-y divide-stone-100 text-xs font-mono">
+        <div className="divide-y divide-[#E5E5E5] text-xs font-mono">
           {activeDocScores.map(([word, score]) => (
             <div key={word} className="px-4 py-2 flex items-center justify-between hover:bg-orange-50/50">
-              <span className="font-semibold text-stone-900">{word}</span>
-              <span className="text-stone-500">{dfMap[word]} of 3 docs</span>
+              <span className="font-semibold text-[#111111]">{word}</span>
+              <span className="text-[#6B6B6B]">{dfMap[word]} of 3 docs</span>
               <span className="font-bold text-orange-600 bg-orange-50 px-2 py-0.5 rounded">
                 {score.toFixed(3)}
               </span>
@@ -470,16 +470,16 @@ export function Word2VecSemanticExplorer() {
   }, [wordA, wordB, words]);
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-xs">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
       <div className="flex items-center gap-2 mb-3">
         <span className="p-2 rounded-xl bg-orange-100 text-orange-600">
           <Compass size={18} />
         </span>
         <div>
-          <h3 className="text-base font-bold text-stone-900">
+          <h3 className="text-base font-bold text-[#111111]">
             Word2Vec Semantic Vector Space & Cosine Similarity Tool
           </h3>
-          <p className="text-xs text-stone-500">
+          <p className="text-xs text-[#6B6B6B]">
             Inspect 2D projections of dense word embeddings and verify vector arithmetic (King - Man + Woman = Queen).
           </p>
         </div>
@@ -487,13 +487,13 @@ export function Word2VecSemanticExplorer() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
         {/* 2D Vector Chart */}
-        <div className="relative h-64 rounded-xl bg-stone-950 p-4 border border-stone-800 flex items-center justify-center overflow-hidden">
+        <div className="relative h-64 rounded-xl bg-[#111111] p-4 border border-[#111111] flex items-center justify-center overflow-hidden">
           {/* Grid lines */}
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-full h-px bg-stone-800" />
+            <div className="w-full h-px bg-[#262626]" />
           </div>
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="h-full w-px bg-stone-800" />
+            <div className="h-full w-px bg-[#262626]" />
           </div>
 
           {words.map((w) => {
@@ -512,10 +512,10 @@ export function Word2VecSemanticExplorer() {
               >
                 <div
                   className={`w-3.5 h-3.5 rounded-full border-2 ${
-                    isSelected ? "bg-orange-500 border-white ring-4 ring-orange-500/30" : "bg-stone-500 border-stone-400"
+                    isSelected ? "bg-orange-500 border-white ring-4 ring-orange-500/30" : "bg-[#6B6B6B] border-[#6B6B6B]"
                   }`}
                 />
-                <span className="text-[10px] font-mono font-bold text-stone-200 mt-0.5 block whitespace-nowrap bg-stone-900/80 px-1 rounded">
+                <span className="text-[10px] font-mono font-bold text-neutral-200 mt-0.5 block whitespace-nowrap bg-[#111111]/80 px-1 rounded">
                   {w.name}
                 </span>
               </div>
@@ -524,18 +524,18 @@ export function Word2VecSemanticExplorer() {
         </div>
 
         {/* Cosine Similarity Controls */}
-        <div className="rounded-xl border border-stone-200 bg-stone-50 p-4 flex flex-col justify-between">
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 flex flex-col justify-between">
           <div>
-            <div className="text-xs font-mono font-bold text-stone-700 uppercase tracking-wider mb-2">
+            <div className="text-xs font-mono font-bold text-[#555555] uppercase tracking-wider mb-2">
               Calculate Cosine Similarity
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
               <div>
-                <label className="text-[11px] font-bold text-stone-600 block mb-1">Vector A</label>
+                <label className="text-[11px] font-bold text-[#555555] block mb-1">Vector A</label>
                 <select
                   value={wordA}
                   onChange={(e) => setWordA(e.target.value)}
-                  className="w-full text-xs font-mono p-2 rounded-lg border border-stone-300 bg-white"
+                  className="w-full text-xs font-mono p-2 rounded-lg border border-[#D4D4D8] bg-white"
                 >
                   {words.map((w) => (
                     <option key={w.name} value={w.name}>{w.name}</option>
@@ -543,11 +543,11 @@ export function Word2VecSemanticExplorer() {
                 </select>
               </div>
               <div>
-                <label className="text-[11px] font-bold text-stone-600 block mb-1">Vector B</label>
+                <label className="text-[11px] font-bold text-[#555555] block mb-1">Vector B</label>
                 <select
                   value={wordB}
                   onChange={(e) => setWordB(e.target.value)}
-                  className="w-full text-xs font-mono p-2 rounded-lg border border-stone-300 bg-white"
+                  className="w-full text-xs font-mono p-2 rounded-lg border border-[#D4D4D8] bg-white"
                 >
                   {words.map((w) => (
                     <option key={w.name} value={w.name}>{w.name}</option>
@@ -556,9 +556,9 @@ export function Word2VecSemanticExplorer() {
               </div>
             </div>
 
-            <div className="mt-4 p-3 rounded-xl bg-white border border-stone-200 text-center">
-              <div className="text-xs text-stone-500 font-medium">Cosine Similarity Metric</div>
-              <div className="text-2xl font-black text-stone-900 font-mono mt-1">
+            <div className="mt-4 p-3 rounded-xl bg-white border border-[#E5E5E5] text-center">
+              <div className="text-xs text-[#6B6B6B] font-medium">Cosine Similarity Metric</div>
+              <div className="text-2xl font-black text-[#111111] font-mono mt-1">
                 {cosineSim.toFixed(4)}
               </div>
               <div className="text-[11px] font-semibold text-orange-600 mt-1">
@@ -571,7 +571,7 @@ export function Word2VecSemanticExplorer() {
             </div>
           </div>
 
-          <div className="text-[11px] font-mono text-stone-500 mt-3 pt-2 border-t border-stone-200">
+          <div className="text-[11px] font-mono text-[#6B6B6B] mt-3 pt-2 border-t border-[#E5E5E5]">
             Vector Analogy Proof: v(king) - v(man) + v(woman) ~= v(queen)
           </div>
         </div>
@@ -588,16 +588,16 @@ export function BiLSTMFlowSimulator() {
   const [activeTokenIdx, setActiveTokenIdx] = useState(2);
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-xs">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
       <div className="flex items-center gap-2 mb-3">
         <span className="p-2 rounded-xl bg-orange-100 text-orange-600">
           <Code2 size={18} />
         </span>
         <div>
-          <h3 className="text-base font-bold text-stone-900">
+          <h3 className="text-base font-bold text-[#111111]">
             Bidirectional LSTM Sequential Context Flow Simulator
           </h3>
-          <p className="text-xs text-stone-500">
+          <p className="text-xs text-[#6B6B6B]">
             Step through tokens to witness how forward and backward hidden states are concatenated to form complete contextual representations.
           </p>
         </div>
@@ -612,7 +612,7 @@ export function BiLSTMFlowSimulator() {
             className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold transition-all ${
               activeTokenIdx === idx
                 ? "bg-orange-600 text-white shadow-sm ring-4 ring-orange-200"
-                : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
             }`}
           >
             t={idx}: "{tok}"
@@ -623,27 +623,27 @@ export function BiLSTMFlowSimulator() {
       {/* Recurrence States Visualization */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mt-5">
         {/* Forward Hidden State */}
-        <div className="rounded-xl border border-stone-200 bg-stone-50 p-3.5">
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-3.5">
           <div className="text-xs font-mono font-bold text-orange-700 uppercase tracking-wider mb-2 flex items-center gap-1.5">
             <ArrowRight size={14} /> Forward Pass [h_t^(f)]
           </div>
-          <p className="text-xs text-stone-600">
+          <p className="text-xs text-[#555555]">
             Encodes historical sequence from token <strong>0</strong> to <strong>{activeTokenIdx}</strong>:
           </p>
-          <div className="mt-2 font-mono text-xs bg-white p-2 rounded border border-stone-200 text-stone-800">
+          <div className="mt-2 font-mono text-xs bg-white p-2 rounded border border-[#E5E5E5] text-[#111111]">
             "{tokens.slice(0, activeTokenIdx + 1).join(" ")}"
           </div>
         </div>
 
         {/* Backward Hidden State */}
-        <div className="rounded-xl border border-stone-200 bg-stone-50 p-3.5">
-          <div className="text-xs font-mono font-bold text-stone-800 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-3.5">
+          <div className="text-xs font-mono font-bold text-[#111111] uppercase tracking-wider mb-2 flex items-center gap-1.5">
             <ArrowRight size={14} className="rotate-180" /> Backward Pass [h_t^(b)]
           </div>
-          <p className="text-xs text-stone-600">
+          <p className="text-xs text-[#555555]">
             Encodes future context from token <strong>{tokens.length - 1}</strong> down to <strong>{activeTokenIdx}</strong>:
           </p>
-          <div className="mt-2 font-mono text-xs bg-white p-2 rounded border border-stone-200 text-stone-800">
+          <div className="mt-2 font-mono text-xs bg-white p-2 rounded border border-[#E5E5E5] text-[#111111]">
             "{tokens.slice(activeTokenIdx).join(" ")}"
           </div>
         </div>

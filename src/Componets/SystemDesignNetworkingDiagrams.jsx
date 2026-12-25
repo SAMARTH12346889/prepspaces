@@ -41,10 +41,10 @@ export function InternetStackDiagram() {
       focus:
         "Host-to-host addressing and routing across network hops. Routers inspect destination IP (e.g. 203.0.113.10) to forward packets. Best-effort delivery without arrival guarantees.",
       dataUnit: "[SrcIP: 198.51.100.2 | DstIP: 203.0.113.10 | TTL: 64] + [Transport Segment]",
-      color: "bg-stone-800 text-white",
-      borderColor: "border-stone-700",
-      textColor: "text-stone-800",
-      bgLight: "bg-stone-100",
+      color: "bg-[#262626] text-white",
+      borderColor: "border-[#3F3F46]",
+      textColor: "text-[#111111]",
+      bgLight: "bg-[#F4F4F5]",
     },
     {
       id: "link",
@@ -54,27 +54,27 @@ export function InternetStackDiagram() {
       focus:
         "Moves raw bits across physical media between adjacent network nodes using MAC hardware addresses. Includes preamble, checksum (CRC), and hardware signaling.",
       dataUnit: "[SrcMAC: 00:1A:2B:3C:4D:5E | DstMAC: 00:0C:29:4F:8E:12] + [IP Packet] + [CRC]",
-      color: "bg-stone-600 text-white",
-      borderColor: "border-stone-500",
-      textColor: "text-stone-700",
-      bgLight: "bg-stone-50",
+      color: "bg-[#555555] text-white",
+      borderColor: "border-[#6B6B6B]",
+      textColor: "text-[#555555]",
+      bgLight: "bg-[#FAFAFA]",
     },
   ];
 
   const current = layers.find((l) => l.id === activeLayer) || layers[0];
 
   return (
-    <div className="rounded-2xl border border-[#e7e3da] bg-[#faf8f4] p-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
           <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 block">
             MIT 6.829 Architecture Foundation
           </span>
-          <h4 className="text-sm font-bold text-stone-900">
+          <h4 className="text-sm font-bold text-[#111111]">
             4-Layer Internet Protocol Stack & Packet Encapsulation
           </h4>
         </div>
-        <span className="text-[11px] font-mono text-stone-500">Interactive Layer Inspector</span>
+        <span className="text-[11px] font-mono text-[#6B6B6B]">Interactive Layer Inspector</span>
       </div>
 
       {/* Layer Stack */}
@@ -88,25 +88,25 @@ export function InternetStackDiagram() {
               className={`p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
                 isSelected
                   ? `${layer.bgLight} ${layer.borderColor} shadow-xs scale-[1.01]`
-                  : "bg-white border-[#e7e3da] hover:border-stone-400"
+                  : "bg-white border-[#E5E5E5] hover:border-[#6B6B6B]"
               }`}
             >
               <div className="flex items-center gap-3">
                 <span
                   className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold uppercase tracking-wider ${
-                    isSelected ? layer.color : "bg-stone-200 text-stone-700"
+                    isSelected ? layer.color : "bg-[#E5E5E5] text-[#555555]"
                   }`}
                 >
                   {layer.pdu}
                 </span>
                 <div>
-                  <h5 className="text-xs font-bold text-stone-900">{layer.name}</h5>
-                  <p className="text-[11px] text-stone-500 font-mono mt-0.5">{layer.protocols}</p>
+                  <h5 className="text-xs font-bold text-[#111111]">{layer.name}</h5>
+                  <p className="text-[11px] text-[#6B6B6B] font-mono mt-0.5">{layer.protocols}</p>
                 </div>
               </div>
               <span
                 className={`text-[11px] font-bold ${
-                  isSelected ? layer.textColor : "text-stone-400"
+                  isSelected ? layer.textColor : "text-neutral-400"
                 }`}
               >
                 {isSelected ? "Active Layer ◀" : "Click to Inspect"}
@@ -117,17 +117,17 @@ export function InternetStackDiagram() {
       </div>
 
       {/* Layer Detail Deep Dive */}
-      <div className="rounded-xl border border-stone-200 bg-white p-4">
+      <div className="rounded-xl border border-[#E5E5E5] bg-white p-4">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-bold text-stone-900">{current.name} Details</span>
+          <span className="text-xs font-bold text-[#111111]">{current.name} Details</span>
           <span className="text-[10px] font-mono font-bold text-orange-600 bg-orange-50 px-2 py-0.5 rounded border border-orange-200">
             PDU: {current.pdu}
           </span>
         </div>
-        <p className="text-xs text-stone-600 leading-relaxed mb-3">{current.focus}</p>
+        <p className="text-xs text-[#555555] leading-relaxed mb-3">{current.focus}</p>
 
-        <div className="rounded-lg bg-stone-900 p-3 text-white font-mono text-[11px] overflow-x-auto">
-          <span className="text-stone-400 block text-[10px] uppercase tracking-wider mb-1 font-sans">
+        <div className="rounded-lg bg-[#111111] p-3 text-white font-mono text-[11px] overflow-x-auto">
+          <span className="text-neutral-400 block text-[10px] uppercase tracking-wider mb-1 font-sans">
             Encapsulated Wire Format Representation:
           </span>
           <span className="text-emerald-400">{current.dataUnit}</span>
@@ -192,13 +192,13 @@ export function DnsResolutionDiagram() {
   ];
 
   return (
-    <div className="rounded-2xl border border-[#e7e3da] bg-[#faf8f4] p-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
           <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 block">
             RFC 1034 & RFC 1035 Standard
           </span>
-          <h4 className="text-sm font-bold text-stone-900">
+          <h4 className="text-sm font-bold text-[#111111]">
             Recursive DNS Resolution Flow for <span className="font-mono text-orange-600">api.prepspaces.example</span>
           </h4>
         </div>
@@ -206,14 +206,14 @@ export function DnsResolutionDiagram() {
           <button
             onClick={() => setStep((prev) => Math.max(0, prev - 1))}
             disabled={step === 0}
-            className="px-2.5 py-1 rounded-lg text-xs font-bold border border-[#e7e3da] bg-white text-stone-700 disabled:opacity-40"
+            className="px-2.5 py-1 rounded-lg text-xs font-bold border border-[#E5E5E5] bg-white text-[#555555] disabled:opacity-40"
           >
             Prev
           </button>
           <button
             onClick={() => setStep((prev) => Math.min(steps.length - 1, prev + 1))}
             disabled={step === steps.length - 1}
-            className="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#f97316] text-white disabled:opacity-40"
+            className="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#FF6B2C] text-white disabled:opacity-40"
           >
             Next Step
           </button>
@@ -230,8 +230,8 @@ export function DnsResolutionDiagram() {
               idx === step
                 ? "bg-orange-50 border-orange-400 font-bold text-orange-800 shadow-2xs"
                 : idx < step
-                ? "bg-white border-stone-200 text-stone-600 font-semibold"
-                : "bg-stone-100 border-transparent text-stone-400"
+                ? "bg-white border-[#E5E5E5] text-[#555555] font-semibold"
+                : "bg-[#F4F4F5] border-transparent text-neutral-400"
             }`}
           >
             <span className="block text-[10px] font-mono">Step {s.num}</span>
@@ -241,8 +241,8 @@ export function DnsResolutionDiagram() {
       </div>
 
       {/* Active Step Visual Box */}
-      <div className="rounded-xl border border-stone-200 bg-white p-5 shadow-2xs">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3 mb-3">
+      <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 shadow-2xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3 mb-3">
           <span className="text-xs font-mono font-bold text-orange-600 bg-orange-50 px-2 py-0.5 rounded border border-orange-200">
             {steps[step].actor}
           </span>
@@ -250,27 +250,27 @@ export function DnsResolutionDiagram() {
             {steps[step].status}
           </span>
         </div>
-        <h5 className="text-sm font-bold text-stone-900 mb-1">{steps[step].action}</h5>
-        <p className="text-xs text-stone-600 leading-relaxed">{steps[step].detail}</p>
+        <h5 className="text-sm font-bold text-[#111111] mb-1">{steps[step].action}</h5>
+        <p className="text-xs text-[#555555] leading-relaxed">{steps[step].detail}</p>
       </div>
 
       {/* Common DNS Records Cheat Sheet */}
       <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono">
-        <div className="p-2 rounded-lg bg-white border border-[#e7e3da]">
+        <div className="p-2 rounded-lg bg-white border border-[#E5E5E5]">
           <span className="font-bold text-orange-600 block">A Record</span>
-          <span className="text-stone-500">Maps domain → IPv4</span>
+          <span className="text-[#6B6B6B]">Maps domain → IPv4</span>
         </div>
-        <div className="p-2 rounded-lg bg-white border border-[#e7e3da]">
+        <div className="p-2 rounded-lg bg-white border border-[#E5E5E5]">
           <span className="font-bold text-orange-600 block">AAAA Record</span>
-          <span className="text-stone-500">Maps domain → IPv6</span>
+          <span className="text-[#6B6B6B]">Maps domain → IPv6</span>
         </div>
-        <div className="p-2 rounded-lg bg-white border border-[#e7e3da]">
+        <div className="p-2 rounded-lg bg-white border border-[#E5E5E5]">
           <span className="font-bold text-orange-600 block">CNAME</span>
-          <span className="text-stone-500">Canonical Alias</span>
+          <span className="text-[#6B6B6B]">Canonical Alias</span>
         </div>
-        <div className="p-2 rounded-lg bg-white border border-[#e7e3da]">
+        <div className="p-2 rounded-lg bg-white border border-[#E5E5E5]">
           <span className="font-bold text-orange-600 block">TTL (Time-To-Live)</span>
-          <span className="text-stone-500">Cache duration in sec</span>
+          <span className="text-[#6B6B6B]">Cache duration in sec</span>
         </div>
       </div>
     </div>
@@ -284,13 +284,13 @@ export function HandshakeComparisonDiagram() {
   const [protocol, setProtocol] = useState("tls13"); // 'tcp' | 'tls13' | 'quic'
 
   return (
-    <div className="rounded-2xl border border-[#e7e3da] bg-[#faf8f4] p-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
           <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 block">
             Transport & Cryptographic Handshakes
           </span>
-          <h4 className="text-sm font-bold text-stone-900">
+          <h4 className="text-sm font-bold text-[#111111]">
             Connection Setup RTTs: TCP vs TLS 1.3 vs QUIC (HTTP/3)
           </h4>
         </div>
@@ -299,8 +299,8 @@ export function HandshakeComparisonDiagram() {
             onClick={() => setProtocol("tcp")}
             className={`px-3 py-1 rounded-xl text-xs font-bold transition ${
               protocol === "tcp"
-                ? "bg-[#f97316] text-white"
-                : "bg-white border border-[#e7e3da] text-stone-700 hover:border-orange-300"
+                ? "bg-[#FF6B2C] text-white"
+                : "bg-white border border-[#E5E5E5] text-[#555555] hover:border-orange-300"
             }`}
           >
             TCP Handshake
@@ -309,8 +309,8 @@ export function HandshakeComparisonDiagram() {
             onClick={() => setProtocol("tls13")}
             className={`px-3 py-1 rounded-xl text-xs font-bold transition ${
               protocol === "tls13"
-                ? "bg-[#f97316] text-white"
-                : "bg-white border border-[#e7e3da] text-stone-700 hover:border-orange-300"
+                ? "bg-[#FF6B2C] text-white"
+                : "bg-white border border-[#E5E5E5] text-[#555555] hover:border-orange-300"
             }`}
           >
             TCP + TLS 1.3
@@ -319,8 +319,8 @@ export function HandshakeComparisonDiagram() {
             onClick={() => setProtocol("quic")}
             className={`px-3 py-1 rounded-xl text-xs font-bold transition ${
               protocol === "quic"
-                ? "bg-[#f97316] text-white"
-                : "bg-white border border-[#e7e3da] text-stone-700 hover:border-orange-300"
+                ? "bg-[#FF6B2C] text-white"
+                : "bg-white border border-[#E5E5E5] text-[#555555] hover:border-orange-300"
             }`}
           >
             QUIC (HTTP/3)
@@ -329,8 +329,8 @@ export function HandshakeComparisonDiagram() {
       </div>
 
       {protocol === "tcp" && (
-        <div className="rounded-xl border border-stone-200 bg-white p-4 space-y-3">
-          <div className="flex items-center justify-between text-xs font-bold text-stone-800">
+        <div className="rounded-xl border border-[#E5E5E5] bg-white p-4 space-y-3">
+          <div className="flex items-center justify-between text-xs font-bold text-[#111111]">
             <span>Client (Browser)</span>
             <span className="text-orange-600 font-mono">1 RTT Total Setup</span>
             <span>Server (Backend)</span>
@@ -339,11 +339,11 @@ export function HandshakeComparisonDiagram() {
             <div className="p-2.5 rounded-lg bg-orange-50 border border-orange-200 flex items-center justify-between">
               <span>Client sends SYN (Seq=x)</span>
               <span className="text-orange-700 font-bold">────────▶</span>
-              <span className="text-stone-500">Allocates buffer</span>
+              <span className="text-[#6B6B6B]">Allocates buffer</span>
             </div>
-            <div className="p-2.5 rounded-lg bg-stone-50 border border-stone-200 flex items-center justify-between">
-              <span className="text-stone-500">SYN received</span>
-              <span className="text-stone-700 font-bold">◀────────</span>
+            <div className="p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] flex items-center justify-between">
+              <span className="text-[#6B6B6B]">SYN received</span>
+              <span className="text-[#555555] font-bold">◀────────</span>
               <span>Server sends SYN-ACK (Seq=y, Ack=x+1)</span>
             </div>
             <div className="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-between">
@@ -352,31 +352,31 @@ export function HandshakeComparisonDiagram() {
               <span className="text-emerald-700 font-bold">Connection ESTABLISHED (1 RTT)</span>
             </div>
           </div>
-          <p className="text-[11px] text-stone-500 mt-2">
+          <p className="text-[11px] text-[#6B6B6B] mt-2">
             Note: TCP provides transport reliability and retransmission. It does not by itself prove application success (e.g. database transaction commit).
           </p>
         </div>
       )}
 
       {protocol === "tls13" && (
-        <div className="rounded-xl border border-stone-200 bg-white p-4 space-y-3">
-          <div className="flex items-center justify-between text-xs font-bold text-stone-800">
+        <div className="rounded-xl border border-[#E5E5E5] bg-white p-4 space-y-3">
+          <div className="flex items-center justify-between text-xs font-bold text-[#111111]">
             <span>Client (Browser)</span>
             <span className="text-orange-600 font-mono">2 RTTs Combined Setup (1 RTT TCP + 1 RTT TLS 1.3)</span>
             <span>Server (Edge/ALB)</span>
           </div>
           <div className="space-y-2 font-mono text-xs">
-            <div className="p-2 rounded-lg bg-stone-100 text-stone-600 flex justify-between">
+            <div className="p-2 rounded-lg bg-[#F4F4F5] text-[#555555] flex justify-between">
               <span>1. TCP 3-Way Handshake (SYN → SYN-ACK → ACK)</span>
-              <span className="font-bold text-stone-800">1st RTT</span>
+              <span className="font-bold text-[#111111]">1st RTT</span>
             </div>
             <div className="p-2.5 rounded-lg bg-orange-50 border border-orange-200 flex items-center justify-between">
               <span>ClientHello + Supported Ciphers + KeyShare (ECDH)</span>
               <span className="text-orange-700 font-bold">────────▶</span>
-              <span className="text-stone-500">Validates TLS version</span>
+              <span className="text-[#6B6B6B]">Validates TLS version</span>
             </div>
             <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-between">
-              <span className="text-stone-500">Derives session keys</span>
+              <span className="text-[#6B6B6B]">Derives session keys</span>
               <span className="text-amber-700 font-bold">◀────────</span>
               <span>ServerHello + EncryptedCert + Finished</span>
             </div>
@@ -386,15 +386,15 @@ export function HandshakeComparisonDiagram() {
               <span className="text-emerald-700 font-bold">TLS 1.3 Active (2 RTTs total)</span>
             </div>
           </div>
-          <p className="text-[11px] text-stone-500 mt-2">
+          <p className="text-[11px] text-[#6B6B6B] mt-2">
             TLS 1.3 reduced handshake latency from 2 TLS RTTs (in TLS 1.2) to just 1 TLS RTT by exchanging Diffie-Hellman key shares inside ClientHello.
           </p>
         </div>
       )}
 
       {protocol === "quic" && (
-        <div className="rounded-xl border border-stone-200 bg-white p-4 space-y-3">
-          <div className="flex items-center justify-between text-xs font-bold text-stone-800">
+        <div className="rounded-xl border border-[#E5E5E5] bg-white p-4 space-y-3">
+          <div className="flex items-center justify-between text-xs font-bold text-[#111111]">
             <span>Client (QUIC / HTTP/3)</span>
             <span className="text-emerald-600 font-mono">1 RTT Initial Setup · 0-RTT Resumption</span>
             <span>Server (QUIC Gateway)</span>
@@ -403,19 +403,19 @@ export function HandshakeComparisonDiagram() {
             <div className="p-2.5 rounded-lg bg-emerald-50 border border-emerald-300 flex items-center justify-between">
               <span>UDP Datagram: QUIC Initial + TLS 1.3 ClientHello</span>
               <span className="text-emerald-700 font-bold">────────▶</span>
-              <span className="text-stone-600">Simultaneous Transport + Crypto</span>
+              <span className="text-[#555555]">Simultaneous Transport + Crypto</span>
             </div>
             <div className="p-2.5 rounded-lg bg-emerald-50 border border-emerald-300 flex items-center justify-between">
-              <span className="text-stone-600">Transport Accepted + Encrypted Keys</span>
+              <span className="text-[#555555]">Transport Accepted + Encrypted Keys</span>
               <span className="text-emerald-700 font-bold">◀────────</span>
               <span>Server Initial + TLS ServerHello + Handshake Finished</span>
             </div>
-            <div className="p-2.5 rounded-lg bg-stone-900 text-white flex items-center justify-between">
+            <div className="p-2.5 rounded-lg bg-[#111111] text-white flex items-center justify-between">
               <span className="text-emerald-400 font-bold">1 RTT Total! Multiplexed independent streams without Head-of-Line blocking</span>
               <span className="text-orange-400">HTTP/3 Active</span>
             </div>
           </div>
-          <p className="text-[11px] text-stone-500 mt-2">
+          <p className="text-[11px] text-[#6B6B6B] mt-2">
             Because QUIC integrates transport setup and TLS 1.3 into a single UDP exchange, new connections take only 1 RTT. Subsequent resumed connections can transmit data in 0-RTT!
           </p>
         </div>
@@ -502,17 +502,17 @@ export function CommunicationStylesDiagram() {
   const current = styles.find((s) => s.id === selectedStyle) || styles[0];
 
   return (
-    <div className="rounded-2xl border border-[#e7e3da] bg-[#faf8f4] p-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
           <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 block">
             Architectural Trade-Off Analysis
           </span>
-          <h4 className="text-sm font-bold text-stone-900">
+          <h4 className="text-sm font-bold text-[#111111]">
             Comparing Modern API & Communication Protocols
           </h4>
         </div>
-        <span className="text-[11px] font-mono text-stone-500">6 Core Paradigms</span>
+        <span className="text-[11px] font-mono text-[#6B6B6B]">6 Core Paradigms</span>
       </div>
 
       {/* Selectors */}
@@ -523,8 +523,8 @@ export function CommunicationStylesDiagram() {
             onClick={() => setSelectedStyle(style.id)}
             className={`p-2.5 rounded-xl text-center text-xs font-bold transition border ${
               style.id === selectedStyle
-                ? "bg-[#f97316] text-white border-[#f97316] shadow-xs"
-                : "bg-white text-stone-700 border-[#e7e3da] hover:border-orange-300"
+                ? "bg-[#FF6B2C] text-white border-[#FF6B2C] shadow-xs"
+                : "bg-white text-[#555555] border-[#E5E5E5] hover:border-orange-300"
             }`}
           >
             {style.id.toUpperCase()}
@@ -533,26 +533,26 @@ export function CommunicationStylesDiagram() {
       </div>
 
       {/* Active Profile Card */}
-      <div className="rounded-xl border border-stone-200 bg-white p-5 shadow-2xs space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
-          <h5 className="text-sm font-bold text-stone-900">{current.title}</h5>
+      <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 shadow-2xs space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
+          <h5 className="text-sm font-bold text-[#111111]">{current.title}</h5>
           <span className="text-xs font-mono font-bold text-orange-600 bg-orange-50 px-2.5 py-0.5 rounded-md border border-orange-200">
             {current.transport}
           </span>
         </div>
 
         <div className="grid sm:grid-cols-2 gap-3 text-xs">
-          <div className="p-3 rounded-lg bg-stone-50 border border-[#e7e3da]">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-stone-400 block mb-1">
+          <div className="p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 block mb-1">
               Primary System Design Use Case
             </span>
-            <p className="text-stone-700 font-semibold">{current.useCase}</p>
+            <p className="text-[#555555] font-semibold">{current.useCase}</p>
           </div>
-          <div className="p-3 rounded-lg bg-stone-50 border border-[#e7e3da]">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-stone-400 block mb-1">
+          <div className="p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 block mb-1">
               Payload & Serialization
             </span>
-            <p className="text-stone-700 font-semibold">{current.dataPayload}</p>
+            <p className="text-[#555555] font-semibold">{current.dataPayload}</p>
           </div>
           <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200">
             <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 block mb-1">
@@ -585,7 +585,7 @@ export function RequestLifecycleWaterfallDiagram() {
       actor: "Browser ──→ Recursive DNS",
       duration: "18 ms",
       pct: "12%",
-      color: "bg-blue-500",
+      color: "bg-[#3F3F46]",
       description:
         "Resolves domain 'api.prepspaces.example' to IPv4 203.0.113.10. May be 0ms if cached in browser or OS DNS resolver.",
     },
@@ -605,7 +605,7 @@ export function RequestLifecycleWaterfallDiagram() {
       actor: "Edge CDN ──→ Application Load Balancer",
       duration: "8 ms",
       pct: "5%",
-      color: "bg-stone-500",
+      color: "bg-[#6B6B6B]",
       description:
         "TLS terminated at edge; ALB checks target group health, applies WAF rate-limiting rules, and proxies request to backend container.",
     },
@@ -615,7 +615,7 @@ export function RequestLifecycleWaterfallDiagram() {
       actor: "Express Middleware",
       duration: "12 ms",
       pct: "8%",
-      color: "bg-purple-500",
+      color: "bg-[#FF6B2C]",
       description:
         "Validates 'Authorization: Bearer <jwt>' signature using public key. Verifies user has active enrollment for course 101.",
     },
@@ -643,13 +643,13 @@ export function RequestLifecycleWaterfallDiagram() {
   ];
 
   return (
-    <div className="rounded-2xl border border-[#e7e3da] bg-[#faf8f4] p-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
           <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 block">
             End-to-End Latency Anatomy
           </span>
-          <h4 className="text-sm font-bold text-stone-900">
+          <h4 className="text-sm font-bold text-[#111111]">
             Request Waterfall Trace: <span className="font-mono text-orange-600">GET /api/v1/courses/101</span> (155ms Total)
           </h4>
         </div>
@@ -667,7 +667,7 @@ export function RequestLifecycleWaterfallDiagram() {
             className="cursor-pointer group"
           >
             <div className="flex items-center justify-between text-xs mb-1">
-              <span className="font-bold text-stone-800 flex items-center gap-2">
+              <span className="font-bold text-[#111111] flex items-center gap-2">
                 {hop.title}
                 {hop.isBottleneck && (
                   <span className="text-[9px] font-mono font-bold bg-rose-100 text-rose-700 px-1.5 py-0.2 rounded">
@@ -675,17 +675,17 @@ export function RequestLifecycleWaterfallDiagram() {
                   </span>
                 )}
               </span>
-              <span className="font-mono text-stone-500">{hop.duration}</span>
+              <span className="font-mono text-[#6B6B6B]">{hop.duration}</span>
             </div>
-            <div className="h-4 w-full bg-stone-200 rounded-full overflow-hidden relative">
+            <div className="h-4 w-full bg-[#E5E5E5] rounded-full overflow-hidden relative">
               <div
                 className={`h-full ${hop.color} transition-all duration-300 rounded-full group-hover:brightness-110`}
                 style={{ width: hop.pct }}
               />
             </div>
             {activeHop === hop.id && (
-              <div className="mt-2 p-3 rounded-lg bg-white border border-stone-200 text-xs text-stone-600 animate-fadeIn">
-                <span className="font-bold text-stone-900 block mb-0.5">{hop.actor}</span>
+              <div className="mt-2 p-3 rounded-lg bg-white border border-[#E5E5E5] text-xs text-[#555555] animate-fadeIn">
+                <span className="font-bold text-[#111111] block mb-0.5">{hop.actor}</span>
                 {hop.description}
               </div>
             )}
@@ -693,11 +693,11 @@ export function RequestLifecycleWaterfallDiagram() {
         ))}
       </div>
 
-      <div className="p-3.5 rounded-xl border border-stone-200 bg-white flex flex-wrap items-center justify-between text-xs gap-3">
-        <span className="text-stone-600">
-          Formula: <span className="font-mono text-stone-900 font-bold">T_total = T_dns + T_conn + T_gateway + T_app + T_db + T_transit</span>
+      <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-white flex flex-wrap items-center justify-between text-xs gap-3">
+        <span className="text-[#555555]">
+          Formula: <span className="font-mono text-[#111111] font-bold">T_total = T_dns + T_conn + T_gateway + T_app + T_db + T_transit</span>
         </span>
-        <span className="font-bold text-stone-900">
+        <span className="font-bold text-[#111111]">
           18ms + 35ms + 8ms + 12ms + 68ms + 14ms = <span className="text-orange-600">155 ms</span>
         </span>
       </div>
@@ -712,13 +712,13 @@ export function CorsPreflightDiagram() {
   const [viewStep, setViewStep] = useState("preflight");
 
   return (
-    <div className="rounded-2xl border border-[#e7e3da] bg-[#faf8f4] p-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
           <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 block">
             Browser Security Mechanisms (MDN Web Docs)
           </span>
-          <h4 className="text-sm font-bold text-stone-900">
+          <h4 className="text-sm font-bold text-[#111111]">
             Cross-Origin Resource Sharing (CORS) Preflight Protocol
           </h4>
         </div>
@@ -727,8 +727,8 @@ export function CorsPreflightDiagram() {
             onClick={() => setViewStep("preflight")}
             className={`px-3 py-1 rounded-xl text-xs font-bold transition ${
               viewStep === "preflight"
-                ? "bg-[#f97316] text-white"
-                : "bg-white border border-[#e7e3da] text-stone-700"
+                ? "bg-[#FF6B2C] text-white"
+                : "bg-white border border-[#E5E5E5] text-[#555555]"
             }`}
           >
             1. OPTIONS Preflight
@@ -737,8 +737,8 @@ export function CorsPreflightDiagram() {
             onClick={() => setViewStep("actual")}
             className={`px-3 py-1 rounded-xl text-xs font-bold transition ${
               viewStep === "actual"
-                ? "bg-[#f97316] text-white"
-                : "bg-white border border-[#e7e3da] text-stone-700"
+                ? "bg-[#FF6B2C] text-white"
+                : "bg-white border border-[#E5E5E5] text-[#555555]"
             }`}
           >
             2. Actual PATCH Request
@@ -748,11 +748,11 @@ export function CorsPreflightDiagram() {
 
       {viewStep === "preflight" && (
         <div className="space-y-3">
-          <div className="rounded-xl border border-stone-200 bg-white p-4 font-mono text-xs space-y-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-stone-400 block font-sans">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-4 font-mono text-xs space-y-2">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 block font-sans">
               Step 1: Browser intercepts cross-origin modification and sends OPTIONS:
             </span>
-            <div className="p-2.5 rounded-lg bg-stone-900 text-emerald-400 overflow-x-auto">
+            <div className="p-2.5 rounded-lg bg-[#111111] text-emerald-400 overflow-x-auto">
               OPTIONS /api/v1/courses/101 HTTP/1.1<br />
               Host: api.prepspaces.example<br />
               Origin: https://prepspaces.example<br />
@@ -760,10 +760,10 @@ export function CorsPreflightDiagram() {
               Access-Control-Request-Headers: authorization, content-type
             </div>
 
-            <span className="text-[10px] font-bold uppercase tracking-wider text-stone-400 block font-sans pt-2">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 block font-sans pt-2">
               Step 2: API Gateway / Backend inspects origin allowlist and responds:
             </span>
-            <div className="p-2.5 rounded-lg bg-stone-900 text-amber-300 overflow-x-auto">
+            <div className="p-2.5 rounded-lg bg-[#111111] text-amber-300 overflow-x-auto">
               HTTP/1.1 204 No Content<br />
               Access-Control-Allow-Origin: https://prepspaces.example<br />
               Access-Control-Allow-Methods: GET, POST, PATCH, OPTIONS<br />
@@ -780,11 +780,11 @@ export function CorsPreflightDiagram() {
 
       {viewStep === "actual" && (
         <div className="space-y-3">
-          <div className="rounded-xl border border-stone-200 bg-white p-4 font-mono text-xs space-y-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-stone-400 block font-sans">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-4 font-mono text-xs space-y-2">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 block font-sans">
               Step 3: Preflight approved! Browser dispatches actual mutation:
             </span>
-            <div className="p-2.5 rounded-lg bg-stone-900 text-emerald-400 overflow-x-auto">
+            <div className="p-2.5 rounded-lg bg-[#111111] text-emerald-400 overflow-x-auto">
               PATCH /api/v1/courses/101 HTTP/1.1<br />
               Host: api.prepspaces.example<br />
               Origin: https://prepspaces.example<br />
@@ -794,10 +794,10 @@ export function CorsPreflightDiagram() {
               &#123; "completedLessonIds": [1, 2, 3] &#125;
             </div>
 
-            <span className="text-[10px] font-bold uppercase tracking-wider text-stone-400 block font-sans pt-2">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 block font-sans pt-2">
               Step 4: Backend commits update and returns resource representation:
             </span>
-            <div className="p-2.5 rounded-lg bg-stone-900 text-white overflow-x-auto">
+            <div className="p-2.5 rounded-lg bg-[#111111] text-white overflow-x-auto">
               HTTP/1.1 200 OK<br />
               Content-Type: application/json<br />
               Access-Control-Allow-Origin: https://prepspaces.example<br />
@@ -851,13 +851,13 @@ export function IdempotencyTimeoutDiagram() {
   ];
 
   return (
-    <div className="rounded-2xl border border-[#e7e3da] bg-[#faf8f4] p-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
           <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 block">
             Fault-Tolerant Distributed APIs
           </span>
-          <h4 className="text-sm font-bold text-stone-900">
+          <h4 className="text-sm font-bold text-[#111111]">
             Idempotency Keys & The Unconfirmed Timeout Dilemma
           </h4>
         </div>
@@ -865,14 +865,14 @@ export function IdempotencyTimeoutDiagram() {
           <button
             onClick={() => setStage((p) => Math.max(0, p - 1))}
             disabled={stage === 0}
-            className="px-2.5 py-1 rounded-lg text-xs font-bold border border-[#e7e3da] bg-white text-stone-700 disabled:opacity-40"
+            className="px-2.5 py-1 rounded-lg text-xs font-bold border border-[#E5E5E5] bg-white text-[#555555] disabled:opacity-40"
           >
             Prev
           </button>
           <button
             onClick={() => setStage((p) => Math.min(stages.length - 1, p + 1))}
             disabled={stage === stages.length - 1}
-            className="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#f97316] text-white disabled:opacity-40"
+            className="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#FF6B2C] text-white disabled:opacity-40"
           >
             Next Stage
           </button>
@@ -887,7 +887,7 @@ export function IdempotencyTimeoutDiagram() {
             className={`p-2 rounded-xl text-left border text-xs transition ${
               idx === stage
                 ? "bg-orange-50 border-orange-400 font-bold text-orange-800"
-                : "bg-white border-[#e7e3da] text-stone-600"
+                : "bg-white border-[#E5E5E5] text-[#555555]"
             }`}
           >
             <span className="block text-[10px] font-mono">Stage {idx + 1}</span>
@@ -896,12 +896,12 @@ export function IdempotencyTimeoutDiagram() {
         ))}
       </div>
 
-      <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-2xs space-y-2">
+      <div className="rounded-xl border border-[#E5E5E5] bg-white p-4 shadow-2xs space-y-2">
         <span className="text-xs font-mono font-bold text-orange-600 bg-orange-50 px-2 py-0.5 rounded border border-orange-200">
           {stages[stage].action}
         </span>
-        <h5 className="text-sm font-bold text-stone-900 mt-2">{stages[stage].title}</h5>
-        <p className="text-xs text-stone-600 leading-relaxed">{stages[stage].detail}</p>
+        <h5 className="text-sm font-bold text-[#111111] mt-2">{stages[stage].title}</h5>
+        <p className="text-xs text-[#555555] leading-relaxed">{stages[stage].detail}</p>
       </div>
     </div>
   );
@@ -912,33 +912,33 @@ export function IdempotencyTimeoutDiagram() {
 /* -------------------------------------------------------------------------- */
 export function DistributedTracingDiagram() {
   const spans = [
-    { name: "gateway: ingress_request", start: 0, duration: 155, color: "bg-stone-800" },
-    { name: "middleware: jwt_verify", start: 8, duration: 14, color: "bg-purple-600" },
-    { name: "service: get_course_details", start: 24, duration: 125, color: "bg-blue-600" },
+    { name: "gateway: ingress_request", start: 0, duration: 155, color: "bg-[#262626]" },
+    { name: "middleware: jwt_verify", start: 8, duration: 14, color: "bg-[#C2410C]" },
+    { name: "service: get_course_details", start: 24, duration: 125, color: "bg-[#262626]" },
     { name: "cache: redis_lookup (miss)", start: 28, duration: 4, color: "bg-amber-600" },
     { name: "postgres: select_course_and_lessons", start: 34, duration: 42, color: "bg-emerald-600" },
     { name: "rpc: recommendation_service", start: 78, duration: 68, color: "bg-rose-600", alert: "High Latency Bottleneck" },
   ];
 
   return (
-    <div className="rounded-2xl border border-[#e7e3da] bg-[#faf8f4] p-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
           <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 block">
             OpenTelemetry Observability Standard
           </span>
-          <h4 className="text-sm font-bold text-stone-900">
+          <h4 className="text-sm font-bold text-[#111111]">
             Distributed Tracing Waterfall & Parent-Child Span Hierarchy
           </h4>
         </div>
-        <span className="text-xs font-mono text-stone-500">Trace ID: 4bf92f3577b34da6</span>
+        <span className="text-xs font-mono text-[#6B6B6B]">Trace ID: 4bf92f3577b34da6</span>
       </div>
 
-      <div className="rounded-xl border border-stone-200 bg-white p-4 space-y-3 font-mono text-xs">
+      <div className="rounded-xl border border-[#E5E5E5] bg-white p-4 space-y-3 font-mono text-xs">
         {spans.map((span, idx) => (
           <div key={idx} className="space-y-1">
             <div className="flex justify-between items-center text-[11px]">
-              <span className="text-stone-800 font-bold flex items-center gap-1.5">
+              <span className="text-[#111111] font-bold flex items-center gap-1.5">
                 {span.name}
                 {span.alert && (
                   <span className="bg-rose-100 text-rose-700 text-[9px] px-1.5 py-0.2 rounded font-sans font-bold">
@@ -946,9 +946,9 @@ export function DistributedTracingDiagram() {
                   </span>
                 )}
               </span>
-              <span className="text-stone-500">{span.duration} ms</span>
+              <span className="text-[#6B6B6B]">{span.duration} ms</span>
             </div>
-            <div className="h-3 w-full bg-stone-100 rounded-full relative overflow-hidden">
+            <div className="h-3 w-full bg-[#F4F4F5] rounded-full relative overflow-hidden">
               <div
                 className={`h-full ${span.color} rounded-full absolute`}
                 style={{
@@ -961,7 +961,7 @@ export function DistributedTracingDiagram() {
         ))}
       </div>
 
-      <p className="text-[11px] text-stone-500 mt-3">
+      <p className="text-[11px] text-[#6B6B6B] mt-3">
         In this trace, the recommendation RPC span accounts for 68ms (44% of total time). Gracefully degrading this optional call when latency exceeds 30ms reduces p95 response time significantly.
       </p>
     </div>

@@ -324,14 +324,14 @@ This investigation quantifies transport-layer overhead, connection lifecycle dif
     return <ModuleErrorState track="networks" currentModuleId="udp" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col font-sans selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-orange-500 selection:text-white">
       {/* Top Module Navigation Bar */}
       <ModuleNav track="networks" currentModuleId="udp" />
 
       {/* Main Course Content Container */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1 w-full">
         {/* Module Header Card */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm mb-8 relative overflow-hidden">
+        <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm mb-8 relative overflow-hidden">
           <div className="absolute -top-12 -right-12 w-64 h-64 bg-orange-500/5 rounded-full blur-3xl pointer-events-none" />
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-3 max-w-3xl">
@@ -339,36 +339,36 @@ return (
                 <Zap size={14} className="text-orange-600" />
                 <span>Datagram Sockets, Modern Web Transport &amp; DDoS Defense</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-stone-900 tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
                 From Minimal 8-Byte Datagrams to User-Space QUIC &amp; HTTP/3
               </h2>
-              <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#555555] leading-relaxed">
                 While TCP provides an ordered, reliable byte stream, modern engineering demands different trade-offs: instantaneous real-time datagrams, voice without retransmission latency, and multiplexed secure streams that eliminate transport-layer head-of-line blocking. Explore RFC 768 UDP, application-managed reliability, the architecture of QUIC (RFC 9000), HTTP/3 (RFC 9114), and defensive mitigation of UDP amplification attacks.
               </p>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 shrink-0">
-              <div className="p-3 rounded-2xl bg-[#fbfaf7] border border-[#e7e3da] text-center">
-                <div className="text-xl font-black text-stone-900">8 Bytes</div>
-                <div className="text-[11px] font-medium text-stone-500 uppercase tracking-wide">UDP Header</div>
+              <div className="p-3 rounded-2xl bg-[#fbfaf7] border border-[#E5E5E5] text-center">
+                <div className="text-xl font-black text-[#111111]">8 Bytes</div>
+                <div className="text-[11px] font-medium text-[#6B6B6B] uppercase tracking-wide">UDP Header</div>
               </div>
-              <div className="p-3 rounded-2xl bg-[#fbfaf7] border border-[#e7e3da] text-center">
+              <div className="p-3 rounded-2xl bg-[#fbfaf7] border border-[#E5E5E5] text-center">
                 <div className="text-xl font-black text-orange-600">0 / 1 RTT</div>
-                <div className="text-[11px] font-medium text-stone-500 uppercase tracking-wide">QUIC Handshake</div>
+                <div className="text-[11px] font-medium text-[#6B6B6B] uppercase tracking-wide">QUIC Handshake</div>
               </div>
-              <div className="p-3 rounded-2xl bg-[#fbfaf7] border border-[#e7e3da] text-center">
-                <div className="text-xl font-black text-stone-900">Zero HoL</div>
-                <div className="text-[11px] font-medium text-stone-500 uppercase tracking-wide">QUIC Streams</div>
+              <div className="p-3 rounded-2xl bg-[#fbfaf7] border border-[#E5E5E5] text-center">
+                <div className="text-xl font-black text-[#111111]">Zero HoL</div>
+                <div className="text-[11px] font-medium text-[#6B6B6B] uppercase tracking-wide">QUIC Streams</div>
               </div>
-              <div className="p-3 rounded-2xl bg-[#fbfaf7] border border-[#e7e3da] text-center">
+              <div className="p-3 rounded-2xl bg-[#fbfaf7] border border-[#E5E5E5] text-center">
                 <div className="text-xl font-black text-emerald-600">50,000x</div>
-                <div className="text-[11px] font-medium text-stone-500 uppercase tracking-wide">Amp Factor Risk</div>
+                <div className="text-[11px] font-medium text-[#6B6B6B] uppercase tracking-wide">Amp Factor Risk</div>
               </div>
             </div>
           </div>
 
           {/* Module Navigation Tabs */}
-          <div className="mt-8 pt-6 border-t border-[#e7e3da] flex flex-wrap items-center gap-2">
+          <div className="mt-8 pt-6 border-t border-[#E5E5E5] flex flex-wrap items-center gap-2">
             {[
               { id: "theory", label: "Core Theory (10.1 - 10.12)", icon: BookOpen },
               { id: "udp-sim", label: "UDP Header & Checksum Sandbox", icon: Sliders },
@@ -389,7 +389,7 @@ return (
                   className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                     isActive
                       ? "bg-orange-600 text-white shadow-sm"
-                      : "bg-[#fbfaf7] text-stone-600 hover:bg-stone-200/70 border border-[#e7e3da]"
+                      : "bg-[#fbfaf7] text-[#555555] hover:bg-[#E5E5E5]/70 border border-[#E5E5E5]"
                   }`}
                 >
                   <Icon size={14} />
@@ -407,8 +407,8 @@ return (
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
             {/* Table of Contents Sticky Sidebar */}
             <div className="lg:col-span-1">
-              <div className="bg-white rounded-2xl p-4 border border-[#e7e3da] relative lg:sticky lg:top-20 shadow-sm">
-                <div className="flex items-center gap-2 pb-3 mb-3 border-b border-[#e7e3da] text-xs font-bold uppercase tracking-wider text-stone-500">
+              <div className="bg-white rounded-2xl p-4 border border-[#E5E5E5] relative lg:sticky lg:top-20 shadow-sm">
+                <div className="flex items-center gap-2 pb-3 mb-3 border-b border-[#E5E5E5] text-xs font-bold uppercase tracking-wider text-[#6B6B6B]">
                   <Layers size={14} />
                   <span>Module 10 Sections</span>
                 </div>
@@ -437,7 +437,7 @@ return (
                       className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium transition cursor-pointer flex items-center justify-between ${
                         activeSection === sec.id
                           ? "bg-orange-50 text-orange-700 font-bold border-l-4 border-orange-600"
-                          : "text-stone-600 hover:bg-stone-50"
+                          : "text-[#555555] hover:bg-[#FAFAFA]"
                       }`}
                     >
                       <span className="truncate">{sec.title}</span>
@@ -451,19 +451,19 @@ return (
             {/* Theory Content Body */}
             <div className="lg:col-span-3 space-y-10">
               {/* SECTION 10.1 */}
-              <section id="section-10.1" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-10.1" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 10.1</span>
                   <span>·</span>
                   <span>Architectural Taxonomy</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   The Modern Transport-Layer Landscape
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   The transport layer is responsible for end-to-end, process-to-process communication across an untrusted, heterogeneous internetwork. While the network layer (IP) forwards datagrams hop-by-hop between host IP addresses, the transport layer demultiplexes incoming packets to specific operating system processes using 16-bit <strong>ports</strong>.
                 </p>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   For nearly four decades, internet applications faced a rigid binary choice: <strong>TCP</strong> (connection-oriented, guaranteed in-order stream, flow and congestion controlled) or <strong>UDP</strong> (connectionless, unordered, best-effort datagrams). However, as web applications grew more sophisticated, TCP revealed architectural constraints that could not be easily fixed inside the operating system kernel:
                 </p>
 
@@ -489,8 +489,8 @@ return (
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#18181b] text-white my-6 font-mono text-xs">
-                  <div className="text-stone-400 text-[10px] uppercase font-bold mb-2 pb-1 border-b border-stone-800">
+                <div className="p-4 rounded-2xl bg-[#111111] text-white my-6 font-mono text-xs">
+                  <div className="text-neutral-400 text-[10px] uppercase font-bold mb-2 pb-1 border-b border-[#111111]">
                     Protocol Evolution &amp; Layering Architecture
                   </div>
                   <pre className="text-emerald-400 overflow-x-auto leading-relaxed">
@@ -512,71 +512,71 @@ return (
               </section>
 
               {/* SECTION 10.2 */}
-              <section id="section-10.2" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-10.2" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 10.2</span>
                   <span>·</span>
                   <span>RFC 768 Specification</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   UDP Datagrams &amp; 8-Byte Header Anatomy
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   The User Datagram Protocol, authored by David P. Reed in August 1980 (RFC 768), is arguably the simplest transport protocol in existence. It defines an atomic datagram service with an exact <strong>8-byte header</strong> consisting of four 16-bit fields:
                 </p>
 
                 {/* 8-Byte Header Visual Grid */}
-                <div className="border border-stone-300 rounded-2xl overflow-hidden my-6">
-                  <div className="grid grid-cols-2 bg-stone-100 text-stone-800 text-xs font-bold font-mono border-b border-stone-300 divide-x divide-stone-300">
+                <div className="border border-[#D4D4D8] rounded-2xl overflow-hidden my-6">
+                  <div className="grid grid-cols-2 bg-[#F4F4F5] text-[#111111] text-xs font-bold font-mono border-b border-[#D4D4D8] divide-x divide-[#D4D4D8]">
                     <div className="p-3 text-center">
-                      <span className="text-[10px] text-stone-500 block uppercase">Bits 0 - 15</span>
+                      <span className="text-[10px] text-[#6B6B6B] block uppercase">Bits 0 - 15</span>
                       Source Port (16 Bits)
                     </div>
                     <div className="p-3 text-center">
-                      <span className="text-[10px] text-stone-500 block uppercase">Bits 16 - 31</span>
+                      <span className="text-[10px] text-[#6B6B6B] block uppercase">Bits 16 - 31</span>
                       Destination Port (16 Bits)
                     </div>
                   </div>
-                  <div className="grid grid-cols-2 bg-stone-50 text-stone-800 text-xs font-bold font-mono divide-x divide-stone-300">
+                  <div className="grid grid-cols-2 bg-[#FAFAFA] text-[#111111] text-xs font-bold font-mono divide-x divide-[#D4D4D8]">
                     <div className="p-3 text-center">
-                      <span className="text-[10px] text-stone-500 block uppercase">Bits 32 - 47</span>
+                      <span className="text-[10px] text-[#6B6B6B] block uppercase">Bits 32 - 47</span>
                       Length (16 Bits, Min: 8, Max: 65,535)
                     </div>
                     <div className="p-3 text-center">
-                      <span className="text-[10px] text-stone-500 block uppercase">Bits 48 - 63</span>
+                      <span className="text-[10px] text-[#6B6B6B] block uppercase">Bits 48 - 63</span>
                       Checksum (16 Bits, 1's Complement Sum)
                     </div>
                   </div>
-                  <div className="bg-orange-50 p-4 text-center border-t border-stone-300 text-xs font-bold text-orange-950 font-mono">
+                  <div className="bg-orange-50 p-4 text-center border-t border-[#D4D4D8] text-xs font-bold text-orange-950 font-mono">
                     Application Payload (Variable Length Datagram Data)
                   </div>
                 </div>
 
-                <div className="space-y-4 text-sm text-stone-700">
-                  <div className="p-4 rounded-2xl bg-[#fbfaf7] border border-[#e7e3da]">
-                    <h4 className="font-bold text-stone-900 mb-1">1. Source Port (16 bits)</h4>
-                    <p className="text-xs text-stone-600 leading-relaxed">
+                <div className="space-y-4 text-sm text-[#555555]">
+                  <div className="p-4 rounded-2xl bg-[#fbfaf7] border border-[#E5E5E5]">
+                    <h4 className="font-bold text-[#111111] mb-1">1. Source Port (16 bits)</h4>
+                    <p className="text-xs text-[#555555] leading-relaxed">
                       Identifies the client sending process. If no reply is expected (such as in unidirectional telemetry logging), this field may be set to zero. Otherwise, an ephemeral port assigned by the OS stack (e.g. 52180) is populated so the remote endpoint can respond.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#fbfaf7] border border-[#e7e3da]">
-                    <h4 className="font-bold text-stone-900 mb-1">2. Destination Port (16 bits)</h4>
-                    <p className="text-xs text-stone-600 leading-relaxed">
+                  <div className="p-4 rounded-2xl bg-[#fbfaf7] border border-[#E5E5E5]">
+                    <h4 className="font-bold text-[#111111] mb-1">2. Destination Port (16 bits)</h4>
+                    <p className="text-xs text-[#555555] leading-relaxed">
                       Identifies the receiving service process (e.g. Port 53 for DNS, Port 67/68 for DHCP, Port 123 for NTP, Port 443 for QUIC/HTTP-3). If no process is bound and listening on this port when a datagram arrives, the operating system kernel emits an <strong>ICMP Type 3 Code 3 (Port Unreachable)</strong> message back to the sender.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#fbfaf7] border border-[#e7e3da]">
-                    <h4 className="font-bold text-stone-900 mb-1">3. Length (16 bits)</h4>
-                    <p className="text-xs text-stone-600 leading-relaxed">
+                  <div className="p-4 rounded-2xl bg-[#fbfaf7] border border-[#E5E5E5]">
+                    <h4 className="font-bold text-[#111111] mb-1">3. Length (16 bits)</h4>
+                    <p className="text-xs text-[#555555] leading-relaxed">
                       Specifies the total length in bytes of the UDP datagram, including both the 8-byte header and the payload. The absolute theoretical minimum is 8 (a zero-byte payload), while the maximum is 65,535 bytes (bounded by the 16-bit integer and IPv4 Total Length field). In practice, internet UDP payloads are constrained by Path MTU (typically 1280 - 1500 bytes) to avoid fragmentation.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#fbfaf7] border border-[#e7e3da]">
-                    <h4 className="font-bold text-stone-900 mb-1">4. Checksum (16 bits) &amp; The Pseudo-Header</h4>
-                    <p className="text-xs text-stone-600 leading-relaxed mb-2">
+                  <div className="p-4 rounded-2xl bg-[#fbfaf7] border border-[#E5E5E5]">
+                    <h4 className="font-bold text-[#111111] mb-1">4. Checksum (16 bits) &amp; The Pseudo-Header</h4>
+                    <p className="text-xs text-[#555555] leading-relaxed mb-2">
                       Detects bit errors across transmission. Crucially, the checksum is calculated not only over the UDP header and payload, but also over a <strong>conceptual IP Pseudo-Header</strong>. The pseudo-header binds the datagram to the specific Source IP, Destination IP, and IP Protocol number (17 for UDP), ensuring a datagram misrouted to the wrong destination IP is discarded.
                     </p>
-                    <div className="p-3 bg-stone-100 rounded-xl text-stone-800 text-[11px] font-mono leading-relaxed">
+                    <div className="p-3 bg-[#F4F4F5] rounded-xl text-[#111111] text-[11px] font-mono leading-relaxed">
                       <strong>IPv4 vs IPv6 Rule:</strong> In IPv4, UDP checksum is <em>optional</em> (0x0000 denotes no checksum calculated). In IPv6 (RFC 8200), because the IPv6 base header eliminated the IP checksum to accelerate routing, the UDP checksum is <em>mandatory</em> (with narrow exceptions for encapsulation tunnels in RFC 6936).
                     </div>
                   </div>
@@ -584,73 +584,73 @@ return (
               </section>
 
               {/* SECTION 10.3 */}
-              <section id="section-10.3" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-10.3" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 10.3</span>
                   <span>·</span>
                   <span>Protocol Trade-Offs</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   TCP vs UDP: Comprehensive Engineering Matrix
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   Engineers frequently state that "UDP is faster than TCP." In rigorous network systems engineering, this statement is misleading. UDP is not inherently faster at moving bits across copper or optical fiber; rather, UDP imposes <em>zero transport-level latency penalties</em> by refusing to wait for handshakes, acknowledgments, or in-order queueing.
                 </p>
 
                 {/* Comparison Table */}
                 <div className="overflow-x-auto my-6">
-                  <table className="w-full text-xs text-left border-collapse border border-stone-200 rounded-xl">
+                  <table className="w-full text-xs text-left border-collapse border border-[#E5E5E5] rounded-xl">
                     <thead>
-                      <tr className="bg-stone-100 text-stone-800 font-bold uppercase tracking-wider border-b border-stone-200">
-                        <th className="p-3 border-r border-stone-200">Architectural Dimension</th>
-                        <th className="p-3 border-r border-stone-200">TCP (Transmission Control Protocol)</th>
+                      <tr className="bg-[#F4F4F5] text-[#111111] font-bold uppercase tracking-wider border-b border-[#E5E5E5]">
+                        <th className="p-3 border-r border-[#E5E5E5]">Architectural Dimension</th>
+                        <th className="p-3 border-r border-[#E5E5E5]">TCP (Transmission Control Protocol)</th>
                         <th className="p-3">UDP (User Datagram Protocol)</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200 text-stone-700 font-mono">
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555] font-mono">
                       <tr>
-                        <td className="p-3 font-bold text-stone-900 border-r border-stone-200">Abstraction Model</td>
-                        <td className="p-3 border-r border-stone-200">Continuous unstructured byte stream</td>
+                        <td className="p-3 font-bold text-[#111111] border-r border-[#E5E5E5]">Abstraction Model</td>
+                        <td className="p-3 border-r border-[#E5E5E5]">Continuous unstructured byte stream</td>
                         <td className="p-3">Discrete atomic datagrams (message boundaries preserved)</td>
                       </tr>
-                      <tr className="bg-stone-50/50">
-                        <td className="p-3 font-bold text-stone-900 border-r border-stone-200">Connection Handshake</td>
-                        <td className="p-3 border-r border-stone-200">Yes: 3-way handshake (SYN, SYN-ACK, ACK) = 1 RTT minimum</td>
+                      <tr className="bg-[#FAFAFA]/50">
+                        <td className="p-3 font-bold text-[#111111] border-r border-[#E5E5E5]">Connection Handshake</td>
+                        <td className="p-3 border-r border-[#E5E5E5]">Yes: 3-way handshake (SYN, SYN-ACK, ACK) = 1 RTT minimum</td>
                         <td className="p-3 text-emerald-700 font-bold">None: Immediate transmission (0 RTT)</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-stone-900 border-r border-stone-200">Reliability &amp; Loss Recovery</td>
-                        <td className="p-3 border-r border-stone-200">Cumulative ACKs, SACK, RTO retransmissions</td>
+                        <td className="p-3 font-bold text-[#111111] border-r border-[#E5E5E5]">Reliability &amp; Loss Recovery</td>
+                        <td className="p-3 border-r border-[#E5E5E5]">Cumulative ACKs, SACK, RTO retransmissions</td>
                         <td className="p-3 text-red-600">None: Packets dropped silently without retry</td>
                       </tr>
-                      <tr className="bg-stone-50/50">
-                        <td className="p-3 font-bold text-stone-900 border-r border-stone-200">Ordering Guarantees</td>
-                        <td className="p-3 border-r border-stone-200">Strictly monotonic in-order sequence delivery</td>
+                      <tr className="bg-[#FAFAFA]/50">
+                        <td className="p-3 font-bold text-[#111111] border-r border-[#E5E5E5]">Ordering Guarantees</td>
+                        <td className="p-3 border-r border-[#E5E5E5]">Strictly monotonic in-order sequence delivery</td>
                         <td className="p-3">None: Packets may arrive out-of-order or duplicate</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-stone-900 border-r border-stone-200">Flow &amp; Congestion Control</td>
-                        <td className="p-3 border-r border-stone-200">Built-in: rwnd (receiver) and cwnd (AIMD, Cubic, BBR)</td>
+                        <td className="p-3 font-bold text-[#111111] border-r border-[#E5E5E5]">Flow &amp; Congestion Control</td>
+                        <td className="p-3 border-r border-[#E5E5E5]">Built-in: rwnd (receiver) and cwnd (AIMD, Cubic, BBR)</td>
                         <td className="p-3">None: Transmits at application socket rate</td>
                       </tr>
-                      <tr className="bg-stone-50/50">
-                        <td className="p-3 font-bold text-stone-900 border-r border-stone-200">Multicast &amp; Broadcast</td>
-                        <td className="p-3 border-r border-stone-200 text-stone-400">Unsupported (strictly unicast point-to-point)</td>
+                      <tr className="bg-[#FAFAFA]/50">
+                        <td className="p-3 font-bold text-[#111111] border-r border-[#E5E5E5]">Multicast &amp; Broadcast</td>
+                        <td className="p-3 border-r border-[#E5E5E5] text-neutral-400">Unsupported (strictly unicast point-to-point)</td>
                         <td className="p-3 text-emerald-700 font-bold">Full Support: IP Multicast (IGMP) and Broadcast</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-stone-900 border-r border-stone-200">Header Size Overhead</td>
-                        <td className="p-3 border-r border-stone-200">20 - 60 Bytes per segment</td>
+                        <td className="p-3 font-bold text-[#111111] border-r border-[#E5E5E5]">Header Size Overhead</td>
+                        <td className="p-3 border-r border-[#E5E5E5]">20 - 60 Bytes per segment</td>
                         <td className="p-3 font-bold text-emerald-700">8 Bytes fixed per datagram</td>
                       </tr>
-                      <tr className="bg-stone-50/50">
-                        <td className="p-3 font-bold text-stone-900 border-r border-stone-200">Kernel Socket Memory</td>
-                        <td className="p-3 border-r border-stone-200">Heavy: Retransmission queues, out-of-order buffers</td>
+                      <tr className="bg-[#FAFAFA]/50">
+                        <td className="p-3 font-bold text-[#111111] border-r border-[#E5E5E5]">Kernel Socket Memory</td>
+                        <td className="p-3 border-r border-[#E5E5E5]">Heavy: Retransmission queues, out-of-order buffers</td>
                         <td className="p-3">Light: Direct copy from network card to socket ring buffer</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-stone-900 border-r border-stone-200">DDoS Weaponization Risk</td>
-                        <td className="p-3 border-r border-stone-200">Low (Stateful 3-way handshake prevents IP spoofing)</td>
+                        <td className="p-3 font-bold text-[#111111] border-r border-[#E5E5E5]">DDoS Weaponization Risk</td>
+                        <td className="p-3 border-r border-[#E5E5E5]">Low (Stateful 3-way handshake prevents IP spoofing)</td>
                         <td className="p-3 text-red-600 font-bold">Extremely High (Stateless IP spoofing &amp; amplification)</td>
                       </tr>
                     </tbody>
@@ -659,52 +659,52 @@ return (
               </section>
 
               {/* SECTION 10.4 */}
-              <section id="section-10.4" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-10.4" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 10.4</span>
                   <span>·</span>
                   <span>Application Layer Engineering</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   Application-Managed Reliability over UDP
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   Using UDP does not mean an application must accept catastrophic data loss. Many systems choose UDP to bypass TCP's rigid kernel constraints, then selectively construct their own reliability mechanisms tailored to their domain:
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
-                  <div className="p-4 rounded-2xl bg-[#fbfaf7] border border-[#e7e3da]">
+                  <div className="p-4 rounded-2xl bg-[#fbfaf7] border border-[#E5E5E5]">
                     <div className="w-8 h-8 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center font-bold text-xs mb-3">
                       1
                     </div>
-                    <h4 className="font-bold text-xs text-stone-900 uppercase tracking-wide mb-1">
+                    <h4 className="font-bold text-xs text-[#111111] uppercase tracking-wide mb-1">
                       Selective Retransmission (NACKs)
                     </h4>
-                    <p className="text-xs text-stone-600 leading-relaxed">
+                    <p className="text-xs text-[#555555] leading-relaxed">
                       Rather than acknowledging every received segment (TCP ACK), the receiver only notifies the sender when a specific sequence number gap is observed (Negative Acknowledgment / NACK). This drastically saves reverse bandwidth in satellite and telemetry uplinks.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#fbfaf7] border border-[#e7e3da]">
-                    <div className="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-xs mb-3">
+                  <div className="p-4 rounded-2xl bg-[#fbfaf7] border border-[#E5E5E5]">
+                    <div className="w-8 h-8 rounded-lg bg-[#F4F4F5] text-[#111111] flex items-center justify-center font-bold text-xs mb-3">
                       2
                     </div>
-                    <h4 className="font-bold text-xs text-stone-900 uppercase tracking-wide mb-1">
+                    <h4 className="font-bold text-xs text-[#111111] uppercase tracking-wide mb-1">
                       Forward Error Correction (FEC)
                     </h4>
-                    <p className="text-xs text-stone-600 leading-relaxed">
+                    <p className="text-xs text-[#555555] leading-relaxed">
                       Instead of waiting for an RTT to retransmit lost packets, the sender transmits $K$ data packets accompanied by $M$ mathematical parity packets (using Reed-Solomon or XOR erasure codes). Any $K$ packets received allow the client to mathematically reconstruct all missing data instantly with zero latency penalty.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#fbfaf7] border border-[#e7e3da]">
+                  <div className="p-4 rounded-2xl bg-[#fbfaf7] border border-[#E5E5E5]">
                     <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-xs mb-3">
                       3
                     </div>
-                    <h4 className="font-bold text-xs text-stone-900 uppercase tracking-wide mb-1">
+                    <h4 className="font-bold text-xs text-[#111111] uppercase tracking-wide mb-1">
                       Congestion Control (Pacing &amp; GCC)
                     </h4>
-                    <p className="text-xs text-stone-600 leading-relaxed">
+                    <p className="text-xs text-[#555555] leading-relaxed">
                       Unregulated UDP traffic can collapse intermediate router queues (congestion collapse). Reliable UDP protocols implement Google Congestion Control (GCC) or BBR pacing in user-space, measuring one-way delay gradient and packet loss to throttle the sending bitrate dynamically.
                     </p>
                   </div>
@@ -712,49 +712,49 @@ return (
               </section>
 
               {/* SECTION 10.5 */}
-              <section id="section-10.5" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-10.5" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 10.5</span>
                   <span>·</span>
                   <span>Real-World Protocols</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   DNS, Streaming, Gaming &amp; Real-Time Communication
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   UDP powers the most latency-critical workloads across the global internet. Understanding why each protocol relies on UDP provides essential architectural insight:
                 </p>
 
                 <div className="space-y-4 text-xs">
-                  <div className="p-4 rounded-2xl bg-[#fbfaf7] border border-[#e7e3da]">
+                  <div className="p-4 rounded-2xl bg-[#fbfaf7] border border-[#E5E5E5]">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="font-bold text-stone-900 text-sm">Domain Name System (DNS — RFC 1035 / RFC 6891)</span>
-                      <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-stone-200 text-stone-700">Port 53 UDP &amp; TCP</span>
+                      <span className="font-bold text-[#111111] text-sm">Domain Name System (DNS — RFC 1035 / RFC 6891)</span>
+                      <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-[#E5E5E5] text-[#555555]">Port 53 UDP &amp; TCP</span>
                     </div>
-                    <p className="text-stone-600 leading-relaxed mb-2">
+                    <p className="text-[#555555] leading-relaxed mb-2">
                       Standard DNS queries use UDP because resolving a domain name should happen in a single RTT. A client sends one datagram containing the query, and the resolver replies with one datagram containing the record.
                     </p>
-                    <div className="p-2.5 bg-stone-100 rounded-lg text-stone-800 font-mono">
+                    <div className="p-2.5 bg-[#F4F4F5] rounded-lg text-[#111111] font-mono">
                       <strong>The TC (Truncated) Bit:</strong> Legacy UDP DNS was capped at 512 bytes. If a response exceeds the buffer, the server sets the <code>TC=1</code> flag in the header. The resolver drops the partial response and immediately initiates a fallback connection over <strong>TCP port 53</strong>. Modern DNS uses <strong>EDNS0</strong> (RFC 6891) to negotiate larger UDP buffer sizes (typically 1232 bytes to avoid IPv6 fragmentation).
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#fbfaf7] border border-[#e7e3da]">
+                  <div className="p-4 rounded-2xl bg-[#fbfaf7] border border-[#E5E5E5]">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="font-bold text-stone-900 text-sm">Online Multiplayer Gaming</span>
-                      <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-stone-200 text-stone-700">Tick-Based State Deltas</span>
+                      <span className="font-bold text-[#111111] text-sm">Online Multiplayer Gaming</span>
+                      <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-[#E5E5E5] text-[#555555]">Tick-Based State Deltas</span>
                     </div>
-                    <p className="text-stone-600 leading-relaxed">
+                    <p className="text-[#555555] leading-relaxed">
                       First-person shooters and real-time simulators send player position, velocity, and orientation updates 60 to 128 times per second (server tick rate). If packet #104 carrying position is lost, retransmitting it 80ms later is useless because packet #105 has already arrived with newer coordinates. Game engines use <strong>Client-Side Prediction</strong> and <strong>Snapshot Interpolation</strong> over UDP, reserving reliable channels only for events like inventory changes or health damage.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#fbfaf7] border border-[#e7e3da]">
+                  <div className="p-4 rounded-2xl bg-[#fbfaf7] border border-[#E5E5E5]">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="font-bold text-stone-900 text-sm">Real-Time Voice &amp; Video (VoIP / WebRTC / RTP — RFC 3550)</span>
-                      <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-stone-200 text-stone-700">Media Substrate</span>
+                      <span className="font-bold text-[#111111] text-sm">Real-Time Voice &amp; Video (VoIP / WebRTC / RTP — RFC 3550)</span>
+                      <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-[#E5E5E5] text-[#555555]">Media Substrate</span>
                     </div>
-                    <p className="text-stone-600 leading-relaxed">
+                    <p className="text-[#555555] leading-relaxed">
                       Human speech requires an interactive latency budget under 150ms. Real-time Transport Protocol (RTP) runs over UDP with <strong>Jitter Buffers</strong>. If an audio packet fails to arrive within 20ms of its playout time, the receiver does not wait for a retransmission—it invokes <strong>Packet Loss Concealment (PLC)</strong> to synthesize missing audio waveforms or interpolate comfort noise.
                     </p>
                   </div>
@@ -762,16 +762,16 @@ return (
               </section>
 
               {/* SECTION 10.6 */}
-              <section id="section-10.6" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-10.6" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 10.6</span>
                   <span>·</span>
                   <span>RFC 9000 Specification</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   QUIC Fundamentals: Reliable Transport in User Space
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   Standardized by the IETF in May 2021 as <strong>RFC 9000</strong> (with TLS integration in RFC 9001 and HTTP/3 in RFC 9114), <strong>QUIC</strong> is a revolutionary general-purpose transport protocol. It is not simply "HTTP over UDP"—QUIC is a full-featured, secure, multiplexed transport protocol implemented in user-space that utilizes UDP datagrams strictly as an encapsulation vehicle.
                 </p>
 
@@ -786,15 +786,15 @@ return (
                 </div>
 
                 <div className="space-y-3 text-xs">
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900 block mb-1">Packet Types (Long vs Short Headers):</span>
-                    <p className="text-stone-600 leading-relaxed">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111] block mb-1">Packet Types (Long vs Short Headers):</span>
+                    <p className="text-[#555555] leading-relaxed">
                       QUIC uses <strong>Long Header Packets</strong> during connection setup (Initial, Handshake, 0-RTT Protected, Retry) to negotiate keys and Connection IDs, and compact <strong>Short Header Packets</strong> (1-RTT) during normal data transmission to minimize per-packet protocol overhead.
                     </p>
                   </div>
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900 block mb-1">Frame Multiplexing inside Datagrams:</span>
-                    <p className="text-stone-600 leading-relaxed">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111] block mb-1">Frame Multiplexing inside Datagrams:</span>
+                    <p className="text-[#555555] leading-relaxed">
                       Inside a single encrypted QUIC packet, multiple frames can be bundled: <code>STREAM</code> frames (carrying application byte ranges), <code>ACK</code> frames (acknowledging received packet numbers), <code>CRYPTO</code> frames (TLS handshake data), and <code>PING</code> frames.
                     </p>
                   </div>
@@ -802,22 +802,22 @@ return (
               </section>
 
               {/* SECTION 10.7 */}
-              <section id="section-10.7" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-10.7" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 10.7</span>
                   <span>·</span>
                   <span>Cryptographic Integration</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   QUIC Handshake: 0-RTT &amp; 1-RTT Connection Establishment
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   In traditional web networking, establishing an encrypted HTTPS connection over TCP was a multi-phase, high-latency ordeal:
                 </p>
 
-                <div className="p-4 rounded-2xl bg-stone-100 border border-stone-200 my-4 text-xs font-mono">
-                  <div className="text-stone-700 font-bold mb-2">Historical Web Handshake Latency Breakdown:</div>
-                  <ul className="space-y-1 text-stone-600">
+                <div className="p-4 rounded-2xl bg-[#F4F4F5] border border-[#E5E5E5] my-4 text-xs font-mono">
+                  <div className="text-[#555555] font-bold mb-2">Historical Web Handshake Latency Breakdown:</div>
+                  <ul className="space-y-1 text-[#555555]">
                     <li>1. TCP + TLS 1.2: 1 RTT (TCP SYN/ACK) + 2 RTT (TLS Key Exchange) = <span className="text-red-600 font-bold">3 RTT (300ms on a 100ms link)</span></li>
                     <li>2. TCP + TLS 1.3: 1 RTT (TCP SYN/ACK) + 1 RTT (TLS 1.3 Key Share) = <span className="text-amber-600 font-bold">2 RTT (200ms on a 100ms link)</span></li>
                     <li>3. QUIC (Initial): Combined Transport &amp; TLS 1.3 Keys in first flight = <span className="text-emerald-600 font-bold">1 RTT (100ms on a 100ms link)</span></li>
@@ -837,26 +837,26 @@ return (
               </section>
 
               {/* SECTION 10.8 */}
-              <section id="section-10.8" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-10.8" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 10.8</span>
                   <span>·</span>
                   <span>Head-of-Line Blocking Analysis</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   QUIC Multiplexing &amp; Eliminating Transport Head-of-Line (HoL) Blocking
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   To understand QUIC's greatest architectural triumph, one must analyze the evolution of Head-of-Line (HoL) blocking from HTTP/1.1 to HTTP/3:
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6 text-xs">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <div className="font-bold text-stone-900 mb-2 flex items-center gap-2">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="font-bold text-[#111111] mb-2 flex items-center gap-2">
                       <div className="w-2 h-2 rounded-full bg-red-500" />
                       <span>HTTP/2 over Single TCP Connection</span>
                     </div>
-                    <p className="text-stone-600 leading-relaxed mb-2">
+                    <p className="text-[#555555] leading-relaxed mb-2">
                       HTTP/2 introduced application-layer multiplexing, allowing dozens of requests (HTML, CSS, JavaScript, Images) to interleave on a single TCP connection.
                     </p>
                     <div className="p-2.5 bg-red-50 text-red-900 rounded-lg">
@@ -880,22 +880,22 @@ return (
               </section>
 
               {/* SECTION 10.9 */}
-              <section id="section-10.9" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-10.9" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 10.9</span>
                   <span>·</span>
                   <span>Connection Mobility</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   Connection Migration &amp; Integrated Transport Encryption
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   In traditional networking, a TCP socket is identified strictly by the <strong>4-tuple</strong>: <code>(Source IP, Source Port, Destination IP, Destination Port)</code>. If a smartphone user walks out of their house and disconnects from Wi-Fi, their IP address changes as cellular 5G activates. Because the 4-tuple changed, the kernel emits an <code>ECONNRESET</code>, terminating all active SSH sessions, video calls, or downloads.
                 </p>
 
-                <div className="p-4 rounded-2xl bg-[#fbfaf7] border border-[#e7e3da] my-4 text-xs space-y-2">
-                  <div className="font-bold text-stone-900 text-sm">How QUIC Solves Connection Migration:</div>
-                  <ul className="list-disc pl-5 space-y-1 text-stone-600">
+                <div className="p-4 rounded-2xl bg-[#fbfaf7] border border-[#E5E5E5] my-4 text-xs space-y-2">
+                  <div className="font-bold text-[#111111] text-sm">How QUIC Solves Connection Migration:</div>
+                  <ul className="list-disc pl-5 space-y-1 text-[#555555]">
                     <li><strong>Connection IDs (CIDs):</strong> A QUIC connection is identified by random 64-bit to 160-bit Connection IDs negotiated between client and server, independent of the underlying IP address or UDP port.</li>
                     <li><strong>Path Validation (PATH_CHALLENGE / PATH_RESPONSE):</strong> When the server receives packets from a new IP/port with an existing CID, it issues an 8-byte random nonce inside a <code>PATH_CHALLENGE</code> frame. The client echoes this nonce back in a <code>PATH_RESPONSE</code>, proving ownership of the new IP and preventing off-path packet injection attacks.</li>
                     <li><strong>Anti-Amplification Limit:</strong> Until the new path is validated, the server must not send more than 3x the bytes received from the new address, preventing attackers from using migration for DDoS reflection.</li>
@@ -905,94 +905,94 @@ return (
               </section>
 
               {/* SECTION 10.10 */}
-              <section id="section-10.10" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-10.10" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 10.10</span>
                   <span>·</span>
                   <span>Performance Engineering</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   Network Impairments: Latency, Jitter, Packet Loss &amp; Transport Selection
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   Transport selection is dictated by four critical network metrics and the application's tolerance for error vs delay:
                 </p>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 my-4 text-center">
-                  <div className="p-3 bg-stone-50 rounded-2xl border border-stone-200">
-                    <div className="text-sm font-black text-stone-900">Latency (RTT)</div>
-                    <div className="text-[10px] text-stone-500">Propagation &amp; queueing delay</div>
+                  <div className="p-3 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                    <div className="text-sm font-black text-[#111111]">Latency (RTT)</div>
+                    <div className="text-[10px] text-[#6B6B6B]">Propagation &amp; queueing delay</div>
                   </div>
-                  <div className="p-3 bg-stone-50 rounded-2xl border border-stone-200">
-                    <div className="text-sm font-black text-stone-900">Jitter (Delay Var)</div>
-                    <div className="text-[10px] text-stone-500">Delay variation over time</div>
+                  <div className="p-3 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                    <div className="text-sm font-black text-[#111111]">Jitter (Delay Var)</div>
+                    <div className="text-[10px] text-[#6B6B6B]">Delay variation over time</div>
                   </div>
-                  <div className="p-3 bg-stone-50 rounded-2xl border border-stone-200">
-                    <div className="text-sm font-black text-stone-900">Packet Loss (p)</div>
-                    <div className="text-[10px] text-stone-500">Dropped or corrupted frames</div>
+                  <div className="p-3 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                    <div className="text-sm font-black text-[#111111]">Packet Loss (p)</div>
+                    <div className="text-[10px] text-[#6B6B6B]">Dropped or corrupted frames</div>
                   </div>
-                  <div className="p-3 bg-stone-50 rounded-2xl border border-stone-200">
-                    <div className="text-sm font-black text-stone-900">Throughput (R)</div>
-                    <div className="text-[10px] text-stone-500">Goodput per unit time</div>
+                  <div className="p-3 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                    <div className="text-sm font-black text-[#111111]">Throughput (R)</div>
+                    <div className="text-[10px] text-[#6B6B6B]">Goodput per unit time</div>
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#18181b] text-white my-4 font-mono text-xs">
-                  <div className="text-stone-400 text-[10px] uppercase font-bold mb-2">Mathematical Formulation: RFC 3550 Jitter Estimation</div>
-                  <p className="text-stone-300 leading-relaxed mb-2">
+                <div className="p-4 rounded-2xl bg-[#111111] text-white my-4 font-mono text-xs">
+                  <div className="text-neutral-400 text-[10px] uppercase font-bold mb-2">Mathematical Formulation: RFC 3550 Jitter Estimation</div>
+                  <p className="text-neutral-300 leading-relaxed mb-2">
                     In RTP/UDP media delivery, arrival jitter J_i is continuously calculated using an exponential moving average over packet arrival timestamp differences:
                   </p>
                   <pre className="text-emerald-400">
 {`D(i-1, i) = (R_i - S_i) - (R_{i-1} - S_{i-1})
 J_i = J_{i-1} + (|D(i-1, i)| - J_{i-1}) / 16`}
                   </pre>
-                  <p className="text-stone-400 text-[11px] mt-2">
+                  <p className="text-neutral-400 text-[11px] mt-2">
                     Where S_i is the media transmission timestamp and R_i is the arrival timestamp. Jitter buffers are sized to at least 2 * &sigma;_RTT to prevent audio underflow without introducing perceivable lag.
                   </p>
                 </div>
               </section>
 
               {/* SECTION 10.11 */}
-              <section id="section-10.11" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-10.11" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 10.11</span>
                   <span>·</span>
                   <span>Security &amp; DDoS Architecture</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   UDP Abuse: Amplification Attacks, Spoofing &amp; BCP 38 Defenses
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   Because UDP does not establish a handshake before transmitting data, an attacker can transmit raw IP packets containing a forged (spoofed) source IP address. If an attacker queries an open, exposed UDP server that generates a response significantly larger than the request, the server becomes an <strong>unwitting reflection amplifier</strong> directed straight at the victim.
                 </p>
 
                 {/* Amplification Table */}
                 <div className="overflow-x-auto my-4">
-                  <table className="w-full text-xs text-left border border-stone-200 rounded-xl">
+                  <table className="w-full text-xs text-left border border-[#E5E5E5] rounded-xl">
                     <thead>
-                      <tr className="bg-stone-100 text-stone-800 font-bold uppercase tracking-wider border-b border-stone-200">
-                        <th className="p-3 border-r border-stone-200">Protocol</th>
-                        <th className="p-3 border-r border-stone-200">Vulnerable Command / Payload</th>
-                        <th className="p-3 border-r border-stone-200">Amplification Factor</th>
+                      <tr className="bg-[#F4F4F5] text-[#111111] font-bold uppercase tracking-wider border-b border-[#E5E5E5]">
+                        <th className="p-3 border-r border-[#E5E5E5]">Protocol</th>
+                        <th className="p-3 border-r border-[#E5E5E5]">Vulnerable Command / Payload</th>
+                        <th className="p-3 border-r border-[#E5E5E5]">Amplification Factor</th>
                         <th className="p-3">Primary Defense</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200 text-stone-700 font-mono">
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555] font-mono">
                       <tr>
-                        <td className="p-3 font-bold text-stone-900 border-r border-stone-200">DNS (UDP 53)</td>
-                        <td className="p-3 border-r border-stone-200">EDNS0 <code>ANY</code> query with DNSSEC keys</td>
+                        <td className="p-3 font-bold text-[#111111] border-r border-[#E5E5E5]">DNS (UDP 53)</td>
+                        <td className="p-3 border-r border-[#E5E5E5]">EDNS0 <code>ANY</code> query with DNSSEC keys</td>
                         <td className="p-3 text-amber-600 font-bold">28x to 54x</td>
                         <td className="p-3">Response Rate Limiting (RRL), disable open recursion</td>
                       </tr>
-                      <tr className="bg-stone-50/50">
-                        <td className="p-3 font-bold text-stone-900 border-r border-stone-200">NTP (UDP 123)</td>
-                        <td className="p-3 border-r border-stone-200"><code>monlist</code> query (list of last 600 clients)</td>
+                      <tr className="bg-[#FAFAFA]/50">
+                        <td className="p-3 font-bold text-[#111111] border-r border-[#E5E5E5]">NTP (UDP 123)</td>
+                        <td className="p-3 border-r border-[#E5E5E5]"><code>monlist</code> query (list of last 600 clients)</td>
                         <td className="p-3 text-orange-600 font-bold">556x to 1,000x</td>
                         <td className="p-3">Disable <code>monlist</code> (default in ntp-4.2.7p26+)</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-stone-900 border-r border-stone-200">Memcached (UDP 11211)</td>
-                        <td className="p-3 border-r border-stone-200">Multi-megabyte key extraction via 15-byte UDP query</td>
+                        <td className="p-3 font-bold text-[#111111] border-r border-[#E5E5E5]">Memcached (UDP 11211)</td>
+                        <td className="p-3 border-r border-[#E5E5E5]">Multi-megabyte key extraction via 15-byte UDP query</td>
                         <td className="p-3 text-red-600 font-bold">10,000x to 51,000x!</td>
                         <td className="p-3">Disable UDP support completely (<code>-U 0</code>), bind to localhost</td>
                       </tr>
@@ -1000,12 +1000,12 @@ J_i = J_{i-1} + (|D(i-1, i)| - J_{i-1}) / 16`}
                   </table>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-900 text-white my-4 text-xs font-mono">
+                <div className="p-4 rounded-2xl bg-[#111111] text-white my-4 text-xs font-mono">
                   <div className="text-orange-400 font-bold mb-2">Root Cause Solution: BCP 38 / RFC 2827 Ingress Filtering</div>
-                  <p className="text-stone-300 leading-relaxed mb-2">
+                  <p className="text-neutral-300 leading-relaxed mb-2">
                     Reflection attacks exist solely because transit ISPs allow customers to emit packets with spoofed source IPs. <strong>Best Current Practice 38 (BCP 38)</strong> mandates that border routers implement <em>Unicast Reverse Path Forwarding (uRPF)</em>:
                   </p>
-                  <pre className="text-stone-200 bg-stone-800 p-2.5 rounded-lg overflow-x-auto">
+                  <pre className="text-neutral-200 bg-[#262626] p-2.5 rounded-lg overflow-x-auto">
 {`# Cisco / Juniper Border Router uRPF Strict Mode
 interface GigabitEthernet0/0/1
  ip verify unicast source reachable-via rx
@@ -1015,16 +1015,16 @@ interface GigabitEthernet0/0/1
               </section>
 
               {/* SECTION 10.12 */}
-              <section id="section-10.12" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-10.12" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 10.12</span>
                   <span>·</span>
                   <span>Hands-on Lab Reference</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   Hands-on Socket Lab: Python TCP vs UDP Verification
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   To observe the fundamental differences between stream sockets (<code>SOCK_STREAM</code>) and datagram sockets (<code>SOCK_DGRAM</code>) at the packet level, deploy the Python test servers provided in the Lab Guide tab, capture traffic using Wireshark on loopback (<code>lo</code>), and observe how message boundaries and timeouts behave under controlled execution.
                 </p>
               </section>
@@ -1037,14 +1037,14 @@ interface GigabitEthernet0/0/1
         {/* ------------------------------------------------------------------ */}
         {activeTab === "udp-sim" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#e7e3da]">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                     <Sliders size={14} />
                     <span>Interactive RFC 768 Dissector</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mt-1">
+                  <h3 className="text-xl font-bold text-[#111111] mt-1">
                     UDP 8-Byte Header &amp; Pseudo-Header Checksum Sandbox
                   </h3>
                 </div>
@@ -1056,7 +1056,7 @@ interface GigabitEthernet0/0/1
                       setUdpPayload("DNS Query: prepspaces.com (Type A)");
                       setIpVersion("ipv4");
                     }}
-                    className="px-3 py-1.5 rounded-lg border border-stone-200 bg-stone-50 hover:bg-stone-100 text-xs font-bold text-stone-700 flex items-center gap-1.5 cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5] text-xs font-bold text-[#555555] flex items-center gap-1.5 cursor-pointer"
                   >
                     <RotateCcw size={12} />
                     <span>Reset Defaults</span>
@@ -1067,96 +1067,96 @@ interface GigabitEthernet0/0/1
               {/* Controls Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-6">
                 <div>
-                  <label className="text-xs font-bold text-stone-700 block mb-1">Source Port (16-bit)</label>
+                  <label className="text-xs font-bold text-[#555555] block mb-1">Source Port (16-bit)</label>
                   <input
                     type="number"
                     min="1"
                     max="65535"
                     value={srcPort}
                     onChange={(e) => setSrcPort(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-mono text-stone-900 focus:outline-none focus:border-orange-500"
+                    className="w-full px-3 py-2 rounded-xl border border-[#D4D4D8] text-xs font-mono text-[#111111] focus:outline-none focus:border-orange-500"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-stone-700 block mb-1">Destination Port (16-bit)</label>
+                  <label className="text-xs font-bold text-[#555555] block mb-1">Destination Port (16-bit)</label>
                   <input
                     type="number"
                     min="1"
                     max="65535"
                     value={dstPort}
                     onChange={(e) => setDstPort(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-mono text-stone-900 focus:outline-none focus:border-orange-500"
+                    className="w-full px-3 py-2 rounded-xl border border-[#D4D4D8] text-xs font-mono text-[#111111] focus:outline-none focus:border-orange-500"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-stone-700 block mb-1">IP Protocol Version</label>
+                  <label className="text-xs font-bold text-[#555555] block mb-1">IP Protocol Version</label>
                   <select
                     value={ipVersion}
                     onChange={(e) => setIpVersion(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-mono text-stone-900 focus:outline-none focus:border-orange-500"
+                    className="w-full px-3 py-2 rounded-xl border border-[#D4D4D8] text-xs font-mono text-[#111111] focus:outline-none focus:border-orange-500"
                   >
                     <option value="ipv4">IPv4 (Checksum Optional)</option>
                     <option value="ipv6">IPv6 (Checksum Mandatory - RFC 8200)</option>
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-stone-700 block mb-1">Total Datagram Size</label>
-                  <div className="px-3 py-2 rounded-xl bg-stone-100 border border-stone-200 text-xs font-mono font-bold text-stone-800">
+                  <label className="text-xs font-bold text-[#555555] block mb-1">Total Datagram Size</label>
+                  <div className="px-3 py-2 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs font-mono font-bold text-[#111111]">
                     {udpTotalLength} Bytes (8 Hdr + {udpPayloadLength} Data)
                   </div>
                 </div>
               </div>
 
               <div className="mb-6">
-                <label className="text-xs font-bold text-stone-700 block mb-1">Application Payload String</label>
+                <label className="text-xs font-bold text-[#555555] block mb-1">Application Payload String</label>
                 <input
                   type="text"
                   value={udpPayload}
                   onChange={(e) => setUdpPayload(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-mono text-stone-900 focus:outline-none focus:border-orange-500"
+                  className="w-full px-3 py-2 rounded-xl border border-[#D4D4D8] text-xs font-mono text-[#111111] focus:outline-none focus:border-orange-500"
                   placeholder="Enter payload data..."
                 />
               </div>
 
               {/* Graphical Header Breakdown */}
-              <div className="p-6 rounded-2xl bg-stone-900 text-white font-mono text-xs">
-                <div className="text-stone-400 text-[10px] uppercase font-bold mb-3 flex items-center justify-between border-b border-stone-800 pb-2">
+              <div className="p-6 rounded-2xl bg-[#111111] text-white font-mono text-xs">
+                <div className="text-neutral-400 text-[10px] uppercase font-bold mb-3 flex items-center justify-between border-b border-[#111111] pb-2">
                   <span>Binary Hexadecimal Breakdown (Network Byte Order / Big-Endian)</span>
                   <span className="text-emerald-400">Fixed 64-Bit Transport Header</span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3 mb-4">
-                  <div className="p-3 rounded-xl bg-stone-800/80 border border-stone-700">
-                    <span className="text-[10px] text-stone-400 block uppercase">Field 1: Source Port</span>
+                  <div className="p-3 rounded-xl bg-[#262626]/80 border border-[#3F3F46]">
+                    <span className="text-[10px] text-neutral-400 block uppercase">Field 1: Source Port</span>
                     <span className="text-orange-400 font-bold text-sm">{srcPort}</span>
-                    <span className="text-stone-500 text-[11px] block mt-0.5">
+                    <span className="text-[#6B6B6B] text-[11px] block mt-0.5">
                       0x{srcPort.toString(16).toUpperCase().padStart(4, "0")}
                     </span>
                   </div>
-                  <div className="p-3 rounded-xl bg-stone-800/80 border border-stone-700">
-                    <span className="text-[10px] text-stone-400 block uppercase">Field 2: Destination Port</span>
+                  <div className="p-3 rounded-xl bg-[#262626]/80 border border-[#3F3F46]">
+                    <span className="text-[10px] text-neutral-400 block uppercase">Field 2: Destination Port</span>
                     <span className="text-orange-400 font-bold text-sm">{dstPort}</span>
-                    <span className="text-stone-500 text-[11px] block mt-0.5">
+                    <span className="text-[#6B6B6B] text-[11px] block mt-0.5">
                       0x{dstPort.toString(16).toUpperCase().padStart(4, "0")} ({dstPort === 53 ? "DNS" : dstPort === 443 ? "QUIC" : "Custom"})
                     </span>
                   </div>
-                  <div className="p-3 rounded-xl bg-stone-800/80 border border-stone-700">
-                    <span className="text-[10px] text-stone-400 block uppercase">Field 3: Length</span>
-                    <span className="text-blue-400 font-bold text-sm">{udpTotalLength} Bytes</span>
-                    <span className="text-stone-500 text-[11px] block mt-0.5">
+                  <div className="p-3 rounded-xl bg-[#262626]/80 border border-[#3F3F46]">
+                    <span className="text-[10px] text-neutral-400 block uppercase">Field 3: Length</span>
+                    <span className="text-neutral-300 font-bold text-sm">{udpTotalLength} Bytes</span>
+                    <span className="text-[#6B6B6B] text-[11px] block mt-0.5">
                       0x{udpTotalLength.toString(16).toUpperCase().padStart(4, "0")}
                     </span>
                   </div>
-                  <div className="p-3 rounded-xl bg-stone-800/80 border border-stone-700">
-                    <span className="text-[10px] text-stone-400 block uppercase">Field 4: Checksum</span>
+                  <div className="p-3 rounded-xl bg-[#262626]/80 border border-[#3F3F46]">
+                    <span className="text-[10px] text-neutral-400 block uppercase">Field 4: Checksum</span>
                     <span className="text-emerald-400 font-bold text-sm">{simulatedChecksum}</span>
-                    <span className="text-stone-500 text-[11px] block mt-0.5">
+                    <span className="text-[#6B6B6B] text-[11px] block mt-0.5">
                       {ipVersion === "ipv6" ? "Mandatory RFC 8200 Verified" : "Valid 1's Complement Sum"}
                     </span>
                   </div>
                 </div>
 
-                <div className="p-3 bg-stone-800/50 rounded-xl text-stone-300 text-[11px] leading-relaxed">
+                <div className="p-3 bg-[#262626]/50 rounded-xl text-neutral-300 text-[11px] leading-relaxed">
                   <strong>Pseudo-Header Verification Scope:</strong> Checksum verifies <code>SrcIP: {ipVersion === "ipv4" ? "192.0.2.1" : "2001:db8::1"}</code> + <code>DstIP: {ipVersion === "ipv4" ? "198.51.100.1" : "2001:db8::2"}</code> + <code>Zeroes (8-bit)</code> + <code>Protocol: 17 (0x11)</code> + <code>UDP Length: {udpTotalLength}</code> + Header + Payload.
                 </div>
               </div>
@@ -1169,21 +1169,21 @@ interface GigabitEthernet0/0/1
         {/* ------------------------------------------------------------------ */}
         {activeTab === "hol-sim" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#e7e3da]">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                     <Split size={14} />
                     <span>Transport Multiplexing Visualizer</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mt-1">
+                  <h3 className="text-xl font-bold text-[#111111] mt-1">
                     HTTP/2 (TCP) vs HTTP/3 (QUIC) Head-of-Line (HoL) Blocking
                   </h3>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
                     onClick={resetHolSim}
-                    className="px-3 py-1.5 rounded-lg border border-stone-200 bg-stone-50 hover:bg-stone-100 text-xs font-bold text-stone-700 flex items-center gap-1.5 cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5] text-xs font-bold text-[#555555] flex items-center gap-1.5 cursor-pointer"
                   >
                     <RotateCcw size={12} />
                     <span>Reset Simulation</span>
@@ -1191,19 +1191,19 @@ interface GigabitEthernet0/0/1
                 </div>
               </div>
 
-              <p className="text-stone-600 text-xs leading-relaxed mb-6">
+              <p className="text-[#555555] text-xs leading-relaxed mb-6">
                 Click a stream button below to inject packet loss into that specific stream. Observe how TCP stalls <strong>all 3 streams</strong> at the receiver buffer, whereas QUIC delivers unaffected streams immediately to the application.
               </p>
 
               {/* Stream Trigger Buttons */}
               <div className="flex flex-wrap items-center gap-3 mb-8">
-                <span className="text-xs font-bold text-stone-700">Simulate Packet Drop:</span>
+                <span className="text-xs font-bold text-[#555555]">Simulate Packet Drop:</span>
                 <button
                   onClick={() => triggerPacketDrop("s1")}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                     tcpLostStream === "s1"
                       ? "bg-red-600 text-white"
-                      : "bg-stone-100 hover:bg-stone-200 text-stone-800"
+                      : "bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#111111]"
                   }`}
                 >
                   Drop Packet on Stream 1 (HTML Document)
@@ -1213,7 +1213,7 @@ interface GigabitEthernet0/0/1
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                     tcpLostStream === "s2"
                       ? "bg-red-600 text-white"
-                      : "bg-stone-100 hover:bg-stone-200 text-stone-800"
+                      : "bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#111111]"
                   }`}
                 >
                   Drop Packet on Stream 2 (CSS Stylesheet)
@@ -1223,7 +1223,7 @@ interface GigabitEthernet0/0/1
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                     tcpLostStream === "s3"
                       ? "bg-red-600 text-white"
-                      : "bg-stone-100 hover:bg-stone-200 text-stone-800"
+                      : "bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#111111]"
                   }`}
                 >
                   Drop Packet on Stream 3 (Hero Image)
@@ -1233,9 +1233,9 @@ interface GigabitEthernet0/0/1
               {/* Dual Visualizer Cards */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* HTTP/2 over TCP */}
-                <div className="p-6 rounded-2xl bg-stone-50 border border-stone-200">
-                  <div className="flex items-center justify-between mb-4 pb-2 border-b border-stone-200">
-                    <span className="font-bold text-sm text-stone-900">HTTP/2 over Single TCP Socket</span>
+                <div className="p-6 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="flex items-center justify-between mb-4 pb-2 border-b border-[#E5E5E5]">
+                    <span className="font-bold text-sm text-[#111111]">HTTP/2 over Single TCP Socket</span>
                     <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded font-mono ${
                       isSimulatingHol ? "bg-red-100 text-red-700" : "bg-emerald-100 text-emerald-700"
                     }`}>
@@ -1259,7 +1259,7 @@ interface GigabitEthernet0/0/1
                               ? "bg-red-50 border-red-300 text-red-900"
                               : isStalled
                               ? "bg-amber-50 border-amber-300 text-amber-900"
-                              : "bg-white border-stone-200 text-stone-800"
+                              : "bg-white border-[#E5E5E5] text-[#111111]"
                           }`}
                         >
                           <div className="flex items-center justify-between font-bold">
@@ -1268,7 +1268,7 @@ interface GigabitEthernet0/0/1
                               {isDropped ? "DROPPED (Awaiting Retransmit)" : isStalled ? "STALLED IN QUEUE" : "DELIVERED"}
                             </span>
                           </div>
-                          <p className="text-[11px] text-stone-500 mt-1">
+                          <p className="text-[11px] text-[#6B6B6B] mt-1">
                             {isDropped
                               ? "TCP segment lost; Fast Retransmit / RTO timer ticking..."
                               : isStalled
@@ -1312,7 +1312,7 @@ interface GigabitEthernet0/0/1
                               {isDropped ? "LOST (Stream Isolated)" : "DELIVERED IMMEDIATELY"}
                             </span>
                           </div>
-                          <p className="text-[11px] text-stone-600 mt-1">
+                          <p className="text-[11px] text-[#555555] mt-1">
                             {isDropped
                               ? "Only Stream 1 waits for QUIC ACK/retransmission."
                               : "Delivered immediately to browser parser! No cross-stream dependency."}
@@ -1332,14 +1332,14 @@ interface GigabitEthernet0/0/1
         {/* ------------------------------------------------------------------ */}
         {activeTab === "quic-handshake-sim" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#e7e3da]">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                     <Clock size={14} />
                     <span>Cryptographic Handshake Timeline</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mt-1">
+                  <h3 className="text-xl font-bold text-[#111111] mt-1">
                     0-RTT &amp; 1-RTT Latency Comparison Ladder
                   </h3>
                 </div>
@@ -1359,7 +1359,7 @@ interface GigabitEthernet0/0/1
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                         handshakeMode === mode.id
                           ? "bg-orange-600 text-white shadow-sm"
-                          : "bg-stone-100 hover:bg-stone-200 text-stone-700"
+                          : "bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555]"
                       }`}
                     >
                       {mode.label}
@@ -1369,8 +1369,8 @@ interface GigabitEthernet0/0/1
               </div>
 
               {/* Ladder Visualizer */}
-              <div className="p-6 rounded-2xl bg-stone-900 text-white font-mono text-xs">
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-stone-800 text-stone-400 text-[10px] uppercase font-bold">
+              <div className="p-6 rounded-2xl bg-[#111111] text-white font-mono text-xs">
+                <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#111111] text-neutral-400 text-[10px] uppercase font-bold">
                   <span>Client Endpoint (Browser)</span>
                   <span>Timeline Ladder Flow</span>
                   <span>Server Endpoint (Origin)</span>
@@ -1380,15 +1380,15 @@ interface GigabitEthernet0/0/1
                   {handshakeFlights.map((flight, idx) => (
                     <div
                       key={idx}
-                      className="p-3 rounded-xl bg-stone-800/80 border border-stone-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                      className="p-3 rounded-xl bg-[#262626]/80 border border-[#3F3F46] flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                     >
                       <div className="flex items-center gap-3">
                         <span className="px-2 py-0.5 rounded bg-orange-950 text-orange-400 font-bold text-[10px] border border-orange-800/50">
                           {flight.rtt}
                         </span>
-                        <span className="text-stone-300 font-bold" dangerouslySetInnerHTML={{ __html: flight.dir }} />
+                        <span className="text-neutral-300 font-bold" dangerouslySetInnerHTML={{ __html: flight.dir }} />
                       </div>
-                      <div className="text-stone-400 text-[11px] sm:text-right">
+                      <div className="text-neutral-400 text-[11px] sm:text-right">
                         {flight.desc}
                       </div>
                     </div>
@@ -1404,14 +1404,14 @@ interface GigabitEthernet0/0/1
         {/* ------------------------------------------------------------------ */}
         {activeTab === "migration-sim" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#e7e3da]">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                     <Smartphone size={14} />
                     <span>Connection Mobility Sandbox</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mt-1">
+                  <h3 className="text-xl font-bold text-[#111111] mt-1">
                     QUIC Connection Migration (Wi-Fi &rarr; Cellular 5G)
                   </h3>
                 </div>
@@ -1422,7 +1422,7 @@ interface GigabitEthernet0/0/1
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                       networkPath === "wifi"
                         ? "bg-orange-600 hover:bg-orange-700 text-white"
-                        : "bg-stone-200 text-stone-400 cursor-not-allowed"
+                        : "bg-[#E5E5E5] text-neutral-400 cursor-not-allowed"
                     }`}
                   >
                     <Wifi size={14} />
@@ -1430,7 +1430,7 @@ interface GigabitEthernet0/0/1
                   </button>
                   <button
                     onClick={resetMigration}
-                    className="px-3 py-1.5 rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 text-xs font-bold text-stone-700 flex items-center gap-1.5 cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5] text-xs font-bold text-[#555555] flex items-center gap-1.5 cursor-pointer"
                   >
                     <RotateCcw size={12} />
                     <span>Reset</span>
@@ -1440,12 +1440,12 @@ interface GigabitEthernet0/0/1
 
               {/* Status Header Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                  <span className="text-[10px] text-stone-500 font-bold uppercase block mb-1">Active Client Interface</span>
-                  <div className="text-sm font-bold text-stone-900 flex items-center gap-2">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <span className="text-[10px] text-[#6B6B6B] font-bold uppercase block mb-1">Active Client Interface</span>
+                  <div className="text-sm font-bold text-[#111111] flex items-center gap-2">
                     {networkPath === "wifi" ? (
                       <>
-                        <Wifi size={16} className="text-blue-600" />
+                        <Wifi size={16} className="text-[#111111]" />
                         <span>Wi-Fi (192.168.1.42:52119)</span>
                       </>
                     ) : (
@@ -1457,15 +1457,15 @@ interface GigabitEthernet0/0/1
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                  <span className="text-[10px] text-stone-500 font-bold uppercase block mb-1">QUIC Connection ID (CID)</span>
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <span className="text-[10px] text-[#6B6B6B] font-bold uppercase block mb-1">QUIC Connection ID (CID)</span>
                   <div className="text-sm font-mono font-bold text-orange-600">
                     0x8fe72b01a (Persistent)
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                  <span className="text-[10px] text-stone-500 font-bold uppercase block mb-1">Session Status</span>
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <span className="text-[10px] text-[#6B6B6B] font-bold uppercase block mb-1">Session Status</span>
                   <div className={`text-sm font-bold ${
                     networkPath === "migrating" ? "text-amber-600" : "text-emerald-600"
                   }`}>
@@ -1475,15 +1475,15 @@ interface GigabitEthernet0/0/1
               </div>
 
               {/* Console Logs */}
-              <div className="p-6 rounded-2xl bg-stone-900 text-white font-mono text-xs">
-                <div className="text-stone-400 text-[10px] uppercase font-bold mb-3 border-b border-stone-800 pb-2">
+              <div className="p-6 rounded-2xl bg-[#111111] text-white font-mono text-xs">
+                <div className="text-neutral-400 text-[10px] uppercase font-bold mb-3 border-b border-[#111111] pb-2">
                   Diagnostic Migration Event Log
                 </div>
                 <div className="space-y-1.5">
                   {migrationLogs.map((log, idx) => (
                     <div key={idx} className="flex items-start gap-2">
-                      <span className="text-stone-500 select-none">[{idx + 1}]</span>
-                      <span className={log.includes("FAIL") ? "text-red-400 font-bold" : log.includes("SUCCESSFUL") ? "text-emerald-400 font-bold" : "text-stone-300"}>
+                      <span className="text-[#6B6B6B] select-none">[{idx + 1}]</span>
+                      <span className={log.includes("FAIL") ? "text-red-400 font-bold" : log.includes("SUCCESSFUL") ? "text-emerald-400 font-bold" : "text-neutral-300"}>
                         {log}
                       </span>
                     </div>
@@ -1499,14 +1499,14 @@ interface GigabitEthernet0/0/1
         {/* ------------------------------------------------------------------ */}
         {activeTab === "ddos-sim" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#e7e3da]">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold text-red-600 uppercase tracking-widest font-mono">
                     <ShieldAlertIcon size={14} />
                     <span>DDoS Defense Sandbox</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mt-1">
+                  <h3 className="text-xl font-bold text-[#111111] mt-1">
                     UDP Amplification &amp; Reflection Attack Simulator
                   </h3>
                 </div>
@@ -1516,7 +1516,7 @@ interface GigabitEthernet0/0/1
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                       attackActive
                         ? "bg-red-600 text-white shadow-sm"
-                        : "bg-stone-900 text-white hover:bg-stone-800"
+                        : "bg-[#111111] text-white hover:bg-[#262626]"
                     }`}
                   >
                     <Flame size={14} />
@@ -1528,11 +1528,11 @@ interface GigabitEthernet0/0/1
               {/* Controls */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
                 <div>
-                  <label className="text-xs font-bold text-stone-700 block mb-1">Target Reflector Protocol</label>
+                  <label className="text-xs font-bold text-[#555555] block mb-1">Target Reflector Protocol</label>
                   <select
                     value={reflectorProtocol}
                     onChange={(e) => setReflectorProtocol(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-mono text-stone-900 focus:outline-none focus:border-orange-500"
+                    className="w-full px-3 py-2 rounded-xl border border-[#D4D4D8] text-xs font-mono text-[#111111] focus:outline-none focus:border-orange-500"
                   >
                     <option value="dns">DNS ANY Query (54x Amplification)</option>
                     <option value="ntp">NTP monlist (205x Amplification)</option>
@@ -1542,13 +1542,13 @@ interface GigabitEthernet0/0/1
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold text-stone-700 block mb-1">BCP 38 Ingress Filtering</label>
+                  <label className="text-xs font-bold text-[#555555] block mb-1">BCP 38 Ingress Filtering</label>
                   <button
                     onClick={() => setEnableBcp38(!enableBcp38)}
                     className={`w-full px-3 py-2 rounded-xl text-xs font-bold border transition ${
                       enableBcp38
                         ? "bg-emerald-50 border-emerald-300 text-emerald-800 font-bold"
-                        : "bg-stone-100 border-stone-300 text-stone-600"
+                        : "bg-[#F4F4F5] border-[#D4D4D8] text-[#555555]"
                     }`}
                   >
                     {enableBcp38 ? "ENABLED (Drops Spoofed Source IPs)" : "DISABLED (Spoofing Permitted)"}
@@ -1556,13 +1556,13 @@ interface GigabitEthernet0/0/1
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold text-stone-700 block mb-1">Response Rate Limiting (RRL)</label>
+                  <label className="text-xs font-bold text-[#555555] block mb-1">Response Rate Limiting (RRL)</label>
                   <button
                     onClick={() => setEnableRrl(!enableRrl)}
                     className={`w-full px-3 py-2 rounded-xl text-xs font-bold border transition ${
                       enableRrl
                         ? "bg-emerald-50 border-emerald-300 text-emerald-800 font-bold"
-                        : "bg-stone-100 border-stone-300 text-stone-600"
+                        : "bg-[#F4F4F5] border-[#D4D4D8] text-[#555555]"
                     }`}
                   >
                     {enableRrl ? "ENABLED (Caps Reflector Responses)" : "DISABLED (Full Flood Permitted)"}
@@ -1571,17 +1571,17 @@ interface GigabitEthernet0/0/1
               </div>
 
               {/* Visual Attack Flow Diagram */}
-              <div className="p-6 rounded-2xl bg-stone-900 text-white font-mono text-xs">
-                <div className="text-stone-400 text-[10px] uppercase font-bold mb-4 pb-2 border-b border-stone-800 flex items-center justify-between">
+              <div className="p-6 rounded-2xl bg-[#111111] text-white font-mono text-xs">
+                <div className="text-neutral-400 text-[10px] uppercase font-bold mb-4 pb-2 border-b border-[#111111] flex items-center justify-between">
                   <span>Attack Topology Vector</span>
                   <span className="text-amber-400 font-bold">Amplification Factor: ~{currentReflector.ampFactor}x</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
-                  <div className="p-4 rounded-xl bg-stone-800/80 border border-stone-700">
+                  <div className="p-4 rounded-xl bg-[#262626]/80 border border-[#3F3F46]">
                     <span className="text-[10px] text-red-400 block uppercase font-bold mb-1">Adversary Host</span>
-                    <p className="text-stone-300 text-xs">Sends {currentReflector.reqSize} Byte Request</p>
-                    <p className="text-stone-500 text-[10px] mt-1">Source IP: Spoofed Victim IP</p>
+                    <p className="text-neutral-300 text-xs">Sends {currentReflector.reqSize} Byte Request</p>
+                    <p className="text-[#6B6B6B] text-[10px] mt-1">Source IP: Spoofed Victim IP</p>
                     {enableBcp38 && (
                       <span className="mt-2 inline-block px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 text-[10px] font-bold border border-emerald-800">
                         DROPPED BY BCP 38 FILTER
@@ -1589,12 +1589,12 @@ interface GigabitEthernet0/0/1
                     )}
                   </div>
 
-                  <div className="p-4 rounded-xl bg-stone-800/80 border border-stone-700">
+                  <div className="p-4 rounded-xl bg-[#262626]/80 border border-[#3F3F46]">
                     <span className="text-[10px] text-orange-400 block uppercase font-bold mb-1">
                       Reflector ({currentReflector.name})
                     </span>
-                    <p className="text-stone-300 text-xs">Port {currentReflector.port}</p>
-                    <p className="text-stone-500 text-[10px] mt-1">
+                    <p className="text-neutral-300 text-xs">Port {currentReflector.port}</p>
+                    <p className="text-[#6B6B6B] text-[10px] mt-1">
                       Generates {currentReflector.respSize.toLocaleString()} Bytes Response
                     </p>
                     {enableRrl && (
@@ -1604,8 +1604,8 @@ interface GigabitEthernet0/0/1
                     )}
                   </div>
 
-                  <div className="p-4 rounded-xl bg-stone-800/80 border border-stone-700">
-                    <span className="text-[10px] text-stone-400 block uppercase font-bold mb-1">Victim Server</span>
+                  <div className="p-4 rounded-xl bg-[#262626]/80 border border-[#3F3F46]">
+                    <span className="text-[10px] text-neutral-400 block uppercase font-bold mb-1">Victim Server</span>
                     <p className={`text-xs font-bold ${
                       attackActive && !enableBcp38 && !enableRrl ? "text-red-400" : "text-emerald-400"
                     }`}>
@@ -1613,7 +1613,7 @@ interface GigabitEthernet0/0/1
                         ? "UNDER SEVERE DDOS FLOOD!"
                         : "Traffic Within Safe Baseline"}
                     </p>
-                    <p className="text-stone-500 text-[10px] mt-1">
+                    <p className="text-[#6B6B6B] text-[10px] mt-1">
                       Inbound: {attackActive && !enableBcp38 && !enableRrl ? `${(currentReflector.respSize * 50 / 1024).toFixed(1)} KB/s` : "0 KB/s"}
                     </p>
                   </div>
@@ -1628,15 +1628,15 @@ interface GigabitEthernet0/0/1
         {/* ------------------------------------------------------------------ */}
         {activeTab === "cli" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
               <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                 <Terminal size={14} />
                 <span>Production CLI Reference</span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+              <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 Linux UDP, QUIC &amp; Network Diagnostics Cheatsheet
               </h3>
-              <p className="text-stone-600 text-xs leading-relaxed mb-6">
+              <p className="text-[#555555] text-xs leading-relaxed mb-6">
                 Essential diagnostic commands for inspecting UDP sockets, debugging DNS over UDP vs TCP, capturing QUIC datagrams, and configuring kernel buffer parameters.
               </p>
 
@@ -1673,19 +1673,19 @@ interface GigabitEthernet0/0/1
                     desc: "Enforces kernel-level source-IP token-bucket rate limiting to mitigate DNS/NTP reflection floods without exhausting host resources.",
                   },
                 ].map((item) => (
-                  <div key={item.id} className="p-4 rounded-2xl bg-stone-900 text-white font-mono text-xs">
-                    <div className="flex items-center justify-between pb-2 mb-2 border-b border-stone-800">
-                      <span className="text-stone-400 font-bold">{item.title}</span>
+                  <div key={item.id} className="p-4 rounded-2xl bg-[#111111] text-white font-mono text-xs">
+                    <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#111111]">
+                      <span className="text-neutral-400 font-bold">{item.title}</span>
                       <button
                         onClick={() => copyToClipboard(item.cmd, item.id)}
-                        className="text-stone-400 hover:text-white flex items-center gap-1 cursor-pointer transition"
+                        className="text-neutral-400 hover:text-white flex items-center gap-1 cursor-pointer transition"
                       >
                         {copiedCodeId === item.id ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
                         <span className="text-[10px]">{copiedCodeId === item.id ? "Copied" : "Copy"}</span>
                       </button>
                     </div>
                     <pre className="text-orange-400 overflow-x-auto leading-relaxed">{item.cmd}</pre>
-                    <p className="text-stone-400 text-[11px] mt-2 font-sans">{item.desc}</p>
+                    <p className="text-neutral-400 text-[11px] mt-2 font-sans">{item.desc}</p>
                   </div>
                 ))}
               </div>
@@ -1698,19 +1698,19 @@ interface GigabitEthernet0/0/1
         {/* ------------------------------------------------------------------ */}
         {activeTab === "quiz" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#e7e3da]">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                     <Award size={14} />
                     <span>Stateful Knowledge Exam</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mt-1">
+                  <h3 className="text-xl font-bold text-[#111111] mt-1">
                     Module 10 Comprehensive Assessment (10 Questions)
                   </h3>
                 </div>
                 {quizSubmitted && (
-                  <div className="px-4 py-2 rounded-2xl bg-stone-900 text-white font-mono text-xs font-bold">
+                  <div className="px-4 py-2 rounded-2xl bg-[#111111] text-white font-mono text-xs font-bold">
                     Score: {quizScore} / {quizQuestions.length} ({Math.round((quizScore / quizQuestions.length) * 100)}%)
                   </div>
                 )}
@@ -1728,21 +1728,21 @@ interface GigabitEthernet0/0/1
                           ? isCorrect
                             ? "bg-emerald-50/50 border-emerald-300"
                             : "bg-red-50/50 border-red-300"
-                          : "bg-[#fbfaf7] border-[#e7e3da]"
+                          : "bg-[#fbfaf7] border-[#E5E5E5]"
                       }`}
                     >
                       <div className="flex items-start gap-3 mb-4">
-                        <span className="w-6 h-6 rounded-lg bg-stone-200 text-stone-800 text-xs font-bold font-mono flex items-center justify-center shrink-0">
+                        <span className="w-6 h-6 rounded-lg bg-[#E5E5E5] text-[#111111] text-xs font-bold font-mono flex items-center justify-center shrink-0">
                           {qIdx + 1}
                         </span>
-                        <h4 className="text-sm font-bold text-stone-900 leading-snug">{q.question}</h4>
+                        <h4 className="text-sm font-bold text-[#111111] leading-snug">{q.question}</h4>
                       </div>
 
                       <div className="space-y-2 mb-4">
                         {q.options.map((opt, optIdx) => {
                           const isOptionSelected = selected === optIdx;
                           const isOptionCorrect = q.correct === optIdx;
-                          let btnStyle = "bg-white border-stone-200 text-stone-700 hover:bg-stone-50";
+                          let btnStyle = "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]";
 
                           if (quizSubmitted) {
                             if (isOptionCorrect) {
@@ -1770,7 +1770,7 @@ interface GigabitEthernet0/0/1
                       </div>
 
                       {quizSubmitted && (
-                        <div className="p-3 rounded-xl bg-white/80 border border-stone-200 text-xs text-stone-600 leading-relaxed">
+                        <div className="p-3 rounded-xl bg-white/80 border border-[#E5E5E5] text-xs text-[#555555] leading-relaxed">
                           <strong>Engineering Explanation:</strong> {q.explanation}
                         </div>
                       )}
@@ -1779,13 +1779,13 @@ interface GigabitEthernet0/0/1
                 })}
               </div>
 
-              <div className="mt-8 pt-6 border-t border-[#e7e3da] flex items-center justify-between">
+              <div className="mt-8 pt-6 border-t border-[#E5E5E5] flex items-center justify-between">
                 <button
                   onClick={() => {
                     setQuizAnswers({});
                     setQuizSubmitted(false);
                   }}
-                  className="px-4 py-2 rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 text-xs font-bold text-stone-700 cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5] text-xs font-bold text-[#555555] cursor-pointer"
                 >
                   Reset Answers
                 </button>
@@ -1794,7 +1794,7 @@ interface GigabitEthernet0/0/1
                   disabled={quizSubmitted || Object.keys(quizAnswers).length < quizQuestions.length}
                   className={`px-5 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                     quizSubmitted || Object.keys(quizAnswers).length < quizQuestions.length
-                      ? "bg-stone-200 text-stone-400 cursor-not-allowed"
+                      ? "bg-[#E5E5E5] text-neutral-400 cursor-not-allowed"
                       : "bg-orange-600 hover:bg-orange-700 text-white shadow-sm"
                   }`}
                 >
@@ -1810,14 +1810,14 @@ interface GigabitEthernet0/0/1
         {/* ------------------------------------------------------------------ */}
         {activeTab === "lab-report" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#e7e3da]">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                     <ListChecks size={14} />
                     <span>Lab Milestones &amp; RFC Report</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mt-1">
+                  <h3 className="text-xl font-bold text-[#111111] mt-1">
                     Hands-On Wireshark Lab Checklist &amp; SRE Report Template
                   </h3>
                 </div>
@@ -1842,33 +1842,33 @@ interface GigabitEthernet0/0/1
                   <div
                     key={item.key}
                     onClick={() => toggleLabCheck(item.key)}
-                    className="flex items-center gap-3 p-3 rounded-xl border border-[#e7e3da] bg-[#fbfaf7] hover:bg-stone-50 cursor-pointer transition select-none"
+                    className="flex items-center gap-3 p-3 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] hover:bg-[#FAFAFA] cursor-pointer transition select-none"
                   >
                     <div className={`w-5 h-5 rounded-md flex items-center justify-center border transition ${
                       labChecks[item.key]
                         ? "bg-emerald-600 border-emerald-600 text-white"
-                        : "border-stone-300 bg-white"
+                        : "border-[#D4D4D8] bg-white"
                     }`}>
                       {labChecks[item.key] && <Check size={12} />}
                     </div>
-                    <span className="text-xs text-stone-800 font-medium">{item.label}</span>
+                    <span className="text-xs text-[#111111] font-medium">{item.label}</span>
                   </div>
                 ))}
               </div>
 
               {/* Copyable Markdown Report */}
-              <div className="p-6 rounded-2xl bg-stone-900 text-white font-mono text-xs">
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-stone-800 text-stone-400 text-[10px] uppercase font-bold">
+              <div className="p-6 rounded-2xl bg-[#111111] text-white font-mono text-xs">
+                <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#111111] text-neutral-400 text-[10px] uppercase font-bold">
                   <span>Markdown Lab Report Template (RFC 768 / 9000 Standard)</span>
                   <button
                     onClick={() => copyToClipboard(transportReportTemplate, "report")}
-                    className="text-stone-300 hover:text-white flex items-center gap-1.5 cursor-pointer transition"
+                    className="text-neutral-300 hover:text-white flex items-center gap-1.5 cursor-pointer transition"
                   >
                     {copiedCodeId === "report" ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
                     <span>{copiedCodeId === "report" ? "Report Copied" : "Copy Markdown"}</span>
                   </button>
                 </div>
-                <pre className="text-stone-300 text-[11px] leading-relaxed overflow-x-auto max-h-96 whitespace-pre-wrap">
+                <pre className="text-neutral-300 text-[11px] leading-relaxed overflow-x-auto max-h-96 whitespace-pre-wrap">
                   {transportReportTemplate}
                 </pre>
               </div>
@@ -1877,13 +1877,13 @@ interface GigabitEthernet0/0/1
         )}
 
         {/* Footer Navigation Bar */}
-        <div className="module-footer-nav mt-10 pt-6 border-t border-[#e7e3da] flex flex-wrap items-center justify-between gap-4">
+        <div className="module-footer-nav mt-10 pt-6 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
           <button
             onClick={() => {
               navigate("/learning/networks/tcp");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#e7e3da] bg-white text-xs font-bold text-stone-700 hover:border-orange-300 hover:text-[#ea580c] transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#C2410C] transition cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 9 — TCP: Reliable Transport</span>

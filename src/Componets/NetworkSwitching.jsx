@@ -557,14 +557,14 @@ A comprehensive technical audit was executed across the enterprise campus switch
     return <ModuleErrorState track="networks" currentModuleId="switching" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-stone-900 font-sans pb-16">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] font-sans pb-16">
       {/* Top Breadcrumb & Navigation Bar */}
-      <div className="border-b border-[#e7e3da] bg-[#fbfaf7]/80 backdrop-blur sticky top-0 z-30">
+      <div className="border-b border-[#E5E5E5] bg-[#fbfaf7]/80  sticky top-0 z-30">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
               onClick={() => navigate("/learning/networks/wireless")}
-              className="p-1.5 rounded-lg border border-[#e7e3da] bg-white hover:bg-stone-50 text-stone-600 hover:text-stone-900 transition cursor-pointer"
+              className="p-1.5 rounded-lg border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] text-[#555555] hover:text-[#111111] transition cursor-pointer"
               title="Return to Module 13: Wireless & Mobile Networking"
             >
               <ArrowLeft size={16} />
@@ -573,14 +573,14 @@ return (
               <div className="text-[11px] font-bold uppercase tracking-wider text-orange-600 font-mono">
                 Computer Networks &bull; Module 14
               </div>
-              <h1 className="text-sm font-bold text-stone-900 leading-tight">
+              <h1 className="text-sm font-bold text-[#111111] leading-tight">
                 Switching, VLANs &amp; Enterprise LAN Design
               </h1>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-stone-600 bg-stone-100 px-2.5 py-1 rounded-md border border-stone-200">
+            <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#555555] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               <Network size={13} className="text-orange-600" />
               <span>802.1Q &bull; STP/RSTP &bull; LACP &bull; Inter-VLAN Routing</span>
             </span>
@@ -597,33 +597,33 @@ return (
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         {/* Module Header Card */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm mb-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-[#e7e3da]">
+        <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm mb-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-[#E5E5E5]">
             <div className="space-y-2 max-w-3xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-orange-700 text-xs font-bold font-mono">
                 <Layers size={13} />
                 <span>Enterprise Switching &bull; Broadcast Domains &bull; 802.1w RSTP &bull; Port-Channels</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-stone-900 tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
                 Switching, VLANs &amp; Enterprise LAN Design
               </h2>
-              <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#555555] leading-relaxed">
                 Master enterprise switching architectures (access, distribution, core), Ethernet CAM table learning, IEEE 802.1Q VLAN trunking, inter-VLAN routing via Router-on-a-Stick (ROAS) and Switched Virtual Interfaces (SVIs), Spanning Tree Protocol (STP/RSTP) loop elimination, Link Aggregation Control Protocol (LACP), and Layer 2 switch port security.
               </p>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 self-start md:self-center shrink-0">
-              <div className="p-3 rounded-2xl bg-stone-50 border border-stone-200 text-center">
-                <div className="text-xs font-mono text-stone-500">Architecture</div>
-                <div className="text-lg font-black text-stone-900 font-mono">3-Tier / Spine</div>
+              <div className="p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
+                <div className="text-xs font-mono text-[#6B6B6B]">Architecture</div>
+                <div className="text-lg font-black text-[#111111] font-mono">3-Tier / Spine</div>
               </div>
-              <div className="p-3 rounded-2xl bg-stone-50 border border-stone-200 text-center">
-                <div className="text-xs font-mono text-stone-500">Loop Control</div>
-                <div className="text-lg font-black text-stone-900 font-mono">802.1w RSTP</div>
+              <div className="p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
+                <div className="text-xs font-mono text-[#6B6B6B]">Loop Control</div>
+                <div className="text-lg font-black text-[#111111] font-mono">802.1w RSTP</div>
               </div>
-              <div className="p-3 rounded-2xl bg-stone-50 border border-stone-200 text-center col-span-2 sm:col-span-1">
-                <div className="text-xs font-mono text-stone-500">Link Bundling</div>
-                <div className="text-lg font-black text-stone-900 font-mono">802.3ad LACP</div>
+              <div className="p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-center col-span-2 sm:col-span-1">
+                <div className="text-xs font-mono text-[#6B6B6B]">Link Bundling</div>
+                <div className="text-lg font-black text-[#111111] font-mono">802.3ad LACP</div>
               </div>
             </div>
           </div>
@@ -649,11 +649,11 @@ return (
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${
                     isActive
-                      ? "bg-stone-900 text-white shadow-sm"
-                      : "bg-stone-100/70 hover:bg-stone-200/70 text-stone-600 hover:text-stone-900"
+                      ? "bg-[#111111] text-white shadow-sm"
+                      : "bg-[#F4F4F5]/70 hover:bg-[#E5E5E5]/70 text-[#555555] hover:text-[#111111]"
                   }`}
                 >
-                  <Icon size={14} className={isActive ? "text-orange-400" : "text-stone-500"} />
+                  <Icon size={14} className={isActive ? "text-orange-400" : "text-[#6B6B6B]"} />
                   <span>{tab.label}</span>
                 </button>
               );
@@ -673,8 +673,8 @@ return (
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
             {/* Sidebar Sticky Navigation */}
             <div className="lg:col-span-1 space-y-2">
-              <div className="bg-white rounded-2xl p-4 border border-[#e7e3da] relative lg:sticky lg:top-20 shadow-sm">
-                <div className="text-xs font-mono font-bold text-stone-400 uppercase tracking-wider mb-3">
+              <div className="bg-white rounded-2xl p-4 border border-[#E5E5E5] relative lg:sticky lg:top-20 shadow-sm">
+                <div className="text-xs font-mono font-bold text-neutral-400 uppercase tracking-wider mb-3">
                   Module 14 Sections
                 </div>
                 <div className="space-y-1">
@@ -698,7 +698,7 @@ return (
                       className={`w-full text-left px-3 py-2 rounded-lg text-xs font-bold transition flex items-center justify-between cursor-pointer ${
                         activeSection === sec.id
                           ? "bg-orange-50 text-orange-700 border border-orange-200"
-                          : "text-stone-600 hover:bg-stone-50 hover:text-stone-900"
+                          : "text-[#555555] hover:bg-[#FAFAFA] hover:text-[#111111]"
                       }`}
                     >
                       <span>{sec.title}</span>
@@ -707,8 +707,8 @@ return (
                   ))}
                 </div>
 
-                <div className="mt-4 pt-4 border-t border-stone-100">
-                  <div className="text-[11px] text-stone-500 leading-relaxed">
+                <div className="mt-4 pt-4 border-t border-[#E5E5E5]">
+                  <div className="text-[11px] text-[#6B6B6B] leading-relaxed">
                     Vendor-neutral enterprise campus and data center networking synthesized from Cisco, Arista, and IEEE 802 standards.
                   </div>
                 </div>
@@ -719,49 +719,49 @@ return (
             <div className="lg:col-span-3 space-y-6">
               {/* SECTION 14.1 */}
               {activeSection === "14.1" && (
-                <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm space-y-6">
-                  <div className="border-b border-[#e7e3da] pb-4">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest">
                       Section 14.1
                     </div>
-                    <h3 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                    <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                       Enterprise LAN Architecture &amp; The Hierarchical Model
                     </h3>
                   </div>
 
-                  <p className="text-sm leading-relaxed text-stone-700">
+                  <p className="text-sm leading-relaxed text-[#555555]">
                     An enterprise Local Area Network (LAN) connects hundreds or thousands of endpoints across buildings, floors, and data centers. Connecting every switch together in an ad-hoc mesh results in unpredictable forwarding loops, sprawling broadcast domains, and catastrophic failure cascades. To prevent this, enterprise networks deploy standardized hierarchical models.
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
+                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                       <div className="text-xs font-mono font-bold text-orange-600">Access Layer (Edge)</div>
-                      <p className="text-xs text-stone-600 leading-relaxed">
+                      <p className="text-xs text-[#555555] leading-relaxed">
                         Connects user workstations, laptops, IP phones, wireless Access Points, printers, and IoT sensors. Enforces edge security: 802.1X port authentication, Port Security, Power over Ethernet (PoE/PoE+), VLAN assignment, and DHCP Snooping.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
-                      <div className="text-xs font-mono font-bold text-blue-600">Distribution Layer (Policy)</div>
-                      <p className="text-xs text-stone-600 leading-relaxed">
+                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                      <div className="text-xs font-mono font-bold text-[#111111]">Distribution Layer (Policy)</div>
+                      <p className="text-xs text-[#555555] leading-relaxed">
                         Aggregates multiple access switches. Acts as the primary Layer 3 boundary: terminates VLANs, provides default gateways (SVIs), enforces inter-VLAN access control lists (ACLs), performs route summarization, and manages link redundancy.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
+                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                       <div className="text-xs font-mono font-bold text-emerald-600">Core Layer (High-Speed Backbone)</div>
-                      <p className="text-xs text-stone-600 leading-relaxed">
+                      <p className="text-xs text-[#555555] leading-relaxed">
                         Provides resilient, low-latency, ultra-high-speed transport (40G/100G/400G) between distribution blocks, data centers, and internet edges. Operates strictly as a packet-switching backbone with zero packet filtering or CPU-intensive policy inspection.
                       </p>
                     </div>
                   </div>
 
                   {/* ASCII Diagram of 3-Tier and Collapsed Core */}
-                  <div className="p-5 rounded-2xl bg-stone-900 text-white font-mono text-xs space-y-3">
-                    <div className="text-stone-400 text-[10px] uppercase font-bold tracking-wider">
+                  <div className="p-5 rounded-2xl bg-[#111111] text-white font-mono text-xs space-y-3">
+                    <div className="text-neutral-400 text-[10px] uppercase font-bold tracking-wider">
                       Figure 14.1: Three-Tier Campus vs. Two-Tier Collapsed Core
                     </div>
-                    <pre className="text-stone-300 text-[11px] leading-relaxed overflow-x-auto">
+                    <pre className="text-neutral-300 text-[11px] leading-relaxed overflow-x-auto">
 {`[Three-Tier Campus Architecture]             [Two-Tier Collapsed Core]
          +-----------------+                          +-----------------+
          |   Core Layer    |                          |  Core / Distro  |
@@ -780,7 +780,7 @@ return (
                     </pre>
                   </div>
 
-                  <p className="text-xs text-stone-600 leading-relaxed">
+                  <p className="text-xs text-[#555555] leading-relaxed">
                     <strong>Modern Alternatives:</strong> Modern data center architectures favor <strong>Leaf-Spine (Clos)</strong> topologies where every leaf switch connects to every spine switch, providing deterministic east-west latency. Meanwhile, modern campus networks frequently deploy <strong>routed access</strong>, pushing Layer 3 routing down to the access switch stack to eliminate spanning-tree loops entirely.
                   </p>
                 </div>
@@ -788,46 +788,46 @@ return (
 
               {/* SECTION 14.2 */}
               {activeSection === "14.2" && (
-                <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm space-y-6">
-                  <div className="border-b border-[#e7e3da] pb-4">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest">
                       Section 14.2
                     </div>
-                    <h3 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                    <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                       Ethernet Switching Fundamentals &amp; CAM Table Mechanics
                     </h3>
                   </div>
 
-                  <p className="text-sm leading-relaxed text-stone-700">
+                  <p className="text-sm leading-relaxed text-[#555555]">
                     Unlike obsolete shared-media hubs (which repeated incoming electrical signals out all ports indiscriminately, creating a single collision domain), a modern Ethernet switch operates at Layer 2 in full duplex. Each switch port is an isolated collision domain.
                   </p>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
-                    <div className="text-xs font-mono font-bold text-stone-900">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                    <div className="text-xs font-mono font-bold text-[#111111]">
                       The Switch Forwarding Logic (Content Addressable Memory / CAM)
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs text-stone-700 font-mono">
-                      <div className="p-3 bg-white rounded-xl border border-stone-200">
-                        <div className="font-bold text-stone-900">1. Learn</div>
-                        <p className="text-[11px] text-stone-500 font-sans mt-1">
+                    <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs text-[#555555] font-mono">
+                      <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
+                        <div className="font-bold text-[#111111]">1. Learn</div>
+                        <p className="text-[11px] text-[#6B6B6B] font-sans mt-1">
                           Switch inspects the <strong>SOURCE MAC</strong> address of every incoming frame and records: <code>[VLAN, Source MAC, Ingress Port, Age=0]</code>.
                         </p>
                       </div>
-                      <div className="p-3 bg-white rounded-xl border border-stone-200">
-                        <div className="font-bold text-stone-900">2. Lookup</div>
-                        <p className="text-[11px] text-stone-500 font-sans mt-1">
+                      <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
+                        <div className="font-bold text-[#111111]">2. Lookup</div>
+                        <p className="text-[11px] text-[#6B6B6B] font-sans mt-1">
                           Switch consults its CAM table for the <strong>DESTINATION MAC</strong> address in the same VLAN.
                         </p>
                       </div>
-                      <div className="p-3 bg-white rounded-xl border border-stone-200">
-                        <div className="font-bold text-stone-900">3. Forward</div>
-                        <p className="text-[11px] text-stone-500 font-sans mt-1">
+                      <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
+                        <div className="font-bold text-[#111111]">3. Forward</div>
+                        <p className="text-[11px] text-[#6B6B6B] font-sans mt-1">
                           If destination is known, the frame is switched directly out the specified port (selective unicast).
                         </p>
                       </div>
-                      <div className="p-3 bg-white rounded-xl border border-stone-200">
-                        <div className="font-bold text-stone-900">4. Flood</div>
-                        <p className="text-[11px] text-stone-500 font-sans mt-1">
+                      <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
+                        <div className="font-bold text-[#111111]">4. Flood</div>
+                        <p className="text-[11px] text-[#6B6B6B] font-sans mt-1">
                           If destination is unknown or broadcast (<code>FF:FF:FF:FF:FF:FF</code>), the switch floods the frame out all ports in the same VLAN except the ingress port.
                         </p>
                       </div>
@@ -848,72 +848,72 @@ return (
 
               {/* SECTION 14.3 */}
               {activeSection === "14.3" && (
-                <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm space-y-6">
-                  <div className="border-b border-[#e7e3da] pb-4">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest">
                       Section 14.3
                     </div>
-                    <h3 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                    <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                       VLANs &amp; IEEE 802.1Q Trunking Architecture
                     </h3>
                   </div>
 
-                  <p className="text-sm leading-relaxed text-stone-700">
+                  <p className="text-sm leading-relaxed text-[#555555]">
                     A Virtual Local Area Network (VLAN) creates a logical Layer 2 broadcast domain on shared switching hardware. Devices in different VLANs cannot communicate at Layer 2, even if connected to adjacent ports on the same physical switch.
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
-                      <div className="text-xs font-mono font-bold text-stone-900">Access Ports (Endpoint Edge)</div>
-                      <p className="text-xs text-stone-600 leading-relaxed">
+                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                      <div className="text-xs font-mono font-bold text-[#111111]">Access Ports (Endpoint Edge)</div>
+                      <p className="text-xs text-[#555555] leading-relaxed">
                         Configured for a single VLAN (e.g. <code>switchport access vlan 10</code>). Frames entering or leaving an access port to an ordinary PC or printer are <strong>completely untagged</strong> on the physical wire. The switch tags or associates the frame internally.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
+                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                       <div className="text-xs font-mono font-bold text-orange-700">Trunk Ports (Switch Uplinks)</div>
-                      <p className="text-xs text-stone-600 leading-relaxed">
+                      <p className="text-xs text-[#555555] leading-relaxed">
                         Carries traffic for multiple VLANs across a single physical cable using <strong>IEEE 802.1Q tagging</strong>. Connects switches to switches, switches to routers, or switches to hypervisor servers (ESXi, Proxmox).
                       </p>
                     </div>
                   </div>
 
                   {/* 802.1Q Tag Anatomy */}
-                  <div className="p-4 rounded-2xl bg-stone-900 text-white font-mono text-xs space-y-3">
-                    <div className="text-stone-400 text-[10px] uppercase font-bold tracking-wider">
+                  <div className="p-4 rounded-2xl bg-[#111111] text-white font-mono text-xs space-y-3">
+                    <div className="text-neutral-400 text-[10px] uppercase font-bold tracking-wider">
                       Figure 14.2: IEEE 802.1Q 4-Byte Tag Frame Format
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 text-center text-xs">
-                      <div className="p-2 bg-stone-800 rounded-lg">
+                      <div className="p-2 bg-[#262626] rounded-lg">
                         <div className="text-orange-400 font-bold">TPID (16 bits)</div>
-                        <div className="text-[10px] text-stone-400 mt-0.5">0x8100 (Tag Identifier)</div>
+                        <div className="text-[10px] text-neutral-400 mt-0.5">0x8100 (Tag Identifier)</div>
                       </div>
-                      <div className="p-2 bg-stone-800 rounded-lg">
+                      <div className="p-2 bg-[#262626] rounded-lg">
                         <div className="text-emerald-400 font-bold">PCP (3 bits)</div>
-                        <div className="text-[10px] text-stone-400 mt-0.5">802.1p CoS / QoS (0-7)</div>
+                        <div className="text-[10px] text-neutral-400 mt-0.5">802.1p CoS / QoS (0-7)</div>
                       </div>
-                      <div className="p-2 bg-stone-800 rounded-lg">
-                        <div className="text-blue-400 font-bold">DEI (1 bit)</div>
-                        <div className="text-[10px] text-stone-400 mt-0.5">Drop Eligible Indicator</div>
+                      <div className="p-2 bg-[#262626] rounded-lg">
+                        <div className="text-neutral-300 font-bold">DEI (1 bit)</div>
+                        <div className="text-[10px] text-neutral-400 mt-0.5">Drop Eligible Indicator</div>
                       </div>
-                      <div className="p-2 bg-stone-800 rounded-lg">
+                      <div className="p-2 bg-[#262626] rounded-lg">
                         <div className="text-amber-400 font-bold">VID (12 bits)</div>
-                        <div className="text-[10px] text-stone-400 mt-0.5">VLAN ID (1 to 4094)</div>
+                        <div className="text-[10px] text-neutral-400 mt-0.5">VLAN ID (1 to 4094)</div>
                       </div>
                     </div>
-                    <div className="text-[11px] text-stone-400">
+                    <div className="text-[11px] text-neutral-400">
                       Inserted immediately after the Source MAC address and before the original EtherType field.
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
-                    <div className="text-xs font-mono font-bold text-stone-900">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <div className="text-xs font-mono font-bold text-[#111111]">
                       The Native VLAN &amp; VLAN Hopping Prevention
                     </div>
-                    <p className="text-xs text-stone-600 leading-relaxed">
+                    <p className="text-xs text-[#555555] leading-relaxed">
                       By default on 802.1Q trunks, traffic belonging to the <strong>Native VLAN</strong> (typically VLAN 1 by default) is transmitted across the trunk <strong>untagged</strong>. If an attacker on an access port sends double-tagged frames (outer tag = Native VLAN, inner tag = Target VLAN), the first switch strips the outer tag without rewriting, and the second switch forwards the inner tagged frame directly into the victim VLAN!
                     </p>
-                    <p className="text-xs text-stone-700 font-mono bg-stone-100 p-2.5 rounded-lg">
+                    <p className="text-xs text-[#555555] font-mono bg-[#F4F4F5] p-2.5 rounded-lg">
                       Defensive Standard: Set the Native VLAN to an unused blackhole ID (e.g. <code>VLAN 999</code>) on both ends of the trunk, and prune it from data access.
                     </p>
                   </div>
@@ -922,29 +922,29 @@ return (
 
               {/* SECTION 14.4 */}
               {activeSection === "14.4" && (
-                <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm space-y-6">
-                  <div className="border-b border-[#e7e3da] pb-4">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest">
                       Section 14.4
                     </div>
-                    <h3 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                    <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                       Inter-VLAN Routing: Router-on-a-Stick vs. Layer 3 SVIs
                     </h3>
                   </div>
 
-                  <p className="text-sm leading-relaxed text-stone-700">
+                  <p className="text-sm leading-relaxed text-[#555555]">
                     Because VLANs partition Layer 2 networks into completely isolated broadcast domains, traffic cannot cross between VLANs without a Layer 3 routing engine. Inter-VLAN routing forwards IP packets between subnets while rewriting Layer 2 MAC headers.
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
-                      <div className="text-xs font-mono font-bold text-stone-900">
+                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                      <div className="text-xs font-mono font-bold text-[#111111]">
                         Option A: Router-on-a-Stick (ROAS)
                       </div>
-                      <p className="text-xs text-stone-600 leading-relaxed">
+                      <p className="text-xs text-[#555555] leading-relaxed">
                         An external router connects to an access switch via a single physical 802.1Q trunk. The physical router interface (<code>Gi0/0</code>) is divided into logical subinterfaces:
                       </p>
-                      <pre className="text-[11px] font-mono bg-stone-100 p-2 rounded-lg text-stone-800">
+                      <pre className="text-[11px] font-mono bg-[#F4F4F5] p-2 rounded-lg text-[#111111]">
 {`interface Gi0/0.10
  encapsulation dot1Q 10
  ip address 10.10.10.1 255.255.255.0
@@ -952,36 +952,36 @@ interface Gi0/0.20
  encapsulation dot1Q 20
  ip address 10.10.20.1 255.255.255.0`}
                       </pre>
-                      <p className="text-[11px] text-stone-500">
+                      <p className="text-[11px] text-[#6B6B6B]">
                         Inexpensive and useful in small branch offices, but the shared physical trunk link becomes a severe bandwidth bottleneck.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
+                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                       <div className="text-xs font-mono font-bold text-emerald-800">
                         Option B: Layer 3 Switch with SVIs (Enterprise Standard)
                       </div>
-                      <p className="text-xs text-stone-600 leading-relaxed">
+                      <p className="text-xs text-[#555555] leading-relaxed">
                         The switch hardware contains internal routing logic and Switched Virtual Interfaces (SVIs) serving as default gateways:
                       </p>
-                      <pre className="text-[11px] font-mono bg-stone-100 p-2 rounded-lg text-stone-800">
+                      <pre className="text-[11px] font-mono bg-[#F4F4F5] p-2 rounded-lg text-[#111111]">
 {`ip routing
 interface Vlan10
  ip address 10.10.10.1 255.255.255.0
 interface Vlan20
  ip address 10.10.20.1 255.255.255.0`}
                       </pre>
-                      <p className="text-[11px] text-stone-500">
+                      <p className="text-[11px] text-[#6B6B6B]">
                         Routes packets between VLANs inside high-performance ASIC silicon at wire speed (terabits/sec) with no single-cable bottleneck.
                       </p>
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-900 text-white font-mono text-xs space-y-2">
-                    <div className="text-stone-400 text-[10px] uppercase font-bold tracking-wider">
+                  <div className="p-4 rounded-2xl bg-[#111111] text-white font-mono text-xs space-y-2">
+                    <div className="text-neutral-400 text-[10px] uppercase font-bold tracking-wider">
                       Routing is NOT Authorization
                     </div>
-                    <p className="text-stone-300 text-[11px] leading-relaxed">
+                    <p className="text-neutral-300 text-[11px] leading-relaxed">
                       Once inter-VLAN routing is enabled on a Layer 3 switch or router, <strong>all subnets can communicate with all other subnets by default</strong>. Creating separate VLANs does not enforce a security boundary on its own! Network engineers must apply stateful firewall policies or stateless Access Control Lists (ACLs) to permit necessary business flows (e.g. Staff to Web Server HTTPS) and block prohibited lateral movement (e.g. Guest to Staff, Staff to Management SSH).
                     </p>
                   </div>
@@ -990,29 +990,29 @@ interface Vlan20
 
               {/* SECTION 14.5 */}
               {activeSection === "14.5" && (
-                <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm space-y-6">
-                  <div className="border-b border-[#e7e3da] pb-4">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest">
                       Section 14.5
                     </div>
-                    <h3 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                    <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                       Spanning Tree Protocol (STP &amp; RSTP) Loop Elimination
                     </h3>
                   </div>
 
-                  <p className="text-sm leading-relaxed text-stone-700">
+                  <p className="text-sm leading-relaxed text-[#555555]">
                     Physical redundancy is mandatory in enterprise networks so that severed cables or hardware failures do not disconnect users. However, redundant physical Layer 2 links create closed loops. Because Ethernet frames have no TTL, a broadcast frame duplicates and recirculates endlessly in a <strong>broadcast storm</strong>, crashing switches within seconds. Spanning Tree Protocol dynamically computes a loop-free logical tree by placing redundant ports into a blocking state.
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
-                      <div className="text-xs font-mono font-bold text-stone-900">
+                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                      <div className="text-xs font-mono font-bold text-[#111111]">
                         Classic STP (IEEE 802.1D)
                       </div>
-                      <p className="text-xs text-stone-600 leading-relaxed">
+                      <p className="text-xs text-[#555555] leading-relaxed">
                         Exchanges Bridge Protocol Data Units (BPDUs) every 2 seconds. Computes tree using timer-based state transitions:
                       </p>
-                      <div className="text-[11px] font-mono text-stone-700 bg-stone-100 p-2 rounded-lg">
+                      <div className="text-[11px] font-mono text-[#555555] bg-[#F4F4F5] p-2 rounded-lg">
                         Blocking (20s MaxAge) &rarr; Listening (15s Forward Delay) &rarr; Learning (15s Forward Delay) &rarr; Forwarding.
                       </div>
                       <p className="text-[11px] text-rose-700 font-bold">
@@ -1020,14 +1020,14 @@ interface Vlan20
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
+                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                       <div className="text-xs font-mono font-bold text-emerald-800">
                         Rapid STP (RSTP / IEEE 802.1w)
                       </div>
-                      <p className="text-xs text-stone-600 leading-relaxed">
+                      <p className="text-xs text-[#555555] leading-relaxed">
                         Collapses states into <strong>Discarding, Learning, Forwarding</strong>. Replaces slow timers with an active handshake:
                       </p>
-                      <div className="text-[11px] font-mono text-stone-700 bg-stone-100 p-2 rounded-lg">
+                      <div className="text-[11px] font-mono text-[#555555] bg-[#F4F4F5] p-2 rounded-lg">
                         Explicit Proposal/Agreement negotiation between switches on point-to-point links.
                       </div>
                       <p className="text-[11px] text-emerald-700 font-bold">
@@ -1037,26 +1037,26 @@ interface Vlan20
                   </div>
 
                   {/* STP Port Roles */}
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
-                    <div className="text-xs font-mono font-bold text-stone-900">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                    <div className="text-xs font-mono font-bold text-[#111111]">
                       RSTP Port Roles &amp; Operational Defense Toolkit
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                      <div className="p-3 bg-white rounded-xl border border-stone-200">
-                        <strong className="text-stone-900 font-mono">PortFast (Edge Ports):</strong>
-                        <p className="text-stone-600 mt-1 leading-relaxed">
+                      <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
+                        <strong className="text-[#111111] font-mono">PortFast (Edge Ports):</strong>
+                        <p className="text-[#555555] mt-1 leading-relaxed">
                           Configured on host-facing ports. Bypasses listening/learning, transitioning directly to Forwarding so DHCP requests don&rsquo;t time out.
                         </p>
                       </div>
-                      <div className="p-3 bg-white rounded-xl border border-stone-200">
-                        <strong className="text-stone-900 font-mono">BPDU Guard:</strong>
-                        <p className="text-stone-600 mt-1 leading-relaxed">
+                      <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
+                        <strong className="text-[#111111] font-mono">BPDU Guard:</strong>
+                        <p className="text-[#555555] mt-1 leading-relaxed">
                           Immediately disables (err-disables) any PortFast port that receives an STP BPDU, stopping rogue switches or loops at the edge.
                         </p>
                       </div>
-                      <div className="p-3 bg-white rounded-xl border border-stone-200">
-                        <strong className="text-stone-900 font-mono">Root Guard:</strong>
-                        <p className="text-stone-600 mt-1 leading-relaxed">
+                      <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
+                        <strong className="text-[#111111] font-mono">Root Guard:</strong>
+                        <p className="text-[#555555] mt-1 leading-relaxed">
                           Placed on distribution downlinks to access switches. Prevents an unauthorized downstream switch from becoming the Root Bridge.
                         </p>
                       </div>
@@ -1067,35 +1067,35 @@ interface Vlan20
 
               {/* SECTION 14.6 */}
               {activeSection === "14.6" && (
-                <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm space-y-6">
-                  <div className="border-b border-[#e7e3da] pb-4">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest">
                       Section 14.6
                     </div>
-                    <h3 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                    <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                       Link Aggregation (LACP) &amp; EtherChannel Architecture
                     </h3>
                   </div>
 
-                  <p className="text-sm leading-relaxed text-stone-700">
+                  <p className="text-sm leading-relaxed text-[#555555]">
                     If two switches are connected with multiple physical cables without link aggregation, Spanning Tree will block all but one link to prevent a loop. <strong>Link Aggregation (IEEE 802.1AX / 802.3ad)</strong> bundles up to 8 physical links into a single logical <em>Port-Channel</em>. Spanning Tree sees only one logical link, allowing all member links to forward traffic simultaneously!
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
-                      <div className="text-xs font-mono font-bold text-stone-900">
+                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                      <div className="text-xs font-mono font-bold text-[#111111]">
                         LACP (Link Aggregation Control Protocol)
                       </div>
-                      <p className="text-xs text-stone-600 leading-relaxed">
+                      <p className="text-xs text-[#555555] leading-relaxed">
                         Standardized negotiation protocol. Switches exchange LACP packets to verify compatible speeds, duplex modes, and VLAN configurations before bundling. Modes: <code>active</code> (initiates LACP) and <code>passive</code> (responds only). Avoid static unconditional bundling (<code>mode on</code>) as it can cause blackholing if a cable fails unidirectionally.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
-                      <div className="text-xs font-mono font-bold text-stone-900">
+                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                      <div className="text-xs font-mono font-bold text-[#111111]">
                         Flow Hashing &amp; Packet Ordering
                       </div>
-                      <p className="text-xs text-stone-600 leading-relaxed">
+                      <p className="text-xs text-[#555555] leading-relaxed">
                         A 4 &times; 1 Gbps bundle provides 4 Gbps of aggregated capacity across multiple flows, but <strong>a single TCP stream cannot exceed 1 Gbps</strong>. The switch calculates a deterministic hash of packet headers (Layer 2 MAC, Layer 3 IP, or Layer 4 Port) to pin all frames of a given flow to one physical link, completely avoiding packet reordering.
                       </p>
                     </div>
@@ -1105,49 +1105,49 @@ interface Vlan20
 
               {/* SECTION 14.7 */}
               {activeSection === "14.7" && (
-                <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm space-y-6">
-                  <div className="border-b border-[#e7e3da] pb-4">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest">
                       Section 14.7
                     </div>
-                    <h3 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                    <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                       Switch Port Security, 802.1X &amp; Layer 2 Hardening
                     </h3>
                   </div>
 
-                  <p className="text-sm leading-relaxed text-stone-700">
+                  <p className="text-sm leading-relaxed text-[#555555]">
                     Switch access ports connect untrusted physical devices directly into the local broadcast domain. Without Layer 2 defense, rogue devices can launch man-in-the-middle attacks, poison ARP tables, and starve DHCP pools.
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-                    <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
-                      <strong className="text-stone-900 font-mono">1. DHCP Snooping:</strong>
-                      <p className="text-stone-600 mt-1 leading-relaxed">
+                    <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+                      <strong className="text-[#111111] font-mono">1. DHCP Snooping:</strong>
+                      <p className="text-[#555555] mt-1 leading-relaxed">
                         Differentiates trusted (uplink) and untrusted (client) ports. Drops rogue DHCP Offer packets from rogue routers. Builds a dynamic binding database: <code>[MAC, IP, VLAN, Port, Lease]</code>.
                       </p>
                     </div>
-                    <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
-                      <strong className="text-stone-900 font-mono">2. Dynamic ARP Inspection (DAI):</strong>
-                      <p className="text-stone-600 mt-1 leading-relaxed">
+                    <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+                      <strong className="text-[#111111] font-mono">2. Dynamic ARP Inspection (DAI):</strong>
+                      <p className="text-[#555555] mt-1 leading-relaxed">
                         Intercepts all ARP requests and replies on untrusted ports. Verifies sender MAC and IP against the DHCP Snooping database. Drops gratuitous ARP spoofing packets.
                       </p>
                     </div>
-                    <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
-                      <strong className="text-stone-900 font-mono">3. IP Source Guard (IPSG):</strong>
-                      <p className="text-stone-600 mt-1 leading-relaxed">
+                    <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+                      <strong className="text-[#111111] font-mono">3. IP Source Guard (IPSG):</strong>
+                      <p className="text-[#555555] mt-1 leading-relaxed">
                         Applies hardware port ACLs that block traffic from clients using spoofed IP addresses that do not match the DHCP Snooping binding table.
                       </p>
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
-                    <div className="text-xs font-mono font-bold text-stone-900">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <div className="text-xs font-mono font-bold text-[#111111]">
                       Port Security vs. 802.1X Network Access Control (NAC)
                     </div>
-                    <p className="text-xs text-stone-600 leading-relaxed">
+                    <p className="text-xs text-[#555555] leading-relaxed">
                       <strong>Port Security:</strong> Restricts the number of MAC addresses learned on an edge port (e.g. <code>switchport port-security maximum 1</code>). If an unauthorized device is plugged in, violation modes like <code>shutdown</code> (err-disables port) or <code>restrict</code> trigger. However, MAC addresses can be easily spoofed.
                     </p>
-                    <p className="text-xs text-stone-600 leading-relaxed">
+                    <p className="text-xs text-[#555555] leading-relaxed">
                       <strong>802.1X NAC:</strong> The gold standard. Requires cryptographic identity authentication (EAP-TLS certificates or user credentials) evaluated by a central RADIUS server before the switch port opens.
                     </p>
                   </div>
@@ -1156,31 +1156,31 @@ interface Vlan20
 
               {/* SECTION 14.8 */}
               {activeSection === "14.8" && (
-                <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm space-y-6">
-                  <div className="border-b border-[#e7e3da] pb-4">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest">
                       Section 14.8
                     </div>
-                    <h3 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                    <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                       Departmental Segmentation &amp; Zero-Trust Policy Matrix
                     </h3>
                   </div>
 
-                  <p className="text-sm leading-relaxed text-stone-700">
+                  <p className="text-sm leading-relaxed text-[#555555]">
                     Enterprise LAN design segregates functional groups into dedicated VLANs and IP subnets. A typical campus deployment enforces an explicit, default-deny inter-VLAN access matrix:
                   </p>
 
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs border-collapse">
                       <thead>
-                        <tr className="border-b border-stone-300 bg-stone-100/60 font-mono text-stone-700">
+                        <tr className="border-b border-[#D4D4D8] bg-[#F4F4F5]/60 font-mono text-[#555555]">
                           <th className="p-3">Source Zone</th>
                           <th className="p-3">Destination</th>
                           <th className="p-3">Permitted Ports</th>
                           <th className="p-3">Enforcement Mechanism</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-200 text-stone-700 font-mono">
+                      <tbody className="divide-y divide-[#E5E5E5] text-[#555555] font-mono">
                         <tr>
                           <td className="p-3 font-bold">Staff (VLAN 10)</td>
                           <td className="p-3">Servers (VLAN 40)</td>
@@ -1213,36 +1213,36 @@ interface Vlan20
 
               {/* SECTION 14.9 */}
               {activeSection === "14.9" && (
-                <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm space-y-6">
-                  <div className="border-b border-[#e7e3da] pb-4">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest">
                       Section 14.9
                     </div>
-                    <h3 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                    <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                       Failure Domain Analysis &amp; High Availability (FHRP)
                     </h3>
                   </div>
 
-                  <p className="text-sm leading-relaxed text-stone-700">
+                  <p className="text-sm leading-relaxed text-[#555555]">
                     If an enterprise network relies on a single Layer 3 switch for all SVI gateways, that switch represents a catastrophic single point of failure (SPOF). Redundant distribution switches deploy <strong>First Hop Redundancy Protocols (FHRP)</strong>:
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-                    <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
-                      <strong className="text-stone-900 font-mono">HSRP (Cisco Standard):</strong>
-                      <p className="text-stone-600 mt-1 leading-relaxed">
+                    <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+                      <strong className="text-[#111111] font-mono">HSRP (Cisco Standard):</strong>
+                      <p className="text-[#555555] mt-1 leading-relaxed">
                         Hot Standby Router Protocol. Active and Standby routers share a virtual IP (e.g. <code>10.10.10.1</code>) and virtual MAC (<code>00:00:0C:07:AC:xx</code>).
                       </p>
                     </div>
-                    <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
-                      <strong className="text-stone-900 font-mono">VRRP (IETF RFC 5798):</strong>
-                      <p className="text-stone-600 mt-1 leading-relaxed">
+                    <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+                      <strong className="text-[#111111] font-mono">VRRP (IETF RFC 5798):</strong>
+                      <p className="text-[#555555] mt-1 leading-relaxed">
                         Virtual Router Redundancy Protocol. Open vendor-neutral standard. Master and Backup routers share virtual MAC (<code>00:00:5E:00:01:xx</code>).
                       </p>
                     </div>
-                    <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
-                      <strong className="text-stone-900 font-mono">GLBP (Load Balancing):</strong>
-                      <p className="text-stone-600 mt-1 leading-relaxed">
+                    <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+                      <strong className="text-[#111111] font-mono">GLBP (Load Balancing):</strong>
+                      <p className="text-[#555555] mt-1 leading-relaxed">
                         Gateway Load Balancing Protocol. Allows multiple physical gateways to actively route traffic simultaneously by responding to client ARP requests with different virtual MACs.
                       </p>
                     </div>
@@ -1252,25 +1252,25 @@ interface Vlan20
 
               {/* SECTION 14.10 */}
               {activeSection === "14.10" && (
-                <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm space-y-6">
-                  <div className="border-b border-[#e7e3da] pb-4">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest">
                       Section 14.10
                     </div>
-                    <h3 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                    <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                       Hands-On Lab Walkthrough &amp; Configuration Reference
                     </h3>
                   </div>
 
-                  <p className="text-sm leading-relaxed text-stone-700">
+                  <p className="text-sm leading-relaxed text-[#555555]">
                     Step-by-step configuration workflow for building an enterprise multi-switch topology in Cisco Packet Tracer, GNS3, or EVE-NG:
                   </p>
 
-                  <div className="p-4 rounded-2xl bg-stone-900 text-white font-mono text-xs space-y-2">
-                    <div className="text-stone-400 text-[10px] uppercase font-bold tracking-wider">
+                  <div className="p-4 rounded-2xl bg-[#111111] text-white font-mono text-xs space-y-2">
+                    <div className="text-neutral-400 text-[10px] uppercase font-bold tracking-wider">
                       Cisco IOS Configuration Master Reference
                     </div>
-                    <pre className="text-stone-300 text-[11px] leading-relaxed overflow-x-auto whitespace-pre-wrap">
+                    <pre className="text-neutral-300 text-[11px] leading-relaxed overflow-x-auto whitespace-pre-wrap">
 {`# 1. Create VLANs on Core & Access Switches
 vlan 10
  name STAFF
@@ -1310,22 +1310,22 @@ interface Vlan40
 
               {/* SECTION 14.11 */}
               {activeSection === "14.11" && (
-                <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm space-y-6">
-                  <div className="border-b border-[#e7e3da] pb-4">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest">
                       Section 14.11
                     </div>
-                    <h3 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                    <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                       Diagnostic CLI Commands &amp; Wireshark Filter Matrix
                     </h3>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-2xl bg-stone-900 text-white font-mono text-xs space-y-2">
-                      <div className="text-stone-400 text-[10px] uppercase font-bold">
+                    <div className="p-4 rounded-2xl bg-[#111111] text-white font-mono text-xs space-y-2">
+                      <div className="text-neutral-400 text-[10px] uppercase font-bold">
                         Switch Diagnostic Verification Commands
                       </div>
-                      <pre className="text-stone-300 text-[11px] leading-relaxed overflow-x-auto">
+                      <pre className="text-neutral-300 text-[11px] leading-relaxed overflow-x-auto">
 {`# Inspect operational VLANs
 show vlan brief
 
@@ -1343,8 +1343,8 @@ show etherchannel summary`}
                       </pre>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-stone-900 text-white font-mono text-xs space-y-2">
-                      <div className="text-stone-400 text-[10px] uppercase font-bold">
+                    <div className="p-4 rounded-2xl bg-[#111111] text-white font-mono text-xs space-y-2">
+                      <div className="text-neutral-400 text-[10px] uppercase font-bold">
                         Wireshark Display Filter Matrix
                       </div>
                       <pre className="text-amber-400 text-[11px] leading-relaxed overflow-x-auto">
@@ -1370,26 +1370,26 @@ bootp.option.type == 53 and bootp.option.value == 02`}
 
               {/* SECTION 14.12 */}
               {activeSection === "14.12" && (
-                <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm space-y-6">
-                  <div className="border-b border-[#e7e3da] pb-4">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest">
                       Section 14.12
                     </div>
-                    <h3 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                    <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                       Enterprise LAN Security Audit Methodology
                     </h3>
                   </div>
 
-                  <p className="text-sm leading-relaxed text-stone-700">
+                  <p className="text-sm leading-relaxed text-[#555555]">
                     A comprehensive enterprise LAN security assessment evaluates whether physical switch ports, VLAN tags, spanning tree parameters, and inter-VLAN gateways are hardened against unauthorized access, loop storms, and lateral privilege escalation.
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
-                      <div className="text-xs font-mono font-bold text-stone-900">
+                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                      <div className="text-xs font-mono font-bold text-[#111111]">
                         Critical Layer 2 Audit Checks
                       </div>
-                      <ul className="text-xs text-stone-600 space-y-1.5 list-disc pl-4 leading-relaxed">
+                      <ul className="text-xs text-[#555555] space-y-1.5 list-disc pl-4 leading-relaxed">
                         <li>Verify that DTP is disabled (<code>switchport nonegotiate</code>) on all access ports.</li>
                         <li>Ensure Native VLAN is pruned from data traffic and changed from default VLAN 1.</li>
                         <li>Verify BPDU Guard is active on all PortFast access ports.</li>
@@ -1397,11 +1397,11 @@ bootp.option.type == 53 and bootp.option.value == 02`}
                       </ul>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
-                      <div className="text-xs font-mono font-bold text-stone-900">
+                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                      <div className="text-xs font-mono font-bold text-[#111111]">
                         High Availability Verification
                       </div>
-                      <ul className="text-xs text-stone-600 space-y-1.5 list-disc pl-4 leading-relaxed">
+                      <ul className="text-xs text-[#555555] space-y-1.5 list-disc pl-4 leading-relaxed">
                         <li>Test primary Root Bridge failure and measure RSTP failover latency.</li>
                         <li>Verify Port-Channel member failover under active TCP file transfer.</li>
                         <li>Confirm management VTY access is restricted via SSH and access-class ACLs.</li>
@@ -1420,14 +1420,14 @@ bootp.option.type == 53 and bootp.option.value == 02`}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "mac-cam-sim" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#e7e3da]">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                     <Database size={14} />
                     <span>Layer 2 Forwarding Engine</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mt-1">
+                  <h3 className="text-xl font-bold text-[#111111] mt-1">
                     MAC Address Learning &amp; CAM Table Simulation
                   </h3>
                 </div>
@@ -1449,47 +1449,47 @@ bootp.option.type == 53 and bootp.option.value == 02`}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-6">
                 <button
                   onClick={() => simulateFrameTransmission("PC-A", "PC-B")}
-                  className="p-3 bg-stone-50 hover:bg-stone-100 rounded-xl border border-stone-200 text-left text-xs font-mono transition cursor-pointer"
+                  className="p-3 bg-[#FAFAFA] hover:bg-[#F4F4F5] rounded-xl border border-[#E5E5E5] text-left text-xs font-mono transition cursor-pointer"
                 >
-                  <div className="font-bold text-stone-900">PC-A &rarr; PC-B</div>
-                  <div className="text-[10px] text-stone-500 mt-0.5">Known Unicast (VLAN 10)</div>
+                  <div className="font-bold text-[#111111]">PC-A &rarr; PC-B</div>
+                  <div className="text-[10px] text-[#6B6B6B] mt-0.5">Known Unicast (VLAN 10)</div>
                 </button>
                 <button
                   onClick={() => simulateFrameTransmission("PC-A", "UNKNOWN")}
-                  className="p-3 bg-stone-50 hover:bg-stone-100 rounded-xl border border-stone-200 text-left text-xs font-mono transition cursor-pointer"
+                  className="p-3 bg-[#FAFAFA] hover:bg-[#F4F4F5] rounded-xl border border-[#E5E5E5] text-left text-xs font-mono transition cursor-pointer"
                 >
-                  <div className="font-bold text-stone-900">PC-A &rarr; Unknown MAC</div>
-                  <div className="text-[10px] text-stone-500 mt-0.5">Triggers Unicast Flood</div>
+                  <div className="font-bold text-[#111111]">PC-A &rarr; Unknown MAC</div>
+                  <div className="text-[10px] text-[#6B6B6B] mt-0.5">Triggers Unicast Flood</div>
                 </button>
                 <button
                   onClick={() => simulateFrameTransmission("PC-A", "BROADCAST")}
-                  className="p-3 bg-stone-50 hover:bg-stone-100 rounded-xl border border-stone-200 text-left text-xs font-mono transition cursor-pointer"
+                  className="p-3 bg-[#FAFAFA] hover:bg-[#F4F4F5] rounded-xl border border-[#E5E5E5] text-left text-xs font-mono transition cursor-pointer"
                 >
-                  <div className="font-bold text-stone-900">PC-A &rarr; Broadcast</div>
-                  <div className="text-[10px] text-stone-500 mt-0.5">Floods VLAN 10 Only</div>
+                  <div className="font-bold text-[#111111]">PC-A &rarr; Broadcast</div>
+                  <div className="text-[10px] text-[#6B6B6B] mt-0.5">Floods VLAN 10 Only</div>
                 </button>
                 <button
                   onClick={() => simulateFrameTransmission("PC-A", "SRV-1")}
-                  className="p-3 bg-stone-50 hover:bg-stone-100 rounded-xl border border-stone-200 text-left text-xs font-mono transition cursor-pointer"
+                  className="p-3 bg-[#FAFAFA] hover:bg-[#F4F4F5] rounded-xl border border-[#E5E5E5] text-left text-xs font-mono transition cursor-pointer"
                 >
-                  <div className="font-bold text-stone-900">PC-A &rarr; SRV-1</div>
-                  <div className="text-[10px] text-stone-500 mt-0.5">VLAN 10 &rarr; VLAN 20 (Drop)</div>
+                  <div className="font-bold text-[#111111]">PC-A &rarr; SRV-1</div>
+                  <div className="text-[10px] text-[#6B6B6B] mt-0.5">VLAN 10 &rarr; VLAN 20 (Drop)</div>
                 </button>
               </div>
 
               {/* Event Log Banner */}
-              <div className="p-4 rounded-2xl bg-stone-900 text-white font-mono text-xs mb-6 space-y-1">
-                <div className="text-stone-400 text-[10px] uppercase font-bold tracking-wider">
+              <div className="p-4 rounded-2xl bg-[#111111] text-white font-mono text-xs mb-6 space-y-1">
+                <div className="text-neutral-400 text-[10px] uppercase font-bold tracking-wider">
                   ASIC Forwarding Decision Log
                 </div>
-                <div className="text-stone-200 leading-relaxed">{lastActionLog}</div>
+                <div className="text-neutral-200 leading-relaxed">{lastActionLog}</div>
               </div>
 
               {/* Live CAM Table Display */}
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse font-mono">
                   <thead>
-                    <tr className="border-b border-stone-300 bg-stone-100/60 text-stone-700">
+                    <tr className="border-b border-[#D4D4D8] bg-[#F4F4F5]/60 text-[#555555]">
                       <th className="p-3">VLAN ID</th>
                       <th className="p-3">MAC Address</th>
                       <th className="p-3">Ingress Port</th>
@@ -1498,7 +1498,7 @@ bootp.option.type == 53 and bootp.option.value == 02`}
                       <th className="p-3">Connected Device</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-200 text-stone-800">
+                  <tbody className="divide-y divide-[#E5E5E5] text-[#111111]">
                     {camTable.map((row, idx) => (
                       <tr key={idx} className={row.type.includes("Spoofed") ? "bg-rose-50/70" : ""}>
                         <td className="p-3 font-bold">VLAN {row.vlan}</td>
@@ -1506,7 +1506,7 @@ bootp.option.type == 53 and bootp.option.value == 02`}
                         <td className="p-3 text-orange-600 font-bold">{row.port}</td>
                         <td className="p-3">{row.type}</td>
                         <td className="p-3">{row.age}s</td>
-                        <td className="p-3 font-sans text-stone-600">{row.host}</td>
+                        <td className="p-3 font-sans text-[#555555]">{row.host}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -1521,18 +1521,18 @@ bootp.option.type == 53 and bootp.option.value == 02`}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "dot1q-sim" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#e7e3da]">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                     <Cable size={14} />
                     <span>802.1Q Frame Header Inspector</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mt-1">
+                  <h3 className="text-xl font-bold text-[#111111] mt-1">
                     VLAN Tagging, Trunk Pruning &amp; Native Mismatch Sandbox
                   </h3>
                 </div>
-                <div className="text-xs font-mono font-bold text-stone-600 bg-stone-100 px-3 py-1.5 rounded-xl border border-stone-200">
+                <div className="text-xs font-mono font-bold text-[#555555] bg-[#F4F4F5] px-3 py-1.5 rounded-xl border border-[#E5E5E5]">
                   Standard: IEEE 802.1Q
                 </div>
               </div>
@@ -1540,13 +1540,13 @@ bootp.option.type == 53 and bootp.option.value == 02`}
               {/* Controls */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
                 <div>
-                  <label className="text-xs font-mono font-bold text-stone-700 block mb-1">
+                  <label className="text-xs font-mono font-bold text-[#555555] block mb-1">
                     Select Frame Origin VLAN:
                   </label>
                   <select
                     value={dot1qVlan}
                     onChange={(e) => setDot1qVlan(Number(e.target.value))}
-                    className="w-full text-xs font-mono p-2.5 rounded-xl border border-stone-300 bg-white cursor-pointer"
+                    className="w-full text-xs font-mono p-2.5 rounded-xl border border-[#D4D4D8] bg-white cursor-pointer"
                   >
                     <option value={10}>VLAN 10 (Staff Workstations)</option>
                     <option value={20}>VLAN 20 (Engineering)</option>
@@ -1556,13 +1556,13 @@ bootp.option.type == 53 and bootp.option.value == 02`}
                 </div>
 
                 <div>
-                  <label className="text-xs font-mono font-bold text-stone-700 block mb-1">
+                  <label className="text-xs font-mono font-bold text-[#555555] block mb-1">
                     Trunk Native VLAN on SW-1:
                   </label>
                   <select
                     value={trunkNativeVlanSw1}
                     onChange={(e) => setTrunkNativeVlanSw1(Number(e.target.value))}
-                    className="w-full text-xs font-mono p-2.5 rounded-xl border border-stone-300 bg-white"
+                    className="w-full text-xs font-mono p-2.5 rounded-xl border border-[#D4D4D8] bg-white"
                   >
                     <option value={1}>VLAN 1 (Default Native)</option>
                     <option value={999}>VLAN 999 (Hardened Unused Native)</option>
@@ -1570,14 +1570,14 @@ bootp.option.type == 53 and bootp.option.value == 02`}
                 </div>
 
                 <div>
-                  <label className="text-xs font-mono font-bold text-stone-700 block mb-1">
+                  <label className="text-xs font-mono font-bold text-[#555555] block mb-1">
                     Trunk Native VLAN on SW-2:
                   </label>
                   <select
                     value={trunkNativeVlanSw2}
                     onChange={(e) => setTrunkNativeVlanSw2(Number(e.target.value))}
                     className={`w-full text-xs font-mono p-2.5 rounded-xl border bg-white ${
-                      trunkNativeVlanSw1 !== trunkNativeVlanSw2 ? "border-rose-400 bg-rose-50/50" : "border-stone-300"
+                      trunkNativeVlanSw1 !== trunkNativeVlanSw2 ? "border-rose-400 bg-rose-50/50" : "border-[#D4D4D8]"
                     }`}
                   >
                     <option value={1}>VLAN 1 (Matches SW-1)</option>
@@ -1588,9 +1588,9 @@ bootp.option.type == 53 and bootp.option.value == 02`}
               </div>
 
               {/* Wire Frame Display */}
-              <div className="p-6 rounded-2xl bg-stone-900 text-white font-mono space-y-4 mb-6">
-                <div className="flex items-center justify-between pb-3 border-b border-stone-800 text-xs">
-                  <span className="text-stone-400 uppercase font-bold">Physical Trunk Wire Representation</span>
+              <div className="p-6 rounded-2xl bg-[#111111] text-white font-mono space-y-4 mb-6">
+                <div className="flex items-center justify-between pb-3 border-b border-[#111111] text-xs">
+                  <span className="text-neutral-400 uppercase font-bold">Physical Trunk Wire Representation</span>
                   <span
                     className={`px-3 py-1 rounded-full font-bold text-xs ${
                       trunkInspection.isNativeMismatch
@@ -1602,34 +1602,34 @@ bootp.option.type == 53 and bootp.option.value == 02`}
                   </span>
                 </div>
 
-                <div className="p-3 bg-stone-950 rounded-xl border border-stone-800 text-xs text-amber-400">
+                <div className="p-3 bg-[#111111] rounded-xl border border-[#111111] text-xs text-amber-400">
                   {trunkInspection.wireRepresentation}
                 </div>
 
-                <div className="text-xs text-stone-300 leading-relaxed font-sans">
+                <div className="text-xs text-neutral-300 leading-relaxed font-sans">
                   <strong>Egress Behavioral Analysis:</strong> {trunkInspection.egressOutcome}
                 </div>
               </div>
 
               {/* Step-by-Step Flow */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                  <div className="font-bold text-stone-900 font-mono mb-1">1. Access Port Ingress</div>
-                  <p className="text-stone-600 text-[11px] leading-relaxed">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="font-bold text-[#111111] font-mono mb-1">1. Access Port Ingress</div>
+                  <p className="text-[#555555] text-[11px] leading-relaxed">
                     Host generates standard untagged Ethernet frame. Switch SW-1 receives frame on Gi1/0/1 and associates it with Access VLAN {dot1qVlan}.
                   </p>
                 </div>
-                <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                  <div className="font-bold text-stone-900 font-mono mb-1">2. 802.1Q Trunk Egress</div>
-                  <p className="text-stone-600 text-[11px] leading-relaxed">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="font-bold text-[#111111] font-mono mb-1">2. 802.1Q Trunk Egress</div>
+                  <p className="text-[#555555] text-[11px] leading-relaxed">
                     {trunkInspection.isNativeOnSw1
                       ? `Matches Native VLAN (${trunkNativeVlanSw1}): Transmitted across trunk UNTAGGED.`
                       : `Tags frame with 4-byte header: TPID 0x8100, VID ${dot1qVlan}, PCP 5.`}
                   </p>
                 </div>
-                <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                  <div className="font-bold text-stone-900 font-mono mb-1">3. Access Port Delivery</div>
-                  <p className="text-stone-600 text-[11px] leading-relaxed">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="font-bold text-[#111111] font-mono mb-1">3. Access Port Delivery</div>
+                  <p className="text-[#555555] text-[11px] leading-relaxed">
                     Switch SW-2 reads tag, strips 802.1Q header, and forwards original untagged payload to recipient workstation.
                   </p>
                 </div>
@@ -1643,14 +1643,14 @@ bootp.option.type == 53 and bootp.option.value == 02`}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "stp-sim" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#e7e3da]">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                     <GitFork size={14} />
                     <span>Loop-Free Topology Engine</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mt-1">
+                  <h3 className="text-xl font-bold text-[#111111] mt-1">
                     Spanning Tree (802.1w RSTP) Root Election &amp; Failover Sandbox
                   </h3>
                 </div>
@@ -1665,7 +1665,7 @@ bootp.option.type == 53 and bootp.option.value == 02`}
                   </button>
                   <button
                     onClick={() => setLinkABAlive(!linkABAlive)}
-                    className="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 border border-stone-300 text-stone-700 text-xs font-bold font-mono cursor-pointer transition"
+                    className="px-3 py-1.5 rounded-xl bg-[#F4F4F5] hover:bg-[#E5E5E5] border border-[#D4D4D8] text-[#555555] text-xs font-bold font-mono cursor-pointer transition"
                   >
                     {linkABAlive ? "Sever Link SW-A <-> SW-B" : "Restore Link SW-A <-> SW-B"}
                   </button>
@@ -1674,14 +1674,14 @@ bootp.option.type == 53 and bootp.option.value == 02`}
 
               {/* Priority Sliders */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-                <div className="p-3 bg-stone-50 rounded-2xl border border-stone-200">
-                  <label className="text-xs font-mono font-bold text-stone-700 block mb-1">
+                <div className="p-3 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                  <label className="text-xs font-mono font-bold text-[#555555] block mb-1">
                     SW-A Bridge Priority: {swAPriority}
                   </label>
                   <select
                     value={swAPriority}
                     onChange={(e) => setSwAPriority(Number(e.target.value))}
-                    className="w-full text-xs font-mono p-2 rounded-xl border border-stone-300 bg-white"
+                    className="w-full text-xs font-mono p-2 rounded-xl border border-[#D4D4D8] bg-white"
                   >
                     <option value={4096}>4096 (Primary Root Target)</option>
                     <option value={8192}>8192 (Secondary Root)</option>
@@ -1689,14 +1689,14 @@ bootp.option.type == 53 and bootp.option.value == 02`}
                   </select>
                 </div>
 
-                <div className="p-3 bg-stone-50 rounded-2xl border border-stone-200">
-                  <label className="text-xs font-mono font-bold text-stone-700 block mb-1">
+                <div className="p-3 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                  <label className="text-xs font-mono font-bold text-[#555555] block mb-1">
                     SW-B Bridge Priority: {swBPriority}
                   </label>
                   <select
                     value={swBPriority}
                     onChange={(e) => setSwBPriority(Number(e.target.value))}
-                    className="w-full text-xs font-mono p-2 rounded-xl border border-stone-300 bg-white"
+                    className="w-full text-xs font-mono p-2 rounded-xl border border-[#D4D4D8] bg-white"
                   >
                     <option value={4096}>4096 (Primary Root)</option>
                     <option value={8192}>8192 (Secondary Root Target)</option>
@@ -1704,14 +1704,14 @@ bootp.option.type == 53 and bootp.option.value == 02`}
                   </select>
                 </div>
 
-                <div className="p-3 bg-stone-50 rounded-2xl border border-stone-200">
-                  <label className="text-xs font-mono font-bold text-stone-700 block mb-1">
+                <div className="p-3 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                  <label className="text-xs font-mono font-bold text-[#555555] block mb-1">
                     SW-C Bridge Priority: {swCPriority}
                   </label>
                   <select
                     value={swCPriority}
                     onChange={(e) => setSwCPriority(Number(e.target.value))}
-                    className="w-full text-xs font-mono p-2 rounded-xl border border-stone-300 bg-white"
+                    className="w-full text-xs font-mono p-2 rounded-xl border border-[#D4D4D8] bg-white"
                   >
                     <option value={8192}>8192 (Secondary Root)</option>
                     <option value={32768}>32768 (Default Access Switch)</option>
@@ -1736,13 +1736,13 @@ bootp.option.type == 53 and bootp.option.value == 02`}
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse font-mono">
                   <thead>
-                    <tr className="border-b border-stone-300 bg-stone-100/60 text-stone-700">
+                    <tr className="border-b border-[#D4D4D8] bg-[#F4F4F5]/60 text-[#555555]">
                       <th className="p-3">Switch Node</th>
                       <th className="p-3">Interface / Link</th>
                       <th className="p-3">RSTP Port Role &amp; State</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-200 text-stone-800">
+                  <tbody className="divide-y divide-[#E5E5E5] text-[#111111]">
                     <tr>
                       <td className="p-3 font-bold">SW-A</td>
                       <td className="p-3">Gi1/0/1 &harr; SW-B</td>
@@ -1785,22 +1785,22 @@ bootp.option.type == 53 and bootp.option.value == 02`}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "intervlan-sim" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#e7e3da]">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                     <RouterIcon size={14} />
                     <span>Layer 3 Forwarding &amp; ACL Inspection</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mt-1">
+                  <h3 className="text-xl font-bold text-[#111111] mt-1">
                     Inter-VLAN Packet Rewrite &amp; Policy Enforcement Flow
                   </h3>
                 </div>
-                <div className="inline-flex rounded-xl p-1 bg-stone-100 border border-stone-200">
+                <div className="inline-flex rounded-xl p-1 bg-[#F4F4F5] border border-[#E5E5E5]">
                   <button
                     onClick={() => setRoutingMode("svi")}
                     className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-                      routingMode === "svi" ? "bg-white text-stone-900 shadow-sm" : "text-stone-500 hover:text-stone-900"
+                      routingMode === "svi" ? "bg-white text-[#111111] shadow-sm" : "text-[#6B6B6B] hover:text-[#111111]"
                     }`}
                   >
                     Layer 3 Switch (SVI)
@@ -1808,7 +1808,7 @@ bootp.option.type == 53 and bootp.option.value == 02`}
                   <button
                     onClick={() => setRoutingMode("roas")}
                     className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-                      routingMode === "roas" ? "bg-white text-stone-900 shadow-sm" : "text-stone-500 hover:text-stone-900"
+                      routingMode === "roas" ? "bg-white text-[#111111] shadow-sm" : "text-[#6B6B6B] hover:text-[#111111]"
                     }`}
                   >
                     Router-on-a-Stick (ROAS)
@@ -1817,10 +1817,10 @@ bootp.option.type == 53 and bootp.option.value == 02`}
               </div>
 
               {/* Policy Toggle */}
-              <div className="flex items-center justify-between p-4 bg-stone-50 rounded-2xl border border-stone-200 mb-6">
+              <div className="flex items-center justify-between p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] mb-6">
                 <div>
-                  <div className="text-xs font-bold text-stone-900 font-mono">Inter-VLAN Access Control Policy:</div>
-                  <div className="text-[11px] text-stone-500">
+                  <div className="text-xs font-bold text-[#111111] font-mono">Inter-VLAN Access Control Policy:</div>
+                  <div className="text-[11px] text-[#6B6B6B]">
                     Source: Staff-PC (10.10.10.10, VLAN 10) &rarr; Destination: Web-Server (10.10.40.10, VLAN 40)
                   </div>
                 </div>
@@ -1839,14 +1839,14 @@ bootp.option.type == 53 and bootp.option.value == 02`}
               {/* Flow Steps */}
               <div className="space-y-3">
                 {interVlanTrace.steps.map((st) => (
-                  <div key={st.step} className="p-4 rounded-2xl border border-stone-200 bg-stone-50/50">
-                    <div className="flex items-center gap-2 mb-2 pb-2 border-b border-stone-200">
-                      <span className="w-5 h-5 rounded-full bg-stone-900 text-white text-[10px] font-bold font-mono flex items-center justify-center">
+                  <div key={st.step} className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
+                    <div className="flex items-center gap-2 mb-2 pb-2 border-b border-[#E5E5E5]">
+                      <span className="w-5 h-5 rounded-full bg-[#111111] text-white text-[10px] font-bold font-mono flex items-center justify-center">
                         {st.step}
                       </span>
-                      <span className="text-xs font-bold text-stone-900 font-mono">{st.title}</span>
+                      <span className="text-xs font-bold text-[#111111] font-mono">{st.title}</span>
                     </div>
-                    <p className="text-xs text-stone-700 leading-relaxed font-mono">{st.desc}</p>
+                    <p className="text-xs text-[#555555] leading-relaxed font-mono">{st.desc}</p>
                   </div>
                 ))}
               </div>
@@ -1859,23 +1859,23 @@ bootp.option.type == 53 and bootp.option.value == 02`}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "lacp-sim" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#e7e3da]">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                     <Workflow size={14} />
                     <span>802.3ad Port-Channel Sandbox</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mt-1">
+                  <h3 className="text-xl font-bold text-[#111111] mt-1">
                     LACP EtherChannel Load Balancing &amp; Member Link Failover
                   </h3>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono font-bold text-stone-600">Hashing:</span>
+                  <span className="text-xs font-mono font-bold text-[#555555]">Hashing:</span>
                   <select
                     value={hashAlgorithm}
                     onChange={(e) => setHashAlgorithm(e.target.value)}
-                    className="text-xs font-mono p-1.5 rounded-xl border border-stone-300 bg-white"
+                    className="text-xs font-mono p-1.5 rounded-xl border border-[#D4D4D8] bg-white"
                   >
                     <option value="l2">Layer 2 (Src/Dst MAC)</option>
                     <option value="l3">Layer 3 (Src/Dst IP)</option>
@@ -1906,13 +1906,13 @@ bootp.option.type == 53 and bootp.option.value == 02`}
               </div>
 
               {/* Status Header */}
-              <div className="p-4 rounded-2xl bg-stone-900 text-white font-mono text-xs mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="p-4 rounded-2xl bg-[#111111] text-white font-mono text-xs mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <span className="text-stone-400">Logical Bundle:</span>{" "}
+                  <span className="text-neutral-400">Logical Bundle:</span>{" "}
                   <strong className="text-orange-400">Port-Channel 1</strong> (LACP Active)
                 </div>
                 <div>
-                  <span className="text-stone-400">Aggregate Bandwidth:</span>{" "}
+                  <span className="text-neutral-400">Aggregate Bandwidth:</span>{" "}
                   <strong className="text-emerald-400">{lacpStatus.aggregateBandwidth} Gbps</strong> across{" "}
                   {lacpStatus.aliveCount} Active Members
                 </div>
@@ -1922,7 +1922,7 @@ bootp.option.type == 53 and bootp.option.value == 02`}
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse font-mono">
                   <thead>
-                    <tr className="border-b border-stone-300 bg-stone-100/60 text-stone-700">
+                    <tr className="border-b border-[#D4D4D8] bg-[#F4F4F5]/60 text-[#555555]">
                       <th className="p-3">Active Network Flow</th>
                       <th className="p-3">Source IP</th>
                       <th className="p-3">Destination IP</th>
@@ -1930,7 +1930,7 @@ bootp.option.type == 53 and bootp.option.value == 02`}
                       <th className="p-3">Assigned Physical Cable</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-200 text-stone-800">
+                  <tbody className="divide-y divide-[#E5E5E5] text-[#111111]">
                     {lacpStatus.mappedFlows.map((f, idx) => (
                       <tr key={idx}>
                         <td className="p-3 font-bold">{f.id}</td>
@@ -1952,21 +1952,21 @@ bootp.option.type == 53 and bootp.option.value == 02`}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "cli" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="mb-6 pb-6 border-b border-[#e7e3da]">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                   <Terminal size={14} />
                   <span>Production Engineering Toolkit</span>
                 </div>
-                <h3 className="text-xl font-bold text-stone-900 mt-1">
+                <h3 className="text-xl font-bold text-[#111111] mt-1">
                   Enterprise Switching CLI Diagnostics &amp; Verification
                 </h3>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Cisco IOS Commands */}
-                <div className="p-5 rounded-2xl bg-stone-900 text-white font-mono text-xs space-y-3">
-                  <div className="flex items-center justify-between pb-2 border-b border-stone-800 text-stone-400 text-[10px] uppercase font-bold">
+                <div className="p-5 rounded-2xl bg-[#111111] text-white font-mono text-xs space-y-3">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#111111] text-neutral-400 text-[10px] uppercase font-bold">
                     <span>Cisco IOS Switching Commands</span>
                     <button
                       onClick={() =>
@@ -1975,13 +1975,13 @@ bootp.option.type == 53 and bootp.option.value == 02`}
                           "cli-cisco"
                         )
                       }
-                      className="text-stone-400 hover:text-white flex items-center gap-1 cursor-pointer"
+                      className="text-neutral-400 hover:text-white flex items-center gap-1 cursor-pointer"
                     >
                       {copiedCodeId === "cli-cisco" ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
                       <span>{copiedCodeId === "cli-cisco" ? "Copied" : "Copy"}</span>
                     </button>
                   </div>
-                  <pre className="text-stone-300 text-[11px] leading-relaxed overflow-x-auto whitespace-pre-wrap">
+                  <pre className="text-neutral-300 text-[11px] leading-relaxed overflow-x-auto whitespace-pre-wrap">
 {`# 1. Inspect operational VLANs
 Switch# show vlan brief
 VLAN Name                             Status    Ports
@@ -2000,8 +2000,8 @@ Gi1/0/24    on               802.1q         trunking      999`}
                 </div>
 
                 {/* Spanning Tree and EtherChannel */}
-                <div className="p-5 rounded-2xl bg-stone-900 text-white font-mono text-xs space-y-3">
-                  <div className="flex items-center justify-between pb-2 border-b border-stone-800 text-stone-400 text-[10px] uppercase font-bold">
+                <div className="p-5 rounded-2xl bg-[#111111] text-white font-mono text-xs space-y-3">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#111111] text-neutral-400 text-[10px] uppercase font-bold">
                     <span>STP &amp; EtherChannel Verification</span>
                     <button
                       onClick={() =>
@@ -2010,13 +2010,13 @@ Gi1/0/24    on               802.1q         trunking      999`}
                           "cli-stp"
                         )
                       }
-                      className="text-stone-400 hover:text-white flex items-center gap-1 cursor-pointer"
+                      className="text-neutral-400 hover:text-white flex items-center gap-1 cursor-pointer"
                     >
                       {copiedCodeId === "cli-stp" ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
                       <span>{copiedCodeId === "cli-stp" ? "Copied" : "Copy"}</span>
                     </button>
                   </div>
-                  <pre className="text-stone-300 text-[11px] leading-relaxed overflow-x-auto whitespace-pre-wrap">
+                  <pre className="text-neutral-300 text-[11px] leading-relaxed overflow-x-auto whitespace-pre-wrap">
 {`# 1. View RSTP root bridge election
 Switch# show spanning-tree
 VLAN0010
@@ -2042,14 +2042,14 @@ Group  Port-channel  Protocol    Ports
         {/* ------------------------------------------------------------------ */}
         {activeTab === "quiz" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#e7e3da]">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                     <Award size={14} />
                     <span>Evaluated Knowledge Check</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mt-1">
+                  <h3 className="text-xl font-bold text-[#111111] mt-1">
                     Module 14 Examination: Switching, VLANs &amp; Enterprise LAN Design
                   </h3>
                 </div>
@@ -2071,12 +2071,12 @@ Group  Port-channel  Protocol    Ports
               {/* Questions List */}
               <div className="space-y-6">
                 {quizQuestions.map((q, idx) => (
-                  <div key={q.id} className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
+                  <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                     <div className="flex items-start gap-3">
-                      <span className="w-6 h-6 rounded-full bg-stone-900 text-white text-xs font-bold font-mono flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="w-6 h-6 rounded-full bg-[#111111] text-white text-xs font-bold font-mono flex items-center justify-center shrink-0 mt-0.5">
                         {idx + 1}
                       </span>
-                      <div className="text-sm font-bold text-stone-900 leading-snug">
+                      <div className="text-sm font-bold text-[#111111] leading-snug">
                         {q.question}
                       </div>
                     </div>
@@ -2085,7 +2085,7 @@ Group  Port-channel  Protocol    Ports
                       {q.options.map((opt, optIdx) => {
                         const isSelected = quizAnswers[q.id] === optIdx;
                         const isCorrect = q.correct === optIdx;
-                        let optionStyle = "bg-white border-stone-200 text-stone-700 hover:border-stone-300";
+                        let optionStyle = "bg-white border-[#E5E5E5] text-[#555555] hover:border-[#D4D4D8]";
 
                         if (showQuizResults) {
                           if (isCorrect) {
@@ -2111,8 +2111,8 @@ Group  Port-channel  Protocol    Ports
                     </div>
 
                     {showQuizResults && (
-                      <div className="mt-3 pl-9 pt-3 border-t border-stone-200 text-xs text-stone-600 leading-relaxed">
-                        <strong className="text-stone-900">Engineering Rationale:</strong> {q.rationale}
+                      <div className="mt-3 pl-9 pt-3 border-t border-[#E5E5E5] text-xs text-[#555555] leading-relaxed">
+                        <strong className="text-[#111111]">Engineering Rationale:</strong> {q.rationale}
                       </div>
                     )}
                   </div>
@@ -2127,19 +2127,19 @@ Group  Port-channel  Protocol    Ports
         {/* ------------------------------------------------------------------ */}
         {activeTab === "lab-report" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#e7e3da]">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                     <ListChecks size={14} />
                     <span>Hands-On Engineering Lab</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mt-1">
+                  <h3 className="text-xl font-bold text-[#111111] mt-1">
                     Enterprise LAN Audit Checklist &amp; Report Generator
                   </h3>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono font-bold text-stone-600 bg-stone-100 px-3 py-1.5 rounded-xl border border-stone-200">
+                  <span className="text-xs font-mono font-bold text-[#555555] bg-[#F4F4F5] px-3 py-1.5 rounded-xl border border-[#E5E5E5]">
                     Audit Progress: {completedChecklistCount} / 8 Complete
                   </span>
                 </div>
@@ -2163,7 +2163,7 @@ Group  Port-channel  Protocol    Ports
                     className={`p-3.5 rounded-2xl border text-left transition cursor-pointer ${
                       labChecklist[item.key]
                         ? "bg-emerald-50/70 border-emerald-300 text-emerald-950"
-                        : "bg-stone-50 border-stone-200 text-stone-700 hover:bg-stone-100"
+                        : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
@@ -2171,27 +2171,27 @@ Group  Port-channel  Protocol    Ports
                       {labChecklist[item.key] ? (
                         <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
                       ) : (
-                        <div className="w-4 h-4 rounded border border-stone-300 bg-white" />
+                        <div className="w-4 h-4 rounded border border-[#D4D4D8] bg-white" />
                       )}
                     </div>
-                    <div className="text-[11px] text-stone-500 leading-relaxed font-sans">{item.desc}</div>
+                    <div className="text-[11px] text-[#6B6B6B] leading-relaxed font-sans">{item.desc}</div>
                   </button>
                 ))}
               </div>
 
               {/* Copyable SRE Report Markdown */}
-              <div className="p-6 rounded-2xl bg-stone-900 text-white font-mono text-xs">
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-stone-800 text-stone-400 text-[10px] uppercase font-bold">
+              <div className="p-6 rounded-2xl bg-[#111111] text-white font-mono text-xs">
+                <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#111111] text-neutral-400 text-[10px] uppercase font-bold">
                   <span>Markdown Enterprise LAN Architecture &amp; Resilience Report</span>
                   <button
                     onClick={() => copyToClipboard(lanAuditReportTemplate, "lan-report")}
-                    className="text-stone-300 hover:text-white flex items-center gap-1.5 cursor-pointer transition"
+                    className="text-neutral-300 hover:text-white flex items-center gap-1.5 cursor-pointer transition"
                   >
                     {copiedCodeId === "lan-report" ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
                     <span>{copiedCodeId === "lan-report" ? "Report Copied" : "Copy Markdown"}</span>
                   </button>
                 </div>
-                <pre className="text-stone-300 text-[11px] leading-relaxed overflow-x-auto max-h-96 whitespace-pre-wrap">
+                <pre className="text-neutral-300 text-[11px] leading-relaxed overflow-x-auto max-h-96 whitespace-pre-wrap">
                   {lanAuditReportTemplate}
                 </pre>
               </div>
@@ -2200,13 +2200,13 @@ Group  Port-channel  Protocol    Ports
         )}
 
         {/* Footer Navigation Bar */}
-        <div className="module-footer-nav mt-10 pt-6 border-t border-[#e7e3da] flex flex-wrap items-center justify-between gap-4">
+        <div className="module-footer-nav mt-10 pt-6 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
           <button
             onClick={() => {
               navigate("/learning/networks/wireless");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#e7e3da] bg-white text-xs font-bold text-stone-700 hover:border-orange-300 hover:text-[#ea580c] transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#C2410C] transition cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 13 — Wireless &amp; Mobile Networking</span>
@@ -2217,7 +2217,7 @@ Group  Port-channel  Protocol    Ports
               navigate("/learning/networks/firewalls");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-stone-900 text-xs font-bold text-white hover:bg-orange-600 transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-xs font-bold text-white hover:bg-orange-600 transition cursor-pointer"
           >
             <span>Next: Module 15 — Firewalls &amp; Access Control</span>
             <ArrowRight size={16} />

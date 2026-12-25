@@ -180,7 +180,7 @@ export default function OSArchitecture() {
     return <ModuleErrorState track="os" currentModuleId="architecture" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] px-4 py-6 sm:px-8 sm:py-10 md:px-12 antialiased selection:bg-[#f97316] selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] px-4 py-6 sm:px-8 sm:py-10 md:px-12 antialiased selection:bg-[#FF6B2C] selection:text-white">
       {/* Background ambient lighting */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute top-10 left-1/4 w-96 h-96 bg-orange-500/[0.04] rounded-full blur-[130px]" />
@@ -195,93 +195,93 @@ return (
         />
 
         {/* Hero Header */}
-        <header className="mb-8 rounded-3xl border border-[#e7e3da] bg-white/80 p-6 sm:p-8 backdrop-blur-xl shadow-[0_4px_24px_rgba(0,0,0,0.03)]">
+        <header className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/80 p-6 sm:p-8  shadow-[0_4px_24px_rgba(0,0,0,0.03)]">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#ea580c]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#C2410C]">
               <Cpu size={13} />
               Operating Systems Master Course · Module 2
             </span>
-            <span className="rounded-full bg-stone-100 border border-stone-200 px-3 py-1 text-[11px] font-mono text-stone-600">
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555]">
               MIT 6.1810 & CMU CS:APP 15-213 Standard
             </span>
-            <span className="rounded-full bg-stone-100 border border-stone-200 px-3 py-1 text-[11px] font-mono text-stone-600">
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555]">
               Hardware-OS Co-Design
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#18181b] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#111111] tracking-tight">
             Computer Architecture for OS Engineers
           </h1>
 
-          <p className="mt-3 text-sm sm:text-base text-stone-600 max-w-3xl leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-[#555555] max-w-3xl leading-relaxed">
             This module explains the concrete hardware mechanisms that make an operating system possible. Moving from CPU instruction execution, architectural registers, and privilege levels to interrupts, the memory hierarchy, the MMU, page translation, DMA, and the complete boot process.
           </p>
 
           {/* Module Learning Objectives Grid */}
-          <div className="mt-6 pt-6 border-t border-stone-200/80">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3 flex items-center gap-2">
-              <CheckCircle2 size={15} className="text-[#ea580c]" />
+          <div className="mt-6 pt-6 border-t border-[#E5E5E5]/80">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B] mb-3 flex items-center gap-2">
+              <CheckCircle2 size={15} className="text-[#C2410C]" />
               Module 2 Learning Objectives (10 Core Competencies)
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-2.5 text-xs text-stone-700">
-              <div className="p-2.5 rounded-xl bg-stone-50/80 border border-stone-200/70 flex items-start gap-1.5">
-                <span className="font-mono font-bold text-[#ea580c]">1.</span>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-2.5 text-xs text-[#555555]">
+              <div className="p-2.5 rounded-xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70 flex items-start gap-1.5">
+                <span className="font-mono font-bold text-[#C2410C]">1.</span>
                 <span>CPU instruction cycle: Fetch, Decode, Execute, Commit.</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-stone-50/80 border border-stone-200/70 flex items-start gap-1.5">
-                <span className="font-mono font-bold text-[#ea580c]">2.</span>
+              <div className="p-2.5 rounded-xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70 flex items-start gap-1.5">
+                <span className="font-mono font-bold text-[#C2410C]">2.</span>
                 <span>Registers: GPRs, RIP/PC, RSP, RFLAGS, and CR0/CR2/CR3/CR4.</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-stone-50/80 border border-stone-200/70 flex items-start gap-1.5">
-                <span className="font-mono font-bold text-[#ea580c]">3.</span>
+              <div className="p-2.5 rounded-xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70 flex items-start gap-1.5">
+                <span className="font-mono font-bold text-[#C2410C]">3.</span>
                 <span>User vs Kernel privilege: Rings 0–3 (x86) and EL0–EL3 (ARM).</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-stone-50/80 border border-stone-200/70 flex items-start gap-1.5">
-                <span className="font-mono font-bold text-[#ea580c]">4.</span>
+              <div className="p-2.5 rounded-xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70 flex items-start gap-1.5">
+                <span className="font-mono font-bold text-[#C2410C]">4.</span>
                 <span>Interrupts, exceptions, traps, and timer preemption.</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-stone-50/80 border border-stone-200/70 flex items-start gap-1.5">
-                <span className="font-mono font-bold text-[#ea580c]">5.</span>
+              <div className="p-2.5 rounded-xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70 flex items-start gap-1.5">
+                <span className="font-mono font-bold text-[#C2410C]">5.</span>
                 <span>Memory hierarchy: L1/L2/L3 caches, latency, and locality.</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-stone-50/80 border border-stone-200/70 flex items-start gap-1.5">
-                <span className="font-mono font-bold text-[#ea580c]">6.</span>
+              <div className="p-2.5 rounded-xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70 flex items-start gap-1.5">
+                <span className="font-mono font-bold text-[#C2410C]">6.</span>
                 <span>MMU translation: virtual page numbers & page offsets.</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-stone-50/80 border border-stone-200/70 flex items-start gap-1.5">
-                <span className="font-mono font-bold text-[#ea580c]">7.</span>
+              <div className="p-2.5 rounded-xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70 flex items-start gap-1.5">
+                <span className="font-mono font-bold text-[#C2410C]">7.</span>
                 <span>Page tables, TLBs, shootdowns, and page faults.</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-stone-50/80 border border-stone-200/70 flex items-start gap-1.5">
-                <span className="font-mono font-bold text-[#ea580c]">8.</span>
+              <div className="p-2.5 rounded-xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70 flex items-start gap-1.5">
+                <span className="font-mono font-bold text-[#C2410C]">8.</span>
                 <span>DMA, device controllers, and concurrent I/O operations.</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-stone-50/80 border border-stone-200/70 flex items-start gap-1.5">
-                <span className="font-mono font-bold text-[#ea580c]">9.</span>
+              <div className="p-2.5 rounded-xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70 flex items-start gap-1.5">
+                <span className="font-mono font-bold text-[#C2410C]">9.</span>
                 <span>Boot sequence: UEFI, GRUB bootloader, initramfs, PID 1.</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-stone-50/80 border border-stone-200/70 flex items-start gap-1.5">
-                <span className="font-mono font-bold text-[#ea580c]">10.</span>
-                <span>ELF binaries, <code className="font-mono bg-stone-200 px-1 rounded">strace</code>, and <code className="font-mono bg-stone-200 px-1 rounded">/proc/[pid]/maps</code>.</span>
+              <div className="p-2.5 rounded-xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70 flex items-start gap-1.5">
+                <span className="font-mono font-bold text-[#C2410C]">10.</span>
+                <span>ELF binaries, <code className="font-mono bg-[#E5E5E5] px-1 rounded">strace</code>, and <code className="font-mono bg-[#E5E5E5] px-1 rounded">/proc/[pid]/maps</code>.</span>
               </div>
             </div>
-            <p className="mt-3 text-[11px] font-mono text-stone-500">
+            <p className="mt-3 text-[11px] font-mono text-[#6B6B6B]">
               <strong>Prerequisites:</strong> Module 1, binary/hex arithmetic, CPU fundamentals, and elementary C programming.
             </p>
           </div>
         </header>
 
         {/* View Mode Navigation Tabs */}
-        <div className="mb-6 flex flex-wrap items-center gap-2 border-b border-stone-200/80 pb-3">
+        <div className="mb-6 flex flex-wrap items-center gap-2 border-b border-[#E5E5E5]/80 pb-3">
           <button
             onClick={() => setActiveTab("theory")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
               activeTab === "theory"
-                ? "bg-[#18181b] text-white shadow-sm"
-                : "bg-white text-stone-600 border border-stone-200/80 hover:bg-stone-50 hover:text-stone-900"
+                ? "bg-[#111111] text-white shadow-sm"
+                : "bg-white text-[#555555] border border-[#E5E5E5]/80 hover:bg-[#FAFAFA] hover:text-[#111111]"
             }`}
           >
-            <BookOpen size={16} className={activeTab === "theory" ? "text-orange-400" : "text-stone-400"} />
+            <BookOpen size={16} className={activeTab === "theory" ? "text-orange-400" : "text-neutral-400"} />
             <span>Architecture Deep Dive (§1–§8)</span>
           </button>
 
@@ -289,11 +289,11 @@ return (
             onClick={() => setActiveTab("interactive-lab")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
               activeTab === "interactive-lab"
-                ? "bg-[#18181b] text-white shadow-sm"
-                : "bg-white text-stone-600 border border-stone-200/80 hover:bg-stone-50 hover:text-stone-900"
+                ? "bg-[#111111] text-white shadow-sm"
+                : "bg-white text-[#555555] border border-[#E5E5E5]/80 hover:bg-[#FAFAFA] hover:text-[#111111]"
             }`}
           >
-            <Terminal size={16} className={activeTab === "interactive-lab" ? "text-orange-400" : "text-stone-400"} />
+            <Terminal size={16} className={activeTab === "interactive-lab" ? "text-orange-400" : "text-neutral-400"} />
             <span>Compilation & Tracing Lab (§9)</span>
           </button>
 
@@ -301,11 +301,11 @@ return (
             onClick={() => setActiveTab("checklist")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
               activeTab === "checklist"
-                ? "bg-[#18181b] text-white shadow-sm"
-                : "bg-white text-stone-600 border border-stone-200/80 hover:bg-stone-50 hover:text-stone-900"
+                ? "bg-[#111111] text-white shadow-sm"
+                : "bg-white text-[#555555] border border-[#E5E5E5]/80 hover:bg-[#FAFAFA] hover:text-[#111111]"
             }`}
           >
-            <ShieldCheck size={16} className={activeTab === "checklist" ? "text-orange-400" : "text-stone-400"} />
+            <ShieldCheck size={16} className={activeTab === "checklist" ? "text-orange-400" : "text-neutral-400"} />
             <span>Lab Report Checklist ({completedChecklistCount}/8)</span>
           </button>
 
@@ -313,11 +313,11 @@ return (
             onClick={() => setActiveTab("quiz")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
               activeTab === "quiz"
-                ? "bg-[#18181b] text-white shadow-sm"
-                : "bg-white text-stone-600 border border-stone-200/80 hover:bg-stone-50 hover:text-stone-900"
+                ? "bg-[#111111] text-white shadow-sm"
+                : "bg-white text-[#555555] border border-[#E5E5E5]/80 hover:bg-[#FAFAFA] hover:text-[#111111]"
             }`}
           >
-            <Award size={16} className={activeTab === "quiz" ? "text-orange-400" : "text-stone-400"} />
+            <Award size={16} className={activeTab === "quiz" ? "text-orange-400" : "text-neutral-400"} />
             <span>Architecture Assessment Quiz (8 Questions)</span>
           </button>
         </div>
@@ -328,51 +328,51 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-8">
             {/* 1. CPU Execution: How a Program Actually Runs */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 mb-2">
-                <span className="font-mono text-xs font-bold text-[#ea580c] uppercase tracking-wider">
+                <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                   Section 1
                 </span>
-                <span className="text-stone-300">•</span>
-                <span className="text-xs text-stone-500 font-medium">Silicon Execution Model</span>
+                <span className="text-neutral-300">•</span>
+                <span className="text-xs text-[#6B6B6B] font-medium">Silicon Execution Model</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b] tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                 1. CPU Execution: How a Program Actually Runs
               </h2>
 
-              <p className="mt-3 text-sm text-stone-700 leading-relaxed">
+              <p className="mt-3 text-sm text-[#555555] leading-relaxed">
                 The CPU contains dedicated silicon hardware for instruction decoding, arithmetic logic (ALU), execution units, register files, load/store queues, on-chip caches, and branch prediction logic.
               </p>
 
               {/* 4-Stage Instruction Pipeline Visualization */}
-              <div className="my-6 p-5 rounded-2xl border border-stone-200 bg-stone-50">
-                <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-stone-600 mb-4 text-center">
+              <div className="my-6 p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#555555] mb-4 text-center">
                   Figure 1.1 — The Four Canonical Architectural Stages
                 </h3>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs">
-                  <div className="p-4 rounded-xl border border-stone-200 bg-white shadow-2xs">
-                    <span className="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-mono text-[10px] font-bold">Stage 1</span>
-                    <h4 className="font-bold text-stone-900 mt-1.5 text-sm">Fetch</h4>
-                    <p className="mt-1 text-stone-600">The CPU reads instruction bytes from memory or L1 Instruction Cache at address in <code className="font-mono bg-stone-100 px-1 rounded">RIP/PC</code>.</p>
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white shadow-2xs">
+                    <span className="px-2 py-0.5 rounded bg-[#F4F4F5] text-[#111111] font-mono text-[10px] font-bold">Stage 1</span>
+                    <h4 className="font-bold text-[#111111] mt-1.5 text-sm">Fetch</h4>
+                    <p className="mt-1 text-[#555555]">The CPU reads instruction bytes from memory or L1 Instruction Cache at address in <code className="font-mono bg-[#F4F4F5] px-1 rounded">RIP/PC</code>.</p>
                   </div>
 
-                  <div className="p-4 rounded-xl border border-stone-200 bg-white shadow-2xs">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white shadow-2xs">
                     <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-mono text-[10px] font-bold">Stage 2</span>
-                    <h4 className="font-bold text-stone-900 mt-1.5 text-sm">Decode</h4>
-                    <p className="mt-1 text-stone-600">Instruction decoders inspect opcode bytes, resolving operands, addressing modes, and register dependencies.</p>
+                    <h4 className="font-bold text-[#111111] mt-1.5 text-sm">Decode</h4>
+                    <p className="mt-1 text-[#555555]">Instruction decoders inspect opcode bytes, resolving operands, addressing modes, and register dependencies.</p>
                   </div>
 
-                  <div className="p-4 rounded-xl border border-stone-200 bg-white shadow-2xs">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white shadow-2xs">
                     <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono text-[10px] font-bold">Stage 3</span>
-                    <h4 className="font-bold text-stone-900 mt-1.5 text-sm">Execute</h4>
-                    <p className="mt-1 text-stone-600">ALUs, floating-point units, or load/store units perform the arithmetic, logic, branch, or memory access.</p>
+                    <h4 className="font-bold text-[#111111] mt-1.5 text-sm">Execute</h4>
+                    <p className="mt-1 text-[#555555]">ALUs, floating-point units, or load/store units perform the arithmetic, logic, branch, or memory access.</p>
                   </div>
 
-                  <div className="p-4 rounded-xl border border-stone-200 bg-white shadow-2xs">
-                    <span className="px-2 py-0.5 rounded bg-purple-100 text-purple-800 font-mono text-[10px] font-bold">Stage 4</span>
-                    <h4 className="font-bold text-stone-900 mt-1.5 text-sm">Commit</h4>
-                    <p className="mt-1 text-stone-600">Results retire in-order into architectural registers or cache, making changes permanent and visible to the OS.</p>
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white shadow-2xs">
+                    <span className="px-2 py-0.5 rounded bg-[#FFF4EE] text-[#C2410C] font-mono text-[10px] font-bold">Stage 4</span>
+                    <h4 className="font-bold text-[#111111] mt-1.5 text-sm">Commit</h4>
+                    <p className="mt-1 text-[#555555]">Results retire in-order into architectural registers or cache, making changes permanent and visible to the OS.</p>
                   </div>
                 </div>
 
@@ -383,62 +383,62 @@ return (
             </section>
 
             {/* 2. CPU Registers and Execution State */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 mb-2">
-                <span className="font-mono text-xs font-bold text-[#ea580c] uppercase tracking-wider">
+                <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                   Section 2
                 </span>
-                <span className="text-stone-300">•</span>
-                <span className="text-xs text-stone-500 font-medium">Architectural Register Files</span>
+                <span className="text-neutral-300">•</span>
+                <span className="text-xs text-[#6B6B6B] font-medium">Architectural Register Files</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b] tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                 2. CPU Registers, Stack & Privileged Control State
               </h2>
 
-              <p className="mt-3 text-sm text-stone-700 leading-relaxed">
+              <p className="mt-3 text-sm text-[#555555] leading-relaxed">
                 Registers are the fastest storage locations on the CPU silicon, operating with sub-nanosecond access latency.
               </p>
 
-              <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-stone-700">
-                <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50">
-                  <h3 className="font-bold text-stone-900 text-sm flex items-center gap-2">
-                    <Binary size={16} className="text-[#ea580c]" />
+              <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-[#555555]">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                  <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
+                    <Binary size={16} className="text-[#C2410C]" />
                     General-Purpose Registers (x86-64)
                   </h3>
-                  <p className="mt-2 text-stone-600 leading-relaxed">
-                    16 64-bit GPRs: <code className="font-mono bg-stone-200 px-1 rounded">RAX, RBX, RCX, RDX, RSI, RDI, RBP, RSP, R8–R15</code>.
+                  <p className="mt-2 text-[#555555] leading-relaxed">
+                    16 64-bit GPRs: <code className="font-mono bg-[#E5E5E5] px-1 rounded">RAX, RBX, RCX, RDX, RSI, RDI, RBP, RSP, R8–R15</code>.
                   </p>
-                  <p className="mt-2 text-stone-600">
-                    <strong>System V AMD64 ABI Convention:</strong> Function arguments passed in <code className="font-mono bg-stone-100 px-1 rounded">RDI, RSI, RDX, RCX, R8, R9</code>; return value placed in <code className="font-mono bg-stone-100 px-1 rounded">RAX</code>.
+                  <p className="mt-2 text-[#555555]">
+                    <strong>System V AMD64 ABI Convention:</strong> Function arguments passed in <code className="font-mono bg-[#F4F4F5] px-1 rounded">RDI, RSI, RDX, RCX, R8, R9</code>; return value placed in <code className="font-mono bg-[#F4F4F5] px-1 rounded">RAX</code>.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50">
-                  <h3 className="font-bold text-stone-900 text-sm flex items-center gap-2">
-                    <Workflow size={16} className="text-[#ea580c]" />
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                  <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
+                    <Workflow size={16} className="text-[#C2410C]" />
                     Instruction & Stack Pointers
                   </h3>
-                  <p className="mt-2 text-stone-600 leading-relaxed">
+                  <p className="mt-2 text-[#555555] leading-relaxed">
                     • <strong>RIP (x86-64) / PC (ARM):</strong> Holds the address of the current instruction stream.
                   </p>
-                  <p className="mt-1 text-stone-600 leading-relaxed">
+                  <p className="mt-1 text-[#555555] leading-relaxed">
                     • <strong>RSP (Stack Pointer):</strong> Points to the top of the thread's call stack. Stacks grow downwards toward lower virtual addresses.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50">
-                  <h3 className="font-bold text-stone-900 text-sm flex items-center gap-2">
-                    <Activity size={16} className="text-[#ea580c]" />
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                  <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
+                    <Activity size={16} className="text-[#C2410C]" />
                     Flags & Status (RFLAGS)
                   </h3>
-                  <p className="mt-2 text-stone-600 leading-relaxed">
+                  <p className="mt-2 text-[#555555] leading-relaxed">
                     Maintains condition codes: Zero Flag (ZF), Carry Flag (CF), Sign Flag (SF), Overflow Flag (OF), and Interrupt Enable Flag (IF). Conditional jumps inspect these flags.
                   </p>
                 </div>
 
                 <div className="p-4 rounded-2xl border border-orange-200 bg-orange-50/50">
                   <h3 className="font-bold text-orange-950 text-sm flex items-center gap-2">
-                    <Lock size={16} className="text-[#ea580c]" />
+                    <Lock size={16} className="text-[#C2410C]" />
                     Privileged Control Registers
                   </h3>
                   <p className="mt-2 text-orange-900 leading-relaxed">
@@ -455,49 +455,49 @@ return (
             </section>
 
             {/* 3. User Mode, Kernel Mode, and CPU Privilege Levels */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 mb-2">
-                <span className="font-mono text-xs font-bold text-[#ea580c] uppercase tracking-wider">
+                <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                   Section 3
                 </span>
-                <span className="text-stone-300">•</span>
-                <span className="text-xs text-stone-500 font-medium">Hardware Privilege Separation</span>
+                <span className="text-neutral-300">•</span>
+                <span className="text-xs text-[#6B6B6B] font-medium">Hardware Privilege Separation</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b] tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                 3. User Mode, Kernel Mode & Privilege Enforcement
               </h2>
 
-              <p className="mt-3 text-sm text-stone-700 leading-relaxed">
+              <p className="mt-3 text-sm text-[#555555] leading-relaxed">
                 Kernel mode and User mode are not separate physical processors; they are hardware-enforced CPU privilege states. The same physical core dynamically toggles privileges between application execution and kernel services.
               </p>
 
-              <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-stone-700">
-                <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                  <h3 className="font-bold text-stone-900 text-sm">x86-64 Protection Rings</h3>
+              <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-[#555555]">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                  <h3 className="font-bold text-[#111111] text-sm">x86-64 Protection Rings</h3>
                   <div className="mt-3 space-y-1.5">
                     <div className="p-2.5 rounded bg-orange-100 text-orange-900 font-mono font-bold flex justify-between">
                       <span>Ring 0</span>
                       <span>Kernel / Supervisor Mode (Full Hardware Control)</span>
                     </div>
-                    <div className="p-2.5 rounded bg-stone-200/60 text-stone-600 font-mono flex justify-between">
+                    <div className="p-2.5 rounded bg-[#E5E5E5]/60 text-[#555555] font-mono flex justify-between">
                       <span>Ring 1 & 2</span>
                       <span>Device Drivers / OS Services (Unused by Linux/Windows)</span>
                     </div>
-                    <div className="p-2.5 rounded bg-blue-50 text-blue-900 font-mono font-bold flex justify-between">
+                    <div className="p-2.5 rounded bg-[#FAFAFA] text-[#111111] font-mono font-bold flex justify-between">
                       <span>Ring 3</span>
                       <span>User Mode (Applications & Utilities)</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                  <h3 className="font-bold text-stone-900 text-sm">ARM AArch64 Exception Levels</h3>
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                  <h3 className="font-bold text-[#111111] text-sm">ARM AArch64 Exception Levels</h3>
                   <div className="mt-3 space-y-1.5">
-                    <div className="p-2 rounded bg-purple-100 text-purple-900 font-mono text-[11px] flex justify-between">
+                    <div className="p-2 rounded bg-[#FFF4EE] text-[#9A3412] font-mono text-[11px] flex justify-between">
                       <span>EL3</span>
                       <span>Secure Monitor / Firmware (TrustZone)</span>
                     </div>
-                    <div className="p-2 rounded bg-indigo-100 text-indigo-900 font-mono text-[11px] flex justify-between">
+                    <div className="p-2 rounded bg-[#F4F4F5] text-[#111111] font-mono text-[11px] flex justify-between">
                       <span>EL2</span>
                       <span>Hypervisor (KVM / Xen)</span>
                     </div>
@@ -505,7 +505,7 @@ return (
                       <span>EL1</span>
                       <span>OS Kernel (Linux / Windows)</span>
                     </div>
-                    <div className="p-2 rounded bg-blue-50 text-blue-900 font-mono text-[11px] font-bold flex justify-between">
+                    <div className="p-2 rounded bg-[#FAFAFA] text-[#111111] font-mono text-[11px] font-bold flex justify-between">
                       <span>EL0</span>
                       <span>User Applications</span>
                     </div>
@@ -519,22 +519,22 @@ return (
             </section>
 
             {/* 4. Interrupts, Exceptions, Traps, and Hardware Timers */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 mb-2">
-                <span className="font-mono text-xs font-bold text-[#ea580c] uppercase tracking-wider">
+                <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                   Section 4
                 </span>
-                <span className="text-stone-300">•</span>
-                <span className="text-xs text-stone-500 font-medium">Asynchronous Events & Preemption</span>
+                <span className="text-neutral-300">•</span>
+                <span className="text-xs text-[#6B6B6B] font-medium">Asynchronous Events & Preemption</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b] tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                 4. Interrupts, Exceptions, Traps & Hardware Timers
               </h2>
 
               {/* Event Comparison Table */}
-              <div className="mt-4 overflow-x-auto rounded-xl border border-stone-200 text-xs">
+              <div className="mt-4 overflow-x-auto rounded-xl border border-[#E5E5E5] text-xs">
                 <table className="w-full text-left">
-                  <thead className="bg-stone-100 font-bold text-stone-700 border-b border-stone-200">
+                  <thead className="bg-[#F4F4F5] font-bold text-[#555555] border-b border-[#E5E5E5]">
                     <tr>
                       <th className="p-3">Event Type</th>
                       <th className="p-3">Source & Cause</th>
@@ -542,27 +542,27 @@ return (
                       <th className="p-3">Concrete Production Example</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-200 text-stone-600">
-                    <tr className="hover:bg-stone-50">
-                      <td className="p-3 font-bold text-stone-900">Hardware Interrupt</td>
+                  <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
+                    <tr className="hover:bg-[#FAFAFA]">
+                      <td className="p-3 font-bold text-[#111111]">Hardware Interrupt</td>
                       <td className="p-3">Peripheral device or APIC timer</td>
-                      <td className="p-3 font-mono text-blue-700">Asynchronous</td>
+                      <td className="p-3 font-mono text-[#111111]">Asynchronous</td>
                       <td className="p-3">Network card signals Ethernet frame arrived in RAM buffer</td>
                     </tr>
-                    <tr className="hover:bg-stone-50">
-                      <td className="p-3 font-bold text-stone-900">Exception / Fault</td>
+                    <tr className="hover:bg-[#FAFAFA]">
+                      <td className="p-3 font-bold text-[#111111]">Exception / Fault</td>
                       <td className="p-3">CPU instruction execution error</td>
                       <td className="p-3 font-mono text-rose-700">Synchronous</td>
                       <td className="p-3">Page fault (#PF) when dereferencing an unmapped address</td>
                     </tr>
-                    <tr className="hover:bg-stone-50">
-                      <td className="p-3 font-bold text-stone-900">Trap</td>
+                    <tr className="hover:bg-[#FAFAFA]">
+                      <td className="p-3 font-bold text-[#111111]">Trap</td>
                       <td className="p-3">Intentional debugging or trace point</td>
-                      <td className="p-3 font-mono text-purple-700">Synchronous</td>
+                      <td className="p-3 font-mono text-[#C2410C]">Synchronous</td>
                       <td className="p-3">GDB breakpoint instruction (<code className="font-mono">INT 3</code>)</td>
                     </tr>
-                    <tr className="hover:bg-stone-50">
-                      <td className="p-3 font-bold text-stone-900">System Call</td>
+                    <tr className="hover:bg-[#FAFAFA]">
+                      <td className="p-3 font-bold text-[#111111]">System Call</td>
                       <td className="p-3">Program requests OS kernel service</td>
                       <td className="p-3 font-mono text-emerald-700">Synchronous & Intentional</td>
                       <td className="p-3">Application invokes <code className="font-mono">syscall</code> to execute <code className="font-mono">write()</code></td>
@@ -572,38 +572,38 @@ return (
               </div>
 
               {/* Preemption Box */}
-              <div className="mt-6 p-4 rounded-2xl border border-stone-200 bg-stone-50">
-                <h3 className="font-bold text-stone-900 text-sm flex items-center gap-2">
-                  <Zap size={16} className="text-[#ea580c]" />
+              <div className="mt-6 p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
+                  <Zap size={16} className="text-[#C2410C]" />
                   How Hardware Timers Enable Preemptive Multitasking
                 </h3>
-                <p className="mt-2 text-xs text-stone-600 leading-relaxed">
-                  If an application enters an infinite loop <code className="font-mono bg-stone-200 px-1 rounded">while(1) &#123;&#125;</code>, the system does not freeze. The hardware timer generates periodic timer interrupts (e.g. every 1ms or 4ms). When the interrupt fires, the CPU saves user state and enters the kernel's scheduler. The scheduler decrements the process's time slice, determines that its quantum has expired, and context-switches to another runnable task!
+                <p className="mt-2 text-xs text-[#555555] leading-relaxed">
+                  If an application enters an infinite loop <code className="font-mono bg-[#E5E5E5] px-1 rounded">while(1) &#123;&#125;</code>, the system does not freeze. The hardware timer generates periodic timer interrupts (e.g. every 1ms or 4ms). When the interrupt fires, the CPU saves user state and enters the kernel's scheduler. The scheduler decrements the process's time slice, determines that its quantum has expired, and context-switches to another runnable task!
                 </p>
               </div>
             </section>
 
             {/* 5. Memory Hierarchy: Registers, Caches, RAM, and Persistent Storage */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 mb-2">
-                <span className="font-mono text-xs font-bold text-[#ea580c] uppercase tracking-wider">
+                <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                   Section 5
                 </span>
-                <span className="text-stone-300">•</span>
-                <span className="text-xs text-stone-500 font-medium">Memory Hierarchy & Locality</span>
+                <span className="text-neutral-300">•</span>
+                <span className="text-xs text-[#6B6B6B] font-medium">Memory Hierarchy & Locality</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b] tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                 5. Memory Hierarchy & Why Caches Dominate Performance
               </h2>
 
-              <p className="mt-3 text-sm text-stone-700 leading-relaxed">
+              <p className="mt-3 text-sm text-[#555555] leading-relaxed">
                 Computer systems exploit two fundamental physical properties: <strong>Temporal Locality</strong> (recently accessed data will be accessed again soon) and <strong>Spatial Locality</strong> (adjacent memory addresses will be accessed soon).
               </p>
 
               {/* Latency Pyramid Table */}
-              <div className="mt-6 overflow-x-auto rounded-xl border border-stone-200 text-xs">
+              <div className="mt-6 overflow-x-auto rounded-xl border border-[#E5E5E5] text-xs">
                 <table className="w-full text-left">
-                  <thead className="bg-stone-100 font-bold text-stone-700 border-b border-stone-200">
+                  <thead className="bg-[#F4F4F5] font-bold text-[#555555] border-b border-[#E5E5E5]">
                     <tr>
                       <th className="p-3">Hierarchy Level</th>
                       <th className="p-3">Typical Capacity</th>
@@ -611,39 +611,39 @@ return (
                       <th className="p-3">Managed By</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-200 text-stone-600">
-                    <tr className="hover:bg-stone-50">
-                      <td className="p-3 font-bold text-stone-900">CPU Registers</td>
+                  <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
+                    <tr className="hover:bg-[#FAFAFA]">
+                      <td className="p-3 font-bold text-[#111111]">CPU Registers</td>
                       <td className="p-3">~1 KB (16–32 registers)</td>
                       <td className="p-3 font-mono font-bold text-emerald-700">~0.5 ns (1 cycle)</td>
                       <td className="p-3">Compiler / Assembler</td>
                     </tr>
-                    <tr className="hover:bg-stone-50">
-                      <td className="p-3 font-bold text-stone-900">L1 Cache (Private to core)</td>
+                    <tr className="hover:bg-[#FAFAFA]">
+                      <td className="p-3 font-bold text-[#111111]">L1 Cache (Private to core)</td>
                       <td className="p-3">64–128 KB per core</td>
                       <td className="p-3 font-mono font-bold text-emerald-700">~1–2 ns (4 cycles)</td>
                       <td className="p-3">CPU Hardware</td>
                     </tr>
-                    <tr className="hover:bg-stone-50">
-                      <td className="p-3 font-bold text-stone-900">L2 Cache (Private/Shared)</td>
+                    <tr className="hover:bg-[#FAFAFA]">
+                      <td className="p-3 font-bold text-[#111111]">L2 Cache (Private/Shared)</td>
                       <td className="p-3">512 KB–2 MB per core</td>
-                      <td className="p-3 font-mono font-bold text-blue-700">~4–10 ns (14 cycles)</td>
+                      <td className="p-3 font-mono font-bold text-[#111111]">~4–10 ns (14 cycles)</td>
                       <td className="p-3">CPU Hardware</td>
                     </tr>
-                    <tr className="hover:bg-stone-50">
-                      <td className="p-3 font-bold text-stone-900">L3 Cache (Shared across cores)</td>
+                    <tr className="hover:bg-[#FAFAFA]">
+                      <td className="p-3 font-bold text-[#111111]">L3 Cache (Shared across cores)</td>
                       <td className="p-3">16–64 MB shared</td>
                       <td className="p-3 font-mono font-bold text-amber-700">~20–40 ns (50 cycles)</td>
                       <td className="p-3">CPU Hardware</td>
                     </tr>
-                    <tr className="hover:bg-stone-50">
-                      <td className="p-3 font-bold text-stone-900">Main Memory (DRAM)</td>
+                    <tr className="hover:bg-[#FAFAFA]">
+                      <td className="p-3 font-bold text-[#111111]">Main Memory (DRAM)</td>
                       <td className="p-3">16–256 GB</td>
                       <td className="p-3 font-mono font-bold text-orange-700">~60–100 ns (200 cycles)</td>
                       <td className="p-3">OS Memory Subsystem / MMU</td>
                     </tr>
-                    <tr className="hover:bg-stone-50">
-                      <td className="p-3 font-bold text-stone-900">NVMe SSD Storage</td>
+                    <tr className="hover:bg-[#FAFAFA]">
+                      <td className="p-3 font-bold text-[#111111]">NVMe SSD Storage</td>
                       <td className="p-3">512 GB–8 TB</td>
                       <td className="p-3 font-mono font-bold text-rose-700">~10–50 µs (100,000 cycles)</td>
                       <td className="p-3">OS Filesystem & NVMe Drivers</td>
@@ -652,34 +652,34 @@ return (
                 </table>
               </div>
 
-              <div className="mt-4 p-3.5 rounded-xl border border-stone-200 bg-stone-50 text-xs text-stone-700">
+              <div className="mt-4 p-3.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] text-xs text-[#555555]">
                 <strong>False Sharing Danger:</strong> When two threads on separate CPU cores concurrently write to distinct variables that happen to share the same 64-byte cache line, the hardware cache-coherence protocol (MESI) constantly invalidates the cache line between cores, destroying multi-threaded performance.
               </div>
             </section>
 
             {/* 6. The MMU, Page Tables, TLBs, and Address Translation */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 mb-2">
-                <span className="font-mono text-xs font-bold text-[#ea580c] uppercase tracking-wider">
+                <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                   Section 6
                 </span>
-                <span className="text-stone-300">•</span>
-                <span className="text-xs text-stone-500 font-medium">Virtual Memory Hardware Engine</span>
+                <span className="text-neutral-300">•</span>
+                <span className="text-xs text-[#6B6B6B] font-medium">Virtual Memory Hardware Engine</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b] tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                 6. The MMU, Page Tables, TLBs & Address Translation
               </h2>
 
-              <p className="mt-3 text-sm text-stone-700 leading-relaxed">
-                Every application sees an isolated, private virtual address space. Two unrelated processes can both store data at virtual address <code className="font-mono bg-stone-100 px-1 rounded">0x400000</code>; the <strong>Memory Management Unit (MMU)</strong> maps each to completely different physical page frames in DRAM.
+              <p className="mt-3 text-sm text-[#555555] leading-relaxed">
+                Every application sees an isolated, private virtual address space. Two unrelated processes can both store data at virtual address <code className="font-mono bg-[#F4F4F5] px-1 rounded">0x400000</code>; the <strong>Memory Management Unit (MMU)</strong> maps each to completely different physical page frames in DRAM.
               </p>
 
               {/* 4 KiB Translation Formula */}
-              <div className="my-6 p-5 rounded-2xl border border-stone-200 bg-stone-50">
-                <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-stone-600 mb-2">
+              <div className="my-6 p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#555555] mb-2">
                   Address Translation Mathematics (4 KiB Standard Page)
                 </h3>
-                <p className="text-xs text-stone-600 mb-4">
+                <p className="text-xs text-[#555555] mb-4">
                   Since <span className="font-mono font-bold">4096 = 2¹²</span>, the lowest <strong>12 bits</strong> represent the offset within the page frame. The upper bits represent the <strong>Virtual Page Number (VPN)</strong>.
                 </p>
 
@@ -689,33 +689,33 @@ return (
                     Interactive Page Offset Calculator (Worked Example: 0x12345)
                   </p>
                   <div className="flex flex-wrap items-center gap-2">
-                    <label className="text-xs text-stone-600 font-mono">Virtual Address (Hex):</label>
+                    <label className="text-xs text-[#555555] font-mono">Virtual Address (Hex):</label>
                     <input
                       type="text"
                       value={calcVirtualAddr}
                       onChange={(e) => setCalcVirtualAddr(e.target.value)}
                       placeholder="e.g. 0x12345"
-                      className="px-3 py-1.5 rounded-lg border border-stone-300 bg-white font-mono text-xs font-bold text-stone-800"
+                      className="px-3 py-1.5 rounded-lg border border-[#D4D4D8] bg-white font-mono text-xs font-bold text-[#111111]"
                     />
                   </div>
 
                   {computedPageCalc && (
                     <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
                       <div className="p-2 rounded bg-white border border-orange-200">
-                        <span className="text-[10px] text-stone-400 block">Input Address</span>
-                        <span className="font-bold text-stone-900">{computedPageCalc.hexInput}</span>
+                        <span className="text-[10px] text-neutral-400 block">Input Address</span>
+                        <span className="font-bold text-[#111111]">{computedPageCalc.hexInput}</span>
                       </div>
                       <div className="p-2 rounded bg-white border border-orange-200">
-                        <span className="text-[10px] text-stone-400 block">Virtual Page No.</span>
-                        <span className="font-bold text-[#ea580c]">{computedPageCalc.vpnHex} ({computedPageCalc.vpnDec})</span>
+                        <span className="text-[10px] text-neutral-400 block">Virtual Page No.</span>
+                        <span className="font-bold text-[#C2410C]">{computedPageCalc.vpnHex} ({computedPageCalc.vpnDec})</span>
                       </div>
                       <div className="p-2 rounded bg-white border border-orange-200">
-                        <span className="text-[10px] text-stone-400 block">Page Offset (12-bit)</span>
+                        <span className="text-[10px] text-neutral-400 block">Page Offset (12-bit)</span>
                         <span className="font-bold text-emerald-700">{computedPageCalc.offsetHex} ({computedPageCalc.offsetDec})</span>
                       </div>
                       <div className="p-2 rounded bg-white border border-orange-200">
-                        <span className="text-[10px] text-stone-400 block">Translation Rule</span>
-                        <span className="text-stone-700 text-[11px]">Physical = Frame + {computedPageCalc.offsetHex}</span>
+                        <span className="text-[10px] text-neutral-400 block">Translation Rule</span>
+                        <span className="text-[#555555] text-[11px]">Physical = Frame + {computedPageCalc.offsetHex}</span>
                       </div>
                     </div>
                   )}
@@ -723,8 +723,8 @@ return (
               </div>
 
               {/* Section 6 Knowledge Check */}
-              <div className="mt-6 p-4 rounded-2xl border border-stone-200 bg-stone-50">
-                <p className="text-xs font-bold text-stone-900 mb-2">
+              <div className="mt-6 p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                <p className="text-xs font-bold text-[#111111] mb-2">
                   Checkpoint Question: What is the primary difference between a TLB miss and a page fault?
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -746,7 +746,7 @@ return (
                           ? option.isCorrect
                             ? "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold"
                             : "border-rose-400 bg-rose-50 text-rose-950 font-bold"
-                          : "border-stone-200 bg-white hover:bg-stone-50 text-stone-700"
+                          : "border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] text-[#555555]"
                       }`}
                     >
                       <span className="font-mono mr-2">{option.id.toUpperCase()}.</span>
@@ -758,44 +758,44 @@ return (
             </section>
 
             {/* 7. DMA, I/O Devices, and Device Controllers */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 mb-2">
-                <span className="font-mono text-xs font-bold text-[#ea580c] uppercase tracking-wider">
+                <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                   Section 7
                 </span>
-                <span className="text-stone-300">•</span>
-                <span className="text-xs text-stone-500 font-medium">Asynchronous Hardware I/O</span>
+                <span className="text-neutral-300">•</span>
+                <span className="text-xs text-[#6B6B6B] font-medium">Asynchronous Hardware I/O</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b] tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                 7. Direct Memory Access (DMA) & Device Controllers
               </h2>
 
-              <p className="mt-3 text-sm text-stone-700 leading-relaxed">
+              <p className="mt-3 text-sm text-[#555555] leading-relaxed">
                 Without DMA, the CPU would be forced to execute programmed I/O loops, copying every byte from device registers into RAM. <strong>DMA</strong> offloads bulk data movement to the controller, freeing the CPU to execute application computation.
               </p>
 
-              <div className="mt-6 overflow-x-auto rounded-xl border border-stone-200 text-xs">
+              <div className="mt-6 overflow-x-auto rounded-xl border border-[#E5E5E5] text-xs">
                 <table className="w-full text-left">
-                  <thead className="bg-stone-100 font-bold text-stone-700 border-b border-stone-200">
+                  <thead className="bg-[#F4F4F5] font-bold text-[#555555] border-b border-[#E5E5E5]">
                     <tr>
                       <th className="p-3">Property</th>
                       <th className="p-3">Programmed I/O (PIO)</th>
                       <th className="p-3">Direct Memory Access (DMA)</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-200 text-stone-600">
-                    <tr className="hover:bg-stone-50">
-                      <td className="p-3 font-bold text-stone-900">Data Transfer Execution</td>
+                  <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
+                    <tr className="hover:bg-[#FAFAFA]">
+                      <td className="p-3 font-bold text-[#111111]">Data Transfer Execution</td>
                       <td className="p-3">CPU executes loops reading port/MMIO registers byte-by-byte</td>
                       <td className="p-3 font-bold text-emerald-800">Hardware controller moves data directly over PCIe bus into RAM</td>
                     </tr>
-                    <tr className="hover:bg-stone-50">
-                      <td className="p-3 font-bold text-stone-900">CPU Overhead</td>
+                    <tr className="hover:bg-[#FAFAFA]">
+                      <td className="p-3 font-bold text-[#111111]">CPU Overhead</td>
                       <td className="p-3 text-rose-700 font-bold">100% CPU utilization during transfer</td>
                       <td className="p-3 text-emerald-700 font-bold">Near 0% (CPU only sets up descriptor buffers)</td>
                     </tr>
-                    <tr className="hover:bg-stone-50">
-                      <td className="p-3 font-bold text-stone-900">Completion Notification</td>
+                    <tr className="hover:bg-[#FAFAFA]">
+                      <td className="p-3 font-bold text-[#111111]">Completion Notification</td>
                       <td className="p-3">CPU polling or synchronous return</td>
                       <td className="p-3">MSI-X hardware interrupt signals buffer ready</td>
                     </tr>
@@ -805,69 +805,69 @@ return (
             </section>
 
             {/* 8. Boot Firmware, Bootloaders, and Kernel Startup */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 mb-2">
-                <span className="font-mono text-xs font-bold text-[#ea580c] uppercase tracking-wider">
+                <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                   Section 8
                 </span>
-                <span className="text-stone-300">•</span>
-                <span className="text-xs text-stone-500 font-medium">Bootstrapping Sequence</span>
+                <span className="text-neutral-300">•</span>
+                <span className="text-xs text-[#6B6B6B] font-medium">Bootstrapping Sequence</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b] tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                 8. Boot Firmware, Bootloaders & Kernel Initialization
               </h2>
 
-              <p className="mt-3 text-sm text-stone-700 leading-relaxed">
+              <p className="mt-3 text-sm text-[#555555] leading-relaxed">
                 Bootstrapping is a chain of trust and hardware preparation. Each stage configures the minimum environment required to load the next stage.
               </p>
 
               {/* 6 Boot Stages Timeline */}
-              <div className="mt-6 space-y-3 text-xs text-stone-700">
-                <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 flex items-start gap-3">
-                  <span className="px-2 py-0.5 rounded bg-stone-900 text-white font-mono font-bold text-[10px]">1</span>
+              <div className="mt-6 space-y-3 text-xs text-[#555555]">
+                <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-start gap-3">
+                  <span className="px-2 py-0.5 rounded bg-[#111111] text-white font-mono font-bold text-[10px]">1</span>
                   <div>
-                    <p className="font-bold text-stone-900">Power-On & CPU Reset</p>
-                    <p className="text-stone-600 mt-0.5">CPU starts executing from architecture reset vector (e.g. 0xFFFFFFF0 in flash ROM).</p>
+                    <p className="font-bold text-[#111111]">Power-On & CPU Reset</p>
+                    <p className="text-[#555555] mt-0.5">CPU starts executing from architecture reset vector (e.g. 0xFFFFFFF0 in flash ROM).</p>
                   </div>
                 </div>
 
-                <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 flex items-start gap-3">
-                  <span className="px-2 py-0.5 rounded bg-stone-900 text-white font-mono font-bold text-[10px]">2</span>
+                <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-start gap-3">
+                  <span className="px-2 py-0.5 rounded bg-[#111111] text-white font-mono font-bold text-[10px]">2</span>
                   <div>
-                    <p className="font-bold text-stone-900">Firmware (UEFI / BIOS)</p>
-                    <p className="text-stone-600 mt-0.5">Initializes memory controller DRAM, PCIe bus enumeration, checks Secure Boot keys, finds EFI System Partition (ESP).</p>
+                    <p className="font-bold text-[#111111]">Firmware (UEFI / BIOS)</p>
+                    <p className="text-[#555555] mt-0.5">Initializes memory controller DRAM, PCIe bus enumeration, checks Secure Boot keys, finds EFI System Partition (ESP).</p>
                   </div>
                 </div>
 
-                <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 flex items-start gap-3">
-                  <span className="px-2 py-0.5 rounded bg-stone-900 text-white font-mono font-bold text-[10px]">3</span>
+                <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-start gap-3">
+                  <span className="px-2 py-0.5 rounded bg-[#111111] text-white font-mono font-bold text-[10px]">3</span>
                   <div>
-                    <p className="font-bold text-stone-900">Bootloader (GRUB)</p>
-                    <p className="text-stone-600 mt-0.5">Loads compressed kernel image (<code className="font-mono">vmlinuz</code>) and initial ramdisk (<code className="font-mono">initramfs</code>) into memory; passes kernel command-line arguments.</p>
+                    <p className="font-bold text-[#111111]">Bootloader (GRUB)</p>
+                    <p className="text-[#555555] mt-0.5">Loads compressed kernel image (<code className="font-mono">vmlinuz</code>) and initial ramdisk (<code className="font-mono">initramfs</code>) into memory; passes kernel command-line arguments.</p>
                   </div>
                 </div>
 
-                <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 flex items-start gap-3">
-                  <span className="px-2 py-0.5 rounded bg-stone-900 text-white font-mono font-bold text-[10px]">4</span>
+                <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-start gap-3">
+                  <span className="px-2 py-0.5 rounded bg-[#111111] text-white font-mono font-bold text-[10px]">4</span>
                   <div>
-                    <p className="font-bold text-stone-900">Initramfs (Early User Space)</p>
-                    <p className="text-stone-600 mt-0.5">Unpacks temporary root filesystem in RAM to load NVMe, RAID, or LUKS disk encryption drivers required to mount the real disk.</p>
+                    <p className="font-bold text-[#111111]">Initramfs (Early User Space)</p>
+                    <p className="text-[#555555] mt-0.5">Unpacks temporary root filesystem in RAM to load NVMe, RAID, or LUKS disk encryption drivers required to mount the real disk.</p>
                   </div>
                 </div>
 
-                <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 flex items-start gap-3">
-                  <span className="px-2 py-0.5 rounded bg-stone-900 text-white font-mono font-bold text-[10px]">5</span>
+                <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-start gap-3">
+                  <span className="px-2 py-0.5 rounded bg-[#111111] text-white font-mono font-bold text-[10px]">5</span>
                   <div>
-                    <p className="font-bold text-stone-900">Kernel Subsystem Initialization</p>
-                    <p className="text-stone-600 mt-0.5">Initializes page tables, interrupt descriptor tables (IDT), CPU scheduler, and mounts root filesystem <code className="font-mono">/</code>.</p>
+                    <p className="font-bold text-[#111111]">Kernel Subsystem Initialization</p>
+                    <p className="text-[#555555] mt-0.5">Initializes page tables, interrupt descriptor tables (IDT), CPU scheduler, and mounts root filesystem <code className="font-mono">/</code>.</p>
                   </div>
                 </div>
 
-                <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 flex items-start gap-3">
-                  <span className="px-2 py-0.5 rounded bg-stone-900 text-white font-mono font-bold text-[10px]">6</span>
+                <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-start gap-3">
+                  <span className="px-2 py-0.5 rounded bg-[#111111] text-white font-mono font-bold text-[10px]">6</span>
                   <div>
-                    <p className="font-bold text-stone-900">First User-Space Process (PID 1: systemd)</p>
-                    <p className="text-stone-600 mt-0.5">The kernel executes <code className="font-mono">/sbin/init</code>. PID 1 spawns logging, network managers, SSH daemon, and user login terminals.</p>
+                    <p className="font-bold text-[#111111]">First User-Space Process (PID 1: systemd)</p>
+                    <p className="text-[#555555] mt-0.5">The kernel executes <code className="font-mono">/sbin/init</code>. PID 1 spawns logging, network managers, SSH daemon, and user login terminals.</p>
                   </div>
                 </div>
               </div>
@@ -880,30 +880,30 @@ return (
         {/* ========================================================================= */}
         {activeTab === "interactive-lab" && (
           <div className="space-y-6">
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
                 <div>
-                  <span className="font-mono text-xs font-bold text-[#ea580c] uppercase tracking-wider">
+                  <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     Section 9 · Lab 2
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b] tracking-tight mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight mt-1">
                     Trace a Program from Compilation to Execution
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-1">
-                    Compile C programs, inspect ELF headers, disassemble machine instructions with <code className="font-mono bg-stone-100 px-1 rounded">objdump</code>, trace system calls with <code className="font-mono bg-stone-100 px-1 rounded">strace</code>, and explore live virtual memory maps in <code className="font-mono bg-stone-100 px-1 rounded">/proc/[pid]/maps</code>.
+                  <p className="text-xs sm:text-sm text-[#555555] mt-1">
+                    Compile C programs, inspect ELF headers, disassemble machine instructions with <code className="font-mono bg-[#F4F4F5] px-1 rounded">objdump</code>, trace system calls with <code className="font-mono bg-[#F4F4F5] px-1 rounded">strace</code>, and explore live virtual memory maps in <code className="font-mono bg-[#F4F4F5] px-1 rounded">/proc/[pid]/maps</code>.
                   </p>
                 </div>
 
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => handleExecuteCommand("help")}
-                    className="px-3 py-1.5 rounded-xl border border-stone-200 bg-stone-50 text-xs font-bold text-stone-700 hover:bg-stone-100 transition cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] text-xs font-bold text-[#555555] hover:bg-[#F4F4F5] transition cursor-pointer"
                   >
                     View Supported Commands
                   </button>
                   <button
                     onClick={() => setTerminalHistory([])}
-                    className="px-3 py-1.5 rounded-xl border border-stone-200 bg-white text-xs font-bold text-stone-600 hover:text-stone-900 transition cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:text-[#111111] transition cursor-pointer"
                   >
                     Clear Console
                   </button>
@@ -912,7 +912,7 @@ return (
 
               {/* Quick Command Launcher Pills */}
               <div className="mb-4">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-stone-400 mb-2">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 mb-2">
                   Quick Run Experiments:
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -932,7 +932,7 @@ return (
                     <button
                       key={cmd}
                       onClick={() => handleExecuteCommand(cmd)}
-                      className="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-orange-100 hover:text-[#ea580c] border border-stone-200 text-stone-700 font-mono text-[11px] transition cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-[#F4F4F5] hover:bg-orange-100 hover:text-[#C2410C] border border-[#E5E5E5] text-[#555555] font-mono text-[11px] transition cursor-pointer"
                     >
                       {cmd}
                     </button>
@@ -941,13 +941,13 @@ return (
               </div>
 
               {/* Simulated Linux Terminal Screen */}
-              <div className="rounded-2xl border border-stone-800 bg-[#121214] p-4 text-white font-mono text-xs shadow-xl">
-                <div className="flex items-center justify-between border-b border-stone-800 pb-2 mb-3 text-[11px] text-stone-400">
+              <div className="rounded-2xl border border-[#111111] bg-[#121214] p-4 text-white font-mono text-xs shadow-xl">
+                <div className="flex items-center justify-between border-b border-[#111111] pb-2 mb-3 text-[11px] text-neutral-400">
                   <div className="flex items-center gap-2">
                     <span className="h-3 w-3 rounded-full bg-rose-500 inline-block" />
                     <span className="h-3 w-3 rounded-full bg-amber-500 inline-block" />
                     <span className="h-3 w-3 rounded-full bg-emerald-500 inline-block" />
-                    <span className="ml-2 font-bold text-stone-300">prepspaces@arch-lab: ~/module2</span>
+                    <span className="ml-2 font-bold text-neutral-300">prepspaces@arch-lab: ~/module2</span>
                   </div>
                   <span>x86-64 GNU/Linux</span>
                 </div>
@@ -960,7 +960,7 @@ return (
                         <span className="text-emerald-400">prepspaces@arch-lab:~$</span>
                         <span>{item.cmd}</span>
                       </div>
-                      <pre className="text-stone-300 text-[11px] whitespace-pre-wrap leading-relaxed pl-2 border-l border-stone-800">
+                      <pre className="text-neutral-300 text-[11px] whitespace-pre-wrap leading-relaxed pl-2 border-l border-[#111111]">
                         {item.output}
                       </pre>
                     </div>
@@ -973,7 +973,7 @@ return (
                     e.preventDefault();
                     handleExecuteCommand();
                   }}
-                  className="mt-4 pt-3 border-t border-stone-800 flex items-center gap-2"
+                  className="mt-4 pt-3 border-t border-[#111111] flex items-center gap-2"
                 >
                   <span className="text-emerald-400 font-bold shrink-0">prepspaces@arch-lab:~$</span>
                   <input
@@ -981,11 +981,11 @@ return (
                     value={terminalInput}
                     onChange={(e) => setTerminalInput(e.target.value)}
                     placeholder="Type diagnostic command (e.g. readelf -h hello, strace ./hello, cat /proc/12460/maps)..."
-                    className="flex-1 bg-transparent text-white focus:outline-hidden text-xs font-mono placeholder:text-stone-600"
+                    className="flex-1 bg-transparent text-white focus:outline-hidden text-xs font-mono placeholder:text-[#555555]"
                   />
                   <button
                     type="submit"
-                    className="px-3 py-1 rounded bg-[#ea580c] hover:bg-orange-600 text-white font-bold text-[11px] transition cursor-pointer"
+                    className="px-3 py-1 rounded bg-[#C2410C] hover:bg-orange-600 text-white font-bold text-[11px] transition cursor-pointer"
                   >
                     Run
                   </button>
@@ -993,25 +993,25 @@ return (
               </div>
 
               {/* Lab Guided Experiments Breakdown */}
-              <div className="mt-8 pt-6 border-t border-stone-200 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-stone-700">
-                <div className="p-3.5 rounded-xl border border-stone-200 bg-stone-50">
-                  <p className="font-bold text-stone-900">ELF Headers & Machine Code</p>
-                  <p className="mt-1 text-stone-600 leading-relaxed">
-                    Examine <code className="font-mono bg-stone-200 px-1 rounded">readelf -l hello</code>. Notice how ELF specifies memory protection flags: <code className="font-mono">R E</code> (Read + Execute) for code, and <code className="font-mono">RW</code> (Read + Write) for data. The processor will never allow code execution on data pages!
+              <div className="mt-8 pt-6 border-t border-[#E5E5E5] grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-[#555555]">
+                <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                  <p className="font-bold text-[#111111]">ELF Headers & Machine Code</p>
+                  <p className="mt-1 text-[#555555] leading-relaxed">
+                    Examine <code className="font-mono bg-[#E5E5E5] px-1 rounded">readelf -l hello</code>. Notice how ELF specifies memory protection flags: <code className="font-mono">R E</code> (Read + Execute) for code, and <code className="font-mono">RW</code> (Read + Write) for data. The processor will never allow code execution on data pages!
                   </p>
                 </div>
 
-                <div className="p-3.5 rounded-xl border border-stone-200 bg-stone-50">
-                  <p className="font-bold text-stone-900">System Call Tracing (strace)</p>
-                  <p className="mt-1 text-stone-600 leading-relaxed">
+                <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                  <p className="font-bold text-[#111111]">System Call Tracing (strace)</p>
+                  <p className="mt-1 text-[#555555] leading-relaxed">
                     Notice how <code className="font-mono">printf()</code> invokes <code className="font-mono">write(1, ...)</code>. The C library buffers characters until a newline or explicit <code className="font-mono">fflush()</code> before making the expensive Ring 0 system call transition.
                   </p>
                 </div>
 
-                <div className="p-3.5 rounded-xl border border-stone-200 bg-stone-50">
-                  <p className="font-bold text-stone-900">Live Virtual Memory Maps</p>
-                  <p className="mt-1 text-stone-600 leading-relaxed">
-                    Run <code className="font-mono bg-stone-200 px-1 rounded">cat /proc/12460/maps</code>. Identify the stack (grows down), heap (grows up), and dynamic glibc library mappings created via <code className="font-mono">mmap()</code>.
+                <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                  <p className="font-bold text-[#111111]">Live Virtual Memory Maps</p>
+                  <p className="mt-1 text-[#555555] leading-relaxed">
+                    Run <code className="font-mono bg-[#E5E5E5] px-1 rounded">cat /proc/12460/maps</code>. Identify the stack (grows down), heap (grows up), and dynamic glibc library mappings created via <code className="font-mono">mmap()</code>.
                   </p>
                 </div>
               </div>
@@ -1023,28 +1023,28 @@ return (
         {/* TAB 3: LAB REPORT CHECKLIST (§10)                                         */}
         {/* ========================================================================= */}
         {activeTab === "checklist" && (
-          <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-stone-200">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <span className="font-mono text-xs font-bold text-[#ea580c] uppercase tracking-wider">
+                <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                   Section 10 · Laboratory Report
                 </span>
-                <h2 className="text-xl sm:text-2xl font-black text-[#18181b] tracking-tight mt-1">
+                <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight mt-1">
                   Module 2 Lab Completion Checklist & Answers
                 </h2>
-                <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                <p className="text-xs sm:text-sm text-[#555555] mt-1">
                   Track your laboratory observations across the compilation, assembly, process inspection, and system call tracing experiments.
                 </p>
               </div>
 
               <div className="flex items-center gap-3">
                 <div className="text-right">
-                  <p className="text-[11px] font-mono text-stone-400 uppercase tracking-wider">Progress</p>
-                  <p className="text-lg font-black text-[#ea580c]">{completedChecklistCount} / 8 Complete</p>
+                  <p className="text-[11px] font-mono text-neutral-400 uppercase tracking-wider">Progress</p>
+                  <p className="text-lg font-black text-[#C2410C]">{completedChecklistCount} / 8 Complete</p>
                 </div>
-                <div className="w-16 h-2 rounded-full bg-stone-200 overflow-hidden">
+                <div className="w-16 h-2 rounded-full bg-[#E5E5E5] overflow-hidden">
                   <div
-                    className="h-full bg-[#ea580c] transition-all duration-300"
+                    className="h-full bg-[#C2410C] transition-all duration-300"
                     style={{ width: `${(completedChecklistCount / 8) * 100}%` }}
                   />
                 </div>
@@ -1103,23 +1103,23 @@ return (
                     className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-start gap-3.5 ${
                       isChecked
                         ? "border-emerald-300 bg-emerald-50/50"
-                        : "border-stone-200 bg-stone-50/50 hover:bg-stone-50"
+                        : "border-[#E5E5E5] bg-[#FAFAFA]/50 hover:bg-[#FAFAFA]"
                     }`}
                   >
                     <div
                       className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border mt-0.5 transition-colors ${
                         isChecked
                           ? "border-emerald-600 bg-emerald-600 text-white"
-                          : "border-stone-300 bg-white"
+                          : "border-[#D4D4D8] bg-white"
                       }`}
                     >
                       {isChecked && <Check size={13} strokeWidth={3} />}
                     </div>
                     <div>
-                      <h3 className={`text-xs sm:text-sm font-bold ${isChecked ? "text-emerald-950" : "text-stone-900"}`}>
+                      <h3 className={`text-xs sm:text-sm font-bold ${isChecked ? "text-emerald-950" : "text-[#111111]"}`}>
                         {item.title}
                       </h3>
-                      <p className="text-xs text-stone-600 mt-0.5 leading-relaxed">{item.desc}</p>
+                      <p className="text-xs text-[#555555] mt-0.5 leading-relaxed">{item.desc}</p>
                     </div>
                   </div>
                 );
@@ -1127,9 +1127,9 @@ return (
             </div>
 
             {/* Copy Lab Template Report */}
-            <div className="mt-8 pt-6 border-t border-stone-200">
+            <div className="mt-8 pt-6 border-t border-[#E5E5E5]">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-bold text-stone-900">Module 2 Formal Lab Report Answers Template</h3>
+                <h3 className="text-sm font-bold text-[#111111]">Module 2 Formal Lab Report Answers Template</h3>
                 <button
                   onClick={() =>
                     copyCode(
@@ -1137,7 +1137,7 @@ return (
                       "lab2-template"
                     )
                   }
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 bg-stone-50 text-xs font-bold text-stone-700 hover:bg-stone-100 transition cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] text-xs font-bold text-[#555555] hover:bg-[#F4F4F5] transition cursor-pointer"
                 >
                   {copiedCodeId === "lab2-template" ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
                   <span>{copiedCodeId === "lab2-template" ? "Copied Answers!" : "Copy Report Answers Template"}</span>
@@ -1151,16 +1151,16 @@ return (
         {/* TAB 4: KNOWLEDGE ASSESSMENT QUIZ (§11)                                    */}
         {/* ========================================================================= */}
         {activeTab === "quiz" && (
-          <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-stone-200">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <span className="font-mono text-xs font-bold text-[#ea580c] uppercase tracking-wider">
+                <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                   Section 11 · University Assessment
                 </span>
-                <h2 className="text-xl sm:text-2xl font-black text-[#18181b] tracking-tight mt-1">
+                <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight mt-1">
                   Module 2 Architecture Assessment Quiz
                 </h2>
-                <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                <p className="text-xs sm:text-sm text-[#555555] mt-1">
                   8 in-depth computer architecture questions testing your understanding of registers, privilege rings, context switching, paging, DMA, and boot sequences.
                 </p>
               </div>
@@ -1168,10 +1168,10 @@ return (
               <div className="flex items-center gap-3">
                 {quizSubmitted ? (
                   <div className="flex items-center gap-3 p-2.5 rounded-xl bg-orange-50 border border-orange-200">
-                    <Award size={22} className="text-[#ea580c]" />
+                    <Award size={22} className="text-[#C2410C]" />
                     <div>
-                      <p className="text-[11px] font-mono text-stone-500 uppercase">Final Score</p>
-                      <p className="text-base font-extrabold text-[#ea580c]">
+                      <p className="text-[11px] font-mono text-[#6B6B6B] uppercase">Final Score</p>
+                      <p className="text-base font-extrabold text-[#C2410C]">
                         {calculateQuizScore()} / 8 Marks ({Math.round((calculateQuizScore() / 8) * 100)}%)
                       </p>
                     </div>
@@ -1182,8 +1182,8 @@ return (
                     disabled={Object.keys(quizAnswers).length < 8}
                     className={`px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow-sm transition-all cursor-pointer ${
                       Object.keys(quizAnswers).length === 8
-                        ? "bg-[#ea580c] text-white hover:bg-orange-600 shadow-orange-500/20"
-                        : "bg-stone-200 text-stone-400 cursor-not-allowed"
+                        ? "bg-[#C2410C] text-white hover:bg-orange-600 shadow-orange-500/20"
+                        : "bg-[#E5E5E5] text-neutral-400 cursor-not-allowed"
                     }`}
                   >
                     Submit Answers ({Object.keys(quizAnswers).length}/8 Answered)
@@ -1200,10 +1200,10 @@ return (
                 const isCorrect = selectedOption === q.correctIndex;
 
                 return (
-                  <div key={q.id} className="p-5 rounded-2xl border border-stone-200 bg-stone-50/60">
+                  <div key={q.id} className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
                     <div className="flex items-start justify-between gap-3">
-                      <h3 className="text-xs sm:text-sm font-bold text-stone-900 leading-snug">
-                        <span className="font-mono text-[#ea580c] mr-2">Q{idx + 1}.</span>
+                      <h3 className="text-xs sm:text-sm font-bold text-[#111111] leading-snug">
+                        <span className="font-mono text-[#C2410C] mr-2">Q{idx + 1}.</span>
                         {q.question}
                       </h3>
                       {quizSubmitted && (
@@ -1220,7 +1220,7 @@ return (
                     <div className="mt-3.5 space-y-2">
                       {q.options.map((option, optIdx) => {
                         const isThisSelected = selectedOption === optIdx;
-                        let btnStyle = "border-stone-200 bg-white text-stone-700 hover:bg-stone-50";
+                        let btnStyle = "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]";
 
                         if (quizSubmitted) {
                           if (optIdx === q.correctIndex) {
@@ -1228,7 +1228,7 @@ return (
                           } else if (isThisSelected && !isCorrect) {
                             btnStyle = "border-rose-400 bg-rose-50 text-rose-950 font-bold line-through";
                           } else {
-                            btnStyle = "border-stone-200 bg-stone-100 text-stone-400 opacity-60";
+                            btnStyle = "border-[#E5E5E5] bg-[#F4F4F5] text-neutral-400 opacity-60";
                           }
                         } else if (isThisSelected) {
                           btnStyle = "border-orange-500 bg-orange-50 text-orange-950 font-bold";
@@ -1242,7 +1242,7 @@ return (
                             className={`w-full text-left p-3 rounded-xl border text-xs transition-all flex items-center justify-between gap-2 cursor-pointer ${btnStyle}`}
                           >
                             <span>
-                              <span className="font-mono font-bold mr-2 text-stone-400">
+                              <span className="font-mono font-bold mr-2 text-neutral-400">
                                 {String.fromCharCode(65 + optIdx)}.
                               </span>
                               {option}
@@ -1256,9 +1256,9 @@ return (
                     </div>
 
                     {quizSubmitted && (
-                      <div className="mt-3 p-3 rounded-xl bg-stone-100 border border-stone-200/80 text-xs text-stone-700">
-                        <p className="font-bold text-stone-900 mb-1">Architectural Explanation:</p>
-                        <p className="leading-relaxed text-stone-600">{q.explanation}</p>
+                      <div className="mt-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]/80 text-xs text-[#555555]">
+                        <p className="font-bold text-[#111111] mb-1">Architectural Explanation:</p>
+                        <p className="leading-relaxed text-[#555555]">{q.explanation}</p>
                       </div>
                     )}
                   </div>
@@ -1273,7 +1273,7 @@ return (
                     setQuizAnswers({});
                     setQuizSubmitted(false);
                   }}
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-stone-200 bg-white font-bold text-xs text-stone-700 hover:bg-stone-50 transition cursor-pointer"
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#E5E5E5] bg-white font-bold text-xs text-[#555555] hover:bg-[#FAFAFA] transition cursor-pointer"
                 >
                   <RotateCcw size={15} />
                   <span>Retake Quiz</span>
@@ -1286,78 +1286,78 @@ return (
         {/* ========================================================================= */}
         {/* SECTION 12: UNIVERSITY REFERENCES & NEXT MODULE PREVIEW                   */}
         {/* ========================================================================= */}
-        <section className="mt-8 rounded-3xl border border-[#e7e3da] bg-white/80 p-6 sm:p-8 backdrop-blur-xl shadow-xs">
+        <section className="mt-8 rounded-xl border border-[#E5E5E5] bg-white/80 p-6 sm:p-8  shadow-xs">
           <div className="flex items-center gap-2 mb-2">
-            <span className="font-mono text-xs font-bold text-[#ea580c] uppercase tracking-wider">
+            <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
               Section 12
             </span>
-            <span className="text-stone-300">•</span>
-            <span className="text-xs text-stone-500 font-medium">Curricular References</span>
+            <span className="text-neutral-300">•</span>
+            <span className="text-xs text-[#6B6B6B] font-medium">Curricular References</span>
           </div>
 
-          <h2 className="text-xl sm:text-2xl font-black text-[#18181b] tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
             University-Level Reference Materials
           </h2>
 
-          <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-stone-700">
-            <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50/70">
-              <h3 className="font-bold text-stone-900 text-sm">MIT 6.1810 — Operating System Engineering</h3>
-              <p className="mt-1 text-stone-600 leading-relaxed">
+          <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-[#555555]">
+            <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
+              <h3 className="font-bold text-[#111111] text-sm">MIT 6.1810 — Operating System Engineering</h3>
+              <p className="mt-1 text-[#555555] leading-relaxed">
                 System calls, traps, virtual memory, page tables, interrupts, and RISC-V privileged execution in xv6.
               </p>
               <a
                 href="https://pdos.csail.mit.edu/6.1810/2025/"
                 target="_blank"
                 rel="noreferrer"
-                className="mt-2.5 inline-flex items-center gap-1 font-bold text-[#ea580c] hover:underline"
+                className="mt-2.5 inline-flex items-center gap-1 font-bold text-[#C2410C] hover:underline"
               >
                 <span>MIT 6.1810 Course Materials</span>
                 <ArrowRight size={13} />
               </a>
             </div>
 
-            <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50/70">
-              <h3 className="font-bold text-stone-900 text-sm">Computer Systems: A Programmer's Perspective (CS:APP)</h3>
-              <p className="mt-1 text-stone-600 leading-relaxed">
+            <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
+              <h3 className="font-bold text-[#111111] text-sm">Computer Systems: A Programmer's Perspective (CS:APP)</h3>
+              <p className="mt-1 text-[#555555] leading-relaxed">
                 By Randal E. Bryant and David R. O'Hallaron (Carnegie Mellon University). Machine-level execution, assembly, memory hierarchy, linking, and virtual memory.
               </p>
               <a
                 href="https://csapp.cs.cmu.edu/"
                 target="_blank"
                 rel="noreferrer"
-                className="mt-2.5 inline-flex items-center gap-1 font-bold text-[#ea580c] hover:underline"
+                className="mt-2.5 inline-flex items-center gap-1 font-bold text-[#C2410C] hover:underline"
               >
                 <span>CMU CS:APP Resources</span>
                 <ArrowRight size={13} />
               </a>
             </div>
 
-            <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50/70">
-              <h3 className="font-bold text-stone-900 text-sm">Intel® 64 and IA-32 Architectures Software Developer’s Manual</h3>
-              <p className="mt-1 text-stone-600 leading-relaxed">
+            <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
+              <h3 className="font-bold text-[#111111] text-sm">Intel® 64 and IA-32 Architectures Software Developer’s Manual</h3>
+              <p className="mt-1 text-[#555555] leading-relaxed">
                 The definitive hardware reference for instruction behavior, privilege levels, exceptions, multi-level paging (PML4/PML5), interrupts, and processor control registers.
               </p>
               <a
                 href="https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html"
                 target="_blank"
                 rel="noreferrer"
-                className="mt-2.5 inline-flex items-center gap-1 font-bold text-[#ea580c] hover:underline"
+                className="mt-2.5 inline-flex items-center gap-1 font-bold text-[#C2410C] hover:underline"
               >
                 <span>Intel Architecture Manuals</span>
                 <ArrowRight size={13} />
               </a>
             </div>
 
-            <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50/70">
-              <h3 className="font-bold text-stone-900 text-sm">Official Linux Kernel DMA & Memory Documentation</h3>
-              <p className="mt-1 text-stone-600 leading-relaxed">
+            <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
+              <h3 className="font-bold text-[#111111] text-sm">Official Linux Kernel DMA & Memory Documentation</h3>
+              <p className="mt-1 text-[#555555] leading-relaxed">
                 Kernel internals for memory management, DMA-mapping APIs, cache coherency, and device driver frameworks.
               </p>
               <a
                 href="https://docs.kernel.org/"
                 target="_blank"
                 rel="noreferrer"
-                className="mt-2.5 inline-flex items-center gap-1 font-bold text-[#ea580c] hover:underline"
+                className="mt-2.5 inline-flex items-center gap-1 font-bold text-[#C2410C] hover:underline"
               >
                 <span>Official Kernel Documentation</span>
                 <ArrowRight size={13} />
@@ -1378,7 +1378,7 @@ return (
         </section>
 
         {/* Global Footer */}
-        <footer className="mt-12 text-center text-xs text-stone-400 py-6">
+        <footer className="mt-12 text-center text-xs text-neutral-400 py-6">
           © {new Date().getFullYear()} PrepSpaces. Operating Systems Master Curriculum.
         </footer>
       </div>

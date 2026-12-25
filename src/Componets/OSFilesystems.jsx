@@ -222,7 +222,7 @@ export default function OSFilesystems() {
         ? "bg-rose-100 text-rose-800 border-rose-300"
         : isOverBackgroundLimit
         ? "bg-amber-100 text-amber-800 border-amber-300"
-        : "bg-blue-100 text-blue-800 border-blue-300",
+        : "bg-[#F4F4F5] text-[#111111] border-[#D4D4D8]",
     };
   }, [dirtyPagesMB, fsyncTriggered]);
 
@@ -382,7 +382,7 @@ Observation:
     return <ModuleErrorState track="os" currentModuleId="filesystems" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col font-sans selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-orange-500 selection:text-white">
 
       {/* Main Container */}
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -393,7 +393,7 @@ return (
       />
 
         {/* Module Header / Hero Banner */}
-        <div className="mb-8 p-6 sm:p-8 rounded-3xl bg-white border border-[#e7e3da] shadow-xs relative overflow-hidden">
+        <div className="mb-8 p-6 sm:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs relative overflow-hidden">
           <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-orange-100/60 via-amber-50/40 to-transparent rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
 
           <div className="relative z-10">
@@ -402,8 +402,8 @@ return (
                 <BookOpen size={12} className="text-orange-600" />
                 Module 13 · Core OS Engineering
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-stone-100 text-stone-700 border border-stone-200">
-                <HardDrive size={12} className="text-stone-600" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
+                <HardDrive size={12} className="text-[#555555]" />
                 Storage Internals & VFS
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
@@ -412,40 +412,40 @@ return (
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#18181b]">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#111111]">
               Filesystems and Storage Architecture
             </h1>
 
-            <p className="mt-3 text-base sm:text-lg text-stone-600 max-w-4xl leading-relaxed">
-              Trace the complete journey from a human-readable path like <code className="font-mono text-sm bg-stone-100 px-1.5 py-0.5 rounded text-orange-700">/home/student/report.txt</code> through
+            <p className="mt-3 text-base sm:text-lg text-[#555555] max-w-4xl leading-relaxed">
+              Trace the complete journey from a human-readable path like <code className="font-mono text-sm bg-[#F4F4F5] px-1.5 py-0.5 rounded text-orange-700">/home/student/report.txt</code> through
               directory entries, inode metadata, cached memory pages, extent trees, journaling transactions, and physical block
               storage. Build a complete Python filesystem inspector to audit Linux storage internals.
             </p>
 
             {/* Quick Metrics Bar */}
-            <div className="mt-6 pt-6 border-t border-stone-200/80 grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div className="mt-6 pt-6 border-t border-[#E5E5E5]/80 grid grid-cols-2 sm:grid-cols-4 gap-4">
               <div>
-                <div className="text-xs font-mono text-stone-500 uppercase tracking-wider">Lessons Covered</div>
-                <div className="text-base font-bold text-stone-900 mt-0.5">8 In-Depth Topics</div>
+                <div className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">Lessons Covered</div>
+                <div className="text-base font-bold text-[#111111] mt-0.5">8 In-Depth Topics</div>
               </div>
               <div>
-                <div className="text-xs font-mono text-stone-500 uppercase tracking-wider">Architectures Compared</div>
+                <div className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">Architectures Compared</div>
                 <div className="text-base font-bold text-orange-600 mt-0.5">ext4, XFS, Btrfs, ZFS</div>
               </div>
               <div>
-                <div className="text-xs font-mono text-stone-500 uppercase tracking-wider">Interactive Simulators</div>
-                <div className="text-base font-bold text-stone-900 mt-0.5">4 Visual Engines</div>
+                <div className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">Interactive Simulators</div>
+                <div className="text-base font-bold text-[#111111] mt-0.5">4 Visual Engines</div>
               </div>
               <div>
-                <div className="text-xs font-mono text-stone-500 uppercase tracking-wider">Practical Capstone</div>
-                <div className="text-base font-bold text-stone-900 mt-0.5">Python fs_inspector.py</div>
+                <div className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">Practical Capstone</div>
+                <div className="text-base font-bold text-[#111111] mt-0.5">Python fs_inspector.py</div>
               </div>
             </div>
           </div>
         </div>
 
         {/* Tab Switcher Navigation */}
-        <div className="flex border-b border-[#e7e3da] mb-8 space-x-2 sm:space-x-4 overflow-x-auto">
+        <div className="flex border-b border-[#E5E5E5] mb-8 space-x-2 sm:space-x-4 overflow-x-auto">
           {[
             { id: "theory", label: "Curriculum & Lessons", icon: BookOpen },
             { id: "interactive-lab", label: "Interactive Simulators", icon: Sliders },
@@ -461,7 +461,7 @@ return (
                 className={`flex items-center gap-2 py-3 px-4 font-medium text-sm border-b-2 transition-all whitespace-nowrap ${
                   isActive
                     ? "border-orange-600 text-orange-600 font-bold"
-                    : "border-transparent text-stone-600 hover:text-stone-900 hover:border-stone-300"
+                    : "border-transparent text-[#555555] hover:text-[#111111] hover:border-[#D4D4D8]"
                 }`}
               >
                 <Icon size={16} />
@@ -469,7 +469,7 @@ return (
                 {tab.badge && (
                   <span
                     className={`ml-1.5 px-2 py-0.5 text-xs rounded-full font-mono ${
-                      isActive ? "bg-orange-100 text-orange-700" : "bg-stone-100 text-stone-600"
+                      isActive ? "bg-orange-100 text-orange-700" : "bg-[#F4F4F5] text-[#555555]"
                     }`}
                   >
                     {tab.badge}
@@ -486,22 +486,22 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-10">
             {/* Lesson 1: Files, Directories, and File Descriptors */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 font-bold font-mono">
                   01
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     File Abstractions, Directories and File Descriptors
                   </h2>
-                  <p className="text-xs font-mono text-stone-500 uppercase tracking-wider">
+                  <p className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">
                     Everything is a File · Process Descriptor Table · Open File Descriptions · Path Resolution
                   </p>
                 </div>
               </div>
 
-              <div className="prose prose-stone max-w-none text-stone-700 space-y-4 text-sm sm:text-base leading-relaxed">
+              <div className="prose prose-stone max-w-none text-[#555555] space-y-4 text-sm sm:text-base leading-relaxed">
                 <p>
                   In Unix-like systems, the file abstraction unifies access to disparate kernel objects. A regular file,
                   a directory, a terminal device, a named pipe (FIFO), and a network socket can all be accessed through
@@ -510,10 +510,10 @@ return (
                   <code className="font-mono text-xs">close()</code>.
                 </p>
 
-                <h3 className="text-lg font-bold text-stone-900 mt-6">
+                <h3 className="text-lg font-bold text-[#111111] mt-6">
                   The Three-Tier Descriptor Architecture
                 </h3>
-                <div className="p-5 rounded-2xl bg-[#1e1e24] text-stone-200 font-mono text-xs sm:text-sm space-y-3 border border-stone-800">
+                <div className="p-5 rounded-2xl bg-[#1e1e24] text-neutral-200 font-mono text-xs sm:text-sm space-y-3 border border-[#111111]">
                   <div className="flex items-start gap-3">
                     <span className="text-orange-400 font-bold shrink-0">1. File Descriptor (fd):</span>
                     <span>A small integer (<code className="text-amber-300">0, 1, 2, 3...</code>) indexing the process's private descriptor table. Local to the process!</span>
@@ -528,8 +528,8 @@ return (
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs sm:text-sm text-stone-700 space-y-1.5">
-                  <div className="font-bold text-stone-900 font-sans">Why This Separation Matters:</div>
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm text-[#555555] space-y-1.5">
+                  <div className="font-bold text-[#111111] font-sans">Why This Separation Matters:</div>
                   <div>• Calling <code className="font-mono">open()</code> twice on the same file creates two independent open file descriptions with independent file offsets.</div>
                   <div>• Calling <code className="font-mono">dup()</code> or <code className="font-mono">fork()</code> shares the open file description, meaning both processes advance the exact same file offset!</div>
                 </div>
@@ -537,34 +537,34 @@ return (
             </section>
 
             {/* Lesson 2: Inodes, Links, and Permissions */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 font-bold font-mono">
                   02
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Inodes, Directory Entries, Links and Permissions
                   </h2>
-                  <p className="text-xs font-mono text-stone-500 uppercase tracking-wider">
+                  <p className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">
                     Inodes vs Dentries · Hard Links · Symlinks · Unix Permission Bits · SUID/SGID/Sticky
                   </p>
                 </div>
               </div>
 
-              <div className="prose prose-stone max-w-none text-stone-700 space-y-4 text-sm sm:text-base leading-relaxed">
+              <div className="prose prose-stone max-w-none text-[#555555] space-y-4 text-sm sm:text-base leading-relaxed">
                 <p>
                   An <strong>inode (index node)</strong> stores all metadata about a filesystem object except its filename.
                   A <strong>directory entry (dentry)</strong> is a simple name-to-inode mapping table.
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <h3 className="text-sm font-bold text-stone-900 flex items-center gap-2 mb-2">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <h3 className="text-sm font-bold text-[#111111] flex items-center gap-2 mb-2">
                       <Link2 size={16} className="text-orange-600" />
                       Hard Links: Same Inode
                     </h3>
-                    <ul className="text-xs text-stone-600 space-y-1 list-disc list-inside">
+                    <ul className="text-xs text-[#555555] space-y-1 list-disc list-inside">
                       <li>Multiple directory entries pointing to the identical inode number.</li>
                       <li>Increments the inode's <code className="font-mono text-xs">st_nlink</code> counter.</li>
                       <li>Deleting one name only decrements the link count. Data is freed only when <code className="font-mono text-xs">st_nlink == 0</code> and no process holds an open fd.</li>
@@ -572,12 +572,12 @@ return (
                     </ul>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <h3 className="text-sm font-bold text-stone-900 flex items-center gap-2 mb-2">
-                      <Share2 size={16} className="text-blue-600" />
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <h3 className="text-sm font-bold text-[#111111] flex items-center gap-2 mb-2">
+                      <Share2 size={16} className="text-[#111111]" />
                       Symbolic Links: Path Pointers
                     </h3>
-                    <ul className="text-xs text-stone-600 space-y-1 list-disc list-inside">
+                    <ul className="text-xs text-[#555555] space-y-1 list-disc list-inside">
                       <li>An independent file with its own unique inode number.</li>
                       <li>File contents store the string path to the target.</li>
                       <li>Can point across different filesystems and disk mounts.</li>
@@ -595,43 +595,43 @@ return (
             </section>
 
             {/* Lesson 3: Block Layout and Extents */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 font-bold font-mono">
                   03
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Block Layout, Extent Allocation & Free-Space Tracking
                   </h2>
-                  <p className="text-xs font-mono text-stone-500 uppercase tracking-wider">
+                  <p className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">
                     Contiguous vs Extent Allocation · Free-Space Bitmaps · 119 MB for 1 Billion Blocks
                   </p>
                 </div>
               </div>
 
-              <div className="prose prose-stone max-w-none text-stone-700 space-y-4 text-sm sm:text-base leading-relaxed">
+              <div className="prose prose-stone max-w-none text-[#555555] space-y-4 text-sm sm:text-base leading-relaxed">
                 <p>
                   Early filesystems indexed files using direct and multi-level indirect block pointers (e.g. ext2/ext3).
                   Modern filesystems (ext4, XFS, Btrfs) use <strong>extent trees</strong>:
                 </p>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs sm:text-sm font-mono space-y-1">
-                  <div className="font-bold text-stone-900 font-sans">Extent Representation: (start_block, length)</div>
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm font-mono space-y-1">
+                  <div className="font-bold text-[#111111] font-sans">Extent Representation: (start_block, length)</div>
                   <div>• Extent 1: Physical blocks 1000 - 1127 (Length: 128 blocks = 512 KB)</div>
                   <div>• Extent 2: Physical blocks 8000 - 8063 (Length: 64 blocks = 256 KB)</div>
-                  <div className="text-stone-500 text-[11px] font-sans mt-2">
+                  <div className="text-[#6B6B6B] text-[11px] font-sans mt-2">
                     A single extent header covers hundreds of contiguous blocks, eliminating massive indirect block pointer overhead.
                   </div>
                 </div>
 
-                <h3 className="text-lg font-bold text-stone-900 mt-6">
+                <h3 className="text-lg font-bold text-[#111111] mt-6">
                   Free-Space Bitmap Storage Formula
                 </h3>
                 <p>
                   To track block allocations, a filesystem uses 1 bit per physical block. For a filesystem with \(N\) blocks:
                 </p>
-                <div className="p-4 rounded-2xl bg-[#1e1e24] text-stone-200 font-mono text-xs sm:text-sm">
+                <div className="p-4 rounded-2xl bg-[#1e1e24] text-neutral-200 font-mono text-xs sm:text-sm">
                   Bitmap Storage = N / 8 bytes
                   <br />
                   For 1,000,000,000 blocks (4 TB at 4KB block size):
@@ -642,30 +642,30 @@ return (
             </section>
 
             {/* Lesson 4: Journaling and Crash Recovery */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 font-bold font-mono">
                   04
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Journaling, Metadata Consistency & Crash Recovery
                   </h2>
-                  <p className="text-xs font-mono text-stone-500 uppercase tracking-wider">
+                  <p className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">
                     Write-Ahead Logging · Transactions · Commit Records · fsync() Durability
                   </p>
                 </div>
               </div>
 
-              <div className="prose prose-stone max-w-none text-stone-700 space-y-4 text-sm sm:text-base leading-relaxed">
+              <div className="prose prose-stone max-w-none text-[#555555] space-y-4 text-sm sm:text-base leading-relaxed">
                 <p>
                   Creating or appending to a file requires multiple separate disk writes: allocating data blocks, updating
                   the free bitmap, writing the new inode, and adding the directory entry. If power fails halfway through,
                   the filesystem structures become corrupted.
                 </p>
 
-                <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-2 text-xs sm:text-sm text-stone-700">
-                  <div className="font-bold text-stone-900 font-sans">The 5-Step Journaling Protocol:</div>
+                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs sm:text-sm text-[#555555]">
+                  <div className="font-bold text-[#111111] font-sans">The 5-Step Journaling Protocol:</div>
                   <div>1. <strong>Prepare:</strong> Changes assembled in memory.</div>
                   <div>2. <strong>Write Journal:</strong> Metadata written sequentially to the on-disk journal log.</div>
                   <div>3. <strong>Commit:</strong> Commit record flushed to journal with a hardware storage barrier. <em>The transaction is now legally committed!</em></div>
@@ -683,43 +683,43 @@ return (
             </section>
 
             {/* Lesson 5: VFS and Mount Points */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 font-bold font-mono">
                   05
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Virtual Filesystem (VFS) and Mount Architecture
                   </h2>
-                  <p className="text-xs font-mono text-stone-500 uppercase tracking-wider">
+                  <p className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">
                     Kernel Abstraction Layer · struct file_operations · Mount Points · Mount Namespaces
                   </p>
                 </div>
               </div>
 
-              <div className="prose prose-stone max-w-none text-stone-700 space-y-4 text-sm sm:text-base leading-relaxed">
+              <div className="prose prose-stone max-w-none text-[#555555] space-y-4 text-sm sm:text-base leading-relaxed">
                 <p>
                   The Linux <strong>Virtual Filesystem (VFS)</strong> provides an object-oriented kernel abstraction layer.
                   Applications interact with standard VFS objects:
                 </p>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 my-4 font-mono text-xs">
-                  <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 text-center">
-                    <div className="font-bold text-stone-900">superblock</div>
-                    <div className="text-stone-500 text-[10px] mt-0.5">Filesystem instance</div>
+                  <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
+                    <div className="font-bold text-[#111111]">superblock</div>
+                    <div className="text-[#6B6B6B] text-[10px] mt-0.5">Filesystem instance</div>
                   </div>
-                  <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 text-center">
-                    <div className="font-bold text-stone-900">inode</div>
-                    <div className="text-stone-500 text-[10px] mt-0.5">Object metadata</div>
+                  <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
+                    <div className="font-bold text-[#111111]">inode</div>
+                    <div className="text-[#6B6B6B] text-[10px] mt-0.5">Object metadata</div>
                   </div>
-                  <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 text-center">
-                    <div className="font-bold text-stone-900">dentry</div>
-                    <div className="text-stone-500 text-[10px] mt-0.5">Directory path cache</div>
+                  <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
+                    <div className="font-bold text-[#111111]">dentry</div>
+                    <div className="text-[#6B6B6B] text-[10px] mt-0.5">Directory path cache</div>
                   </div>
-                  <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 text-center">
-                    <div className="font-bold text-stone-900">file</div>
-                    <div className="text-stone-500 text-[10px] mt-0.5">Open file description</div>
+                  <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
+                    <div className="font-bold text-[#111111]">file</div>
+                    <div className="text-[#6B6B6B] text-[10px] mt-0.5">Open file description</div>
                   </div>
                 </div>
 
@@ -731,31 +731,31 @@ return (
             </section>
 
             {/* Lesson 6: Page Cache and Durability */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 font-bold font-mono">
                   06
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Page Cache, Buffering and fsync() Durability
                   </h2>
-                  <p className="text-xs font-mono text-stone-500 uppercase tracking-wider">
+                  <p className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">
                     Cached Reads · Dirty Pages · Writeback Throttling · Atomic File Replacement
                   </p>
                 </div>
               </div>
 
-              <div className="prose prose-stone max-w-none text-stone-700 space-y-4 text-sm sm:text-base leading-relaxed">
+              <div className="prose prose-stone max-w-none text-[#555555] space-y-4 text-sm sm:text-base leading-relaxed">
                 <p>
                   Storage I/O is orders of magnitude slower than CPU registers and RAM. The Linux <strong>Page Cache</strong>
                   transparently intercepts all buffered reads and writes:
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4 font-mono text-xs">
-                  <div className="p-4 rounded-2xl bg-blue-50 border border-blue-200 text-blue-900 font-sans">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-[#111111] font-sans">
                     <div className="font-bold mb-1">Standard Buffered Write Path:</div>
-                    <div className="text-xs text-blue-800">
+                    <div className="text-xs text-[#111111]">
                       1. Application calls <code className="font-mono">write(fd, buf, len)</code>.<br />
                       2. Kernel copies bytes to RAM Page Cache.<br />
                       3. Pages marked <strong>Dirty</strong>; syscall returns immediately (~microseconds).<br />
@@ -777,57 +777,57 @@ return (
             </section>
 
             {/* Lesson 7: Filesystem Comparison */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 font-bold font-mono">
                   07
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Filesystem Comparison: ext4, XFS, Btrfs and ZFS
                   </h2>
-                  <p className="text-xs font-mono text-stone-500 uppercase tracking-wider">
+                  <p className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">
                     Workload Trade-offs · In-Place vs Copy-on-Write · End-to-End Data Checksumming
                   </p>
                 </div>
               </div>
 
-              <div className="prose prose-stone max-w-none text-stone-700 space-y-4 text-sm sm:text-base leading-relaxed">
+              <div className="prose prose-stone max-w-none text-[#555555] space-y-4 text-sm sm:text-base leading-relaxed">
                 <div className="overflow-x-auto my-6">
-                  <table className="min-w-full text-xs sm:text-sm border border-stone-200 rounded-xl overflow-hidden">
-                    <thead className="bg-stone-100 text-stone-900 font-bold font-mono">
+                  <table className="min-w-full text-xs sm:text-sm border border-[#E5E5E5] rounded-xl overflow-hidden">
+                    <thead className="bg-[#F4F4F5] text-[#111111] font-bold font-mono">
                       <tr>
-                        <th className="py-2.5 px-3 text-left border-b border-stone-200">Property</th>
-                        <th className="py-2.5 px-3 text-left border-b border-stone-200">ext4</th>
-                        <th className="py-2.5 px-3 text-left border-b border-stone-200">XFS</th>
-                        <th className="py-2.5 px-3 text-left border-b border-stone-200">Btrfs</th>
-                        <th className="py-2.5 px-3 text-left border-b border-stone-200">ZFS</th>
+                        <th className="py-2.5 px-3 text-left border-b border-[#E5E5E5]">Property</th>
+                        <th className="py-2.5 px-3 text-left border-b border-[#E5E5E5]">ext4</th>
+                        <th className="py-2.5 px-3 text-left border-b border-[#E5E5E5]">XFS</th>
+                        <th className="py-2.5 px-3 text-left border-b border-[#E5E5E5]">Btrfs</th>
+                        <th className="py-2.5 px-3 text-left border-b border-[#E5E5E5]">ZFS</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200 text-stone-700">
-                      <tr className="hover:bg-stone-50">
-                        <td className="py-2.5 px-3 font-bold text-stone-900 font-mono">Design Model</td>
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
+                      <tr className="hover:bg-[#FAFAFA]">
+                        <td className="py-2.5 px-3 font-bold text-[#111111] font-mono">Design Model</td>
                         <td className="py-2.5 px-3">In-place update + Journal</td>
                         <td className="py-2.5 px-3">In-place update + Journal</td>
                         <td className="py-2.5 px-3 font-semibold text-orange-600">Copy-on-Write (CoW)</td>
                         <td className="py-2.5 px-3 font-semibold text-orange-600">Copy-on-Write (CoW)</td>
                       </tr>
-                      <tr className="hover:bg-stone-50">
-                        <td className="py-2.5 px-3 font-bold text-stone-900 font-mono">Data Checksums</td>
+                      <tr className="hover:bg-[#FAFAFA]">
+                        <td className="py-2.5 px-3 font-bold text-[#111111] font-mono">Data Checksums</td>
                         <td className="py-2.5 px-3 text-rose-600">No (metadata only)</td>
                         <td className="py-2.5 px-3 text-rose-600">No (metadata only)</td>
                         <td className="py-2.5 px-3 font-semibold text-emerald-600">Yes (Data + Metadata)</td>
                         <td className="py-2.5 px-3 font-semibold text-emerald-600">Yes (Self-Healing)</td>
                       </tr>
-                      <tr className="hover:bg-stone-50">
-                        <td className="py-2.5 px-3 font-bold text-stone-900 font-mono">Snapshots</td>
+                      <tr className="hover:bg-[#FAFAFA]">
+                        <td className="py-2.5 px-3 font-bold text-[#111111] font-mono">Snapshots</td>
                         <td className="py-2.5 px-3">External (LVM)</td>
                         <td className="py-2.5 px-3">External (reflink only)</td>
                         <td className="py-2.5 px-3 font-semibold text-emerald-600">Native Subvolumes</td>
                         <td className="py-2.5 px-3 font-semibold text-emerald-600">Native Instant ZFS Snapshots</td>
                       </tr>
-                      <tr className="hover:bg-stone-50">
-                        <td className="py-2.5 px-3 font-bold text-stone-900 font-mono">Primary Strength</td>
+                      <tr className="hover:bg-[#FAFAFA]">
+                        <td className="py-2.5 px-3 font-bold text-[#111111] font-mono">Primary Strength</td>
                         <td className="py-2.5 px-3">Broadest Linux compatibility</td>
                         <td className="py-2.5 px-3">Massive parallel throughput</td>
                         <td className="py-2.5 px-3">Snapshots & flexible pools</td>
@@ -840,17 +840,17 @@ return (
             </section>
 
             {/* Lesson 8: Practical Lab - Python fs_inspector */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center justify-between gap-4 mb-4">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 font-bold font-mono">
                     08
                   </div>
                   <div>
-                    <h2 className="text-2xl font-bold text-stone-900">
+                    <h2 className="text-2xl font-bold text-[#111111]">
                       Practical Lab: Filesystem Metadata Inspector
                     </h2>
-                    <p className="text-xs font-mono text-stone-500 uppercase tracking-wider">
+                    <p className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">
                       fs_inspector.py · lstat · Inode Auditing · Hard Link Detection · strace
                     </p>
                   </div>
@@ -907,14 +907,14 @@ if __name__ == "__main__":
         inspect_path(p)`
                     )
                   }
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-medium rounded-xl bg-stone-100 text-stone-700 hover:bg-stone-200 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-medium rounded-xl bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5] transition-colors"
                 >
                   {copiedCodeId === "python-inspector-code" ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
                   <span>{copiedCodeId === "python-inspector-code" ? "Copied" : "Copy Inspector Code"}</span>
                 </button>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#1e1e24] text-stone-200 font-mono text-xs overflow-x-auto border border-stone-800">
+              <div className="p-4 rounded-2xl bg-[#1e1e24] text-neutral-200 font-mono text-xs overflow-x-auto border border-[#111111]">
                 <pre>{`#!/usr/bin/env python3
 import os, sys, stat
 from datetime import datetime
@@ -940,14 +940,14 @@ def inspect_path(path):
         {activeTab === "interactive-lab" && (
           <div className="space-y-10">
             {/* Interactive Engine 1: Path Resolution & Inode Explorer */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-stone-200">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900 flex items-center gap-2">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111] flex items-center gap-2">
                     <FolderTree className="text-orange-600" size={24} />
                     Path Resolution & Inode Directory Walk
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-500 mt-0.5">
+                  <p className="text-xs sm:text-sm text-[#6B6B6B] mt-0.5">
                     Trace how the VFS path walker resolves a human path step-by-step from Root inode 2 down to the final physical extent.
                   </p>
                 </div>
@@ -960,7 +960,7 @@ def inspect_path(path):
                       className={`px-3 py-1.5 rounded-xl font-mono text-xs transition-colors ${
                         selectedPathIdx === idx
                           ? "bg-orange-600 text-white font-bold shadow-2xs"
-                          : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                          : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
                       {item.path.split("/").pop()}
@@ -969,28 +969,28 @@ def inspect_path(path):
                 </div>
               </div>
 
-              <div className="mb-4 text-xs font-mono text-stone-600 flex items-center gap-2">
-                <span className="font-bold text-stone-900">Resolving Path:</span>
-                <span className="bg-stone-100 px-2 py-1 rounded text-orange-600 font-bold">{currentPathData.path}</span>
-                <span className="text-stone-400">({currentPathData.desc})</span>
+              <div className="mb-4 text-xs font-mono text-[#555555] flex items-center gap-2">
+                <span className="font-bold text-[#111111]">Resolving Path:</span>
+                <span className="bg-[#F4F4F5] px-2 py-1 rounded text-orange-600 font-bold">{currentPathData.path}</span>
+                <span className="text-neutral-400">({currentPathData.desc})</span>
               </div>
 
               {/* Step Walk Breadcrumbs */}
-              <div className="grid grid-cols-1 sm:grid-cols-5 gap-3 p-4 rounded-2xl bg-stone-50 border border-stone-200 mb-6">
+              <div className="grid grid-cols-1 sm:grid-cols-5 gap-3 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] mb-6">
                 {currentPathData.steps.map((step, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-stone-200 flex flex-col justify-between">
-                    <div className="text-[10px] font-mono text-stone-400 uppercase">
+                  <div key={idx} className="p-3 rounded-xl bg-white border border-[#E5E5E5] flex flex-col justify-between">
+                    <div className="text-[10px] font-mono text-neutral-400 uppercase">
                       Step {idx + 1}
                     </div>
                     <div className="my-2">
-                      <div className="text-sm font-black font-mono text-stone-900">
+                      <div className="text-sm font-black font-mono text-[#111111]">
                         {step.component}
                       </div>
                       <div className="text-[11px] font-mono text-orange-600">
                         Inode #{step.inode}
                       </div>
                     </div>
-                    <div className="text-[10px] font-mono text-stone-500 pt-2 border-t border-stone-100">
+                    <div className="text-[10px] font-mono text-[#6B6B6B] pt-2 border-t border-[#E5E5E5]">
                       <div>{step.type}</div>
                       <div>Block: {step.block}</div>
                     </div>
@@ -1000,16 +1000,16 @@ def inspect_path(path):
 
               {/* Final Extents Table */}
               <div>
-                <h3 className="text-xs font-mono font-bold text-stone-700 uppercase mb-2">
+                <h3 className="text-xs font-mono font-bold text-[#555555] uppercase mb-2">
                   Target File Extent Allocation on Physical Disk
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {currentPathData.extents.map((ext, idx) => (
                     <div key={idx} className="p-3 rounded-xl bg-orange-50/60 border border-orange-200 text-xs font-mono">
                       <div className="font-bold text-orange-900 mb-1">Extent #{idx + 1}</div>
-                      <div className="text-stone-700">Start Physical Block: <strong>{ext.startBlock}</strong></div>
-                      <div className="text-stone-700">Contiguous Length: <strong>{ext.length} blocks</strong> ({ext.length * 4} KB)</div>
-                      <div className="text-stone-500 text-[11px] mt-1">Logical File Offset: {ext.logicalRange}</div>
+                      <div className="text-[#555555]">Start Physical Block: <strong>{ext.startBlock}</strong></div>
+                      <div className="text-[#555555]">Contiguous Length: <strong>{ext.length} blocks</strong> ({ext.length * 4} KB)</div>
+                      <div className="text-[#6B6B6B] text-[11px] mt-1">Logical File Offset: {ext.logicalRange}</div>
                     </div>
                   ))}
                 </div>
@@ -1017,14 +1017,14 @@ def inspect_path(path):
             </section>
 
             {/* Interactive Engine 2: Inode vs Hard Link vs Symlink Lifecycle */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-3 mb-6 pb-4 border-b border-stone-200">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-3 mb-6 pb-4 border-b border-[#E5E5E5]">
                 <Link2 className="text-orange-600" size={24} />
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                     Inode vs Hard Link vs Symbolic Link Lifecycle Simulator
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-500 mt-0.5">
+                  <p className="text-xs sm:text-sm text-[#6B6B6B] mt-0.5">
                     Toggle creating and unlinking directory entries to observe link count decrements and when data blocks are truly freed.
                   </p>
                 </div>
@@ -1056,8 +1056,8 @@ def inspect_path(path):
                   onClick={() => setHasSymlink(!hasSymlink)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold border transition-colors ${
                     hasSymlink
-                      ? "bg-stone-100 text-stone-700 border-stone-300"
-                      : "bg-blue-50 text-blue-700 border-blue-300"
+                      ? "bg-[#F4F4F5] text-[#555555] border-[#D4D4D8]"
+                      : "bg-[#FAFAFA] text-[#111111] border-[#D4D4D8]"
                   }`}
                 >
                   {hasSymlink ? "Remove latest.txt" : "Create Symlink"}
@@ -1067,20 +1067,20 @@ def inspect_path(path):
               {/* Visual Table */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {/* Directory Entries */}
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                  <div className="text-xs font-mono font-bold text-stone-700 uppercase mb-3">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="text-xs font-mono font-bold text-[#555555] uppercase mb-3">
                     Directory Entries (dentries)
                   </div>
                   <div className="space-y-2 text-xs font-mono">
-                    <div className={`p-2.5 rounded-xl border flex justify-between ${hasOriginal ? "bg-white border-stone-200" : "bg-stone-100/60 border-dashed text-stone-400"}`}>
+                    <div className={`p-2.5 rounded-xl border flex justify-between ${hasOriginal ? "bg-white border-[#E5E5E5]" : "bg-[#F4F4F5]/60 border-dashed text-neutral-400"}`}>
                       <span>report.txt</span>
                       <span>{hasOriginal ? "→ Inode 4201" : "[Unlinked]"}</span>
                     </div>
-                    <div className={`p-2.5 rounded-xl border flex justify-between ${hasHardlink ? "bg-white border-stone-200" : "bg-stone-100/60 border-dashed text-stone-400"}`}>
+                    <div className={`p-2.5 rounded-xl border flex justify-between ${hasHardlink ? "bg-white border-[#E5E5E5]" : "bg-[#F4F4F5]/60 border-dashed text-neutral-400"}`}>
                       <span>final-report.txt (Hard)</span>
                       <span>{hasHardlink ? "→ Inode 4201" : "[Unlinked]"}</span>
                     </div>
-                    <div className={`p-2.5 rounded-xl border flex justify-between ${hasSymlink ? isSymlinkBroken ? "bg-rose-50 border-rose-300 text-rose-800" : "bg-blue-50 border-blue-300 text-blue-800" : "bg-stone-100/60 border-dashed text-stone-400"}`}>
+                    <div className={`p-2.5 rounded-xl border flex justify-between ${hasSymlink ? isSymlinkBroken ? "bg-rose-50 border-rose-300 text-rose-800" : "bg-[#FAFAFA] border-[#D4D4D8] text-[#111111]" : "bg-[#F4F4F5]/60 border-dashed text-neutral-400"}`}>
                       <span>latest.txt (Symlink)</span>
                       <span>{hasSymlink ? isSymlinkBroken ? "DANGLING ✗" : "→ 'report.txt'" : "[Unlinked]"}</span>
                     </div>
@@ -1091,23 +1091,23 @@ def inspect_path(path):
                 <div className={`p-4 rounded-2xl border flex flex-col justify-between ${dataBlocksFreed ? "bg-rose-50 border-rose-300" : "bg-white border-orange-300 ring-1 ring-orange-200"}`}>
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-mono font-bold uppercase text-stone-500">
+                      <span className="text-xs font-mono font-bold uppercase text-[#6B6B6B]">
                         Target Inode Structure
                       </span>
                       <span className={`px-2 py-0.5 rounded text-[11px] font-mono font-bold ${dataBlocksFreed ? "bg-rose-600 text-white" : "bg-orange-100 text-orange-800"}`}>
                         {dataBlocksFreed ? "INODE DEALLOCATED" : "INODE ACTIVE"}
                       </span>
                     </div>
-                    <div className="text-2xl font-black font-mono text-stone-900 my-1">
+                    <div className="text-2xl font-black font-mono text-[#111111] my-1">
                       Inode #4201
                     </div>
-                    <div className="text-xs font-mono text-stone-600 space-y-1 mt-2">
+                    <div className="text-xs font-mono text-[#555555] space-y-1 mt-2">
                       <div>Hard Link Count (st_nlink): <strong className={linkCount > 0 ? "text-emerald-700" : "text-rose-600"}>{linkCount}</strong></div>
                       <div>Permissions: -rw-r--r-- (0644)</div>
                       <div>UID/GID: 1000 / 1000</div>
                     </div>
                   </div>
-                  <div className="mt-3 pt-3 border-t border-stone-200 text-[11px] text-stone-600">
+                  <div className="mt-3 pt-3 border-t border-[#E5E5E5] text-[11px] text-[#555555]">
                     {dataBlocksFreed
                       ? "Link count reached 0: kernel marks inode & data blocks free in allocation bitmap!"
                       : "File data survives as long as at least 1 hard link remains active."}
@@ -1115,7 +1115,7 @@ def inspect_path(path):
                 </div>
 
                 {/* Storage Blocks Card */}
-                <div className={`p-4 rounded-2xl border flex flex-col justify-between ${dataBlocksFreed ? "bg-stone-100 border-dashed border-stone-300 text-stone-400" : "bg-emerald-50/70 border-emerald-300 text-emerald-900"}`}>
+                <div className={`p-4 rounded-2xl border flex flex-col justify-between ${dataBlocksFreed ? "bg-[#F4F4F5] border-dashed border-[#D4D4D8] text-neutral-400" : "bg-emerald-50/70 border-emerald-300 text-emerald-900"}`}>
                   <div>
                     <div className="text-xs font-mono font-bold uppercase mb-2">
                       Physical Storage Extents
@@ -1137,14 +1137,14 @@ def inspect_path(path):
             </section>
 
             {/* Interactive Engine 3: Journaling & Crash Consistency Stepper */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-stone-200">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900 flex items-center gap-2">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111] flex items-center gap-2">
                     <Save className="text-orange-600" size={24} />
                     Journaling & Crash Consistency Stepper
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-500 mt-0.5">
+                  <p className="text-xs sm:text-sm text-[#6B6B6B] mt-0.5">
                     Step through the 5 phases of an ext4 journal transaction and simulate power cuts to verify recovery behavior.
                   </p>
                 </div>
@@ -1156,7 +1156,7 @@ def inspect_path(path):
                       setSimulatedCrash(false);
                     }}
                     disabled={journalStepIndex === 0}
-                    className="p-2 rounded-xl border border-stone-200 bg-stone-50 text-stone-700 hover:bg-stone-100 disabled:opacity-40 transition-colors"
+                    className="p-2 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] text-[#555555] hover:bg-[#F4F4F5] disabled:opacity-40 transition-colors"
                   >
                     <ArrowLeft size={16} />
                   </button>
@@ -1166,7 +1166,7 @@ def inspect_path(path):
                       setSimulatedCrash(false);
                     }}
                     disabled={journalStepIndex >= JOURNAL_STEPS.length - 1}
-                    className="p-2 rounded-xl border border-stone-200 bg-stone-50 text-stone-700 hover:bg-stone-100 disabled:opacity-40 transition-colors"
+                    className="p-2 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] text-[#555555] hover:bg-[#F4F4F5] disabled:opacity-40 transition-colors"
                   >
                     <ArrowRight size={16} />
                   </button>
@@ -1175,7 +1175,7 @@ def inspect_path(path):
                     className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold border transition-colors ${
                       simulatedCrash
                         ? "bg-rose-600 text-white border-rose-600 animate-pulse"
-                        : "bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100"
+                        : "bg-[#FAFAFA] text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                     }`}
                   >
                     {simulatedCrash ? "Power Cut Simulated!" : "Simulate Power Crash"}
@@ -1193,35 +1193,35 @@ def inspect_path(path):
                       setSimulatedCrash(false);
                     }}
                     className={`h-2 rounded-full cursor-pointer transition-all ${
-                      idx <= journalStepIndex ? "bg-orange-600" : "bg-stone-200"
+                      idx <= journalStepIndex ? "bg-orange-600" : "bg-[#E5E5E5]"
                     }`}
                   />
                 ))}
               </div>
 
               {/* Current Step Card */}
-              <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200">
+              <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-mono font-bold uppercase text-stone-500">
+                  <span className="text-xs font-mono font-bold uppercase text-[#6B6B6B]">
                     Phase {journalStepIndex + 1} of 5
                   </span>
                   <span className="text-xs font-mono font-bold text-orange-600">
                     ext4 ordered mode
                   </span>
                 </div>
-                <h3 className="text-lg font-bold text-stone-900 mb-2">
+                <h3 className="text-lg font-bold text-[#111111] mb-2">
                   {currentJournalStep.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-stone-700 leading-relaxed mb-4">
+                <p className="text-xs sm:text-sm text-[#555555] leading-relaxed mb-4">
                   {currentJournalStep.desc}
                 </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono pt-3 border-t border-stone-200">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono pt-3 border-t border-[#E5E5E5]">
                   <div>Journal Area: <strong>{currentJournalStep.journalState}</strong></div>
                   <div>Final On-Disk Inode: <strong>{currentJournalStep.diskInodeState}</strong></div>
                 </div>
 
-                <div className="mt-3 p-3 rounded-xl bg-white border border-stone-200 text-xs text-stone-600">
+                <div className="mt-3 p-3 rounded-xl bg-white border border-[#E5E5E5] text-xs text-[#555555]">
                   <strong>Crash Analysis: </strong>{currentJournalStep.risk}
                 </div>
               </div>
@@ -1237,14 +1237,14 @@ def inspect_path(path):
             </section>
 
             {/* Interactive Engine 4: Page Cache Dirty Writeback & fsync() Buffer */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-3 mb-6 pb-4 border-b border-stone-200">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-3 mb-6 pb-4 border-b border-[#E5E5E5]">
                 <Gauge className="text-orange-600" size={24} />
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                     Page Cache Dirty Writeback & fsync() Buffer Visualizer
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-500 mt-0.5">
+                  <p className="text-xs sm:text-sm text-[#6B6B6B] mt-0.5">
                     Observe how dirty pages accumulate in RAM before writeback, and how fsync() forces an immediate hardware flush.
                   </p>
                 </div>
@@ -1252,7 +1252,7 @@ def inspect_path(path):
 
               <div className="space-y-6">
                 <div>
-                  <div className="flex justify-between text-xs font-mono font-bold text-stone-700 mb-2">
+                  <div className="flex justify-between text-xs font-mono font-bold text-[#555555] mb-2">
                     <span>Dirty Page Cache Volume:</span>
                     <span className="text-orange-600">{dirtyPagesMB} MiB Dirty RAM</span>
                   </div>
@@ -1268,7 +1268,7 @@ def inspect_path(path):
                     }}
                     className="w-full accent-orange-600 cursor-pointer"
                   />
-                  <div className="flex justify-between text-[11px] font-mono text-stone-400 mt-1">
+                  <div className="flex justify-between text-[11px] font-mono text-neutral-400 mt-1">
                     <span>0 MiB (Clean)</span>
                     <span>80 MiB (Background pdflush)</span>
                     <span>160 MiB (Synchronous Throttle)</span>
@@ -1290,7 +1290,7 @@ def inspect_path(path):
                       setDirtyPagesMB(48);
                       setFsyncTriggered(false);
                     }}
-                    className="px-3 py-2 rounded-xl bg-stone-100 text-stone-700 font-mono text-xs hover:bg-stone-200 transition-colors"
+                    className="px-3 py-2 rounded-xl bg-[#F4F4F5] text-[#555555] font-mono text-xs hover:bg-[#E5E5E5] transition-colors"
                   >
                     Reset
                   </button>
@@ -1317,15 +1317,15 @@ def inspect_path(path):
             </section>
 
             {/* Interactive Engine 5: Terminal Simulation Sandbox */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center justify-between gap-4 mb-4 pb-4 border-b border-stone-200">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center justify-between gap-4 mb-4 pb-4 border-b border-[#E5E5E5]">
                 <div className="flex items-center gap-2">
                   <Terminal className="text-orange-600" size={22} />
-                  <h2 className="text-lg sm:text-xl font-bold text-stone-900">
+                  <h2 className="text-lg sm:text-xl font-bold text-[#111111]">
                     Linux Storage & Metadata Terminal Sandbox
                   </h2>
                 </div>
-                <div className="text-xs font-mono text-stone-500">Live Emulated Output</div>
+                <div className="text-xs font-mono text-[#6B6B6B]">Live Emulated Output</div>
               </div>
 
               {/* Command Presets */}
@@ -1342,8 +1342,8 @@ def inspect_path(path):
                     onClick={() => setTerminalCommand(cmd)}
                     className={`px-3 py-1.5 rounded-xl font-mono text-xs transition-colors ${
                       terminalCommand === cmd
-                        ? "bg-stone-900 text-orange-400 font-bold"
-                        : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                        ? "bg-[#111111] text-orange-400 font-bold"
+                        : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     $ {cmd.split(" ")[0]} {cmd.split(" ")[1] || ""}...
@@ -1351,15 +1351,15 @@ def inspect_path(path):
                 ))}
               </div>
 
-              <div className="rounded-2xl bg-[#1e1e24] text-stone-200 p-5 font-mono text-xs sm:text-sm overflow-x-auto border border-stone-800 shadow-inner">
-                <div className="flex items-center gap-2 text-stone-400 pb-3 mb-3 border-b border-stone-800">
+              <div className="rounded-2xl bg-[#1e1e24] text-neutral-200 p-5 font-mono text-xs sm:text-sm overflow-x-auto border border-[#111111] shadow-inner">
+                <div className="flex items-center gap-2 text-neutral-400 pb-3 mb-3 border-b border-[#111111]">
                   <div className="w-2.5 h-2.5 rounded-full bg-rose-500" />
                   <div className="w-2.5 h-2.5 rounded-full bg-amber-500" />
                   <div className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-                  <span className="ml-2 text-xs text-stone-300">bash — student@linux-vm: ~/fs-lab</span>
+                  <span className="ml-2 text-xs text-neutral-300">bash — student@linux-vm: ~/fs-lab</span>
                 </div>
                 <div className="text-emerald-400 font-bold mb-2">$ {terminalCommand}</div>
-                <pre className="text-stone-300 leading-relaxed whitespace-pre-wrap">{terminalOutput}</pre>
+                <pre className="text-neutral-300 leading-relaxed whitespace-pre-wrap">{terminalOutput}</pre>
               </div>
             </section>
           </div>
@@ -1369,22 +1369,22 @@ def inspect_path(path):
         {/* TAB 3: MASTERY CHECKLIST                                              */}
         {/* ===================================================================== */}
         {activeTab === "checklist" && (
-          <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-stone-200">
+          <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <h2 className="text-2xl font-bold text-stone-900 flex items-center gap-2">
+                <h2 className="text-2xl font-bold text-[#111111] flex items-center gap-2">
                   <CheckCircle2 className="text-emerald-600" size={24} />
                   Module 13 Engineering Competency Checklist
                 </h2>
-                <p className="text-sm text-stone-500 mt-1">
+                <p className="text-sm text-[#6B6B6B] mt-1">
                   Verify your engineering skills across filesystems, inode structures, crash recovery, and VFS interfaces.
                 </p>
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-sm font-mono font-bold text-stone-700">
+                <span className="text-sm font-mono font-bold text-[#555555]">
                   {completedChecklistCount} / 8 Completed
                 </span>
-                <div className="w-32 h-2.5 bg-stone-100 rounded-full overflow-hidden border border-stone-200">
+                <div className="w-32 h-2.5 bg-[#F4F4F5] rounded-full overflow-hidden border border-[#E5E5E5]">
                   <div
                     className="h-full bg-emerald-500 transition-all duration-300"
                     style={{ width: `${(completedChecklistCount / 8) * 100}%` }}
@@ -1444,19 +1444,19 @@ def inspect_path(path):
                     className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-start gap-3.5 ${
                       isChecked
                         ? "bg-emerald-50/60 border-emerald-300 ring-1 ring-emerald-200"
-                        : "bg-stone-50 border-stone-200 hover:bg-stone-100"
+                        : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                     }`}
                   >
                     <div
                       className={`mt-0.5 w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition-colors ${
-                        isChecked ? "bg-emerald-600 text-white" : "border border-stone-300 bg-white"
+                        isChecked ? "bg-emerald-600 text-white" : "border border-[#D4D4D8] bg-white"
                       }`}
                     >
                       {isChecked && <Check size={14} />}
                     </div>
                     <div>
-                      <div className="font-bold text-sm text-stone-900">{item.title}</div>
-                      <div className="text-xs text-stone-600 mt-1 leading-relaxed">{item.desc}</div>
+                      <div className="font-bold text-sm text-[#111111]">{item.title}</div>
+                      <div className="text-xs text-[#555555] mt-1 leading-relaxed">{item.desc}</div>
                     </div>
                   </div>
                 );
@@ -1469,21 +1469,21 @@ def inspect_path(path):
         {/* TAB 4: KNOWLEDGE CHECK QUIZ                                           */}
         {/* ===================================================================== */}
         {activeTab === "quiz" && (
-          <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-stone-200">
+          <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <h2 className="text-2xl font-bold text-stone-900 flex items-center gap-2">
+                <h2 className="text-2xl font-bold text-[#111111] flex items-center gap-2">
                   <HelpCircle className="text-orange-600" size={24} />
                   Module 13 Knowledge Check
                 </h2>
-                <p className="text-sm text-stone-500 mt-1">
+                <p className="text-sm text-[#6B6B6B] mt-1">
                   Test your understanding of inodes, links, extent allocation, journaling, and storage durability.
                 </p>
               </div>
 
               {showQuizResults ? (
                 <div className="flex items-center gap-3">
-                  <div className="text-sm font-mono font-bold text-stone-800">
+                  <div className="text-sm font-mono font-bold text-[#111111]">
                     Score:{" "}
                     <strong
                       className={
@@ -1502,7 +1502,7 @@ def inspect_path(path):
                       setQuizAnswers({});
                       setShowQuizResults(false);
                     }}
-                    className="px-3.5 py-1.5 text-xs font-mono font-bold rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 transition-colors"
+                    className="px-3.5 py-1.5 text-xs font-mono font-bold rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5] transition-colors"
                   >
                     Retake Quiz
                   </button>
@@ -1532,11 +1532,11 @@ def inspect_path(path):
                         ? isCorrect
                           ? "bg-emerald-50/50 border-emerald-200"
                           : "bg-rose-50/50 border-rose-200"
-                        : "bg-stone-50 border-stone-200"
+                        : "bg-[#FAFAFA] border-[#E5E5E5]"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-4 mb-3">
-                      <h3 className="text-sm sm:text-base font-bold text-stone-900">
+                      <h3 className="text-sm sm:text-base font-bold text-[#111111]">
                         {idx + 1}. {q.question}
                       </h3>
                       {isSubmitted && (
@@ -1554,7 +1554,7 @@ def inspect_path(path):
                       {q.options.map((option, optIdx) => {
                         const isChosen = selectedOption === optIdx;
                         let optionStyle =
-                          "bg-white border-stone-200 hover:border-stone-300 text-stone-800";
+                          "bg-white border-[#E5E5E5] hover:border-[#D4D4D8] text-[#111111]";
 
                         if (isSubmitted) {
                           if (optIdx === q.correct) {
@@ -1562,7 +1562,7 @@ def inspect_path(path):
                           } else if (isChosen && !isCorrect) {
                             optionStyle = "bg-rose-100/80 border-rose-400 text-rose-900";
                           } else {
-                            optionStyle = "bg-white/60 border-stone-200 text-stone-500 opacity-60";
+                            optionStyle = "bg-white/60 border-[#E5E5E5] text-[#6B6B6B] opacity-60";
                           }
                         } else if (isChosen) {
                           optionStyle = "bg-orange-50 border-orange-500 ring-2 ring-orange-200 text-orange-900 font-medium";
@@ -1584,8 +1584,8 @@ def inspect_path(path):
                     </div>
 
                     {isSubmitted && (
-                      <div className="mt-4 p-3 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm text-stone-700 leading-relaxed">
-                        <strong className="text-stone-900">Explanation: </strong>
+                      <div className="mt-4 p-3 rounded-xl bg-white border border-[#E5E5E5] text-xs sm:text-sm text-[#555555] leading-relaxed">
+                        <strong className="text-[#111111]">Explanation: </strong>
                         {q.explanation}
                       </div>
                     )}
@@ -1597,10 +1597,10 @@ def inspect_path(path):
         )}
 
         {/* Footer Navigation Bar */}
-        <div className="module-footer-nav mt-12 pt-6 border-t border-[#e7e3da] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="module-footer-nav mt-12 pt-6 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/os/virtualization")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-stone-300 bg-white text-stone-700 hover:bg-stone-50 font-medium text-sm transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-[#D4D4D8] bg-white text-[#555555] hover:bg-[#FAFAFA] font-medium text-sm transition-colors"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 12 (Advanced Memory, VMs & Containers)</span>
@@ -1608,7 +1608,7 @@ def inspect_path(path):
 
           <button
             onClick={() => navigate("/learning/os/storage")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#ea580c] hover:bg-[#ea580c]/90 text-white font-medium text-sm transition-colors shadow-xs"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#C2410C] hover:bg-[#C2410C]/90 text-white font-medium text-sm transition-colors shadow-xs"
           >
             <span>Next: Module 14 (Storage & Disk Scheduling)</span>
             <ArrowRight size={16} />

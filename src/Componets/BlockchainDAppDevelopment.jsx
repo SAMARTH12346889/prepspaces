@@ -780,17 +780,17 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
   }, [selectedStorageKey, storageEntities]);
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] pb-28 sm:pb-36 overflow-x-hidden">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] pb-28 sm:pb-36 overflow-x-hidden">
       {/* TOP HEADER */}
-      <div className="bg-white border-b border-[#e7e3da] sticky top-0 z-30 shadow-xs">
+      <div className="bg-white border-b border-[#E5E5E5] sticky top-0 z-30 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#ea580c] mb-1">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#C2410C] mb-1">
                 <Code className="w-4 h-4" />
                 <span>BLOCKCHAIN TECHNOLOGY • UNIVERSITY-LEVEL CURRICULUM</span>
               </div>
-              <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#18181b]">
+              <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#111111]">
                 Module 14: Full-Stack DApp Development
               </h1>
               <p className="text-xs sm:text-sm text-[#52525b] mt-0.5">
@@ -799,13 +799,13 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
             </div>
 
             {/* TAB BUTTONS */}
-            <div className="flex flex-wrap items-center gap-1.5 p-1 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
+            <div className="flex flex-wrap items-center gap-1.5 p-1 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
               <button
                 onClick={() => setActiveTab("interactive")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                   activeTab === "interactive"
-                    ? "bg-[#ea580c] text-white shadow-xs"
-                    : "text-[#27272a] hover:text-[#ea580c] hover:bg-white/60"
+                    ? "bg-[#C2410C] text-white shadow-xs"
+                    : "text-[#27272a] hover:text-[#C2410C] hover:bg-white/60"
                 }`}
               >
                 <Cpu className="w-3.5 h-3.5" />
@@ -815,8 +815,8 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
                 onClick={() => setActiveTab("theory")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                   activeTab === "theory"
-                    ? "bg-[#ea580c] text-white shadow-xs"
-                    : "text-[#27272a] hover:text-[#ea580c] hover:bg-white/60"
+                    ? "bg-[#C2410C] text-white shadow-xs"
+                    : "text-[#27272a] hover:text-[#C2410C] hover:bg-white/60"
                 }`}
               >
                 <BookOpen className="w-3.5 h-3.5" />
@@ -826,8 +826,8 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
                 onClick={() => setActiveTab("lab")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                   activeTab === "lab"
-                    ? "bg-[#ea580c] text-white shadow-xs"
-                    : "text-[#27272a] hover:text-[#ea580c] hover:bg-white/60"
+                    ? "bg-[#C2410C] text-white shadow-xs"
+                    : "text-[#27272a] hover:text-[#C2410C] hover:bg-white/60"
                 }`}
               >
                 <Terminal className="w-3.5 h-3.5" />
@@ -837,8 +837,8 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
                 onClick={() => setActiveTab("assessment")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                   activeTab === "assessment"
-                    ? "bg-[#ea580c] text-white shadow-xs"
-                    : "text-[#27272a] hover:text-[#ea580c] hover:bg-white/60"
+                    ? "bg-[#C2410C] text-white shadow-xs"
+                    : "text-[#27272a] hover:text-[#C2410C] hover:bg-white/60"
                 }`}
               >
                 <Award className="w-3.5 h-3.5" />
@@ -848,8 +848,8 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
                 onClick={() => setActiveTab("tracker")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                   activeTab === "tracker"
-                    ? "bg-[#ea580c] text-white shadow-xs"
-                    : "text-[#27272a] hover:text-[#ea580c] hover:bg-white/60"
+                    ? "bg-[#C2410C] text-white shadow-xs"
+                    : "text-[#27272a] hover:text-[#C2410C] hover:bg-white/60"
                 }`}
               >
                 <ListChecks className="w-3.5 h-3.5" />
@@ -871,13 +871,13 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
       {/* TAB 1: INTERACTIVE SIMULATORS */}
       {activeTab === "interactive" && (
         <div className="space-y-10">
-          <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stone-200 pb-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-6">
               <div>
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] block mb-1">
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
                   Web3 Engineering &amp; Architecture Lab
                 </span>
-                <h2 className="text-2xl font-bold text-[#18181b]">
+                <h2 className="text-2xl font-bold text-[#111111]">
                   Full-Stack DApp Live Simulators
                 </h2>
                 <p className="text-sm text-[#52525b] mt-1">
@@ -886,13 +886,13 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
               </div>
 
               {/* Sub-simulator Tabs */}
-              <div className="flex flex-wrap gap-1 p-1 bg-[#f6f4ee] rounded-xl border border-[#e7e3da] text-xs font-semibold">
+              <div className="flex flex-wrap gap-1 p-1 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] text-xs font-semibold">
                 <button
                   onClick={() => setSimulatorTab("voting")}
                   className={`px-3 py-1.5 rounded-lg transition-all ${
                     simulatorTab === "voting"
-                      ? "bg-[#ea580c] text-white shadow-xs"
-                      : "text-[#27272a] hover:text-[#ea580c]"
+                      ? "bg-[#C2410C] text-white shadow-xs"
+                      : "text-[#27272a] hover:text-[#C2410C]"
                   }`}
                 >
                   1. Voting DApp
@@ -901,8 +901,8 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
                   onClick={() => setSimulatorTab("siwe")}
                   className={`px-3 py-1.5 rounded-lg transition-all ${
                     simulatorTab === "siwe"
-                      ? "bg-[#ea580c] text-white shadow-xs"
-                      : "text-[#27272a] hover:text-[#ea580c]"
+                      ? "bg-[#C2410C] text-white shadow-xs"
+                      : "text-[#27272a] hover:text-[#C2410C]"
                   }`}
                 >
                   2. SIWE Flow
@@ -911,8 +911,8 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
                   onClick={() => setSimulatorTab("thegraph")}
                   className={`px-3 py-1.5 rounded-lg transition-all ${
                     simulatorTab === "thegraph"
-                      ? "bg-[#ea580c] text-white shadow-xs"
-                      : "text-[#27272a] hover:text-[#ea580c]"
+                      ? "bg-[#C2410C] text-white shadow-xs"
+                      : "text-[#27272a] hover:text-[#C2410C]"
                   }`}
                 >
                   3. The Graph
@@ -921,8 +921,8 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
                   onClick={() => setSimulatorTab("storage")}
                   className={`px-3 py-1.5 rounded-lg transition-all ${
                     simulatorTab === "storage"
-                      ? "bg-[#ea580c] text-white shadow-xs"
-                      : "text-[#27272a] hover:text-[#ea580c]"
+                      ? "bg-[#C2410C] text-white shadow-xs"
+                      : "text-[#27272a] hover:text-[#C2410C]"
                   }`}
                 >
                   4. Storage Matrix
@@ -933,12 +933,12 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
             {/* SIMULATOR 1: FULL-STACK VOTING DAPP */}
             {simulatorTab === "voting" && (
               <div className="mt-8 space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-[#fbfaf8] border border-[#e7e3da]">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-[#fbfaf8] border border-[#E5E5E5]">
                   <div>
-                    <span className="text-xs font-bold text-[#ea580c] uppercase tracking-wider block">Wallet Connection &amp; Network</span>
+                    <span className="text-xs font-bold text-[#C2410C] uppercase tracking-wider block">Wallet Connection &amp; Network</span>
                     <div className="flex items-center gap-2 mt-1">
                       <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                      <span className="font-mono text-xs font-bold text-[#18181b]">
+                      <span className="font-mono text-xs font-bold text-[#111111]">
                         Connected: {votingActiveAccount.slice(0, 6)}...{votingActiveAccount.slice(-4)}
                       </span>
                       <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-800">
@@ -952,7 +952,7 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
                     <select
                       value={votingActiveAccount}
                       onChange={(e) => handleVotingAccountSwitch(e.target.value)}
-                      className="px-2.5 py-1 text-xs rounded-lg border border-[#e7e3da] bg-white font-mono"
+                      className="px-2.5 py-1 text-xs rounded-lg border border-[#E5E5E5] bg-white font-mono"
                     >
                       <option value="0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045">0xd8dA...96045 (Voter 1)</option>
                       <option value="0xAb5801a7D398351b8bE11C439e05C5B3259aeC9B">0xAb58...aC9B (Voter 2)</option>
@@ -960,7 +960,7 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
                     </select>
                     <button
                       onClick={handleResetVoting}
-                      className="px-2.5 py-1 text-xs rounded-lg border border-[#e7e3da] bg-white hover:bg-[#f6f4ee] font-medium text-[#27272a]"
+                      className="px-2.5 py-1 text-xs rounded-lg border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] font-medium text-[#27272a]"
                     >
                       Reset Votes
                     </button>
@@ -976,31 +976,31 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
                         key={c.id}
                         className={`p-5 rounded-2xl border transition-all ${
                           selectedCandidateId === c.id
-                            ? "border-[#ea580c] bg-[#ea580c]/5 shadow-xs"
-                            : "border-[#e7e3da] bg-white hover:border-stone-300"
+                            ? "border-[#C2410C] bg-[#C2410C]/5 shadow-xs"
+                            : "border-[#E5E5E5] bg-white hover:border-[#D4D4D8]"
                         }`}
                       >
                         <div className="flex items-start justify-between gap-2 mb-3">
-                          <span className="w-7 h-7 rounded-full bg-[#f6f4ee] border border-[#e7e3da] text-xs font-bold flex items-center justify-center text-[#18181b]">
+                          <span className="w-7 h-7 rounded-full bg-[#FAFAFA] border border-[#E5E5E5] text-xs font-bold flex items-center justify-center text-[#111111]">
                             #{c.id}
                           </span>
-                          <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#ea580c]/10 text-[#ea580c]">
+                          <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#C2410C]/10 text-[#C2410C]">
                             {c.voteCount} Votes
                           </span>
                         </div>
-                        <h4 className="font-bold text-base text-[#18181b]">{c.name}</h4>
+                        <h4 className="font-bold text-base text-[#111111]">{c.name}</h4>
                         <p className="text-xs text-[#52525b] mt-1">{c.proposal}</p>
 
-                        <div className="mt-4 pt-4 border-t border-[#e7e3da] flex items-center justify-between">
+                        <div className="mt-4 pt-4 border-t border-[#E5E5E5] flex items-center justify-between">
                           <button
                             onClick={() => handleCastVote(c.id)}
                             disabled={hasUserVoted || votingTxStage === "signing" || votingTxStage === "confirming"}
                             className={`w-full py-2 px-3 rounded-xl text-xs font-bold transition-all ${
                               hasUserVoted
-                                ? "bg-stone-200 text-stone-500 cursor-not-allowed"
+                                ? "bg-[#E5E5E5] text-[#6B6B6B] cursor-not-allowed"
                                 : selectedCandidateId === c.id
-                                ? "bg-[#ea580c] text-white hover:bg-[#c2410c]"
-                                : "bg-[#f6f4ee] hover:bg-[#e7e3da] text-[#18181b]"
+                                ? "bg-[#C2410C] text-white hover:bg-[#c2410c]"
+                                : "bg-[#FAFAFA] hover:bg-[#E5E5E5] text-[#111111]"
                             }`}
                           >
                             {hasUserVoted ? "Already Voted" : `Vote for Candidate #${c.id}`}
@@ -1013,24 +1013,24 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
 
                 {/* Status & Lifecycle Banner */}
                 {votingTxStage !== "idle" && (
-                  <div className="p-4 rounded-2xl bg-[#f6f4ee] border border-[#e7e3da] space-y-2 text-xs">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs">
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-xs uppercase tracking-wider text-[#ea580c]">
+                      <span className="font-bold text-xs uppercase tracking-wider text-[#C2410C]">
                         Transaction Lifecycle State:
                       </span>
-                      <span className="font-mono font-bold text-stone-700">
+                      <span className="font-mono font-bold text-[#555555]">
                         Stage: {votingTxStage.toUpperCase()}
                       </span>
                     </div>
 
-                    <p className="text-stone-800 font-medium">
+                    <p className="text-[#111111] font-medium">
                       {votingTxMessage}
                     </p>
 
                     {votingTxHash && (
-                      <div className="flex items-center gap-2 pt-2 border-t border-[#e7e3da] font-mono text-[11px] text-[#52525b]">
+                      <div className="flex items-center gap-2 pt-2 border-t border-[#E5E5E5] font-mono text-[11px] text-[#52525b]">
                         <span>Tx Hash:</span>
-                        <span className="text-[#ea580c] font-bold">{votingTxHash}</span>
+                        <span className="text-[#C2410C] font-bold">{votingTxHash}</span>
                         <span className="text-emerald-700 ml-auto">&#10003; Verified on Sepolia Etherscan</span>
                       </div>
                     )}
@@ -1042,18 +1042,18 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
             {/* SIMULATOR 2: SIWE CRYPTOGRAPHIC FLOW */}
             {simulatorTab === "siwe" && (
               <div className="mt-8 space-y-6">
-                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl bg-[#fbfaf8] border border-[#e7e3da]">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl bg-[#fbfaf8] border border-[#E5E5E5]">
                   <div>
-                    <h3 className="font-bold text-sm text-[#18181b]">Sign-In with Ethereum (EIP-4361) Step-by-Step Visualizer</h3>
+                    <h3 className="font-bold text-sm text-[#111111]">Sign-In with Ethereum (EIP-4361) Step-by-Step Visualizer</h3>
                     <p className="text-xs text-[#52525b]">
                       Observe how cryptographic challenge-response replaces passwords without risking replay attacks.
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-[#ea580c]">Current Step: {siweStep} / 5</span>
+                    <span className="text-xs font-bold text-[#C2410C]">Current Step: {siweStep} / 5</span>
                     <button
                       onClick={handleResetSiwe}
-                      className="px-2.5 py-1 text-xs rounded-lg border border-[#e7e3da] bg-white hover:bg-[#f6f4ee] font-medium"
+                      className="px-2.5 py-1 text-xs rounded-lg border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] font-medium"
                     >
                       Reset Flow
                     </button>
@@ -1062,43 +1062,43 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
 
                 {/* Steps Visual Progress */}
                 <div className="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs">
-                  <div className={`p-3 rounded-xl border text-center ${siweStep >= 1 ? "bg-emerald-50 border-emerald-400 text-emerald-950 font-bold" : "bg-[#f6f4ee] border-[#e7e3da] text-stone-500"}`}>
+                  <div className={`p-3 rounded-xl border text-center ${siweStep >= 1 ? "bg-emerald-50 border-emerald-400 text-emerald-950 font-bold" : "bg-[#FAFAFA] border-[#E5E5E5] text-[#6B6B6B]"}`}>
                     1. Request Nonce
                   </div>
-                  <div className={`p-3 rounded-xl border text-center ${siweStep >= 2 ? "bg-emerald-50 border-emerald-400 text-emerald-950 font-bold" : "bg-[#f6f4ee] border-[#e7e3da] text-stone-500"}`}>
+                  <div className={`p-3 rounded-xl border text-center ${siweStep >= 2 ? "bg-emerald-50 border-emerald-400 text-emerald-950 font-bold" : "bg-[#FAFAFA] border-[#E5E5E5] text-[#6B6B6B]"}`}>
                     2. Construct Msg
                   </div>
-                  <div className={`p-3 rounded-xl border text-center ${siweStep >= 3 ? "bg-emerald-50 border-emerald-400 text-emerald-950 font-bold" : "bg-[#f6f4ee] border-[#e7e3da] text-stone-500"}`}>
+                  <div className={`p-3 rounded-xl border text-center ${siweStep >= 3 ? "bg-emerald-50 border-emerald-400 text-emerald-950 font-bold" : "bg-[#FAFAFA] border-[#E5E5E5] text-[#6B6B6B]"}`}>
                     3. Sign in Wallet
                   </div>
-                  <div className={`p-3 rounded-xl border text-center ${siweStep >= 4 ? "bg-emerald-50 border-emerald-400 text-emerald-950 font-bold" : "bg-[#f6f4ee] border-[#e7e3da] text-stone-500"}`}>
+                  <div className={`p-3 rounded-xl border text-center ${siweStep >= 4 ? "bg-emerald-50 border-emerald-400 text-emerald-950 font-bold" : "bg-[#FAFAFA] border-[#E5E5E5] text-[#6B6B6B]"}`}>
                     4. Verify Signature
                   </div>
-                  <div className={`p-3 rounded-xl border text-center ${siweStep >= 5 ? "bg-emerald-50 border-emerald-400 text-emerald-950 font-bold" : "bg-[#f6f4ee] border-[#e7e3da] text-stone-500"}`}>
+                  <div className={`p-3 rounded-xl border text-center ${siweStep >= 5 ? "bg-emerald-50 border-emerald-400 text-emerald-950 font-bold" : "bg-[#FAFAFA] border-[#E5E5E5] text-[#6B6B6B]"}`}>
                     5. Issue Session
                   </div>
                 </div>
 
                 {/* Step Content Preview */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto space-y-2">
-                    <div className="text-[#ea580c] font-bold">// EIP-4361 Standardized Plaintext Message:</div>
+                  <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto space-y-2">
+                    <div className="text-[#C2410C] font-bold">// EIP-4361 Standardized Plaintext Message:</div>
                     <pre className="whitespace-pre-wrap">{siweMessageText}</pre>
                   </div>
 
-                  <div className="p-4 rounded-xl border border-[#e7e3da] bg-[#fbfaf8] space-y-3 text-xs">
-                    <div className="font-bold text-sm text-[#18181b]">Cryptographic State Inspector</div>
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf8] space-y-3 text-xs">
+                    <div className="font-bold text-sm text-[#111111]">Cryptographic State Inspector</div>
                     <div>
                       <span className="text-[#52525b] block font-semibold">Active Nonce (Single-Use):</span>
-                      <code className="text-[#ea580c] font-mono font-bold">{siweNonce || "None (Click Request Nonce)"}</code>
+                      <code className="text-[#C2410C] font-mono font-bold">{siweNonce || "None (Click Request Nonce)"}</code>
                     </div>
                     <div>
                       <span className="text-[#52525b] block font-semibold">ECDSA Signature (secp256k1):</span>
-                      <code className="text-stone-700 font-mono break-all">{siweSignature || "Awaiting wallet signature..."}</code>
+                      <code className="text-[#555555] font-mono break-all">{siweSignature || "Awaiting wallet signature..."}</code>
                     </div>
                     <div>
                       <span className="text-[#52525b] block font-semibold">Session Status:</span>
-                      <span className={`inline-block px-2 py-0.5 rounded font-bold ${siweSessionActive ? "bg-emerald-100 text-emerald-800" : "bg-stone-200 text-stone-600"}`}>
+                      <span className={`inline-block px-2 py-0.5 rounded font-bold ${siweSessionActive ? "bg-emerald-100 text-emerald-800" : "bg-[#E5E5E5] text-[#555555]"}`}>
                         {siweSessionActive ? "Authenticated (HttpOnly JWT Cookie Issued)" : "Unauthenticated"}
                       </span>
                     </div>
@@ -1109,8 +1109,8 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
                         disabled={siweStep >= 5}
                         className={`w-full py-2 px-4 rounded-xl font-bold text-xs transition-all ${
                           siweStep >= 5
-                            ? "bg-stone-200 text-stone-500 cursor-not-allowed"
-                            : "bg-[#ea580c] text-white hover:bg-[#c2410c]"
+                            ? "bg-[#E5E5E5] text-[#6B6B6B] cursor-not-allowed"
+                            : "bg-[#C2410C] text-white hover:bg-[#c2410c]"
                         }`}
                       >
                         {siweStep === 0 && "Step 1: Request Nonce from Server"}
@@ -1129,9 +1129,9 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
             {/* SIMULATOR 3: THE GRAPH GRAPHQL PLAYGROUND */}
             {simulatorTab === "thegraph" && (
               <div className="mt-8 space-y-6">
-                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl bg-[#fbfaf8] border border-[#e7e3da]">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl bg-[#fbfaf8] border border-[#E5E5E5]">
                   <div>
-                    <h3 className="font-bold text-sm text-[#18181b]">The Graph Protocol Subgraph Query Playground</h3>
+                    <h3 className="font-bold text-sm text-[#111111]">The Graph Protocol Subgraph Query Playground</h3>
                     <p className="text-xs text-[#52525b]">
                       Query indexed Voting.sol blockchain events and aggregated entities via GraphQL.
                     </p>
@@ -1141,7 +1141,7 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
                     <select
                       value={graphPreset}
                       onChange={(e) => handleGraphPresetChange(e.target.value)}
-                      className="px-2.5 py-1 text-xs rounded-lg border border-[#e7e3da] bg-white font-mono"
+                      className="px-2.5 py-1 text-xs rounded-lg border border-[#E5E5E5] bg-white font-mono"
                     >
                       <option value="candidates">Fetch Candidates &amp; Vote Counts</option>
                       <option value="voteCasts">Fetch Recent VoteCast Events</option>
@@ -1153,27 +1153,27 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-[#ea580c] uppercase tracking-wider">GraphQL Query Editor</span>
+                      <span className="text-xs font-bold text-[#C2410C] uppercase tracking-wider">GraphQL Query Editor</span>
                       <button
                         onClick={handleExecuteGraphQuery}
-                        className="px-3 py-1 bg-[#ea580c] text-white rounded-lg font-bold text-xs hover:bg-[#c2410c] transition-colors"
+                        className="px-3 py-1 bg-[#C2410C] text-white rounded-lg font-bold text-xs hover:bg-[#c2410c] transition-colors"
                       >
                         Run Query
                       </button>
                     </div>
-                    <div className="bg-[#18181b] text-cyan-400 p-4 rounded-xl font-mono text-xs overflow-x-auto min-h-[220px]">
+                    <div className="bg-[#111111] text-cyan-400 p-4 rounded-xl font-mono text-xs overflow-x-auto min-h-[220px]">
                       <pre className="whitespace-pre-wrap">{graphQueryText}</pre>
                     </div>
                   </div>
 
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-stone-600 uppercase tracking-wider">GraphQL JSON Response</span>
+                      <span className="text-xs font-bold text-[#555555] uppercase tracking-wider">GraphQL JSON Response</span>
                       <span className="text-[11px] text-emerald-700 font-bold font-mono">
                         Latency: {graphLatency}ms | Indexer: 100% Synced
                       </span>
                     </div>
-                    <div className="bg-[#18181b] text-emerald-400 p-4 rounded-xl font-mono text-xs overflow-x-auto min-h-[220px]">
+                    <div className="bg-[#111111] text-emerald-400 p-4 rounded-xl font-mono text-xs overflow-x-auto min-h-[220px]">
                       <pre className="whitespace-pre-wrap">{graphResponseText}</pre>
                     </div>
                   </div>
@@ -1184,8 +1184,8 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
             {/* SIMULATOR 4: STORAGE ARCHITECTURE MATRIX */}
             {simulatorTab === "storage" && (
               <div className="mt-8 space-y-6">
-                <div className="p-4 rounded-2xl bg-[#fbfaf8] border border-[#e7e3da]">
-                  <h3 className="font-bold text-sm text-[#18181b]">On-Chain vs Off-Chain Storage Architecture Decision Matrix</h3>
+                <div className="p-4 rounded-2xl bg-[#fbfaf8] border border-[#E5E5E5]">
+                  <h3 className="font-bold text-sm text-[#111111]">On-Chain vs Off-Chain Storage Architecture Decision Matrix</h3>
                   <p className="text-xs text-[#52525b] mt-1">
                     Select a Web3 data entity to inspect its optimal storage tier, gas cost implications, query latency, and censorship-resistance trade-offs.
                   </p>
@@ -1198,8 +1198,8 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
                       onClick={() => setSelectedStorageKey(item.key)}
                       className={`p-3 rounded-xl border text-xs font-bold text-left transition-all ${
                         selectedStorageKey === item.key
-                          ? "border-[#ea580c] bg-[#ea580c]/10 text-[#ea580c]"
-                          : "border-[#e7e3da] bg-white text-[#27272a] hover:bg-[#f6f4ee]"
+                          ? "border-[#C2410C] bg-[#C2410C]/10 text-[#C2410C]"
+                          : "border-[#E5E5E5] bg-white text-[#27272a] hover:bg-[#FAFAFA]"
                       }`}
                     >
                       {item.title}
@@ -1208,37 +1208,37 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
                 </div>
 
                 {activeStorageDetail && (
-                  <div className="p-6 rounded-2xl border border-[#e7e3da] bg-white shadow-xs space-y-4 text-xs sm:text-sm">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#e7e3da] pb-4">
+                  <div className="p-6 rounded-2xl border border-[#E5E5E5] bg-white shadow-xs space-y-4 text-xs sm:text-sm">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E5E5E5] pb-4">
                       <div>
-                        <span className="text-xs font-bold text-[#ea580c] uppercase tracking-wider block">Target Tier Recommendation</span>
-                        <h4 className="text-lg font-bold text-[#18181b]">{activeStorageDetail.recommendedTier}</h4>
+                        <span className="text-xs font-bold text-[#C2410C] uppercase tracking-wider block">Target Tier Recommendation</span>
+                        <h4 className="text-lg font-bold text-[#111111]">{activeStorageDetail.recommendedTier}</h4>
                       </div>
-                      <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#f6f4ee] border border-[#e7e3da] text-stone-700">
+                      <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#FAFAFA] border border-[#E5E5E5] text-[#555555]">
                         Entity: {activeStorageDetail.title}
                       </span>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
-                      <div className="p-3 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+                      <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                         <span className="text-[#52525b] font-medium block text-xs">Estimated Gas Cost:</span>
-                        <span className="font-bold text-[#18181b] text-sm">{activeStorageDetail.gasCost}</span>
+                        <span className="font-bold text-[#111111] text-sm">{activeStorageDetail.gasCost}</span>
                       </div>
-                      <div className="p-3 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+                      <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                         <span className="text-[#52525b] font-medium block text-xs">Query Latency:</span>
-                        <span className="font-bold text-[#18181b] text-sm">{activeStorageDetail.queryLatency}</span>
+                        <span className="font-bold text-[#111111] text-sm">{activeStorageDetail.queryLatency}</span>
                       </div>
-                      <div className="p-3 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+                      <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                         <span className="text-[#52525b] font-medium block text-xs">Censorship Resistance:</span>
                         <span className="font-bold text-emerald-700 text-sm">{activeStorageDetail.censorshipResistance}</span>
                       </div>
-                      <div className="p-3 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+                      <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                         <span className="text-[#52525b] font-medium block text-xs">Mutability:</span>
-                        <span className="font-bold text-stone-800 text-sm">{activeStorageDetail.mutability}</span>
+                        <span className="font-bold text-[#111111] text-sm">{activeStorageDetail.mutability}</span>
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-blue-50 border-l-4 border-blue-500 text-blue-900 text-xs sm:text-sm leading-relaxed">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border-l-4 border-[#3F3F46] text-[#111111] text-xs sm:text-sm leading-relaxed">
                       <span className="font-bold block mb-1">Architectural Rationale:</span>
                       {activeStorageDetail.rationale}
                     </div>
@@ -1257,15 +1257,15 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
   {/* THEORY SECTION: PARTS 1 - 15 */}
 
   {/* PART 1: DECENTRALIZED APPLICATION ARCHITECTURE */}
-  <div id="part-1" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-1" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 1</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Decentralized Application Architecture</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 1</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Decentralized Application Architecture</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">1.1 What Is a Decentralized Application?</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">1.1 What Is a Decentralized Application?</h3>
         <p>
           A <strong>decentralized application (DApp)</strong> is a software application that leverages blockchain infrastructure and smart contracts to execute, coordinate, or cryptographically verify some or all of its operations.
         </p>
@@ -1273,28 +1273,28 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
           Unlike traditional software that relies exclusively on centralized cloud servers and proprietary database administrators, DApps deploy immutable smart contracts onto distributed peer-to-peer networks. Prominent categories of decentralized applications include:
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 my-4 text-xs sm:text-sm">
-          <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-            <span className="font-bold text-[#ea580c] block mb-1">Decentralized Exchanges (DEXs)</span>
+          <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+            <span className="font-bold text-[#C2410C] block mb-1">Decentralized Exchanges (DEXs)</span>
             Automated market makers (Uniswap, Curve) enabling non-custodial token swaps.
           </div>
-          <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-            <span className="font-bold text-[#ea580c] block mb-1">NFT Marketplaces</span>
+          <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+            <span className="font-bold text-[#C2410C] block mb-1">NFT Marketplaces</span>
             OpenSea, Blur, and Magic Eden for decentralized digital asset provenance and trading.
           </div>
-          <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-            <span className="font-bold text-[#ea580c] block mb-1">Decentralized Voting &amp; DAOs</span>
+          <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+            <span className="font-bold text-[#C2410C] block mb-1">Decentralized Voting &amp; DAOs</span>
             Governor Bravo, Snapshot, and Aragon for trustless democratic governance and treasury management.
           </div>
-          <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-            <span className="font-bold text-[#ea580c] block mb-1">DeFi Lending Protocols</span>
+          <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+            <span className="font-bold text-[#C2410C] block mb-1">DeFi Lending Protocols</span>
             Aave, Compound, and MakerDAO for collateralized borrowing without financial intermediaries.
           </div>
-          <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-            <span className="font-bold text-[#ea580c] block mb-1">Blockchain Identity Systems</span>
+          <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+            <span className="font-bold text-[#C2410C] block mb-1">Blockchain Identity Systems</span>
             ENS (.eth domains), WorldID, and Soulbound credentials for self-sovereign identity.
           </div>
-          <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-            <span className="font-bold text-[#ea580c] block mb-1">Decentralized Social &amp; Games</span>
+          <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+            <span className="font-bold text-[#C2410C] block mb-1">Decentralized Social &amp; Games</span>
             Farcaster, Lens Protocol, and on-chain gaming with verifiable digital items.
           </div>
         </div>
@@ -1305,51 +1305,51 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
 
       {/* Comparison: Traditional vs DApp */}
       <div>
-        <h4 className="font-bold text-[#18181b] mb-3">1.2 Traditional Application vs. Decentralized Application</h4>
+        <h4 className="font-bold text-[#111111] mb-3">1.2 Traditional Application vs. Decentralized Application</h4>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#e7e3da]">
+          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#E5E5E5]">
             <thead>
-              <tr className="bg-[#f6f4ee] text-[#18181b]">
-                <th className="p-3 border border-[#e7e3da] font-bold">Component</th>
-                <th className="p-3 border border-[#e7e3da] font-bold text-blue-700">Traditional Web2 Application</th>
-                <th className="p-3 border border-[#e7e3da] font-bold text-[#ea580c]">Decentralized Web3 DApp</th>
+              <tr className="bg-[#FAFAFA] text-[#111111]">
+                <th className="p-3 border border-[#E5E5E5] font-bold">Component</th>
+                <th className="p-3 border border-[#E5E5E5] font-bold text-[#111111]">Traditional Web2 Application</th>
+                <th className="p-3 border border-[#E5E5E5] font-bold text-[#C2410C]">Decentralized Web3 DApp</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-[#e7e3da] font-semibold">Frontend</td>
-                <td className="p-3 border border-[#e7e3da]">React, Angular, Vue, Next.js</td>
-                <td className="p-3 border border-[#e7e3da]">React, Next.js, Vue (integrated with Viem/Wagmi)</td>
+                <td className="p-3 border border-[#E5E5E5] font-semibold">Frontend</td>
+                <td className="p-3 border border-[#E5E5E5]">React, Angular, Vue, Next.js</td>
+                <td className="p-3 border border-[#E5E5E5]">React, Next.js, Vue (integrated with Viem/Wagmi)</td>
               </tr>
               <tr className="bg-[#fbfaf8]">
-                <td className="p-3 border border-[#e7e3da] font-semibold">Authentication</td>
-                <td className="p-3 border border-[#e7e3da]">Email/password, OAuth2, JWT session cookies</td>
-                <td className="p-3 border border-[#e7e3da]">Public-key wallet signatures, SIWE (EIP-4361)</td>
+                <td className="p-3 border border-[#E5E5E5] font-semibold">Authentication</td>
+                <td className="p-3 border border-[#E5E5E5]">Email/password, OAuth2, JWT session cookies</td>
+                <td className="p-3 border border-[#E5E5E5]">Public-key wallet signatures, SIWE (EIP-4361)</td>
               </tr>
               <tr>
-                <td className="p-3 border border-[#e7e3da] font-semibold">Backend</td>
-                <td className="p-3 border border-[#e7e3da]">Mandatory centralized server cluster (Node, Java, Go)</td>
-                <td className="p-3 border border-[#e7e3da]">Optional serverless backend microservices &amp; indexers</td>
+                <td className="p-3 border border-[#E5E5E5] font-semibold">Backend</td>
+                <td className="p-3 border border-[#E5E5E5]">Mandatory centralized server cluster (Node, Java, Go)</td>
+                <td className="p-3 border border-[#E5E5E5]">Optional serverless backend microservices &amp; indexers</td>
               </tr>
               <tr className="bg-[#fbfaf8]">
-                <td className="p-3 border border-[#e7e3da] font-semibold">Database</td>
-                <td className="p-3 border border-[#e7e3da]">PostgreSQL, MySQL, MongoDB</td>
-                <td className="p-3 border border-[#e7e3da]">Canonical Blockchain state + off-chain database (Postgres/IPFS)</td>
+                <td className="p-3 border border-[#E5E5E5] font-semibold">Database</td>
+                <td className="p-3 border border-[#E5E5E5]">PostgreSQL, MySQL, MongoDB</td>
+                <td className="p-3 border border-[#E5E5E5]">Canonical Blockchain state + off-chain database (Postgres/IPFS)</td>
               </tr>
               <tr>
-                <td className="p-3 border border-[#e7e3da] font-semibold">Business Logic</td>
-                <td className="p-3 border border-[#e7e3da]">Private backend proprietary code</td>
-                <td className="p-3 border border-[#e7e3da]">Audited, immutable, deterministic Solidity smart contracts</td>
+                <td className="p-3 border border-[#E5E5E5] font-semibold">Business Logic</td>
+                <td className="p-3 border border-[#E5E5E5]">Private backend proprietary code</td>
+                <td className="p-3 border border-[#E5E5E5]">Audited, immutable, deterministic Solidity smart contracts</td>
               </tr>
               <tr className="bg-[#fbfaf8]">
-                <td className="p-3 border border-[#e7e3da] font-semibold">Transactions</td>
-                <td className="p-3 border border-[#e7e3da]">ACID SQL database commit operations</td>
-                <td className="p-3 border border-[#e7e3da]">Cryptographic mempool transactions mined into blocks</td>
+                <td className="p-3 border border-[#E5E5E5] font-semibold">Transactions</td>
+                <td className="p-3 border border-[#E5E5E5]">ACID SQL database commit operations</td>
+                <td className="p-3 border border-[#E5E5E5]">Cryptographic mempool transactions mined into blocks</td>
               </tr>
               <tr>
-                <td className="p-3 border border-[#e7e3da] font-semibold">Trust Model</td>
-                <td className="p-3 border border-[#e7e3da]">Full trust in server administrator &amp; cloud operator</td>
-                <td className="p-3 border border-[#e7e3da]">Trustless execution via smart contracts &amp; consensus validators</td>
+                <td className="p-3 border border-[#E5E5E5] font-semibold">Trust Model</td>
+                <td className="p-3 border border-[#E5E5E5]">Full trust in server administrator &amp; cloud operator</td>
+                <td className="p-3 border border-[#E5E5E5]">Trustless execution via smart contracts &amp; consensus validators</td>
               </tr>
             </tbody>
           </table>
@@ -1368,18 +1368,18 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
   </div>
 
   {/* PART 2: FRONTEND VS BACKEND RESPONSIBILITIES */}
-  <div id="part-2" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-2" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 2</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Frontend vs. Backend Responsibilities</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 2</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Frontend vs. Backend Responsibilities</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Frontend Responsibilities */}
-        <div className="p-5 bg-[#fbfaf8] rounded-2xl border border-[#e7e3da]">
-          <h3 className="font-bold text-base text-[#18181b] mb-3 flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#ea580c]"></span>
+        <div className="p-5 bg-[#fbfaf8] rounded-2xl border border-[#E5E5E5]">
+          <h3 className="font-bold text-base text-[#111111] mb-3 flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#C2410C]"></span>
             2.1 Frontend Responsibilities (Client Tier)
           </h3>
           <p className="text-xs sm:text-sm text-[#52525b] mb-3">
@@ -1394,15 +1394,15 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
             <li>Managing local optimistic UI state and input validation</li>
             <li>Displaying human-readable error messages for wallet rejections</li>
           </ul>
-          <div className="mt-4 pt-3 border-t border-[#e7e3da] text-xs font-mono text-[#52525b]">
+          <div className="mt-4 pt-3 border-t border-[#E5E5E5] text-xs font-mono text-[#52525b]">
             <strong>Core Technologies:</strong> React, TypeScript, Viem, Wagmi, TanStack Query, Tailwind CSS.
           </div>
         </div>
 
         {/* Backend Responsibilities */}
-        <div className="p-5 bg-[#fbfaf8] rounded-2xl border border-[#e7e3da]">
-          <h3 className="font-bold text-base text-[#18181b] mb-3 flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+        <div className="p-5 bg-[#fbfaf8] rounded-2xl border border-[#E5E5E5]">
+          <h3 className="font-bold text-base text-[#111111] mb-3 flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#262626]"></span>
             2.2 Backend Responsibilities (Service Tier)
           </h3>
           <p className="text-xs sm:text-sm text-[#52525b] mb-3">
@@ -1417,7 +1417,7 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
             <li>Caching expensive multi-contract computations via Redis</li>
             <li>SIWE challenge nonce generation and JWT session validation</li>
           </ul>
-          <div className="mt-4 pt-3 border-t border-[#e7e3da] text-xs font-mono text-[#52525b]">
+          <div className="mt-4 pt-3 border-t border-[#E5E5E5] text-xs font-mono text-[#52525b]">
             <strong>Core Technologies:</strong> Node.js, Express, PostgreSQL, Redis, The Graph, Apollo GraphQL.
           </div>
         </div>
@@ -1435,19 +1435,19 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
   </div>
 
   {/* PART 3: REACT FUNDAMENTALS FOR WEB3 */}
-  <div id="part-3" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-3" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 3</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">React Fundamentals for Web3 Engineering</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 3</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">React Fundamentals for Web3 Engineering</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">3.1 Production Web3 Folder Architecture</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">3.1 Production Web3 Folder Architecture</h3>
         <p>
           A modular, production-ready React DApp cleanly separates user interface components, custom Web3 hooks, contract configurations, and blockchain services:
         </p>
-        <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs my-3 overflow-x-auto">
+        <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs my-3 overflow-x-auto">
           <pre className="whitespace-pre-wrap">{`src/
 ├── components/          // Reusable UI components
 │   ├── WalletButton.tsx      // Connect/Disconnect EIP-1193 button
@@ -1472,11 +1472,11 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
       </div>
 
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">3.2 React State in Web3: Optimistic vs. Canonical State</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">3.2 React State in Web3: Optimistic vs. Canonical State</h3>
         <p>
-          In traditional applications, updating local state (<code className="bg-[#f6f4ee] px-1 py-0.5 rounded text-xs font-mono font-bold">useState</code>) updates the database almost instantly. In Web3, <strong>UI state is not equivalent to blockchain state</strong>.
+          In traditional applications, updating local state (<code className="bg-[#FAFAFA] px-1 py-0.5 rounded text-xs font-mono font-bold">useState</code>) updates the database almost instantly. In Web3, <strong>UI state is not equivalent to blockchain state</strong>.
         </p>
-        <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da] text-xs sm:text-sm my-2">
+        <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] text-xs sm:text-sm my-2">
           <strong>Optimistic Updates:</strong> The frontend can immediately display that a vote was cast to give the user instant visual feedback, but it must visibly mark the action as &quot;Pending Confirmation&quot; until the transaction receipt arrives with <code className="font-mono">status === &quot;success&quot;</code>. If the transaction reverts on-chain, the frontend must roll back the optimistic UI state and display the revert reason.
         </div>
       </div>
@@ -1484,30 +1484,30 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
   </div>
 
   {/* PART 4: TYPESCRIPT FOR DAPP DEVELOPMENT */}
-  <div id="part-4" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-4" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 4</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">TypeScript for Web3 Development</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 4</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">TypeScript for Web3 Development</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">4.1 Essential Web3 Type Definitions</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">4.1 Essential Web3 Type Definitions</h3>
         <p>
           Static typing prevents subtle runtime bugs such as passing an invalid address or mistyping transaction states:
         </p>
-        <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto space-y-4 my-3">
+        <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto space-y-4 my-3">
           <div>
-            <span className="text-[#ea580c] font-bold">// 1. Hexadecimal Ethereum Address Type:</span>
+            <span className="text-[#C2410C] font-bold">// 1. Hexadecimal Ethereum Address Type:</span>
             <pre className="whitespace-pre-wrap">{`type EthereumAddress = \`0x\${string}\`;
 const voter: EthereumAddress = "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045";`}</pre>
           </div>
           <div>
-            <span className="text-[#ea580c] font-bold">// 2. Finite Transaction Status Union:</span>
+            <span className="text-[#C2410C] font-bold">// 2. Finite Transaction Status Union:</span>
             <pre className="whitespace-pre-wrap">{`type TransactionStatus = "idle" | "pending" | "confirming" | "success" | "failed";`}</pre>
           </div>
           <div>
-            <span className="text-[#ea580c] font-bold">// 3. Candidate Contract Struct Interface:</span>
+            <span className="text-[#C2410C] font-bold">// 3. Candidate Contract Struct Interface:</span>
             <pre className="whitespace-pre-wrap">{`interface Candidate {
   id: number;
   name: string;
@@ -1518,9 +1518,9 @@ const voter: EthereumAddress = "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045";`}</
       </div>
 
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">4.2 Why BigInt Is Mandatory</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">4.2 Why BigInt Is Mandatory</h3>
         <p>
-          JavaScript&apos;s standard <code className="bg-[#f6f4ee] px-1 py-0.5 rounded text-xs font-mono">Number</code> type is an IEEE 754 double-precision float. It loses precision above <code className="bg-[#f6f4ee] px-1 py-0.5 rounded text-xs font-mono">Number.MAX_SAFE_INTEGER</code> (9,007,199,254,740,991). Because 1 ETH equals 1,000,000,000,000,000,000 Wei ($10^{18}$), standard numbers will silently corrupt arithmetic!
+          JavaScript&apos;s standard <code className="bg-[#FAFAFA] px-1 py-0.5 rounded text-xs font-mono">Number</code> type is an IEEE 754 double-precision float. It loses precision above <code className="bg-[#FAFAFA] px-1 py-0.5 rounded text-xs font-mono">Number.MAX_SAFE_INTEGER</code> (9,007,199,254,740,991). Because 1 ETH equals 1,000,000,000,000,000,000 Wei ($10^{18}$), standard numbers will silently corrupt arithmetic!
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
           <div className="p-3 bg-red-50 border border-red-300 rounded-xl font-mono text-xs text-red-900">
@@ -1539,15 +1539,15 @@ const voter: EthereumAddress = "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045";`}</
   </div>
 
   {/* PART 5: WALLET CONNECTION */}
-  <div id="part-5" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-5" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 5</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Wallet Connection &amp; EIP-1193 Lifecycle</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 5</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Wallet Connection &amp; EIP-1193 Lifecycle</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">5.1 The 7-Step Connection Sequence</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">5.1 The 7-Step Connection Sequence</h3>
         <ol className="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm">
           <li><strong>User Action:</strong> User clicks the &quot;Connect Wallet&quot; button in the frontend.</li>
           <li><strong>Provider Detection:</strong> DApp inspects <code className="font-mono text-xs">window.ethereum</code> for an injected EIP-1193 provider.</li>
@@ -1560,8 +1560,8 @@ const voter: EthereumAddress = "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045";`}</
       </div>
 
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">5.2 Viem Wallet Client Setup &amp; Event Cleanup</h3>
-        <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
+        <h3 className="text-lg font-bold text-[#111111] mb-2">5.2 Viem Wallet Client Setup &amp; Event Cleanup</h3>
+        <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
           <pre className="whitespace-pre-wrap">{`import { createWalletClient, custom, type Address } from "viem";
 import { sepolia } from "viem/chains";
 
@@ -1607,19 +1607,19 @@ useEffect(() => {
   </div>
 
   {/* PART 6: SMART CONTRACT INTEGRATION */}
-  <div id="part-6" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-6" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 6</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Smart Contract Integration with Viem</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 6</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Smart Contract Integration with Viem</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">6.1 Reading Contract State (eth_call)</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">6.1 Reading Contract State (eth_call)</h3>
         <p>
-          Reading on-chain variables (<code className="bg-[#f6f4ee] px-1 py-0.5 rounded text-xs font-mono font-bold">getCandidates()</code>) costs zero gas and does not trigger wallet signature popups:
+          Reading on-chain variables (<code className="bg-[#FAFAFA] px-1 py-0.5 rounded text-xs font-mono font-bold">getCandidates()</code>) costs zero gas and does not trigger wallet signature popups:
         </p>
-        <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto my-2">
+        <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto my-2">
           <pre className="whitespace-pre-wrap">{`import { createPublicClient, http } from "viem";
 import { sepolia } from "viem/chains";
 import { votingABI, votingContractAddress } from "./contracts/config";
@@ -1639,11 +1639,11 @@ const candidates = await publicClient.readContract({
       </div>
 
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">6.2 Writing Contract State (eth_sendRawTransaction)</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">6.2 Writing Contract State (eth_sendRawTransaction)</h3>
         <p>
-          Writing state changes (<code className="bg-[#f6f4ee] px-1 py-0.5 rounded text-xs font-mono font-bold">vote(candidateId)</code>) requires an account signature, consumes gas, and emits an event log:
+          Writing state changes (<code className="bg-[#FAFAFA] px-1 py-0.5 rounded text-xs font-mono font-bold">vote(candidateId)</code>) requires an account signature, consumes gas, and emits an event log:
         </p>
-        <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto my-2">
+        <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto my-2">
           <pre className="whitespace-pre-wrap">{`// Write transaction requiring MetaMask approval:
 const hash = await walletClient.writeContract({
   address: votingContractAddress,
@@ -1660,31 +1660,31 @@ console.log("Broadcasted Tx Hash:", hash);`}</pre>
   </div>
 
   {/* PART 7: TRANSACTION UI DESIGN */}
-  <div id="part-7" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-7" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 7</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Transaction UI Design &amp; UX Best Practices</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 7</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Transaction UI Design &amp; UX Best Practices</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">7.1 The 9 Stages of a Web3 Transaction</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">7.1 The 9 Stages of a Web3 Transaction</h3>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono text-xs my-3">
-          <div className="p-2 bg-[#f6f4ee] rounded-lg border border-[#e7e3da]">1. Form Prepared</div>
-          <div className="p-2 bg-[#f6f4ee] rounded-lg border border-[#e7e3da]">2. Wallet Prompted</div>
-          <div className="p-2 bg-[#f6f4ee] rounded-lg border border-[#e7e3da]">3. Signature Signed</div>
-          <div className="p-2 bg-[#f6f4ee] rounded-lg border border-[#e7e3da]">4. Broadcast to Mempool</div>
-          <div className="p-2 bg-[#f6f4ee] rounded-lg border border-[#e7e3da]">5. Pending in TxPool</div>
-          <div className="p-2 bg-[#f6f4ee] rounded-lg border border-[#e7e3da]">6. Included in Block</div>
-          <div className="p-2 bg-[#f6f4ee] rounded-lg border border-[#e7e3da]">7. EVM Executed</div>
-          <div className="p-2 bg-[#f6f4ee] rounded-lg border border-[#e7e3da]">8. Receipt Verified (Status 1)</div>
-          <div className="p-2 bg-[#f6f4ee] rounded-lg border border-[#e7e3da]">9. UI Reconciled</div>
+          <div className="p-2 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5]">1. Form Prepared</div>
+          <div className="p-2 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5]">2. Wallet Prompted</div>
+          <div className="p-2 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5]">3. Signature Signed</div>
+          <div className="p-2 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5]">4. Broadcast to Mempool</div>
+          <div className="p-2 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5]">5. Pending in TxPool</div>
+          <div className="p-2 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5]">6. Included in Block</div>
+          <div className="p-2 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5]">7. EVM Executed</div>
+          <div className="p-2 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5]">8. Receipt Verified (Status 1)</div>
+          <div className="p-2 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5]">9. UI Reconciled</div>
         </div>
       </div>
 
       <div>
-        <h4 className="font-bold text-[#18181b] mb-2">7.2 TransactionStatusView Component Implementation</h4>
-        <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
+        <h4 className="font-bold text-[#111111] mb-2">7.2 TransactionStatusView Component Implementation</h4>
+        <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
           <pre className="whitespace-pre-wrap">{`interface TransactionStatusProps {
   status: "idle" | "pending" | "confirming" | "success" | "failed";
   hash?: string;
@@ -1700,14 +1700,14 @@ export function TransactionStatusView({ status, hash }: TransactionStatusProps) 
   };
 
   return (
-    <div className="p-4 rounded-xl border border-[#e7e3da] bg-[#fbfaf8]">
-      <p className="font-bold text-xs uppercase tracking-wider text-[#ea580c]">{messages[status]}</p>
+    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf8]">
+      <p className="font-bold text-xs uppercase tracking-wider text-[#C2410C]">{messages[status]}</p>
       {hash && (
         <a
           href={\`https://sepolia.etherscan.io/tx/\${hash}\`}
           target="_blank"
           rel="noreferrer"
-          className="text-xs text-blue-600 underline mt-1 block font-mono"
+          className="text-xs text-[#111111] underline mt-1 block font-mono"
         >
           View on Sepolia Etherscan &rarr;
         </a>
@@ -1719,7 +1719,7 @@ export function TransactionStatusView({ status, hash }: TransactionStatusProps) 
       </div>
 
       <div>
-        <h4 className="font-bold text-[#18181b] mb-2">7.3 Seven Golden Rules of Web3 UX</h4>
+        <h4 className="font-bold text-[#111111] mb-2">7.3 Seven Golden Rules of Web3 UX</h4>
         <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm">
           <li>Always tell the user to look at their wallet modal when awaiting signatures.</li>
           <li>Display the 32-byte transaction hash immediately upon broadcast.</li>
@@ -1734,64 +1734,64 @@ export function TransactionStatusView({ status, hash }: TransactionStatusProps) 
   </div>
 
   {/* PART 8: WALLET AUTHENTICATION WITH SIWE */}
-  <div id="part-8" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-8" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 8</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Wallet Authentication with SIWE (EIP-4361)</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 8</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Wallet Authentication with SIWE (EIP-4361)</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">8.1 What Is Sign-In with Ethereum?</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">8.1 What Is Sign-In with Ethereum?</h3>
         <p>
           <strong>Sign-In with Ethereum (SIWE)</strong> is the standardized wallet authentication protocol defined in <strong>EIP-4361</strong>. Instead of maintaining usernames and passwords, users sign a standardized, human-readable challenge message using their private key. The signature cryptographically proves ownership of the Ethereum account without charging gas fees.
         </p>
       </div>
 
       <div>
-        <h4 className="font-bold text-[#18181b] mb-2">8.2 The 10-Step Authentication Flow</h4>
+        <h4 className="font-bold text-[#111111] mb-2">8.2 The 10-Step Authentication Flow</h4>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#e7e3da]">
+          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#E5E5E5]">
             <thead>
-              <tr className="bg-[#f6f4ee] text-[#18181b]">
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Step</th>
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Actor</th>
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Action</th>
+              <tr className="bg-[#FAFAFA] text-[#111111]">
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Step</th>
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Actor</th>
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Action</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td className="p-2 border border-[#e7e3da] font-bold">1</td><td>User</td><td>Clicks &quot;Sign in with Ethereum&quot; in the frontend.</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-bold">2</td><td>Frontend</td><td>Requests a fresh cryptographic challenge nonce from backend (<code className="font-mono text-xs">GET /api/nonce</code>).</td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-bold">3</td><td>Backend</td><td>Generates unpredictable 8+ character nonce, binds to session state, and returns it.</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-bold">4</td><td>Frontend</td><td>Formats EIP-4361 message with domain, address, nonce, chainId, and issuedAt.</td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-bold">5</td><td>Wallet</td><td>Prompts user to sign plaintext message via <code className="font-mono text-xs">personal_sign</code> (free, 0 gas).</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-bold">6</td><td>Frontend</td><td>Posts original message string + signature hex to <code className="font-mono text-xs">POST /api/verify</code>.</td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-bold">7</td><td>Backend</td><td>Cryptographically recovers signer address using <code className="font-mono text-xs">ecrecover</code>.</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-bold">8</td><td>Backend</td><td>Verifies recovered address == claimed address, valid domain, URI, and expiration.</td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-bold">9</td><td>Backend</td><td>Immediately burns/consumes the nonce so it can never be replayed.</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-bold">10</td><td>Backend</td><td>Issues an authenticated JWT session stored in a secure <code className="font-mono text-xs">HttpOnly; Secure</code> cookie.</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-bold">1</td><td>User</td><td>Clicks &quot;Sign in with Ethereum&quot; in the frontend.</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-bold">2</td><td>Frontend</td><td>Requests a fresh cryptographic challenge nonce from backend (<code className="font-mono text-xs">GET /api/nonce</code>).</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-bold">3</td><td>Backend</td><td>Generates unpredictable 8+ character nonce, binds to session state, and returns it.</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-bold">4</td><td>Frontend</td><td>Formats EIP-4361 message with domain, address, nonce, chainId, and issuedAt.</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-bold">5</td><td>Wallet</td><td>Prompts user to sign plaintext message via <code className="font-mono text-xs">personal_sign</code> (free, 0 gas).</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-bold">6</td><td>Frontend</td><td>Posts original message string + signature hex to <code className="font-mono text-xs">POST /api/verify</code>.</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-bold">7</td><td>Backend</td><td>Cryptographically recovers signer address using <code className="font-mono text-xs">ecrecover</code>.</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-bold">8</td><td>Backend</td><td>Verifies recovered address == claimed address, valid domain, URI, and expiration.</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-bold">9</td><td>Backend</td><td>Immediately burns/consumes the nonce so it can never be replayed.</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-bold">10</td><td>Backend</td><td>Issues an authenticated JWT session stored in a secure <code className="font-mono text-xs">HttpOnly; Secure</code> cookie.</td></tr>
             </tbody>
           </table>
         </div>
       </div>
 
       <div>
-        <h4 className="font-bold text-[#18181b] mb-2">8.3 Seven Non-Negotiable SIWE Security Requirements</h4>
+        <h4 className="font-bold text-[#111111] mb-2">8.3 Seven Non-Negotiable SIWE Security Requirements</h4>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
-          <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-            <span className="font-bold text-[#ea580c] block">1. Single-Use Nonces</span>
+          <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+            <span className="font-bold text-[#C2410C] block">1. Single-Use Nonces</span>
             Nonces must be burned immediately upon verification. Reusing a nonce enables replay attacks.
           </div>
-          <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-            <span className="font-bold text-[#ea580c] block">2. Domain &amp; URI Verification</span>
+          <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+            <span className="font-bold text-[#C2410C] block">2. Domain &amp; URI Verification</span>
             Backend must verify that the message domain matches the server origin to prevent phishing.
           </div>
-          <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-            <span className="font-bold text-[#ea580c] block">3. Strict Expiration Timestamps</span>
+          <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+            <span className="font-bold text-[#C2410C] block">3. Strict Expiration Timestamps</span>
             Messages must include an <code className="font-mono">issuedAt</code> and <code className="font-mono">expirationTime</code> (max 5-10 minutes).
           </div>
-          <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-            <span className="font-bold text-[#ea580c] block">4. HttpOnly Cookies</span>
+          <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+            <span className="font-bold text-[#C2410C] block">4. HttpOnly Cookies</span>
             Never store session tokens in <code className="font-mono">localStorage</code> where XSS attacks can read them.
           </div>
         </div>
@@ -1800,19 +1800,19 @@ export function TransactionStatusView({ status, hash }: TransactionStatusProps) 
   </div>
 
   {/* PART 9: BLOCKCHAIN EVENT INDEXING */}
-  <div id="part-9" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-9" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 9</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Blockchain Event Indexing</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 9</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Blockchain Event Indexing</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">9.1 Why Smart Contract Events Matter</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">9.1 Why Smart Contract Events Matter</h3>
         <p>
           Smart contracts emit events to store logs in the receipt bloom filter. In our voting application:
         </p>
-        <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da] font-mono text-xs my-2">
+        <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] font-mono text-xs my-2">
           event VoteCast(address indexed voter, uint256 indexed candidateId);
         </div>
         <p className="text-sm">
@@ -1821,8 +1821,8 @@ export function TransactionStatusView({ status, hash }: TransactionStatusProps) 
       </div>
 
       <div>
-        <h4 className="font-bold text-[#18181b] mb-2">9.2 Event Indexing Architecture Pipeline</h4>
-        <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
+        <h4 className="font-bold text-[#111111] mb-2">9.2 Event Indexing Architecture Pipeline</h4>
+        <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
           <pre className="whitespace-pre-wrap">{`[Smart Contract: Voting.sol]
       │ emits event VoteCast(voter, candidateId)
       ▼
@@ -1845,15 +1845,15 @@ export function TransactionStatusView({ status, hash }: TransactionStatusProps) 
   </div>
 
   {/* PART 10: BACKEND SERVICES FOR WEB3 */}
-  <div id="part-10" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-10" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 10</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Backend Services for Web3</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 10</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Backend Services for Web3</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">10.1 Why Full-Stack DApps Use Backends</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">10.1 Why Full-Stack DApps Use Backends</h3>
         <p>
           While smart contracts handle money and immutable rules, backends solve fundamental limitations of blockchains:
         </p>
@@ -1865,7 +1865,7 @@ export function TransactionStatusView({ status, hash }: TransactionStatusProps) 
         </ul>
       </div>
 
-      <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
+      <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
         <pre className="whitespace-pre-wrap">{`// Fetching candidate descriptions from backend REST API:
 async function fetchCandidates() {
   const response = await fetch("https://api.prepspaces.com/api/candidates");
@@ -1877,35 +1877,35 @@ async function fetchCandidates() {
   </div>
 
   {/* PART 11: THE GRAPH PROTOCOL FUNDAMENTALS */}
-  <div id="part-11" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-11" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 11</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">The Graph Protocol Fundamentals</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 11</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">The Graph Protocol Fundamentals</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">11.1 Subgraph Components</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">11.1 Subgraph Components</h3>
         <p>
           <strong>The Graph</strong> is a decentralized indexing protocol that organizes blockchain data into queryable Subgraphs:
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-3 text-xs sm:text-sm">
-          <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-            <span className="font-bold text-[#ea580c] block font-mono">1. subgraph.yaml</span>
+          <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+            <span className="font-bold text-[#C2410C] block font-mono">1. subgraph.yaml</span>
             Manifest defining contract addresses, network (Sepolia), target events, and handler functions.
           </div>
-          <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-            <span className="font-bold text-[#ea580c] block font-mono">2. schema.graphql</span>
+          <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+            <span className="font-bold text-[#C2410C] block font-mono">2. schema.graphql</span>
             GraphQL schema defining indexed entities (Candidate, VoteCast, Voter).
           </div>
-          <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-            <span className="font-bold text-[#ea580c] block font-mono">3. mapping.ts</span>
+          <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+            <span className="font-bold text-[#C2410C] block font-mono">3. mapping.ts</span>
             AssemblyScript code compiling to WASM that maps raw event params into saved entities.
           </div>
         </div>
       </div>
 
-      <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
+      <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
         <div className="text-cyan-400 font-bold mb-2">// Querying a Subgraph from React:</div>
         <pre className="whitespace-pre-wrap">{`query GetCandidateLeaderboard {
   candidates(orderBy: voteCount, orderDirection: desc) {
@@ -1919,15 +1919,15 @@ async function fetchCandidates() {
   </div>
 
   {/* PART 12: ON-CHAIN AND OFF-CHAIN DATA */}
-  <div id="part-12" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-12" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 12</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">On-Chain vs. Off-Chain Storage Architecture</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 12</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">On-Chain vs. Off-Chain Storage Architecture</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">12.1 The Economics of Blockchain Storage</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">12.1 The Economics of Blockchain Storage</h3>
         <p>
           Storing 1 megabyte on Ethereum L1 can cost upwards of $20,000 at current gas prices. Efficient Web3 architectures partition application state into appropriate storage layers:
         </p>
@@ -1935,23 +1935,23 @@ async function fetchCandidates() {
 
       {/* Complete Architecture Matrix */}
       <div>
-        <h4 className="font-bold text-[#18181b] mb-2">Hybrid Data Architecture Matrix</h4>
+        <h4 className="font-bold text-[#111111] mb-2">Hybrid Data Architecture Matrix</h4>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#e7e3da]">
+          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#E5E5E5]">
             <thead>
-              <tr className="bg-[#f6f4ee] text-[#18181b]">
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Data Entity</th>
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Recommended Storage</th>
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Rationale</th>
+              <tr className="bg-[#FAFAFA] text-[#111111]">
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Data Entity</th>
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Recommended Storage</th>
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Rationale</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td className="p-2 border border-[#e7e3da] font-semibold">Voting Tally &amp; Results</td><td className="p-2 border border-[#e7e3da] font-bold text-[#ea580c]">Smart Contract (On-Chain)</td><td className="p-2 border border-[#e7e3da]">Must be trustless, tamper-resistant, and globally verifiable.</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold">Voter Address Eligibility</td><td className="p-2 border border-[#e7e3da] font-bold text-[#ea580c]">Smart Contract (Mapping)</td><td className="p-2 border border-[#e7e3da]">Prevents on-chain double-voting via strict require() assertions.</td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-semibold">Candidate Avatar Photos</td><td className="p-2 border border-[#e7e3da] font-bold text-blue-700">IPFS / Arweave</td><td className="p-2 border border-[#e7e3da]">Content-addressed media; too large and expensive for EVM storage.</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold">Candidate Manifestos (PDFs)</td><td className="p-2 border border-[#e7e3da] font-bold text-blue-700">IPFS / Cloud Storage</td><td className="p-2 border border-[#e7e3da]">Hash stored on-chain or off-chain; raw document served via CDN.</td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-semibold">Historical VoteCast Logs</td><td className="p-2 border border-[#e7e3da] font-bold text-emerald-700">The Graph / PostgreSQL</td><td className="p-2 border border-[#e7e3da]">Enables fast relational filtering and analytical dashboards.</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold">User Authentication Session</td><td className="p-2 border border-[#e7e3da] font-bold text-purple-700">Redis / HttpOnly Cookie</td><td className="p-2 border border-[#e7e3da]">Ephemeral session state with 1-hour expiration; never placed on-chain.</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-semibold">Voting Tally &amp; Results</td><td className="p-2 border border-[#E5E5E5] font-bold text-[#C2410C]">Smart Contract (On-Chain)</td><td className="p-2 border border-[#E5E5E5]">Must be trustless, tamper-resistant, and globally verifiable.</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold">Voter Address Eligibility</td><td className="p-2 border border-[#E5E5E5] font-bold text-[#C2410C]">Smart Contract (Mapping)</td><td className="p-2 border border-[#E5E5E5]">Prevents on-chain double-voting via strict require() assertions.</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-semibold">Candidate Avatar Photos</td><td className="p-2 border border-[#E5E5E5] font-bold text-[#111111]">IPFS / Arweave</td><td className="p-2 border border-[#E5E5E5]">Content-addressed media; too large and expensive for EVM storage.</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold">Candidate Manifestos (PDFs)</td><td className="p-2 border border-[#E5E5E5] font-bold text-[#111111]">IPFS / Cloud Storage</td><td className="p-2 border border-[#E5E5E5]">Hash stored on-chain or off-chain; raw document served via CDN.</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-semibold">Historical VoteCast Logs</td><td className="p-2 border border-[#E5E5E5] font-bold text-emerald-700">The Graph / PostgreSQL</td><td className="p-2 border border-[#E5E5E5]">Enables fast relational filtering and analytical dashboards.</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold">User Authentication Session</td><td className="p-2 border border-[#E5E5E5] font-bold text-[#C2410C]">Redis / HttpOnly Cookie</td><td className="p-2 border border-[#E5E5E5]">Ephemeral session state with 1-hour expiration; never placed on-chain.</td></tr>
             </tbody>
           </table>
         </div>
@@ -1960,36 +1960,36 @@ async function fetchCandidates() {
   </div>
 
   {/* PART 13: APPLICATION STATE MANAGEMENT */}
-  <div id="part-13" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-13" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 13</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Application State Management in Web3</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 13</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Application State Management in Web3</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">13.1 Four Tiers of DApp State</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">13.1 Four Tiers of DApp State</h3>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#e7e3da]">
+          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#E5E5E5]">
             <thead>
-              <tr className="bg-[#f6f4ee] text-[#18181b]">
-                <th className="p-2.5 border border-[#e7e3da] font-bold">State Category</th>
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Typical Example</th>
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Recommended Management Tool</th>
+              <tr className="bg-[#FAFAFA] text-[#111111]">
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">State Category</th>
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Typical Example</th>
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Recommended Management Tool</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td className="p-2 border border-[#e7e3da] font-semibold">Local UI State</td><td className="p-2 border border-[#e7e3da]">Modal open/close, selected candidate ID</td><td className="p-2 border border-[#e7e3da] font-mono text-xs">React useState, useReducer</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold">Injected Wallet State</td><td className="p-2 border border-[#e7e3da]">Connected account, active chain ID</td><td className="p-2 border border-[#e7e3da] font-mono text-xs">Wagmi / custom useWallet hook</td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-semibold">Canonical Blockchain State</td><td className="p-2 border border-[#e7e3da]">Current vote count, hasVoted boolean</td><td className="p-2 border border-[#e7e3da] font-mono text-xs">TanStack Query + Viem readContract</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold">Server / Indexer Cache</td><td className="p-2 border border-[#e7e3da]">Candidate biographies, historical graphs</td><td className="p-2 border border-[#e7e3da] font-mono text-xs">TanStack Query + GraphQL/REST fetch</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-semibold">Local UI State</td><td className="p-2 border border-[#E5E5E5]">Modal open/close, selected candidate ID</td><td className="p-2 border border-[#E5E5E5] font-mono text-xs">React useState, useReducer</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold">Injected Wallet State</td><td className="p-2 border border-[#E5E5E5]">Connected account, active chain ID</td><td className="p-2 border border-[#E5E5E5] font-mono text-xs">Wagmi / custom useWallet hook</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-semibold">Canonical Blockchain State</td><td className="p-2 border border-[#E5E5E5]">Current vote count, hasVoted boolean</td><td className="p-2 border border-[#E5E5E5] font-mono text-xs">TanStack Query + Viem readContract</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold">Server / Indexer Cache</td><td className="p-2 border border-[#E5E5E5]">Candidate biographies, historical graphs</td><td className="p-2 border border-[#E5E5E5] font-mono text-xs">TanStack Query + GraphQL/REST fetch</td></tr>
             </tbody>
           </table>
         </div>
       </div>
 
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">13.2 State Synchronization Lifecycle</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">13.2 State Synchronization Lifecycle</h3>
         <p className="text-xs sm:text-sm">
           When casting a vote: Submit transaction &rarr; display pending status &rarr; await mined receipt &rarr; verify receipt status &rarr; refetch candidate counts &rarr; update user voting eligibility &rarr; display confirmation banner.
         </p>
@@ -1998,32 +1998,32 @@ async function fetchCandidates() {
   </div>
 
   {/* PART 14: ERROR HANDLING AND UX */}
-  <div id="part-14" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-14" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 14</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Error Handling and User Experience</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 14</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Error Handling and User Experience</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">14.1 Common DApp Errors &amp; Remediations</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">14.1 Common DApp Errors &amp; Remediations</h3>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#e7e3da]">
+          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#E5E5E5]">
             <thead>
-              <tr className="bg-[#f6f4ee] text-[#18181b]">
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Error Type</th>
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Root Cause</th>
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Recommended UX Response</th>
+              <tr className="bg-[#FAFAFA] text-[#111111]">
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Error Type</th>
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Root Cause</th>
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Recommended UX Response</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td className="p-2 border border-[#e7e3da] font-semibold text-red-600">User Rejected (4001)</td><td className="p-2 border border-[#e7e3da]">User clicked &quot;Reject&quot; in MetaMask modal</td><td className="p-2 border border-[#e7e3da]">Reset UI to idle: &quot;You canceled the transaction.&quot;</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold text-amber-600">Wrong Network (4901)</td><td className="p-2 border border-[#e7e3da]">Wallet connected to unsupported chain</td><td className="p-2 border border-[#e7e3da]">Prompt automatic network switch via wallet_switchEthereumChain.</td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-semibold text-amber-600">Insufficient Funds</td><td className="p-2 border border-[#e7e3da]">Account lacks enough ETH for gas fees</td><td className="p-2 border border-[#e7e3da]">Display Sepolia testnet faucet link with instructions.</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold text-red-600">Execution Reverted</td><td className="p-2 border border-[#e7e3da]">require(&quot;Already voted&quot;) failed on-chain</td><td className="p-2 border border-[#e7e3da]">Display friendly message: &quot;This wallet has already cast a vote.&quot;</td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-semibold">RPC Unavailable</td><td className="p-2 border border-[#e7e3da]">Public RPC endpoint rate-limited or down</td><td className="p-2 border border-[#e7e3da]">Automatically retry with secondary fallback provider.</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold">Nonce Error</td><td className="p-2 border border-[#e7e3da]">Transaction nonce conflict in mempool</td><td className="p-2 border border-[#e7e3da]">Prompt user to reset account nonce in MetaMask settings.</td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-semibold">Contract Not Deployed</td><td className="p-2 border border-[#e7e3da]">Wrong address configured for active chain</td><td className="p-2 border border-[#e7e3da]">Display developer configuration error alert banner.</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-semibold text-red-600">User Rejected (4001)</td><td className="p-2 border border-[#E5E5E5]">User clicked &quot;Reject&quot; in MetaMask modal</td><td className="p-2 border border-[#E5E5E5]">Reset UI to idle: &quot;You canceled the transaction.&quot;</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold text-amber-600">Wrong Network (4901)</td><td className="p-2 border border-[#E5E5E5]">Wallet connected to unsupported chain</td><td className="p-2 border border-[#E5E5E5]">Prompt automatic network switch via wallet_switchEthereumChain.</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-semibold text-amber-600">Insufficient Funds</td><td className="p-2 border border-[#E5E5E5]">Account lacks enough ETH for gas fees</td><td className="p-2 border border-[#E5E5E5]">Display Sepolia testnet faucet link with instructions.</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold text-red-600">Execution Reverted</td><td className="p-2 border border-[#E5E5E5]">require(&quot;Already voted&quot;) failed on-chain</td><td className="p-2 border border-[#E5E5E5]">Display friendly message: &quot;This wallet has already cast a vote.&quot;</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-semibold">RPC Unavailable</td><td className="p-2 border border-[#E5E5E5]">Public RPC endpoint rate-limited or down</td><td className="p-2 border border-[#E5E5E5]">Automatically retry with secondary fallback provider.</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold">Nonce Error</td><td className="p-2 border border-[#E5E5E5]">Transaction nonce conflict in mempool</td><td className="p-2 border border-[#E5E5E5]">Prompt user to reset account nonce in MetaMask settings.</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-semibold">Contract Not Deployed</td><td className="p-2 border border-[#E5E5E5]">Wrong address configured for active chain</td><td className="p-2 border border-[#E5E5E5]">Display developer configuration error alert banner.</td></tr>
             </tbody>
           </table>
         </div>
@@ -2032,49 +2032,49 @@ async function fetchCandidates() {
   </div>
 
   {/* PART 15: DAPP DEPLOYMENT */}
-  <div id="part-15" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-15" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 15</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Production DApp Deployment Architecture</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 15</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Production DApp Deployment Architecture</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">15.1 Multi-Tier Cloud Deployment Stack</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">15.1 Multi-Tier Cloud Deployment Stack</h3>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#e7e3da]">
+          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#E5E5E5]">
             <thead>
-              <tr className="bg-[#f6f4ee] text-[#18181b]">
-                <th className="p-2.5 border border-[#e7e3da] font-bold">DApp Tier</th>
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Production Hosting Option</th>
+              <tr className="bg-[#FAFAFA] text-[#111111]">
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">DApp Tier</th>
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Production Hosting Option</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td className="p-2 border border-[#e7e3da] font-semibold">React Frontend</td><td className="p-2 border border-[#e7e3da]">Cloudflare Pages, Vercel, or decentralized IPFS / ENS</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold">Backend Microservices</td><td className="p-2 border border-[#e7e3da]">Cloudflare Workers, AWS Lambda, or Docker VPS</td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-semibold">Database</td><td className="p-2 border border-[#e7e3da]">PostgreSQL on Supabase, Neon, or AWS RDS</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold">Smart Contracts</td><td className="p-2 border border-[#e7e3da]">Ethereum Sepolia testnet or Mainnet (verified on Etherscan)</td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-semibold">RPC Infrastructure</td><td className="p-2 border border-[#e7e3da]">Alchemy, Infura, or QuickNode with failover clusters</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold">Event Indexer</td><td className="p-2 border border-[#e7e3da]">The Graph Studio, Goldsky, or custom self-hosted worker</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-semibold">React Frontend</td><td className="p-2 border border-[#E5E5E5]">Cloudflare Pages, Vercel, or decentralized IPFS / ENS</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold">Backend Microservices</td><td className="p-2 border border-[#E5E5E5]">Cloudflare Workers, AWS Lambda, or Docker VPS</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-semibold">Database</td><td className="p-2 border border-[#E5E5E5]">PostgreSQL on Supabase, Neon, or AWS RDS</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold">Smart Contracts</td><td className="p-2 border border-[#E5E5E5]">Ethereum Sepolia testnet or Mainnet (verified on Etherscan)</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-semibold">RPC Infrastructure</td><td className="p-2 border border-[#E5E5E5]">Alchemy, Infura, or QuickNode with failover clusters</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold">Event Indexer</td><td className="p-2 border border-[#E5E5E5]">The Graph Studio, Goldsky, or custom self-hosted worker</td></tr>
             </tbody>
           </table>
         </div>
       </div>
 
       <div>
-        <h4 className="font-bold text-[#18181b] mb-2">15.2 The 11-Point Production Deployment Checklist</h4>
+        <h4 className="font-bold text-[#111111] mb-2">15.2 The 11-Point Production Deployment Checklist</h4>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium">
-          <div className="p-2.5 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">&#10003; 1. Verify contracts on Sepolia Etherscan with exact compiler version</div>
-          <div className="p-2.5 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">&#10003; 2. Enforce strict chain ID checks in frontend (11155111)</div>
-          <div className="p-2.5 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">&#10003; 3. Store contract addresses in environment configuration</div>
-          <div className="p-2.5 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">&#10003; 4. Lock backend database and SIWE secret keys in secret managers</div>
-          <div className="p-2.5 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">&#10003; 5. Restrict RPC API keys by domain origin and contract address</div>
-          <div className="p-2.5 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">&#10003; 6. Comprehensive manual test of wallet connection and network switches</div>
-          <div className="p-2.5 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">&#10003; 7. Test write transaction flows with positive and revert test cases</div>
-          <div className="p-2.5 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">&#10003; 8. Ensure client-side VITE_ variables contain no private secrets</div>
-          <div className="p-2.5 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">&#10003; 9. Configure custom domain with strict HTTPS/SSL certificates</div>
-          <div className="p-2.5 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">&#10003; 10. Audit UX on mobile browsers (MetaMask Mobile, Rainbow)</div>
-          <div className="p-2.5 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">&#10003; 11. Monitor backend and Subgraph indexing synchronization health</div>
+          <div className="p-2.5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">&#10003; 1. Verify contracts on Sepolia Etherscan with exact compiler version</div>
+          <div className="p-2.5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">&#10003; 2. Enforce strict chain ID checks in frontend (11155111)</div>
+          <div className="p-2.5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">&#10003; 3. Store contract addresses in environment configuration</div>
+          <div className="p-2.5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">&#10003; 4. Lock backend database and SIWE secret keys in secret managers</div>
+          <div className="p-2.5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">&#10003; 5. Restrict RPC API keys by domain origin and contract address</div>
+          <div className="p-2.5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">&#10003; 6. Comprehensive manual test of wallet connection and network switches</div>
+          <div className="p-2.5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">&#10003; 7. Test write transaction flows with positive and revert test cases</div>
+          <div className="p-2.5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">&#10003; 8. Ensure client-side VITE_ variables contain no private secrets</div>
+          <div className="p-2.5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">&#10003; 9. Configure custom domain with strict HTTPS/SSL certificates</div>
+          <div className="p-2.5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">&#10003; 10. Audit UX on mobile browsers (MetaMask Mobile, Rainbow)</div>
+          <div className="p-2.5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">&#10003; 11. Monitor backend and Subgraph indexing synchronization health</div>
         </div>
       </div>
     </div>
@@ -2088,39 +2088,39 @@ async function fetchCandidates() {
           
 <section className="space-y-12">
   {/* PRACTICAL LAB: DECENTRALIZED VOTING APPLICATION */}
-  <div id="practical-lab" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="practical-lab" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Practical Lab</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Build a Complete Decentralized Voting Application</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Practical Lab</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Build a Complete Decentralized Voting Application</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">Hands-on Full-Stack Web3 Engineering</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">Hands-on Full-Stack Web3 Engineering</h3>
         <p>
           In this comprehensive practical lab, you will design, write, connect, and deploy a complete decentralized voting application. Users connect their Ethereum browser wallets (MetaMask), view on-chain candidates, cast state-changing votes via a Solidity smart contract deployed on the Sepolia testnet, and track real-time results.
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 my-3 text-xs font-semibold">
-          <div className="p-2 bg-[#f6f4ee] rounded-lg border border-[#e7e3da] text-center">&#10003; Wallet Connection</div>
-          <div className="p-2 bg-[#f6f4ee] rounded-lg border border-[#e7e3da] text-center">&#10003; Candidate Listing</div>
-          <div className="p-2 bg-[#f6f4ee] rounded-lg border border-[#e7e3da] text-center">&#10003; Vote Submission</div>
-          <div className="p-2 bg-[#f6f4ee] rounded-lg border border-[#e7e3da] text-center">&#10003; Prevent Duplicate Votes</div>
-          <div className="p-2 bg-[#f6f4ee] rounded-lg border border-[#e7e3da] text-center">&#10003; Live Results Dashboard</div>
+          <div className="p-2 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5] text-center">&#10003; Wallet Connection</div>
+          <div className="p-2 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5] text-center">&#10003; Candidate Listing</div>
+          <div className="p-2 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5] text-center">&#10003; Vote Submission</div>
+          <div className="p-2 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5] text-center">&#10003; Prevent Duplicate Votes</div>
+          <div className="p-2 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5] text-center">&#10003; Live Results Dashboard</div>
         </div>
       </div>
 
       {/* Lab Architecture */}
       <div>
-        <h4 className="font-bold text-[#18181b] mb-2 text-sm sm:text-base">Lab Architecture Flow</h4>
-        <div className="p-4 bg-[#fbfaf8] rounded-xl border border-[#e7e3da] font-mono text-xs text-[#27272a]">
+        <h4 className="font-bold text-[#111111] mb-2 text-sm sm:text-base">Lab Architecture Flow</h4>
+        <div className="p-4 bg-[#fbfaf8] rounded-xl border border-[#E5E5E5] font-mono text-xs text-[#27272a]">
           React + TypeScript Frontend &rarr; Injected MetaMask Wallet &rarr; Viem Contract Integration &rarr; Voting.sol Smart Contract &rarr; Sepolia Ethereum Testnet &rarr; Transaction Receipt &amp; Event Logs &rarr; Real-Time UI Updates
         </div>
       </div>
 
       {/* Step 1: Solidity Smart Contract */}
       <div>
-        <h4 className="font-bold text-[#18181b] mb-2 text-sm sm:text-base">Step 1 — Create the Solidity Smart Contract (<code className="font-mono text-xs">Voting.sol</code>)</h4>
-        <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto max-h-[500px]">
+        <h4 className="font-bold text-[#111111] mb-2 text-sm sm:text-base">Step 1 — Create the Solidity Smart Contract (<code className="font-mono text-xs">Voting.sol</code>)</h4>
+        <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto max-h-[500px]">
           <pre className="whitespace-pre-wrap">{`// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
@@ -2191,8 +2191,8 @@ contract Voting {
 
       {/* Step 2: React Project Setup */}
       <div>
-        <h4 className="font-bold text-[#18181b] mb-2 text-sm sm:text-base">Step 2 — Initialize React + TypeScript Project</h4>
-        <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
+        <h4 className="font-bold text-[#111111] mb-2 text-sm sm:text-base">Step 2 — Initialize React + TypeScript Project</h4>
+        <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
           <pre className="whitespace-pre-wrap">{`npm create vite@latest voting-dapp -- --template react-ts
 cd voting-dapp
 npm install
@@ -2203,8 +2203,8 @@ npm run dev`}</pre>
 
       {/* Step 3: Contract Configuration */}
       <div>
-        <h4 className="font-bold text-[#18181b] mb-2 text-sm sm:text-base">Step 3 — Configure Contract ABI &amp; Address (<code className="font-mono text-xs">src/contracts/config.ts</code>)</h4>
-        <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
+        <h4 className="font-bold text-[#111111] mb-2 text-sm sm:text-base">Step 3 — Configure Contract ABI &amp; Address (<code className="font-mono text-xs">src/contracts/config.ts</code>)</h4>
+        <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
           <pre className="whitespace-pre-wrap">{`export const votingContractAddress = "0xYourDeployedVotingContractAddress";
 
 export const votingABI = [
@@ -2245,8 +2245,8 @@ export const votingABI = [
 
       {/* Step 4: Custom Wallet Hook */}
       <div>
-        <h4 className="font-bold text-[#18181b] mb-2 text-sm sm:text-base">Step 4 — Implement Custom Wallet Hook (<code className="font-mono text-xs">src/hooks/useWallet.ts</code>)</h4>
-        <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
+        <h4 className="font-bold text-[#111111] mb-2 text-sm sm:text-base">Step 4 — Implement Custom Wallet Hook (<code className="font-mono text-xs">src/hooks/useWallet.ts</code>)</h4>
+        <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
           <pre className="whitespace-pre-wrap">{`import { useState } from "react";
 import { createWalletClient, custom, type Address } from "viem";
 import { sepolia } from "viem/chains";
@@ -2280,8 +2280,8 @@ export function useWallet() {
 
       {/* Step 5: Full Application Component */}
       <div>
-        <h4 className="font-bold text-[#18181b] mb-2 text-sm sm:text-base">Step 5 — Complete React Application (<code className="font-mono text-xs">src/App.tsx</code>)</h4>
-        <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto max-h-[550px]">
+        <h4 className="font-bold text-[#111111] mb-2 text-sm sm:text-base">Step 5 — Complete React Application (<code className="font-mono text-xs">src/App.tsx</code>)</h4>
+        <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto max-h-[550px]">
           <pre className="whitespace-pre-wrap">{`import React, { useState, useEffect } from "react";
 import { createPublicClient, createWalletClient, custom, http, type Address } from "viem";
 import { sepolia } from "viem/chains";
@@ -2387,7 +2387,7 @@ export default function App() {
         </div>
       )}
 
-      <p style={{ margin: "16px 0", color: "#ea580c", fontWeight: "bold" }}>{status}</p>
+      <p style={{ margin: "16px 0", color: "#C2410C", fontWeight: "bold" }}>{status}</p>
 
       {txHash && (
         <p style={{ fontSize: 12 }}>
@@ -2419,25 +2419,25 @@ export default function App() {
 
       {/* Step 6: Testing */}
       <div>
-        <h4 className="font-bold text-[#18181b] mb-2 text-sm sm:text-base">Step 6 — Comprehensive Test Plan (8 Test Cases)</h4>
+        <h4 className="font-bold text-[#111111] mb-2 text-sm sm:text-base">Step 6 — Comprehensive Test Plan (8 Test Cases)</h4>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#e7e3da]">
+          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#E5E5E5]">
             <thead>
-              <tr className="bg-[#f6f4ee] text-[#18181b]">
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Test Case</th>
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Action Taken</th>
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Expected System Response</th>
+              <tr className="bg-[#FAFAFA] text-[#111111]">
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Test Case</th>
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Action Taken</th>
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Expected System Response</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td className="p-2 border border-[#e7e3da] font-semibold">1. Connect Wallet</td><td className="p-2 border border-[#e7e3da]">Click Connect button &amp; approve</td><td className="p-2 border border-[#e7e3da]">Full address displayed in UI; state updates</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold">2. Read Candidates</td><td className="p-2 border border-[#e7e3da]">Trigger loadCandidates()</td><td className="p-2 border border-[#e7e3da]">Candidate list rendered with accurate names and counts</td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-semibold">3. Cast Vote</td><td className="p-2 border border-[#e7e3da]">Click Vote and sign transaction</td><td className="p-2 border border-[#e7e3da]">Tx hash broadcast &amp; displayed with Etherscan link</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold">4. Receipt Confirmation</td><td className="p-2 border border-[#e7e3da]">Wait for block inclusion</td><td className="p-2 border border-[#e7e3da]">Vote count increments; status updates to success</td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-semibold">5. Duplicate Vote Rejection</td><td className="p-2 border border-[#e7e3da]">Attempt to vote twice with same wallet</td><td className="p-2 border border-[#e7e3da]">Transaction reverts with require(&quot;Already voted&quot;)</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold">6. Invalid Candidate ID</td><td className="p-2 border border-[#e7e3da]">Pass ID 0 or out-of-bounds</td><td className="p-2 border border-[#e7e3da]">Transaction reverts with require(&quot;Invalid candidate&quot;)</td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-semibold">7. Inactive Voting</td><td className="p-2 border border-[#e7e3da]">Owner calls setVotingActive(false)</td><td className="p-2 border border-[#e7e3da]">Subsequent vote calls revert with require(&quot;Voting is inactive&quot;)</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold">8. User Rejection</td><td className="p-2 border border-[#e7e3da]">User clicks Reject in MetaMask</td><td className="p-2 border border-[#e7e3da]">Catches code 4001, resets UI gracefully without crash</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-semibold">1. Connect Wallet</td><td className="p-2 border border-[#E5E5E5]">Click Connect button &amp; approve</td><td className="p-2 border border-[#E5E5E5]">Full address displayed in UI; state updates</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold">2. Read Candidates</td><td className="p-2 border border-[#E5E5E5]">Trigger loadCandidates()</td><td className="p-2 border border-[#E5E5E5]">Candidate list rendered with accurate names and counts</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-semibold">3. Cast Vote</td><td className="p-2 border border-[#E5E5E5]">Click Vote and sign transaction</td><td className="p-2 border border-[#E5E5E5]">Tx hash broadcast &amp; displayed with Etherscan link</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold">4. Receipt Confirmation</td><td className="p-2 border border-[#E5E5E5]">Wait for block inclusion</td><td className="p-2 border border-[#E5E5E5]">Vote count increments; status updates to success</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-semibold">5. Duplicate Vote Rejection</td><td className="p-2 border border-[#E5E5E5]">Attempt to vote twice with same wallet</td><td className="p-2 border border-[#E5E5E5]">Transaction reverts with require(&quot;Already voted&quot;)</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold">6. Invalid Candidate ID</td><td className="p-2 border border-[#E5E5E5]">Pass ID 0 or out-of-bounds</td><td className="p-2 border border-[#E5E5E5]">Transaction reverts with require(&quot;Invalid candidate&quot;)</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-semibold">7. Inactive Voting</td><td className="p-2 border border-[#E5E5E5]">Owner calls setVotingActive(false)</td><td className="p-2 border border-[#E5E5E5]">Subsequent vote calls revert with require(&quot;Voting is inactive&quot;)</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold">8. User Rejection</td><td className="p-2 border border-[#E5E5E5]">User clicks Reject in MetaMask</td><td className="p-2 border border-[#E5E5E5]">Catches code 4001, resets UI gracefully without crash</td></tr>
             </tbody>
           </table>
         </div>
@@ -2445,7 +2445,7 @@ export default function App() {
 
       {/* Step 7: Deployment */}
       <div>
-        <h4 className="font-bold text-[#18181b] mb-2 text-sm sm:text-base">Step 7 — 10-Step Testnet &amp; Frontend Deployment Workflow</h4>
+        <h4 className="font-bold text-[#111111] mb-2 text-sm sm:text-base">Step 7 — 10-Step Testnet &amp; Frontend Deployment Workflow</h4>
         <ol className="list-decimal pl-5 space-y-1 text-xs sm:text-sm">
           <li>Compile the Solidity contract with Foundry (<code className="font-mono">forge build</code>) or Hardhat.</li>
           <li>Deploy to Sepolia testnet using a funded deployer private key.</li>
@@ -2463,36 +2463,36 @@ export default function App() {
   </div>
 
   {/* ADVANCED ASSIGNMENTS */}
-  <div id="advanced-assignments" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="advanced-assignments" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Extensions</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Advanced Engineering Assignments</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Extensions</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Advanced Engineering Assignments</h2>
     </div>
 
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-      <div className="p-4 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-        <h4 className="font-bold text-sm text-[#ea580c] mb-1">Assignment 1 — Implement SIWE Authentication</h4>
+      <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+        <h4 className="font-bold text-sm text-[#C2410C] mb-1">Assignment 1 — Implement SIWE Authentication</h4>
         <p className="text-[#52525b]">
           Build a complete wallet-based login module featuring server-side nonce generation, EIP-4361 message formatting, signature recovery, and session issuance in HttpOnly cookies.
         </p>
       </div>
 
-      <div className="p-4 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-        <h4 className="font-bold text-sm text-[#ea580c] mb-1">Assignment 2 — Deploy The Graph Subgraph</h4>
+      <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+        <h4 className="font-bold text-sm text-[#C2410C] mb-1">Assignment 2 — Deploy The Graph Subgraph</h4>
         <p className="text-[#52525b]">
           Write a Subgraph manifest and AssemblyScript mapping for <code className="font-mono text-xs">VoteCast</code> events. Deploy to The Graph Studio and query historical voting velocity via GraphQL.
         </p>
       </div>
 
-      <div className="p-4 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-        <h4 className="font-bold text-sm text-[#ea580c] mb-1">Assignment 3 — Build a Real-Time Analytics Dashboard</h4>
+      <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+        <h4 className="font-bold text-sm text-[#C2410C] mb-1">Assignment 3 — Build a Real-Time Analytics Dashboard</h4>
         <p className="text-[#52525b]">
           Display total votes cast, candidate rankings, a voting activity timeline, unique voter counts, and live transaction history with direct Etherscan links.
         </p>
       </div>
 
-      <div className="p-4 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-        <h4 className="font-bold text-sm text-[#ea580c] mb-1">Assignment 4 — Full Production Web3 Architecture</h4>
+      <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+        <h4 className="font-bold text-sm text-[#C2410C] mb-1">Assignment 4 — Full Production Web3 Architecture</h4>
         <p className="text-[#52525b]">
           Unify the React frontend, Solidity smart contracts, Node.js backend, PostgreSQL store, SIWE authentication, and an event indexer into a production CI/CD deployment pipeline.
         </p>
@@ -2501,31 +2501,31 @@ export default function App() {
   </div>
 
   {/* 100-MARK EVALUATION RUBRIC */}
-  <div id="evaluation-rubric" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="evaluation-rubric" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Grading</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Practical Assessment Evaluation Rubric (100 Marks Total)</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Grading</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Practical Assessment Evaluation Rubric (100 Marks Total)</h2>
     </div>
 
     <div className="overflow-x-auto">
-      <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#e7e3da]">
+      <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#E5E5E5]">
         <thead>
-          <tr className="bg-[#f6f4ee] text-[#18181b]">
-            <th className="p-2.5 border border-[#e7e3da] font-bold">Assessment Category</th>
-            <th className="p-2.5 border border-[#e7e3da] font-bold">Marks</th>
-            <th className="p-2.5 border border-[#e7e3da] font-bold">Demonstrated Engineering Competency</th>
+          <tr className="bg-[#FAFAFA] text-[#111111]">
+            <th className="p-2.5 border border-[#E5E5E5] font-bold">Assessment Category</th>
+            <th className="p-2.5 border border-[#E5E5E5] font-bold">Marks</th>
+            <th className="p-2.5 border border-[#E5E5E5] font-bold">Demonstrated Engineering Competency</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td className="p-2 border border-[#e7e3da] font-semibold">1. Solidity Contract Implementation</td><td className="p-2 border border-[#e7e3da] font-bold text-[#ea580c]">20</td><td className="p-2 border border-[#e7e3da]">Candidate struct, hasVoted mapping, modifier onlyOwner, vote validation, and events.</td></tr>
-          <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold">2. React &amp; TypeScript Frontend</td><td className="p-2 border border-[#e7e3da] font-bold text-[#ea580c]">20</td><td className="p-2 border border-[#e7e3da]">Clean component hierarchy, strict TypeScript types, BigInt handling, and modular structure.</td></tr>
-          <tr><td className="p-2 border border-[#e7e3da] font-semibold">3. Wallet Integration</td><td className="p-2 border border-[#e7e3da] font-bold text-[#ea580c]">15</td><td className="p-2 border border-[#e7e3da]">EIP-1193 connect sequence, chain ID validation (11155111), and listener cleanup.</td></tr>
-          <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold">4. Transaction Handling &amp; Receipts</td><td className="p-2 border border-[#e7e3da] font-bold text-[#ea580c]">15</td><td className="p-2 border border-[#e7e3da]">Mempool broadcast tracking, receipt polling, and status validation (status 1 vs 0).</td></tr>
-          <tr><td className="p-2 border border-[#e7e3da] font-semibold">5. Security &amp; Validation</td><td className="p-2 border border-[#e7e3da] font-bold text-[#ea580c]">10</td><td className="p-2 border border-[#e7e3da]">On-chain duplicate vote prevention, input sanitization, and no leaked private keys.</td></tr>
-          <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold">6. Blockchain Data Integration</td><td className="p-2 border border-[#e7e3da] font-bold text-[#ea580c]">10</td><td className="p-2 border border-[#e7e3da]">Efficient readContract queries, event log tracking, and real-time UI synchronization.</td></tr>
-          <tr><td className="p-2 border border-[#e7e3da] font-semibold">7. UI/UX Design &amp; Error Handling</td><td className="p-2 border border-[#e7e3da] font-bold text-[#ea580c]">5</td><td className="p-2 border border-[#e7e3da]">Graceful handling of error 4001, responsive candidate cards, and Etherscan links.</td></tr>
-          <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold">8. Deployment &amp; Documentation</td><td className="p-2 border border-[#e7e3da] font-bold text-[#ea580c]">5</td><td className="p-2 border border-[#e7e3da]">Verified contract on Sepolia, hosted frontend on Cloudflare/Vercel, and clear README.</td></tr>
-          <tr className="bg-[#f6f4ee] font-bold"><td className="p-2.5 border border-[#e7e3da]">Total Marks</td><td className="p-2.5 border border-[#e7e3da] text-[#ea580c]">100</td><td className="p-2.5 border border-[#e7e3da]">Minimum Passing Score: 75 Marks</td></tr>
+          <tr><td className="p-2 border border-[#E5E5E5] font-semibold">1. Solidity Contract Implementation</td><td className="p-2 border border-[#E5E5E5] font-bold text-[#C2410C]">20</td><td className="p-2 border border-[#E5E5E5]">Candidate struct, hasVoted mapping, modifier onlyOwner, vote validation, and events.</td></tr>
+          <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold">2. React &amp; TypeScript Frontend</td><td className="p-2 border border-[#E5E5E5] font-bold text-[#C2410C]">20</td><td className="p-2 border border-[#E5E5E5]">Clean component hierarchy, strict TypeScript types, BigInt handling, and modular structure.</td></tr>
+          <tr><td className="p-2 border border-[#E5E5E5] font-semibold">3. Wallet Integration</td><td className="p-2 border border-[#E5E5E5] font-bold text-[#C2410C]">15</td><td className="p-2 border border-[#E5E5E5]">EIP-1193 connect sequence, chain ID validation (11155111), and listener cleanup.</td></tr>
+          <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold">4. Transaction Handling &amp; Receipts</td><td className="p-2 border border-[#E5E5E5] font-bold text-[#C2410C]">15</td><td className="p-2 border border-[#E5E5E5]">Mempool broadcast tracking, receipt polling, and status validation (status 1 vs 0).</td></tr>
+          <tr><td className="p-2 border border-[#E5E5E5] font-semibold">5. Security &amp; Validation</td><td className="p-2 border border-[#E5E5E5] font-bold text-[#C2410C]">10</td><td className="p-2 border border-[#E5E5E5]">On-chain duplicate vote prevention, input sanitization, and no leaked private keys.</td></tr>
+          <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold">6. Blockchain Data Integration</td><td className="p-2 border border-[#E5E5E5] font-bold text-[#C2410C]">10</td><td className="p-2 border border-[#E5E5E5]">Efficient readContract queries, event log tracking, and real-time UI synchronization.</td></tr>
+          <tr><td className="p-2 border border-[#E5E5E5] font-semibold">7. UI/UX Design &amp; Error Handling</td><td className="p-2 border border-[#E5E5E5] font-bold text-[#C2410C]">5</td><td className="p-2 border border-[#E5E5E5]">Graceful handling of error 4001, responsive candidate cards, and Etherscan links.</td></tr>
+          <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold">8. Deployment &amp; Documentation</td><td className="p-2 border border-[#E5E5E5] font-bold text-[#C2410C]">5</td><td className="p-2 border border-[#E5E5E5]">Verified contract on Sepolia, hosted frontend on Cloudflare/Vercel, and clear README.</td></tr>
+          <tr className="bg-[#FAFAFA] font-bold"><td className="p-2.5 border border-[#E5E5E5]">Total Marks</td><td className="p-2.5 border border-[#E5E5E5] text-[#C2410C]">100</td><td className="p-2.5 border border-[#E5E5E5]">Minimum Passing Score: 75 Marks</td></tr>
         </tbody>
       </table>
     </div>
@@ -2539,10 +2539,10 @@ export default function App() {
           
 <section id="assessment-section" className="space-y-12">
   {/* SECTION HEADER */}
-  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Assessment</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Knowledge Assessment &amp; Senior Architect Scenarios</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Assessment</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Knowledge Assessment &amp; Senior Architect Scenarios</h2>
     </div>
     <p className="text-[#27272a] text-sm sm:text-base leading-relaxed">
       Test your mastery across full-stack DApp development, React Web3 state synchronization, Viem contract calls, SIWE challenge-response authentication, The Graph indexing, and error handling. Complete the 20 conceptual questions and analyze the 14 real-world architect interview scenarios.
@@ -2550,10 +2550,10 @@ export default function App() {
   </div>
 
   {/* 20 MULTIPLE CHOICE QUESTIONS */}
-  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-6 border-b border-[#e7e3da]">
+  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
       <div>
-        <h3 className="text-lg sm:text-xl font-bold text-[#18181b]">Part 1: Conceptual Knowledge Quiz (20 Questions)</h3>
+        <h3 className="text-lg sm:text-xl font-bold text-[#111111]">Part 1: Conceptual Knowledge Quiz (20 Questions)</h3>
         <p className="text-xs sm:text-sm text-[#52525b] mt-1">
           Select the correct option for each question. Instant feedback and explanations will appear immediately.
         </p>
@@ -2561,11 +2561,11 @@ export default function App() {
       <div className="flex items-center gap-4">
         <div className="text-right">
           <span className="text-xs text-[#52525b] block font-medium">Your Score</span>
-          <span className="text-lg font-bold text-[#ea580c]">{quizScore} / {QUIZ_QUESTIONS.length}</span>
+          <span className="text-lg font-bold text-[#C2410C]">{quizScore} / {QUIZ_QUESTIONS.length}</span>
         </div>
         <button
           onClick={resetQuiz}
-          className="px-3 py-1.5 text-xs font-medium text-[#27272a] bg-[#f6f4ee] hover:bg-[#e7e3da] rounded-lg border border-[#e7e3da] transition-colors"
+          className="px-3 py-1.5 text-xs font-medium text-[#27272a] bg-[#FAFAFA] hover:bg-[#E5E5E5] rounded-lg border border-[#E5E5E5] transition-colors"
         >
           Reset Quiz
         </button>
@@ -2580,9 +2580,9 @@ export default function App() {
         const isCorrect = userAnswer === q.answer;
 
         return (
-          <div key={q.id} className="p-4 sm:p-5 rounded-xl border border-[#e7e3da] bg-[#fbfaf8]">
+          <div key={q.id} className="p-4 sm:p-5 rounded-xl border border-[#E5E5E5] bg-[#fbfaf8]">
             <div className="flex items-start justify-between gap-3 mb-3">
-              <span className="text-xs font-bold text-[#ea580c] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                 Question {idx + 1} of {QUIZ_QUESTIONS.length}
               </span>
               {isSelected && (
@@ -2592,20 +2592,20 @@ export default function App() {
               )}
             </div>
 
-            <p className="font-semibold text-sm sm:text-base text-[#18181b] mb-4">
+            <p className="font-semibold text-sm sm:text-base text-[#111111] mb-4">
               {q.question}
             </p>
 
             <div className="space-y-2">
               {q.options.map((opt, optIdx) => {
-                let btnStyle = "border-[#e7e3da] bg-white hover:bg-[#f6f4ee] text-[#27272a]";
+                let btnStyle = "border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] text-[#27272a]";
                 if (isSelected) {
                   if (optIdx === q.answer) {
                     btnStyle = "border-emerald-500 bg-emerald-50 text-emerald-900 font-medium";
                   } else if (optIdx === userAnswer && !isCorrect) {
                     btnStyle = "border-red-500 bg-red-50 text-red-900";
                   } else {
-                    btnStyle = "border-[#e7e3da] bg-white opacity-50 text-gray-500";
+                    btnStyle = "border-[#E5E5E5] bg-white opacity-50 text-gray-500";
                   }
                 }
 
@@ -2629,7 +2629,7 @@ export default function App() {
             </div>
 
             {isSelected && (
-              <div className="mt-4 p-3 rounded-lg bg-blue-50 border-l-4 border-blue-500 text-xs sm:text-sm text-blue-900">
+              <div className="mt-4 p-3 rounded-lg bg-[#FAFAFA] border-l-4 border-[#3F3F46] text-xs sm:text-sm text-[#111111]">
                 <span className="font-bold block mb-1">Architect Explanation:</span>
                 {q.explanation}
               </div>
@@ -2641,9 +2641,9 @@ export default function App() {
   </div>
 
   {/* 14 SENIOR WEB3 ARCHITECT INTERVIEW SCENARIOS */}
-  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-    <div className="mb-6 pb-6 border-b border-[#e7e3da]">
-      <h3 className="text-lg sm:text-xl font-bold text-[#18181b]">
+  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+    <div className="mb-6 pb-6 border-b border-[#E5E5E5]">
+      <h3 className="text-lg sm:text-xl font-bold text-[#111111]">
         Part 2: Senior Web3 Full-Stack Architect Interview Scenarios (14 Real-World Case Studies)
       </h3>
       <p className="text-xs sm:text-sm text-[#52525b] mt-1">
@@ -2655,38 +2655,38 @@ export default function App() {
       {INTERVIEW_QUESTIONS.map((item, idx) => {
         const isOpen = expandedInterview === item.id;
         return (
-          <div key={item.id} className="border border-[#e7e3da] rounded-xl overflow-hidden transition-all">
+          <div key={item.id} className="border border-[#E5E5E5] rounded-xl overflow-hidden transition-all">
             <button
               onClick={() => toggleInterview(item.id)}
-              className="w-full text-left p-4 sm:p-5 bg-[#fbfaf8] hover:bg-[#f6f4ee] flex items-center justify-between gap-4 transition-colors"
+              className="w-full text-left p-4 sm:p-5 bg-[#fbfaf8] hover:bg-[#FAFAFA] flex items-center justify-between gap-4 transition-colors"
             >
               <div className="flex items-center gap-3">
-                <span className="w-7 h-7 rounded-full bg-[#ea580c]/10 text-[#ea580c] font-bold text-xs flex items-center justify-center flex-shrink-0">
+                <span className="w-7 h-7 rounded-full bg-[#C2410C]/10 text-[#C2410C] font-bold text-xs flex items-center justify-center flex-shrink-0">
                   {idx + 1}
                 </span>
-                <span className="font-bold text-sm sm:text-base text-[#18181b]">
+                <span className="font-bold text-sm sm:text-base text-[#111111]">
                   {item.q}
                 </span>
               </div>
-              <span className="text-[#ea580c] font-bold text-sm">
+              <span className="text-[#C2410C] font-bold text-sm">
                 {isOpen ? "−" : "+"}
               </span>
             </button>
 
             <AccordionPanel isOpen={Boolean(isOpen)}>
-              <div className="p-4 sm:p-6 bg-white border-t border-[#e7e3da] space-y-4 text-xs sm:text-sm text-[#27272a] leading-relaxed">
+              <div className="p-4 sm:p-6 bg-white border-t border-[#E5E5E5] space-y-4 text-xs sm:text-sm text-[#27272a] leading-relaxed">
                 <div className="p-3 bg-amber-50 rounded-lg border-l-4 border-amber-500 text-amber-900">
                   <span className="font-bold block text-xs uppercase mb-1">Production Interview Scenario</span>
                   {item.scenario}
                 </div>
 
                 <div>
-                  <h4 className="font-bold text-[#18181b] mb-2 text-sm sm:text-base">Architectural Resolution &amp; Implementation Strategy</h4>
+                  <h4 className="font-bold text-[#111111] mb-2 text-sm sm:text-base">Architectural Resolution &amp; Implementation Strategy</h4>
                   <div className="whitespace-pre-line text-[#27272a]">{item.answer}</div>
                 </div>
 
                 <div>
-                  <h5 className="font-bold text-[#18181b] mb-2 text-xs uppercase tracking-wider text-[#ea580c]">Key Architectural Takeaways:</h5>
+                  <h5 className="font-bold text-[#111111] mb-2 text-xs uppercase tracking-wider text-[#C2410C]">Key Architectural Takeaways:</h5>
                   <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm">
                     {item.keyTakeaways.map((takeaway, tIdx) => (
                       <li key={tIdx}><strong>{takeaway}</strong></li>
@@ -2709,57 +2709,57 @@ export default function App() {
           
 <section id="tracker-section" className="space-y-12">
   {/* MODULE SUMMARY */}
-  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Summary</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Module Summary &amp; Key Architectural Principles</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Summary</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Module Summary &amp; Key Architectural Principles</h2>
     </div>
 
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs sm:text-sm">
-      <div className="p-4 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-        <span className="font-bold text-[#ea580c] block text-sm mb-1">DApp Architecture</span>
+      <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+        <span className="font-bold text-[#C2410C] block text-sm mb-1">DApp Architecture</span>
         Coordinates React UI, EIP-1193 wallets, Solidity smart contracts, and off-chain indexing services into a resilient, cohesive system.
       </div>
-      <div className="p-4 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-        <span className="font-bold text-[#ea580c] block text-sm mb-1">Backend Trust Principle</span>
+      <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+        <span className="font-bold text-[#C2410C] block text-sm mb-1">Backend Trust Principle</span>
         Backends provide search and caching, but must NEVER be treated as the ultimate authority for on-chain state or settlements.
       </div>
-      <div className="p-4 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-        <span className="font-bold text-[#ea580c] block text-sm mb-1">TypeScript &amp; BigInt</span>
+      <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+        <span className="font-bold text-[#C2410C] block text-sm mb-1">TypeScript &amp; BigInt</span>
         Prevents fatal precision loss by handling all 256-bit Ethereum Wei and token amounts via native JavaScript <code className="font-mono text-xs">BigInt</code>.
       </div>
-      <div className="p-4 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-        <span className="font-bold text-[#ea580c] block text-sm mb-1">Viem Integration</span>
+      <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+        <span className="font-bold text-[#C2410C] block text-sm mb-1">Viem Integration</span>
         Lightweight, type-safe RPC client using <code className="font-mono text-xs">readContract</code> for zero-gas queries and <code className="font-mono text-xs">writeContract</code> for transactions.
       </div>
-      <div className="p-4 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-        <span className="font-bold text-[#ea580c] block text-sm mb-1">SIWE (EIP-4361)</span>
+      <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+        <span className="font-bold text-[#C2410C] block text-sm mb-1">SIWE (EIP-4361)</span>
         Replaces passwords with cryptographic challenge-response wallet signatures, single-use nonces, and HttpOnly session cookies.
       </div>
-      <div className="p-4 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-        <span className="font-bold text-[#ea580c] block text-sm mb-1">The Graph &amp; Indexing</span>
+      <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+        <span className="font-bold text-[#C2410C] block text-sm mb-1">The Graph &amp; Indexing</span>
         Decouples heavy historical log queries from fragile RPC nodes into normalized, highly performant GraphQL Subgraph APIs.
       </div>
-      <div className="p-4 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-        <span className="font-bold text-[#ea580c] block text-sm mb-1">Hybrid Storage Matrix</span>
+      <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+        <span className="font-bold text-[#C2410C] block text-sm mb-1">Hybrid Storage Matrix</span>
         Saves gas by storing critical state on-chain, immutable rich media on IPFS/Arweave, and fast relational search in PostgreSQL.
       </div>
-      <div className="p-4 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-        <span className="font-bold text-[#ea580c] block text-sm mb-1">Tx Hash != Success</span>
+      <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+        <span className="font-bold text-[#C2410C] block text-sm mb-1">Tx Hash != Success</span>
         Always wait for <code className="font-mono text-xs">waitForTransactionReceipt</code> (<code className="font-mono text-xs">status === 1</code>) before confirming operations in the user interface.
       </div>
-      <div className="p-4 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-        <span className="font-bold text-[#ea580c] block text-sm mb-1">Error Resilience</span>
+      <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+        <span className="font-bold text-[#C2410C] block text-sm mb-1">Error Resilience</span>
         Defensively catches code 4001 user rejections, 4901 chain switches, and custom Solidity reverts without crashing the application.
       </div>
     </div>
   </div>
 
   {/* 26-OBJECTIVE COMPLETION TRACKER */}
-  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-6 border-b border-[#e7e3da]">
+  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
       <div>
-        <h3 className="text-lg sm:text-xl font-bold text-[#18181b]">Module 14 Mastery Checklist (26 Core Objectives)</h3>
+        <h3 className="text-lg sm:text-xl font-bold text-[#111111]">Module 14 Mastery Checklist (26 Core Objectives)</h3>
         <p className="text-xs sm:text-sm text-[#52525b] mt-1">
           Track your progress through every architectural concept. Check off completed items to persist progress locally.
         </p>
@@ -2767,18 +2767,18 @@ export default function App() {
       <div className="flex items-center gap-4">
         <div className="text-right">
           <span className="text-xs text-[#52525b] block font-medium">Completion</span>
-          <span className="text-lg font-bold text-[#ea580c]">{completedCount} / {CHECKLIST_ITEMS.length} ({progressPercent}%)</span>
+          <span className="text-lg font-bold text-[#C2410C]">{completedCount} / {CHECKLIST_ITEMS.length} ({progressPercent}%)</span>
         </div>
         <div className="flex gap-2">
           <button
             onClick={selectAllChecklist}
-            className="px-2.5 py-1 text-xs font-medium text-[#27272a] bg-[#f6f4ee] hover:bg-[#e7e3da] rounded-lg border border-[#e7e3da] transition-colors"
+            className="px-2.5 py-1 text-xs font-medium text-[#27272a] bg-[#FAFAFA] hover:bg-[#E5E5E5] rounded-lg border border-[#E5E5E5] transition-colors"
           >
             Check All
           </button>
           <button
             onClick={resetChecklist}
-            className="px-2.5 py-1 text-xs font-medium text-[#27272a] bg-[#f6f4ee] hover:bg-[#e7e3da] rounded-lg border border-[#e7e3da] transition-colors"
+            className="px-2.5 py-1 text-xs font-medium text-[#27272a] bg-[#FAFAFA] hover:bg-[#E5E5E5] rounded-lg border border-[#E5E5E5] transition-colors"
           >
             Reset
           </button>
@@ -2787,9 +2787,9 @@ export default function App() {
     </div>
 
     {/* Progress Bar */}
-    <div className="w-full bg-[#f6f4ee] rounded-full h-3 mb-6 overflow-hidden border border-[#e7e3da]">
+    <div className="w-full bg-[#FAFAFA] rounded-full h-3 mb-6 overflow-hidden border border-[#E5E5E5]">
       <div
-        className="bg-[#ea580c] h-full transition-all duration-300 rounded-full"
+        className="bg-[#C2410C] h-full transition-all duration-300 rounded-full"
         style={{ width: `${progressPercent}%` }}
       />
     </div>
@@ -2804,14 +2804,14 @@ export default function App() {
             className={`p-3 rounded-xl border flex items-start gap-3 cursor-pointer transition-all ${
               isChecked
                 ? "bg-emerald-50/60 border-emerald-300 text-emerald-950"
-                : "bg-[#fbfaf8] border-[#e7e3da] text-[#27272a] hover:bg-[#f6f4ee]"
+                : "bg-[#fbfaf8] border-[#E5E5E5] text-[#27272a] hover:bg-[#FAFAFA]"
             }`}
           >
             <input
               type="checkbox"
               checked={isChecked}
               onChange={() => toggleChecklistItem(idx)}
-              className="mt-1 rounded border-[#e7e3da] text-[#ea580c] focus:ring-[#ea580c] h-4 w-4"
+              className="mt-1 rounded border-[#E5E5E5] text-[#C2410C] focus:ring-[#C2410C] h-4 w-4"
             />
             <span className="text-xs sm:text-sm font-medium leading-relaxed">
               {item}
@@ -2823,8 +2823,8 @@ export default function App() {
   </div>
 
   {/* OFFICIAL DOCUMENTATION & LEARNING RESOURCES */}
-  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-    <h3 className="text-lg sm:text-xl font-bold text-[#18181b] mb-4">Official Documentation &amp; Learning Resources</h3>
+  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+    <h3 className="text-lg sm:text-xl font-bold text-[#111111] mb-4">Official Documentation &amp; Learning Resources</h3>
     <p className="text-xs sm:text-sm text-[#52525b] mb-6">
       Deepen your mastery with official specifications, frameworks, and developer guides:
     </p>
@@ -2834,9 +2834,9 @@ export default function App() {
         href="https://viem.sh"
         target="_blank"
         rel="noopener noreferrer"
-        className="p-4 rounded-xl border border-[#e7e3da] bg-[#fbfaf8] hover:border-[#ea580c] transition-all group"
+        className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf8] hover:border-[#C2410C] transition-all group"
       >
-        <span className="font-bold text-sm text-[#18181b] group-hover:text-[#ea580c] flex items-center justify-between">
+        <span className="font-bold text-sm text-[#111111] group-hover:text-[#C2410C] flex items-center justify-between">
           Viem Documentation
           <span className="text-xs">&#8599;</span>
         </span>
@@ -2847,9 +2847,9 @@ export default function App() {
         href="https://wagmi.sh"
         target="_blank"
         rel="noopener noreferrer"
-        className="p-4 rounded-xl border border-[#e7e3da] bg-[#fbfaf8] hover:border-[#ea580c] transition-all group"
+        className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf8] hover:border-[#C2410C] transition-all group"
       >
-        <span className="font-bold text-sm text-[#18181b] group-hover:text-[#ea580c] flex items-center justify-between">
+        <span className="font-bold text-sm text-[#111111] group-hover:text-[#C2410C] flex items-center justify-between">
           Wagmi React Hooks
           <span className="text-xs">&#8599;</span>
         </span>
@@ -2860,9 +2860,9 @@ export default function App() {
         href="https://eips.ethereum.org/EIPS/eip-4361"
         target="_blank"
         rel="noopener noreferrer"
-        className="p-4 rounded-xl border border-[#e7e3da] bg-[#fbfaf8] hover:border-[#ea580c] transition-all group"
+        className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf8] hover:border-[#C2410C] transition-all group"
       >
-        <span className="font-bold text-sm text-[#18181b] group-hover:text-[#ea580c] flex items-center justify-between">
+        <span className="font-bold text-sm text-[#111111] group-hover:text-[#C2410C] flex items-center justify-between">
           EIP-4361: SIWE Specification
           <span className="text-xs">&#8599;</span>
         </span>
@@ -2873,9 +2873,9 @@ export default function App() {
         href="https://thegraph.com/docs/"
         target="_blank"
         rel="noopener noreferrer"
-        className="p-4 rounded-xl border border-[#e7e3da] bg-[#fbfaf8] hover:border-[#ea580c] transition-all group"
+        className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf8] hover:border-[#C2410C] transition-all group"
       >
-        <span className="font-bold text-sm text-[#18181b] group-hover:text-[#ea580c] flex items-center justify-between">
+        <span className="font-bold text-sm text-[#111111] group-hover:text-[#C2410C] flex items-center justify-between">
           The Graph Protocol Docs
           <span className="text-xs">&#8599;</span>
         </span>
@@ -2886,9 +2886,9 @@ export default function App() {
         href="https://docs.soliditylang.org/"
         target="_blank"
         rel="noopener noreferrer"
-        className="p-4 rounded-xl border border-[#e7e3da] bg-[#fbfaf8] hover:border-[#ea580c] transition-all group"
+        className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf8] hover:border-[#C2410C] transition-all group"
       >
-        <span className="font-bold text-sm text-[#18181b] group-hover:text-[#ea580c] flex items-center justify-between">
+        <span className="font-bold text-sm text-[#111111] group-hover:text-[#C2410C] flex items-center justify-between">
           Solidity Documentation
           <span className="text-xs">&#8599;</span>
         </span>
@@ -2899,9 +2899,9 @@ export default function App() {
         href="https://ethereum.org/en/developers/docs/"
         target="_blank"
         rel="noopener noreferrer"
-        className="p-4 rounded-xl border border-[#e7e3da] bg-[#fbfaf8] hover:border-[#ea580c] transition-all group"
+        className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf8] hover:border-[#C2410C] transition-all group"
       >
-        <span className="font-bold text-sm text-[#18181b] group-hover:text-[#ea580c] flex items-center justify-between">
+        <span className="font-bold text-sm text-[#111111] group-hover:text-[#C2410C] flex items-center justify-between">
           Ethereum Developer Portal
           <span className="text-xs">&#8599;</span>
         </span>
@@ -2916,19 +2916,19 @@ export default function App() {
       </main>
 
       {/* BOTTOM PREV / NEXT NAVIGATION BAR */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-[#e7e3da]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-[#E5E5E5]">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/blockchain/web3-libraries")}
-            className="w-full sm:w-auto px-5 py-3 rounded-xl border border-[#e7e3da] bg-white hover:bg-[#f6f4ee] font-bold text-sm text-[#27272a] flex items-center justify-center gap-2 shadow-xs transition-colors"
+            className="w-full sm:w-auto px-5 py-3 rounded-xl border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] font-bold text-sm text-[#27272a] flex items-center justify-center gap-2 shadow-xs transition-colors"
           >
-            <ArrowLeft className="w-4 h-4 text-[#ea580c]" />
+            <ArrowLeft className="w-4 h-4 text-[#C2410C]" />
             <span>Previous: Module 13 — Web3.js, Ethers.js &amp; Viem</span>
           </button>
 
           <button
             onClick={() => navigate("/learning/blockchain/ipfs-storage")}
-            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#ea580c] hover:bg-[#c2410c] font-bold text-sm text-white flex items-center justify-center gap-2 shadow-sm transition-colors"
+            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#C2410C] hover:bg-[#c2410c] font-bold text-sm text-white flex items-center justify-center gap-2 shadow-sm transition-colors"
           >
             <span>Next: Module 15 — IPFS & Decentralized Storage</span>
             <ArrowRight className="w-4 h-4" />

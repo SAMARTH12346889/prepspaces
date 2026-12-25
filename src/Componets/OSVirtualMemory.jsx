@@ -465,7 +465,7 @@ int main(void) {
     return <ModuleErrorState track="os" currentModuleId="virtual-memory" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-stone-900 flex flex-col font-sans selection:bg-orange-500/20 selection:text-orange-900">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-orange-500/20 selection:text-orange-900">
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {/* Module Navigation Header */}
         <ModuleNav
@@ -474,7 +474,7 @@ return (
         />
 
         {/* Hero Section */}
-        <section className="bg-white rounded-2xl border border-stone-200/80 p-6 sm:p-8 shadow-xs mb-8 transition-all">
+        <section className="bg-white rounded-2xl border border-[#E5E5E5]/80 p-6 sm:p-8 shadow-xs mb-8 transition-all">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2">
@@ -482,45 +482,45 @@ return (
                   <Cpu className="w-3.5 h-3.5" />
                   Module 10 of 15
                 </span>
-                <span className="px-3 py-1 rounded-full text-xs font-medium bg-stone-100 text-stone-600">
+                <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#F4F4F5] text-[#555555]">
                   PrepSpaces Operating Systems Master Course
                 </span>
-                <span className="px-3 py-1 rounded-full text-xs font-medium bg-purple-50 text-purple-700">
+                <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#FFF4EE] text-[#C2410C]">
                   Hardware MMU · Hierarchical Page Tables · TLB Caching · mmap
                 </span>
               </div>
-              <h1 className="text-3xl sm:text-4xl font-serif font-bold text-stone-900 tracking-tight">
+              <h1 className="text-3xl sm:text-4xl font-serif font-bold text-[#111111] tracking-tight">
                 Virtual Memory and Address Translation
               </h1>
-              <p className="text-stone-600 max-w-3xl text-base sm:text-lg leading-relaxed">
+              <p className="text-[#555555] max-w-3xl text-base sm:text-lg leading-relaxed">
                 Virtual memory is the bedrock of modern OS multitasking, process isolation, and protection. Trace addresses through the MMU translation pipeline, calculate page-table storage overhead across architectures, model TLB hit rates and Effective Access Time (EAT), and build a complete address translation simulator.
               </p>
             </div>
 
-            <div className="flex flex-row md:flex-col items-center md:items-end justify-between gap-3 pt-4 md:pt-0 border-t md:border-t-0 border-stone-100">
+            <div className="flex flex-row md:flex-col items-center md:items-end justify-between gap-3 pt-4 md:pt-0 border-t md:border-t-0 border-[#E5E5E5]">
               <div className="text-left md:text-right">
-                <div className="text-xs text-stone-500 uppercase tracking-wider font-semibold">
+                <div className="text-xs text-[#6B6B6B] uppercase tracking-wider font-semibold">
                   Estimated Time
                 </div>
-                <div className="text-lg font-bold text-stone-800">2.5–3.5 Hours</div>
+                <div className="text-lg font-bold text-[#111111]">2.5–3.5 Hours</div>
               </div>
               <div className="text-left md:text-right">
-                <div className="text-xs text-stone-500 uppercase tracking-wider font-semibold">
+                <div className="text-xs text-[#6B6B6B] uppercase tracking-wider font-semibold">
                   Capstone Lab
                 </div>
-                <div className="text-sm font-medium text-stone-700">Two-Level VM Simulator in Python</div>
+                <div className="text-sm font-medium text-[#555555]">Two-Level VM Simulator in Python</div>
               </div>
             </div>
           </div>
 
           {/* Navigation Tabs */}
-          <div className="mt-8 flex items-center gap-2 border-b border-stone-200 overflow-x-auto pb-px">
+          <div className="mt-8 flex items-center gap-2 border-b border-[#E5E5E5] overflow-x-auto pb-px">
             <button
               onClick={() => setActiveTab("theory")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "theory"
                   ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
-                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-50"
+                  : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
               <BookOpen className="w-4 h-4" />
@@ -531,7 +531,7 @@ return (
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "interactive-lab"
                   ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
-                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-50"
+                  : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
               <Search className="w-4 h-4" />
@@ -542,7 +542,7 @@ return (
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "checklist"
                   ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
-                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-50"
+                  : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
               <CheckCircle2 className="w-4 h-4" />
@@ -553,7 +553,7 @@ return (
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "quiz"
                   ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
-                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-50"
+                  : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
               <Award className="w-4 h-4" />
@@ -568,11 +568,11 @@ return (
           <div className="space-y-8">
             {/* Learning Outcomes Box */}
             <div className="bg-gradient-to-br from-amber-500/10 via-orange-500/5 to-transparent border border-orange-200 rounded-2xl p-6 sm:p-7">
-              <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2 mb-3">
+              <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2 mb-3">
                 <Sparkles className="w-5 h-5 text-orange-600" />
                 Module 10 Learning Outcomes
               </h3>
-              <p className="text-stone-700 text-sm leading-relaxed mb-4">
+              <p className="text-[#555555] text-sm leading-relaxed mb-4">
                 By completing this module, you will master the hardware-software contracts governing memory translation, TLB caching, and page tables:
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
@@ -606,34 +606,34 @@ return (
                 </div>
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
-                  <span>Describe memory-mapped files (<code className="text-xs bg-stone-200 px-1 py-0.5 rounded font-mono">mmap</code>) and demand paging mechanics.</span>
+                  <span>Describe memory-mapped files (<code className="text-xs bg-[#E5E5E5] px-1 py-0.5 rounded font-mono">mmap</code>) and demand paging mechanics.</span>
                 </div>
               </div>
             </div>
 
             {/* LESSON 1: ADDRESSING FUNDAMENTALS */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
                 Lesson 1
               </div>
-              <h2 className="text-2xl font-serif font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
                 Logical, Virtual, and Physical Addresses
               </h2>
-              <div className="prose prose-stone max-w-none text-stone-700 leading-relaxed space-y-4">
+              <div className="prose prose-stone max-w-none text-[#555555] leading-relaxed space-y-4">
                 <p>
                   In a virtual-memory system, applications never interact directly with physical RAM pins or memory chips. Instead, the CPU produces <strong>virtual addresses</strong> which are translated in hardware by the <strong>Memory Management Unit (MMU)</strong> into <strong>physical addresses</strong>.
                 </p>
 
                 {/* Translation Flow Diagram */}
-                <div className="bg-stone-100 border border-stone-200 rounded-xl p-5 my-4 font-mono text-xs">
-                  <div className="text-stone-900 font-bold font-sans text-sm mb-3">
+                <div className="bg-[#F4F4F5] border border-[#E5E5E5] rounded-xl p-5 my-4 font-mono text-xs">
+                  <div className="text-[#111111] font-bold font-sans text-sm mb-3">
                     The Hardware MMU Translation Pipeline:
                   </div>
                   <div className="space-y-2">
-                    <div className="p-2.5 bg-blue-100 border border-blue-300 rounded text-center text-blue-950 font-bold">
+                    <div className="p-2.5 bg-[#F4F4F5] border border-[#D4D4D8] rounded text-center text-[#111111] font-bold">
                       1. CPU Instruction Fetch or Load/Store produces Virtual Address (VA)
                     </div>
-                    <div className="text-center text-stone-500 font-bold">↓ Check Translation Lookaside Buffer (TLB) Cache</div>
+                    <div className="text-center text-[#6B6B6B] font-bold">↓ Check Translation Lookaside Buffer (TLB) Cache</div>
                     <div className="grid grid-cols-2 gap-2">
                       <div className="p-2 bg-emerald-100 border border-emerald-300 rounded text-center text-emerald-950 font-bold">
                         TLB Hit (~1ns): Physical Frame Number (PFN) returned instantly
@@ -642,26 +642,26 @@ return (
                         TLB Miss (~100-400ns): Hardware walks Page Table tree in RAM
                       </div>
                     </div>
-                    <div className="text-center text-stone-500 font-bold">↓ Combine Frame with Invariant Offset</div>
-                    <div className="p-2.5 bg-purple-100 border border-purple-300 rounded text-center text-purple-950 font-bold">
+                    <div className="text-center text-[#6B6B6B] font-bold">↓ Combine Frame with Invariant Offset</div>
+                    <div className="p-2.5 bg-[#FFF4EE] border border-[#FFD4C0] rounded text-center text-[#9A3412] font-bold">
                       Physical Address (PA) = (PFN × PageSize) + Offset
                     </div>
                   </div>
                 </div>
 
-                <h3 className="text-lg font-bold text-stone-900 mt-6 mb-2">
+                <h3 className="text-lg font-bold text-[#111111] mt-6 mb-2">
                   Address Translation Mathematics and Offset Invariance
                 </h3>
-                <p className="text-sm text-stone-700 leading-relaxed">
+                <p className="text-sm text-[#555555] leading-relaxed">
                   For a page size of $P$ bytes (e.g. 4096 bytes), any virtual address $VA$ decomposes into:
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 my-2 font-mono text-xs">
-                  <div className="bg-stone-50 border border-stone-200 p-3 rounded-lg">
-                    <span className="font-bold text-stone-800">Virtual Page Number (VPN):</span>
+                  <div className="bg-[#FAFAFA] border border-[#E5E5E5] p-3 rounded-lg">
+                    <span className="font-bold text-[#111111]">Virtual Page Number (VPN):</span>
                     <div className="text-orange-700 font-bold mt-1">VPN = ⌊VA / P⌋</div>
                   </div>
-                  <div className="bg-stone-50 border border-stone-200 p-3 rounded-lg">
-                    <span className="font-bold text-stone-800">Page Offset:</span>
+                  <div className="bg-[#FAFAFA] border border-[#E5E5E5] p-3 rounded-lg">
+                    <span className="font-bold text-[#111111]">Page Offset:</span>
                     <div className="text-orange-700 font-bold mt-1">Offset = VA mod P</div>
                   </div>
                 </div>
@@ -672,18 +672,18 @@ return (
             </article>
 
             {/* LESSON 2: CONTIGUOUS VS SEGMENTATION VS PAGING */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
                 Lesson 2
               </div>
-              <h2 className="text-2xl font-serif font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
                 Contiguous Allocation, Segmentation, and Paging
               </h2>
-              <div className="prose prose-stone max-w-none text-stone-700 leading-relaxed space-y-4">
+              <div className="prose prose-stone max-w-none text-[#555555] leading-relaxed space-y-4">
                 {/* Comparison Table */}
-                <div className="overflow-x-auto my-4 border border-stone-200 rounded-xl shadow-xs">
+                <div className="overflow-x-auto my-4 border border-[#E5E5E5] rounded-xl shadow-xs">
                   <table className="min-w-full text-left text-sm">
-                    <thead className="bg-stone-50 border-b border-stone-200 text-stone-900 font-semibold">
+                    <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] text-[#111111] font-semibold">
                       <tr>
                         <th className="px-4 py-3">Property</th>
                         <th className="px-4 py-3">Contiguous Allocation</th>
@@ -691,35 +691,35 @@ return (
                         <th className="px-4 py-3">Paging</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-100 font-mono text-xs">
-                      <tr className="hover:bg-stone-50/50">
-                        <td className="px-4 py-3 font-bold font-sans text-stone-900">Allocation Unit</td>
-                        <td className="px-4 py-3 text-stone-600">Single contiguous physical block</td>
-                        <td className="px-4 py-3 text-stone-600">Variable logical segment (code, data)</td>
+                    <tbody className="divide-y divide-[#E5E5E5] font-mono text-xs">
+                      <tr className="hover:bg-[#FAFAFA]/50">
+                        <td className="px-4 py-3 font-bold font-sans text-[#111111]">Allocation Unit</td>
+                        <td className="px-4 py-3 text-[#555555]">Single contiguous physical block</td>
+                        <td className="px-4 py-3 text-[#555555]">Variable logical segment (code, data)</td>
                         <td className="px-4 py-3 text-emerald-700 font-semibold font-sans">Fixed-size page (4 KiB, 2 MiB)</td>
                       </tr>
-                      <tr className="hover:bg-stone-50/50">
-                        <td className="px-4 py-3 font-bold font-sans text-stone-900">External Fragmentation</td>
+                      <tr className="hover:bg-[#FAFAFA]/50">
+                        <td className="px-4 py-3 font-bold font-sans text-[#111111]">External Fragmentation</td>
                         <td className="px-4 py-3 text-rose-700 font-bold">Severe (requires compaction)</td>
                         <td className="px-4 py-3 text-rose-700 font-bold">Frequent between variable segments</td>
                         <td className="px-4 py-3 text-emerald-700 font-semibold font-sans">Zero (any page fits any frame)</td>
                       </tr>
-                      <tr className="hover:bg-stone-50/50">
-                        <td className="px-4 py-3 font-bold font-sans text-stone-900">Internal Waste</td>
-                        <td className="px-4 py-3 text-stone-600">Depends on partition scheme</td>
-                        <td className="px-4 py-3 text-stone-600">Negligible</td>
+                      <tr className="hover:bg-[#FAFAFA]/50">
+                        <td className="px-4 py-3 font-bold font-sans text-[#111111]">Internal Waste</td>
+                        <td className="px-4 py-3 text-[#555555]">Depends on partition scheme</td>
+                        <td className="px-4 py-3 text-[#555555]">Negligible</td>
                         <td className="px-4 py-3 text-amber-700 font-sans">Small waste on final partial page</td>
                       </tr>
-                      <tr className="hover:bg-stone-50/50">
-                        <td className="px-4 py-3 font-bold font-sans text-stone-900">Translation Hardware</td>
-                        <td className="px-4 py-3 text-stone-600">Base and Bounds registers</td>
-                        <td className="px-4 py-3 text-stone-600">Segment Table (Base + Limit)</td>
-                        <td className="px-4 py-3 text-blue-700 font-semibold font-sans">MMU Page Tables &amp; TLB</td>
+                      <tr className="hover:bg-[#FAFAFA]/50">
+                        <td className="px-4 py-3 font-bold font-sans text-[#111111]">Translation Hardware</td>
+                        <td className="px-4 py-3 text-[#555555]">Base and Bounds registers</td>
+                        <td className="px-4 py-3 text-[#555555]">Segment Table (Base + Limit)</td>
+                        <td className="px-4 py-3 text-[#111111] font-semibold font-sans">MMU Page Tables &amp; TLB</td>
                       </tr>
-                      <tr className="hover:bg-stone-50/50">
-                        <td className="px-4 py-3 font-bold font-sans text-stone-900">Fine-Grained Protection</td>
-                        <td className="px-4 py-3 text-stone-500">None</td>
-                        <td className="px-4 py-3 text-stone-600">Per-segment</td>
+                      <tr className="hover:bg-[#FAFAFA]/50">
+                        <td className="px-4 py-3 font-bold font-sans text-[#111111]">Fine-Grained Protection</td>
+                        <td className="px-4 py-3 text-[#6B6B6B]">None</td>
+                        <td className="px-4 py-3 text-[#555555]">Per-segment</td>
                         <td className="px-4 py-3 text-emerald-700 font-semibold font-sans">Per-page (R, W, X, User/Kernel)</td>
                       </tr>
                     </tbody>
@@ -729,61 +729,61 @@ return (
             </article>
 
             {/* LESSON 3: PAGE TABLES & PTE ANATOMY */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
                 Lesson 3
               </div>
-              <h2 className="text-2xl font-serif font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
                 Page-Table Entries (PTEs) and Multilevel Page Tables
               </h2>
-              <div className="prose prose-stone max-w-none text-stone-700 leading-relaxed space-y-4">
+              <div className="prose prose-stone max-w-none text-[#555555] leading-relaxed space-y-4">
                 <p>
                   A <strong>Page-Table Entry (PTE)</strong> contains the physical frame number plus architectural status bits:
                 </p>
 
                 {/* PTE Flags Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 my-3 font-mono text-xs">
-                  <div className="p-2.5 rounded-lg border border-stone-200 bg-stone-50">
-                    <span className="font-bold text-stone-900 block">P (Present):</span>
-                    <span className="text-[11px] text-stone-600">1 if page is in RAM; 0 triggers Page Fault.</span>
+                  <div className="p-2.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA]">
+                    <span className="font-bold text-[#111111] block">P (Present):</span>
+                    <span className="text-[11px] text-[#555555]">1 if page is in RAM; 0 triggers Page Fault.</span>
                   </div>
-                  <div className="p-2.5 rounded-lg border border-stone-200 bg-stone-50">
-                    <span className="font-bold text-stone-900 block">R/W (Read/Write):</span>
-                    <span className="text-[11px] text-stone-600">1 allows writes; 0 makes page Read-Only.</span>
+                  <div className="p-2.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA]">
+                    <span className="font-bold text-[#111111] block">R/W (Read/Write):</span>
+                    <span className="text-[11px] text-[#555555]">1 allows writes; 0 makes page Read-Only.</span>
                   </div>
-                  <div className="p-2.5 rounded-lg border border-stone-200 bg-stone-50">
-                    <span className="font-bold text-stone-900 block">U/S (User/Super):</span>
-                    <span className="text-[11px] text-stone-600">0 restricts page to Kernel Ring 0 only.</span>
+                  <div className="p-2.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA]">
+                    <span className="font-bold text-[#111111] block">U/S (User/Super):</span>
+                    <span className="text-[11px] text-[#555555]">0 restricts page to Kernel Ring 0 only.</span>
                   </div>
-                  <div className="p-2.5 rounded-lg border border-stone-200 bg-stone-50">
-                    <span className="font-bold text-stone-900 block">NX / XD:</span>
-                    <span className="text-[11px] text-stone-600">No-Execute bit prevents buffer overflow exploits.</span>
+                  <div className="p-2.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA]">
+                    <span className="font-bold text-[#111111] block">NX / XD:</span>
+                    <span className="text-[11px] text-[#555555]">No-Execute bit prevents buffer overflow exploits.</span>
                   </div>
-                  <div className="p-2.5 rounded-lg border border-stone-200 bg-stone-50">
-                    <span className="font-bold text-stone-900 block">A (Accessed):</span>
-                    <span className="text-[11px] text-stone-600">Set by hardware MMU whenever page is read.</span>
+                  <div className="p-2.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA]">
+                    <span className="font-bold text-[#111111] block">A (Accessed):</span>
+                    <span className="text-[11px] text-[#555555]">Set by hardware MMU whenever page is read.</span>
                   </div>
-                  <div className="p-2.5 rounded-lg border border-stone-200 bg-stone-50">
-                    <span className="font-bold text-stone-900 block">D (Dirty):</span>
-                    <span className="text-[11px] text-stone-600">Set by hardware MMU whenever page is written to.</span>
+                  <div className="p-2.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA]">
+                    <span className="font-bold text-[#111111] block">D (Dirty):</span>
+                    <span className="text-[11px] text-[#555555]">Set by hardware MMU whenever page is written to.</span>
                   </div>
-                  <div className="p-2.5 rounded-lg border border-stone-200 bg-stone-50">
-                    <span className="font-bold text-stone-900 block">G (Global):</span>
-                    <span className="text-[11px] text-stone-600">Prevents TLB flush on CR3 context switches.</span>
+                  <div className="p-2.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA]">
+                    <span className="font-bold text-[#111111] block">G (Global):</span>
+                    <span className="text-[11px] text-[#555555]">Prevents TLB flush on CR3 context switches.</span>
                   </div>
-                  <div className="p-2.5 rounded-lg border border-stone-200 bg-stone-50">
-                    <span className="font-bold text-stone-900 block">PFN (Frame):</span>
-                    <span className="text-[11px] text-stone-600">Upper bits specify physical memory address frame.</span>
+                  <div className="p-2.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA]">
+                    <span className="font-bold text-[#111111] block">PFN (Frame):</span>
+                    <span className="text-[11px] text-[#555555]">Upper bits specify physical memory address frame.</span>
                   </div>
                 </div>
 
-                <h3 className="text-lg font-bold text-stone-900 mt-6 mb-2">
+                <h3 className="text-lg font-bold text-[#111111] mt-6 mb-2">
                   The Hierarchical Page Table Walk
                 </h3>
-                <p className="text-sm text-stone-700 leading-relaxed">
+                <p className="text-sm text-[#555555] leading-relaxed">
                   On x86-64, a 48-bit virtual address is partitioned into four 9-bit table indices plus a 12-bit page offset ($9 + 9 + 9 + 9 + 12 = 48$):
                 </p>
-                <div className="bg-stone-900 text-stone-100 p-4 rounded-xl font-mono text-xs my-2">
+                <div className="bg-[#111111] text-neutral-100 p-4 rounded-xl font-mono text-xs my-2">
                   <pre>{`CR3 Control Register -> Root PML4 Table (512 entries)
   ↓ (PML4 Index: 9 bits)
 Page Directory Pointer Table (PDP / 512 entries)
@@ -798,24 +798,24 @@ Physical Address = (PFN << 12) | Offset (12 bits)`}</pre>
             </article>
 
             {/* LESSON 4: TLB & EFFECTIVE ACCESS TIME */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
                 Lesson 4
               </div>
-              <h2 className="text-2xl font-serif font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
                 Translation Lookaside Buffers (TLB) and Effective Access Time
               </h2>
-              <div className="prose prose-stone max-w-none text-stone-700 leading-relaxed space-y-4">
+              <div className="prose prose-stone max-w-none text-[#555555] leading-relaxed space-y-4">
                 <p>
                   Because a 4-level page walk requires 4 sequential memory reads before reaching data, performing a walk on every instruction would slow the CPU down by 500%. The <strong>Translation Lookaside Buffer (TLB)</strong> is an associative hardware cache storing recently used VPN $\to$ PFN translations.
                 </p>
 
-                <div className="bg-stone-50 border border-stone-200 rounded-xl p-4 my-2 text-xs">
-                  <div className="font-bold text-stone-900 text-sm mb-1">Effective Access Time (EAT) Mathematical Model:</div>
-                  <div className="font-mono bg-white p-2.5 rounded border border-stone-300 my-2 text-center text-stone-900 text-sm font-bold">
+                <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl p-4 my-2 text-xs">
+                  <div className="font-bold text-[#111111] text-sm mb-1">Effective Access Time (EAT) Mathematical Model:</div>
+                  <div className="font-mono bg-white p-2.5 rounded border border-[#D4D4D8] my-2 text-center text-[#111111] text-sm font-bold">
                     EAT = HitRatio × (T_tlb + T_mem) + (1 - HitRatio) × (T_tlb + Levels × T_mem + T_mem)
                   </div>
-                  <p className="text-stone-600">
+                  <p className="text-[#555555]">
                     Even a tiny drop in TLB hit ratio from 99% to 90% doubles average memory latency, emphasizing the importance of sequential memory access patterns and Huge Pages (2 MiB / 1 GiB).
                   </p>
                 </div>
@@ -823,32 +823,32 @@ Physical Address = (PFN << 12) | Offset (12 bits)`}</pre>
             </article>
 
             {/* LESSON 5: PROTECTION, COW & MMAP */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
                 Lesson 5
               </div>
-              <h2 className="text-2xl font-serif font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
                 Page Permissions, Copy-on-Write (COW), and Memory-Mapped Files (mmap)
               </h2>
-              <div className="prose prose-stone max-w-none text-stone-700 leading-relaxed space-y-4">
+              <div className="prose prose-stone max-w-none text-[#555555] leading-relaxed space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
-                  <div className="p-4 rounded-xl border border-purple-200 bg-purple-50/40">
-                    <h4 className="font-bold text-purple-950 text-sm mb-1">Copy-on-Write (COW)</h4>
-                    <p className="text-xs text-stone-600 leading-relaxed">
+                  <div className="p-4 rounded-xl border border-[#FFD4C0] bg-[#FFF4EE]/40">
+                    <h4 className="font-bold text-[#9A3412] text-sm mb-1">Copy-on-Write (COW)</h4>
+                    <p className="text-xs text-[#555555] leading-relaxed">
                       During <code className="font-mono">fork()</code>, instead of duplicating physical RAM pages, the kernel copies the page table entries and marks all shared physical frames as <strong>Read-Only</strong>. When either parent or child writes, the hardware MMU triggers a page fault; the kernel then allocates a new physical frame, copies the 4KB data, and updates the faulting process's PTE with write permissions.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-xl border border-blue-200 bg-blue-50/40">
-                    <h4 className="font-bold text-blue-950 text-sm mb-1">Memory-Mapped Files (mmap)</h4>
-                    <p className="text-xs text-stone-600 leading-relaxed">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/40">
+                    <h4 className="font-bold text-[#111111] text-sm mb-1">Memory-Mapped Files (mmap)</h4>
+                    <p className="text-xs text-[#555555] leading-relaxed">
                       <code className="font-mono">mmap()</code> maps a disk file directly into the process virtual address space. File blocks are not loaded into RAM upfront; instead, accessing a pointer triggers <em>demand paging faults</em>, bringing blocks into the OS page cache on-demand and eliminating user/kernel buffer copy overhead.
                     </p>
                   </div>
                 </div>
 
-                <div className="relative rounded-xl overflow-hidden border border-stone-800 bg-stone-900 text-stone-200 font-mono text-xs my-2">
-                  <div className="flex items-center justify-between px-4 py-2 bg-stone-950 border-b border-stone-800 text-stone-400">
+                <div className="relative rounded-xl overflow-hidden border border-[#111111] bg-[#111111] text-neutral-200 font-mono text-xs my-2">
+                  <div className="flex items-center justify-between px-4 py-2 bg-[#111111] border-b border-[#111111] text-neutral-400">
                     <span className="flex items-center gap-2">
                       <FileCode className="w-4 h-4 text-orange-500" />
                       mmap_demo.c — Memory-Mapped File I/O
@@ -878,20 +878,20 @@ Physical Address = (PFN << 12) | Offset (12 bits)`}</pre>
             </article>
 
             {/* LESSON 6: CAPSTONE LAB */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
                 Lesson 6 & Capstone Lab
               </div>
-              <h2 className="text-2xl font-serif font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
                 Capstone Lab: Two-Level Virtual Memory Simulator
               </h2>
-              <div className="prose prose-stone max-w-none text-stone-700 leading-relaxed space-y-4">
+              <div className="prose prose-stone max-w-none text-[#555555] leading-relaxed space-y-4">
                 <p>
-                  In this lab, you build and execute <code className="bg-stone-100 px-1 py-0.5 rounded font-mono text-xs">vm_simulator.py</code>, translating 16-bit virtual addresses, verifying R/W/X page permissions, detecting unmapped page faults, and calculating multilevel page-table memory overhead.
+                  In this lab, you build and execute <code className="bg-[#F4F4F5] px-1 py-0.5 rounded font-mono text-xs">vm_simulator.py</code>, translating 16-bit virtual addresses, verifying R/W/X page permissions, detecting unmapped page faults, and calculating multilevel page-table memory overhead.
                 </p>
 
-                <div className="relative rounded-xl overflow-hidden border border-stone-800 bg-stone-900 text-stone-200 font-mono text-xs my-2">
-                  <div className="flex items-center justify-between px-4 py-2 bg-stone-950 border-b border-stone-800 text-stone-400">
+                <div className="relative rounded-xl overflow-hidden border border-[#111111] bg-[#111111] text-neutral-200 font-mono text-xs my-2">
+                  <div className="flex items-center justify-between px-4 py-2 bg-[#111111] border-b border-[#111111] text-neutral-400">
                     <span className="flex items-center gap-2">
                       <FileCode className="w-4 h-4 text-orange-500" />
                       vm_simulator.py — Complete Address Translation Engine
@@ -926,28 +926,28 @@ Physical Address = (PFN << 12) | Offset (12 bits)`}</pre>
         {activeTab === "interactive-lab" && (
           <div className="space-y-8">
             {/* TOOL 1: VIRTUAL-TO-PHYSICAL TRANSLATION ENGINE */}
-            <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
-                  <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+                  <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                     <Cpu className="w-5 h-5 text-orange-600" />
                     Interactive Address Translation Engine
                   </h3>
-                  <p className="text-stone-600 text-sm mt-1">
+                  <p className="text-[#555555] text-sm mt-1">
                     Trace virtual addresses into VPN and offset, simulate page-table lookup, and calculate physical addresses.
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono bg-stone-100 text-stone-700 px-3 py-1 rounded-full border border-stone-200">
+                  <span className="text-xs font-mono bg-[#F4F4F5] text-[#555555] px-3 py-1 rounded-full border border-[#E5E5E5]">
                     PA = (PFN × PageSize) + Offset
                   </span>
                 </div>
               </div>
 
               {/* Controls */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-stone-50 border border-stone-200 mb-6">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] mb-6">
                 <div>
-                  <label className="block text-xs font-bold text-stone-800 mb-1">
+                  <label className="block text-xs font-bold text-[#111111] mb-1">
                     Virtual Address (Decimal):
                   </label>
                   <input
@@ -956,15 +956,15 @@ Physical Address = (PFN << 12) | Offset (12 bits)`}</pre>
                     max="1000000"
                     value={inputVA}
                     onChange={(e) => setInputVA(e.target.value)}
-                    className="w-full px-3 py-1.5 rounded-lg border border-stone-300 bg-white font-mono text-sm focus:outline-orange-500"
+                    className="w-full px-3 py-1.5 rounded-lg border border-[#D4D4D8] bg-white font-mono text-sm focus:outline-orange-500"
                   />
-                  <div className="text-[10px] text-stone-500 mt-1">
-                    Hex: <span className="font-mono text-stone-800 font-bold">{translationResults.vaHex}</span>
+                  <div className="text-[10px] text-[#6B6B6B] mt-1">
+                    Hex: <span className="font-mono text-[#111111] font-bold">{translationResults.vaHex}</span>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-stone-800 mb-1">
+                  <label className="block text-xs font-bold text-[#111111] mb-1">
                     Page Size (Bytes):
                   </label>
                   <div className="grid grid-cols-4 gap-1">
@@ -975,20 +975,20 @@ Physical Address = (PFN << 12) | Offset (12 bits)`}</pre>
                         className={`py-1.5 rounded text-xs font-bold transition cursor-pointer ${
                           pageSizeBytes === sz
                             ? "bg-orange-600 text-white"
-                            : "bg-white border border-stone-300 text-stone-700 hover:bg-stone-100"
+                            : "bg-white border border-[#D4D4D8] text-[#555555] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         {sz / 1024}K
                       </button>
                     ))}
                   </div>
-                  <div className="text-[10px] text-stone-500 mt-1">
-                    Offset bits: <span className="font-mono text-stone-800 font-bold">{Math.log2(pageSizeBytes)} bits</span>
+                  <div className="text-[10px] text-[#6B6B6B] mt-1">
+                    Offset bits: <span className="font-mono text-[#111111] font-bold">{Math.log2(pageSizeBytes)} bits</span>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-stone-800 mb-1">
+                  <label className="block text-xs font-bold text-[#111111] mb-1">
                     Page Table Mapped Frame (PFN):
                   </label>
                   <input
@@ -997,27 +997,27 @@ Physical Address = (PFN << 12) | Offset (12 bits)`}</pre>
                     max="1024"
                     value={mappedPFN}
                     onChange={(e) => setMappedPFN(parseInt(e.target.value) || 0)}
-                    className="w-full px-3 py-1.5 rounded-lg border border-stone-300 bg-white font-mono text-sm focus:outline-orange-500"
+                    className="w-full px-3 py-1.5 rounded-lg border border-[#D4D4D8] bg-white font-mono text-sm focus:outline-orange-500"
                   />
-                  <div className="text-[10px] text-stone-500 mt-1">
-                    Frame base: <span className="font-mono text-stone-800 font-bold">{mappedPFN * pageSizeBytes}</span>
+                  <div className="text-[10px] text-[#6B6B6B] mt-1">
+                    Frame base: <span className="font-mono text-[#111111] font-bold">{mappedPFN * pageSizeBytes}</span>
                   </div>
                 </div>
               </div>
 
               {/* Step-by-Step Translation Box */}
-              <div className="border border-stone-200 rounded-xl p-5 bg-white shadow-xs">
-                <div className="text-xs font-bold text-stone-700 uppercase tracking-wider mb-4">
+              <div className="border border-[#E5E5E5] rounded-xl p-5 bg-white shadow-xs">
+                <div className="text-xs font-bold text-[#555555] uppercase tracking-wider mb-4">
                   Step-by-Step MMU Translation Walk
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
-                  <div className="p-3.5 rounded-xl border border-blue-200 bg-blue-50/50 text-center">
-                    <div className="text-[11px] text-blue-900 font-semibold uppercase">1. Virtual Page Number (VPN)</div>
-                    <div className="text-2xl font-bold font-mono text-blue-700 mt-1">
+                  <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 text-center">
+                    <div className="text-[11px] text-[#111111] font-semibold uppercase">1. Virtual Page Number (VPN)</div>
+                    <div className="text-2xl font-bold font-mono text-[#111111] mt-1">
                       {translationResults.vpn}
                     </div>
-                    <div className="text-[10px] text-stone-500 mt-1">⌊{translationResults.va} / {translationResults.pSize}⌋</div>
+                    <div className="text-[10px] text-[#6B6B6B] mt-1">⌊{translationResults.va} / {translationResults.pSize}⌋</div>
                   </div>
 
                   <div className="p-3.5 rounded-xl border border-amber-200 bg-amber-50/50 text-center">
@@ -1025,7 +1025,7 @@ Physical Address = (PFN << 12) | Offset (12 bits)`}</pre>
                     <div className="text-2xl font-bold font-mono text-amber-700 mt-1">
                       {translationResults.offset}
                     </div>
-                    <div className="text-[10px] text-stone-500 mt-1">{translationResults.va} mod {translationResults.pSize} ({translationResults.offsetHex})</div>
+                    <div className="text-[10px] text-[#6B6B6B] mt-1">{translationResults.va} mod {translationResults.pSize} ({translationResults.offsetHex})</div>
                   </div>
 
                   <div className="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/50 text-center">
@@ -1033,11 +1033,11 @@ Physical Address = (PFN << 12) | Offset (12 bits)`}</pre>
                     <div className="text-2xl font-bold font-mono text-emerald-700 mt-1">
                       {translationResults.pa}
                     </div>
-                    <div className="text-[10px] text-stone-500 mt-1">Hex: {translationResults.paHex}</div>
+                    <div className="text-[10px] text-[#6B6B6B] mt-1">Hex: {translationResults.paHex}</div>
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-lg bg-stone-100 font-mono text-xs text-stone-800">
+                <div className="p-3.5 rounded-lg bg-[#F4F4F5] font-mono text-xs text-[#111111]">
                   <strong>Verification Formula: </strong>
                   PA = ({translationResults.pfn} × {translationResults.pSize}) + {translationResults.offset} = {translationResults.pfn * translationResults.pSize} + {translationResults.offset} = <strong>{translationResults.pa}</strong>
                 </div>
@@ -1045,23 +1045,23 @@ Physical Address = (PFN << 12) | Offset (12 bits)`}</pre>
             </div>
 
             {/* TOOL 2: TLB EFFECTIVE ACCESS TIME CALCULATOR */}
-            <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
-                  <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+                  <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                     <Zap className="w-5 h-5 text-amber-600" />
                     TLB Effective Access Time (EAT) Simulator
                   </h3>
-                  <p className="text-stone-600 text-sm mt-1">
+                  <p className="text-[#555555] text-sm mt-1">
                     Calculate memory access latency penalty as a function of TLB hit ratio and page table levels.
                   </p>
                 </div>
               </div>
 
               {/* Sliders */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-4 rounded-xl bg-stone-50 border border-stone-200 mb-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] mb-6">
                 <div>
-                  <div className="flex justify-between items-center text-xs font-bold text-stone-800 mb-1">
+                  <div className="flex justify-between items-center text-xs font-bold text-[#111111] mb-1">
                     <span>TLB Hit Ratio:</span>
                     <span className="font-mono text-orange-600">{(tlbHitRatio * 100).toFixed(1)}%</span>
                   </div>
@@ -1074,16 +1074,16 @@ Physical Address = (PFN << 12) | Offset (12 bits)`}</pre>
                     onChange={(e) => setTlbHitRatio(parseFloat(e.target.value))}
                     className="w-full accent-orange-600 cursor-pointer"
                   />
-                  <div className="flex justify-between text-[10px] text-stone-500 mt-0.5">
+                  <div className="flex justify-between text-[10px] text-[#6B6B6B] mt-0.5">
                     <span>80.0% (Poor)</span>
                     <span>99.9% (Ideal)</span>
                   </div>
                 </div>
 
                 <div>
-                  <div className="flex justify-between items-center text-xs font-bold text-stone-800 mb-1">
+                  <div className="flex justify-between items-center text-xs font-bold text-[#111111] mb-1">
                     <span>Page Table Walk Levels:</span>
-                    <span className="font-mono text-blue-600">{ptLevels} Levels</span>
+                    <span className="font-mono text-[#111111]">{ptLevels} Levels</span>
                   </div>
                   <div className="grid grid-cols-3 gap-1.5 mt-2">
                     {[1, 2, 4].map((lvl) => (
@@ -1092,8 +1092,8 @@ Physical Address = (PFN << 12) | Offset (12 bits)`}</pre>
                         onClick={() => setPtLevels(lvl)}
                         className={`py-1.5 rounded text-xs font-bold transition cursor-pointer ${
                           ptLevels === lvl
-                            ? "bg-blue-600 text-white"
-                            : "bg-white border border-stone-300 text-stone-700 hover:bg-stone-100"
+                            ? "bg-[#262626] text-white"
+                            : "bg-white border border-[#D4D4D8] text-[#555555] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         {lvl} {lvl === 4 ? "(x86-64)" : "Lvl"}
@@ -1103,9 +1103,9 @@ Physical Address = (PFN << 12) | Offset (12 bits)`}</pre>
                 </div>
 
                 <div>
-                  <div className="flex justify-between items-center text-xs font-bold text-stone-800 mb-1">
+                  <div className="flex justify-between items-center text-xs font-bold text-[#111111] mb-1">
                     <span>RAM Access Latency:</span>
-                    <span className="font-mono text-stone-800">{memLatency} ns</span>
+                    <span className="font-mono text-[#111111]">{memLatency} ns</span>
                   </div>
                   <input
                     type="range"
@@ -1116,7 +1116,7 @@ Physical Address = (PFN << 12) | Offset (12 bits)`}</pre>
                     onChange={(e) => setMemLatency(parseInt(e.target.value))}
                     className="w-full accent-stone-700 cursor-pointer"
                   />
-                  <div className="flex justify-between text-[10px] text-stone-500 mt-0.5">
+                  <div className="flex justify-between text-[10px] text-[#6B6B6B] mt-0.5">
                     <span>50 ns (Fast DDR5)</span>
                     <span>150 ns (High Latency)</span>
                   </div>
@@ -1125,49 +1125,49 @@ Physical Address = (PFN << 12) | Offset (12 bits)`}</pre>
 
               {/* Metric Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="p-4 rounded-xl border border-stone-200 bg-white text-center">
-                  <div className="text-xs text-stone-500 uppercase font-semibold">Access Time on TLB Hit</div>
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white text-center">
+                  <div className="text-xs text-[#6B6B6B] uppercase font-semibold">Access Time on TLB Hit</div>
                   <div className="text-3xl font-bold font-mono text-emerald-600 mt-1">
                     {eatResults.t_hit} ns
                   </div>
-                  <div className="text-[11px] text-stone-500 mt-1">TLB (5ns) + Data (100ns)</div>
+                  <div className="text-[11px] text-[#6B6B6B] mt-1">TLB (5ns) + Data (100ns)</div>
                 </div>
 
-                <div className="p-4 rounded-xl border border-stone-200 bg-white text-center">
-                  <div className="text-xs text-stone-500 uppercase font-semibold">Access Time on TLB Miss</div>
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white text-center">
+                  <div className="text-xs text-[#6B6B6B] uppercase font-semibold">Access Time on TLB Miss</div>
                   <div className="text-3xl font-bold font-mono text-rose-600 mt-1">
                     {eatResults.t_miss} ns
                   </div>
-                  <div className="text-[11px] text-stone-500 mt-1">TLB + {ptLevels} Walk Reads + Data</div>
+                  <div className="text-[11px] text-[#6B6B6B] mt-1">TLB + {ptLevels} Walk Reads + Data</div>
                 </div>
 
-                <div className="p-4 rounded-xl border border-stone-200 bg-white text-center">
-                  <div className="text-xs text-stone-500 uppercase font-semibold">Effective Access Time (EAT)</div>
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white text-center">
+                  <div className="text-xs text-[#6B6B6B] uppercase font-semibold">Effective Access Time (EAT)</div>
                   <div className="text-3xl font-bold font-mono text-orange-600 mt-1">
                     {eatResults.eat} ns
                   </div>
-                  <div className="text-[11px] text-stone-500 mt-1">{eatResults.slowdownVsL1}x slower than pure hit</div>
+                  <div className="text-[11px] text-[#6B6B6B] mt-1">{eatResults.slowdownVsL1}x slower than pure hit</div>
                 </div>
               </div>
             </div>
 
             {/* TOOL 3: INTERACTIVE TERMINAL SANDBOX */}
-            <div className="bg-stone-900 rounded-2xl border border-stone-800 overflow-hidden shadow-xl text-stone-200 font-mono text-xs">
-              <div className="flex items-center justify-between px-4 py-3 bg-stone-950 border-b border-stone-800">
+            <div className="bg-[#111111] rounded-2xl border border-[#111111] overflow-hidden shadow-xl text-neutral-200 font-mono text-xs">
+              <div className="flex items-center justify-between px-4 py-3 bg-[#111111] border-b border-[#111111]">
                 <div className="flex items-center gap-2">
                   <Terminal className="w-4 h-4 text-orange-500" />
-                  <span className="font-bold text-stone-300">Virtual Memory & mmap Sandbox</span>
+                  <span className="font-bold text-neutral-300">Virtual Memory & mmap Sandbox</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => executeTerminalCommand("help")}
-                    className="px-2 py-1 bg-stone-800 hover:bg-stone-700 rounded text-stone-300 transition cursor-pointer"
+                    className="px-2 py-1 bg-[#262626] hover:bg-[#3F3F46] rounded text-neutral-300 transition cursor-pointer"
                   >
                     Help
                   </button>
                   <button
                     onClick={() => executeTerminalCommand("clear")}
-                    className="px-2 py-1 bg-stone-800 hover:bg-stone-700 rounded text-stone-300 transition cursor-pointer"
+                    className="px-2 py-1 bg-[#262626] hover:bg-[#3F3F46] rounded text-neutral-300 transition cursor-pointer"
                   >
                     Clear
                   </button>
@@ -1188,7 +1188,7 @@ Physical Address = (PFN << 12) | Offset (12 bits)`}</pre>
                           ? "text-emerald-400"
                           : item.type === "error"
                           ? "text-rose-400"
-                          : "text-stone-300"
+                          : "text-neutral-300"
                       }`}
                     >
                       {item.output}
@@ -1198,7 +1198,7 @@ Physical Address = (PFN << 12) | Offset (12 bits)`}</pre>
               </div>
 
               {/* Command Input & Quick Buttons */}
-              <div className="p-3 bg-stone-950 border-t border-stone-800 space-y-2">
+              <div className="p-3 bg-[#111111] border-t border-[#111111] space-y-2">
                 <div className="flex items-center gap-2">
                   <span className="text-orange-400 font-bold">$</span>
                   <input
@@ -1207,7 +1207,7 @@ Physical Address = (PFN << 12) | Offset (12 bits)`}</pre>
                     onChange={(e) => setCustomCommand(e.target.value)}
                     onKeyDown={(e) => e.key === "Enter" && executeTerminalCommand(customCommand)}
                     placeholder="Type command (e.g. python3 vm_simulator.py, ./mmap_demo, help)..."
-                    className="flex-1 bg-transparent border-none outline-none text-stone-100 placeholder-stone-600 font-mono text-xs"
+                    className="flex-1 bg-transparent border-none outline-none text-neutral-100 placeholder-stone-600 font-mono text-xs"
                   />
                   <button
                     onClick={() => executeTerminalCommand(customCommand)}
@@ -1217,23 +1217,23 @@ Physical Address = (PFN << 12) | Offset (12 bits)`}</pre>
                   </button>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[11px] text-stone-500">
+                <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[11px] text-[#6B6B6B]">
                   <span>Quick commands:</span>
                   <button
                     onClick={() => executeTerminalCommand("python3 vm_simulator.py")}
-                    className="px-2 py-0.5 rounded bg-stone-800 hover:bg-stone-700 text-stone-300 cursor-pointer"
+                    className="px-2 py-0.5 rounded bg-[#262626] hover:bg-[#3F3F46] text-neutral-300 cursor-pointer"
                   >
                     vm_simulator.py
                   </button>
                   <button
                     onClick={() => executeTerminalCommand("gcc -Wall -Wextra mmap_demo.c -o mmap_demo && ./mmap_demo")}
-                    className="px-2 py-0.5 rounded bg-stone-800 hover:bg-stone-700 text-stone-300 cursor-pointer"
+                    className="px-2 py-0.5 rounded bg-[#262626] hover:bg-[#3F3F46] text-neutral-300 cursor-pointer"
                   >
                     mmap_demo
                   </button>
                   <button
                     onClick={() => executeTerminalCommand("cat /proc/self/maps")}
-                    className="px-2 py-0.5 rounded bg-stone-800 hover:bg-stone-700 text-stone-300 cursor-pointer"
+                    className="px-2 py-0.5 rounded bg-[#262626] hover:bg-[#3F3F46] text-neutral-300 cursor-pointer"
                   >
                     /proc/self/maps
                   </button>
@@ -1245,19 +1245,19 @@ Physical Address = (PFN << 12) | Offset (12 bits)`}</pre>
 
         {/* TAB 3: CAPSTONE CHECKLIST */}
         {activeTab === "checklist" && (
-          <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
               <div>
-                <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+                <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                   <CheckCircle2 className="w-5 h-5 text-emerald-600" />
                   Module 10 Completion Criteria Checklist
                 </h3>
-                <p className="text-stone-600 text-sm mt-1">
+                <p className="text-[#555555] text-sm mt-1">
                   Track your deliverables: calculate address translations, evaluate multilevel page-table memory overhead, model TLB performance, and build the address simulator.
                 </p>
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-sm font-bold text-stone-700">
+                <span className="text-sm font-bold text-[#555555]">
                   Progress: {completedChecklistCount} / 9 Completed
                 </span>
                 <button
@@ -1346,7 +1346,7 @@ Completion Score: ${Math.round((completedChecklistCount / 9) * 100)}%`;
                   className={`flex items-start gap-3.5 p-4 rounded-xl border transition cursor-pointer ${
                     checklist[item.key]
                       ? "bg-emerald-50/60 border-emerald-300"
-                      : "bg-white border-stone-200 hover:border-stone-300"
+                      : "bg-white border-[#E5E5E5] hover:border-[#D4D4D8]"
                   }`}
                 >
                   <input
@@ -1356,10 +1356,10 @@ Completion Score: ${Math.round((completedChecklistCount / 9) * 100)}%`;
                     className="mt-1 h-4 w-4 rounded text-orange-600 accent-orange-600 cursor-pointer"
                   />
                   <div>
-                    <div className={`text-sm font-bold ${checklist[item.key] ? "text-emerald-900" : "text-stone-900"}`}>
+                    <div className={`text-sm font-bold ${checklist[item.key] ? "text-emerald-900" : "text-[#111111]"}`}>
                       {item.title}
                     </div>
-                    <div className="text-xs text-stone-600 mt-0.5">{item.desc}</div>
+                    <div className="text-xs text-[#555555] mt-0.5">{item.desc}</div>
                   </div>
                 </div>
               ))}
@@ -1369,25 +1369,25 @@ Completion Score: ${Math.round((completedChecklistCount / 9) * 100)}%`;
 
         {/* TAB 4: KNOWLEDGE ASSESSMENT (QUIZ) */}
         {activeTab === "quiz" && (
-          <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
               <div>
-                <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+                <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                   <Award className="w-5 h-5 text-orange-600" />
                   Module 10 Knowledge Assessment
                 </h3>
-                <p className="text-stone-600 text-sm mt-1">
+                <p className="text-[#555555] text-sm mt-1">
                   Evaluate your understanding of address translation, TLBs, page-table levels, Copy-on-Write, and page faults.
                 </p>
               </div>
               {quizSubmitted && (
                 <div className="flex items-center gap-3">
-                  <span className="text-sm font-bold text-stone-800">
+                  <span className="text-sm font-bold text-[#111111]">
                     Score: {quizScore} / {quizQuestions.length} ({Math.round((quizScore / quizQuestions.length) * 100)}%)
                   </span>
                   <button
                     onClick={handleResetQuiz}
-                    className="px-3 py-1.5 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-lg text-xs font-bold transition cursor-pointer"
+                    className="px-3 py-1.5 bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555] rounded-lg text-xs font-bold transition cursor-pointer"
                   >
                     Reset Quiz
                   </button>
@@ -1408,10 +1408,10 @@ Completion Score: ${Math.round((completedChecklistCount / 9) * 100)}%`;
                         ? isCorrect
                           ? "bg-emerald-50/50 border-emerald-300"
                           : "bg-rose-50/50 border-rose-300"
-                        : "bg-stone-50/60 border-stone-200"
+                        : "bg-[#FAFAFA]/60 border-[#E5E5E5]"
                     }`}
                   >
-                    <div className="font-bold text-stone-900 text-sm sm:text-base mb-3">
+                    <div className="font-bold text-[#111111] text-sm sm:text-base mb-3">
                       {q.question}
                     </div>
 
@@ -1429,10 +1429,10 @@ Completion Score: ${Math.round((completedChecklistCount / 9) * 100)}%`;
                                   ? "bg-emerald-100 text-emerald-900 font-bold border border-emerald-300"
                                   : isThisChosen
                                   ? "bg-rose-100 text-rose-900 line-through border border-rose-300"
-                                  : "bg-white text-stone-500 border border-stone-200"
+                                  : "bg-white text-[#6B6B6B] border border-[#E5E5E5]"
                                 : isThisChosen
                                 ? "bg-orange-100 text-orange-900 font-semibold border border-orange-300"
-                                : "bg-white text-stone-700 hover:bg-stone-100 border border-stone-200"
+                                : "bg-white text-[#555555] hover:bg-[#F4F4F5] border border-[#E5E5E5]"
                             }`}
                           >
                             <span>{opt}</span>
@@ -1445,8 +1445,8 @@ Completion Score: ${Math.round((completedChecklistCount / 9) * 100)}%`;
                     </div>
 
                     {quizSubmitted && (
-                      <div className="mt-3 text-xs leading-relaxed p-3 rounded-lg bg-white border border-stone-200 text-stone-700">
-                        <strong className="text-stone-900">Explanation: </strong>
+                      <div className="mt-3 text-xs leading-relaxed p-3 rounded-lg bg-white border border-[#E5E5E5] text-[#555555]">
+                        <strong className="text-[#111111]">Explanation: </strong>
                         {q.explanation}
                       </div>
                     )}
@@ -1470,10 +1470,10 @@ Completion Score: ${Math.round((completedChecklistCount / 9) * 100)}%`;
         )}
 
         {/* Bottom Pagination */}
-        <div className="module-footer-nav mt-8 flex items-center justify-between border-t border-stone-200 pt-6">
+        <div className="module-footer-nav mt-8 flex items-center justify-between border-t border-[#E5E5E5] pt-6">
           <button
             onClick={() => navigate("/learning/os/memory")}
-            className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-stone-700 hover:text-stone-900 hover:bg-white rounded-xl transition border border-stone-200/80 cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-[#555555] hover:text-[#111111] hover:bg-white rounded-xl transition border border-[#E5E5E5]/80 cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             Previous: Module 9 (Memory Hierarchy & Allocation)

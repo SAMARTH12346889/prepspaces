@@ -73,26 +73,26 @@ export default function InterviewReportShell({
   };
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-zinc-900 font-sans">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] font-sans ps-page-enter">
       {/* Top PrepSpaces Report Header */}
-      <header className="sticky top-0 z-30 bg-[#faf8f4]/95 backdrop-blur-md border-b border-[#e7e3da]">
+      <header className="sticky top-0 z-30 bg-white border-b border-[#E5E5E5] ps-header-surface">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-xl bg-white border border-[#e7e3da] hover:border-zinc-400 text-xs sm:text-sm font-medium text-zinc-700 cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 min-h-[36px] rounded-lg bg-white border border-[#E5E5E5] hover:border-[#111111] text-[13px] font-medium text-[#111111] cursor-pointer transition-colors"
             >
               <ChevronLeft className="w-4 h-4" aria-hidden="true" />
               <span>Back</span>
             </button>
 
             <div className="flex items-center gap-2 min-w-0">
-              <div className="w-7 h-7 rounded-lg bg-[#f97316] flex items-center justify-center text-white text-xs font-extrabold shrink-0">
+              <div className="w-7 h-7 rounded-md bg-[#111111] flex items-center justify-center text-[#FF6B2C] text-xs font-extrabold shrink-0">
                 P
               </div>
               <div className="min-w-0">
-                <span className="font-bold text-sm sm:text-base text-zinc-900 block truncate">
+                <span className="font-semibold text-sm sm:text-base text-[#111111] block truncate">
                   PrepSpaces Interview Report
                 </span>
               </div>
@@ -107,7 +107,7 @@ export default function InterviewReportShell({
                   aria-label="Switch past interview report"
                   value={report.interview_id}
                   onChange={(e) => onSelectPastReport?.(e.target.value)}
-                  className="min-h-[38px] max-w-[210px] rounded-xl bg-white border border-[#e7e3da] px-2.5 text-xs font-medium text-zinc-700 focus:outline-none focus:ring-2 focus:ring-[#f97316]"
+                  className="min-h-[36px] max-w-[210px] rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] px-2.5 text-xs font-medium text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#FF6B2C]"
                 >
                   {pastReports.map((pr) => (
                     <option key={pr.interview_id} value={pr.interview_id}>
@@ -121,7 +121,7 @@ export default function InterviewReportShell({
             <button
               type="button"
               onClick={() => window.print?.()}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-xl bg-white border border-[#e7e3da] hover:border-zinc-400 text-xs font-semibold text-zinc-700 cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 min-h-[36px] rounded-lg bg-white border border-[#E5E5E5] hover:border-[#111111] text-[13px] font-medium text-[#111111] cursor-pointer transition-colors"
               title="Print or Save PDF"
             >
               <Printer className="w-3.5 h-3.5" aria-hidden="true" />
@@ -131,7 +131,7 @@ export default function InterviewReportShell({
             <button
               type="button"
               onClick={onStartNewInterview}
-              className="inline-flex items-center gap-1.5 px-3.5 min-h-[38px] rounded-xl bg-zinc-900 hover:bg-[#f97316] text-white text-xs font-bold transition-colors cursor-pointer"
+              className="ps-btn ps-btn-primary ps-btn-sm"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
               <span className="hidden sm:inline">New Interview</span>
@@ -142,7 +142,7 @@ export default function InterviewReportShell({
               <button
                 type="button"
                 onClick={onLogout}
-                className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-xl bg-white border border-[#e7e3da] hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-xs font-semibold text-zinc-700 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 min-h-[36px] rounded-lg bg-white border border-[#E5E5E5] hover:bg-red-50 hover:text-red-700 hover:border-red-200 text-[13px] font-medium text-[#555555] transition-colors cursor-pointer"
                 title="Sign out"
               >
                 <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
@@ -156,7 +156,7 @@ export default function InterviewReportShell({
         {report && !loading && !error && (
           <nav
             aria-label="Interview report sections"
-            className="border-t border-[#e7e3da] bg-white/90"
+            className="border-t border-[#E5E5E5] bg-[#FAFAFA]"
           >
             <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center gap-1 overflow-x-auto no-scrollbar py-1.5">
               {SECTION_LINKS.map((sec) => (
@@ -167,7 +167,7 @@ export default function InterviewReportShell({
                     e.preventDefault();
                     scrollToElement(sec.id);
                   }}
-                  className="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-700 hover:text-[#ea580c] hover:bg-orange-50/70 border border-transparent hover:border-orange-200 transition-colors"
+                  className="shrink-0 px-3 py-1.5 rounded-md text-[12px] font-medium text-[#555555] hover:text-[#111111] hover:bg-white border border-transparent hover:border-[#E5E5E5] transition-colors"
                 >
                   {sec.label}
                 </a>
@@ -179,45 +179,42 @@ export default function InterviewReportShell({
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
         {loading ? (
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-12 flex flex-col items-center justify-center text-center gap-3">
-            <Loader2 className="w-8 h-8 text-[#f97316] animate-spin" aria-hidden="true" />
-            <h1 className="text-lg font-bold text-zinc-900">Loading Your Saved Interview Report</h1>
-            <p className="text-sm text-zinc-600 max-w-md">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-12 flex flex-col items-center justify-center text-center gap-3">
+            <Loader2 className="w-7 h-7 text-[#FF6B2C] animate-spin" aria-hidden="true" />
+            <h1 className="text-[18px] font-bold text-[#111111]">Loading your saved interview report</h1>
+            <p className="text-[14px] text-[#555555] max-w-md leading-relaxed">
               Retrieving persisted scores, question-by-question evaluations, skill gaps, and your personalized study plan...
             </p>
           </div>
         ) : error ? (
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-8 sm:p-10 text-center space-y-4 max-w-2xl mx-auto">
-            <div className="w-12 h-12 rounded-2xl bg-orange-50 border border-orange-200 flex items-center justify-center mx-auto">
-              <FileWarning className="w-6 h-6 text-[#ea580c]" aria-hidden="true" />
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-8 sm:p-10 text-center space-y-4 max-w-2xl mx-auto">
+            <div className="w-11 h-11 rounded-lg bg-[#FFF4EE] border border-[#FFD4C0] flex items-center justify-center mx-auto">
+              <FileWarning className="w-5 h-5 text-[#FF6B2C]" aria-hidden="true" />
             </div>
-            <h1 className="text-xl font-bold text-zinc-900">Unable to Open Interview Report</h1>
-            <p className="text-sm text-zinc-600 leading-relaxed">{error}</p>
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <h1 className="text-[20px] font-bold text-[#111111]">Unable to open interview report</h1>
+            <p className="text-[14px] text-[#555555] leading-relaxed">{error}</p>
+            <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
               <button
                 type="button"
                 onClick={onStartNewInterview}
-                className="px-5 min-h-[42px] rounded-xl bg-[#f97316] hover:bg-[#ea580c] text-white text-sm font-bold cursor-pointer"
+                className="ps-btn ps-btn-primary"
               >
                 Start a Mock Interview
               </button>
-              <Link
-                to="/learning"
-                className="inline-flex items-center px-5 min-h-[42px] rounded-xl bg-[#faf8f4] border border-[#e7e3da] text-sm font-semibold text-zinc-800 hover:border-zinc-400"
-              >
+              <Link to="/learning" className="ps-btn ps-btn-secondary">
                 Explore Courses
               </Link>
             </div>
           </div>
         ) : !report ? (
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-8 sm:p-10 text-center space-y-4 max-w-2xl mx-auto">
-            <h1 className="text-xl font-bold text-zinc-900">No Completed Interview Report Found</h1>
-            <p className="text-sm text-zinc-600 leading-relaxed">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-8 sm:p-10 text-center space-y-4 max-w-2xl mx-auto">
+            <h1 className="text-[20px] font-bold text-[#111111]">No completed interview report found</h1>
+            <p className="text-[14px] text-[#555555] leading-relaxed">
               Complete an AI mock interview session to generate your personalized rubric report, question breakdown, and study plan.
             </p>
             {pastReports.length > 0 && (
               <div className="pt-2 space-y-2 text-left max-w-md mx-auto">
-                <p className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#6B6B6B]">
                   Your Previous Saved Reports
                 </p>
                 {pastReports.slice(0, 5).map((pr) => (
@@ -225,13 +222,13 @@ export default function InterviewReportShell({
                     key={pr.interview_id}
                     type="button"
                     onClick={() => onSelectPastReport?.(pr.interview_id)}
-                    className="w-full text-left rounded-xl bg-[#faf8f4] border border-[#e7e3da] hover:border-[#f97316] p-3 flex items-center justify-between gap-2 cursor-pointer"
+                    className="w-full text-left rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] hover:border-[#111111] p-3 flex items-center justify-between gap-2 cursor-pointer transition-colors"
                   >
                     <div>
-                      <p className="text-sm font-bold text-zinc-900">{pr.course_title}</p>
-                      <p className="text-xs text-zinc-500">{formatReportDate(pr.interview_date)}</p>
+                      <p className="text-[14px] font-semibold text-[#111111]">{pr.course_title}</p>
+                      <p className="text-[12px] text-[#6B6B6B]">{formatReportDate(pr.interview_date)}</p>
                     </div>
-                    <span className="text-sm font-extrabold text-[#ea580c]">{pr.overall_score}/100</span>
+                    <span className="text-[14px] font-bold text-[#C2410C] tabular-nums">{pr.overall_score}/100</span>
                   </button>
                 ))}
               </div>
@@ -240,22 +237,22 @@ export default function InterviewReportShell({
               <button
                 type="button"
                 onClick={onStartNewInterview}
-                className="px-5 min-h-[42px] rounded-xl bg-zinc-900 hover:bg-[#f97316] text-white text-sm font-bold cursor-pointer transition-colors"
+                className="ps-btn ps-btn-primary"
               >
                 Start Mock Interview
               </button>
             </div>
           </div>
         ) : (
-          <div className="space-y-7">
-            {/* Compact Report Title Banner (not a separate numbered section) */}
+          <div className="space-y-6">
+            {/* Compact Report Title Banner */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <div>
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-zinc-900 tracking-tight">
+                <h1 className="text-[24px] sm:text-[28px] font-bold text-[#111111] tracking-[-0.025em] leading-tight">
                   {report.module_name || report.course_title || "AI Mock Interview"} — Results
                 </h1>
-                <p className="text-xs sm:text-sm text-zinc-600 mt-0.5">
-                  Candidate: <strong className="text-zinc-900">{report.candidate_name || "Candidate"}</strong> ·
+                <p className="text-[13px] text-[#555555] mt-1">
+                  Candidate: <strong className="font-semibold text-[#111111]">{report.candidate_name || "Candidate"}</strong> ·
                   Evaluated with PrepSpaces Weighted Rubric (v{report.rubric_version || "2026.1"})
                 </p>
               </div>
@@ -265,7 +262,7 @@ export default function InterviewReportShell({
                     aria-label="Switch past interview report"
                     value={report.interview_id}
                     onChange={(e) => onSelectPastReport?.(e.target.value)}
-                    className="w-full min-h-[40px] rounded-xl bg-white border border-[#e7e3da] px-3 text-xs font-medium text-zinc-700"
+                    className="ps-input w-full bg-white text-[13px]"
                   >
                     {pastReports.map((pr) => (
                       <option key={pr.interview_id} value={pr.interview_id}>

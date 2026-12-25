@@ -320,18 +320,18 @@ export default function SystemDesignConsistency() {
         "Consistency in replicated data vs. transaction isolation vs. durability. The course version 7 to 8 replication lag example.",
       diagram: "consistency-hierarchy",
       content: (
-        <div className="space-y-4 text-stone-700 leading-relaxed text-sm">
+        <div className="space-y-4 text-[#555555] leading-relaxed text-sm">
           <p>
             In distributed databases, <strong>Consistency</strong> defines the formal rules governing what values a read operation may return and how concurrent operations appear to be ordered across multiple copies of data.
           </p>
-          <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-4 text-xs font-mono space-y-1">
-            <span className="text-stone-500 font-bold block">The Fundamental Distinctions:</span>
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 text-xs font-mono space-y-1">
+            <span className="text-[#6B6B6B] font-bold block">The Fundamental Distinctions:</span>
             <div>1. <strong>Replication Consistency:</strong> What can a client observe across multiple physical replicas?</div>
             <div>2. <strong>Transaction Isolation (ACID &apos;I&apos;):</strong> What can concurrent transactions observe while executing?</div>
             <div>3. <strong>Durability (ACID &apos;D&apos;):</strong> Are committed writes preserved across node power failures?</div>
           </div>
-          <h4 className="font-bold text-stone-900 text-base mt-3">The Course Version 7 &rarr; 8 Example</h4>
-          <p className="text-xs text-stone-600">
+          <h4 className="font-bold text-[#111111] text-base mt-3">The Course Version 7 &rarr; 8 Example</h4>
+          <p className="text-xs text-[#555555]">
             An instructor updates a course title to &quot;Advanced System Design&quot; (version 8). Replica A applies the update immediately. Replica B and C still hold version 7 due to network latency. The write was committed and successful. The system is online. Yet a subsequent reader may observe version 7. Consistency models define whether that stale read is legally permitted by the database contract.
           </p>
         </div>
@@ -345,38 +345,38 @@ export default function SystemDesignConsistency() {
         "Eventual, Causal, Sequential, Linearizability, Serializability, Session Guarantees, and Bounded Staleness.",
       diagram: "consistency-hierarchy",
       content: (
-        <div className="space-y-4 text-stone-700 leading-relaxed text-sm">
+        <div className="space-y-4 text-[#555555] leading-relaxed text-sm">
           <p>
             Consistency models are not a single binary toggle. They represent a spectrum of guarantees with distinct latency, availability, and ordering semantics:
           </p>
           <div className="space-y-2 text-xs">
-            <div className="p-3 rounded-lg border border-stone-200 bg-white">
-              <strong className="text-stone-900 block">1. Linearizability (Strong Consistency)</strong>
-              <p className="text-stone-600 mt-1">
+            <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+              <strong className="text-[#111111] block">1. Linearizability (Strong Consistency)</strong>
+              <p className="text-[#555555] mt-1">
                 Every read returns the most recent globally committed write in real physical time. Operations appear instantaneous on a single global object. Highest coordination cost.
               </p>
             </div>
-            <div className="p-3 rounded-lg border border-stone-200 bg-white">
-              <strong className="text-stone-900 block">2. Sequential Consistency</strong>
-              <p className="text-stone-600 mt-1">
+            <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+              <strong className="text-[#111111] block">2. Sequential Consistency</strong>
+              <p className="text-[#555555] mt-1">
                 Operations execute in some single total order that preserves the program order of each individual process, but may not respect real-world wall-clock precedence.
               </p>
             </div>
-            <div className="p-3 rounded-lg border border-stone-200 bg-white">
-              <strong className="text-stone-900 block">3. Causal Consistency</strong>
-              <p className="text-stone-600 mt-1">
+            <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+              <strong className="text-[#111111] block">3. Causal Consistency</strong>
+              <p className="text-[#555555] mt-1">
                 Causally related operations are observed in the same order by all nodes. Independent concurrent operations can be observed in different orders.
               </p>
             </div>
-            <div className="p-3 rounded-lg border border-stone-200 bg-white">
-              <strong className="text-stone-900 block">4. Session Consistency &amp; Bounded Staleness</strong>
-              <p className="text-stone-600 mt-1">
+            <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+              <strong className="text-[#111111] block">4. Session Consistency &amp; Bounded Staleness</strong>
+              <p className="text-[#555555] mt-1">
                 Session guarantees enforce Read-Your-Writes and Monotonic Reads for a single user. Bounded Staleness places a hard ceiling on lag (e.g. max 5 seconds or 100 versions).
               </p>
             </div>
-            <div className="p-3 rounded-lg border border-stone-200 bg-white">
-              <strong className="text-stone-900 block">5. Eventual Consistency</strong>
-              <p className="text-stone-600 mt-1">
+            <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+              <strong className="text-[#111111] block">5. Eventual Consistency</strong>
+              <p className="text-[#555555] mt-1">
                 Replicas converge after updates cease, but readers may observe stale data for an unbounded period. Maximum availability and lowest latency.
               </p>
             </div>
@@ -392,11 +392,11 @@ export default function SystemDesignConsistency() {
         "Analyzing real-world scenarios: course popularity counters, progress tracking, conflicting grades, and comment trees.",
       diagram: "consistency-hierarchy",
       content: (
-        <div className="space-y-4 text-stone-700 leading-relaxed text-sm">
+        <div className="space-y-4 text-[#555555] leading-relaxed text-sm">
           <p>
             Consistency should be chosen <strong>per business operation</strong>, not globally per database:
           </p>
-          <ul className="list-disc pl-5 space-y-1.5 text-xs text-stone-600">
+          <ul className="list-disc pl-5 space-y-1.5 text-xs text-[#555555]">
             <li><strong>Public Popularity Counters:</strong> Eventual consistency is ideal. An approximate count of 1,002 vs 1,001 views causes zero harm.</li>
             <li><strong>Student Progress Tracking:</strong> Requires Read-Your-Writes session consistency. A student who saves progress at 80% must never see 65% on page refresh.</li>
             <li><strong>Instructor Grading:</strong> Requires Strong Consistency / Optimistic Locking. Two instructors updating grades concurrently must not silently overwrite each other.</li>
@@ -415,20 +415,20 @@ export default function SystemDesignConsistency() {
         "Leader-based primary/standby architectures vs. Leaderless multi-writer replication and replication factor N.",
       diagram: "quorum-intersection",
       content: (
-        <div className="space-y-4 text-stone-700 leading-relaxed text-sm">
+        <div className="space-y-4 text-[#555555] leading-relaxed text-sm">
           <p>
             The physical replication topology determines how writes are coordinated across nodes:
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div className="p-3 rounded-lg border border-stone-200 bg-white">
-              <strong className="text-stone-900 block">Leader-Based Replication</strong>
-              <p className="text-stone-600 mt-1">
+            <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+              <strong className="text-[#111111] block">Leader-Based Replication</strong>
+              <p className="text-[#555555] mt-1">
                 All writes go to one authoritative Primary node (e.g. PostgreSQL, MySQL). Primary determines global transaction order. Read replicas lag asynchronously.
               </p>
             </div>
-            <div className="p-3 rounded-lg border border-stone-200 bg-white">
-              <strong className="text-stone-900 block">Leaderless (Multi-Writer) Replication</strong>
-              <p className="text-stone-600 mt-1">
+            <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+              <strong className="text-[#111111] block">Leaderless (Multi-Writer) Replication</strong>
+              <p className="text-[#555555] mt-1">
                 Clients write to any coordinator node, which broadcasts to $N$ replicas (e.g. Cassandra, Dynamo). Writes require $W$ acknowledgements; reads require $R$ responses.
               </p>
             </div>
@@ -444,15 +444,15 @@ export default function SystemDesignConsistency() {
         "Deriving the quorum intersection condition R + W > N, pigeonhole math, and majority quorum configurations.",
       diagram: "quorum-intersection",
       content: (
-        <div className="space-y-4 text-stone-700 leading-relaxed text-sm">
+        <div className="space-y-4 text-[#555555] leading-relaxed text-sm">
           <p>
             In quorum replication, let $N$ be the replication factor, $W$ be write acknowledgements, and $R$ be read responses:
           </p>
-          <div className="p-3 rounded-xl border border-stone-200 bg-[#faf8f4] text-xs font-mono">
+          <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] text-xs font-mono">
             <code>Minimum Intersection = max(0, R + W - N)</code><br />
             <code>Guaranteed Overlap Condition: R + W &gt; N</code>
           </div>
-          <p className="text-xs text-stone-600">
+          <p className="text-xs text-[#555555]">
             For $N=3, R=2, W=2$, we have $2 + 2 = 4 &gt; 3$. By the pigeonhole principle, every read quorum is guaranteed to include at least 1 replica that acknowledged the latest write!
           </p>
         </div>
@@ -466,7 +466,7 @@ export default function SystemDesignConsistency() {
         "Coordinator write path, acknowledgement semantics, write availability trade-offs, and concurrent write conflicts.",
       diagram: "read-repair",
       content: (
-        <div className="space-y-4 text-stone-700 leading-relaxed text-sm">
+        <div className="space-y-4 text-[#555555] leading-relaxed text-sm">
           <p>
             During a quorum write, the coordinator broadcasts the mutation to all $N$ replicas in parallel. As soon as $W$ replicas respond with successful disk commits, the coordinator returns success to the client.
           </p>
@@ -484,15 +484,15 @@ export default function SystemDesignConsistency() {
         "Read path, comparing version metadata, opportunistic read repair, and background anti-entropy synchronization.",
       diagram: "read-repair",
       content: (
-        <div className="space-y-4 text-stone-700 leading-relaxed text-sm">
+        <div className="space-y-4 text-[#555555] leading-relaxed text-sm">
           <p>
             When a client issues a quorum read ($R=2$), the coordinator queries 2 replicas. If Node B returns version 8 and Node C returns version 7, the coordinator returns version 8 to the user.
           </p>
           <div className="space-y-2 text-xs">
-            <div className="p-2.5 rounded border border-stone-200 bg-white">
+            <div className="p-2.5 rounded border border-[#E5E5E5] bg-white">
               <strong>Read Repair:</strong> The coordinator asynchronously sends version 8 to Node C in the background to bring it up to date.
             </div>
-            <div className="p-2.5 rounded border border-stone-200 bg-white">
+            <div className="p-2.5 rounded border border-[#E5E5E5] bg-white">
               <strong>Anti-Entropy Repair:</strong> Background workers build Merkle trees across all replicas to fix stale records that are never read.
             </div>
           </div>
@@ -507,15 +507,15 @@ export default function SystemDesignConsistency() {
         "ONE, TWO, QUORUM, ALL, LOCAL_QUORUM, and Paxos-based lightweight transactions (LWT).",
       diagram: "quorum-intersection",
       content: (
-        <div className="space-y-4 text-stone-700 leading-relaxed text-sm">
+        <div className="space-y-4 text-[#555555] leading-relaxed text-sm">
           <p>
             Apache Cassandra allows developers to configure consistency per query in CQL:
           </p>
-          <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-3 text-xs font-mono">
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3 text-xs font-mono">
             CONSISTENCY QUORUM;<br />
             INSERT INTO grades (student_id, course_id, score) VALUES (101, 55, 92);
           </div>
-          <p className="text-xs text-stone-600">
+          <p className="text-xs text-[#555555]">
             For conditional mutations like <code>IF score = 85</code>, Cassandra uses Paxos-based Lightweight Transactions (LWT) which execute 4 network round trips across replicas to guarantee linearizable serial execution.
           </p>
         </div>
@@ -529,11 +529,11 @@ export default function SystemDesignConsistency() {
         "Amazon DynamoDB, Azure Cosmos DB (5 levels), Redis WAIT limitations, and Google Cloud Spanner TrueTime.",
       diagram: "consistency-hierarchy",
       content: (
-        <div className="space-y-4 text-stone-700 leading-relaxed text-sm">
+        <div className="space-y-4 text-[#555555] leading-relaxed text-sm">
           <p>
             Major cloud database engines implement consistency differently:
           </p>
-          <ul className="list-disc pl-5 space-y-1.5 text-xs text-stone-600">
+          <ul className="list-disc pl-5 space-y-1.5 text-xs text-[#555555]">
             <li><strong>Amazon DynamoDB:</strong> Supports Eventually Consistent Reads (default) and Strongly Consistent Reads ($2\times$ read units).</li>
             <li><strong>Azure Cosmos DB:</strong> Offers 5 well-defined levels: Strong, Bounded Staleness, Session, Consistent Prefix, and Eventual.</li>
             <li><strong>Google Cloud Spanner:</strong> Uses TrueTime atomic clocks (ε ≤ 7ms) to guarantee externally consistent strict serializability across regions without read locks.</li>
@@ -549,7 +549,7 @@ export default function SystemDesignConsistency() {
         "Calculating availability when replicas fail, network partition split-brain isolation, and W=1 trade-offs.",
       diagram: "quorum-intersection",
       content: (
-        <div className="space-y-4 text-stone-700 leading-relaxed text-sm">
+        <div className="space-y-4 text-[#555555] leading-relaxed text-sm">
           <p>
             In a cluster with $N=3, R=2, W=2$, operations can proceed if at least 2 nodes are online:
           </p>
@@ -558,7 +558,7 @@ export default function SystemDesignConsistency() {
             <div className="p-2 rounded bg-emerald-50 border border-emerald-300">2 Online: OK (1 dead tolerated)</div>
             <div className="p-2 rounded bg-red-50 border border-red-300 text-red-700">1 Online: Read &amp; Write FAILS</div>
           </div>
-          <p className="text-xs text-stone-600 mt-2">
+          <p className="text-xs text-[#555555] mt-2">
             During a network split (Group A: 2 nodes, Group B: 1 node), Group A satisfies the quorum requirement ($W=2$) while Group B rejects writes, strictly preventing split-brain divergence.
           </p>
         </div>
@@ -572,20 +572,20 @@ export default function SystemDesignConsistency() {
         "Last-Write-Wins (LWW) clock skew hazards vs. Compare-and-Set (CAS) and Conflict-Free Replicated Data Types (CRDTs).",
       diagram: "concurrent-writes",
       content: (
-        <div className="space-y-4 text-stone-700 leading-relaxed text-sm">
+        <div className="space-y-4 text-[#555555] leading-relaxed text-sm">
           <p>
             When two clients write to the same key simultaneously without coordination:
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div className="p-3 rounded-lg border border-stone-200 bg-white">
-              <strong className="text-stone-900 block">Last-Write-Wins (LWW)</strong>
-              <p className="text-stone-600 mt-1">
+            <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+              <strong className="text-[#111111] block">Last-Write-Wins (LWW)</strong>
+              <p className="text-[#555555] mt-1">
                 Highest physical timestamp wins. Subject to clock drift; can silently delete valid updates without error notification.
               </p>
             </div>
-            <div className="p-3 rounded-lg border border-stone-200 bg-white">
-              <strong className="text-stone-900 block">Compare-and-Set (CAS)</strong>
-              <p className="text-stone-600 mt-1">
+            <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+              <strong className="text-[#111111] block">Compare-and-Set (CAS)</strong>
+              <p className="text-[#555555] mt-1">
                 Requires <code>WHERE version = expected</code>. Rejects concurrent writes with conflict exceptions, preserving human intent.
               </p>
             </div>
@@ -603,11 +603,11 @@ export default function SystemDesignConsistency() {
         "Production decision matrix across course catalog, lesson progress, exam grading, access control, and analytics.",
       diagram: "consistency-hierarchy",
       content: (
-        <div className="space-y-4 text-stone-700 leading-relaxed text-sm">
+        <div className="space-y-4 text-[#555555] leading-relaxed text-sm">
           <p>
             Production architectures never apply a single consistency model across the entire platform. The optimal engineering strategy is to choose the <strong>weakest consistency guarantee that safely preserves business invariants</strong>.
           </p>
-          <p className="text-xs text-stone-600">
+          <p className="text-xs text-[#555555]">
             Explore the filterable PrepSpaces Consistency Decision Matrix in Tab 2 to inspect the exact requirements and rationales for every core platform workflow.
           </p>
         </div>
@@ -621,7 +621,7 @@ export default function SystemDesignConsistency() {
         "The 10 critical anti-patterns: assuming R+W>N guarantees linearizability, treating replicas as backups, and ignoring clock drift.",
       diagram: "concurrent-writes",
       content: (
-        <div className="space-y-4 text-stone-700 leading-relaxed text-sm">
+        <div className="space-y-4 text-[#555555] leading-relaxed text-sm">
           <p>
             Avoid these common architectural mistakes in distributed database engineering:
           </p>
@@ -654,7 +654,7 @@ export default function SystemDesignConsistency() {
     return <ModuleErrorState track="system-design" currentModuleId="consistency" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] px-4 py-8 sm:px-8 md:px-12 antialiased selection:bg-[#f97316] selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] px-4 py-8 sm:px-8 md:px-12 antialiased selection:bg-[#FF6B2C] selection:text-white">
       {/* Background ambient lighting */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute top-10 left-1/4 w-96 h-96 bg-orange-500/[0.04] rounded-full blur-[140px]" />
@@ -669,52 +669,52 @@ return (
         />
 
         {/* Hero Section */}
-        <div className="mb-8 rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs backdrop-blur-md">
+        <div className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs ">
           <div className="flex flex-wrap items-center gap-2 mb-3">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-0.5 text-[11px] font-mono font-bold uppercase tracking-wider text-orange-700">
-              <Scale size={12} className="text-[#f97316]" />
+              <Scale size={12} className="text-[#FF6B2C]" />
               System Design Masterclass · Module 10
             </span>
-            <span className="rounded-full border border-stone-200 bg-stone-50 px-2.5 py-0.5 text-[11px] font-mono text-stone-600">
+            <span className="rounded-full border border-[#E5E5E5] bg-[#FAFAFA] px-2.5 py-0.5 text-[11px] font-mono text-[#555555]">
               Distributed Databases · Correctness, Coordination &amp; Data Visibility
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-stone-900 leading-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#111111] leading-tight">
             Consistency Models, Replication, Quorum Reads, and Writes
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-stone-600 max-w-3xl leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-[#555555] max-w-3xl leading-relaxed">
             Master distributed correctness: linearizability, sequential consistency, causal ordering, session guarantees,
             quorum intersection mathematics (\(R + W &gt; N\)), read repair, anti-entropy Merkle trees, and compare-and-set concurrency.
           </p>
 
           {/* Metadata Grid */}
-          <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 border-t border-[#e7e3da] pt-5">
-            <div className="rounded-xl bg-[#faf8f4] p-3 border border-[#e7e3da]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">Duration</span>
-              <span className="text-xs sm:text-sm font-bold text-stone-900">3 weeks</span>
-              <span className="text-[10px] text-stone-500 block">40–50 study hours</span>
+          <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 border-t border-[#E5E5E5] pt-5">
+            <div className="rounded-xl bg-[#faf8f4] p-3 border border-[#E5E5E5]">
+              <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">Duration</span>
+              <span className="text-xs sm:text-sm font-bold text-[#111111]">3 weeks</span>
+              <span className="text-[10px] text-[#6B6B6B] block">40–50 study hours</span>
             </div>
-            <div className="rounded-xl bg-[#faf8f4] p-3 border border-[#e7e3da]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">Prerequisites</span>
-              <span className="text-xs sm:text-sm font-bold text-stone-900">Modules 7 &amp; 9</span>
-              <span className="text-[10px] text-stone-500 block">Replication &amp; Failures</span>
+            <div className="rounded-xl bg-[#faf8f4] p-3 border border-[#E5E5E5]">
+              <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">Prerequisites</span>
+              <span className="text-xs sm:text-sm font-bold text-[#111111]">Modules 7 &amp; 9</span>
+              <span className="text-[10px] text-[#6B6B6B] block">Replication &amp; Failures</span>
             </div>
-            <div className="rounded-xl bg-[#faf8f4] p-3 border border-[#e7e3da]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">Core Engines</span>
-              <span className="text-xs sm:text-sm font-bold text-stone-900">Cassandra, DynamoDB</span>
-              <span className="text-[10px] text-stone-500 block">Cosmos DB &amp; Spanner</span>
+            <div className="rounded-xl bg-[#faf8f4] p-3 border border-[#E5E5E5]">
+              <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">Core Engines</span>
+              <span className="text-xs sm:text-sm font-bold text-[#111111]">Cassandra, DynamoDB</span>
+              <span className="text-[10px] text-[#6B6B6B] block">Cosmos DB &amp; Spanner</span>
             </div>
-            <div className="rounded-xl bg-[#faf8f4] p-3 border border-[#e7e3da]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">Final Project</span>
-              <span className="text-xs sm:text-sm font-bold text-stone-900">Replicated Store</span>
+            <div className="rounded-xl bg-[#faf8f4] p-3 border border-[#E5E5E5]">
+              <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">Final Project</span>
+              <span className="text-xs sm:text-sm font-bold text-[#111111]">Replicated Store</span>
               <span className="text-[10px] text-orange-600 font-bold block">Simulate Reads, Writes &amp; Failures</span>
             </div>
           </div>
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex border-b border-[#e7e3da] mb-8 overflow-x-auto no-scrollbar gap-2">
+        <div className="flex border-b border-[#E5E5E5] mb-8 overflow-x-auto no-scrollbar gap-2">
           {[
             { id: "curriculum", label: "Curriculum & Lessons", count: "13 Lessons", icon: BookOpen },
             { id: "calculators", label: "Quorum & Decision Tools", count: "3 Simulators", icon: Sliders },
@@ -732,13 +732,13 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold border-b-2 transition whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? "border-[#f97316] text-[#ea580c] bg-orange-50/50 rounded-t-xl"
-                    : "border-transparent text-stone-500 hover:text-stone-900 hover:border-stone-300"
+                    ? "border-[#FF6B2C] text-[#C2410C] bg-orange-50/50 rounded-t-xl"
+                    : "border-transparent text-[#6B6B6B] hover:text-[#111111] hover:border-[#D4D4D8]"
                 }`}
               >
                 <Icon size={16} />
                 <span>{tab.label}</span>
-                <span className="rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-mono text-stone-600">
+                <span className="rounded-full bg-[#F4F4F5] px-2 py-0.5 text-[10px] font-mono text-[#555555]">
                   {tab.count}
                 </span>
               </button>
@@ -754,7 +754,7 @@ return (
             {/* Left Column: Lesson Selector */}
             <div className="lg:col-span-4 space-y-4">
               {/* Week Selector */}
-              <div className="flex rounded-xl border border-stone-200 bg-white p-1 shadow-xs">
+              <div className="flex rounded-xl border border-[#E5E5E5] bg-white p-1 shadow-xs">
                 {[
                   { num: 1, label: "Week 1: Models & Semantics" },
                   { num: 2, label: "Week 2: Quorums & Repair" },
@@ -770,8 +770,8 @@ return (
                     }}
                     className={`flex-1 py-1.5 px-2 text-center text-[11px] font-bold rounded-lg transition cursor-pointer ${
                       activeWeek === wk.num
-                        ? "bg-[#f97316] text-white shadow-xs"
-                        : "text-stone-600 hover:text-stone-900"
+                        ? "bg-[#FF6B2C] text-white shadow-xs"
+                        : "text-[#555555] hover:text-[#111111]"
                     }`}
                   >
                     W{wk.num}
@@ -781,7 +781,7 @@ return (
 
               {/* Lesson List */}
               <div className="space-y-2">
-                <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block px-1">
+                <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block px-1">
                   Week {activeWeek} Lessons
                 </span>
                 {lessons
@@ -796,7 +796,7 @@ return (
                         className={`w-full text-left p-3 rounded-2xl border transition cursor-pointer flex items-start justify-between gap-3 ${
                           isSelected
                             ? "border-orange-300 bg-white shadow-xs ring-1 ring-orange-400"
-                            : "border-stone-200/80 bg-white/70 hover:bg-white hover:border-stone-300"
+                            : "border-[#E5E5E5]/80 bg-white/70 hover:bg-white hover:border-[#D4D4D8]"
                         }`}
                       >
                         <div>
@@ -805,15 +805,15 @@ return (
                               Lesson {l.id}
                             </span>
                           </div>
-                          <h4 className="text-xs font-bold text-stone-900 mt-0.5">{l.title}</h4>
-                          <p className="text-[11px] text-stone-500 mt-1 line-clamp-2">
+                          <h4 className="text-xs font-bold text-[#111111] mt-0.5">{l.title}</h4>
+                          <p className="text-[11px] text-[#6B6B6B] mt-1 line-clamp-2">
                             {l.summary}
                           </p>
                         </div>
                         <ArrowRight
                           size={14}
                           className={`mt-1 shrink-0 ${
-                            isSelected ? "text-orange-600" : "text-stone-300"
+                            isSelected ? "text-orange-600" : "text-neutral-300"
                           }`}
                         />
                       </button>
@@ -824,13 +824,13 @@ return (
 
             {/* Right Column: Detailed Lesson Viewer */}
             <div className="lg:col-span-8 space-y-6">
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e7e3da] pb-4 mb-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-4 mb-6">
                   <div>
                     <span className="text-[11px] font-mono font-bold uppercase text-orange-600">
                       Module 10 · Week {currentLessonData.week} · Lesson {currentLessonData.id}
                     </span>
-                    <h3 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-0.5">
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-0.5">
                       {currentLessonData.title}
                     </h3>
                   </div>
@@ -840,7 +840,7 @@ return (
                 {currentLessonData.content}
 
                 {/* Interactive Architectural Diagram for this Lesson */}
-                <div className="mt-8 pt-6 border-t border-[#e7e3da]">
+                <div className="mt-8 pt-6 border-t border-[#E5E5E5]">
                   <VisualDiagramComponentModule10 diagramType={currentLessonData.diagram} />
                 </div>
               </div>
@@ -854,21 +854,21 @@ return (
         {activeTab === "calculators" && (
           <div className="space-y-8">
             {/* Tool 1: Quorum Overlap & Failure Calculator */}
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 shadow-xs">
-              <div className="border-b border-[#e7e3da] pb-3 mb-4">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+              <div className="border-b border-[#E5E5E5] pb-3 mb-4">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
                   Interactive Consistency Tool 1
                 </span>
-                <h3 className="text-lg font-bold text-stone-900">
+                <h3 className="text-lg font-bold text-[#111111]">
                   Quorum Intersection &amp; Fault Tolerance Calculator
                 </h3>
-                <p className="text-xs text-stone-500 mt-0.5">
+                <p className="text-xs text-[#6B6B6B] mt-0.5">
                   Calculate guaranteed intersection \(\max(0, R + W - N)\) and determine whether the cluster guarantees strong consistency under node failures.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-                <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-3 text-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3 text-xs">
                   <div className="flex justify-between font-bold mb-1">
                     <span>Replication Factor (N)</span>
                     <span className="text-orange-600 font-mono">{calcN} Nodes</span>
@@ -887,10 +887,10 @@ return (
                     }}
                     className="w-full accent-orange-600 cursor-pointer"
                   />
-                  <span className="text-[10px] text-stone-400">Total data replicas</span>
+                  <span className="text-[10px] text-neutral-400">Total data replicas</span>
                 </div>
 
-                <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-3 text-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3 text-xs">
                   <div className="flex justify-between font-bold mb-1">
                     <span>Write Quorum (W)</span>
                     <span className="text-orange-600 font-mono">{calcW} ACKs</span>
@@ -903,10 +903,10 @@ return (
                     onChange={(e) => setCalcW(Number(e.target.value))}
                     className="w-full accent-orange-600 cursor-pointer"
                   />
-                  <span className="text-[10px] text-stone-400">Replicas acknowledging write</span>
+                  <span className="text-[10px] text-neutral-400">Replicas acknowledging write</span>
                 </div>
 
-                <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-3 text-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3 text-xs">
                   <div className="flex justify-between font-bold mb-1">
                     <span>Read Quorum (R)</span>
                     <span className="text-orange-600 font-mono">{calcR} Responses</span>
@@ -919,7 +919,7 @@ return (
                     onChange={(e) => setCalcR(Number(e.target.value))}
                     className="w-full accent-orange-600 cursor-pointer"
                   />
-                  <span className="text-[10px] text-stone-400">Replicas queried on read</span>
+                  <span className="text-[10px] text-neutral-400">Replicas queried on read</span>
                 </div>
               </div>
 
@@ -929,7 +929,7 @@ return (
                     quorumSummary.hasOverlap ? "border-emerald-300 bg-emerald-50/50" : "border-red-300 bg-red-50/50"
                   }`}
                 >
-                  <span className="text-[10px] font-mono font-bold uppercase block text-stone-600">
+                  <span className="text-[10px] font-mono font-bold uppercase block text-[#555555]">
                     Overlap Status
                   </span>
                   <span
@@ -941,31 +941,31 @@ return (
                       ? `${quorumSummary.minIntersection} Node Guaranteed Intersection`
                       : "Zero Overlap (Stale Read Risk!)"}
                   </span>
-                  <span className="text-[10px] text-stone-500 mt-1 block font-mono">
+                  <span className="text-[10px] text-[#6B6B6B] mt-1 block font-mono">
                     R ({calcR}) + W ({calcW}) = {calcR + calcW} {quorumSummary.hasOverlap ? ">" : "<="} N ({calcN})
                   </span>
                 </div>
 
-                <div className="p-4 rounded-xl border border-stone-200 bg-white">
-                  <span className="text-[10px] font-mono font-bold uppercase block text-stone-500">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
+                  <span className="text-[10px] font-mono font-bold uppercase block text-[#6B6B6B]">
                     Write Fault Tolerance
                   </span>
-                  <span className="text-lg font-bold text-stone-900 mt-1 block">
+                  <span className="text-lg font-bold text-[#111111] mt-1 block">
                     Can survive {quorumSummary.writeFailureTolerance} dead node(s)
                   </span>
-                  <span className="text-[10px] text-stone-400">
+                  <span className="text-[10px] text-neutral-400">
                     Requires {calcW} healthy node(s) to accept writes
                   </span>
                 </div>
 
-                <div className="p-4 rounded-xl border border-stone-200 bg-white">
-                  <span className="text-[10px] font-mono font-bold uppercase block text-stone-500">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
+                  <span className="text-[10px] font-mono font-bold uppercase block text-[#6B6B6B]">
                     Read Fault Tolerance
                   </span>
-                  <span className="text-lg font-bold text-stone-900 mt-1 block">
+                  <span className="text-lg font-bold text-[#111111] mt-1 block">
                     Can survive {quorumSummary.readFailureTolerance} dead node(s)
                   </span>
-                  <span className="text-[10px] text-stone-400">
+                  <span className="text-[10px] text-neutral-400">
                     Requires {calcR} healthy node(s) to respond to reads
                   </span>
                 </div>
@@ -973,17 +973,17 @@ return (
             </div>
 
             {/* Tool 2: PrepSpaces Consistency Decision Matrix */}
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e7e3da] pb-3 mb-4">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
                 <div>
                   <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
                     Interactive Consistency Tool 2
                   </span>
-                  <h3 className="text-lg font-bold text-stone-900">
+                  <h3 className="text-lg font-bold text-[#111111]">
                     PrepSpaces Consistency Decision Matrix
                   </h3>
                 </div>
-                <div className="flex gap-1 bg-stone-100 p-0.5 rounded-lg text-xs font-semibold">
+                <div className="flex gap-1 bg-[#F4F4F5] p-0.5 rounded-lg text-xs font-semibold">
                   {["all", "catalog", "learning", "assessment", "security", "reporting"].map((cat) => (
                     <button
                       key={cat}
@@ -992,7 +992,7 @@ return (
                       className={`px-2.5 py-1 rounded-md transition cursor-pointer capitalize ${
                         selectedWorkflow === cat
                           ? "bg-white text-orange-600 shadow-xs font-bold"
-                          : "text-stone-600 hover:text-stone-900"
+                          : "text-[#555555] hover:text-[#111111]"
                       }`}
                     >
                       {cat}
@@ -1002,20 +1002,20 @@ return (
               </div>
 
               <div className="overflow-x-auto">
-                <table className="w-full text-xs text-left border border-stone-200 rounded-xl">
-                  <thead className="bg-[#faf8f4] text-stone-700 font-bold border-b border-stone-200">
+                <table className="w-full text-xs text-left border border-[#E5E5E5] rounded-xl">
+                  <thead className="bg-[#faf8f4] text-[#555555] font-bold border-b border-[#E5E5E5]">
                     <tr>
                       <th className="p-3">Platform Capability</th>
                       <th className="p-3">Recommended Consistency</th>
                       <th className="p-3">Engineering Rationale</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-200">
+                  <tbody className="divide-y divide-[#E5E5E5]">
                     {filteredWorkflows.map((item) => (
                       <tr key={item.id} className="hover:bg-orange-50/20">
-                        <td className="p-3 font-bold text-stone-900">{item.name}</td>
+                        <td className="p-3 font-bold text-[#111111]">{item.name}</td>
                         <td className="p-3 font-mono font-bold text-orange-600">{item.recommended}</td>
-                        <td className="p-3 text-stone-600 leading-relaxed">{item.rationale}</td>
+                        <td className="p-3 text-[#555555] leading-relaxed">{item.rationale}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -1024,16 +1024,16 @@ return (
             </div>
 
             {/* Tool 3: 3-Replica Read Repair Simulator */}
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e7e3da] pb-3 mb-4">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
                 <div>
                   <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
                     Interactive Consistency Tool 3
                   </span>
-                  <h3 className="text-lg font-bold text-stone-900">
+                  <h3 className="text-lg font-bold text-[#111111]">
                     Three-Replica Read Repair Simulator (Phase 2 &amp; 3 Lab)
                   </h3>
-                  <p className="text-xs text-stone-500 mt-0.5">
+                  <p className="text-xs text-[#6B6B6B] mt-0.5">
                     Toggle replica power states, execute quorum reads, and observe automatic version reconciliation and read repair.
                   </p>
                 </div>
@@ -1061,7 +1061,7 @@ return (
                     }`}
                   >
                     <div className="flex justify-between items-center mb-2">
-                      <span className="font-bold text-xs text-stone-900">Replica {nodeKey}</span>
+                      <span className="font-bold text-xs text-[#111111]">Replica {nodeKey}</span>
                       <button
                         type="button"
                         onClick={() => toggleNodePower(nodeKey)}
@@ -1073,16 +1073,16 @@ return (
                       </button>
                     </div>
                     <div className="space-y-1 font-mono text-[11px]">
-                      <div>Version: <strong className="text-stone-900">v{nodeData.version}</strong></div>
-                      <div className="truncate text-stone-600">Title: &quot;{nodeData.title}&quot;</div>
+                      <div>Version: <strong className="text-[#111111]">v{nodeData.version}</strong></div>
+                      <div className="truncate text-[#555555]">Title: &quot;{nodeData.title}&quot;</div>
                     </div>
                   </div>
                 ))}
               </div>
 
               {/* Simulation Log */}
-              <div className="p-3 rounded-xl border border-stone-200 bg-[#faf8f4] text-xs font-mono text-stone-800">
-                <span className="text-stone-400 font-bold block mb-1">Coordinator Telemetry Log:</span>
+              <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] text-xs font-mono text-[#111111]">
+                <span className="text-neutral-400 font-bold block mb-1">Coordinator Telemetry Log:</span>
                 {simLog}
               </div>
             </div>
@@ -1094,14 +1094,14 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "qa" && (
           <div className="space-y-4">
-            <div className="rounded-2xl border border-stone-200 bg-white p-5 mb-4 shadow-xs">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 mb-4 shadow-xs">
               <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
                 Engineering Interview Scenarios
               </span>
-              <h3 className="text-lg font-bold text-stone-900">
+              <h3 className="text-lg font-bold text-[#111111]">
                 Senior Systems Engineering Q&amp;A: Consistency &amp; Quorums
               </h3>
-              <p className="text-xs text-stone-500 mt-1">
+              <p className="text-xs text-[#6B6B6B] mt-1">
                 Deep architectural trade-offs between linearizability, quorum intersection, Cassandra LWW hazards, and Spanner TrueTime discussed in staff-level interviews.
               </p>
             </div>
@@ -1111,32 +1111,32 @@ return (
               return (
                 <div
                   key={qa.id}
-                  className="rounded-2xl border border-stone-200 bg-white shadow-xs overflow-hidden transition"
+                  className="rounded-2xl border border-[#E5E5E5] bg-white shadow-xs overflow-hidden transition"
                 >
                   <button
                     type="button"
                     onClick={() => toggleQA(qa.id)}
-                    className="w-full text-left p-4 sm:p-5 flex items-start justify-between gap-4 hover:bg-stone-50/50 transition cursor-pointer"
+                    className="w-full text-left p-4 sm:p-5 flex items-start justify-between gap-4 hover:bg-[#FAFAFA]/50 transition cursor-pointer"
                   >
                     <div>
                       <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider">
                         Scenario {qa.id.replace("qa-", "")}
                       </span>
-                      <h4 className="text-sm sm:text-base font-bold text-stone-900 mt-0.5">
+                      <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-0.5">
                         {qa.title}
                       </h4>
-                      <p className="text-xs text-stone-500 mt-1">{qa.context}</p>
+                      <p className="text-xs text-[#6B6B6B] mt-1">{qa.context}</p>
                     </div>
                     {isExpanded ? (
-                      <ChevronUp size={18} className="text-stone-400 shrink-0 mt-1" />
+                      <ChevronUp size={18} className="text-neutral-400 shrink-0 mt-1" />
                     ) : (
-                      <ChevronDown size={18} className="text-stone-400 shrink-0 mt-1" />
+                      <ChevronDown size={18} className="text-neutral-400 shrink-0 mt-1" />
                     )}
                   </button>
 
                   <AccordionPanel isOpen={Boolean(isExpanded)}>
-                    <div className="px-4 pb-5 sm:px-5 border-t border-stone-100 bg-[#faf8f4] text-xs sm:text-sm text-stone-700 leading-relaxed pt-3">
-                      <div className="font-semibold text-stone-900 mb-1 flex items-center gap-1.5">
+                    <div className="px-4 pb-5 sm:px-5 border-t border-[#E5E5E5] bg-[#faf8f4] text-xs sm:text-sm text-[#555555] leading-relaxed pt-3">
+                      <div className="font-semibold text-[#111111] mb-1 flex items-center gap-1.5">
                         <CheckCircle2 size={14} className="text-emerald-600" />
                         <span>Production Solution &amp; Architectural Rationale</span>
                       </div>
@@ -1154,21 +1154,21 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "project" && (
           <div className="space-y-6">
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e7e3da] pb-4 mb-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div>
                   <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
                     Capstone Project Specification
                   </span>
-                  <h3 className="text-xl font-extrabold text-stone-900">
+                  <h3 className="text-xl font-extrabold text-[#111111]">
                     Build a Replicated Key-Value Consistency Simulator
                   </h3>
-                  <p className="text-xs text-stone-500 mt-1">
+                  <p className="text-xs text-[#6B6B6B] mt-1">
                     Simulate quorum reads, writes, version conflicts, node failures, and read repair across 5 rigorous phases.
                   </p>
                 </div>
                 <div className="text-right">
-                  <span className="text-[11px] font-mono text-stone-500 block">Deliverables Completed</span>
+                  <span className="text-[11px] font-mono text-[#6B6B6B] block">Deliverables Completed</span>
                   <span className="text-xl font-black text-orange-600">
                     {completedCount} / 8
                   </span>
@@ -1177,50 +1177,50 @@ return (
 
               {/* 5 Implementation Phases */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
                   <span className="text-xs font-mono font-bold text-orange-600 block">Phase 1</span>
-                  <h4 className="font-bold text-stone-900 text-sm mt-0.5">Implement Quorum Calculation</h4>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <h4 className="font-bold text-[#111111] text-sm mt-0.5">Implement Quorum Calculation</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Write automated tests for minimum intersection formula \(\max(0, R + W - N)\). Verify configurations: \(N=3, R=2, W=2\) (overlap 1) and \(N=3, R=1, W=2\) (overlap 0).
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
                   <span className="text-xs font-mono font-bold text-orange-600 block">Phase 2</span>
-                  <h4 className="font-bold text-stone-900 text-sm mt-0.5">Simulate Reads &amp; Writes</h4>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <h4 className="font-bold text-[#111111] text-sm mt-0.5">Simulate Reads &amp; Writes</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Start with v1 on all 3 replicas. Write v2 to A and B (\(W=2\)). Leave C at v1. Execute read with \(R=2\) against B and C. Verify correct version resolution.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
                   <span className="text-xs font-mono font-bold text-orange-600 block">Phase 3</span>
-                  <h4 className="font-bold text-stone-900 text-sm mt-0.5">Simulate Node Failures</h4>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <h4 className="font-bold text-[#111111] text-sm mt-0.5">Simulate Node Failures</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Mark 1 replica unavailable and verify quorum succeeds. Mark 2 replicas unavailable and verify that reads and writes throw quorum failure exceptions rather than returning stale data.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
                   <span className="text-xs font-mono font-bold text-orange-600 block">Phase 4</span>
-                  <h4 className="font-bold text-stone-900 text-sm mt-0.5">Compare LWW vs. CAS</h4>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <h4 className="font-bold text-[#111111] text-sm mt-0.5">Compare LWW vs. CAS</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Simulate two concurrent writers. Compare Last-Write-Wins (which silently overwrites updates) with Compare-and-Set optimistic locking (which detects conflicts and aborts).
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4] md:col-span-2">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] md:col-span-2">
                   <span className="text-xs font-mono font-bold text-orange-600 block">Phase 5</span>
-                  <h4 className="font-bold text-stone-900 text-sm mt-0.5">Validate Against Cassandra / DynamoDB</h4>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <h4 className="font-bold text-[#111111] text-sm mt-0.5">Validate Against Cassandra / DynamoDB</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Author an Architecture Decision Record (ADR) comparing your simulator&apos;s mathematical abstraction against production documentation: Cassandra Paxos LWT and DynamoDB Strong Consistency.
                   </p>
                 </div>
               </div>
 
               {/* 8 Deliverables Checklist */}
-              <div className="border-t border-[#e7e3da] pt-6">
-                <h4 className="font-bold text-stone-900 text-sm mb-3">
+              <div className="border-t border-[#E5E5E5] pt-6">
+                <h4 className="font-bold text-[#111111] text-sm mb-3">
                   Consistency Engineering Portfolio Checklist (8 Deliverables)
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -1236,7 +1236,7 @@ return (
                   ].map((item) => (
                     <label
                       key={item.key}
-                      className="flex items-center gap-2.5 p-3 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 cursor-pointer transition select-none"
+                      className="flex items-center gap-2.5 p-3 rounded-xl border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] cursor-pointer transition select-none"
                     >
                       <input
                         type="checkbox"
@@ -1244,7 +1244,7 @@ return (
                         onChange={() => toggleChecklist(item.key)}
                         className="accent-orange-600 h-4 w-4 rounded"
                       />
-                      <span className={projectChecklist[item.key] ? "line-through text-stone-400" : "text-stone-800"}>
+                      <span className={projectChecklist[item.key] ? "line-through text-neutral-400" : "text-[#111111]"}>
                         {item.label}
                       </span>
                     </label>
@@ -1260,22 +1260,22 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "assessment" && (
           <div className="space-y-6">
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e7e3da] pb-4 mb-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div>
                   <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
                     Knowledge Verification
                   </span>
-                  <h3 className="text-xl font-extrabold text-stone-900">
+                  <h3 className="text-xl font-extrabold text-[#111111]">
                     Module 10 Assessment: Consistency Models &amp; Quorums
                   </h3>
-                  <p className="text-xs text-stone-500 mt-1">
+                  <p className="text-xs text-[#6B6B6B] mt-1">
                     9 questions verifying linearizability, quorum intersection math, session tokens, read repair, and conflict resolution.
                   </p>
                 </div>
                 {quizSubmitted && (
                   <div className="text-right">
-                    <span className="text-xs text-stone-500 block">Assessment Score</span>
+                    <span className="text-xs text-[#6B6B6B] block">Assessment Score</span>
                     <span className="text-2xl font-black text-orange-600">
                       {calculateScore()} / {quizQuestions.length}
                     </span>
@@ -1291,16 +1291,16 @@ return (
                   return (
                     <div
                       key={q.id}
-                      className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5 text-xs sm:text-sm"
+                      className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5 text-xs sm:text-sm"
                     >
                       <span className="text-[10px] font-mono font-bold text-orange-600 block mb-1">
                         Question {idx + 1} of {quizQuestions.length}
                       </span>
-                      <h4 className="font-bold text-stone-900 mb-3">{q.question}</h4>
+                      <h4 className="font-bold text-[#111111] mb-3">{q.question}</h4>
 
                       <div className="space-y-2">
                         {q.options.map((opt, oIdx) => {
-                          let optStyle = "border-stone-200 bg-white hover:border-orange-300";
+                          let optStyle = "border-[#E5E5E5] bg-white hover:border-orange-300";
                           if (userAnswer === oIdx) {
                             optStyle = "border-orange-500 bg-orange-50/50 font-semibold";
                           }
@@ -1329,8 +1329,8 @@ return (
                       </div>
 
                       {quizSubmitted && (
-                        <div className="mt-3 p-3 rounded-xl bg-white border border-stone-200 text-xs text-stone-600 leading-relaxed">
-                          <strong className="text-stone-900 block mb-0.5">Explanation:</strong>
+                        <div className="mt-3 p-3 rounded-xl bg-white border border-[#E5E5E5] text-xs text-[#555555] leading-relaxed">
+                          <strong className="text-[#111111] block mb-0.5">Explanation:</strong>
                           {q.explanation}
                         </div>
                       )}
@@ -1340,13 +1340,13 @@ return (
               </div>
 
               {/* Quiz Submit & Reset buttons */}
-              <div className="mt-8 pt-4 border-t border-[#e7e3da] flex items-center justify-between">
+              <div className="mt-8 pt-4 border-t border-[#E5E5E5] flex items-center justify-between">
                 {!quizSubmitted ? (
                   <button
                     type="button"
                     onClick={() => setQuizSubmitted(true)}
                     disabled={Object.keys(selectedAnswers).length < quizQuestions.length}
-                    className="px-5 py-2.5 bg-[#f97316] text-white rounded-xl text-xs font-bold hover:bg-[#ea580c] transition cursor-pointer disabled:opacity-50"
+                    className="px-5 py-2.5 bg-[#FF6B2C] text-white rounded-xl text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer disabled:opacity-50"
                   >
                     Submit Assessment
                   </button>
@@ -1354,13 +1354,13 @@ return (
                   <button
                     type="button"
                     onClick={resetQuiz}
-                    className="flex items-center gap-2 px-4 py-2 border border-stone-300 bg-white rounded-xl text-xs font-bold text-stone-700 hover:bg-stone-50 transition cursor-pointer"
+                    className="flex items-center gap-2 px-4 py-2 border border-[#D4D4D8] bg-white rounded-xl text-xs font-bold text-[#555555] hover:bg-[#FAFAFA] transition cursor-pointer"
                   >
                     <RotateCcw size={14} />
                     <span>Reset Quiz</span>
                   </button>
                 )}
-                <span className="text-xs text-stone-400">
+                <span className="text-xs text-neutral-400">
                   {Object.keys(selectedAnswers).length} of {quizQuestions.length} answered
                 </span>
               </div>
@@ -1373,15 +1373,15 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "reading" && (
           <div className="space-y-6">
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-              <div className="border-b border-[#e7e3da] pb-4 mb-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="border-b border-[#E5E5E5] pb-4 mb-6">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
                   Primary References &amp; Academic Papers
                 </span>
-                <h3 className="text-xl font-extrabold text-stone-900">
+                <h3 className="text-xl font-extrabold text-[#111111]">
                   Module 10: Research and Reading List
                 </h3>
-                <p className="text-xs text-stone-500 mt-1">
+                <p className="text-xs text-[#6B6B6B] mt-1">
                   Foundational research papers and official cloud database documentation exploring consistency guarantees, quorum arithmetic, and repair mechanisms.
                 </p>
               </div>
@@ -1466,18 +1466,18 @@ return (
                     href={item.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="p-4 rounded-2xl border border-stone-200 bg-white hover:border-orange-300 hover:shadow-xs transition block group cursor-pointer flex flex-col justify-between"
+                    className="p-4 rounded-2xl border border-[#E5E5E5] bg-white hover:border-orange-300 hover:shadow-xs transition block group cursor-pointer flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold text-orange-600 mb-1">
                         <span>Resource {item.id}</span>
                       </div>
-                      <h4 className="font-bold text-stone-900 text-xs sm:text-sm group-hover:text-orange-600 transition">
+                      <h4 className="font-bold text-[#111111] text-xs sm:text-sm group-hover:text-orange-600 transition">
                         {item.title}
                       </h4>
-                      <p className="text-xs text-stone-600 mt-2 leading-relaxed">{item.focus}</p>
+                      <p className="text-xs text-[#555555] mt-2 leading-relaxed">{item.focus}</p>
                     </div>
-                    <div className="mt-4 pt-3 border-t border-stone-200/60 flex items-center justify-between text-xs font-bold text-orange-600">
+                    <div className="mt-4 pt-3 border-t border-[#E5E5E5]/60 flex items-center justify-between text-xs font-bold text-orange-600">
                       <span>{item.linkText}</span>
                       <ExternalLink size={13} />
                     </div>
@@ -1491,10 +1491,10 @@ return (
                   <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 block">
                     What You Mastered in Module 10
                   </span>
-                  <span className="text-sm font-bold text-stone-900 block mt-0.5">
+                  <span className="text-sm font-bold text-[#111111] block mt-0.5">
                     Distributed Consistency Models, Replication Quorums &amp; Data Correctness
                   </span>
-                  <span className="text-xs text-stone-600 block mt-0.5">
+                  <span className="text-xs text-[#555555] block mt-0.5">
                     You can now engineer distributed storage systems with strict quorum intersection (\(R + W &gt; N\)), optimistic CAS concurrency, read repair, and session guarantees.
                   </span>
                 </div>
@@ -1509,7 +1509,7 @@ return (
                   <button
                     type="button"
                     onClick={() => navigate("/learning/system-design/consensus")}
-                    className="flex items-center gap-1.5 rounded-xl bg-[#f97316] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#ea580c] transition cursor-pointer"
+                    className="flex items-center gap-1.5 rounded-xl bg-[#FF6B2C] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#C2410C] transition cursor-pointer"
                   >
                     <span>Start Module 11 (Consensus &amp; Coordination)</span>
                     <ArrowRight size={14} />

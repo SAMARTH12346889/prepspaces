@@ -65,14 +65,14 @@ export function DagWorkflowExecutionScheduler() {
   };
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-7 shadow-xs">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200/80 pb-4 mb-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-7 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div>
-          <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+          <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
             <Network className="text-orange-600" size={20} />
             DAG Task Dependency & Topological Execution Scheduler
           </h3>
-          <p className="text-xs text-stone-600 mt-0.5">
+          <p className="text-xs text-[#555555] mt-0.5">
             Visualize in-degree prerequisite resolution, concurrent fan-out, and Kahn's algorithm cycle detection.
           </p>
         </div>
@@ -82,7 +82,7 @@ export function DagWorkflowExecutionScheduler() {
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold border transition-all ${
               hasCycle
                 ? "bg-rose-100 border-rose-300 text-rose-800"
-                : "bg-stone-50 border-stone-300 text-stone-700 hover:bg-stone-100"
+                : "bg-[#FAFAFA] border-[#D4D4D8] text-[#555555] hover:bg-[#F4F4F5]"
             }`}
           >
             {hasCycle ? "Remove Cyclic Edge" : "Inject Circular Dependency (Test Cycle)"}
@@ -90,7 +90,7 @@ export function DagWorkflowExecutionScheduler() {
           <button
             onClick={handleReset}
             title="Reset Graph"
-            className="rounded-lg border border-stone-300 p-1.5 text-stone-600 hover:bg-stone-100"
+            className="rounded-lg border border-[#D4D4D8] p-1.5 text-[#555555] hover:bg-[#F4F4F5]"
           >
             <RotateCcw size={16} />
           </button>
@@ -113,8 +113,8 @@ export function DagWorkflowExecutionScheduler() {
       {/* Visual DAG Layers */}
       <div className="grid md:grid-cols-3 gap-4 mb-6">
         {/* Layer 1: Independent Root Tasks */}
-        <div className="rounded-xl border border-stone-200 bg-stone-50 p-3.5 space-y-2.5">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500 block">
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-3.5 space-y-2.5">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#6B6B6B] block">
             Layer 1: Ready Tasks (In-Degree: 0)
           </span>
           {validTasks.filter((t) => t.layer === 1).map((task) => {
@@ -129,7 +129,7 @@ export function DagWorkflowExecutionScheduler() {
                     ? "bg-amber-50 border-amber-300 text-amber-950 ring-2 ring-amber-200 animate-pulse"
                     : status === "blocked_cycle"
                     ? "bg-rose-50 border-rose-300 text-rose-900 opacity-60"
-                    : "bg-white border-stone-200 text-stone-800"
+                    : "bg-white border-[#E5E5E5] text-[#111111]"
                 }`}
               >
                 <div className="flex items-center justify-between text-xs mb-1">
@@ -138,15 +138,15 @@ export function DagWorkflowExecutionScheduler() {
                     {status}
                   </span>
                 </div>
-                <span className="text-[11px] text-stone-500 block">{task.agent}</span>
+                <span className="text-[11px] text-[#6B6B6B] block">{task.agent}</span>
               </div>
             );
           })}
         </div>
 
         {/* Layer 2: Intermediate Synthesis */}
-        <div className="rounded-xl border border-stone-200 bg-stone-50 p-3.5 space-y-2.5">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500 block">
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-3.5 space-y-2.5">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#6B6B6B] block">
             Layer 2: Dependent on Layer 1
           </span>
           {validTasks.filter((t) => t.layer === 2).map((task) => {
@@ -161,7 +161,7 @@ export function DagWorkflowExecutionScheduler() {
                     ? "bg-amber-50 border-amber-300 text-amber-950 ring-2 ring-amber-200 animate-pulse"
                     : status === "blocked_cycle"
                     ? "bg-rose-50 border-rose-300 text-rose-900 opacity-60"
-                    : "bg-white border-stone-200 text-stone-800"
+                    : "bg-white border-[#E5E5E5] text-[#111111]"
                 }`}
               >
                 <div className="flex items-center justify-between text-xs mb-1">
@@ -170,8 +170,8 @@ export function DagWorkflowExecutionScheduler() {
                     {status}
                   </span>
                 </div>
-                <span className="text-[11px] text-stone-500 block">{task.agent}</span>
-                <span className="text-[10px] font-mono text-stone-400 block mt-1">
+                <span className="text-[11px] text-[#6B6B6B] block">{task.agent}</span>
+                <span className="text-[10px] font-mono text-neutral-400 block mt-1">
                   Depends On: [t_tech, t_code]
                 </span>
               </div>
@@ -180,8 +180,8 @@ export function DagWorkflowExecutionScheduler() {
         </div>
 
         {/* Layer 3: Final Aggregator */}
-        <div className="rounded-xl border border-stone-200 bg-stone-50 p-3.5 space-y-2.5">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500 block">
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-3.5 space-y-2.5">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#6B6B6B] block">
             Layer 3: Final Sink Task
           </span>
           {validTasks.filter((t) => t.layer === 3).map((task) => {
@@ -196,7 +196,7 @@ export function DagWorkflowExecutionScheduler() {
                     ? "bg-amber-50 border-amber-300 text-amber-950 ring-2 ring-amber-200 animate-pulse"
                     : status === "blocked_cycle"
                     ? "bg-rose-50 border-rose-300 text-rose-900 opacity-60"
-                    : "bg-white border-stone-200 text-stone-800"
+                    : "bg-white border-[#E5E5E5] text-[#111111]"
                 }`}
               >
                 <div className="flex items-center justify-between text-xs mb-1">
@@ -205,8 +205,8 @@ export function DagWorkflowExecutionScheduler() {
                     {status}
                   </span>
                 </div>
-                <span className="text-[11px] text-stone-500 block">{task.agent}</span>
-                <span className="text-[10px] font-mono text-stone-400 block mt-1">
+                <span className="text-[11px] text-[#6B6B6B] block">{task.agent}</span>
+                <span className="text-[10px] font-mono text-neutral-400 block mt-1">
                   Depends On: [t_learn, t_comm]
                 </span>
               </div>
@@ -216,7 +216,7 @@ export function DagWorkflowExecutionScheduler() {
       </div>
 
       {/* Controls and Topological Output */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-stone-200 pt-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E5E5E5] pt-4">
         <div className="flex items-center gap-2">
           <button
             onClick={handleAdvance}
@@ -226,12 +226,12 @@ export function DagWorkflowExecutionScheduler() {
             <Play size={14} />
             <span>{executionStep === 0 ? "Start DAG Execution" : "Advance Scheduled Wave"}</span>
           </button>
-          <span className="text-xs text-stone-500 font-mono">
+          <span className="text-xs text-[#6B6B6B] font-mono">
             Wave {executionStep}/3
           </span>
         </div>
-        <div className="text-xs text-stone-600 font-mono">
-          <span className="font-bold text-stone-800">Topological Sort: </span>
+        <div className="text-xs text-[#555555] font-mono">
+          <span className="font-bold text-[#111111]">Topological Sort: </span>
           <span>[t_tech, t_code, t_comm] (Parallel) → t_learn → t_results</span>
         </div>
       </div>
@@ -279,24 +279,24 @@ export function MultiIntentRouterDispatcher() {
   const active = prompts[selectedPrompt];
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-7 shadow-xs">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200/80 pb-4 mb-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-7 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div>
-          <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+          <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
             <Sliders className="text-orange-600" size={20} />
             Multi-Intent Agent Router & Fallback Dispatcher
           </h3>
-          <p className="text-xs text-stone-600 mt-0.5">
+          <p className="text-xs text-[#555555] mt-0.5">
             Test sub-2ms fast-path regex rules, compound multi-intent decomposition, and ambiguity disambiguation.
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <label htmlFor={routerModeId} className="text-xs font-semibold text-stone-600">Mode:</label>
+          <label htmlFor={routerModeId} className="text-xs font-semibold text-[#555555]">Mode:</label>
           <select
             id={routerModeId}
             value={routerMode}
             onChange={(e) => setRouterMode(e.target.value)}
-            className="rounded-lg border border-stone-300 bg-stone-50 px-2.5 py-1.5 text-xs font-semibold text-stone-800"
+            className="rounded-lg border border-[#D4D4D8] bg-[#FAFAFA] px-2.5 py-1.5 text-xs font-semibold text-[#111111]"
           >
             <option value="hybrid">Hybrid (Fast-Path + LLM Fallback)</option>
             <option value="pure_rules">Deterministic Rules Only</option>
@@ -312,7 +312,7 @@ export function MultiIntentRouterDispatcher() {
           className={`rounded-xl border p-3 text-left transition-all text-xs ${
             selectedPrompt === "compound_review"
               ? "border-orange-500 bg-orange-50 font-bold text-orange-950"
-              : "border-stone-200 bg-stone-50 text-stone-700 hover:bg-stone-100"
+              : "border-[#E5E5E5] bg-[#FAFAFA] text-[#555555] hover:bg-[#F4F4F5]"
           }`}
         >
           <span className="block mb-0.5 font-mono text-[10px] text-orange-700">PROMPT A (Compound)</span>
@@ -323,7 +323,7 @@ export function MultiIntentRouterDispatcher() {
           className={`rounded-xl border p-3 text-left transition-all text-xs ${
             selectedPrompt === "single_keyword"
               ? "border-orange-500 bg-orange-50 font-bold text-orange-950"
-              : "border-stone-200 bg-stone-50 text-stone-700 hover:bg-stone-100"
+              : "border-[#E5E5E5] bg-[#FAFAFA] text-[#555555] hover:bg-[#F4F4F5]"
           }`}
         >
           <span className="block mb-0.5 font-mono text-[10px] text-orange-700">PROMPT B (Fast-Path)</span>
@@ -334,7 +334,7 @@ export function MultiIntentRouterDispatcher() {
           className={`rounded-xl border p-3 text-left transition-all text-xs ${
             selectedPrompt === "ambiguous_query"
               ? "border-orange-500 bg-orange-50 font-bold text-orange-950"
-              : "border-stone-200 bg-stone-50 text-stone-700 hover:bg-stone-100"
+              : "border-[#E5E5E5] bg-[#FAFAFA] text-[#555555] hover:bg-[#F4F4F5]"
           }`}
         >
           <span className="block mb-0.5 font-mono text-[10px] text-orange-700">PROMPT C (Ambiguous)</span>
@@ -343,9 +343,9 @@ export function MultiIntentRouterDispatcher() {
       </div>
 
       {/* Raw Prompt Box */}
-      <div className="rounded-xl border border-stone-200 bg-stone-50 p-4 mb-5 text-xs">
-        <span className="font-bold text-stone-700 block mb-1">Incoming Natural Language Prompt:</span>
-        <p className="text-stone-900 font-mono bg-white p-2.5 rounded-lg border border-stone-200">
+      <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 mb-5 text-xs">
+        <span className="font-bold text-[#555555] block mb-1">Incoming Natural Language Prompt:</span>
+        <p className="text-[#111111] font-mono bg-white p-2.5 rounded-lg border border-[#E5E5E5]">
           "{active.text}"
         </p>
       </div>
@@ -360,7 +360,7 @@ export function MultiIntentRouterDispatcher() {
               <p className="mt-0.5">
                 The router refused to hallucinate an arbitrary specialist. Triggered single interactive clarification turn:
               </p>
-              <div className="mt-2.5 rounded-lg bg-white border border-amber-200 p-2.5 font-semibold text-stone-800">
+              <div className="mt-2.5 rounded-lg bg-white border border-amber-200 p-2.5 font-semibold text-[#111111]">
                 "{active.clarificationPrompt}"
               </div>
             </div>
@@ -369,7 +369,7 @@ export function MultiIntentRouterDispatcher() {
       ) : (
         <div className="space-y-3">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-bold text-stone-800 uppercase tracking-wider">
+            <span className="font-bold text-[#111111] uppercase tracking-wider">
               Decomposed Subtask Dispatches ({active.intents.length} Target Agents)
             </span>
             <span className="font-mono text-xs text-emerald-700 font-bold">
@@ -381,18 +381,18 @@ export function MultiIntentRouterDispatcher() {
             {active.intents.map((item, idx) => (
               <div
                 key={idx}
-                className="rounded-xl border border-stone-200 bg-white p-3.5 text-xs shadow-2xs space-y-1"
+                className="rounded-xl border border-[#E5E5E5] bg-white p-3.5 text-xs shadow-2xs space-y-1"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-orange-700 font-mono text-[11px]">
                     Subtask 0{idx + 1}
                   </span>
-                  <span className="font-mono text-[10px] text-stone-500">
+                  <span className="font-mono text-[10px] text-[#6B6B6B]">
                     {Math.round(item.confidence * 100)}% Conf
                   </span>
                 </div>
-                <span className="font-bold text-stone-900 block">{item.intent}</span>
-                <span className="text-[11px] text-stone-500 font-mono block">
+                <span className="font-bold text-[#111111] block">{item.intent}</span>
+                <span className="text-[11px] text-[#6B6B6B] font-mono block">
                   → {item.agent}
                 </span>
               </div>
@@ -468,22 +468,22 @@ export function InterAgentMessageBusInspector() {
   const active = frames[protocol];
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-7 shadow-xs">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200/80 pb-4 mb-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-7 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div>
-          <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+          <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
             <Share2 className="text-orange-600" size={20} />
             Inter-Agent Messaging & A2A Wire Inspector
           </h3>
-          <p className="text-xs text-stone-600 mt-0.5">
-            Compare <span className="font-semibold text-stone-800">Direct RPC</span>, <span className="font-semibold text-stone-800">Blackboard State</span>, and <span className="font-semibold text-stone-800">Agent2Agent (A2A)</span> message envelopes.
+          <p className="text-xs text-[#555555] mt-0.5">
+            Compare <span className="font-semibold text-[#111111]">Direct RPC</span>, <span className="font-semibold text-[#111111]">Blackboard State</span>, and <span className="font-semibold text-[#111111]">Agent2Agent (A2A)</span> message envelopes.
           </p>
         </div>
-        <div className="flex gap-1.5 bg-stone-100 p-1 rounded-lg text-xs font-semibold">
+        <div className="flex gap-1.5 bg-[#F4F4F5] p-1 rounded-lg text-xs font-semibold">
           <button
             onClick={() => setProtocol("direct")}
             className={`px-3 py-1.5 rounded-md transition-all ${
-              protocol === "direct" ? "bg-white text-stone-900 shadow-xs" : "text-stone-600"
+              protocol === "direct" ? "bg-white text-[#111111] shadow-xs" : "text-[#555555]"
             }`}
           >
             Direct RPC
@@ -491,7 +491,7 @@ export function InterAgentMessageBusInspector() {
           <button
             onClick={() => setProtocol("blackboard")}
             className={`px-3 py-1.5 rounded-md transition-all ${
-              protocol === "blackboard" ? "bg-white text-stone-900 shadow-xs" : "text-stone-600"
+              protocol === "blackboard" ? "bg-white text-[#111111] shadow-xs" : "text-[#555555]"
             }`}
           >
             Blackboard
@@ -499,7 +499,7 @@ export function InterAgentMessageBusInspector() {
           <button
             onClick={() => setProtocol("a2a")}
             className={`px-3 py-1.5 rounded-md transition-all ${
-              protocol === "a2a" ? "bg-white text-stone-900 shadow-xs" : "text-stone-600"
+              protocol === "a2a" ? "bg-white text-[#111111] shadow-xs" : "text-[#555555]"
             }`}
           >
             A2A Standard
@@ -507,20 +507,20 @@ export function InterAgentMessageBusInspector() {
         </div>
       </div>
 
-      <div className="rounded-xl border border-stone-200 bg-stone-50 p-3.5 mb-5 text-xs text-stone-700">
-        <span className="font-bold text-stone-900 block mb-0.5">{active.title}</span>
+      <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-3.5 mb-5 text-xs text-[#555555]">
+        <span className="font-bold text-[#111111] block mb-0.5">{active.title}</span>
         <p>{active.desc}</p>
       </div>
 
       {/* JSON Message Box */}
-      <div className="rounded-xl border border-stone-200 bg-stone-900 p-4 text-stone-200 font-mono text-xs">
-        <div className="flex items-center justify-between mb-2 border-b border-stone-800 pb-2">
+      <div className="rounded-xl border border-[#E5E5E5] bg-[#111111] p-4 text-neutral-200 font-mono text-xs">
+        <div className="flex items-center justify-between mb-2 border-b border-[#111111] pb-2">
           <span className="text-orange-400 font-bold uppercase text-[10px] tracking-wider">
             Serialized Wire Payload ({protocol.toUpperCase()})
           </span>
-          <span className="text-stone-400 text-[10px]">Schema v1.2</span>
+          <span className="text-neutral-400 text-[10px]">Schema v1.2</span>
         </div>
-        <pre className="text-stone-300 overflow-x-auto max-h-60">
+        <pre className="text-neutral-300 overflow-x-auto max-h-60">
           {JSON.stringify(active.payload, null, 2)}
         </pre>
       </div>
@@ -556,14 +556,14 @@ export function ConflictResolutionAggregator() {
   const isHumanEscalation = maxDiscrepancy >= 40;
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-7 shadow-xs">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200/80 pb-4 mb-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-7 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div>
-          <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+          <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
             <ShieldAlert className="text-orange-600" size={20} />
             Conflict Resolution & Weighted Score Aggregator
           </h3>
-          <p className="text-xs text-stone-600 mt-0.5">
+          <p className="text-xs text-[#555555] mt-0.5">
             Formula: <span className="font-mono text-orange-700 font-bold">FinalScore = 0.40·T + 0.35·C + 0.25·M</span> with automated discrepancy gating.
           </p>
         </div>
@@ -573,9 +573,9 @@ export function ConflictResolutionAggregator() {
       </div>
 
       {/* Sliders for the 3 agents */}
-      <div className="grid sm:grid-cols-3 gap-4 p-4 rounded-xl border border-stone-200 bg-stone-50 mb-5 text-xs">
+      <div className="grid sm:grid-cols-3 gap-4 p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] mb-5 text-xs">
         <div>
-          <label className="font-semibold text-stone-700 block mb-1">
+          <label className="font-semibold text-[#555555] block mb-1">
             Technical Specialist (T: 40%): <span className="text-orange-700 font-mono font-bold">{techScore}</span>
           </label>
           <input
@@ -588,7 +588,7 @@ export function ConflictResolutionAggregator() {
           />
         </div>
         <div>
-          <label className="font-semibold text-stone-700 block mb-1">
+          <label className="font-semibold text-[#555555] block mb-1">
             Coding Specialist (C: 35%): <span className="text-orange-700 font-mono font-bold">{codeScore}</span>
           </label>
           <input
@@ -601,7 +601,7 @@ export function ConflictResolutionAggregator() {
           />
         </div>
         <div>
-          <label className="font-semibold text-stone-700 block mb-1">
+          <label className="font-semibold text-[#555555] block mb-1">
             Communication (M: 25%): <span className="text-orange-700 font-mono font-bold">{commScore}</span>
           </label>
           <input
@@ -693,14 +693,14 @@ export function CircuitBreakerBackoffSimulator() {
   };
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-7 shadow-xs">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200/80 pb-4 mb-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-7 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div>
-          <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+          <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
             <RotateCcw className="text-orange-600" size={20} />
             Circuit Breaker & Exponential Backoff Simulator
           </h3>
-          <p className="text-xs text-stone-600 mt-0.5">
+          <p className="text-xs text-[#555555] mt-0.5">
             Formula: <span className="font-mono text-orange-700 font-bold">D_n = min(D_max, D_0 · 2^n) + Jitter</span> protecting model endpoints.
           </p>
         </div>
@@ -725,67 +725,67 @@ export function CircuitBreakerBackoffSimulator() {
           className={`rounded-xl border p-3.5 transition-all ${
             breakerState === "CLOSED"
               ? "border-emerald-500 bg-emerald-50 text-emerald-950 ring-2 ring-emerald-200 font-bold"
-              : "border-stone-200 bg-stone-50 text-stone-500"
+              : "border-[#E5E5E5] bg-[#FAFAFA] text-[#6B6B6B]"
           }`}
         >
           <span className="block mb-0.5 text-sm">1. CLOSED</span>
           <span className="text-[11px] font-normal block">Normal Operation</span>
-          <span className="text-[10px] text-stone-500 block mt-1">Failures: {consecutiveFailures}/3</span>
+          <span className="text-[10px] text-[#6B6B6B] block mt-1">Failures: {consecutiveFailures}/3</span>
         </div>
         <div
           className={`rounded-xl border p-3.5 transition-all ${
             breakerState === "OPEN"
               ? "border-rose-500 bg-rose-50 text-rose-950 ring-2 ring-rose-200 font-bold"
-              : "border-stone-200 bg-stone-50 text-stone-500"
+              : "border-[#E5E5E5] bg-[#FAFAFA] text-[#6B6B6B]"
           }`}
         >
           <span className="block mb-0.5 text-sm">2. OPEN</span>
           <span className="text-[11px] font-normal block">Fast Rejection (0ms)</span>
-          <span className="text-[10px] text-stone-500 block mt-1">Protects Upstream API</span>
+          <span className="text-[10px] text-[#6B6B6B] block mt-1">Protects Upstream API</span>
         </div>
         <div
           className={`rounded-xl border p-3.5 transition-all ${
             breakerState === "HALF_OPEN"
               ? "border-amber-500 bg-amber-50 text-amber-950 ring-2 ring-amber-200 font-bold"
-              : "border-stone-200 bg-stone-50 text-stone-500"
+              : "border-[#E5E5E5] bg-[#FAFAFA] text-[#6B6B6B]"
           }`}
         >
           <span className="block mb-0.5 text-sm">3. HALF-OPEN</span>
           <span className="text-[11px] font-normal block">Canary Probe Test</span>
-          <span className="text-[10px] text-stone-500 block mt-1">Testing Recovery</span>
+          <span className="text-[10px] text-[#6B6B6B] block mt-1">Testing Recovery</span>
         </div>
       </div>
 
       {/* Backoff Calculation Box */}
-      <div className="rounded-xl border border-stone-200 bg-stone-900 p-4 text-stone-200 font-mono text-xs mb-5">
-        <div className="flex items-center justify-between mb-2 border-b border-stone-800 pb-2">
+      <div className="rounded-xl border border-[#E5E5E5] bg-[#111111] p-4 text-neutral-200 font-mono text-xs mb-5">
+        <div className="flex items-center justify-between mb-2 border-b border-[#111111] pb-2">
           <span className="text-orange-400 font-bold uppercase text-[10px] tracking-wider">
             Truncated Exponential Backoff with Jitter
           </span>
-          <span className="text-stone-400 text-[10px]">Attempt #{attemptCount}</span>
+          <span className="text-neutral-400 text-[10px]">Attempt #{attemptCount}</span>
         </div>
-        <div className="grid sm:grid-cols-4 gap-2 text-stone-300">
+        <div className="grid sm:grid-cols-4 gap-2 text-neutral-300">
           <div>
-            <span className="text-stone-500 block text-[10px]">Base Delay (D_0)</span>
+            <span className="text-[#6B6B6B] block text-[10px]">Base Delay (D_0)</span>
             <span className="font-bold">{baseDelay} ms</span>
           </div>
           <div>
-            <span className="text-stone-500 block text-[10px]">Exponential Multiplier</span>
+            <span className="text-[#6B6B6B] block text-[10px]">Exponential Multiplier</span>
             <span className="font-bold">2^{attemptCount} = {Math.pow(2, attemptCount)}x</span>
           </div>
           <div>
-            <span className="text-stone-500 block text-[10px]">Random Jitter</span>
+            <span className="text-[#6B6B6B] block text-[10px]">Random Jitter</span>
             <span className="font-bold">+{jitter} ms</span>
           </div>
           <div>
-            <span className="text-stone-500 block text-[10px]">Scheduled Sleep</span>
+            <span className="text-[#6B6B6B] block text-[10px]">Scheduled Sleep</span>
             <span className="font-bold text-orange-400">{calculatedDelay} ms</span>
           </div>
         </div>
       </div>
 
       {/* Buttons */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-stone-200 pt-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E5E5E5] pt-4">
         <div className="flex items-center gap-2">
           <button
             onClick={handleSimulateFailure}
@@ -796,7 +796,7 @@ export function CircuitBreakerBackoffSimulator() {
           <button
             onClick={handleCooldownProbe}
             disabled={breakerState !== "OPEN"}
-            className="rounded-lg border border-stone-300 bg-stone-50 px-3 py-1.5 text-xs font-semibold text-stone-800 hover:bg-stone-100 disabled:opacity-40"
+            className="rounded-lg border border-[#D4D4D8] bg-[#FAFAFA] px-3 py-1.5 text-xs font-semibold text-[#111111] hover:bg-[#F4F4F5] disabled:opacity-40"
           >
             Trigger Cooldown Probe (Half-Open)
           </button>
@@ -810,7 +810,7 @@ export function CircuitBreakerBackoffSimulator() {
         <button
           onClick={handleSimulateSuccess}
           title="Reset Breaker"
-          className="text-xs text-stone-500 hover:text-stone-800 flex items-center gap-1"
+          className="text-xs text-[#6B6B6B] hover:text-[#111111] flex items-center gap-1"
         >
           <RotateCcw size={13} />
           <span>Reset</span>

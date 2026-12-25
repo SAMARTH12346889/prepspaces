@@ -448,7 +448,7 @@ export default function DataEngineeringReliability() {
   }, [quizAnswers, quizQuestions]);
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-stone-900 flex flex-col font-sans">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans">
       {/* Universal Module Navigation */}
       <ModuleNav currentModuleId="data-reliability-observability" />
 
@@ -456,46 +456,46 @@ export default function DataEngineeringReliability() {
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {/* Course Breadcrumbs & Header */}
         <div className="mb-6">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-stone-500 mb-2">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#6B6B6B] mb-2">
             <button
               onClick={goBack}
-              className="hover:text-stone-900 transition-colors flex items-center gap-1"
+              className="hover:text-[#111111] transition-colors flex items-center gap-1"
             >
               <ArrowLeft size={12} />
               <span>Courses</span>
             </button>
             <span>/</span>
-            <span className="hover:text-stone-900">Data Engineering Master Course</span>
+            <span className="hover:text-[#111111]">Data Engineering Master Course</span>
             <span>/</span>
             <span className="text-orange-600 font-semibold">Module 21: Data Reliability, Observability & Performance</span>
           </div>
 
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stone-200 pb-5">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-5">
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-orange-100 text-orange-700 border border-orange-200">
                   MODULE 21 · ADVANCED SRE & OBSERVABILITY
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-stone-100 text-stone-700 border border-stone-300">
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-[#F4F4F5] text-[#555555] border border-[#D4D4D8]">
                   OBSERVABILITY · SLI/SLO · DISASTER RECOVERY · FINOPS
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#111111] tracking-tight">
                 Data Reliability, Observability and Performance Optimization
               </h1>
-              <p className="text-xs sm:text-sm text-stone-600 mt-1 max-w-3xl leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#555555] mt-1 max-w-3xl leading-relaxed">
                 Apply Site Reliability Engineering (SRE) principles to data infrastructure. Master the 5 pillars of data observability, freshness & volume monitoring, SLIs/SLOs/error budgets, circuit breakers, disaster recovery (RPO vs RTO), query optimization, and FinOps cloud cost management.
               </p>
             </div>
 
             {/* Mode Switcher Pill Tabs */}
-            <div className="flex items-center gap-1 p-1 bg-stone-200/80 rounded-xl border border-stone-300 shadow-inner self-start md:self-auto">
+            <div className="flex items-center gap-1 p-1 bg-[#E5E5E5]/80 rounded-xl border border-[#D4D4D8] shadow-inner self-start md:self-auto">
               <button
                 onClick={() => setActiveTab("curriculum")}
                 className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all ${
                   activeTab === "curriculum"
-                    ? "bg-white text-stone-900 shadow-sm border border-stone-200 font-bold"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-sm border border-[#E5E5E5] font-bold"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <BookOpen size={14} className={activeTab === "curriculum" ? "text-orange-600" : ""} />
@@ -505,8 +505,8 @@ export default function DataEngineeringReliability() {
                 onClick={() => setActiveTab("workbench")}
                 className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all ${
                   activeTab === "workbench"
-                    ? "bg-white text-stone-900 shadow-sm border border-stone-200 font-bold"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-sm border border-[#E5E5E5] font-bold"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <Cpu size={14} className={activeTab === "workbench" ? "text-orange-600" : ""} />
@@ -522,26 +522,26 @@ export default function DataEngineeringReliability() {
         {activeTab === "curriculum" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Left Sidebar: Syllabus Navigator */}
-            <div className="lg:col-span-4 bg-white rounded-2xl border border-stone-200 p-4 shadow-sm space-y-4 sticky top-6">
-              <div className="flex items-center justify-between border-b border-stone-100 pb-3">
+            <div className="lg:col-span-4 bg-white rounded-2xl border border-[#E5E5E5] p-4 shadow-sm space-y-4 sticky top-6">
+              <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
                 <div className="flex items-center gap-2">
                   <Layers size={16} className="text-orange-600" />
-                  <span className="font-bold text-sm text-stone-800">Module 21 Syllabus</span>
+                  <span className="font-bold text-sm text-[#111111]">Module 21 Syllabus</span>
                 </div>
-                <span className="text-[11px] font-mono text-stone-500 bg-stone-100 px-2 py-0.5 rounded">
+                <span className="text-[11px] font-mono text-[#6B6B6B] bg-[#F4F4F5] px-2 py-0.5 rounded">
                   {filteredSections.length} / {reliabilitySectionsMeta.length}
                 </span>
               </div>
 
               {/* Search Bar */}
               <div className="relative">
-                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
+                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />
                 <input
                   type="text"
                   placeholder="Search sections or reliability topics..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl bg-stone-50 border border-stone-200 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 text-stone-800 placeholder-stone-400"
+                  className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 text-[#111111] placeholder-stone-400"
                 />
               </div>
 
@@ -554,7 +554,7 @@ export default function DataEngineeringReliability() {
                     className={`text-[10px] font-mono px-2 py-1 rounded-md transition-colors ${
                       selectedCategory === cat
                         ? "bg-orange-600 text-white font-semibold"
-                        : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                        : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     {cat === "all" ? "All Categories" : cat.replace("Part ", "P")}
@@ -572,15 +572,15 @@ export default function DataEngineeringReliability() {
                       onClick={() => setActiveSectionId(sec.id)}
                       className={`w-full text-left p-2.5 rounded-xl transition-all flex items-start gap-2.5 ${
                         isActive
-                          ? "bg-orange-50/80 border border-orange-200 text-stone-900 shadow-sm"
-                          : "hover:bg-stone-50 text-stone-600 border border-transparent"
+                          ? "bg-orange-50/80 border border-orange-200 text-[#111111] shadow-sm"
+                          : "hover:bg-[#FAFAFA] text-[#555555] border border-transparent"
                       }`}
                     >
                       <span
                         className={`text-[10px] font-mono px-1.5 py-0.5 rounded mt-0.5 shrink-0 ${
                           isActive
                             ? "bg-orange-600 text-white font-bold"
-                            : "bg-stone-100 text-stone-500"
+                            : "bg-[#F4F4F5] text-[#6B6B6B]"
                         }`}
                       >
                         {sec.id}
@@ -588,12 +588,12 @@ export default function DataEngineeringReliability() {
                       <div className="flex-1 min-w-0">
                         <div
                           className={`text-xs leading-snug line-clamp-2 ${
-                            isActive ? "font-bold text-stone-900" : "font-medium"
+                            isActive ? "font-bold text-[#111111]" : "font-medium"
                           }`}
                         >
                           {sec.title}
                         </div>
-                        <div className="text-[10px] text-stone-400 truncate mt-0.5">
+                        <div className="text-[10px] text-neutral-400 truncate mt-0.5">
                           {sec.category}
                         </div>
                       </div>
@@ -607,7 +607,7 @@ export default function DataEngineeringReliability() {
             </div>
 
             {/* Right Main Panel: Render Selected Verbatim Section */}
-            <div className="lg:col-span-8 bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+            <div className="lg:col-span-8 bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
               <ReliabilitySection sectionId={activeSectionId} />
             </div>
           </div>
@@ -619,13 +619,13 @@ export default function DataEngineeringReliability() {
         {activeTab === "workbench" && (
           <div className="space-y-6">
             {/* Workbench Navigation Pill Header */}
-            <div className="flex flex-wrap items-center gap-2 border-b border-stone-200 pb-4">
+            <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">
               <button
                 onClick={() => setActiveWorkbench("freshness_volume_engine")}
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
                   activeWorkbench === "freshness_volume_engine"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-50"
+                    : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                 }`}
               >
                 <Activity size={14} />
@@ -637,7 +637,7 @@ export default function DataEngineeringReliability() {
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
                   activeWorkbench === "circuit_breaker_lab"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-50"
+                    : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                 }`}
               >
                 <Zap size={14} />
@@ -649,7 +649,7 @@ export default function DataEngineeringReliability() {
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
                   activeWorkbench === "dr_rpo_rto_simulator"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-50"
+                    : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                 }`}
               >
                 <HardDrive size={14} />
@@ -661,7 +661,7 @@ export default function DataEngineeringReliability() {
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
                   activeWorkbench === "query_optimizer_lab"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-50"
+                    : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                 }`}
               >
                 <Cpu size={14} />
@@ -673,7 +673,7 @@ export default function DataEngineeringReliability() {
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
                   activeWorkbench === "error_budget_calculator"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-50"
+                    : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                 }`}
               >
                 <Gauge size={14} />
@@ -685,7 +685,7 @@ export default function DataEngineeringReliability() {
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
                   activeWorkbench === "production_readiness_quiz"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-50"
+                    : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                 }`}
               >
                 <ShieldCheck size={14} />
@@ -697,22 +697,22 @@ export default function DataEngineeringReliability() {
             {/* WORKBENCH 1: Freshness & Volume Anomaly Detector                 */}
             {/* ---------------------------------------------------------------- */}
             {activeWorkbench === "freshness_volume_engine" && (
-              <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
-                  <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+                  <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
                     <Activity size={18} className="text-orange-600" />
                     <span>Data Freshness SLA & Volume Anomaly Detector (Monte Carlo & Soda Simulator)</span>
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Simulate real-time data observability: track pipeline lag against strict SLA thresholds and detect statistical row volume anomalies using Z-score deviations.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {/* Left Column: Freshness SLA Monitor */}
-                  <div className="p-5 rounded-xl bg-stone-50 border border-stone-200 space-y-4">
-                    <div className="flex items-center justify-between border-b border-stone-200 pb-2">
-                      <span className="font-bold text-stone-800 text-xs uppercase font-mono">
+                  <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+                    <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-2">
+                      <span className="font-bold text-[#111111] text-xs uppercase font-mono">
                         Pillar 1: Data Freshness Monitor
                       </span>
                       <span className={`text-[11px] font-mono px-2 py-0.5 rounded font-bold border ${freshnessStatus.color}`}>
@@ -721,13 +721,13 @@ export default function DataEngineeringReliability() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-stone-700 mb-1">
+                      <label className="block text-xs font-semibold text-[#555555] mb-1">
                         Monitored Destination Table:
                       </label>
                       <select
                         value={selectedDataset}
                         onChange={(e) => setSelectedDataset(e.target.value)}
-                        className="w-full text-xs font-mono p-2 rounded-lg border border-stone-300 bg-white"
+                        className="w-full text-xs font-mono p-2 rounded-lg border border-[#D4D4D8] bg-white"
                       >
                         <option value="sales_summary">analytics.sales_summary (Hourly Batch)</option>
                         <option value="customer_events">lake.customer_events (Streaming CDC)</option>
@@ -737,8 +737,8 @@ export default function DataEngineeringReliability() {
 
                     <div>
                       <div className="flex justify-between text-xs mb-1">
-                        <span className="font-semibold text-stone-700">Elapsed Time Since Last Commit:</span>
-                        <span className="font-mono font-bold text-stone-900">{elapsedMinutes} minutes</span>
+                        <span className="font-semibold text-[#555555]">Elapsed Time Since Last Commit:</span>
+                        <span className="font-mono font-bold text-[#111111]">{elapsedMinutes} minutes</span>
                       </div>
                       <input
                         type="range"
@@ -748,7 +748,7 @@ export default function DataEngineeringReliability() {
                         onChange={(e) => setElapsedMinutes(parseInt(e.target.value))}
                         className="w-full accent-orange-600"
                       />
-                      <div className="flex justify-between text-[10px] text-stone-400 font-mono mt-1">
+                      <div className="flex justify-between text-[10px] text-neutral-400 font-mono mt-1">
                         <span>0m (Real-time)</span>
                         <span>15m (Target SLO)</span>
                         <span>30m (Warning)</span>
@@ -756,18 +756,18 @@ export default function DataEngineeringReliability() {
                       </div>
                     </div>
 
-                    <div className="p-3 rounded-lg bg-white border border-stone-200 text-xs font-mono space-y-1">
-                      <div className="text-stone-500 text-[11px]">Snowflake Freshness Query Metric:</div>
-                      <div className="text-stone-800 text-[11px]">
+                    <div className="p-3 rounded-lg bg-white border border-[#E5E5E5] text-xs font-mono space-y-1">
+                      <div className="text-[#6B6B6B] text-[11px]">Snowflake Freshness Query Metric:</div>
+                      <div className="text-[#111111] text-[11px]">
                         DATEDIFF(minute, MAX(updated_at), CURRENT_TIMESTAMP) = <span className="font-bold text-orange-600">{elapsedMinutes}</span>
                       </div>
                     </div>
                   </div>
 
                   {/* Right Column: Volume Anomaly Z-Score Engine */}
-                  <div className="p-5 rounded-xl bg-stone-50 border border-stone-200 space-y-4">
-                    <div className="flex items-center justify-between border-b border-stone-200 pb-2">
-                      <span className="font-bold text-stone-800 text-xs uppercase font-mono">
+                  <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+                    <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-2">
+                      <span className="font-bold text-[#111111] text-xs uppercase font-mono">
                         Pillar 2: Volume Anomaly Detector
                       </span>
                       <span
@@ -783,8 +783,8 @@ export default function DataEngineeringReliability() {
 
                     <div>
                       <div className="flex justify-between text-xs mb-1">
-                        <span className="font-semibold text-stone-700">Today's Ingested Row Count:</span>
-                        <span className="font-mono font-bold text-stone-900">{todayVolume.toLocaleString()} rows</span>
+                        <span className="font-semibold text-[#555555]">Today's Ingested Row Count:</span>
+                        <span className="font-mono font-bold text-[#111111]">{todayVolume.toLocaleString()} rows</span>
                       </div>
                       <input
                         type="range"
@@ -795,7 +795,7 @@ export default function DataEngineeringReliability() {
                         onChange={(e) => setTodayVolume(parseInt(e.target.value))}
                         className="w-full accent-orange-600"
                       />
-                      <div className="flex justify-between text-[10px] text-stone-400 font-mono mt-1">
+                      <div className="flex justify-between text-[10px] text-neutral-400 font-mono mt-1">
                         <span>5,000 (Drop)</span>
                         <span>100,000 (Historical μ)</span>
                         <span>200,000 (Spike)</span>
@@ -803,12 +803,12 @@ export default function DataEngineeringReliability() {
                     </div>
 
                     <div className="grid grid-cols-2 gap-2 text-xs font-mono">
-                      <div className="p-2.5 rounded bg-white border border-stone-200">
-                        <span className="text-stone-400 text-[10px] block">HISTORICAL MEAN (μ):</span>
-                        <span className="font-bold text-stone-800">100,000 rows</span>
+                      <div className="p-2.5 rounded bg-white border border-[#E5E5E5]">
+                        <span className="text-neutral-400 text-[10px] block">HISTORICAL MEAN (μ):</span>
+                        <span className="font-bold text-[#111111]">100,000 rows</span>
                       </div>
-                      <div className="p-2.5 rounded bg-white border border-stone-200">
-                        <span className="text-stone-400 text-[10px] block">CALCULATED Z-SCORE:</span>
+                      <div className="p-2.5 rounded bg-white border border-[#E5E5E5]">
+                        <span className="text-neutral-400 text-[10px] block">CALCULATED Z-SCORE:</span>
                         <span
                           className={`font-bold ${
                             isVolumeAnomaly ? "text-red-600 font-extrabold" : "text-emerald-700"
@@ -819,7 +819,7 @@ export default function DataEngineeringReliability() {
                       </div>
                     </div>
 
-                    <p className="text-[11px] text-stone-600 leading-relaxed">
+                    <p className="text-[11px] text-[#555555] leading-relaxed">
                       {isVolumeAnomaly
                         ? `⚠️ Alert: Volume deviation |Z| >= 3.0 represents a statistically critical anomaly (p < 0.003). Possible cause: upstream database CDC connector failure or unhandled null partition drop.`
                         : `Normal operation: Ingested record count falls within expected daily statistical bounds (within 3 standard deviations).`}
@@ -833,13 +833,13 @@ export default function DataEngineeringReliability() {
             {/* WORKBENCH 2: Retry Policy & Circuit Breaker State Machine        */}
             {/* ---------------------------------------------------------------- */}
             {activeWorkbench === "circuit_breaker_lab" && (
-              <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
-                  <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+                  <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
                     <Zap size={18} className="text-orange-600" />
                     <span>Circuit Breaker State Machine & Exponential Backoff Simulator</span>
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Compare unhandled retry storms against an active 3-state Circuit Breaker (Closed, Open, Half-Open) with exponential backoff and jitter.
                   </p>
                 </div>
@@ -871,7 +871,7 @@ export default function DataEngineeringReliability() {
                       className={`p-4 rounded-xl border transition-all ${
                         node.active
                           ? `${node.color} shadow-md ring-2 ring-orange-500/20 font-bold`
-                          : "bg-stone-50 border-stone-200 opacity-60 text-stone-600"
+                          : "bg-[#FAFAFA] border-[#E5E5E5] opacity-60 text-[#555555]"
                       }`}
                     >
                       <div className="flex items-center justify-between mb-2">
@@ -884,8 +884,8 @@ export default function DataEngineeringReliability() {
                 </div>
 
                 {/* Simulation Control Buttons */}
-                <div className="flex flex-wrap items-center gap-3 p-4 rounded-xl bg-stone-50 border border-stone-200">
-                  <span className="text-xs font-bold text-stone-800">Trigger Downstream Event:</span>
+                <div className="flex flex-wrap items-center gap-3 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <span className="text-xs font-bold text-[#111111]">Trigger Downstream Event:</span>
                   <button
                     onClick={() => simulateApiCall(true)}
                     className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg shadow-sm transition-colors"
@@ -913,7 +913,7 @@ export default function DataEngineeringReliability() {
                       setRetryAttempt(0);
                       setCbLogs(["[Circuit Breaker] Manually reset to CLOSED state."]);
                     }}
-                    className="px-3 py-1.5 bg-stone-200 hover:bg-stone-300 text-stone-800 text-xs font-semibold rounded-lg transition-colors ml-auto"
+                    className="px-3 py-1.5 bg-[#E5E5E5] hover:bg-[#D4D4D8] text-[#111111] text-xs font-semibold rounded-lg transition-colors ml-auto"
                   >
                     Reset Engine
                   </button>
@@ -938,13 +938,13 @@ export default function DataEngineeringReliability() {
             {/* WORKBENCH 3: Disaster Recovery, RPO & RTO Simulator              */}
             {/* ---------------------------------------------------------------- */}
             {activeWorkbench === "dr_rpo_rto_simulator" && (
-              <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
-                  <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+                  <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
                     <HardDrive size={18} className="text-orange-600" />
                     <span>Disaster Recovery Strategy Simulator: RPO vs RTO Trade-off Matrix</span>
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Evaluate disaster recovery tiers against enterprise compliance targets (Target RPO: 15 mins, Target RTO: 30 mins) during catastrophic regional cloud outages.
                   </p>
                 </div>
@@ -960,8 +960,8 @@ export default function DataEngineeringReliability() {
                       }}
                       className={`p-3 rounded-xl border text-left transition-all ${
                         drTier === key
-                          ? "bg-stone-900 text-white border-stone-900 shadow-sm"
-                          : "bg-stone-50 border-stone-200 text-stone-700 hover:bg-stone-100"
+                          ? "bg-[#111111] text-white border-[#111111] shadow-sm"
+                          : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                       }`}
                     >
                       <span className="font-bold text-xs block mb-1">{prof.name}</span>
@@ -976,8 +976,8 @@ export default function DataEngineeringReliability() {
 
                 <div className="flex items-center justify-between p-4 rounded-xl bg-orange-50/60 border border-orange-200">
                   <div>
-                    <span className="text-xs font-bold text-stone-900 block">Simulate Catastrophic Region Outage:</span>
-                    <span className="text-[11px] text-stone-600">Simulates AWS ap-south-1 total datacenter loss and failover to ap-southeast-1.</span>
+                    <span className="text-xs font-bold text-[#111111] block">Simulate Catastrophic Region Outage:</span>
+                    <span className="text-[11px] text-[#555555]">Simulates AWS ap-south-1 total datacenter loss and failover to ap-southeast-1.</span>
                   </div>
                   <button
                     onClick={runDisasterSimulation}
@@ -1008,13 +1008,13 @@ export default function DataEngineeringReliability() {
                       </span>
                     </div>
                     <p className="text-xs leading-relaxed">{disasterSimulationResult.summary}</p>
-                    <div className="grid grid-cols-2 gap-4 text-xs font-mono pt-2 border-t border-stone-200/60">
+                    <div className="grid grid-cols-2 gap-4 text-xs font-mono pt-2 border-t border-[#E5E5E5]/60">
                       <div>
-                        <span className="text-stone-500 text-[10px] block">ACHIEVED RPO (DATA LOSS):</span>
+                        <span className="text-[#6B6B6B] text-[10px] block">ACHIEVED RPO (DATA LOSS):</span>
                         <span className="font-bold">{disasterSimulationResult.rpoAchieved} minutes (Target: &le; 15m)</span>
                       </div>
                       <div>
-                        <span className="text-stone-500 text-[10px] block">ACHIEVED RTO (DOWNTIME):</span>
+                        <span className="text-[#6B6B6B] text-[10px] block">ACHIEVED RTO (DOWNTIME):</span>
                         <span className="font-bold">{disasterSimulationResult.rtoAchieved} minutes (Target: &le; 30m)</span>
                       </div>
                     </div>
@@ -1027,25 +1027,25 @@ export default function DataEngineeringReliability() {
             {/* WORKBENCH 4: Query Execution Plan & Pruning Optimizer            */}
             {/* ---------------------------------------------------------------- */}
             {activeWorkbench === "query_optimizer_lab" && (
-              <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
-                  <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+                  <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
                     <Cpu size={18} className="text-orange-600" />
                     <span>Query Performance & Partition Pruning Optimizer</span>
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Compare non-sargable full-table scans against partition-pruned analytical queries across execution time, memory spill, and cloud scan cost.
                   </p>
                 </div>
 
-                <div className="flex items-center gap-3 border-b border-stone-200 pb-3">
-                  <span className="text-xs font-bold text-stone-700">Select Query Implementation:</span>
+                <div className="flex items-center gap-3 border-b border-[#E5E5E5] pb-3">
+                  <span className="text-xs font-bold text-[#555555]">Select Query Implementation:</span>
                   <button
                     onClick={() => setQueryMode("naive")}
                     className={`text-xs px-3.5 py-1.5 rounded-lg border font-mono ${
                       queryMode === "naive"
                         ? "bg-red-600 text-white border-red-600 font-bold"
-                        : "bg-stone-50 border-stone-200 text-stone-700"
+                        : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555]"
                     }`}
                   >
                     1. Inefficient Non-Sargable Query (Anti-pattern)
@@ -1055,7 +1055,7 @@ export default function DataEngineeringReliability() {
                     className={`text-xs px-3.5 py-1.5 rounded-lg border font-mono ${
                       queryMode === "optimized"
                         ? "bg-emerald-600 text-white border-emerald-600 font-bold"
-                        : "bg-stone-50 border-stone-200 text-stone-700"
+                        : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555]"
                     }`}
                   >
                     2. Optimized Sargable Range Query (Production Ready)
@@ -1065,7 +1065,7 @@ export default function DataEngineeringReliability() {
                 {/* SQL Code Preview */}
                 <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs">
                   <span className="text-orange-400 font-bold">// Executed Analytical SQL:</span>
-                  <pre className="mt-2 text-stone-300 overflow-x-auto">
+                  <pre className="mt-2 text-neutral-300 overflow-x-auto">
 {queryMode === "naive"
   ? `-- INCOMPLETE FILTER: Function on partition key prevents pruning
 SELECT *
@@ -1081,29 +1081,29 @@ WHERE order_date >= '2026-01-01'
 
                 {/* Execution Plan Metrics Comparison Table */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono">
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="text-stone-400 text-[10px] block">TOTAL ROWS SCANNED</span>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-neutral-400 text-[10px] block">TOTAL ROWS SCANNED</span>
                     <span className={`text-base font-bold ${queryMode === "naive" ? "text-red-600" : "text-emerald-600"}`}>
                       {queryMode === "naive" ? "10,000,000 (100%)" : "250,000 (2.5%)"}
                     </span>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="text-stone-400 text-[10px] block">EXECUTION RUNTIME</span>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-neutral-400 text-[10px] block">EXECUTION RUNTIME</span>
                     <span className={`text-base font-bold ${queryMode === "naive" ? "text-red-600" : "text-emerald-600"}`}>
                       {queryMode === "naive" ? "80 minutes" : "30 minutes (62.5% faster)"}
                     </span>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="text-stone-400 text-[10px] block">MEMORY SPILL TO DISK</span>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-neutral-400 text-[10px] block">MEMORY SPILL TO DISK</span>
                     <span className={`text-base font-bold ${queryMode === "naive" ? "text-red-600" : "text-emerald-600"}`}>
                       {queryMode === "naive" ? "14.2 GB (High I/O)" : "0 GB (In-Memory)"}
                     </span>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="text-stone-400 text-[10px] block">ESTIMATED SCAN COST</span>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-neutral-400 text-[10px] block">ESTIMATED SCAN COST</span>
                     <span className={`text-base font-bold ${queryMode === "naive" ? "text-red-600" : "text-emerald-600"}`}>
                       {queryMode === "naive" ? "$45.00" : "$1.12 (-97.5%)"}
                     </span>
@@ -1116,30 +1116,30 @@ WHERE order_date >= '2026-01-01'
             {/* WORKBENCH 5: SLI, SLO & Error Budget Exhaustion Calculator       */}
             {/* ---------------------------------------------------------------- */}
             {activeWorkbench === "error_budget_calculator" && (
-              <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
-                  <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+                  <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
                     <Gauge size={18} className="text-orange-600" />
                     <span>SLI, SLO & Error Budget Exhaustion Calculator</span>
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Calculate monthly permitted unreliability budgets and observe how incident downtime triggers automatic deployment freezes under Google SRE practices.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   {/* Left: Input parameters */}
-                  <div className="space-y-4 p-5 rounded-xl bg-stone-50 border border-stone-200 text-xs">
-                    <span className="font-bold text-stone-800 uppercase tracking-wider text-[11px] block border-b border-stone-200 pb-2">
+                  <div className="space-y-4 p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                    <span className="font-bold text-[#111111] uppercase tracking-wider text-[11px] block border-b border-[#E5E5E5] pb-2">
                       Target Service Level
                     </span>
 
                     <div>
-                      <label className="block text-[11px] font-semibold text-stone-700 mb-1">Monthly Availability SLO:</label>
+                      <label className="block text-[11px] font-semibold text-[#555555] mb-1">Monthly Availability SLO:</label>
                       <select
                         value={targetSloPct}
                         onChange={(e) => setTargetSloPct(parseFloat(e.target.value))}
-                        className="w-full text-xs font-mono p-2 rounded-lg border border-stone-300 bg-white"
+                        className="w-full text-xs font-mono p-2 rounded-lg border border-[#D4D4D8] bg-white"
                       >
                         <option value="99.9">99.9% (Three Nines - Enterprise Default)</option>
                         <option value="99.5">99.5% (High Reliability)</option>
@@ -1149,8 +1149,8 @@ WHERE order_date >= '2026-01-01'
 
                     <div>
                       <div className="flex justify-between text-xs mb-1">
-                        <span className="font-semibold text-stone-700">Recorded Outage / Stale Window:</span>
-                        <span className="font-mono font-bold text-stone-900">{consumedOutageMins} minutes</span>
+                        <span className="font-semibold text-[#555555]">Recorded Outage / Stale Window:</span>
+                        <span className="font-mono font-bold text-[#111111]">{consumedOutageMins} minutes</span>
                       </div>
                       <input
                         type="range"
@@ -1164,8 +1164,8 @@ WHERE order_date >= '2026-01-01'
                   </div>
 
                   {/* Middle & Right: Budget Visualization */}
-                  <div className="md:col-span-2 p-5 rounded-xl bg-stone-900 text-stone-200 space-y-4">
-                    <div className="flex items-center justify-between border-b border-stone-800 pb-2">
+                  <div className="md:col-span-2 p-5 rounded-xl bg-[#111111] text-neutral-200 space-y-4">
+                    <div className="flex items-center justify-between border-b border-[#111111] pb-2">
                       <span className="text-orange-400 font-mono text-xs font-bold uppercase flex items-center gap-1.5">
                         <Gauge size={14} />
                         <span>Monthly 30-Day Window (43,200 Total Minutes)</span>
@@ -1178,16 +1178,16 @@ WHERE order_date >= '2026-01-01'
                     </div>
 
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs font-mono">
-                      <div className="p-3 rounded bg-stone-800 border border-stone-700">
-                        <span className="text-stone-400 text-[10px] block">TOTAL BUDGET ALLOCATED:</span>
-                        <span className="text-sm font-bold text-stone-100">{totalErrorBudgetMins} minutes</span>
+                      <div className="p-3 rounded bg-[#262626] border border-[#3F3F46]">
+                        <span className="text-neutral-400 text-[10px] block">TOTAL BUDGET ALLOCATED:</span>
+                        <span className="text-sm font-bold text-neutral-100">{totalErrorBudgetMins} minutes</span>
                       </div>
-                      <div className="p-3 rounded bg-stone-800 border border-stone-700">
-                        <span className="text-stone-400 text-[10px] block">OUTAGE CONSUMED:</span>
+                      <div className="p-3 rounded bg-[#262626] border border-[#3F3F46]">
+                        <span className="text-neutral-400 text-[10px] block">OUTAGE CONSUMED:</span>
                         <span className="text-sm font-bold text-orange-400">{consumedOutageMins} minutes</span>
                       </div>
-                      <div className="p-3 rounded bg-stone-800 border border-stone-700">
-                        <span className="text-stone-400 text-[10px] block">BUDGET REMAINING:</span>
+                      <div className="p-3 rounded bg-[#262626] border border-[#3F3F46]">
+                        <span className="text-neutral-400 text-[10px] block">BUDGET REMAINING:</span>
                         <span className={`text-sm font-bold ${remainingBudgetMins <= 0 ? "text-red-400 font-extrabold" : "text-emerald-400"}`}>
                           {remainingBudgetMins} minutes
                         </span>
@@ -1206,7 +1206,7 @@ WHERE order_date >= '2026-01-01'
                           </p>
                         </div>
                       ) : (
-                        <p className="text-[11px] text-stone-400 leading-relaxed font-mono">
+                        <p className="text-[11px] text-neutral-400 leading-relaxed font-mono">
                           Healthy SRE posture: The team possesses sufficient error budget ({remainingBudgetMins} mins) to conduct planned infrastructure upgrades and continuous deployments without risking SLA violation penalties.
                         </p>
                       )}
@@ -1222,14 +1222,14 @@ WHERE order_date >= '2026-01-01'
             {activeWorkbench === "production_readiness_quiz" && (
               <div className="space-y-6">
                 {/* 19-Point Production Readiness Review Checklist */}
-                <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-4">
+                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                     <div>
-                      <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+                      <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
                         <CheckCircle2 size={18} className="text-orange-600" />
                         <span>Data Engineering Production Readiness Review (PRR) Checklist</span>
                       </h3>
-                      <p className="text-xs text-stone-600 mt-1">
+                      <p className="text-xs text-[#555555] mt-1">
                         19-point certification checklist verifying correctness, observability, recovery, and performance before deploying to production.
                       </p>
                     </div>
@@ -1268,13 +1268,13 @@ WHERE order_date >= '2026-01-01'
                           className={`text-left p-2.5 rounded-xl border text-xs flex items-center gap-2.5 transition-all ${
                             isChecked
                               ? "bg-emerald-50/70 border-emerald-300 text-emerald-950 font-medium"
-                              : "bg-stone-50 border-stone-200 text-stone-600 hover:bg-stone-100"
+                              : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                           }`}
                         >
                           {isChecked ? (
                             <CheckSquare size={16} className="text-emerald-600 shrink-0" />
                           ) : (
-                            <Square size={16} className="text-stone-400 shrink-0" />
+                            <Square size={16} className="text-neutral-400 shrink-0" />
                           )}
                           <span className="leading-snug">{item.text}</span>
                         </button>
@@ -1284,14 +1284,14 @@ WHERE order_date >= '2026-01-01'
                 </div>
 
                 {/* 15-Question Quiz Card */}
-                <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-4">
+                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                     <div>
-                      <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+                      <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
                         <Sparkles size={18} className="text-orange-600" />
                         <span>Module 21 Mastery Assessment: 15 Reliability Certification Questions</span>
                       </h3>
-                      <p className="text-xs text-stone-600 mt-1">
+                      <p className="text-xs text-[#555555] mt-1">
                         Evaluate knowledge across DRE principles, 5 observability pillars, SLI/SLO/SLA, circuit breakers, RPO/RTO, data skew, and FinOps unit economics.
                       </p>
                     </div>
@@ -1305,7 +1305,7 @@ WHERE order_date >= '2026-01-01'
                             setShowQuizResults(false);
                             setQuizAnswers({});
                           }}
-                          className="px-3 py-1.5 bg-stone-800 text-white rounded-lg text-xs font-semibold hover:bg-stone-900"
+                          className="px-3 py-1.5 bg-[#262626] text-white rounded-lg text-xs font-semibold hover:bg-[#111111]"
                         >
                           Retry Assessment
                         </button>
@@ -1329,13 +1329,13 @@ WHERE order_date >= '2026-01-01'
                       return (
                         <div
                           key={qIdx}
-                          className="p-4 sm:p-5 rounded-xl border border-stone-200 bg-stone-50/50 space-y-3"
+                          className="p-4 sm:p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-3"
                         >
                           <div className="flex items-start gap-2.5">
-                            <span className="w-5 h-5 rounded-full bg-stone-200 text-stone-700 font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                            <span className="w-5 h-5 rounded-full bg-[#E5E5E5] text-[#555555] font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                               {qIdx + 1}
                             </span>
-                            <h4 className="text-xs sm:text-sm font-bold text-stone-900 leading-snug">
+                            <h4 className="text-xs sm:text-sm font-bold text-[#111111] leading-snug">
                               {q.q}
                             </h4>
                           </div>
@@ -1343,7 +1343,7 @@ WHERE order_date >= '2026-01-01'
                           <div className="grid grid-cols-1 gap-2 pl-7">
                             {q.options.map((opt, optIdx) => {
                               const isSelected = selectedOpt === optIdx;
-                              let btnClass = "bg-white border-stone-200 text-stone-700 hover:bg-stone-100";
+                              let btnClass = "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]";
 
                               if (isSubmitted) {
                                 if (optIdx === q.answer) {
@@ -1361,7 +1361,7 @@ WHERE order_date >= '2026-01-01'
                                   onClick={() => handleSelectQuizAnswer(qIdx, optIdx)}
                                   className={`w-full text-left p-3 rounded-lg border text-xs transition-all flex items-start gap-2 ${btnClass}`}
                                 >
-                                  <span className="font-mono text-[11px] text-stone-400 shrink-0 mt-0.5">
+                                  <span className="font-mono text-[11px] text-neutral-400 shrink-0 mt-0.5">
                                     {String.fromCharCode(65 + optIdx)}.
                                   </span>
                                   <span className="leading-relaxed flex-1">{opt}</span>
@@ -1372,8 +1372,8 @@ WHERE order_date >= '2026-01-01'
 
                           {isSubmitted && (
                             <div className="pl-7 pt-2">
-                              <div className="p-3 rounded-lg bg-stone-100 border border-stone-200 text-[11px] text-stone-700 leading-relaxed font-mono">
-                                <span className="font-bold text-stone-900 block mb-1">Technical Explanation:</span>
+                              <div className="p-3 rounded-lg bg-[#F4F4F5] border border-[#E5E5E5] text-[11px] text-[#555555] leading-relaxed font-mono">
+                                <span className="font-bold text-[#111111] block mb-1">Technical Explanation:</span>
                                 {q.exp}
                               </div>
                             </div>

@@ -29,14 +29,14 @@ export function LoraLowRankMatrixDecompositionVisualizer() {
   const loraMemoryMb = (loraParameters * 2) / (1024 * 1024);
 
   return (
-    <div className="bg-stone-900 text-stone-100 p-5 rounded-2xl border border-stone-800 shadow-xl space-y-5">
-      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-stone-800 pb-3">
+    <div className="bg-[#111111] text-neutral-100 p-5 rounded-2xl border border-[#111111] shadow-xl space-y-5">
+      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-[#111111] pb-3">
         <div>
-          <h3 className="font-bold text-base text-stone-100 flex items-center gap-2">
+          <h3 className="font-bold text-base text-neutral-100 flex items-center gap-2">
             <Layers className="text-amber-400" size={18} />
             LoRA Low-Rank Decomposition &amp; Parameter Reduction Visualizer
           </h3>
-          <p className="text-xs text-stone-400">
+          <p className="text-xs text-neutral-400">
             Decompose weight update &Delta;W &isin; &#8477;<sup>d&times;d</sup> into B &isin; &#8477;<sup>d&times;r</sup> and A &isin; &#8477;<sup>r&times;d</sup> (r &ll; d)
           </p>
         </div>
@@ -47,8 +47,8 @@ export function LoraLowRankMatrixDecompositionVisualizer() {
 
       {/* Interactive Sliders */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-mono">
-        <div className="bg-stone-950 p-4 rounded-xl border border-stone-800 space-y-2">
-          <div className="flex justify-between text-stone-300">
+        <div className="bg-[#111111] p-4 rounded-xl border border-[#111111] space-y-2">
+          <div className="flex justify-between text-neutral-300">
             <span>Hidden Dimension (d)</span>
             <span className="font-bold text-amber-400">{dimension}</span>
           </div>
@@ -59,21 +59,21 @@ export function LoraLowRankMatrixDecompositionVisualizer() {
                 onClick={() => setDimension(d)}
                 className={`px-2 py-1 rounded text-[11px] transition-all ${
                   dimension === d
-                    ? "bg-amber-500 text-stone-950 font-bold"
-                    : "bg-stone-800 text-stone-400 hover:bg-stone-700"
+                    ? "bg-amber-500 text-[#111111] font-bold"
+                    : "bg-[#262626] text-neutral-400 hover:bg-[#3F3F46]"
                 }`}
               >
                 {d}
               </button>
             ))}
           </div>
-          <span className="text-[10px] text-stone-500 block">Typical for 1.5B (1536), 7B (4096), 70B (8192)</span>
+          <span className="text-[10px] text-[#6B6B6B] block">Typical for 1.5B (1536), 7B (4096), 70B (8192)</span>
         </div>
 
-        <div className="bg-stone-950 p-4 rounded-xl border border-stone-800 space-y-2">
-          <div className="flex justify-between text-stone-300">
+        <div className="bg-[#111111] p-4 rounded-xl border border-[#111111] space-y-2">
+          <div className="flex justify-between text-neutral-300">
             <span>LoRA Rank (r)</span>
-            <span className="font-bold text-sky-400">r = {rank}</span>
+            <span className="font-bold text-neutral-300">r = {rank}</span>
           </div>
           <div className="flex gap-1.5 flex-wrap pt-1">
             {[4, 8, 16, 32, 64].map((rVal) => (
@@ -82,21 +82,21 @@ export function LoraLowRankMatrixDecompositionVisualizer() {
                 onClick={() => setRank(rVal)}
                 className={`px-2 py-1 rounded text-[11px] transition-all ${
                   rank === rVal
-                    ? "bg-sky-500 text-stone-950 font-bold"
-                    : "bg-stone-800 text-stone-400 hover:bg-stone-700"
+                    ? "bg-[#3F3F46] text-[#111111] font-bold"
+                    : "bg-[#262626] text-neutral-400 hover:bg-[#3F3F46]"
                 }`}
               >
                 {rVal}
               </button>
             ))}
           </div>
-          <span className="text-[10px] text-stone-500 block">Inner intrinsic bottleneck dimension</span>
+          <span className="text-[10px] text-[#6B6B6B] block">Inner intrinsic bottleneck dimension</span>
         </div>
 
-        <div className="bg-stone-950 p-4 rounded-xl border border-stone-800 space-y-2">
-          <div className="flex justify-between text-stone-300">
+        <div className="bg-[#111111] p-4 rounded-xl border border-[#111111] space-y-2">
+          <div className="flex justify-between text-neutral-300">
             <span>Scaling Factor (&alpha;)</span>
-            <span className="font-bold text-purple-400">&alpha; = {alpha}</span>
+            <span className="font-bold text-[#FF8A57]">&alpha; = {alpha}</span>
           </div>
           <div className="flex gap-1.5 flex-wrap pt-1">
             {[8, 16, 32, 64].map((a) => (
@@ -105,94 +105,94 @@ export function LoraLowRankMatrixDecompositionVisualizer() {
                 onClick={() => setAlpha(a)}
                 className={`px-2 py-1 rounded text-[11px] transition-all ${
                   alpha === a
-                    ? "bg-purple-500 text-stone-950 font-bold"
-                    : "bg-stone-800 text-stone-400 hover:bg-stone-700"
+                    ? "bg-[#FF6B2C] text-[#111111] font-bold"
+                    : "bg-[#262626] text-neutral-400 hover:bg-[#3F3F46]"
                 }`}
               >
                 {a}
               </button>
             ))}
           </div>
-          <span className="text-[10px] text-stone-500 block">Typically 2&times;r for optimal gradient scale</span>
+          <span className="text-[10px] text-[#6B6B6B] block">Typically 2&times;r for optimal gradient scale</span>
         </div>
       </div>
 
       {/* Visual Mathematical Decomposition */}
-      <div className="bg-stone-950 p-5 rounded-xl border border-stone-800 space-y-4">
-        <div className="text-xs font-mono text-stone-400 text-center">
+      <div className="bg-[#111111] p-5 rounded-xl border border-[#111111] space-y-4">
+        <div className="text-xs font-mono text-neutral-400 text-center">
           W&prime; = W<sub>0</sub> (Frozen) + (&alpha; / r) &middot; B &times; A
         </div>
 
         <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-xs font-mono">
           {/* Base Matrix W0 */}
           <div className="flex flex-col items-center">
-            <div className="w-28 h-28 rounded-lg bg-stone-800 border-2 border-stone-600 flex flex-col items-center justify-center text-center p-2 relative">
-              <span className="text-stone-300 font-bold">W<sub>0</sub></span>
-              <span className="text-[10px] text-stone-500 mt-1">{dimension}&times;{dimension}</span>
+            <div className="w-28 h-28 rounded-lg bg-[#262626] border-2 border-[#3F3F46] flex flex-col items-center justify-center text-center p-2 relative">
+              <span className="text-neutral-300 font-bold">W<sub>0</sub></span>
+              <span className="text-[10px] text-[#6B6B6B] mt-1">{dimension}&times;{dimension}</span>
               <span className="text-[9px] text-rose-400 font-bold absolute bottom-1.5">FROZEN</span>
             </div>
-            <span className="text-[11px] text-stone-400 mt-1">Base Matrix</span>
+            <span className="text-[11px] text-neutral-400 mt-1">Base Matrix</span>
           </div>
 
           <span className="text-xl font-bold text-amber-400">+</span>
 
           {/* Matrix B */}
           <div className="flex flex-col items-center">
-            <div className="w-8 h-28 rounded-lg bg-sky-950 border-2 border-sky-500 flex flex-col items-center justify-center text-center p-1 relative">
-              <span className="text-sky-300 font-bold">B</span>
-              <span className="text-[9px] text-sky-400 mt-1">{dimension}&times;{rank}</span>
-              <span className="text-[8px] text-stone-400 absolute bottom-1">zeros</span>
+            <div className="w-8 h-28 rounded-lg bg-[#111111] border-2 border-[#3F3F46] flex flex-col items-center justify-center text-center p-1 relative">
+              <span className="text-neutral-300 font-bold">B</span>
+              <span className="text-[9px] text-neutral-300 mt-1">{dimension}&times;{rank}</span>
+              <span className="text-[8px] text-neutral-400 absolute bottom-1">zeros</span>
             </div>
-            <span className="text-[11px] text-stone-400 mt-1">Adapter B</span>
+            <span className="text-[11px] text-neutral-400 mt-1">Adapter B</span>
           </div>
 
-          <span className="text-lg font-bold text-stone-500">&times;</span>
+          <span className="text-lg font-bold text-[#6B6B6B]">&times;</span>
 
           {/* Matrix A */}
           <div className="flex flex-col items-center">
-            <div className="w-28 h-8 rounded-lg bg-purple-950 border-2 border-purple-500 flex flex-col items-center justify-center text-center p-1 relative">
-              <span className="text-purple-300 font-bold">A</span>
-              <span className="text-[9px] text-purple-400">{rank}&times;{dimension}</span>
-              <span className="text-[8px] text-stone-400 absolute right-1">N(0,&sigma;)</span>
+            <div className="w-28 h-8 rounded-lg bg-[#9A3412] border-2 border-[#FF6B2C] flex flex-col items-center justify-center text-center p-1 relative">
+              <span className="text-[#FFD4C0] font-bold">A</span>
+              <span className="text-[9px] text-[#FF8A57]">{rank}&times;{dimension}</span>
+              <span className="text-[8px] text-neutral-400 absolute right-1">N(0,&sigma;)</span>
             </div>
-            <span className="text-[11px] text-stone-400 mt-1">Adapter A</span>
+            <span className="text-[11px] text-neutral-400 mt-1">Adapter A</span>
           </div>
 
           <span className="text-xl font-bold text-amber-400">=</span>
 
           {/* Effective Adapted W' */}
           <div className="flex flex-col items-center">
-            <div className="w-28 h-28 rounded-lg bg-gradient-to-br from-amber-950/40 to-stone-800 border-2 border-amber-500 flex flex-col items-center justify-center text-center p-2">
+            <div className="w-28 h-28 rounded-lg bg-gradient-to-br from-amber-950/40 to-[#262626] border-2 border-amber-500 flex flex-col items-center justify-center text-center p-2">
               <span className="text-amber-300 font-bold">W&prime;</span>
-              <span className="text-[10px] text-stone-400 mt-1">{dimension}&times;{dimension}</span>
+              <span className="text-[10px] text-neutral-400 mt-1">{dimension}&times;{dimension}</span>
               <span className="text-[9px] text-emerald-400 font-bold mt-1">ADAPTED</span>
             </div>
-            <span className="text-[11px] text-stone-400 mt-1">Adapted Weight</span>
+            <span className="text-[11px] text-neutral-400 mt-1">Adapted Weight</span>
           </div>
         </div>
       </div>
 
       {/* Metrics Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
-        <div className="p-3 bg-stone-950 rounded-xl border border-stone-800">
-          <span className="text-stone-500 block text-[11px]">Full Matrix Parameters</span>
-          <span className="text-base font-bold text-stone-300">{(fullParameters / 1e6).toFixed(2)}M</span>
-          <span className="text-[10px] text-stone-500 block">{fullMemoryMb.toFixed(1)} MB (FP16)</span>
+        <div className="p-3 bg-[#111111] rounded-xl border border-[#111111]">
+          <span className="text-[#6B6B6B] block text-[11px]">Full Matrix Parameters</span>
+          <span className="text-base font-bold text-neutral-300">{(fullParameters / 1e6).toFixed(2)}M</span>
+          <span className="text-[10px] text-[#6B6B6B] block">{fullMemoryMb.toFixed(1)} MB (FP16)</span>
         </div>
-        <div className="p-3 bg-stone-950 rounded-xl border border-stone-800">
-          <span className="text-stone-500 block text-[11px]">LoRA Trainable Params</span>
-          <span className="text-base font-bold text-sky-400">{(loraParameters / 1e3).toFixed(1)}K</span>
-          <span className="text-[10px] text-stone-500 block">{loraMemoryMb.toFixed(2)} MB (FP16)</span>
+        <div className="p-3 bg-[#111111] rounded-xl border border-[#111111]">
+          <span className="text-[#6B6B6B] block text-[11px]">LoRA Trainable Params</span>
+          <span className="text-base font-bold text-neutral-300">{(loraParameters / 1e3).toFixed(1)}K</span>
+          <span className="text-[10px] text-[#6B6B6B] block">{loraMemoryMb.toFixed(2)} MB (FP16)</span>
         </div>
-        <div className="p-3 bg-stone-950 rounded-xl border border-stone-800">
-          <span className="text-stone-500 block text-[11px]">Parameter Reduction</span>
+        <div className="p-3 bg-[#111111] rounded-xl border border-[#111111]">
+          <span className="text-[#6B6B6B] block text-[11px]">Parameter Reduction</span>
           <span className="text-base font-bold text-emerald-400">{parameterReduction.toFixed(2)}%</span>
-          <span className="text-[10px] text-stone-500 block">{(fullParameters / loraParameters).toFixed(0)}x fewer weights</span>
+          <span className="text-[10px] text-[#6B6B6B] block">{(fullParameters / loraParameters).toFixed(0)}x fewer weights</span>
         </div>
-        <div className="p-3 bg-stone-950 rounded-xl border border-stone-800">
-          <span className="text-stone-500 block text-[11px]">Effective Scaling</span>
-          <span className="text-base font-bold text-purple-400">{scalingFactor.toFixed(2)}x</span>
-          <span className="text-[10px] text-stone-500 block">&Delta;W multiplier</span>
+        <div className="p-3 bg-[#111111] rounded-xl border border-[#111111]">
+          <span className="text-[#6B6B6B] block text-[11px]">Effective Scaling</span>
+          <span className="text-base font-bold text-[#FF8A57]">{scalingFactor.toFixed(2)}x</span>
+          <span className="text-[10px] text-[#6B6B6B] block">&Delta;W multiplier</span>
         </div>
       </div>
     </div>
@@ -243,14 +243,14 @@ export function FineTuningVsRagVsPromptMatrixComparator() {
   const current = scenarios[selectedScenarioIdx];
 
   return (
-    <div className="bg-stone-900 text-stone-100 p-5 rounded-2xl border border-stone-800 shadow-xl space-y-5">
-      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-stone-800 pb-3">
+    <div className="bg-[#111111] text-neutral-100 p-5 rounded-2xl border border-[#111111] shadow-xl space-y-5">
+      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-[#111111] pb-3">
         <div>
-          <h3 className="font-bold text-base text-stone-100 flex items-center gap-2">
-            <Sliders className="text-sky-400" size={18} />
+          <h3 className="font-bold text-base text-neutral-100 flex items-center gap-2">
+            <Sliders className="text-neutral-300" size={18} />
             Fine-Tuning vs. Prompt Engineering vs. RAG Architecture Selector
           </h3>
-          <p className="text-xs text-stone-400">
+          <p className="text-xs text-neutral-400">
             Select an enterprise scenario to evaluate trade-offs across cost, latency, knowledge recency, and behavioral adherence.
           </p>
         </div>
@@ -264,34 +264,34 @@ export function FineTuningVsRagVsPromptMatrixComparator() {
             onClick={() => setSelectedScenarioIdx(idx)}
             className={`p-3 rounded-xl text-left border transition-all ${
               selectedScenarioIdx === idx
-                ? "bg-sky-500/20 border-sky-500 text-sky-200 font-semibold shadow-xs"
-                : "bg-stone-950 border-stone-800 text-stone-400 hover:bg-stone-850"
+                ? "bg-[#3F3F46]/20 border-[#3F3F46] text-neutral-100 font-semibold shadow-xs"
+                : "bg-[#111111] border-[#111111] text-neutral-400 hover:bg-[#1C1C1C]"
             }`}
           >
             <div className="font-bold truncate">{sc.name}</div>
-            <div className="text-[11px] text-stone-500 line-clamp-2 mt-1">{sc.description}</div>
+            <div className="text-[11px] text-[#6B6B6B] line-clamp-2 mt-1">{sc.description}</div>
           </button>
         ))}
       </div>
 
       {/* Selected Scenario Analysis Card */}
-      <div className="p-4 bg-stone-950 rounded-xl border border-stone-800 space-y-3">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-850 pb-2">
+      <div className="p-4 bg-[#111111] rounded-xl border border-[#111111] space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#262626] pb-2">
           <div>
-            <span className="text-[10px] font-mono uppercase tracking-wider text-stone-500 block">Recommended Strategy</span>
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[#6B6B6B] block">Recommended Strategy</span>
             <span className="text-base font-bold text-amber-400">{current.recommendation}</span>
           </div>
-          <span className="text-xs text-stone-400 max-w-md">{current.reason}</span>
+          <span className="text-xs text-neutral-400 max-w-md">{current.reason}</span>
         </div>
 
         {/* Fit Score Bars */}
         <div className="space-y-2.5 text-xs font-mono pt-1">
           <div>
-            <div className="flex justify-between text-stone-400 text-[11px] mb-1">
+            <div className="flex justify-between text-neutral-400 text-[11px] mb-1">
               <span>Supervised Fine-Tuning (SFT / QLoRA)</span>
               <span className="font-bold text-amber-400">{current.scores.fineTuning}% Match</span>
             </div>
-            <div className="w-full h-2 bg-stone-900 rounded-full overflow-hidden">
+            <div className="w-full h-2 bg-[#111111] rounded-full overflow-hidden">
               <div
                 style={{ width: `${current.scores.fineTuning}%` }}
                 className="h-full bg-amber-500 transition-all duration-300"
@@ -300,27 +300,27 @@ export function FineTuningVsRagVsPromptMatrixComparator() {
           </div>
 
           <div>
-            <div className="flex justify-between text-stone-400 text-[11px] mb-1">
+            <div className="flex justify-between text-neutral-400 text-[11px] mb-1">
               <span>Retrieval-Augmented Generation (RAG)</span>
-              <span className="font-bold text-sky-400">{current.scores.rag}% Match</span>
+              <span className="font-bold text-neutral-300">{current.scores.rag}% Match</span>
             </div>
-            <div className="w-full h-2 bg-stone-900 rounded-full overflow-hidden">
+            <div className="w-full h-2 bg-[#111111] rounded-full overflow-hidden">
               <div
                 style={{ width: `${current.scores.rag}%` }}
-                className="h-full bg-sky-500 transition-all duration-300"
+                className="h-full bg-[#3F3F46] transition-all duration-300"
               />
             </div>
           </div>
 
           <div>
-            <div className="flex justify-between text-stone-400 text-[11px] mb-1">
+            <div className="flex justify-between text-neutral-400 text-[11px] mb-1">
               <span>Prompt Engineering (In-Context)</span>
-              <span className="font-bold text-purple-400">{current.scores.prompt}% Match</span>
+              <span className="font-bold text-[#FF8A57]">{current.scores.prompt}% Match</span>
             </div>
-            <div className="w-full h-2 bg-stone-900 rounded-full overflow-hidden">
+            <div className="w-full h-2 bg-[#111111] rounded-full overflow-hidden">
               <div
                 style={{ width: `${current.scores.prompt}%` }}
-                className="h-full bg-purple-500 transition-all duration-300"
+                className="h-full bg-[#FF6B2C] transition-all duration-300"
               />
             </div>
           </div>
@@ -354,14 +354,14 @@ export function QloraMemorySavingsCalculator() {
   const qloraTotalGib = qloraWeightAndOptGib + qloraActivationsGib;
 
   return (
-    <div className="bg-stone-900 text-stone-100 p-5 rounded-2xl border border-stone-800 shadow-xl space-y-5">
-      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-stone-800 pb-3">
+    <div className="bg-[#111111] text-neutral-100 p-5 rounded-2xl border border-[#111111] shadow-xl space-y-5">
+      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-[#111111] pb-3">
         <div>
-          <h3 className="font-bold text-base text-stone-100 flex items-center gap-2">
+          <h3 className="font-bold text-base text-neutral-100 flex items-center gap-2">
             <Cpu className="text-emerald-400" size={18} />
             QLoRA VRAM Footprint &amp; Hardware Compatibility Calculator
           </h3>
-          <p className="text-xs text-stone-400">
+          <p className="text-xs text-neutral-400">
             Compare peak training memory across Full Fine-Tuning, Standard LoRA (FP16), and QLoRA (4-bit NF4).
           </p>
         </div>
@@ -369,8 +369,8 @@ export function QloraMemorySavingsCalculator() {
 
       {/* Inputs */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
-        <div className="bg-stone-950 p-3 rounded-xl border border-stone-800 space-y-1.5">
-          <span className="text-stone-400 block">Model Size:</span>
+        <div className="bg-[#111111] p-3 rounded-xl border border-[#111111] space-y-1.5">
+          <span className="text-neutral-400 block">Model Size:</span>
           <div className="flex gap-1.5">
             {[1.5, 7, 14, 70].map((m) => (
               <button
@@ -378,8 +378,8 @@ export function QloraMemorySavingsCalculator() {
                 onClick={() => setModelBillion(m)}
                 className={`flex-1 py-1 rounded text-xs transition-all ${
                   modelBillion === m
-                    ? "bg-emerald-500 text-stone-950 font-bold"
-                    : "bg-stone-800 text-stone-400 hover:bg-stone-700"
+                    ? "bg-emerald-500 text-[#111111] font-bold"
+                    : "bg-[#262626] text-neutral-400 hover:bg-[#3F3F46]"
                 }`}
               >
                 {m}B
@@ -388,8 +388,8 @@ export function QloraMemorySavingsCalculator() {
           </div>
         </div>
 
-        <div className="bg-stone-950 p-3 rounded-xl border border-stone-800 space-y-1.5">
-          <div className="flex justify-between text-stone-400">
+        <div className="bg-[#111111] p-3 rounded-xl border border-[#111111] space-y-1.5">
+          <div className="flex justify-between text-neutral-400">
             <span>Per-Device Batch:</span>
             <span className="font-bold text-emerald-400">{batchSize}</span>
           </div>
@@ -400,8 +400,8 @@ export function QloraMemorySavingsCalculator() {
                 onClick={() => setBatchSize(b)}
                 className={`flex-1 py-1 rounded text-xs transition-all ${
                   batchSize === b
-                    ? "bg-emerald-500 text-stone-950 font-bold"
-                    : "bg-stone-800 text-stone-400 hover:bg-stone-700"
+                    ? "bg-emerald-500 text-[#111111] font-bold"
+                    : "bg-[#262626] text-neutral-400 hover:bg-[#3F3F46]"
                 }`}
               >
                 {b}
@@ -410,8 +410,8 @@ export function QloraMemorySavingsCalculator() {
           </div>
         </div>
 
-        <div className="bg-stone-950 p-3 rounded-xl border border-stone-800 space-y-1.5">
-          <div className="flex justify-between text-stone-400">
+        <div className="bg-[#111111] p-3 rounded-xl border border-[#111111] space-y-1.5">
+          <div className="flex justify-between text-neutral-400">
             <span>Sequence Length:</span>
             <span className="font-bold text-emerald-400">{seqLen} tokens</span>
           </div>
@@ -422,8 +422,8 @@ export function QloraMemorySavingsCalculator() {
                 onClick={() => setSeqLen(s)}
                 className={`flex-1 py-1 rounded text-xs transition-all ${
                   seqLen === s
-                    ? "bg-emerald-500 text-stone-950 font-bold"
-                    : "bg-stone-800 text-stone-400 hover:bg-stone-700"
+                    ? "bg-emerald-500 text-[#111111] font-bold"
+                    : "bg-[#262626] text-neutral-400 hover:bg-[#3F3F46]"
                 }`}
               >
                 {s}
@@ -436,35 +436,35 @@ export function QloraMemorySavingsCalculator() {
       {/* Three-Way Comparison Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs font-mono">
         {/* Full Fine-Tuning */}
-        <div className="p-4 rounded-xl bg-stone-950 border border-stone-800 space-y-2">
+        <div className="p-4 rounded-xl bg-[#111111] border border-[#111111] space-y-2">
           <div className="flex justify-between items-center">
-            <span className="font-bold text-stone-300">1. Full Fine-Tuning</span>
+            <span className="font-bold text-neutral-300">1. Full Fine-Tuning</span>
             <span className="text-[10px] px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40">
               FP16 / FP32
             </span>
           </div>
           <div className="text-2xl font-bold text-rose-400">{fullTotalGib.toFixed(1)} GiB</div>
-          <p className="text-[11px] text-stone-500 leading-tight">
+          <p className="text-[11px] text-[#6B6B6B] leading-tight">
             Requires {fullTotalGib > 80 ? "Multi-GPU Cluster (FSDP)" : "Enterprise A100 (80GB)"}.
           </p>
         </div>
 
         {/* Standard LoRA */}
-        <div className="p-4 rounded-xl bg-stone-950 border border-stone-800 space-y-2">
+        <div className="p-4 rounded-xl bg-[#111111] border border-[#111111] space-y-2">
           <div className="flex justify-between items-center">
-            <span className="font-bold text-stone-300">2. Standard LoRA</span>
+            <span className="font-bold text-neutral-300">2. Standard LoRA</span>
             <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">
               FP16 Base
             </span>
           </div>
           <div className="text-2xl font-bold text-amber-400">{loraTotalGib.toFixed(1)} GiB</div>
-          <p className="text-[11px] text-stone-500 leading-tight">
+          <p className="text-[11px] text-[#6B6B6B] leading-tight">
             Fits on {loraTotalGib <= 24 ? "Consumer RTX 4090 (24GB)" : "A100 (80GB)"}.
           </p>
         </div>
 
         {/* QLoRA */}
-        <div className="p-4 rounded-xl bg-stone-950 border border-emerald-500/40 bg-emerald-950/20 space-y-2">
+        <div className="p-4 rounded-xl bg-[#111111] border border-emerald-500/40 bg-emerald-950/20 space-y-2">
           <div className="flex justify-between items-center">
             <span className="font-bold text-emerald-300">3. QLoRA (NF4)</span>
             <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">
@@ -472,7 +472,7 @@ export function QloraMemorySavingsCalculator() {
             </span>
           </div>
           <div className="text-2xl font-bold text-emerald-400">{qloraTotalGib.toFixed(1)} GiB</div>
-          <p className="text-[11px] text-stone-400 leading-tight">
+          <p className="text-[11px] text-neutral-400 leading-tight">
             {qloraTotalGib <= 8
               ? "Fits on Laptop / RTX 4060 (8GB)!"
               : qloraTotalGib <= 16
@@ -516,14 +516,14 @@ export function TrainingValidationLossOverfittingCurve() {
   const isOverfitting = lastPoint.valLoss > 1.2 && lastPoint.trainLoss < 0.5;
 
   return (
-    <div className="bg-stone-900 text-stone-100 p-5 rounded-2xl border border-stone-800 shadow-xl space-y-5">
-      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-stone-800 pb-3">
+    <div className="bg-[#111111] text-neutral-100 p-5 rounded-2xl border border-[#111111] shadow-xl space-y-5">
+      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-[#111111] pb-3">
         <div>
-          <h3 className="font-bold text-base text-stone-100 flex items-center gap-2">
-            <TrendingDown className="text-purple-400" size={18} />
+          <h3 className="font-bold text-base text-neutral-100 flex items-center gap-2">
+            <TrendingDown className="text-[#FF8A57]" size={18} />
             Training vs. Validation Loss &amp; Generalization Gap Forensics
           </h3>
-          <p className="text-xs text-stone-400">
+          <p className="text-xs text-neutral-400">
             Simulate training trajectory. Observe the early stopping inflection point and generalization gap.
           </p>
         </div>
@@ -542,10 +542,10 @@ export function TrainingValidationLossOverfittingCurve() {
 
       {/* Controls */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
-        <div className="bg-stone-950 p-3 rounded-xl border border-stone-800 space-y-1.5">
-          <div className="flex justify-between text-stone-400">
+        <div className="bg-[#111111] p-3 rounded-xl border border-[#111111] space-y-1.5">
+          <div className="flex justify-between text-neutral-400">
             <span>Learning Rate:</span>
-            <span className="font-bold text-purple-400">{`2e${learningRateExp}`}</span>
+            <span className="font-bold text-[#FF8A57]">{`2e${learningRateExp}`}</span>
           </div>
           <div className="flex gap-1.5">
             {[-5, -4, -3].map((exp) => (
@@ -554,8 +554,8 @@ export function TrainingValidationLossOverfittingCurve() {
                 onClick={() => setLearningRateExp(exp)}
                 className={`flex-1 py-1 rounded text-xs transition-all ${
                   learningRateExp === exp
-                    ? "bg-purple-500 text-stone-950 font-bold"
-                    : "bg-stone-800 text-stone-400 hover:bg-stone-700"
+                    ? "bg-[#FF6B2C] text-[#111111] font-bold"
+                    : "bg-[#262626] text-neutral-400 hover:bg-[#3F3F46]"
                 }`}
               >
                 {`2e${exp}`}
@@ -564,10 +564,10 @@ export function TrainingValidationLossOverfittingCurve() {
           </div>
         </div>
 
-        <div className="bg-stone-950 p-3 rounded-xl border border-stone-800 space-y-1.5">
-          <div className="flex justify-between text-stone-400">
+        <div className="bg-[#111111] p-3 rounded-xl border border-[#111111] space-y-1.5">
+          <div className="flex justify-between text-neutral-400">
             <span>Training Epochs:</span>
-            <span className="font-bold text-purple-400">{epochs}</span>
+            <span className="font-bold text-[#FF8A57]">{epochs}</span>
           </div>
           <div className="flex gap-1.5">
             {[2, 3, 5, 8].map((ep) => (
@@ -576,8 +576,8 @@ export function TrainingValidationLossOverfittingCurve() {
                 onClick={() => setEpochs(ep)}
                 className={`flex-1 py-1 rounded text-xs transition-all ${
                   epochs === ep
-                    ? "bg-purple-500 text-stone-950 font-bold"
-                    : "bg-stone-800 text-stone-400 hover:bg-stone-700"
+                    ? "bg-[#FF6B2C] text-[#111111] font-bold"
+                    : "bg-[#262626] text-neutral-400 hover:bg-[#3F3F46]"
                 }`}
               >
                 {ep}
@@ -586,10 +586,10 @@ export function TrainingValidationLossOverfittingCurve() {
           </div>
         </div>
 
-        <div className="bg-stone-950 p-3 rounded-xl border border-stone-800 space-y-1.5">
-          <div className="flex justify-between text-stone-400">
+        <div className="bg-[#111111] p-3 rounded-xl border border-[#111111] space-y-1.5">
+          <div className="flex justify-between text-neutral-400">
             <span>LoRA Dropout:</span>
-            <span className="font-bold text-purple-400">{dropoutRate}</span>
+            <span className="font-bold text-[#FF8A57]">{dropoutRate}</span>
           </div>
           <div className="flex gap-1.5">
             {[0.0, 0.05, 0.1, 0.2].map((dp) => (
@@ -598,8 +598,8 @@ export function TrainingValidationLossOverfittingCurve() {
                 onClick={() => setDropoutRate(dp)}
                 className={`flex-1 py-1 rounded text-xs transition-all ${
                   dropoutRate === dp
-                    ? "bg-purple-500 text-stone-950 font-bold"
-                    : "bg-stone-800 text-stone-400 hover:bg-stone-700"
+                    ? "bg-[#FF6B2C] text-[#111111] font-bold"
+                    : "bg-[#262626] text-neutral-400 hover:bg-[#3F3F46]"
                 }`}
               >
                 {dp}
@@ -610,10 +610,10 @@ export function TrainingValidationLossOverfittingCurve() {
       </div>
 
       {/* Simulated Loss Curve Table / Bars */}
-      <div className="bg-stone-950 p-4 rounded-xl border border-stone-800 space-y-2">
-        <div className="flex justify-between text-xs font-mono text-stone-400">
+      <div className="bg-[#111111] p-4 rounded-xl border border-[#111111] space-y-2">
+        <div className="flex justify-between text-xs font-mono text-neutral-400">
           <span className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span> Training Loss
+            <span className="w-2.5 h-2.5 rounded-full bg-[#3F3F46] inline-block"></span> Training Loss
           </span>
           <span className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> Validation Loss
@@ -629,7 +629,7 @@ export function TrainingValidationLossOverfittingCurve() {
                 <div className="w-full flex gap-0.5 items-end justify-center h-full">
                   <div
                     style={{ height: `${trainHeight}%` }}
-                    className="w-1.5 bg-sky-400 rounded-t-sm"
+                    className="w-1.5 bg-[#3F3F46] rounded-t-sm"
                     title={`Step ${dp.step} Train: ${dp.trainLoss.toFixed(2)}`}
                   />
                   <div
@@ -638,14 +638,14 @@ export function TrainingValidationLossOverfittingCurve() {
                     title={`Step ${dp.step} Val: ${dp.valLoss.toFixed(2)}`}
                   />
                 </div>
-                <span className="text-[9px] font-mono text-stone-500 mt-1">s{dp.step}</span>
+                <span className="text-[9px] font-mono text-[#6B6B6B] mt-1">s{dp.step}</span>
               </div>
             );
           })}
         </div>
 
-        <div className="text-[11px] font-mono text-stone-400 pt-2 border-t border-stone-850 flex justify-between">
-          <span>Final Train Loss: <strong className="text-sky-400">{lastPoint.trainLoss.toFixed(2)}</strong></span>
+        <div className="text-[11px] font-mono text-neutral-400 pt-2 border-t border-[#262626] flex justify-between">
+          <span>Final Train Loss: <strong className="text-neutral-300">{lastPoint.trainLoss.toFixed(2)}</strong></span>
           <span>Final Val Loss: <strong className="text-amber-400">{lastPoint.valLoss.toFixed(2)}</strong></span>
           <span>Gap: <strong className={isOverfitting ? "text-rose-400" : "text-emerald-400"}>+{(lastPoint.valLoss - lastPoint.trainLoss).toFixed(2)}</strong></span>
         </div>
@@ -684,14 +684,14 @@ export function LoRaModelMergeAndUnloadSimulator() {
   ];
 
   return (
-    <div className="bg-stone-900 text-stone-100 p-5 rounded-2xl border border-stone-800 shadow-xl space-y-5">
-      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-stone-800 pb-3">
+    <div className="bg-[#111111] text-neutral-100 p-5 rounded-2xl border border-[#111111] shadow-xl space-y-5">
+      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-[#111111] pb-3">
         <div>
-          <h3 className="font-bold text-base text-stone-100 flex items-center gap-2">
+          <h3 className="font-bold text-base text-neutral-100 flex items-center gap-2">
             <GitMerge className="text-emerald-400" size={18} />
             LoRA merge_and_unload() Weight Consolidation Stepper
           </h3>
-          <p className="text-xs text-stone-400">
+          <p className="text-xs text-neutral-400">
             Fusing trained low-rank adapters into base model weights for zero-overhead production inference.
           </p>
         </div>
@@ -702,8 +702,8 @@ export function LoRaModelMergeAndUnloadSimulator() {
               onClick={() => setCurrentStage(s)}
               className={`w-7 h-7 rounded-lg font-mono text-xs font-bold transition-all ${
                 currentStage === s
-                  ? "bg-emerald-500 text-stone-950 shadow-md"
-                  : "bg-stone-800 text-stone-400 hover:bg-stone-700"
+                  ? "bg-emerald-500 text-[#111111] shadow-md"
+                  : "bg-[#262626] text-neutral-400 hover:bg-[#3F3F46]"
               }`}
             >
               {s}
@@ -713,32 +713,32 @@ export function LoRaModelMergeAndUnloadSimulator() {
       </div>
 
       {/* Stage Visual Card */}
-      <div className="p-5 bg-stone-950 rounded-xl border border-stone-800 space-y-4">
+      <div className="p-5 bg-[#111111] rounded-xl border border-[#111111] space-y-4">
         <div className="flex items-center gap-2 text-emerald-400 font-mono font-bold text-sm">
           <CheckCircle2 size={16} />
           {stages[currentStage - 1].name}
         </div>
-        <p className="text-xs text-stone-300 leading-relaxed font-sans">
+        <p className="text-xs text-neutral-300 leading-relaxed font-sans">
           {stages[currentStage - 1].desc}
         </p>
 
         {/* Visual State Representation */}
-        <div className="p-4 bg-stone-900 rounded-lg border border-stone-850 flex items-center justify-center gap-4 text-xs font-mono">
+        <div className="p-4 bg-[#111111] rounded-lg border border-[#262626] flex items-center justify-center gap-4 text-xs font-mono">
           {currentStage === 1 && (
             <div className="flex items-center gap-3">
-              <span className="px-3 py-2 rounded bg-stone-800 border border-stone-700 text-stone-300">W<sub>0</sub> (Base FP16)</span>
-              <span className="text-stone-500">+</span>
-              <span className="px-3 py-2 rounded bg-sky-950 border border-sky-500 text-sky-300">LoRA Adapter (B &times; A)</span>
-              <ArrowRight size={14} className="text-stone-500" />
+              <span className="px-3 py-2 rounded bg-[#262626] border border-[#3F3F46] text-neutral-300">W<sub>0</sub> (Base FP16)</span>
+              <span className="text-[#6B6B6B]">+</span>
+              <span className="px-3 py-2 rounded bg-[#111111] border border-[#3F3F46] text-neutral-300">LoRA Adapter (B &times; A)</span>
+              <ArrowRight size={14} className="text-[#6B6B6B]" />
               <span className="text-amber-400">Dual Forward Pass (+12ms latency)</span>
             </div>
           )}
 
           {currentStage === 2 && (
             <div className="flex items-center gap-3">
-              <span className="px-3 py-2 rounded bg-sky-950 border border-sky-500 text-sky-300">&Delta;W = (&alpha;/r) &middot; (B @ A)</span>
-              <ArrowRight size={14} className="text-stone-500" />
-              <span className="text-purple-400">Synthesizing Dense Tensor Matrix</span>
+              <span className="px-3 py-2 rounded bg-[#111111] border border-[#3F3F46] text-neutral-300">&Delta;W = (&alpha;/r) &middot; (B @ A)</span>
+              <ArrowRight size={14} className="text-[#6B6B6B]" />
+              <span className="text-[#FF8A57]">Synthesizing Dense Tensor Matrix</span>
             </div>
           )}
 
@@ -747,17 +747,17 @@ export function LoRaModelMergeAndUnloadSimulator() {
               <span className="px-3 py-2 rounded bg-emerald-950 border border-emerald-500 text-emerald-300">
                 W<sub>merged</sub> = W<sub>0</sub> + &Delta;W
               </span>
-              <ArrowRight size={14} className="text-stone-500" />
+              <ArrowRight size={14} className="text-[#6B6B6B]" />
               <span className="text-rose-400 font-bold">Unloading Adapters B &amp; A</span>
             </div>
           )}
 
           {currentStage === 4 && (
             <div className="flex items-center gap-3">
-              <span className="px-3 py-2 rounded bg-emerald-600 text-stone-950 font-bold">
+              <span className="px-3 py-2 rounded bg-emerald-600 text-[#111111] font-bold">
                 model.safetensors (Single File)
               </span>
-              <ArrowRight size={14} className="text-stone-500" />
+              <ArrowRight size={14} className="text-[#6B6B6B]" />
               <span className="text-emerald-400 font-bold">0ms Overhead &middot; Native vLLM / Ollama</span>
             </div>
           )}
@@ -769,15 +769,15 @@ export function LoRaModelMergeAndUnloadSimulator() {
         <button
           disabled={currentStage === 1}
           onClick={() => setCurrentStage((prev) => Math.max(1, prev - 1))}
-          className="px-3 py-1.5 rounded-lg bg-stone-800 text-stone-300 hover:bg-stone-700 disabled:opacity-40 transition-all"
+          className="px-3 py-1.5 rounded-lg bg-[#262626] text-neutral-300 hover:bg-[#3F3F46] disabled:opacity-40 transition-all"
         >
           &larr; Previous Stage
         </button>
-        <span className="text-stone-500">Stage {currentStage} of 4</span>
+        <span className="text-[#6B6B6B]">Stage {currentStage} of 4</span>
         <button
           disabled={currentStage === 4}
           onClick={() => setCurrentStage((prev) => Math.min(4, prev + 1))}
-          className="px-3 py-1.5 rounded-lg bg-emerald-600 text-stone-950 font-bold hover:bg-emerald-500 disabled:opacity-40 transition-all"
+          className="px-3 py-1.5 rounded-lg bg-emerald-600 text-[#111111] font-bold hover:bg-emerald-500 disabled:opacity-40 transition-all"
         >
           Next Stage &rarr;
         </button>

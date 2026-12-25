@@ -42,13 +42,13 @@ export function TwoPhaseCommitDiagram() {
   const isAllYes = db1Vote === "YES" && db2Vote === "YES";
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
             Atomic Distributed Protocol
           </span>
-          <h4 className="font-extrabold text-stone-900 text-sm">
+          <h4 className="font-extrabold text-[#111111] text-sm">
             Two-Phase Commit (2PC): Prepare, Commit &amp; Coordinator Dilemma
           </h4>
         </div>
@@ -58,8 +58,8 @@ export function TwoPhaseCommitDiagram() {
             onClick={() => setPhase(1)}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
               phase === 1
-                ? "bg-[#f97316] text-white shadow-xs"
-                : "border border-stone-200 bg-white text-stone-600 hover:bg-stone-50"
+                ? "bg-[#FF6B2C] text-white shadow-xs"
+                : "border border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
             }`}
           >
             Phase 1: Prepare
@@ -70,7 +70,7 @@ export function TwoPhaseCommitDiagram() {
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
               phase === 2
                 ? "bg-emerald-600 text-white shadow-xs"
-                : "border border-stone-200 bg-white text-stone-600 hover:bg-stone-50"
+                : "border border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
             }`}
           >
             Phase 2: Decision
@@ -81,7 +81,7 @@ export function TwoPhaseCommitDiagram() {
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
               phase === 3
                 ? "bg-red-600 text-white shadow-xs"
-                : "border border-stone-200 bg-white text-stone-600 hover:bg-stone-50"
+                : "border border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
             }`}
           >
             Simulate Coordinator Crash
@@ -90,7 +90,7 @@ export function TwoPhaseCommitDiagram() {
       </div>
 
       {/* Description Header */}
-      <div className="mb-4 p-3 rounded-xl border border-stone-200 bg-white text-xs text-stone-600 leading-relaxed">
+      <div className="mb-4 p-3 rounded-xl border border-[#E5E5E5] bg-white text-xs text-[#555555] leading-relaxed">
         {phase === 1 && (
           <p>
             <strong>Phase 1 (Prepare):</strong> Coordinator sends <code>PREPARE TRANSACTION</code> to Database A and B.
@@ -124,39 +124,39 @@ export function TwoPhaseCommitDiagram() {
           }`}
         >
           <div className="flex items-center justify-between mb-2">
-            <span className="font-bold text-xs text-stone-900">Transaction Coordinator</span>
+            <span className="font-bold text-xs text-[#111111]">Transaction Coordinator</span>
             <Workflow size={16} className={phase === 3 ? "text-red-600" : "text-orange-600"} />
           </div>
-          <span className="text-[11px] text-stone-500 block">Status:</span>
-          <span className="font-mono text-xs font-bold text-stone-800 block mb-2">
+          <span className="text-[11px] text-[#6B6B6B] block">Status:</span>
+          <span className="font-mono text-xs font-bold text-[#111111] block mb-2">
             {phase === 3 ? "CRASHED (Unreachable)" : phase === 1 ? "Awaiting Votes..." : isAllYes ? "DECISION: COMMIT" : "DECISION: ABORT"}
           </span>
           {phase === 1 && (
-            <div className="text-[10px] text-stone-500">
+            <div className="text-[10px] text-[#6B6B6B]">
               Broadcasting Prepare RPC to all participants.
             </div>
           )}
         </div>
 
         {/* Database A */}
-        <div className="p-4 rounded-xl border border-stone-200 bg-white">
+        <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
           <div className="flex items-center justify-between mb-2">
-            <span className="font-bold text-xs text-stone-900">Database A (Scheduling)</span>
-            <Database size={16} className="text-stone-600" />
+            <span className="font-bold text-xs text-[#111111]">Database A (Scheduling)</span>
+            <Database size={16} className="text-[#555555]" />
           </div>
           <div className="flex items-center justify-between text-xs mb-2">
-            <span className="text-stone-500">Local Vote:</span>
+            <span className="text-[#6B6B6B]">Local Vote:</span>
             <select
               value={db1Vote}
               onChange={(e) => setDb1Vote(e.target.value)}
               disabled={phase === 3}
-              className="px-2 py-0.5 rounded border border-stone-300 text-xs font-bold"
+              className="px-2 py-0.5 rounded border border-[#D4D4D8] text-xs font-bold"
             >
               <option value="YES">VOTE YES (Ready)</option>
               <option value="NO">VOTE NO (Conflict)</option>
             </select>
           </div>
-          <div className="text-[11px] font-mono text-stone-600 pt-2 border-t border-stone-100">
+          <div className="text-[11px] font-mono text-[#555555] pt-2 border-t border-[#E5E5E5]">
             {phase === 3 ? (
               <span className="text-red-600 font-bold">LOCKED: In-Doubt (Waiting)</span>
             ) : phase === 1 ? (
@@ -168,24 +168,24 @@ export function TwoPhaseCommitDiagram() {
         </div>
 
         {/* Database B */}
-        <div className="p-4 rounded-xl border border-stone-200 bg-white">
+        <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
           <div className="flex items-center justify-between mb-2">
-            <span className="font-bold text-xs text-stone-900">Database B (Interview)</span>
-            <Database size={16} className="text-stone-600" />
+            <span className="font-bold text-xs text-[#111111]">Database B (Interview)</span>
+            <Database size={16} className="text-[#555555]" />
           </div>
           <div className="flex items-center justify-between text-xs mb-2">
-            <span className="text-stone-500">Local Vote:</span>
+            <span className="text-[#6B6B6B]">Local Vote:</span>
             <select
               value={db2Vote}
               onChange={(e) => setDb2Vote(e.target.value)}
               disabled={phase === 3}
-              className="px-2 py-0.5 rounded border border-stone-300 text-xs font-bold"
+              className="px-2 py-0.5 rounded border border-[#D4D4D8] text-xs font-bold"
             >
               <option value="YES">VOTE YES (Ready)</option>
               <option value="NO">VOTE NO (Conflict)</option>
             </select>
           </div>
-          <div className="text-[11px] font-mono text-stone-600 pt-2 border-t border-stone-100">
+          <div className="text-[11px] font-mono text-[#555555] pt-2 border-t border-[#E5E5E5]">
             {phase === 3 ? (
               <span className="text-red-600 font-bold">LOCKED: In-Doubt (Waiting)</span>
             ) : phase === 1 ? (
@@ -256,13 +256,13 @@ export function SagaWorkflowDiagram() {
   };
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
             Distributed Saga State Machine
           </span>
-          <h4 className="font-extrabold text-stone-900 text-sm">
+          <h4 className="font-extrabold text-[#111111] text-sm">
             Orchestrated Saga &amp; Business Compensating Transactions
           </h4>
         </div>
@@ -291,7 +291,7 @@ export function SagaWorkflowDiagram() {
           <button
             type="button"
             onClick={handleReset}
-            className="p-1.5 rounded-lg border border-stone-200 bg-white text-stone-600 hover:bg-stone-50 cursor-pointer"
+            className="p-1.5 rounded-lg border border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA] cursor-pointer"
             title="Reset saga"
           >
             <RotateCcw size={14} />
@@ -300,9 +300,9 @@ export function SagaWorkflowDiagram() {
       </div>
 
       {/* Saga State Ribbon */}
-      <div className="mb-4 p-3 rounded-xl border border-stone-200 bg-white flex items-center justify-between text-xs">
+      <div className="mb-4 p-3 rounded-xl border border-[#E5E5E5] bg-white flex items-center justify-between text-xs">
         <div>
-          <span className="text-stone-500">Saga Status:</span>{" "}
+          <span className="text-[#6B6B6B]">Saga Status:</span>{" "}
           <strong
             className={`font-mono uppercase ${
               sagaState === "running"
@@ -319,7 +319,7 @@ export function SagaWorkflowDiagram() {
               : "FAILED_AND_COMPENSATED (Safe Terminal State)"}
           </strong>
         </div>
-        <span className="text-[11px] font-mono text-stone-400">saga_id: saga_9041</span>
+        <span className="text-[11px] font-mono text-neutral-400">saga_id: saga_9041</span>
       </div>
 
       {/* Steps Flow Grid */}
@@ -334,20 +334,20 @@ export function SagaWorkflowDiagram() {
                   ? "border-red-300 bg-red-50/60"
                   : isCompensated
                   ? "border-amber-300 bg-amber-50/60"
-                  : "border-stone-200 bg-white"
+                  : "border-[#E5E5E5] bg-white"
               }`}
             >
               <div>
-                <span className="text-[10px] font-mono font-bold text-stone-400 block mb-1">
+                <span className="text-[10px] font-mono font-bold text-neutral-400 block mb-1">
                   {st.service}
                 </span>
-                <h5 className="font-bold text-xs text-stone-900 mb-1.5">{st.name}</h5>
-                <div className="p-2 rounded bg-[#faf8f4] border border-stone-200 font-mono text-[10px] text-stone-700 mb-2">
+                <h5 className="font-bold text-xs text-[#111111] mb-1.5">{st.name}</h5>
+                <div className="p-2 rounded bg-[#faf8f4] border border-[#E5E5E5] font-mono text-[10px] text-[#555555] mb-2">
                   {st.action}
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-stone-100 text-[10px]">
+              <div className="pt-2 border-t border-[#E5E5E5] text-[10px]">
                 {st.failed ? (
                   <span className="text-red-700 font-bold flex items-center gap-1">
                     <XCircle size={12} /> {st.status}
@@ -382,13 +382,13 @@ export function IdempotencyKeyLifecycleDiagram() {
   const [responseDropped, setResponseDropped] = useState(true);
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
             Client-Server Failure Boundary
           </span>
-          <h4 className="font-extrabold text-stone-900 text-sm">
+          <h4 className="font-extrabold text-[#111111] text-sm">
             The Lost-Response Problem &amp; Idempotency Key Replay
           </h4>
         </div>
@@ -398,8 +398,8 @@ export function IdempotencyKeyLifecycleDiagram() {
             onClick={() => setAttempt(1)}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
               attempt === 1
-                ? "bg-[#f97316] text-white shadow-xs"
-                : "border border-stone-200 bg-white text-stone-600 hover:bg-stone-50"
+                ? "bg-[#FF6B2C] text-white shadow-xs"
+                : "border border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
             }`}
           >
             Attempt 1 (Response Dropped)
@@ -410,7 +410,7 @@ export function IdempotencyKeyLifecycleDiagram() {
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
               attempt === 2
                 ? "bg-emerald-600 text-white shadow-xs"
-                : "border border-stone-200 bg-white text-stone-600 hover:bg-stone-50"
+                : "border border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
             }`}
           >
             Attempt 2 (Safe Replay)
@@ -420,18 +420,18 @@ export function IdempotencyKeyLifecycleDiagram() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
         {/* Client */}
-        <div className="p-4 rounded-xl border border-stone-200 bg-white">
+        <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
           <div className="flex items-center justify-between mb-2">
-            <span className="font-bold text-xs text-stone-900">Candidate Browser / Client</span>
+            <span className="font-bold text-xs text-[#111111]">Candidate Browser / Client</span>
             <Send size={15} className="text-orange-600" />
           </div>
-          <span className="text-[11px] text-stone-500 block mb-1">HTTP Request:</span>
-          <pre className="p-2 rounded bg-[#faf8f4] border border-stone-200 font-mono text-[10px] text-stone-800 overflow-x-auto">
+          <span className="text-[11px] text-[#6B6B6B] block mb-1">HTTP Request:</span>
+          <pre className="p-2 rounded bg-[#faf8f4] border border-[#E5E5E5] font-mono text-[10px] text-[#111111] overflow-x-auto">
 {`POST /api/interviews/2041/submit
 Idempotency-Key: 4b3bca6e...
 Attempt: #${attempt}`}
           </pre>
-          <div className="mt-2 text-[11px] text-stone-600">
+          <div className="mt-2 text-[11px] text-[#555555]">
             {attempt === 1 ? (
               <span className="text-red-600 font-semibold">
                 Client experiences HTTP 504 Gateway Timeout! Did the save succeed?
@@ -445,13 +445,13 @@ Attempt: #${attempt}`}
         </div>
 
         {/* Server & Logic */}
-        <div className="p-4 rounded-xl border border-stone-200 bg-white">
+        <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
           <div className="flex items-center justify-between mb-2">
-            <span className="font-bold text-xs text-stone-900">Interview API Gateway</span>
-            <Server size={15} className="text-stone-600" />
+            <span className="font-bold text-xs text-[#111111]">Interview API Gateway</span>
+            <Server size={15} className="text-[#555555]" />
           </div>
-          <span className="text-[11px] text-stone-500 block mb-1">Idempotency Middleware:</span>
-          <div className="text-xs text-stone-700 space-y-1.5">
+          <span className="text-[11px] text-[#6B6B6B] block mb-1">Idempotency Middleware:</span>
+          <div className="text-xs text-[#555555] space-y-1.5">
             {attempt === 1 ? (
               <div className="p-2 rounded bg-amber-50 border border-amber-200 text-amber-900 text-[11px]">
                 Key not found. Executes DB transaction. Commits score 94. Network drops 200 OK response on return path!
@@ -465,13 +465,13 @@ Attempt: #${attempt}`}
         </div>
 
         {/* Database Record */}
-        <div className="p-4 rounded-xl border border-stone-200 bg-white">
+        <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
           <div className="flex items-center justify-between mb-2">
-            <span className="font-bold text-xs text-stone-900">Database Storage</span>
-            <Database size={15} className="text-stone-600" />
+            <span className="font-bold text-xs text-[#111111]">Database Storage</span>
+            <Database size={15} className="text-[#555555]" />
           </div>
-          <span className="text-[11px] text-stone-500 block mb-1">idempotency_records:</span>
-          <pre className="p-2 rounded bg-stone-900 text-stone-100 font-mono text-[10px] overflow-x-auto">
+          <span className="text-[11px] text-[#6B6B6B] block mb-1">idempotency_records:</span>
+          <pre className="p-2 rounded bg-[#111111] text-neutral-100 font-mono text-[10px] overflow-x-auto">
 {`{
   "key": "4b3bca6e...",
   "status": "COMPLETED",
@@ -481,7 +481,7 @@ Attempt: #${attempt}`}
   }
 }`}
           </pre>
-          <div className="mt-2 text-[11px] text-stone-500">
+          <div className="mt-2 text-[11px] text-[#6B6B6B]">
             Total DB Finalization Rows: <strong>1 row (Zero duplicates)</strong>
           </div>
         </div>

@@ -323,7 +323,7 @@ export default function DevOpsReliability() {
         feasibility: monthlyBudgetUsd >= 3500 ? "FEASIBLE" : "BUDGET DEFICIT",
         description:
           "Runs fully provisioned serving capacity across two geographic cloud regions simultaneously. Traffic is load-balanced dynamically. Offers near-zero downtime but requires advanced distributed state management, conflict-free data types or CockroachDB/Spanner.",
-        color: "border-purple-300 bg-purple-50/70 text-purple-900",
+        color: "border-[#FFD4C0] bg-[#FFF4EE]/70 text-[#9A3412]",
       };
     }
     if (targetRtoHours <= 1 && targetRpoMinutes <= 15) {
@@ -347,7 +347,7 @@ export default function DevOpsReliability() {
         feasibility: monthlyBudgetUsd >= 400 ? "FEASIBLE" : "BUDGET DEFICIT",
         description:
           "Core data store (PostgreSQL) is continuously replicated in the recovery region, but compute nodes remain turned off. On disaster, Terraform scripts spin up Kubernetes nodes and launch the Notes API pods.",
-        color: "border-blue-300 bg-blue-50/70 text-blue-900",
+        color: "border-[#D4D4D8] bg-[#FAFAFA]/70 text-[#111111]",
       };
     }
     return {
@@ -358,7 +358,7 @@ export default function DevOpsReliability() {
       feasibility: "FEASIBLE",
       description:
         "Database snapshots and Kubernetes YAML/Terraform definitions stored encrypted in cross-region S3/GCS. Lowest standing infrastructure cost, but longest recovery time during a catastrophic regional outage.",
-      color: "border-stone-300 bg-stone-100 text-stone-900",
+      color: "border-[#D4D4D8] bg-[#F4F4F5] text-[#111111]",
     };
   }, [targetRtoHours, targetRpoMinutes, monthlyBudgetUsd]);
 
@@ -416,31 +416,31 @@ export default function DevOpsReliability() {
       tag: "Systems Dynamics",
       content: (
         <div className="space-y-6">
-          <p className="text-sm sm:text-base leading-relaxed text-stone-700">
+          <p className="text-sm sm:text-base leading-relaxed text-[#555555]">
             Imagine that your <strong>Notes API</strong> calls PostgreSQL to save a note. The database experiences
             a temporary IOPS burst and slows down from 5ms to 850ms. In a naive system lacking bounding controls,
             a catastrophic amplification chain unfolds:
           </p>
 
-          <div className="rounded-2xl border border-stone-800 bg-[#18181b] p-6 text-white shadow-xl">
+          <div className="rounded-2xl border border-[#111111] bg-[#111111] p-6 text-white shadow-xl">
             <h4 className="font-mono text-xs uppercase tracking-wider text-orange-400 font-bold mb-4 flex items-center gap-2">
               <Flame size={14} className="text-rose-500" />
               The Classic Cascading Collapse Feedback Loop
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-5 gap-3 text-xs font-mono">
-              <div className="p-3 rounded-xl bg-stone-900 border border-stone-800">
+              <div className="p-3 rounded-xl bg-[#111111] border border-[#111111]">
                 <span className="text-rose-400 font-bold block mb-1">Step 1: Stalling</span>
                 PostgreSQL query takes 800ms+; application threads stay occupied.
               </div>
-              <div className="p-3 rounded-xl bg-stone-900 border border-stone-800">
+              <div className="p-3 rounded-xl bg-[#111111] border border-[#111111]">
                 <span className="text-amber-400 font-bold block mb-1">Step 2: Saturation</span>
                 Connection pool and worker threads hit max capacity (e.g. 50/50).
               </div>
-              <div className="p-3 rounded-xl bg-stone-900 border border-stone-800">
+              <div className="p-3 rounded-xl bg-[#111111] border border-[#111111]">
                 <span className="text-yellow-400 font-bold block mb-1">Step 3: Client Retries</span>
                 Clients time out at 1.0s and retry immediately in unison.
               </div>
-              <div className="p-3 rounded-xl bg-stone-900 border border-stone-800">
+              <div className="p-3 rounded-xl bg-[#111111] border border-[#111111]">
                 <span className="text-orange-400 font-bold block mb-1">Step 4: Load Doubling</span>
                 3x incoming traffic reaches an already gasping database.
               </div>
@@ -452,12 +452,12 @@ export default function DevOpsReliability() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-              <h4 className="font-bold text-stone-900 text-sm mb-2 flex items-center gap-2">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm">
+              <h4 className="font-bold text-[#111111] text-sm mb-2 flex items-center gap-2">
                 <ShieldCheck size={16} className="text-emerald-600" />
                 The 10 Fundamental Reliability Questions
               </h4>
-              <ul className="text-xs text-stone-600 space-y-1.5 leading-relaxed">
+              <ul className="text-xs text-[#555555] space-y-1.5 leading-relaxed">
                 <li>• <strong>Timeout:</strong> How long is this operation allowed to wait?</li>
                 <li>• <strong>Retry with Backoff & Jitter:</strong> Is another attempt safe, and when?</li>
                 <li>• <strong>Circuit Breaker:</strong> Should we stop calling a failing dependency?</li>
@@ -476,7 +476,7 @@ export default function DevOpsReliability() {
                 <AlertOctagon size={16} className="text-orange-600" />
                 The Core Production Truth
               </h4>
-              <p className="text-xs text-stone-700 leading-relaxed">
+              <p className="text-xs text-[#555555] leading-relaxed">
                 Production reliability is <strong>never</strong> achieved by blindly adding retries or adding more
                 pods. Without explicit bounds, retries become weapons of self-inflicted Denial of Service (DoS).
                 Resilience requires bounded execution budgets, strict isolation boundaries, and deterministic recovery.
@@ -494,33 +494,33 @@ export default function DevOpsReliability() {
       tag: "Resource Bounding",
       content: (
         <div className="space-y-6">
-          <p className="text-sm sm:text-base leading-relaxed text-stone-700">
+          <p className="text-sm sm:text-base leading-relaxed text-[#555555]">
             A timeout places an upper bound on how long an operation may block before the caller treats it as unsuccessful.
             Crucially: <strong>a client timeout does not cancel the underlying server operation</strong>. If client A gives up
             after 1s, PostgreSQL might keep churning on an unindexed query for 45s, wasting CPU on a response no one will ever read.
           </p>
 
-          <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-            <h4 className="font-bold text-stone-900 text-sm mb-3">Timeout Taxonomy in Production</h4>
+          <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm">
+            <h4 className="font-bold text-[#111111] text-sm mb-3">Timeout Taxonomy in Production</h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs">
-              <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                <span className="font-mono font-bold text-stone-900 block mb-1">Connection Timeout</span>
+              <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <span className="font-mono font-bold text-[#111111] block mb-1">Connection Timeout</span>
                 Max time to establish TCP handshake + TLS negotiation (e.g. 200ms–500ms).
               </div>
-              <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                <span className="font-mono font-bold text-stone-900 block mb-1">Read / Response Timeout</span>
+              <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <span className="font-mono font-bold text-[#111111] block mb-1">Read / Response Timeout</span>
                 Max wait for data packets after connection established (e.g. 800ms–1500ms).
               </div>
-              <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                <span className="font-mono font-bold text-stone-900 block mb-1">DB Statement Timeout</span>
+              <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <span className="font-mono font-bold text-[#111111] block mb-1">DB Statement Timeout</span>
                 PostgreSQL <code className="text-orange-600 font-bold font-mono">statement_timeout</code> killing runaway queries.
               </div>
-              <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                <span className="font-mono font-bold text-stone-900 block mb-1">Request Deadline</span>
+              <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <span className="font-mono font-bold text-[#111111] block mb-1">Request Deadline</span>
                 End-to-end distributed deadline propagated via context / gRPC metadata.
               </div>
-              <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                <span className="font-mono font-bold text-stone-900 block mb-1">Idle Timeout</span>
+              <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <span className="font-mono font-bold text-[#111111] block mb-1">Idle Timeout</span>
                 Closes inactive keep-alive socket connections to free OS file descriptors.
               </div>
               <div className="p-3 rounded-xl bg-orange-50 border border-orange-200">
@@ -531,8 +531,8 @@ export default function DevOpsReliability() {
           </div>
 
           {/* CODE SNIPPET: PYTHON TIMEOUTS */}
-          <div className="rounded-2xl border border-stone-800 bg-[#18181b] p-6 text-white shadow-xl">
-            <div className="flex items-center justify-between pb-3 border-b border-stone-800 text-xs font-mono text-stone-400">
+          <div className="rounded-2xl border border-[#111111] bg-[#111111] p-6 text-white shadow-xl">
+            <div className="flex items-center justify-between pb-3 border-b border-[#111111] text-xs font-mono text-neutral-400">
               <div className="flex items-center gap-2">
                 <FileCode size={14} className="text-orange-400" />
                 <span>resilient_client.py • Explicit Connection & Read Timeouts</span>
@@ -544,13 +544,13 @@ export default function DevOpsReliability() {
                     `import requests\nfrom requests.exceptions import Timeout, RequestException\n\ndef fetch_note_preview(note_id: str, auth_token: str) -> dict:\n    """Fetch preview with explicit connection (300ms) and read (800ms) timeouts."""\n    url = f"https://preview-svc.internal/v1/notes/{note_id}/summary"\n    try:\n        # timeout=(connect_timeout, read_timeout)\n        response = requests.get(\n            url,\n            headers={"Authorization": f"Bearer {auth_token}"},\n            timeout=(0.3, 0.8)\n        )\n        response.raise_for_status()\n        return response.json()\n    except Timeout:\n        # Fast fallback: Return empty preview rather than crashing\n        return {"preview_available": False, "reason": "timeout"}\n    except RequestException as err:\n        return {"preview_available": False, "error": str(err)}`
                   )
                 }
-                className="flex items-center gap-1 text-stone-400 hover:text-white transition"
+                className="flex items-center gap-1 text-neutral-400 hover:text-white transition"
               >
                 <Copy size={12} />
                 <span>{copiedCodeId === "timeout-code" ? "Copied!" : "Copy"}</span>
               </button>
             </div>
-            <pre className="mt-4 font-mono text-xs sm:text-sm text-stone-200 leading-relaxed overflow-x-auto">
+            <pre className="mt-4 font-mono text-xs sm:text-sm text-neutral-200 leading-relaxed overflow-x-auto">
 {`import requests
 from requests.exceptions import Timeout, RequestException
 
@@ -584,7 +584,7 @@ def fetch_note_preview(note_id: str, auth_token: str) -> dict:
       tag: "Retry Dynamics",
       content: (
         <div className="space-y-6">
-          <p className="text-sm sm:text-base leading-relaxed text-stone-700">
+          <p className="text-sm sm:text-base leading-relaxed text-[#555555]">
             A retry is another attempt to perform an operation after a failure. But retrying every error is dangerous.
             Retries are suitable <strong>only</strong> for transient faults (e.g. temporary connection reset, 503 Service Unavailable,
             429 with <code className="font-mono text-orange-600 font-bold">Retry-After</code>). Non-transient errors (400 Bad Request,
@@ -596,7 +596,7 @@ def fetch_note_preview(note_id: str, auth_token: str) -> dict:
               <AlertTriangle size={16} className="text-rose-600" />
               The Nested Retry Multiplier Trap (3³ = 27 Attempts)
             </h4>
-            <p className="text-xs text-stone-700 leading-relaxed">
+            <p className="text-xs text-[#555555] leading-relaxed">
               If the Web Frontend allows 3 retries, the API Gateway allows 3 retries, and the Notes Service client library allows
               3 retries, a single user click generates <code className="font-mono font-bold text-rose-700">3 × 3 × 3 = 27</code> downstream
               calls during a transient outage. This retry storm will instantly knock out a recovering database.
@@ -605,30 +605,30 @@ def fetch_note_preview(note_id: str, auth_token: str) -> dict:
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-              <h4 className="font-bold text-stone-900 text-sm mb-2 flex items-center gap-2">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm">
+              <h4 className="font-bold text-[#111111] text-sm mb-2 flex items-center gap-2">
                 <CheckCircle2 size={16} className="text-emerald-600" />
                 The Idempotency Key Invariant
               </h4>
-              <p className="text-xs text-stone-600 leading-relaxed">
-                If the client sends <code className="font-mono text-stone-800">POST /notes</code>, the DB commits the record, but
+              <p className="text-xs text-[#555555] leading-relaxed">
+                If the client sends <code className="font-mono text-[#111111]">POST /notes</code>, the DB commits the record, but
                 the network drops before the HTTP 201 response reaches the client, the client sees a timeout.
                 Retrying without an <strong>Idempotency-Key</strong> causes duplicated notes. Always pass a unique UUID header:
-                <code className="block mt-1 font-mono text-stone-800 bg-stone-100 p-1.5 rounded">
+                <code className="block mt-1 font-mono text-[#111111] bg-[#F4F4F5] p-1.5 rounded">
                   Idempotency-Key: 9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d
                 </code>
               </p>
             </div>
 
-            <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-              <h4 className="font-bold text-stone-900 text-sm mb-2 flex items-center gap-2">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm">
+              <h4 className="font-bold text-[#111111] text-sm mb-2 flex items-center gap-2">
                 <Gauge size={16} className="text-orange-600" />
                 Full Jitter Formula (AWS Recommendation)
               </h4>
-              <p className="text-xs text-stone-600 leading-relaxed font-mono">
+              <p className="text-xs text-[#555555] leading-relaxed font-mono">
                 d_n ~ Uniform(0, min(d_max, d_0 × 2^n))
               </p>
-              <p className="text-xs text-stone-600 mt-2 leading-relaxed">
+              <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                 Full jitter selects a uniformly distributed random value between 0 and the exponential ceiling.
                 This breaks synchronization across thousands of clients, smoothing the traffic curve.
               </p>
@@ -645,7 +645,7 @@ def fetch_note_preview(note_id: str, auth_token: str) -> dict:
       tag: "Fault Containment",
       content: (
         <div className="space-y-6">
-          <p className="text-sm sm:text-base leading-relaxed text-stone-700">
+          <p className="text-sm sm:text-base leading-relaxed text-[#555555]">
             While retries attempt to recover from transient glitches, a <strong>Circuit Breaker</strong> stops calling a dependency
             that is chronically failing. It isolates the caller, prevents thread pool exhaustion, and gives the downstream service
             breathing room to recover.
@@ -657,7 +657,7 @@ def fetch_note_preview(note_id: str, auth_token: str) -> dict:
                 <div className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
                 <span className="font-mono text-xs font-bold text-emerald-900 uppercase">CLOSED State</span>
               </div>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <p className="text-xs text-[#555555] leading-relaxed">
                 Normal operation. Requests flow downstream. The breaker tracks sliding-window error rates.
               </p>
             </div>
@@ -667,7 +667,7 @@ def fetch_note_preview(note_id: str, auth_token: str) -> dict:
                 <div className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse" />
                 <span className="font-mono text-xs font-bold text-rose-900 uppercase">OPEN State</span>
               </div>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <p className="text-xs text-[#555555] leading-relaxed">
                 Threshold breached. Calls fail fast immediately (0ms). Downstream receives zero load. Cooldown timer counts down.
               </p>
             </div>
@@ -677,18 +677,18 @@ def fetch_note_preview(note_id: str, auth_token: str) -> dict:
                 <div className="w-2.5 h-2.5 rounded-full bg-amber-500" />
                 <span className="font-mono text-xs font-bold text-amber-900 uppercase">HALF-OPEN State</span>
               </div>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <p className="text-xs text-[#555555] leading-relaxed">
                 Cooldown expires. A small number of canary probe requests are permitted. Success resets to CLOSED; failure trips back to OPEN.
               </p>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm space-y-3">
-            <h4 className="font-bold text-stone-900 text-sm flex items-center gap-2">
+          <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm space-y-3">
+            <h4 className="font-bold text-[#111111] text-sm flex items-center gap-2">
               <Anchor size={16} className="text-orange-600" />
               Bulkheads: Why Nautical Compartments Save Software
             </h4>
-            <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">
               If water breaches one hull compartment of a ship, the bulkheads prevent the rest of the ship from sinking.
               In software architecture, bulkheads partition resources (thread pools, DB connections, memory limits) so that
               a surge in an expensive, low-priority feature (e.g. 50MB PDF export generation) cannot exhaust the connection pool
@@ -706,41 +706,41 @@ def fetch_note_preview(note_id: str, auth_token: str) -> dict:
       tag: "Admission Control",
       content: (
         <div className="space-y-6">
-          <p className="text-sm sm:text-base leading-relaxed text-stone-700">
+          <p className="text-sm sm:text-base leading-relaxed text-[#555555]">
             A system that begins rejecting requests only when its memory is exhausted or database connection pool has crashed
             has already failed. Resilient systems enforce <strong>admission control</strong> before reaching the cliff.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-4 shadow-sm">
               <span className="font-mono text-xs font-bold text-orange-600 uppercase">Rate Limiting</span>
-              <h5 className="font-bold text-stone-900 text-sm mt-1 mb-2">Caller Quota Enforcement</h5>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <h5 className="font-bold text-[#111111] text-sm mt-1 mb-2">Caller Quota Enforcement</h5>
+              <p className="text-xs text-[#555555] leading-relaxed">
                 Limits demand per principal (e.g. 100 req/min per user). Returns <strong>HTTP 429 Too Many Requests</strong> with
-                a <code className="font-mono text-stone-800">Retry-After</code> header. Protects noisy neighbors.
+                a <code className="font-mono text-[#111111]">Retry-After</code> header. Protects noisy neighbors.
               </p>
             </div>
 
-            <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-4 shadow-sm">
               <span className="font-mono text-xs font-bold text-orange-600 uppercase">Backpressure</span>
-              <h5 className="font-bold text-stone-900 text-sm mt-1 mb-2">Downstream Flow Control</h5>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <h5 className="font-bold text-[#111111] text-sm mt-1 mb-2">Downstream Flow Control</h5>
+              <p className="text-xs text-[#555555] leading-relaxed">
                 Signals upstream producers to slow down when internal bounded queues fill up (e.g. queue maxsize=500).
                 Prevents fatal Out-Of-Memory (OOM) heap crashes.
               </p>
             </div>
 
-            <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-4 shadow-sm">
               <span className="font-mono text-xs font-bold text-orange-600 uppercase">Load Shedding</span>
-              <h5 className="font-bold text-stone-900 text-sm mt-1 mb-2">Priority Rejection</h5>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <h5 className="font-bold text-[#111111] text-sm mt-1 mb-2">Priority Rejection</h5>
+              <p className="text-xs text-[#555555] leading-relaxed">
                 When overall service capacity is threatened, the system intentionally drops low-priority background work
                 to ensure critical business transactions (writes/reads) complete cleanly.
               </p>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-stone-800 bg-[#18181b] p-6 text-white shadow-xl">
+          <div className="rounded-2xl border border-[#111111] bg-[#111111] p-6 text-white shadow-xl">
             <h4 className="font-mono text-xs uppercase tracking-wider text-orange-400 font-bold mb-3">
               Load Shedding Priority Hierarchy
             </h4>
@@ -749,7 +749,7 @@ def fetch_note_preview(note_id: str, auth_token: str) -> dict:
                 <span>Tier 1: Core Critical Operations (Interactive Note Reads & Committed Writes)</span>
                 <span className="font-bold">NEVER SHED</span>
               </div>
-              <div className="flex items-center justify-between p-2.5 rounded-lg bg-blue-950/60 border border-blue-800 text-blue-300">
+              <div className="flex items-center justify-between p-2.5 rounded-lg bg-[#111111]/60 border border-[#3F3F46] text-neutral-300">
                 <span>Tier 2: Interactive Enhancements (User Search & Autocomplete)</span>
                 <span className="font-bold">SHED UNDER SEVERE LOAD</span>
               </div>
@@ -774,14 +774,14 @@ def fetch_note_preview(note_id: str, auth_token: str) -> dict:
       tag: "Graceful Lifecycle",
       content: (
         <div className="space-y-6">
-          <p className="text-sm sm:text-base leading-relaxed text-stone-700">
+          <p className="text-sm sm:text-base leading-relaxed text-[#555555]">
             Graceful degradation ensures that when auxiliary microservices fail, the user can still perform core tasks.
             If the note preview generator is down, return the note text with an indicator that previews are temporarily unavailable.
             <strong> Critical Invariant:</strong> Never claim a write succeeded if it wasn't committed to durable storage!
           </p>
 
-          <div className="rounded-2xl border border-stone-800 bg-[#18181b] p-6 text-white shadow-xl">
-            <div className="flex items-center justify-between pb-3 border-b border-stone-800 text-xs font-mono text-stone-400">
+          <div className="rounded-2xl border border-[#111111] bg-[#111111] p-6 text-white shadow-xl">
+            <div className="flex items-center justify-between pb-3 border-b border-[#111111] text-xs font-mono text-neutral-400">
               <div className="flex items-center gap-2">
                 <FileCode size={14} className="text-orange-400" />
                 <span>kubernetes-deployment.yaml • Zero-Downtime Graceful Pod Draining</span>
@@ -793,13 +793,13 @@ def fetch_note_preview(note_id: str, auth_token: str) -> dict:
                     `apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: notes-api\nspec:\n  replicas: 4\n  template:\n    spec:\n      # Allow up to 30 seconds for in-flight HTTP requests to complete cleanly\n      terminationGracePeriodSeconds: 30\n      containers:\n      - name: api\n        image: ghcr.io/org/notes-api:v2.1.0\n        lifecycle:\n          preStop:\n            exec:\n              # Sleep 5s ensures kube-proxy & ingress controllers remove the pod\n              # from iptables / endpoint slices BEFORE the app process receives SIGTERM\n              command: ["/bin/sh", "-c", "sleep 5"]\n        readinessProbe:\n          httpGet:\n            path: /healthz/ready\n            port: 8080\n          initialDelaySeconds: 3\n          periodSeconds: 5\n        livenessProbe:\n          httpGet:\n            path: /healthz/live\n            port: 8080\n          initialDelaySeconds: 10\n          periodSeconds: 10`
                   )
                 }
-                className="flex items-center gap-1 text-stone-400 hover:text-white transition"
+                className="flex items-center gap-1 text-neutral-400 hover:text-white transition"
               >
                 <Copy size={12} />
                 <span>{copiedCodeId === "k8s-pod-lifecycle" ? "Copied!" : "Copy"}</span>
               </button>
             </div>
-            <pre className="mt-4 font-mono text-xs sm:text-sm text-stone-200 leading-relaxed overflow-x-auto">
+            <pre className="mt-4 font-mono text-xs sm:text-sm text-neutral-200 leading-relaxed overflow-x-auto">
 {`apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -844,26 +844,26 @@ spec:
       tag: "Disaster Recovery",
       content: (
         <div className="space-y-6">
-          <p className="text-sm sm:text-base leading-relaxed text-stone-700">
+          <p className="text-sm sm:text-base leading-relaxed text-[#555555]">
             While high availability and local failover protect against isolated container or node crashes,
             <strong> Disaster Recovery (DR)</strong> addresses catastrophic regional destruction, data center fires,
             ransomware attacks, or widespread operator error. DR is defined by two non-negotiable business metrics:
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm">
               <span className="font-mono text-xs font-bold text-orange-600 uppercase">Recovery Time Objective (RTO)</span>
-              <h4 className="font-bold text-stone-900 text-base mt-1 mb-2">How long can you afford to be offline?</h4>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <h4 className="font-bold text-[#111111] text-base mt-1 mb-2">How long can you afford to be offline?</h4>
+              <p className="text-xs text-[#555555] leading-relaxed">
                 The maximum acceptable duration of service interruption between catastrophic incident detection and full restoration
                 of user traffic. (e.g. RTO = 1 hour).
               </p>
             </div>
 
-            <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm">
               <span className="font-mono text-xs font-bold text-orange-600 uppercase">Recovery Point Objective (RPO)</span>
-              <h4 className="font-bold text-stone-900 text-base mt-1 mb-2">How much data can you afford to lose?</h4>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <h4 className="font-bold text-[#111111] text-base mt-1 mb-2">How much data can you afford to lose?</h4>
+              <p className="text-xs text-[#555555] leading-relaxed">
                 The maximum acceptable age of data that must be recovered from persistent storage when service resumes,
                 measured backwards from the disruption. (e.g. RPO = 15 minutes of transactional data).
               </p>
@@ -875,7 +875,7 @@ spec:
               <AlertTriangle size={16} className="text-amber-700" />
               The Untested Backup Fallacy
             </h4>
-            <p className="text-xs text-stone-800 leading-relaxed">
+            <p className="text-xs text-[#111111] leading-relaxed">
               Having a scheduled cron job uploading nightly <code className="font-mono font-bold">pg_dump</code> files to AWS S3
               is <strong>not</strong> a disaster recovery plan. Backups are untrusted assumptions until an automated drill restores
               the snapshot to an isolated database instance, executes checksum verification, and certifies data integrity within RTO.
@@ -892,41 +892,41 @@ spec:
       tag: "Architectural Synthesis",
       content: (
         <div className="space-y-6">
-          <p className="text-sm sm:text-base leading-relaxed text-stone-700">
+          <p className="text-sm sm:text-base leading-relaxed text-[#555555]">
             In a mature production microservices architecture, resilience patterns do not operate in isolation.
             They form an integrated <strong>defense-in-depth pipeline</strong> from the edge ingress gateway down to persistent storage.
           </p>
 
-          <div className="rounded-2xl border border-stone-800 bg-[#18181b] p-6 text-white shadow-xl">
+          <div className="rounded-2xl border border-[#111111] bg-[#111111] p-6 text-white shadow-xl">
             <h4 className="font-mono text-xs uppercase tracking-wider text-orange-400 font-bold mb-4">
               End-to-End Resilient Request Execution Pipeline
             </h4>
             <div className="space-y-3 font-mono text-xs">
-              <div className="p-3 rounded-xl bg-stone-900 border border-stone-800 flex items-start gap-3">
+              <div className="p-3 rounded-xl bg-[#111111] border border-[#111111] flex items-start gap-3">
                 <span className="px-2 py-0.5 rounded bg-orange-600 font-bold text-white shrink-0">Stage 1</span>
                 <div>
-                  <strong className="text-stone-200 block">Ingress Admission & Quotas</strong>
+                  <strong className="text-neutral-200 block">Ingress Admission & Quotas</strong>
                   Enforce IP/tenant rate limits (Token Bucket). If quota exceeded, return HTTP 429 + Retry-After.
                 </div>
               </div>
-              <div className="p-3 rounded-xl bg-stone-900 border border-stone-800 flex items-start gap-3">
+              <div className="p-3 rounded-xl bg-[#111111] border border-[#111111] flex items-start gap-3">
                 <span className="px-2 py-0.5 rounded bg-orange-600 font-bold text-white shrink-0">Stage 2</span>
                 <div>
-                  <strong className="text-stone-200 block">Load Shedding & Health Check</strong>
+                  <strong className="text-neutral-200 block">Load Shedding & Health Check</strong>
                   If DB CPU &gt; 90% or thread pool queue full, shed Tier 3/4 requests with HTTP 503. Protect Tier 1 writes.
                 </div>
               </div>
-              <div className="p-3 rounded-xl bg-stone-900 border border-stone-800 flex items-start gap-3">
+              <div className="p-3 rounded-xl bg-[#111111] border border-[#111111] flex items-start gap-3">
                 <span className="px-2 py-0.5 rounded bg-orange-600 font-bold text-white shrink-0">Stage 3</span>
                 <div>
-                  <strong className="text-stone-200 block">Bulkhead Concurrency Allocation</strong>
+                  <strong className="text-neutral-200 block">Bulkhead Concurrency Allocation</strong>
                   Acquire worker slot from the dedicated Critical Bulkhead Pool.
                 </div>
               </div>
-              <div className="p-3 rounded-xl bg-stone-900 border border-stone-800 flex items-start gap-3">
+              <div className="p-3 rounded-xl bg-[#111111] border border-[#111111] flex items-start gap-3">
                 <span className="px-2 py-0.5 rounded bg-orange-600 font-bold text-white shrink-0">Stage 4</span>
                 <div>
-                  <strong className="text-stone-200 block">Circuit Breaker & Deadline Check</strong>
+                  <strong className="text-neutral-200 block">Circuit Breaker & Deadline Check</strong>
                   Verify preview dependency circuit is CLOSED. Propagate 2,000ms deadline budget.
                 </div>
               </div>
@@ -957,7 +957,7 @@ spec:
     return <ModuleErrorState track="devops" currentModuleId="reliability" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] antialiased selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-orange-500 selection:text-white">
       {/* BACKGROUND AMBIENT GLOW */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute top-16 left-1/3 w-96 h-96 bg-orange-500/[0.04] rounded-full blur-[140px]" />
@@ -972,17 +972,17 @@ return (
         />
 
         {/* HERO SECTION */}
-        <div className="mt-8 rounded-3xl border border-stone-200/80 bg-white/90 p-6 sm:p-10 shadow-sm backdrop-blur-md">
+        <div className="mt-8 rounded-xl border border-[#E5E5E5]/80 bg-white/90 p-6 sm:p-10 shadow-sm ">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 rounded-lg bg-orange-50 border border-orange-200/60 px-3 py-1 text-xs font-mono font-bold text-orange-700 mb-4">
                 <Flame size={14} />
                 <span>Microservices Resilience & Fault Isolation</span>
               </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-stone-900 leading-tight">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#111111] leading-tight">
                 Module 10 — Production Reliability
               </h1>
-              <p className="mt-4 text-sm sm:text-base leading-relaxed text-stone-600">
+              <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#555555]">
                 Master the architectural defenses that prevent cascading failures in distributed systems:
                 time-budgeted timeouts, exponential backoff with full jitter, circuit breakers, bulkheads,
                 token-bucket rate limiting, backpressure, load shedding, graceful degradation, and cross-region disaster recovery (RTO/RPO).
@@ -990,28 +990,28 @@ return (
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 text-center shrink-0">
-              <div className="rounded-2xl border border-stone-200 bg-stone-50/80 p-3.5">
-                <span className="block text-2xl font-black text-stone-900">10</span>
-                <span className="text-[11px] font-mono text-stone-500 uppercase">Core Patterns</span>
+              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/80 p-3.5">
+                <span className="block text-2xl font-black text-[#111111]">10</span>
+                <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Core Patterns</span>
               </div>
-              <div className="rounded-2xl border border-stone-200 bg-stone-50/80 p-3.5">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/80 p-3.5">
                 <span className="block text-2xl font-black text-orange-600">5</span>
-                <span className="text-[11px] font-mono text-stone-500 uppercase">Interactive Labs</span>
+                <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Interactive Labs</span>
               </div>
-              <div className="rounded-2xl border border-stone-200 bg-stone-50/80 p-3.5">
-                <span className="block text-2xl font-black text-stone-900">8</span>
-                <span className="text-[11px] font-mono text-stone-500 uppercase">Failure Drills</span>
+              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/80 p-3.5">
+                <span className="block text-2xl font-black text-[#111111]">8</span>
+                <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Failure Drills</span>
               </div>
-              <div className="rounded-2xl border border-stone-200 bg-stone-50/80 p-3.5">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/80 p-3.5">
                 <span className="block text-2xl font-black text-emerald-600">15</span>
-                <span className="text-[11px] font-mono text-stone-500 uppercase">Mastery Qs</span>
+                <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Mastery Qs</span>
               </div>
             </div>
           </div>
         </div>
 
         {/* PRIMARY MODULE NAVIGATION TABS */}
-        <div className="mt-8 flex flex-wrap items-center gap-2 border-b border-stone-200 pb-3">
+        <div className="mt-8 flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-3">
           {[
             { id: "theory", label: "Curriculum Deep-Dive", icon: BookOpen },
             { id: "retry-lab", label: "Lab 1: Jitter & Retry Simulator", icon: Shuffle },
@@ -1031,11 +1031,11 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition ${
                   isActive
-                    ? "bg-[#18181b] text-white shadow-md"
-                    : "bg-white/80 text-stone-600 hover:bg-stone-100 border border-stone-200/60"
+                    ? "bg-[#111111] text-white shadow-md"
+                    : "bg-white/80 text-[#555555] hover:bg-[#F4F4F5] border border-[#E5E5E5]/60"
                 }`}
               >
-                <Icon size={14} className={isActive ? "text-orange-400" : "text-stone-400"} />
+                <Icon size={14} className={isActive ? "text-orange-400" : "text-neutral-400"} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -1049,7 +1049,7 @@ return (
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
             {/* LEFT SIDEBAR: TOPIC LIST */}
             <div className="lg:col-span-4 space-y-2">
-              <span className="font-mono text-xs font-bold uppercase tracking-wider text-stone-400 px-2 block mb-3">
+              <span className="font-mono text-xs font-bold uppercase tracking-wider text-neutral-400 px-2 block mb-3">
                 Curriculum Syllabus
               </span>
               {theoryTopics.map((topic, idx) => {
@@ -1062,12 +1062,12 @@ return (
                     className={`w-full text-left p-4 rounded-2xl border transition flex items-start gap-3.5 ${
                       isSelected
                         ? "border-orange-500 bg-white shadow-sm ring-1 ring-orange-500"
-                        : "border-stone-200/70 bg-white/70 hover:bg-white hover:border-stone-300"
+                        : "border-[#E5E5E5]/70 bg-white/70 hover:bg-white hover:border-[#D4D4D8]"
                     }`}
                   >
                     <div
                       className={`p-2.5 rounded-xl shrink-0 ${
-                        isSelected ? "bg-orange-500 text-white" : "bg-stone-100 text-stone-600"
+                        isSelected ? "bg-orange-500 text-white" : "bg-[#F4F4F5] text-[#555555]"
                       }`}
                     >
                       <Icon size={16} />
@@ -1076,10 +1076,10 @@ return (
                       <span className="font-mono text-[10px] font-bold uppercase text-orange-600 block">
                         {topic.tag}
                       </span>
-                      <h3 className="font-bold text-stone-900 text-xs sm:text-sm mt-0.5 leading-snug">
+                      <h3 className="font-bold text-[#111111] text-xs sm:text-sm mt-0.5 leading-snug">
                         {topic.title}
                       </h3>
-                      <p className="text-[11px] text-stone-500 mt-1 line-clamp-1">
+                      <p className="text-[11px] text-[#6B6B6B] mt-1 line-clamp-1">
                         {topic.subtitle}
                       </p>
                     </div>
@@ -1090,16 +1090,16 @@ return (
 
             {/* RIGHT MAIN PANEL: SELECTED TOPIC CONTENT */}
             <div className="lg:col-span-8">
-              <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-4 mb-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-4 mb-6">
                   <div>
                     <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
                       {theoryTopics[selectedTopic].tag}
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                       {theoryTopics[selectedTopic].title}
                     </h2>
-                    <p className="text-xs sm:text-sm text-stone-500 mt-1">
+                    <p className="text-xs sm:text-sm text-[#6B6B6B] mt-1">
                       {theoryTopics[selectedTopic].subtitle}
                     </p>
                   </div>
@@ -1107,14 +1107,14 @@ return (
                     <button
                       disabled={selectedTopic === 0}
                       onClick={() => setSelectedTopic(selectedTopic - 1)}
-                      className="p-2 rounded-xl border border-stone-200 text-stone-600 hover:bg-stone-50 disabled:opacity-30 disabled:pointer-events-none"
+                      className="p-2 rounded-xl border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA] disabled:opacity-30 disabled:pointer-events-none"
                     >
                       <ArrowLeft size={16} />
                     </button>
                     <button
                       disabled={selectedTopic === theoryTopics.length - 1}
                       onClick={() => setSelectedTopic(selectedTopic + 1)}
-                      className="p-2 rounded-xl border border-stone-200 text-stone-600 hover:bg-stone-50 disabled:opacity-30 disabled:pointer-events-none"
+                      className="p-2 rounded-xl border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA] disabled:opacity-30 disabled:pointer-events-none"
                     >
                       <ArrowRight size={16} />
                     </button>
@@ -1132,14 +1132,14 @@ return (
         {/* =================================================================== */}
         {activeTab === "retry-lab" && (
           <div className="mt-8 space-y-8 mb-16">
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
               <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
                 Interactive Resilience Lab 1
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-stone-900 mt-1">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
                 Exponential Backoff & Full Jitter Simulator
               </h2>
-              <p className="text-sm text-stone-600 mt-2 max-w-3xl leading-relaxed">
+              <p className="text-sm text-[#555555] mt-2 max-w-3xl leading-relaxed">
                 Experience why unjittered retries create catastrophic "thundering herds". Simulate 2,000+
                 concurrent client retries and watch how Full Jitter flattens traffic spikes into a smooth, manageable curve.
               </p>
@@ -1147,15 +1147,15 @@ return (
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               {/* CONTROLS */}
-              <div className="lg:col-span-5 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm space-y-6">
-                <h3 className="font-bold text-stone-900 text-sm flex items-center gap-2">
+              <div className="lg:col-span-5 rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-sm space-y-6">
+                <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
                   <Sliders size={16} className="text-orange-600" />
                   <span>Retry Policy Parameters</span>
                 </h3>
 
                 <div>
                   <div className="flex justify-between text-xs font-mono font-bold mb-2">
-                    <span className="text-stone-700">Base Delay (d₀):</span>
+                    <span className="text-[#555555]">Base Delay (d₀):</span>
                     <span className="text-orange-600">{baseDelayMs} ms</span>
                   </div>
                   <input
@@ -1171,7 +1171,7 @@ return (
 
                 <div>
                   <div className="flex justify-between text-xs font-mono font-bold mb-2">
-                    <span className="text-stone-700">Max Delay Ceiling (d_max):</span>
+                    <span className="text-[#555555]">Max Delay Ceiling (d_max):</span>
                     <span className="text-orange-600">{maxDelayMs} ms</span>
                   </div>
                   <input
@@ -1187,7 +1187,7 @@ return (
 
                 <div>
                   <div className="flex justify-between text-xs font-mono font-bold mb-2">
-                    <span className="text-stone-700">Max Retries Allowed:</span>
+                    <span className="text-[#555555]">Max Retries Allowed:</span>
                     <span className="text-orange-600">{maxRetries} attempts</span>
                   </div>
                   <input
@@ -1203,7 +1203,7 @@ return (
 
                 <div>
                   <div className="flex justify-between text-xs font-mono font-bold mb-2">
-                    <span className="text-stone-700">Failing Concurrent Clients:</span>
+                    <span className="text-[#555555]">Failing Concurrent Clients:</span>
                     <span className="text-orange-600">{numClients.toLocaleString()} clients</span>
                   </div>
                   <input
@@ -1219,7 +1219,7 @@ return (
 
                 {/* JITTER MODE SELECTION */}
                 <div>
-                  <span className="text-xs font-mono font-bold text-stone-700 block mb-2">
+                  <span className="text-xs font-mono font-bold text-[#555555] block mb-2">
                     Jitter Algorithm Selection:
                   </span>
                   <div className="grid grid-cols-3 gap-2">
@@ -1234,11 +1234,11 @@ return (
                         className={`p-2.5 rounded-xl border text-center transition ${
                           jitterMode === m.id
                             ? "border-orange-500 bg-orange-50/80 text-orange-900 font-bold"
-                            : "border-stone-200 bg-white text-stone-600 hover:bg-stone-50"
+                            : "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
                         }`}
                       >
                         <span className="text-xs block font-bold">{m.label}</span>
-                        <span className="text-[10px] text-stone-500 font-mono">{m.desc}</span>
+                        <span className="text-[10px] text-[#6B6B6B] font-mono">{m.desc}</span>
                       </button>
                     ))}
                   </div>
@@ -1260,25 +1260,25 @@ return (
               {/* VISUALIZATION & CODE */}
               <div className="lg:col-span-7 space-y-6">
                 {/* RETRY SCHEDULE TABLE */}
-                <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
-                  <h3 className="font-bold text-stone-900 text-sm mb-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-sm">
+                  <h3 className="font-bold text-[#111111] text-sm mb-4">
                     Computed Retry Window Schedule
                   </h3>
                   <div className="space-y-3 font-mono text-xs">
                     {retrySchedule.map((s) => (
                       <div
                         key={s.attempt}
-                        className="p-3 rounded-xl bg-stone-50 border border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                        className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                       >
                         <div className="flex items-center gap-2">
-                          <span className="px-2 py-0.5 rounded bg-stone-800 text-white text-[11px] font-bold">
+                          <span className="px-2 py-0.5 rounded bg-[#262626] text-white text-[11px] font-bold">
                             Attempt #{s.attempt}
                           </span>
-                          <span className="text-stone-700">
+                          <span className="text-[#555555]">
                             Delay Window: <strong>{s.minDelay}ms</strong> → <strong>{s.maxDelay}ms</strong>
                           </span>
                         </div>
-                        <div className="text-stone-500 text-[11px]">
+                        <div className="text-[#6B6B6B] text-[11px]">
                           Time Spread: <strong className="text-orange-600">{s.spreadMs} ms</strong>
                         </div>
                       </div>
@@ -1287,8 +1287,8 @@ return (
                 </div>
 
                 {/* PYTHON CODE GENERATION */}
-                <div className="rounded-3xl border border-stone-800 bg-[#18181b] p-6 text-white shadow-xl">
-                  <div className="flex items-center justify-between pb-3 border-b border-stone-800 text-xs font-mono text-stone-400">
+                <div className="rounded-xl border border-[#111111] bg-[#111111] p-6 text-white shadow-xl">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#111111] text-xs font-mono text-neutral-400">
                     <span>Generated Full Jitter Python Implementation</span>
                     <button
                       onClick={() =>
@@ -1297,13 +1297,13 @@ return (
                           `import random\nimport time\n\ndef execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(baseDelayMs / 1000).toFixed(2)}, max_sec=${(maxDelayMs / 1000).toFixed(2)}):\n    """Execute operation with AWS Full Jitter backoff schedule."""\n    for attempt in range(max_retries + 1):\n        try:\n            return operation()\n        except Exception as err:\n            if attempt == max_retries:\n                raise err\n            # Full Jitter Formula: Uniform(0, min(max_sec, base_sec * 2^attempt))\n            ceiling = min(max_sec, base_sec * (2 ** attempt))\n            sleep_duration = random.uniform(0.0, ceiling)\n            time.sleep(sleep_duration)`
                         )
                       }
-                      className="flex items-center gap-1 text-stone-400 hover:text-white"
+                      className="flex items-center gap-1 text-neutral-400 hover:text-white"
                     >
                       <Copy size={12} />
                       <span>{copiedCodeId === "full-jitter-py" ? "Copied!" : "Copy"}</span>
                     </button>
                   </div>
-                  <pre className="mt-4 font-mono text-xs sm:text-sm text-stone-200 leading-relaxed overflow-x-auto">
+                  <pre className="mt-4 font-mono text-xs sm:text-sm text-neutral-200 leading-relaxed overflow-x-auto">
 {`import random
 import time
 
@@ -1331,14 +1331,14 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
         {/* =================================================================== */}
         {activeTab === "breaker-lab" && (
           <div className="mt-8 space-y-8 mb-16">
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
               <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
                 Interactive Resilience Lab 2
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-stone-900 mt-1">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
                 Circuit Breaker 3-State Machine Simulator
               </h2>
-              <p className="text-sm text-stone-600 mt-2 max-w-3xl leading-relaxed">
+              <p className="text-sm text-[#555555] mt-2 max-w-3xl leading-relaxed">
                 Interact with a live circuit breaker governing outbound calls from <code>notes-api</code> to
                 the remote <code>notes-preview-svc</code>. Trip the breaker into OPEN state, observe 0ms fast-failing,
                 and watch canary probe requests heal the system in HALF-OPEN.
@@ -1348,52 +1348,52 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
             {/* LIVE STATE CARDS */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div
-                className={`p-6 rounded-3xl border transition ${
+                className={`p-6 rounded-xl border transition ${
                   breakerState === "CLOSED"
                     ? "border-emerald-500 bg-emerald-50/70 shadow-md ring-2 ring-emerald-500"
-                    : "border-stone-200 bg-white/70 opacity-60"
+                    : "border-[#E5E5E5] bg-white/70 opacity-60"
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
                   <span className="font-mono text-xs font-bold uppercase text-emerald-800">Normal Flow</span>
-                  <div className={`w-3 h-3 rounded-full ${breakerState === "CLOSED" ? "bg-emerald-500 animate-ping" : "bg-stone-300"}`} />
+                  <div className={`w-3 h-3 rounded-full ${breakerState === "CLOSED" ? "bg-emerald-500 animate-ping" : "bg-[#D4D4D8]"}`} />
                 </div>
                 <h3 className="text-xl font-black text-emerald-950">CLOSED</h3>
-                <p className="text-xs text-stone-600 mt-2 leading-relaxed">
+                <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                   Calls flow to preview service. Failures tracked: <strong>{consecutiveFailures} / {failureThreshold}</strong>.
                 </p>
               </div>
 
               <div
-                className={`p-6 rounded-3xl border transition ${
+                className={`p-6 rounded-xl border transition ${
                   breakerState === "OPEN"
                     ? "border-rose-500 bg-rose-50/80 shadow-md ring-2 ring-rose-500"
-                    : "border-stone-200 bg-white/70 opacity-60"
+                    : "border-[#E5E5E5] bg-white/70 opacity-60"
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
                   <span className="font-mono text-xs font-bold uppercase text-rose-800">Fast-Failing (0ms)</span>
-                  <div className={`w-3 h-3 rounded-full ${breakerState === "OPEN" ? "bg-rose-500 animate-pulse" : "bg-stone-300"}`} />
+                  <div className={`w-3 h-3 rounded-full ${breakerState === "OPEN" ? "bg-rose-500 animate-pulse" : "bg-[#D4D4D8]"}`} />
                 </div>
                 <h3 className="text-xl font-black text-rose-950">OPEN</h3>
-                <p className="text-xs text-stone-600 mt-2 leading-relaxed">
+                <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                   Calls rejected instantly. Downstream protected. Cooldown: <strong>{cooldownRemaining}s remaining</strong>.
                 </p>
               </div>
 
               <div
-                className={`p-6 rounded-3xl border transition ${
+                className={`p-6 rounded-xl border transition ${
                   breakerState === "HALF-OPEN"
                     ? "border-amber-500 bg-amber-50/80 shadow-md ring-2 ring-amber-500"
-                    : "border-stone-200 bg-white/70 opacity-60"
+                    : "border-[#E5E5E5] bg-white/70 opacity-60"
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
                   <span className="font-mono text-xs font-bold uppercase text-amber-800">Canary Probing</span>
-                  <div className={`w-3 h-3 rounded-full ${breakerState === "HALF-OPEN" ? "bg-amber-500" : "bg-stone-300"}`} />
+                  <div className={`w-3 h-3 rounded-full ${breakerState === "HALF-OPEN" ? "bg-amber-500" : "bg-[#D4D4D8]"}`} />
                 </div>
                 <h3 className="text-xl font-black text-amber-950">HALF-OPEN</h3>
-                <p className="text-xs text-stone-600 mt-2 leading-relaxed">
+                <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                   Canary probes testing recovery. Successful probes: <strong>{halfOpenSuccesses} / 2</strong>.
                 </p>
               </div>
@@ -1401,8 +1401,8 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
 
             {/* CONTROLS & LOGS */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-              <div className="lg:col-span-5 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm space-y-6">
-                <h3 className="font-bold text-stone-900 text-sm flex items-center gap-2">
+              <div className="lg:col-span-5 rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-sm space-y-6">
+                <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
                   <Sliders size={16} className="text-orange-600" />
                   <span>Interactive Controls</span>
                 </h3>
@@ -1426,17 +1426,17 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
 
                   <button
                     onClick={handleResetBreaker}
-                    className="w-full flex items-center justify-center gap-2 rounded-xl border border-stone-300 bg-stone-100 p-2.5 text-xs font-bold text-stone-700 hover:bg-stone-200 transition"
+                    className="w-full flex items-center justify-center gap-2 rounded-xl border border-[#D4D4D8] bg-[#F4F4F5] p-2.5 text-xs font-bold text-[#555555] hover:bg-[#E5E5E5] transition"
                   >
                     <RotateCcw size={14} />
                     <span>Reset Circuit Breaker</span>
                   </button>
                 </div>
 
-                <div className="space-y-4 pt-4 border-t border-stone-200">
+                <div className="space-y-4 pt-4 border-t border-[#E5E5E5]">
                   <div>
                     <div className="flex justify-between text-xs font-mono font-bold mb-1.5">
-                      <span className="text-stone-700">Trip Failure Threshold:</span>
+                      <span className="text-[#555555]">Trip Failure Threshold:</span>
                       <span className="text-orange-600">{failureThreshold} consecutive errors</span>
                     </div>
                     <input
@@ -1451,7 +1451,7 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
 
                   <div>
                     <div className="flex justify-between text-xs font-mono font-bold mb-1.5">
-                      <span className="text-stone-700">Cooldown Period:</span>
+                      <span className="text-[#555555]">Cooldown Period:</span>
                       <span className="text-orange-600">{cooldownSec} seconds</span>
                     </div>
                     <input
@@ -1467,9 +1467,9 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
               </div>
 
               {/* REAL-TIME EVENT LOG */}
-              <div className="lg:col-span-7 rounded-3xl border border-stone-800 bg-[#18181b] p-6 text-white shadow-xl flex flex-col justify-between">
+              <div className="lg:col-span-7 rounded-xl border border-[#111111] bg-[#111111] p-6 text-white shadow-xl flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between pb-3 border-b border-stone-800 text-xs font-mono text-stone-400">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#111111] text-xs font-mono text-neutral-400">
                     <div className="flex items-center gap-2">
                       <Terminal size={14} className="text-orange-400" />
                       <span>Circuit Breaker Telemetry Event Stream</span>
@@ -1488,18 +1488,18 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
                             ? "bg-amber-950/50 border-amber-800 text-amber-300"
                             : evt.type === "success"
                             ? "bg-emerald-950/50 border-emerald-800 text-emerald-300"
-                            : "bg-stone-900 border-stone-800 text-stone-300"
+                            : "bg-[#111111] border-[#111111] text-neutral-300"
                         }`}
                       >
-                        <span className="text-stone-500 text-[10px] mr-2">[{evt.time}]</span>
+                        <span className="text-[#6B6B6B] text-[10px] mr-2">[{evt.time}]</span>
                         {evt.text}
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-stone-800 text-xs font-mono text-stone-500">
-                  State: <strong className="text-stone-300">{breakerState}</strong> • Fallback: <span className="text-emerald-400 font-bold">Omit Preview (Return Clean Note)</span>
+                <div className="mt-4 pt-3 border-t border-[#111111] text-xs font-mono text-[#6B6B6B]">
+                  State: <strong className="text-neutral-300">{breakerState}</strong> • Fallback: <span className="text-emerald-400 font-bold">Omit Preview (Return Clean Note)</span>
                 </div>
               </div>
             </div>
@@ -1511,14 +1511,14 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
         {/* =================================================================== */}
         {activeTab === "bulkhead-lab" && (
           <div className="mt-8 space-y-8 mb-16">
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
               <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
                 Interactive Resilience Lab 3
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-stone-900 mt-1">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
                 Bulkhead & Concurrency Isolation Pool Simulator
               </h2>
-              <p className="text-sm text-stone-600 mt-2 max-w-3xl leading-relaxed">
+              <p className="text-sm text-[#555555] mt-2 max-w-3xl leading-relaxed">
                 Demonstrate how resource partitioning prevents optional heavy workloads (e.g. PDF report exports)
                 from starving core interactive transactions (e.g. creating notes).
               </p>
@@ -1526,8 +1526,8 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               {/* CONTROLS */}
-              <div className="lg:col-span-5 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm space-y-6">
-                <h3 className="font-bold text-stone-900 text-sm flex items-center gap-2">
+              <div className="lg:col-span-5 rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-sm space-y-6">
+                <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
                   <Anchor size={16} className="text-orange-600" />
                   <span>Bulkhead Architecture Mode</span>
                 </h3>
@@ -1541,11 +1541,11 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
                     className={`p-3 rounded-xl border text-center transition ${
                       bulkheadMode === "isolated"
                         ? "border-emerald-500 bg-emerald-50/80 text-emerald-950 font-bold"
-                        : "border-stone-200 bg-white text-stone-600 hover:bg-stone-50"
+                        : "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
                     }`}
                   >
                     <span className="text-xs block font-bold">Partitioned Pools</span>
-                    <span className="text-[10px] text-stone-500">Isolated Bulkheads</span>
+                    <span className="text-[10px] text-[#6B6B6B]">Isolated Bulkheads</span>
                   </button>
 
                   <button
@@ -1556,11 +1556,11 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
                     className={`p-3 rounded-xl border text-center transition ${
                       bulkheadMode === "shared"
                         ? "border-rose-500 bg-rose-50/80 text-rose-950 font-bold"
-                        : "border-stone-200 bg-white text-stone-600 hover:bg-stone-50"
+                        : "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
                     }`}
                   >
                     <span className="text-xs block font-bold">Unpartitioned Pool</span>
-                    <span className="text-[10px] text-stone-500">Shared Thread Pool</span>
+                    <span className="text-[10px] text-[#6B6B6B]">Shared Thread Pool</span>
                   </button>
                 </div>
 
@@ -1575,15 +1575,15 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
 
                   <button
                     onClick={handleResetBulkhead}
-                    className="w-full flex items-center justify-center gap-2 rounded-xl border border-stone-300 bg-stone-100 p-2 text-xs font-bold text-stone-700 hover:bg-stone-200 transition"
+                    className="w-full flex items-center justify-center gap-2 rounded-xl border border-[#D4D4D8] bg-[#F4F4F5] p-2 text-xs font-bold text-[#555555] hover:bg-[#E5E5E5] transition"
                   >
                     <RotateCcw size={14} />
                     <span>Reset Workload to Baseline</span>
                   </button>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs text-stone-700 space-y-1.5 leading-relaxed">
-                  <strong className="text-stone-900 block font-bold mb-1">Architectural Insight:</strong>
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555] space-y-1.5 leading-relaxed">
+                  <strong className="text-[#111111] block font-bold mb-1">Architectural Insight:</strong>
                   {bulkheadMode === "isolated" ? (
                     <span>
                       In <strong>Partitioned Mode</strong>, PDF export jobs max out their isolated pool of 5 workers.
@@ -1602,7 +1602,7 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
               {/* VISUAL POOLS */}
               <div className="lg:col-span-7 space-y-6">
                 {/* CRITICAL POOL */}
-                <div className="rounded-3xl border border-emerald-200 bg-emerald-50/40 p-6 shadow-sm">
+                <div className="rounded-xl border border-emerald-200 bg-emerald-50/40 p-6 shadow-sm">
                   <div className="flex items-center justify-between mb-4">
                     <div>
                       <span className="font-mono text-xs font-bold text-emerald-800 uppercase">
@@ -1637,13 +1637,13 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
                 </div>
 
                 {/* OPTIONAL POOL */}
-                <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-sm">
                   <div className="flex items-center justify-between mb-4">
                     <div>
                       <span className="font-mono text-xs font-bold text-orange-600 uppercase">
                         Bulkhead Compartment B
                       </span>
-                      <h4 className="text-lg font-black text-stone-900">
+                      <h4 className="text-lg font-black text-[#111111]">
                         Optional Heavy Reports & Previews Pool
                       </h4>
                     </div>
@@ -1659,14 +1659,14 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
                         className={`h-8 rounded-lg flex items-center justify-center font-mono text-[10px] font-bold transition ${
                           i < optionalActive
                             ? "bg-orange-600 text-white shadow-sm"
-                            : "bg-stone-100 border border-stone-200 text-stone-400"
+                            : "bg-[#F4F4F5] border border-[#E5E5E5] text-neutral-400"
                         }`}
                       >
                         B{i + 1}
                       </div>
                     ))}
                   </div>
-                  <p className="text-xs text-stone-500 mt-3 font-mono">
+                  <p className="text-xs text-[#6B6B6B] mt-3 font-mono">
                     Status: {optionalActive >= optionalPoolLimit ? "CAPACITY SATURATED (BACKPRESSURE ACTIVE)" : "IDLE CAPACITY AVAILABLE"}
                   </p>
                 </div>
@@ -1680,14 +1680,14 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
         {/* =================================================================== */}
         {activeTab === "shedding-lab" && (
           <div className="mt-8 space-y-8 mb-16">
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
               <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
                 Interactive Resilience Lab 4
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-stone-900 mt-1">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
                 Rate Limiting & Token-Bucket Load Shedding Sandbox
               </h2>
-              <p className="text-sm text-stone-600 mt-2 max-w-3xl leading-relaxed">
+              <p className="text-sm text-[#555555] mt-2 max-w-3xl leading-relaxed">
                 Tune incoming traffic, token refill rates, and bucket capacities. Observe how priority-based
                 load shedding drops optional previews and throttles excessive callers while ensuring 100% of core
                 interactive writes succeed.
@@ -1696,15 +1696,15 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               {/* SLIDERS */}
-              <div className="lg:col-span-5 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm space-y-6">
-                <h3 className="font-bold text-stone-900 text-sm flex items-center gap-2">
+              <div className="lg:col-span-5 rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-sm space-y-6">
+                <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
                   <Sliders size={16} className="text-orange-600" />
                   <span>Admission Control Parameters</span>
                 </h3>
 
                 <div>
                   <div className="flex justify-between text-xs font-mono font-bold mb-1.5">
-                    <span className="text-stone-700">Incoming Total Demand:</span>
+                    <span className="text-[#555555]">Incoming Total Demand:</span>
                     <span className="text-orange-600">{incomingRps} Requests / sec</span>
                   </div>
                   <input
@@ -1720,7 +1720,7 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
 
                 <div>
                   <div className="flex justify-between text-xs font-mono font-bold mb-1.5">
-                    <span className="text-stone-700">Token Refill Rate (Sustainable Capacity):</span>
+                    <span className="text-[#555555]">Token Refill Rate (Sustainable Capacity):</span>
                     <span className="text-emerald-600">{refillRateRps} Tokens / sec</span>
                   </div>
                   <input
@@ -1736,8 +1736,8 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
 
                 <div>
                   <div className="flex justify-between text-xs font-mono font-bold mb-1.5">
-                    <span className="text-stone-700">Bucket Burst Capacity:</span>
-                    <span className="text-stone-900">{bucketCapacity} Tokens</span>
+                    <span className="text-[#555555]">Bucket Burst Capacity:</span>
+                    <span className="text-[#111111]">{bucketCapacity} Tokens</span>
                   </div>
                   <input
                     type="range"
@@ -1752,8 +1752,8 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
 
                 <div>
                   <div className="flex justify-between text-xs font-mono font-bold mb-1.5">
-                    <span className="text-stone-700">Current Token Reserves:</span>
-                    <span className="text-blue-600">{currentTokens} Tokens</span>
+                    <span className="text-[#555555]">Current Token Reserves:</span>
+                    <span className="text-[#111111]">{currentTokens} Tokens</span>
                   </div>
                   <input
                     type="range"
@@ -1761,15 +1761,15 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
                     max={bucketCapacity}
                     value={currentTokens}
                     onChange={(e) => setCurrentTokens(Number(e.target.value))}
-                    className="w-full accent-blue-500"
+                    className="w-full accent-[#555555]"
                   />
                 </div>
               </div>
 
               {/* OUTCOMES & ADMISSION METRICS */}
-              <div className="lg:col-span-7 rounded-3xl border border-stone-800 bg-[#18181b] p-6 sm:p-8 text-white shadow-xl flex flex-col justify-between">
+              <div className="lg:col-span-7 rounded-xl border border-[#111111] bg-[#111111] p-6 sm:p-8 text-white shadow-xl flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between pb-3 border-b border-stone-800 text-xs font-mono text-stone-400">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#111111] text-xs font-mono text-neutral-400">
                     <span>Admission Gateway Verdict</span>
                     <span
                       className={`px-3 py-1 rounded-full font-bold text-xs ${
@@ -1785,38 +1785,38 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
                   </div>
 
                   <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
-                    <div className="p-4 rounded-2xl bg-stone-900 border border-stone-800">
-                      <span className="text-xs font-mono text-stone-400 block mb-1">
+                    <div className="p-4 rounded-2xl bg-[#111111] border border-[#111111]">
+                      <span className="text-xs font-mono text-neutral-400 block mb-1">
                         Critical Writes Served
                       </span>
                       <span className="text-2xl font-black text-emerald-400">
                         {sheddingOutcome.criticalServed} RPS
                       </span>
-                      <span className="text-[10px] text-stone-500 block mt-1">100% Admitted (HTTP 201)</span>
+                      <span className="text-[10px] text-[#6B6B6B] block mt-1">100% Admitted (HTTP 201)</span>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-stone-900 border border-stone-800">
-                      <span className="text-xs font-mono text-stone-400 block mb-1">
+                    <div className="p-4 rounded-2xl bg-[#111111] border border-[#111111]">
+                      <span className="text-xs font-mono text-neutral-400 block mb-1">
                         Optional Previews Shed
                       </span>
                       <span className="text-2xl font-black text-rose-400">
                         {sheddingOutcome.optionalShed} RPS
                       </span>
-                      <span className="text-[10px] text-stone-500 block mt-1">Shed Gracefully (HTTP 503)</span>
+                      <span className="text-[10px] text-[#6B6B6B] block mt-1">Shed Gracefully (HTTP 503)</span>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-stone-900 border border-stone-800">
-                      <span className="text-xs font-mono text-stone-400 block mb-1">
+                    <div className="p-4 rounded-2xl bg-[#111111] border border-[#111111]">
+                      <span className="text-xs font-mono text-neutral-400 block mb-1">
                         Rate Limited Abusive
                       </span>
                       <span className="text-2xl font-black text-amber-400">
                         {sheddingOutcome.throttleRate} RPS
                       </span>
-                      <span className="text-[10px] text-stone-500 block mt-1">Throttled (HTTP 429)</span>
+                      <span className="text-[10px] text-[#6B6B6B] block mt-1">Throttled (HTTP 429)</span>
                     </div>
                   </div>
 
-                  <div className="mt-6 p-4 rounded-2xl bg-stone-900/80 border border-stone-800 text-xs text-stone-300 space-y-2 leading-relaxed">
+                  <div className="mt-6 p-4 rounded-2xl bg-[#111111]/80 border border-[#111111] text-xs text-neutral-300 space-y-2 leading-relaxed">
                     <p>
                       <strong>How Load Shedding Saves the System:</strong> The service has a steady throughput limit of{" "}
                       <span className="text-emerald-400 font-bold">{refillRateRps} RPS</span>. Incoming demand is{" "}
@@ -1828,7 +1828,7 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
                   </div>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-stone-800 text-xs font-mono text-stone-500 flex justify-between">
+                <div className="mt-4 pt-3 border-t border-[#111111] text-xs font-mono text-[#6B6B6B] flex justify-between">
                   <span>Net Token Drain: {sheddingOutcome.netRps > 0 ? `-${sheddingOutcome.netRps}/s` : `+${Math.abs(sheddingOutcome.netRps)}/s`}</span>
                   <span>Algorithm: Token Bucket with Dual-Rate Queue</span>
                 </div>
@@ -1842,14 +1842,14 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
         {/* =================================================================== */}
         {activeTab === "dr-lab" && (
           <div className="mt-8 space-y-8 mb-16">
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
               <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
                 Interactive Resilience Lab 5
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-stone-900 mt-1">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
                 Disaster Recovery (DR) Strategy & RTO/RPO Evaluator
               </h2>
-              <p className="text-sm text-stone-600 mt-2 max-w-3xl leading-relaxed">
+              <p className="text-sm text-[#555555] mt-2 max-w-3xl leading-relaxed">
                 Determine the optimal disaster recovery architecture for your Notes API based on business downtime
                 tolerance (RTO), maximum acceptable data loss (RPO), and monthly budget constraints.
               </p>
@@ -1857,15 +1857,15 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               {/* DR INPUTS */}
-              <div className="lg:col-span-5 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm space-y-6">
-                <h3 className="font-bold text-stone-900 text-sm flex items-center gap-2">
+              <div className="lg:col-span-5 rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-sm space-y-6">
+                <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
                   <Sliders size={16} className="text-orange-600" />
                   <span>Business Continuity Objectives</span>
                 </h3>
 
                 <div>
                   <div className="flex justify-between text-xs font-mono font-bold mb-1.5">
-                    <span className="text-stone-700">Target RTO (Max Downtime Duration):</span>
+                    <span className="text-[#555555]">Target RTO (Max Downtime Duration):</span>
                     <span className="text-orange-600">
                       {targetRtoHours < 1
                         ? `${Math.round(targetRtoHours * 60)} minutes`
@@ -1881,14 +1881,14 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
                     onChange={(e) => setTargetRtoHours(Number(e.target.value))}
                     className="w-full accent-orange-500"
                   />
-                  <span className="text-[10px] text-stone-500 block mt-1">
+                  <span className="text-[10px] text-[#6B6B6B] block mt-1">
                     0.1h = 6 mins (Near-instant) • 12h = Cold restoration
                   </span>
                 </div>
 
                 <div>
                   <div className="flex justify-between text-xs font-mono font-bold mb-1.5">
-                    <span className="text-stone-700">Target RPO (Max Acceptable Data Loss):</span>
+                    <span className="text-[#555555]">Target RPO (Max Acceptable Data Loss):</span>
                     <span className="text-orange-600">
                       {targetRpoMinutes <= 1 ? "Near-zero (< 1 min)" : `${targetRpoMinutes} minutes`}
                     </span>
@@ -1902,14 +1902,14 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
                     onChange={(e) => setTargetRpoMinutes(Number(e.target.value))}
                     className="w-full accent-orange-500"
                   />
-                  <span className="text-[10px] text-stone-500 block mt-1">
+                  <span className="text-[10px] text-[#6B6B6B] block mt-1">
                     1 min = Continuous streaming • 360 mins = 6h snapshot interval
                   </span>
                 </div>
 
                 <div>
                   <div className="flex justify-between text-xs font-mono font-bold mb-1.5">
-                    <span className="text-stone-700">Monthly DR Infrastructure Budget:</span>
+                    <span className="text-[#555555]">Monthly DR Infrastructure Budget:</span>
                     <span className="text-emerald-600">${monthlyBudgetUsd.toLocaleString()} / mo</span>
                   </div>
                   <input
@@ -1926,8 +1926,8 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
 
               {/* RECOMMENDED STRATEGY CARD */}
               <div className="lg:col-span-7 space-y-6">
-                <div className={`rounded-3xl border p-6 sm:p-8 shadow-sm ${drEvaluation.color}`}>
-                  <div className="flex items-center justify-between pb-3 border-b border-stone-200/60 text-xs font-mono">
+                <div className={`rounded-xl border p-6 sm:p-8 shadow-sm ${drEvaluation.color}`}>
+                  <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]/60 text-xs font-mono">
                     <span className="font-bold uppercase tracking-wider">Recommended DR Strategy</span>
                     <span
                       className={`px-3 py-1 rounded-full font-bold text-xs ${
@@ -1940,45 +1940,45 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
                     </span>
                   </div>
 
-                  <h3 className="text-2xl font-black text-stone-900 mt-4">
+                  <h3 className="text-2xl font-black text-[#111111] mt-4">
                     {drEvaluation.strategy}
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-stone-700 mt-3 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#555555] mt-3 leading-relaxed">
                     {drEvaluation.description}
                   </p>
 
                   <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
-                    <div className="p-3 rounded-xl bg-white/80 border border-stone-200/80">
-                      <span className="text-stone-500 block text-[10px]">Achievable RTO</span>
-                      <strong className="text-stone-900 text-xs">{drEvaluation.rtoEstimate}</strong>
+                    <div className="p-3 rounded-xl bg-white/80 border border-[#E5E5E5]/80">
+                      <span className="text-[#6B6B6B] block text-[10px]">Achievable RTO</span>
+                      <strong className="text-[#111111] text-xs">{drEvaluation.rtoEstimate}</strong>
                     </div>
-                    <div className="p-3 rounded-xl bg-white/80 border border-stone-200/80">
-                      <span className="text-stone-500 block text-[10px]">Achievable RPO</span>
-                      <strong className="text-stone-900 text-xs">{drEvaluation.rpoEstimate}</strong>
+                    <div className="p-3 rounded-xl bg-white/80 border border-[#E5E5E5]/80">
+                      <span className="text-[#6B6B6B] block text-[10px]">Achievable RPO</span>
+                      <strong className="text-[#111111] text-xs">{drEvaluation.rpoEstimate}</strong>
                     </div>
-                    <div className="p-3 rounded-xl bg-white/80 border border-stone-200/80">
-                      <span className="text-stone-500 block text-[10px]">Estimated Standby Spend</span>
-                      <strong className="text-stone-900 text-xs">{drEvaluation.estimatedCost}</strong>
+                    <div className="p-3 rounded-xl bg-white/80 border border-[#E5E5E5]/80">
+                      <span className="text-[#6B6B6B] block text-[10px]">Estimated Standby Spend</span>
+                      <strong className="text-[#111111] text-xs">{drEvaluation.estimatedCost}</strong>
                     </div>
                   </div>
                 </div>
 
                 {/* DR STRATEGIES COMPARISON TABLE */}
-                <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm overflow-x-auto">
-                  <h4 className="font-bold text-stone-900 text-sm mb-3">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-sm overflow-x-auto">
+                  <h4 className="font-bold text-[#111111] text-sm mb-3">
                     Cloud Disaster Recovery Strategy Matrix (AWS & Azure Standard)
                   </h4>
                   <table className="w-full text-left text-xs font-mono">
                     <thead>
-                      <tr className="border-b border-stone-200 text-stone-400">
+                      <tr className="border-b border-[#E5E5E5] text-neutral-400">
                         <th className="pb-2">Strategy</th>
                         <th className="pb-2">RTO</th>
                         <th className="pb-2">RPO</th>
                         <th className="pb-2">Standing Cost</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-100 text-stone-700">
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                       <tr>
                         <td className="py-2.5 font-bold">Backup & Restore</td>
                         <td className="py-2.5">4 – 24 Hours</td>
@@ -1989,7 +1989,7 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
                         <td className="py-2.5 font-bold">Pilot Light</td>
                         <td className="py-2.5">30 – 60 Minutes</td>
                         <td className="py-2.5">5 – 15 Minutes</td>
-                        <td className="py-2.5 text-blue-600 font-bold">$$ (Low)</td>
+                        <td className="py-2.5 text-[#111111] font-bold">$$ (Low)</td>
                       </tr>
                       <tr>
                         <td className="py-2.5 font-bold">Warm Standby</td>
@@ -2001,7 +2001,7 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
                         <td className="py-2.5 font-bold">Active / Active</td>
                         <td className="py-2.5">&lt; 1 Minute</td>
                         <td className="py-2.5">Near-Zero (&lt; 2s)</td>
-                        <td className="py-2.5 text-purple-600 font-bold">$$$$ (High)</td>
+                        <td className="py-2.5 text-[#C2410C] font-bold">$$$$ (High)</td>
                       </tr>
                     </tbody>
                   </table>
@@ -2016,26 +2016,26 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
         {/* =================================================================== */}
         {activeTab === "failure-drills" && (
           <div className="mt-8 space-y-8 mb-16">
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
                     Practical Chaos & Verification
                   </span>
-                  <h2 className="text-2xl sm:text-3xl font-black text-stone-900 mt-1">
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
                     8 Failure-Injection Exercises
                   </h2>
-                  <p className="text-sm text-stone-600 mt-2 max-w-2xl leading-relaxed">
+                  <p className="text-sm text-[#555555] mt-2 max-w-2xl leading-relaxed">
                     Execute these tests in your local staging or Minikube/Kind cluster. Never execute destructive tests in live production.
                   </p>
                 </div>
-                <div className="shrink-0 flex items-center gap-3 bg-stone-50 border border-stone-200 px-4 py-3 rounded-2xl">
+                <div className="shrink-0 flex items-center gap-3 bg-[#FAFAFA] border border-[#E5E5E5] px-4 py-3 rounded-2xl">
                   <Flame size={20} className="text-orange-600" />
                   <div>
-                    <span className="block text-xs font-mono font-bold text-stone-900">
+                    <span className="block text-xs font-mono font-bold text-[#111111]">
                       Drills Completed: {failureChecksCompleted} / 8
                     </span>
-                    <div className="w-32 bg-stone-200 h-1.5 rounded-full overflow-hidden mt-1">
+                    <div className="w-32 bg-[#E5E5E5] h-1.5 rounded-full overflow-hidden mt-1">
                       <div
                         className="bg-orange-600 h-full transition-all duration-300"
                         style={{ width: `${(failureChecksCompleted / 8) * 100}%` }}
@@ -2113,33 +2113,33 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
                     className={`cursor-pointer rounded-2xl border p-5 transition flex flex-col justify-between ${
                       isDone
                         ? "border-emerald-500 bg-emerald-50/50 shadow-sm"
-                        : "border-stone-200 bg-white hover:border-orange-300"
+                        : "border-[#E5E5E5] bg-white hover:border-orange-300"
                     }`}
                   >
                     <div>
-                      <div className="flex items-center justify-between pb-2 border-b border-stone-100">
-                        <span className="font-bold text-stone-900 text-sm">{drill.title}</span>
+                      <div className="flex items-center justify-between pb-2 border-b border-[#E5E5E5]">
+                        <span className="font-bold text-[#111111] text-sm">{drill.title}</span>
                         <div
                           className={`w-5 h-5 rounded-lg flex items-center justify-center transition ${
-                            isDone ? "bg-emerald-600 text-white" : "border border-stone-300 bg-stone-50"
+                            isDone ? "bg-emerald-600 text-white" : "border border-[#D4D4D8] bg-[#FAFAFA]"
                           }`}
                         >
                           {isDone && <Check size={14} />}
                         </div>
                       </div>
-                      <p className="text-xs text-stone-600 mt-2">
+                      <p className="text-xs text-[#555555] mt-2">
                         <strong>Scenario:</strong> {drill.scenario}
                       </p>
-                      <p className="text-xs text-stone-700 mt-1">
+                      <p className="text-xs text-[#555555] mt-1">
                         <strong>Expected Evidence:</strong> {drill.verification}
                       </p>
                     </div>
 
-                    <div className="mt-3 p-2 rounded-lg bg-stone-900 text-stone-200 font-mono text-[11px] overflow-x-auto flex items-center justify-between">
+                    <div className="mt-3 p-2 rounded-lg bg-[#111111] text-neutral-200 font-mono text-[11px] overflow-x-auto flex items-center justify-between">
                       <code>{drill.cmd}</code>
                       <Copy
                         size={12}
-                        className="text-stone-400 hover:text-white shrink-0 ml-2"
+                        className="text-neutral-400 hover:text-white shrink-0 ml-2"
                         onClick={(e) => {
                           e.stopPropagation();
                           handleCopyCode(drill.id, drill.cmd);
@@ -2158,27 +2158,27 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
         {/* =================================================================== */}
         {activeTab === "readiness" && (
           <div className="mt-8 space-y-8 mb-16">
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
                     Section 18 Audit Standard
                   </span>
-                  <h2 className="text-2xl sm:text-3xl font-black text-stone-900 mt-1">
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
                     10-Point Production Resilience Readiness Checklist
                   </h2>
-                  <p className="text-sm text-stone-600 mt-2 max-w-2xl leading-relaxed">
+                  <p className="text-sm text-[#555555] mt-2 max-w-2xl leading-relaxed">
                     Verify all 10 non-negotiable operational requirements before certifying your microservices
                     architecture for enterprise production deployment.
                   </p>
                 </div>
-                <div className="shrink-0 flex items-center gap-3 bg-stone-50 border border-stone-200 px-4 py-3 rounded-2xl">
+                <div className="shrink-0 flex items-center gap-3 bg-[#FAFAFA] border border-[#E5E5E5] px-4 py-3 rounded-2xl">
                   <ShieldCheck size={20} className="text-emerald-600" />
                   <div>
-                    <span className="block text-xs font-mono font-bold text-stone-900">
+                    <span className="block text-xs font-mono font-bold text-[#111111]">
                       Readiness Score: {readinessScore} / 10
                     </span>
-                    <span className="text-[10px] font-mono text-stone-500">
+                    <span className="text-[10px] font-mono text-[#6B6B6B]">
                       {readinessScore === 10 ? "Certified Resilient" : "Action Items Required"}
                     </span>
                   </div>
@@ -2247,21 +2247,21 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
                     className={`cursor-pointer rounded-2xl border p-4 sm:p-5 transition flex items-start gap-4 ${
                       isChecked
                         ? "border-emerald-500 bg-emerald-50/60 shadow-sm"
-                        : "border-stone-200 bg-white hover:border-orange-300"
+                        : "border-[#E5E5E5] bg-white hover:border-orange-300"
                     }`}
                   >
                     <div
                       className={`w-6 h-6 rounded-lg shrink-0 flex items-center justify-center transition mt-0.5 ${
-                        isChecked ? "bg-emerald-600 text-white" : "border border-stone-300 bg-stone-50"
+                        isChecked ? "bg-emerald-600 text-white" : "border border-[#D4D4D8] bg-[#FAFAFA]"
                       }`}
                     >
                       {isChecked && <Check size={16} />}
                     </div>
                     <div>
-                      <h4 className="font-bold text-stone-900 text-sm sm:text-base leading-snug">
+                      <h4 className="font-bold text-[#111111] text-sm sm:text-base leading-snug">
                         {item.label}
                       </h4>
-                      <p className="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#555555] mt-1 leading-relaxed">
                         {item.desc}
                       </p>
                     </div>
@@ -2277,14 +2277,14 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
         {/* =================================================================== */}
         {activeTab === "mastery" && (
           <div className="mt-8 space-y-6 mb-16">
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
               <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
                 Production Certification
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-stone-900 mt-1">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
                 Production Reliability Mastery Assessment
               </h2>
-              <p className="text-sm text-stone-600 mt-2 max-w-3xl leading-relaxed">
+              <p className="text-sm text-[#555555] mt-2 max-w-3xl leading-relaxed">
                 Test your understanding of cascading failures, backoff with full jitter, circuit breaker state machines,
                 bulkheads, rate limiting, graceful degradation, and cross-region disaster recovery.
               </p>
@@ -2296,7 +2296,7 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
                 return (
                   <div
                     key={qIdx}
-                    className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm transition"
+                    className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm transition"
                   >
                     <div
                       onClick={() => setOpenMasteryIndex(isOpen ? null : qIdx)}
@@ -2306,17 +2306,17 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
                         <span className="font-mono text-xs font-bold text-orange-600 bg-orange-50 px-2.5 py-1 rounded-lg border border-orange-200 shrink-0">
                           Q{qIdx + 1}
                         </span>
-                        <h4 className="font-bold text-stone-900 text-sm sm:text-base leading-snug">
+                        <h4 className="font-bold text-[#111111] text-sm sm:text-base leading-snug">
                           {mq.q}
                         </h4>
                       </div>
-                      <div className="text-stone-400 hover:text-stone-700 shrink-0">
+                      <div className="text-neutral-400 hover:text-[#555555] shrink-0">
                         {isOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
                       </div>
                     </div>
 
                     <AccordionPanel isOpen={Boolean(isOpen)}>
-                      <div className="mt-5 pt-4 border-t border-stone-100 space-y-4">
+                      <div className="mt-5 pt-4 border-t border-[#E5E5E5] space-y-4">
                         <div className="space-y-2">
                           {mq.options.map((opt, oIdx) => (
                             <div
@@ -2324,14 +2324,14 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
                               className={`p-3 rounded-xl border text-xs sm:text-sm font-mono flex items-start gap-3 ${
                                 oIdx === mq.c
                                   ? "bg-emerald-50 border-emerald-300 text-emerald-950 font-bold"
-                                  : "bg-stone-50/70 border-stone-200 text-stone-700"
+                                  : "bg-[#FAFAFA]/70 border-[#E5E5E5] text-[#555555]"
                               }`}
                             >
                               <span
                                 className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 text-xs ${
                                   oIdx === mq.c
                                     ? "bg-emerald-600 text-white font-bold"
-                                    : "bg-stone-200 text-stone-600"
+                                    : "bg-[#E5E5E5] text-[#555555]"
                                 }`}
                               >
                                 {String.fromCharCode(65 + oIdx)}
@@ -2341,7 +2341,7 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
                           ))}
                         </div>
 
-                        <div className="p-4 rounded-xl bg-orange-50/80 border border-orange-200 text-xs text-stone-800 leading-relaxed font-sans">
+                        <div className="p-4 rounded-xl bg-orange-50/80 border border-orange-200 text-xs text-[#111111] leading-relaxed font-sans">
                           <strong className="text-orange-900 font-bold block mb-1">
                             Architectural Rationale:
                           </strong>
@@ -2357,7 +2357,7 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
         )}
 
         {/* BOTTOM CURRICULUM FOOTER */}
-        <div className="rounded-3xl border border-[#27272a] bg-[#18181b] p-8 md:p-12 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 mb-16">
+        <div className="rounded-xl border border-[#27272a] bg-[#111111] p-8 md:p-12 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 mb-16">
           <div>
             <span className="font-mono text-xs font-bold text-orange-400 uppercase tracking-wider">
               DevOps & SRE Track • Module 10 Complete
@@ -2365,7 +2365,7 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
             <h3 className="text-2xl font-black text-white mt-1">
               Production Reliability Completed
             </h3>
-            <p className="text-xs md:text-sm text-stone-300 mt-2 max-w-2xl leading-relaxed">
+            <p className="text-xs md:text-sm text-neutral-300 mt-2 max-w-2xl leading-relaxed">
               You understand the mechanisms that protect distributed architectures from cascading collapse:
               timeout latency budgets, exponential backoff with full jitter, circuit breakers, bulkhead isolation,
               token-bucket rate limiting, backpressure, load shedding, graceful degradation, and cross-region disaster recovery.
@@ -2374,13 +2374,13 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <button
               onClick={() => navigate("/learning/devops/sre")}
-              className="rounded-xl border border-stone-700 bg-stone-800 px-4 py-2.5 text-xs font-bold text-stone-200 hover:bg-stone-700 transition"
+              className="rounded-xl border border-[#3F3F46] bg-[#262626] px-4 py-2.5 text-xs font-bold text-neutral-200 hover:bg-[#3F3F46] transition"
             >
               ← Module 9: SRE
             </button>
             <button
               onClick={() => navigate("/learning")}
-              className="rounded-xl border border-stone-700 bg-stone-800 px-4 py-2.5 text-xs font-bold text-stone-200 hover:bg-stone-700 transition"
+              className="rounded-xl border border-[#3F3F46] bg-[#262626] px-4 py-2.5 text-xs font-bold text-neutral-200 hover:bg-[#3F3F46] transition"
             >
               Dashboard
             </button>

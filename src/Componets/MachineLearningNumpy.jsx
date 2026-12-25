@@ -268,13 +268,13 @@ print("Test MSE:", mse)`;
   };
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col antialiased selection:bg-[#f97316] selection:text-white pb-24">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col antialiased selection:bg-[#FF6B2C] selection:text-white pb-24">
       {/* Top Module Navigation */}
       <ModuleNav track="machine-learning" currentModuleId="numpy" />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
         {/* Module Header Badge & Title */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 mb-4">
             <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider flex items-center gap-1.5">
               <Sparkles size={12} className="text-orange-600" />
@@ -285,21 +285,21 @@ print("Test MSE:", mse)`;
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#18181b] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#111111] tracking-tight">
             Module 2 &mdash; Numerical Computing with NumPy
           </h1>
-          <p className="mt-3 text-sm sm:text-base md:text-lg leading-relaxed text-stone-600 max-w-4xl">
+          <p className="mt-3 text-sm sm:text-base md:text-lg leading-relaxed text-[#555555] max-w-4xl">
             Master the mathematical engine behind modern machine learning. Explore the internal architecture of ndarray, strides, memory buffers, indexing, broadcasting rules, vectorization, matrix algebra, statistical reductions, linear algebra, and pure NumPy implementations of core ML mathematics.
           </p>
 
           {/* Mode Switcher Tabs */}
-          <div className="mt-8 flex items-center gap-3 border-t border-stone-200 pt-6">
+          <div className="mt-8 flex items-center gap-3 border-t border-[#E5E5E5] pt-6">
             <button
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-stone-900 text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#111111] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <BookOpen size={16} />
@@ -310,8 +310,8 @@ print("Test MSE:", mse)`;
               onClick={() => setActiveTab("workbench")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "workbench"
-                  ? "bg-[#f97316] text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <Sparkles size={16} />
@@ -326,13 +326,13 @@ print("Test MSE:", mse)`;
         ) : (
           <div className="space-y-8">
             {/* Workbench Subtabs */}
-            <div className="flex flex-wrap items-center gap-2 border-b border-stone-200 pb-4">
+            <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">
               <button
                 onClick={() => setActiveWorkbenchTab("matrix")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "matrix"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 1. Vectorized Gradient Descent
@@ -341,8 +341,8 @@ print("Test MSE:", mse)`;
                 onClick={() => setActiveWorkbenchTab("mlops")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "mlops"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 2. ML Mathematical Formulas
@@ -351,8 +351,8 @@ print("Test MSE:", mse)`;
                 onClick={() => setActiveWorkbenchTab("descent")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "descent"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 3. Full Python Lab Script
@@ -361,8 +361,8 @@ print("Test MSE:", mse)`;
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 4. Knowledge Assessment (10 Qs)
@@ -371,23 +371,23 @@ print("Test MSE:", mse)`;
 
             {/* Workbench 1: Live Gradient Descent */}
             {activeWorkbenchTab === "matrix" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
                       Interactive Simulator &middot; Vectorized Optimization
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                       NumPy Gradient Descent Simulator (Target: y = 2x + 1)
                     </h2>
-                    <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                    <p className="text-xs sm:text-sm text-[#555555] mt-1">
                       Observe how parameters (Weight w, Bias b) update step-by-step using matrix gradient multiplication: <code>gradients = (2/n) * (X.T @ errors)</code>.
                     </p>
                   </div>
 
                   <button
                     onClick={() => setDescentStep(0)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-300 text-stone-600 hover:bg-stone-100 text-xs font-semibold cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#D4D4D8] text-[#555555] hover:bg-[#F4F4F5] text-xs font-semibold cursor-pointer"
                   >
                     <RefreshCw size={12} />
                     <span>Reset Epochs</span>
@@ -395,11 +395,11 @@ print("Test MSE:", mse)`;
                 </div>
 
                 <div className="flex items-center gap-4 text-xs">
-                  <label className="font-bold text-stone-700">Learning Rate (α):</label>
+                  <label className="font-bold text-[#555555]">Learning Rate (α):</label>
                   <select
                     value={learningRate}
                     onChange={(e) => setLearningRate(Number(e.target.value))}
-                    className="px-2 py-1 rounded border border-stone-300 bg-white font-mono"
+                    className="px-2 py-1 rounded border border-[#D4D4D8] bg-white font-mono"
                   >
                     <option value={0.01}>0.01 (Conservative)</option>
                     <option value={0.05}>0.05 (Balanced)</option>
@@ -409,7 +409,7 @@ print("Test MSE:", mse)`;
 
                 {/* Step Slider */}
                 <div className="space-y-2">
-                  <div className="flex justify-between text-xs font-mono text-stone-600">
+                  <div className="flex justify-between text-xs font-mono text-[#555555]">
                     <span>Iteration Step: {descentStep} / 10</span>
                     <span>Loss (MSE): {descentData[descentStep]?.loss}</span>
                   </div>
@@ -419,26 +419,26 @@ print("Test MSE:", mse)`;
                     max={10}
                     value={descentStep}
                     onChange={(e) => setDescentStep(Number(e.target.value))}
-                    className="w-full accent-[#f97316] cursor-pointer"
+                    className="w-full accent-[#FF6B2C] cursor-pointer"
                   />
                 </div>
 
                 {/* Values Card */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-[11px] font-bold text-stone-500 uppercase">Learned Weight (w)</span>
-                    <div className="text-2xl font-black text-stone-900 font-mono mt-1">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-[11px] font-bold text-[#6B6B6B] uppercase">Learned Weight (w)</span>
+                    <div className="text-2xl font-black text-[#111111] font-mono mt-1">
                       {descentData[descentStep]?.w}
                     </div>
-                    <span className="text-[10px] text-stone-400">Target: 2.000</span>
+                    <span className="text-[10px] text-neutral-400">Target: 2.000</span>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-[11px] font-bold text-stone-500 uppercase">Learned Bias (b)</span>
-                    <div className="text-2xl font-black text-stone-900 font-mono mt-1">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-[11px] font-bold text-[#6B6B6B] uppercase">Learned Bias (b)</span>
+                    <div className="text-2xl font-black text-[#111111] font-mono mt-1">
                       {descentData[descentStep]?.b}
                     </div>
-                    <span className="text-[10px] text-stone-400">Target: 1.000</span>
+                    <span className="text-[10px] text-neutral-400">Target: 1.000</span>
                   </div>
 
                   <div className="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200">
@@ -454,39 +454,39 @@ print("Test MSE:", mse)`;
 
             {/* Workbench 2: ML Math Formulas */}
             {activeWorkbenchTab === "mlops" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
                     NumPy Mathematical Blueprints
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-1">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                     Core Machine Learning Operations in NumPy
                   </h2>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50 space-y-2">
-                    <span className="text-xs font-bold text-stone-900 block">Min-Max Normalization</span>
-                    <pre className="p-3 rounded bg-white font-mono text-xs text-stone-800 border border-stone-200 overflow-x-auto">
+                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
+                    <span className="text-xs font-bold text-[#111111] block">Min-Max Normalization</span>
+                    <pre className="p-3 rounded bg-white font-mono text-xs text-[#111111] border border-[#E5E5E5] overflow-x-auto">
 {`X_norm = (X - np.min(X, axis=0)) / (np.max(X, axis=0) - np.min(X, axis=0))`}
                     </pre>
                   </div>
-                  <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50 space-y-2">
-                    <span className="text-xs font-bold text-stone-900 block">Z-Score Standardization</span>
-                    <pre className="p-3 rounded bg-white font-mono text-xs text-stone-800 border border-stone-200 overflow-x-auto">
+                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
+                    <span className="text-xs font-bold text-[#111111] block">Z-Score Standardization</span>
+                    <pre className="p-3 rounded bg-white font-mono text-xs text-[#111111] border border-[#E5E5E5] overflow-x-auto">
 {`std = np.where(np.std(X, axis=0) == 0, 1, np.std(X, axis=0))
 Z = (X - np.mean(X, axis=0)) / std`}
                     </pre>
                   </div>
-                  <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50 space-y-2">
-                    <span className="text-xs font-bold text-stone-900 block">Euclidean Distance Norm</span>
-                    <pre className="p-3 rounded bg-white font-mono text-xs text-stone-800 border border-stone-200 overflow-x-auto">
+                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
+                    <span className="text-xs font-bold text-[#111111] block">Euclidean Distance Norm</span>
+                    <pre className="p-3 rounded bg-white font-mono text-xs text-[#111111] border border-[#E5E5E5] overflow-x-auto">
 {`distances = np.linalg.norm(points - query_point, axis=1)`}
                     </pre>
                   </div>
-                  <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50 space-y-2">
-                    <span className="text-xs font-bold text-stone-900 block">Numerically Stable Softmax</span>
-                    <pre className="p-3 rounded bg-white font-mono text-xs text-stone-800 border border-stone-200 overflow-x-auto">
+                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
+                    <span className="text-xs font-bold text-[#111111] block">Numerically Stable Softmax</span>
+                    <pre className="p-3 rounded bg-white font-mono text-xs text-[#111111] border border-[#E5E5E5] overflow-x-auto">
 {`shifted = x - np.max(x, axis=-1, keepdims=True)
 probs = np.exp(shifted) / np.sum(np.exp(shifted), axis=-1, keepdims=True)`}
                     </pre>
@@ -497,27 +497,27 @@ probs = np.exp(shifted) / np.sum(np.exp(shifted), axis=-1, keepdims=True)`}
 
             {/* Workbench 3: Full Python Script */}
             {activeWorkbenchTab === "descent" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
                       Module 2 Engine Script
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                       Complete NumPy ML Computation Engine
                     </h2>
                   </div>
 
                   <button
                     onClick={handleCopyPythonCode}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-stone-900 text-white hover:bg-stone-800 text-xs font-semibold cursor-pointer shadow-xs transition-all"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#111111] text-white hover:bg-[#262626] text-xs font-semibold cursor-pointer shadow-xs transition-all"
                   >
                     {copiedCode ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
                     <span>{copiedCode ? "Copied!" : "Copy Python Script"}</span>
                   </button>
                 </div>
 
-                <pre className="p-5 rounded-2xl bg-stone-950 text-stone-100 font-mono text-xs overflow-x-auto leading-relaxed border border-stone-800">
+                <pre className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto leading-relaxed border border-[#111111]">
 {`import numpy as np
 
 # 1. Synthetic Dataset Generation
@@ -567,16 +567,16 @@ print("Test MSE:", mse)`}
 
             {/* Workbench 4: Knowledge Assessment Quiz */}
             {activeWorkbenchTab === "quiz" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
                     <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
                       Module 2 Knowledge Assessment
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                       NumPy Architecture &amp; Mathematical Examination
                     </h2>
-                    <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                    <p className="text-xs sm:text-sm text-[#555555] mt-1">
                       10 questions directly testing ndarray architecture, strides, broadcasting, vectorization, and linear algebra.
                     </p>
                   </div>
@@ -589,7 +589,7 @@ print("Test MSE:", mse)`}
                     )}
                     <button
                       onClick={() => setShowResults(!showResults)}
-                      className="px-4 py-2 rounded-xl bg-[#f97316] text-white hover:bg-orange-600 text-xs font-semibold cursor-pointer shadow-xs transition-all"
+                      className="px-4 py-2 rounded-xl bg-[#FF6B2C] text-white hover:bg-orange-600 text-xs font-semibold cursor-pointer shadow-xs transition-all"
                     >
                       {showResults ? "Hide Explanations" : "Check Answers"}
                     </button>
@@ -602,12 +602,12 @@ print("Test MSE:", mse)`}
                     const isCorrect = selected === q.correct;
 
                     return (
-                      <div key={q.id} className="p-5 rounded-2xl border border-stone-200 bg-stone-50/40 space-y-3">
-                        <div className="font-bold text-stone-900 text-sm">{q.question}</div>
+                      <div key={q.id} className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/40 space-y-3">
+                        <div className="font-bold text-[#111111] text-sm">{q.question}</div>
                         <div className="space-y-2">
                           {q.options.map((opt, oIdx) => {
                             const isChosen = selected === oIdx;
-                            let btnStyle = "border-stone-200 bg-white text-stone-700 hover:bg-stone-50";
+                            let btnStyle = "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]";
 
                             if (showResults) {
                               if (oIdx === q.correct) {
@@ -616,7 +616,7 @@ print("Test MSE:", mse)`}
                                 btnStyle = "border-rose-300 bg-rose-50 text-rose-900";
                               }
                             } else if (isChosen) {
-                              btnStyle = "border-[#f97316] bg-orange-50 text-orange-950 font-semibold";
+                              btnStyle = "border-[#FF6B2C] bg-orange-50 text-orange-950 font-semibold";
                             }
 
                             return (
@@ -632,7 +632,7 @@ print("Test MSE:", mse)`}
                         </div>
 
                         {showResults && (
-                          <div className={`p-3 rounded-xl text-xs ${isCorrect ? "bg-emerald-50 text-emerald-900 border border-emerald-200" : "bg-stone-100 text-stone-800 border border-stone-200"}`}>
+                          <div className={`p-3 rounded-xl text-xs ${isCorrect ? "bg-emerald-50 text-emerald-900 border border-emerald-200" : "bg-[#F4F4F5] text-[#111111] border border-[#E5E5E5]"}`}>
                             <strong>Explanation:</strong> {q.explanation}
                           </div>
                         )}
@@ -646,10 +646,10 @@ print("Test MSE:", mse)`}
         )}
 
         {/* Bottom Nav: Previous Module / Next Module */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/courses/machine-learning")}
-            className="flex items-center gap-2 text-stone-600 hover:text-stone-900 font-bold text-xs sm:text-sm cursor-pointer"
+            className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 1 &mdash; ML Environment &amp; Workflow</span>

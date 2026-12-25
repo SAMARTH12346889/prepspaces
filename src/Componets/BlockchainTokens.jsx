@@ -722,52 +722,52 @@ export default function BlockchainTokens() {
   const erc20Addresses = ERC20_ADDRESSES;
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] antialiased selection:bg-[#f97316] selection:text-white pb-28 sm:pb-36 overflow-x-hidden">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white pb-28 sm:pb-36 overflow-x-hidden">
       {/* Top Contextual Navigation Bar */}
       <ModuleNav track="blockchain" currentModuleId="tokens" />
 
       {/* Hero Header */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-6">
-        <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-10 shadow-xs relative overflow-hidden">
           <div className="absolute -top-12 -right-12 w-96 h-96 rounded-full bg-gradient-to-br from-orange-200/40 via-amber-100/20 to-transparent blur-3xl pointer-events-none" />
 
           <div className="relative z-10 space-y-4">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-500/10 px-3 py-1 text-xs font-bold text-[#ea580c] border border-orange-500/20 font-mono">
-                <Coins size={13} className="text-[#ea580c]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-500/10 px-3 py-1 text-xs font-bold text-[#C2410C] border border-orange-500/20 font-mono">
+                <Coins size={13} className="text-[#C2410C]" />
                 <span>MODULE 12 • ADVANCED CORE CURRICULUM</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3 py-1 text-xs font-semibold text-stone-600 border border-stone-200">
-                <Shield size={12} className="text-stone-500" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F4F4F5] px-3 py-1 text-xs font-semibold text-[#555555] border border-[#E5E5E5]">
+                <Shield size={12} className="text-[#6B6B6B]" />
                 <span>ERC-20 • ERC-721 • ERC-1155 • Tokenomics</span>
               </span>
             </div>
 
             <div className="space-y-2">
-              <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#18181b]">
+              <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#111111]">
                 ERC Token Standards &amp; Architecture
               </h1>
-              <p className="text-xs sm:text-base text-stone-600 max-w-4xl leading-relaxed">
+              <p className="text-xs sm:text-base text-[#555555] max-w-4xl leading-relaxed">
                 Master the architectural specifications, internal mapping state, allowance mechanisms, NFT metadata standards, multi-token batch operations, OpenZeppelin implementations, and economic vesting schedules governing the EVM token ecosystem.
               </p>
             </div>
 
             {/* Quick Metrics Bar */}
-            <div className="pt-4 border-t border-stone-100 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono">
-              <div className="p-3 rounded-2xl bg-stone-50 border border-stone-200">
-                <span className="text-stone-500 block text-[10px] uppercase">Curriculum Scope</span>
-                <span className="font-bold text-stone-900 text-sm">19 Exhaustive Parts</span>
+            <div className="pt-4 border-t border-[#E5E5E5] grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono">
+              <div className="p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <span className="text-[#6B6B6B] block text-[10px] uppercase">Curriculum Scope</span>
+                <span className="font-bold text-[#111111] text-sm">19 Exhaustive Parts</span>
               </div>
-              <div className="p-3 rounded-2xl bg-stone-50 border border-stone-200">
-                <span className="text-stone-500 block text-[10px] uppercase">Interactive Tools</span>
-                <span className="font-bold text-stone-900 text-sm">4 Live Simulators</span>
+              <div className="p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <span className="text-[#6B6B6B] block text-[10px] uppercase">Interactive Tools</span>
+                <span className="font-bold text-[#111111] text-sm">4 Live Simulators</span>
               </div>
-              <div className="p-3 rounded-2xl bg-stone-50 border border-stone-200">
-                <span className="text-stone-500 block text-[10px] uppercase">Knowledge Check</span>
-                <span className="font-bold text-stone-900 text-sm">20 MCQs + 14 Scenarios</span>
+              <div className="p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <span className="text-[#6B6B6B] block text-[10px] uppercase">Knowledge Check</span>
+                <span className="font-bold text-[#111111] text-sm">20 MCQs + 14 Scenarios</span>
               </div>
-              <div className="p-3 rounded-2xl bg-stone-50 border border-stone-200">
-                <span className="text-stone-500 block text-[10px] uppercase">Mastery Tracker</span>
+              <div className="p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <span className="text-[#6B6B6B] block text-[10px] uppercase">Mastery Tracker</span>
                 <span className="font-bold text-orange-600 text-sm">
                   {completedCount} / {CHECKLIST_ITEMS.length} Outcomes ({completionPercentage}%)
                 </span>
@@ -777,7 +777,7 @@ export default function BlockchainTokens() {
         </div>
 
         {/* Tab Navigation Controls */}
-        <div className="mt-8 flex flex-wrap gap-2 border-b border-[#e7e3da] pb-3">
+        <div className="mt-8 flex flex-wrap gap-2 border-b border-[#E5E5E5] pb-3">
           {[
             { id: "theory", label: "Academic Curriculum (Parts 1-15)", icon: BookOpen },
             { id: "interactive", label: "Interactive Simulators (4 Engines)", icon: Cpu },
@@ -793,8 +793,8 @@ export default function BlockchainTokens() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                   isActive
-                    ? "bg-[#ea580c] text-white shadow-xs"
-                    : "bg-white text-stone-600 hover:text-stone-900 hover:bg-stone-50 border border-[#e7e3da]"
+                    ? "bg-[#C2410C] text-white shadow-xs"
+                    : "bg-white text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA] border border-[#E5E5E5]"
                 }`}
               >
                 <Icon size={14} />
@@ -811,50 +811,50 @@ export default function BlockchainTokens() {
           {activeTab === "theory" && (
             <div className="space-y-10">
               {/* PART 1: Token Fundamentals */}
-              <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="border-b border-stone-200 pb-4">
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+              <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="border-b border-[#E5E5E5] pb-4">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                     Part 1
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                     Token Fundamentals
                   </h2>
                 </div>
 
                 {/* 1.1 */}
                 <div>
-                  <h3 className="text-base font-bold text-[#18181b]">1.1 What Is a Blockchain Token?</h3>
-                  <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
+                  <h3 className="text-base font-bold text-[#111111]">1.1 What Is a Blockchain Token?</h3>
+                  <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                     A blockchain token is a programmable digital asset issued and managed by a smart contract deployed on a blockchain network. Unlike native cryptocurrencies (such as BTC on Bitcoin or ETH on Ethereum), which exist at the base protocol level to compensate validators and meter computational resources, tokens are built on top of an existing smart contract platform using standardized contract interfaces.
                   </p>
 
-                  <div className="mt-4 overflow-x-auto rounded-2xl border border-stone-200">
+                  <div className="mt-4 overflow-x-auto rounded-2xl border border-[#E5E5E5]">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-stone-50 border-b border-stone-200 font-mono text-[11px] text-stone-700">
+                      <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] font-mono text-[11px] text-[#555555]">
                         <tr>
                           <th className="p-3">Property</th>
                           <th className="p-3">Native Coin (e.g., ETH)</th>
                           <th className="p-3">Smart Contract Token (e.g., PrepToken / ERC-20)</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-100 text-stone-600">
+                      <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                         <tr>
-                          <td className="p-3 font-bold text-stone-900">Creation Level</td>
+                          <td className="p-3 font-bold text-[#111111]">Creation Level</td>
                           <td className="p-3">Protocol / Base Consensus Layer</td>
                           <td className="p-3">Application Layer (Solidity Smart Contract)</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-stone-900">Storage Representation</td>
+                          <td className="p-3 font-bold text-[#111111]">Storage Representation</td>
                           <td className="p-3">Native account state in Ethereum world state trie</td>
-                          <td className="p-3">Internal state mapping in contract storage (<code className="font-mono text-stone-800">mapping(address =&gt; uint256)</code>)</td>
+                          <td className="p-3">Internal state mapping in contract storage (<code className="font-mono text-[#111111]">mapping(address =&gt; uint256)</code>)</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-stone-900">Transfer Execution</td>
-                          <td className="p-3">Native EVM transaction or opcode (<code className="font-mono text-stone-800">CALL</code> with value)</td>
-                          <td className="p-3">Contract execution: <code className="font-mono text-stone-800">transfer(to, amount)</code> call mutating storage</td>
+                          <td className="p-3 font-bold text-[#111111]">Transfer Execution</td>
+                          <td className="p-3">Native EVM transaction or opcode (<code className="font-mono text-[#111111]">CALL</code> with value)</td>
+                          <td className="p-3">Contract execution: <code className="font-mono text-[#111111]">transfer(to, amount)</code> call mutating storage</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-stone-900">Gas Payment Utility</td>
+                          <td className="p-3 font-bold text-[#111111]">Gas Payment Utility</td>
                           <td className="p-3">Directly used to pay base network gas fees</td>
                           <td className="p-3">Requires ETH to pay for transaction gas (unless meta-tx/ERC-4337 used)</td>
                         </tr>
@@ -862,39 +862,39 @@ export default function BlockchainTokens() {
                     </table>
                   </div>
 
-                  <div className="mt-4 p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs text-stone-700">
-                    <strong className="text-stone-900 block font-bold mb-1">Conceptual Architecture: PrepToken Example</strong>
+                  <div className="mt-4 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555]">
+                    <strong className="text-[#111111] block font-bold mb-1">Conceptual Architecture: PrepToken Example</strong>
                     <p className="leading-relaxed">
-                      If the PrepSpaces platform issues <strong>PrepToken (PREP)</strong>, the tokens do not exist as independent files or network packets. Instead, a smart contract deployed at address <code className="font-mono font-bold text-stone-800">0xPrep...</code> maintains a hash table. When Alice sends 100 PREP to Bob, the Ethereum Virtual Machine executes the contract's <code className="font-mono text-stone-800">transfer</code> code, decrementing Alice's entry by 100 and incrementing Bob's entry by 100.
+                      If the PrepSpaces platform issues <strong>PrepToken (PREP)</strong>, the tokens do not exist as independent files or network packets. Instead, a smart contract deployed at address <code className="font-mono font-bold text-[#111111]">0xPrep...</code> maintains a hash table. When Alice sends 100 PREP to Bob, the Ethereum Virtual Machine executes the contract's <code className="font-mono text-[#111111]">transfer</code> code, decrementing Alice's entry by 100 and incrementing Bob's entry by 100.
                     </p>
                   </div>
                 </div>
 
                 {/* 1.2 */}
-                <div className="pt-4 border-t border-stone-100">
-                  <h3 className="text-base font-bold text-[#18181b]">1.2 Fungible vs Non-Fungible Tokens</h3>
-                  <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
+                <div className="pt-4 border-t border-[#E5E5E5]">
+                  <h3 className="text-base font-bold text-[#111111]">1.2 Fungible vs Non-Fungible Tokens</h3>
+                  <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                     Digital assets are classified fundamentally by their degree of interchangeability:
                   </p>
 
                   <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                    <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50">
+                    <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
                       <div className="flex items-center justify-between mb-2">
-                        <strong className="text-stone-900 font-bold">Fungible Tokens (e.g., ERC-20)</strong>
-                        <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold">Interchangeable</span>
+                        <strong className="text-[#111111] font-bold">Fungible Tokens (e.g., ERC-20)</strong>
+                        <span className="px-2 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-[10px] font-bold">Interchangeable</span>
                       </div>
-                      <p className="text-stone-600 leading-relaxed">
+                      <p className="text-[#555555] leading-relaxed">
                         Every individual token unit is identical in specification, utility, and market value. One unit of PREP held by Alice is mathematically indistinguishable from one unit of PREP held by Bob. Ideal for currencies, voting rights, and liquidity tokens.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50">
+                    <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
                       <div className="flex items-center justify-between mb-2">
-                        <strong className="text-stone-900 font-bold">Non-Fungible Tokens (e.g., ERC-721)</strong>
+                        <strong className="text-[#111111] font-bold">Non-Fungible Tokens (e.g., ERC-721)</strong>
                         <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Unique Asset</span>
                       </div>
-                      <p className="text-stone-600 leading-relaxed">
-                        Every token possesses a distinct, globally unique identifier (<code className="font-mono text-stone-800">tokenId</code>) and immutable metadata. No two NFTs are identical. Used for verifiable credentials, real-world assets, digital artwork, and property deeds.
+                      <p className="text-[#555555] leading-relaxed">
+                        Every token possesses a distinct, globally unique identifier (<code className="font-mono text-[#111111]">tokenId</code>) and immutable metadata. No two NFTs are identical. Used for verifiable credentials, real-world assets, digital artwork, and property deeds.
                       </p>
                     </div>
                   </div>
@@ -909,99 +909,99 @@ export default function BlockchainTokens() {
               </section>
 
               {/* PART 2: ERC Standards */}
-              <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="border-b border-stone-200 pb-4">
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+              <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="border-b border-[#E5E5E5] pb-4">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                     Part 2
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                     ERC Standards &amp; Interoperability
                   </h2>
                 </div>
 
                 <div>
-                  <h3 className="text-base font-bold text-[#18181b]">2.1 What Is an ERC?</h3>
-                  <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
+                  <h3 className="text-base font-bold text-[#111111]">2.1 What Is an ERC?</h3>
+                  <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                     An <strong>ERC (Ethereum Request for Comments)</strong> is an application-level standard within the Ethereum Improvement Proposal (EIP) ecosystem. While core EIPs define low-level consensus rules and EVM opcodes, ERCs define standard smart contract API interfaces, event definitions, and execution conventions.
                   </p>
 
-                  <div className="mt-4 overflow-x-auto rounded-2xl border border-stone-200">
+                  <div className="mt-4 overflow-x-auto rounded-2xl border border-[#E5E5E5]">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-stone-50 border-b border-stone-200 font-mono text-[11px] text-stone-700">
+                      <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] font-mono text-[11px] text-[#555555]">
                         <tr>
                           <th className="p-3">Standard</th>
                           <th className="p-3">Primary Category</th>
                           <th className="p-3">Core Purpose &amp; Innovation</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-100 text-stone-600">
+                      <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                         <tr>
                           <td className="p-3 font-mono font-bold text-orange-600">ERC-20</td>
-                          <td className="p-3 font-bold text-stone-800">Fungible Tokens</td>
+                          <td className="p-3 font-bold text-[#111111]">Fungible Tokens</td>
                           <td className="p-3">Universal API for balances, transfers, and allowances across wallets and decentralized exchanges.</td>
                         </tr>
                         <tr>
                           <td className="p-3 font-mono font-bold text-orange-600">ERC-721</td>
-                          <td className="p-3 font-bold text-stone-800">Non-Fungible Tokens</td>
+                          <td className="p-3 font-bold text-[#111111]">Non-Fungible Tokens</td>
                           <td className="p-3">Discrete asset tracking via unique <code className="font-mono">tokenId</code>, safe transfer callbacks, and metadata URIs.</td>
                         </tr>
                         <tr>
                           <td className="p-3 font-mono font-bold text-orange-600">ERC-1155</td>
-                          <td className="p-3 font-bold text-stone-800">Multi-Token Standard</td>
+                          <td className="p-3 font-bold text-[#111111]">Multi-Token Standard</td>
                           <td className="p-3">Manages thousands of fungible and non-fungible items in a single contract with batch operations.</td>
                         </tr>
                         <tr>
                           <td className="p-3 font-mono font-bold text-orange-600">ERC-165</td>
-                          <td className="p-3 font-bold text-stone-800">Interface Detection</td>
+                          <td className="p-3 font-bold text-[#111111]">Interface Detection</td>
                           <td className="p-3">Allows contracts to query whether a target contract implements a specific interface (<code className="font-mono">supportsInterface</code>).</td>
                         </tr>
                         <tr>
                           <td className="p-3 font-mono font-bold text-orange-600">ERC-2612</td>
-                          <td className="p-3 font-bold text-stone-800">Permit Extension</td>
+                          <td className="p-3 font-bold text-[#111111]">Permit Extension</td>
                           <td className="p-3">Gasless token approvals using off-chain EIP-712 typed cryptographic signatures.</td>
                         </tr>
                         <tr>
                           <td className="p-3 font-mono font-bold text-orange-600">ERC-2981</td>
-                          <td className="p-3 font-bold text-stone-800">NFT Royalties</td>
+                          <td className="p-3 font-bold text-[#111111]">NFT Royalties</td>
                           <td className="p-3">Standardized royalty information retrieval (<code className="font-mono">royaltyInfo</code>) for secondary marketplace sales.</td>
                         </tr>
                         <tr>
                           <td className="p-3 font-mono font-bold text-orange-600">ERC-4626</td>
-                          <td className="p-3 font-bold text-stone-800">Tokenized Vaults</td>
+                          <td className="p-3 font-bold text-[#111111]">Tokenized Vaults</td>
                           <td className="p-3">Yield-bearing vault standard unifying lending markets, aggregators, and interest-bearing tokens.</td>
                         </tr>
                       </tbody>
                     </table>
                   </div>
 
-                  <div className="mt-4 p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs text-stone-700">
-                    <strong className="text-stone-900 block font-bold mb-1">Why Standards Matter</strong>
+                  <div className="mt-4 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555]">
+                    <strong className="text-[#111111] block font-bold mb-1">Why Standards Matter</strong>
                     <p className="leading-relaxed">
-                      Without standards, every developer would create custom function names (e.g., <code className="font-mono text-stone-800">sendCoin</code> vs <code className="font-mono text-stone-800">moveToken</code>). Wallets like MetaMask and DEXs like Uniswap would need custom integrations for every single token. ERC standards ensure that any wallet, DEX, block explorer, or lending protocol can interact seamlessly with any compliant token on day one.
+                      Without standards, every developer would create custom function names (e.g., <code className="font-mono text-[#111111]">sendCoin</code> vs <code className="font-mono text-[#111111]">moveToken</code>). Wallets like MetaMask and DEXs like Uniswap would need custom integrations for every single token. ERC standards ensure that any wallet, DEX, block explorer, or lending protocol can interact seamlessly with any compliant token on day one.
                     </p>
                   </div>
                 </div>
               </section>
 
               {/* PART 3: ERC-20 Architecture */}
-              <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="border-b border-stone-200 pb-4">
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+              <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="border-b border-[#E5E5E5] pb-4">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                     Part 3
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                     ERC-20 Token Architecture
                   </h2>
                 </div>
 
                 {/* 3.1 */}
                 <div>
-                  <h3 className="text-base font-bold text-[#18181b]">3.1 Introduction to ERC-20</h3>
-                  <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
+                  <h3 className="text-base font-bold text-[#111111]">3.1 Introduction to ERC-20</h3>
+                  <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                     Proposed by Fabian Vogelsteller and Vitalik Buterin in November 2015, ERC-20 has become the foundational building block of decentralized finance (DeFi). Internally, an ERC-20 token contract is a lightweight accounting ledger powered by two primary mappings:
                   </p>
 
-                  <div className="mt-4 p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs space-y-2">
+                  <div className="mt-4 p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-2">
                     <div className="text-amber-400 font-bold">// Core ERC-20 Storage State</div>
                     <div>mapping(address =&gt; uint256) private _balances;</div>
                     <div>mapping(address =&gt; mapping(address =&gt; uint256)) private _allowances;</div>
@@ -1010,147 +1010,147 @@ export default function BlockchainTokens() {
                 </div>
 
                 {/* 3.2 */}
-                <div className="pt-4 border-t border-stone-100">
-                  <h3 className="text-base font-bold text-[#18181b]">3.2 ERC-20 Standard Functions</h3>
-                  <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
+                <div className="pt-4 border-t border-[#E5E5E5]">
+                  <h3 className="text-base font-bold text-[#111111]">3.2 ERC-20 Standard Functions</h3>
+                  <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                     The ERC-20 standard defines exactly 6 mandatory functions:
                   </p>
 
                   <div className="mt-4 space-y-3">
-                    <div className="p-3.5 rounded-xl border border-stone-200 bg-stone-50 text-xs">
+                    <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] text-xs">
                       <div className="font-mono font-bold text-orange-600">1. totalSupply() external view returns (uint256)</div>
-                      <p className="mt-1 text-stone-600">Returns the total number of circulating tokens in existence across all accounts.</p>
+                      <p className="mt-1 text-[#555555]">Returns the total number of circulating tokens in existence across all accounts.</p>
                     </div>
 
-                    <div className="p-3.5 rounded-xl border border-stone-200 bg-stone-50 text-xs">
+                    <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] text-xs">
                       <div className="font-mono font-bold text-orange-600">2. balanceOf(address account) external view returns (uint256)</div>
-                      <p className="mt-1 text-stone-600">Returns the individual token balance owned by the queried address (<code className="font-mono">_balances[account]</code>).</p>
+                      <p className="mt-1 text-[#555555]">Returns the individual token balance owned by the queried address (<code className="font-mono">_balances[account]</code>).</p>
                     </div>
 
-                    <div className="p-3.5 rounded-xl border border-stone-200 bg-stone-50 text-xs">
+                    <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] text-xs">
                       <div className="font-mono font-bold text-orange-600">3. transfer(address to, uint256 amount) external returns (bool)</div>
-                      <p className="mt-1 text-stone-600">Transfers <code className="font-mono">amount</code> tokens directly from the caller (<code className="font-mono">msg.sender</code>) to recipient <code className="font-mono">to</code>. Must emit a <code className="font-mono">Transfer</code> event.</p>
+                      <p className="mt-1 text-[#555555]">Transfers <code className="font-mono">amount</code> tokens directly from the caller (<code className="font-mono">msg.sender</code>) to recipient <code className="font-mono">to</code>. Must emit a <code className="font-mono">Transfer</code> event.</p>
                     </div>
 
-                    <div className="p-3.5 rounded-xl border border-stone-200 bg-stone-50 text-xs">
+                    <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] text-xs">
                       <div className="font-mono font-bold text-orange-600">4. approve(address spender, uint256 amount) external returns (bool)</div>
-                      <p className="mt-1 text-stone-600">Authorizes third-party <code className="font-mono">spender</code> to withdraw up to <code className="font-mono">amount</code> tokens from the caller's account via <code className="font-mono">transferFrom</code>. Emits an <code className="font-mono">Approval</code> event.</p>
+                      <p className="mt-1 text-[#555555]">Authorizes third-party <code className="font-mono">spender</code> to withdraw up to <code className="font-mono">amount</code> tokens from the caller's account via <code className="font-mono">transferFrom</code>. Emits an <code className="font-mono">Approval</code> event.</p>
                     </div>
 
-                    <div className="p-3.5 rounded-xl border border-stone-200 bg-stone-50 text-xs">
+                    <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] text-xs">
                       <div className="font-mono font-bold text-orange-600">5. allowance(address owner, address spender) external view returns (uint256)</div>
-                      <p className="mt-1 text-stone-600">Returns the remaining spending allowance granted by <code className="font-mono">owner</code> to <code className="font-mono">spender</code> (<code className="font-mono">_allowances[owner][spender]</code>).</p>
+                      <p className="mt-1 text-[#555555]">Returns the remaining spending allowance granted by <code className="font-mono">owner</code> to <code className="font-mono">spender</code> (<code className="font-mono">_allowances[owner][spender]</code>).</p>
                     </div>
 
-                    <div className="p-3.5 rounded-xl border border-stone-200 bg-stone-50 text-xs">
+                    <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] text-xs">
                       <div className="font-mono font-bold text-orange-600">6. transferFrom(address from, address to, uint256 amount) external returns (bool)</div>
-                      <p className="mt-1 text-stone-600">Allows an authorized spender to move <code className="font-mono">amount</code> tokens from <code className="font-mono">from</code> to <code className="font-mono">to</code>, reducing the caller's allowance by <code className="font-mono">amount</code>.</p>
+                      <p className="mt-1 text-[#555555]">Allows an authorized spender to move <code className="font-mono">amount</code> tokens from <code className="font-mono">from</code> to <code className="font-mono">to</code>, reducing the caller's allowance by <code className="font-mono">amount</code>.</p>
                     </div>
                   </div>
                 </div>
 
                 {/* 3.3 */}
-                <div className="pt-4 border-t border-stone-100">
-                  <h3 className="text-base font-bold text-[#18181b]">3.3 ERC-20 Events</h3>
-                  <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
+                <div className="pt-4 border-t border-[#E5E5E5]">
+                  <h3 className="text-base font-bold text-[#111111]">3.3 ERC-20 Events</h3>
+                  <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                     EVM smart contracts cannot read past events, but off-chain applications (block explorers, wallets, indexers) rely on events to track state:
                   </p>
 
-                  <div className="mt-4 p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs space-y-2">
+                  <div className="mt-4 p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-2">
                     <div className="text-emerald-400 font-bold">// Mandatory ERC-20 Events</div>
                     <div>event Transfer(address indexed from, address indexed to, uint256 value);</div>
                     <div>event Approval(address indexed owner, address indexed spender, uint256 value);</div>
                   </div>
 
-                  <div className="mt-3 p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs text-stone-700">
-                    <strong className="text-stone-900 block font-bold mb-1">Event Indexing Mechanics</strong>
+                  <div className="mt-3 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555]">
+                    <strong className="text-[#111111] block font-bold mb-1">Event Indexing Mechanics</strong>
                     <p className="leading-relaxed">
-                      The <code className="font-mono text-stone-800">indexed</code> parameters allow bloom filters in Ethereum block headers to rapidly locate all transfers involving a specific address without downloading or scanning every transaction in the block.
+                      The <code className="font-mono text-[#111111]">indexed</code> parameters allow bloom filters in Ethereum block headers to rapidly locate all transfers involving a specific address without downloading or scanning every transaction in the block.
                     </p>
                   </div>
                 </div>
               </section>
 
               {/* PART 4: Minting and Burning */}
-              <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="border-b border-stone-200 pb-4">
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+              <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="border-b border-[#E5E5E5] pb-4">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                     Part 4
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                     ERC-20 Token Minting and Burning
                   </h2>
                 </div>
 
                 {/* 4.1 */}
                 <div>
-                  <h3 className="text-base font-bold text-[#18181b]">4.1 Token Minting</h3>
-                  <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
+                  <h3 className="text-base font-bold text-[#111111]">4.1 Token Minting</h3>
+                  <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                     Minting is the creation of new tokens, increasing the total circulating supply. The mathematical state update is:
                   </p>
 
-                  <div className="mt-3 p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs">
+                  <div className="mt-3 p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs">
                     <div className="text-amber-400 font-bold">// Minting Mathematical Conservation</div>
-                    <div className="text-stone-300">S_new = S_old + M</div>
-                    <div className="text-stone-300">balances[recipient]_new = balances[recipient]_old + M</div>
-                    <div className="mt-2 text-stone-400">// Emitted Event Convention:</div>
+                    <div className="text-neutral-300">S_new = S_old + M</div>
+                    <div className="text-neutral-300">balances[recipient]_new = balances[recipient]_old + M</div>
+                    <div className="mt-2 text-neutral-400">// Emitted Event Convention:</div>
                     <div className="text-emerald-400">emit Transfer(address(0), recipient, M);</div>
                   </div>
 
-                  <p className="mt-3 text-xs sm:text-sm text-stone-600 leading-relaxed">
-                    By convention, the <code className="font-mono text-stone-800">from</code> address is <code className="font-mono text-stone-800">address(0)</code> (0x0000...0000). This indicates to indexers that new tokens were generated out of the protocol, rather than transferred from an existing holder.
+                  <p className="mt-3 text-xs sm:text-sm text-[#555555] leading-relaxed">
+                    By convention, the <code className="font-mono text-[#111111]">from</code> address is <code className="font-mono text-[#111111]">address(0)</code> (0x0000...0000). This indicates to indexers that new tokens were generated out of the protocol, rather than transferred from an existing holder.
                   </p>
                 </div>
 
                 {/* 4.2 */}
-                <div className="pt-4 border-t border-stone-100">
-                  <h3 className="text-base font-bold text-[#18181b]">4.2 Token Burning</h3>
-                  <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
+                <div className="pt-4 border-t border-[#E5E5E5]">
+                  <h3 className="text-base font-bold text-[#111111]">4.2 Token Burning</h3>
+                  <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                     Burning permanently removes tokens from circulation, decreasing total supply. Used in buy-and-burn tokenomics, deflationary mechanisms, or redemption protocols:
                   </p>
 
-                  <div className="mt-3 p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs">
+                  <div className="mt-3 p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs">
                     <div className="text-amber-400 font-bold">// Burning Mathematical Conservation</div>
-                    <div className="text-stone-300">S_new = S_old - B</div>
-                    <div className="text-stone-300">balances[burner]_new = balances[burner]_old - B</div>
-                    <div className="mt-2 text-stone-400">// Emitted Event Convention:</div>
+                    <div className="text-neutral-300">S_new = S_old - B</div>
+                    <div className="text-neutral-300">balances[burner]_new = balances[burner]_old - B</div>
+                    <div className="mt-2 text-neutral-400">// Emitted Event Convention:</div>
                     <div className="text-emerald-400">emit Transfer(burner, address(0), B);</div>
                   </div>
                 </div>
               </section>
 
               {/* PART 5: Allowance & Approval Mechanisms */}
-              <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="border-b border-stone-200 pb-4">
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+              <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="border-b border-[#E5E5E5] pb-4">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                     Part 5
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                     ERC-20 Allowance &amp; Approval Mechanisms
                   </h2>
                 </div>
 
                 {/* 5.1 */}
                 <div>
-                  <h3 className="text-base font-bold text-[#18181b]">5.1 What Is an Allowance?</h3>
-                  <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
-                    Direct transfers (<code className="font-mono text-stone-800">transfer</code>) only work when an Externally Owned Account (EOA) initiates a send. But smart contracts cannot withdraw tokens from user wallets without prior permission. The two-step approval pattern solves this:
+                  <h3 className="text-base font-bold text-[#111111]">5.1 What Is an Allowance?</h3>
+                  <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
+                    Direct transfers (<code className="font-mono text-[#111111]">transfer</code>) only work when an Externally Owned Account (EOA) initiates a send. But smart contracts cannot withdraw tokens from user wallets without prior permission. The two-step approval pattern solves this:
                   </p>
 
-                  <div className="mt-4 p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs space-y-2">
-                    <strong className="text-stone-900 block font-bold">The Two-Step DEX Swap Workflow:</strong>
-                    <ol className="list-decimal pl-4 space-y-1 text-stone-700 leading-relaxed">
-                      <li><strong>Step 1 (Approve):</strong> Alice calls <code className="font-mono text-stone-800">approve(UniswapRouter, 500 PREP)</code>. Her wallet sets <code className="font-mono text-stone-800">_allowances[Alice][UniswapRouter] = 500</code>.</li>
-                      <li><strong>Step 2 (Swap &amp; TransferFrom):</strong> Alice calls <code className="font-mono text-stone-800">swapExactTokensForETH(...)</code> on Uniswap. Uniswap invokes <code className="font-mono text-stone-800">prepToken.transferFrom(Alice, poolAddress, 500)</code>.</li>
+                  <div className="mt-4 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-2">
+                    <strong className="text-[#111111] block font-bold">The Two-Step DEX Swap Workflow:</strong>
+                    <ol className="list-decimal pl-4 space-y-1 text-[#555555] leading-relaxed">
+                      <li><strong>Step 1 (Approve):</strong> Alice calls <code className="font-mono text-[#111111]">approve(UniswapRouter, 500 PREP)</code>. Her wallet sets <code className="font-mono text-[#111111]">_allowances[Alice][UniswapRouter] = 500</code>.</li>
+                      <li><strong>Step 2 (Swap &amp; TransferFrom):</strong> Alice calls <code className="font-mono text-[#111111]">swapExactTokensForETH(...)</code> on Uniswap. Uniswap invokes <code className="font-mono text-[#111111]">prepToken.transferFrom(Alice, poolAddress, 500)</code>.</li>
                       <li><strong>State Mutation:</strong> The token contract verifies Alice has &ge; 500 PREP and Uniswap's allowance is &ge; 500. It deducts 500 from the allowance and transfers 500 PREP to the pool.</li>
                     </ol>
                   </div>
                 </div>
 
                 {/* 5.2 */}
-                <div className="pt-4 border-t border-stone-100">
-                  <h3 className="text-base font-bold text-[#18181b]">5.2 The Approval Security Problem</h3>
-                  <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
+                <div className="pt-4 border-t border-[#E5E5E5]">
+                  <h3 className="text-base font-bold text-[#111111]">5.2 The Approval Security Problem</h3>
+                  <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                     The classic ERC-20 approval design contains two major security risks:
                   </p>
 
@@ -1165,15 +1165,15 @@ export default function BlockchainTokens() {
                     <div className="p-4 rounded-2xl border border-amber-200 bg-amber-50/50 text-xs">
                       <strong className="text-amber-900 font-bold block mb-1">2. Approval Front-Running Race Condition</strong>
                       <p className="text-amber-800 leading-relaxed">
-                        If Alice has approved Bob for 100 tokens and decides to reduce it to 50 via <code className="font-mono text-stone-800">approve(Bob, 50)</code>, Bob can monitor the mempool, front-run Alice's transaction with <code className="font-mono text-stone-800">transferFrom(Alice, 100)</code>, drain 100 tokens, and then drain an additional 50 tokens once Alice's transaction confirms!
+                        If Alice has approved Bob for 100 tokens and decides to reduce it to 50 via <code className="font-mono text-[#111111]">approve(Bob, 50)</code>, Bob can monitor the mempool, front-run Alice's transaction with <code className="font-mono text-[#111111]">transferFrom(Alice, 100)</code>, drain 100 tokens, and then drain an additional 50 tokens once Alice's transaction confirms!
                       </p>
                     </div>
                   </div>
 
-                  <div className="mt-4 p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs text-stone-700">
-                    <strong className="text-stone-900 block font-bold mb-1">Modern Mitigations:</strong>
-                    <ul className="list-disc pl-4 space-y-1 text-stone-600">
-                      <li><strong>Reset to Zero First:</strong> Call <code className="font-mono text-stone-800">approve(spender, 0)</code> before updating to a new non-zero value.</li>
+                  <div className="mt-4 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555]">
+                    <strong className="text-[#111111] block font-bold mb-1">Modern Mitigations:</strong>
+                    <ul className="list-disc pl-4 space-y-1 text-[#555555]">
+                      <li><strong>Reset to Zero First:</strong> Call <code className="font-mono text-[#111111]">approve(spender, 0)</code> before updating to a new non-zero value.</li>
                       <li><strong>increaseAllowance / decreaseAllowance:</strong> Atomically modify allowance based on previous expected value.</li>
                       <li><strong>ERC-2612 Permit:</strong> Replaces on-chain approvals with off-chain cryptographic signatures verified via EIP-712.</li>
                     </ul>
@@ -1182,29 +1182,29 @@ export default function BlockchainTokens() {
               </section>
 
               {/* PART 6: Transfer Security & Invariants */}
-              <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="border-b border-stone-200 pb-4">
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+              <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="border-b border-[#E5E5E5] pb-4">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                     Part 6
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                     ERC-20 Token Transfer Security &amp; Invariants
                   </h2>
                 </div>
 
                 {/* 6.1 */}
                 <div>
-                  <h3 className="text-base font-bold text-[#18181b]">6.1 Common ERC-20 Vulnerabilities</h3>
-                  <div className="mt-3 overflow-x-auto rounded-2xl border border-stone-200">
+                  <h3 className="text-base font-bold text-[#111111]">6.1 Common ERC-20 Vulnerabilities</h3>
+                  <div className="mt-3 overflow-x-auto rounded-2xl border border-[#E5E5E5]">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-stone-50 border-b border-stone-200 font-mono text-[11px] text-stone-700">
+                      <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] font-mono text-[11px] text-[#555555]">
                         <tr>
                           <th className="p-3">Vulnerability</th>
                           <th className="p-3">Root Cause</th>
                           <th className="p-3">Auditing &amp; Mitigation Strategy</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-100 text-stone-600">
+                      <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                         <tr>
                           <td className="p-3 font-bold text-red-600">Unrestricted Minting</td>
                           <td className="p-3">Missing <code className="font-mono">onlyOwner</code> or access control modifier on mint function.</td>
@@ -1231,13 +1231,13 @@ export default function BlockchainTokens() {
                 </div>
 
                 {/* 6.2 */}
-                <div className="pt-4 border-t border-stone-100">
-                  <h3 className="text-base font-bold text-[#18181b]">6.2 Token Transfer Conservation Invariants</h3>
-                  <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
+                <div className="pt-4 border-t border-[#E5E5E5]">
+                  <h3 className="text-base font-bold text-[#111111]">6.2 Token Transfer Conservation Invariants</h3>
+                  <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                     Formal verification and property-based fuzzing rely on mathematical invariants that must never be violated under any execution sequence:
                   </p>
 
-                  <div className="mt-3 p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs space-y-2">
+                  <div className="mt-3 p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-2">
                     <div className="text-amber-400 font-bold">// Invariant 1: Total Supply Conservation</div>
                     <div>sum(balances[account] for all account) == totalSupply</div>
                     <div className="mt-2 text-amber-400 font-bold">// Invariant 2: Transfer Conservation (Non-Mint/Burn)</div>
@@ -1247,24 +1247,24 @@ export default function BlockchainTokens() {
               </section>
 
               {/* PART 7: ERC-721 NFT Standard */}
-              <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="border-b border-stone-200 pb-4">
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+              <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="border-b border-[#E5E5E5] pb-4">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                     Part 7
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                     ERC-721 Non-Fungible Token Standard
                   </h2>
                 </div>
 
                 {/* 7.1 */}
                 <div>
-                  <h3 className="text-base font-bold text-[#18181b]">7.1 Introduction to ERC-721</h3>
-                  <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
+                  <h3 className="text-base font-bold text-[#111111]">7.1 Introduction to ERC-721</h3>
+                  <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                     Authored by William Entriken, Dieter Shirley, Jacob Evans, and Nastassia Sachs in January 2018, ERC-721 standardizes non-fungible assets. Instead of tracking aggregate balances per account, an ERC-721 contract tracks discrete asset ownership using a unique integer:
                   </p>
 
-                  <div className="mt-3 p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs">
+                  <div className="mt-3 p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs">
                     <div className="text-amber-400 font-bold">// Core ERC-721 Storage State</div>
                     <div>mapping(uint256 =&gt; address) private _owners;</div>
                     <div>mapping(address =&gt; uint256) private _balances; // Count of NFTs held by owner</div>
@@ -1274,59 +1274,59 @@ export default function BlockchainTokens() {
                 </div>
 
                 {/* 7.2 */}
-                <div className="pt-4 border-t border-stone-100">
-                  <h3 className="text-base font-bold text-[#18181b]">7.2 ERC-721 Core Functions</h3>
+                <div className="pt-4 border-t border-[#E5E5E5]">
+                  <h3 className="text-base font-bold text-[#111111]">7.2 ERC-721 Core Functions</h3>
                   <div className="mt-3 space-y-2.5 text-xs">
-                    <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 font-mono">
+                    <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono">
                       <span className="font-bold text-orange-600">ownerOf(uint256 tokenId) view returns (address)</span>
-                      <p className="font-sans text-stone-600 mt-0.5">Returns the owner address of the specified discrete token ID.</p>
+                      <p className="font-sans text-[#555555] mt-0.5">Returns the owner address of the specified discrete token ID.</p>
                     </div>
-                    <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 font-mono">
+                    <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono">
                       <span className="font-bold text-orange-600">safeTransferFrom(address from, address to, uint256 tokenId)</span>
-                      <p className="font-sans text-stone-600 mt-0.5">Transfers token and verifies whether recipient contract implements <code className="font-mono">onERC721Received</code> callback.</p>
+                      <p className="font-sans text-[#555555] mt-0.5">Transfers token and verifies whether recipient contract implements <code className="font-mono">onERC721Received</code> callback.</p>
                     </div>
-                    <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 font-mono">
+                    <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono">
                       <span className="font-bold text-orange-600">setApprovalForAll(address operator, bool approved)</span>
-                      <p className="font-sans text-stone-600 mt-0.5">Grants operator (e.g. OpenSea, Blur) permission to manage all NFTs owned by caller.</p>
+                      <p className="font-sans text-[#555555] mt-0.5">Grants operator (e.g. OpenSea, Blur) permission to manage all NFTs owned by caller.</p>
                     </div>
                   </div>
                 </div>
 
                 {/* 7.3 */}
-                <div className="pt-4 border-t border-stone-100">
-                  <h3 className="text-base font-bold text-[#18181b]">7.3 Safe Transfers &amp; onERC721Received Callback</h3>
-                  <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
-                    If an NFT is transferred to a smart contract address that does not implement receiver handling logic, the NFT becomes permanently locked. To prevent this, <code className="font-mono text-stone-800">safeTransferFrom</code> checks if the recipient has contract bytecode. If true, it calls:
+                <div className="pt-4 border-t border-[#E5E5E5]">
+                  <h3 className="text-base font-bold text-[#111111]">7.3 Safe Transfers &amp; onERC721Received Callback</h3>
+                  <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
+                    If an NFT is transferred to a smart contract address that does not implement receiver handling logic, the NFT becomes permanently locked. To prevent this, <code className="font-mono text-[#111111]">safeTransferFrom</code> checks if the recipient has contract bytecode. If true, it calls:
                   </p>
 
-                  <div className="mt-3 p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs">
+                  <div className="mt-3 p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs">
                     <div>IERC721Receiver(to).onERC721Received(operator, from, tokenId, data)</div>
-                    <div className="text-stone-400 mt-1">// Must return magic bytes4 selector:</div>
+                    <div className="text-neutral-400 mt-1">// Must return magic bytes4 selector:</div>
                     <div className="text-emerald-400">0x150b7a02 == IERC721Receiver.onERC721Received.selector</div>
                   </div>
                 </div>
               </section>
 
               {/* PART 8: NFT Metadata and Token URI */}
-              <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="border-b border-stone-200 pb-4">
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+              <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="border-b border-[#E5E5E5] pb-4">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                     Part 8
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                     NFT Metadata and Token URI Architecture
                   </h2>
                 </div>
 
                 <div>
-                  <h3 className="text-base font-bold text-[#18181b]">8.1 What Is NFT Metadata?</h3>
-                  <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
-                    The ERC-721 contract itself only stores ownership numbers (<code className="font-mono text-stone-800">tokenId =&gt; owner</code>). Rich information—such as the item's name, description, media link, and rarity traits—is externalized via <code className="font-mono text-stone-800">tokenURI(tokenId)</code> returning a pointer to a JSON metadata schema:
+                  <h3 className="text-base font-bold text-[#111111]">8.1 What Is NFT Metadata?</h3>
+                  <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
+                    The ERC-721 contract itself only stores ownership numbers (<code className="font-mono text-[#111111]">tokenId =&gt; owner</code>). Rich information—such as the item's name, description, media link, and rarity traits—is externalized via <code className="font-mono text-[#111111]">tokenURI(tokenId)</code> returning a pointer to a JSON metadata schema:
                   </p>
 
-                  <div className="mt-4 p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs">
+                  <div className="mt-4 p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs">
                     <div className="text-amber-400 font-bold">// OpenSea &amp; EIP-721 Standard Metadata JSON Schema</div>
-                    <pre className="text-stone-300 mt-2 text-[11px] leading-relaxed overflow-x-auto [scrollbar-width:thin]">
+                    <pre className="text-neutral-300 mt-2 text-[11px] leading-relaxed overflow-x-auto [scrollbar-width:thin]">
 {`{
   "name": "PrepSpaces Genesis Certificate #1",
   "description": "Verifiable University Blockchain Engineering Credential",
@@ -1342,28 +1342,28 @@ export default function BlockchainTokens() {
                     </pre>
                   </div>
 
-                  <div className="mt-4 overflow-x-auto rounded-2xl border border-stone-200">
+                  <div className="mt-4 overflow-x-auto rounded-2xl border border-[#E5E5E5]">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-stone-50 border-b border-stone-200 font-mono text-[11px] text-stone-700">
+                      <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] font-mono text-[11px] text-[#555555]">
                         <tr>
                           <th className="p-3">Storage Architecture</th>
                           <th className="p-3">Permanence &amp; Trust</th>
                           <th className="p-3">Gas Cost &amp; Trade-offs</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-100 text-stone-600">
+                      <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                         <tr>
-                          <td className="p-3 font-bold text-stone-900">Decentralized (IPFS / Arweave)</td>
+                          <td className="p-3 font-bold text-[#111111]">Decentralized (IPFS / Arweave)</td>
                           <td className="p-3">Content-addressed via cryptographic hash. Immutable once pinned.</td>
                           <td className="p-3">Low gas cost on-chain (only stores CID string). Requires persistent pinning services.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-stone-900">Fully On-Chain (Base64 SVG)</td>
+                          <td className="p-3 font-bold text-[#111111]">Fully On-Chain (Base64 SVG)</td>
                           <td className="p-3">100% decentralized and permanent. Lives as long as Ethereum runs.</td>
                           <td className="p-3">Extremely high gas to deploy bytecode. Restricted to lightweight SVGs.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-stone-900">Centralized Web Server (HTTPS)</td>
+                          <td className="p-3 font-bold text-[#111111]">Centralized Web Server (HTTPS)</td>
                           <td className="p-3">Fragile: Server can go offline, rug pull metadata, or be seized.</td>
                           <td className="p-3">Lowest gas, but introduces single point of failure and centralized trust.</td>
                         </tr>
@@ -1374,38 +1374,38 @@ export default function BlockchainTokens() {
               </section>
 
               {/* PART 9: ERC-1155 Multi-Token Standard */}
-              <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="border-b border-stone-200 pb-4">
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+              <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="border-b border-[#E5E5E5] pb-4">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                     Part 9
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                     ERC-1155 Multi-Token Standard
                   </h2>
                 </div>
 
                 {/* 9.1 & 9.2 */}
                 <div>
-                  <h3 className="text-base font-bold text-[#18181b]">9.1 &amp; 9.2 Multi-Token Architecture &amp; Batch Operations</h3>
-                  <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
+                  <h3 className="text-base font-bold text-[#111111]">9.1 &amp; 9.2 Multi-Token Architecture &amp; Batch Operations</h3>
+                  <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                     Developed by Enjin in 2018, ERC-1155 consolidates multiple token types (fungible and non-fungible) into a single smart contract. In a gaming economy, an ERC-20 contract for Gold, an ERC-20 contract for Silver, and an ERC-721 contract for Weapons would require 3 separate contract deployments. With ERC-1155, all assets coexist in one mapping:
                   </p>
 
-                  <div className="mt-3 p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs">
+                  <div className="mt-3 p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs">
                     <div className="text-amber-400 font-bold">// ERC-1155 Storage Layout</div>
                     <div>// mapping(tokenId =&gt; mapping(account =&gt; balance))</div>
                     <div>mapping(uint256 =&gt; mapping(address =&gt; uint256)) private _balances;</div>
-                    <div className="mt-2 text-stone-400">// Native Batch Transfer:</div>
+                    <div className="mt-2 text-neutral-400">// Native Batch Transfer:</div>
                     <div className="text-emerald-400">safeBatchTransferFrom(from, to, ids[], amounts[], data);</div>
                   </div>
                 </div>
 
                 {/* 9.3 Comparison */}
-                <div className="pt-4 border-t border-stone-100">
-                  <h3 className="text-base font-bold text-[#18181b]">9.3 Comparison: ERC-20 vs ERC-721 vs ERC-1155</h3>
-                  <div className="mt-3 overflow-x-auto rounded-2xl border border-stone-200">
+                <div className="pt-4 border-t border-[#E5E5E5]">
+                  <h3 className="text-base font-bold text-[#111111]">9.3 Comparison: ERC-20 vs ERC-721 vs ERC-1155</h3>
+                  <div className="mt-3 overflow-x-auto rounded-2xl border border-[#E5E5E5]">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-stone-50 border-b border-stone-200 font-mono text-[11px] text-stone-700">
+                      <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] font-mono text-[11px] text-[#555555]">
                         <tr>
                           <th className="p-3">Feature</th>
                           <th className="p-3">ERC-20</th>
@@ -1413,27 +1413,27 @@ export default function BlockchainTokens() {
                           <th className="p-3">ERC-1155</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-100 text-stone-600">
+                      <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                         <tr>
-                          <td className="p-3 font-bold text-stone-900">Asset Type</td>
+                          <td className="p-3 font-bold text-[#111111]">Asset Type</td>
                           <td className="p-3">Fungible only</td>
                           <td className="p-3">Non-Fungible only</td>
                           <td className="p-3">Fungible, Non-Fungible, &amp; Semi-Fungible</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-stone-900">Contract Count</td>
+                          <td className="p-3 font-bold text-[#111111]">Contract Count</td>
                           <td className="p-3">1 contract per token type</td>
                           <td className="p-3">1 contract per NFT collection</td>
                           <td className="p-3">1 contract for thousands of asset types</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-stone-900">Batch Transfers</td>
+                          <td className="p-3 font-bold text-[#111111]">Batch Transfers</td>
                           <td className="p-3">No (Requires multicall loop)</td>
                           <td className="p-3">No (Multiple transactions)</td>
                           <td className="p-3 font-bold text-emerald-600">Yes (Native safeBatchTransferFrom)</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-stone-900">Gas Efficiency</td>
+                          <td className="p-3 font-bold text-[#111111]">Gas Efficiency</td>
                           <td className="p-3">Standard</td>
                           <td className="p-3">High gas for bulk transfers</td>
                           <td className="p-3 font-bold text-emerald-600">60%–80% lower gas for multi-asset actions</td>
@@ -1445,21 +1445,21 @@ export default function BlockchainTokens() {
               </section>
 
               {/* PART 10: NFT Minting Economics */}
-              <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="border-b border-stone-200 pb-4">
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+              <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="border-b border-[#E5E5E5] pb-4">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                     Part 10
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                     NFT Minting Architecture &amp; Economics
                   </h2>
                 </div>
 
                 <div>
-                  <h3 className="text-base font-bold text-[#18181b]">10.1 &amp; 10.2 Minting Pipeline &amp; Economic Controls</h3>
-                  <div className="mt-3 p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs text-stone-700">
-                    <strong className="text-stone-900 block font-bold mb-2">5-Stage NFT Creation Pipeline:</strong>
-                    <ol className="list-decimal pl-4 space-y-1.5 leading-relaxed text-stone-600">
+                  <h3 className="text-base font-bold text-[#111111]">10.1 &amp; 10.2 Minting Pipeline &amp; Economic Controls</h3>
+                  <div className="mt-3 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555]">
+                    <strong className="text-[#111111] block font-bold mb-2">5-Stage NFT Creation Pipeline:</strong>
+                    <ol className="list-decimal pl-4 space-y-1.5 leading-relaxed text-[#555555]">
                       <li><strong>Media Generation &amp; Hashing:</strong> High-resolution digital artwork is generated and cryptographically hashed (SHA-256).</li>
                       <li><strong>Decentralized Pinning:</strong> Media assets and JSON metadata schemas are uploaded and pinned to IPFS nodes (IPFS CID generation).</li>
                       <li><strong>Smart Contract Deployment:</strong> ERC-721 contract is deployed with hard supply caps (<code className="font-mono">MAX_SUPPLY</code>) and base URI.</li>
@@ -1471,23 +1471,23 @@ export default function BlockchainTokens() {
               </section>
 
               {/* PART 11: NFT Marketplaces & ERC-2981 */}
-              <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="border-b border-stone-200 pb-4">
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+              <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="border-b border-[#E5E5E5] pb-4">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                     Part 11
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                     NFT Marketplaces &amp; Royalties (ERC-2981)
                   </h2>
                 </div>
 
                 <div>
-                  <h3 className="text-base font-bold text-[#18181b]">11.1 Marketplace Architecture</h3>
-                  <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
-                    Decentralized NFT marketplaces (such as OpenSea, LooksRare, or Seaport) operate non-custodially. The seller lists their token by granting operator approval (<code className="font-mono text-stone-800">setApprovalForAll</code>) and signing an off-chain cryptographic order (EIP-712).
+                  <h3 className="text-base font-bold text-[#111111]">11.1 Marketplace Architecture</h3>
+                  <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
+                    Decentralized NFT marketplaces (such as OpenSea, LooksRare, or Seaport) operate non-custodially. The seller lists their token by granting operator approval (<code className="font-mono text-[#111111]">setApprovalForAll</code>) and signing an off-chain cryptographic order (EIP-712).
                   </p>
 
-                  <div className="mt-4 p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs space-y-2">
+                  <div className="mt-4 p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-2">
                     <div className="text-amber-400 font-bold">// ERC-2981 Royalty Standard Interface</div>
                     <div>function royaltyInfo(uint256 tokenId, uint256 salePrice)</div>
                     <div>&nbsp;&nbsp;external view returns (address receiver, uint256 royaltyAmount);</div>
@@ -1503,24 +1503,24 @@ export default function BlockchainTokens() {
               </section>
 
               {/* PART 12: OpenZeppelin Implementations */}
-              <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="border-b border-stone-200 pb-4">
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+              <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="border-b border-[#E5E5E5] pb-4">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                     Part 12
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                     OpenZeppelin Token Implementations
                   </h2>
                 </div>
 
                 <div>
-                  <h3 className="text-base font-bold text-[#18181b]">12.1 Why OpenZeppelin?</h3>
-                  <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
+                  <h3 className="text-base font-bold text-[#111111]">12.1 Why OpenZeppelin?</h3>
+                  <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                     Writing token standards from scratch is dangerous. Subtle bugs in allowance checking, overflow vulnerabilities, or reentrancy flaws have cost Web3 projects hundreds of millions of dollars. OpenZeppelin provides battle-tested, modular, and formally verified contract implementations:
                   </p>
 
-                  <div className="mt-4 p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs overflow-x-auto">
-                    <pre className="text-stone-300 leading-relaxed text-[11px] overflow-x-auto [scrollbar-width:thin]">
+                  <div className="mt-4 p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs overflow-x-auto">
+                    <pre className="text-neutral-300 leading-relaxed text-[11px] overflow-x-auto [scrollbar-width:thin]">
 {`// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
@@ -1553,21 +1553,21 @@ contract PrepToken is ERC20, Ownable2Step {
               </section>
 
               {/* PART 13: Tokenomics Fundamentals */}
-              <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="border-b border-stone-200 pb-4">
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+              <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="border-b border-[#E5E5E5] pb-4">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                     Part 13
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                     Token Economics Fundamentals (Tokenomics)
                   </h2>
                 </div>
 
                 <div>
-                  <h3 className="text-base font-bold text-[#18181b]">13.1 &amp; 13.2 Supply Dynamics &amp; Distribution Allocation</h3>
-                  <div className="mt-3 overflow-x-auto rounded-2xl border border-stone-200">
+                  <h3 className="text-base font-bold text-[#111111]">13.1 &amp; 13.2 Supply Dynamics &amp; Distribution Allocation</h3>
+                  <div className="mt-3 overflow-x-auto rounded-2xl border border-[#E5E5E5]">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-stone-50 border-b border-stone-200 font-mono text-[11px] text-stone-700">
+                      <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] font-mono text-[11px] text-[#555555]">
                         <tr>
                           <th className="p-3">Stakeholder Group</th>
                           <th className="p-3">Allocation %</th>
@@ -1575,34 +1575,34 @@ contract PrepToken is ERC20, Ownable2Step {
                           <th className="p-3">Vesting &amp; Lockup Schedule</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-100 text-stone-600">
+                      <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                         <tr>
-                          <td className="p-3 font-bold text-stone-900">Community Ecosystem &amp; Grants</td>
+                          <td className="p-3 font-bold text-[#111111]">Community Ecosystem &amp; Grants</td>
                           <td className="p-3 font-mono font-bold text-emerald-600">40.0%</td>
                           <td className="p-3 font-mono">400,000 PREP</td>
                           <td className="p-3">10% at TGE, 48-month linear emission</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-stone-900">Core Engineering &amp; Development</td>
-                          <td className="p-3 font-mono font-bold text-stone-800">20.0%</td>
+                          <td className="p-3 font-bold text-[#111111]">Core Engineering &amp; Development</td>
+                          <td className="p-3 font-mono font-bold text-[#111111]">20.0%</td>
                           <td className="p-3 font-mono">200,000 PREP</td>
                           <td className="p-3">12-month cliff, 36-month linear vest</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-stone-900">DAO Treasury Reserve</td>
-                          <td className="p-3 font-mono font-bold text-stone-800">15.0%</td>
+                          <td className="p-3 font-bold text-[#111111]">DAO Treasury Reserve</td>
+                          <td className="p-3 font-mono font-bold text-[#111111]">15.0%</td>
                           <td className="p-3 font-mono">150,000 PREP</td>
                           <td className="p-3">Locked in timelock governance contract</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-stone-900">Early Strategic Investors</td>
-                          <td className="p-3 font-mono font-bold text-stone-800">15.0%</td>
+                          <td className="p-3 font-bold text-[#111111]">Early Strategic Investors</td>
+                          <td className="p-3 font-mono font-bold text-[#111111]">15.0%</td>
                           <td className="p-3 font-mono">150,000 PREP</td>
                           <td className="p-3">12-month cliff, 24-month linear vest</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-stone-900">Founders &amp; Key Advisors</td>
-                          <td className="p-3 font-mono font-bold text-stone-800">10.0%</td>
+                          <td className="p-3 font-bold text-[#111111]">Founders &amp; Key Advisors</td>
+                          <td className="p-3 font-mono font-bold text-[#111111]">10.0%</td>
                           <td className="p-3 font-mono">100,000 PREP</td>
                           <td className="p-3">12-month cliff, 48-month linear vest</td>
                         </tr>
@@ -1613,31 +1613,31 @@ contract PrepToken is ERC20, Ownable2Step {
               </section>
 
               {/* PART 14: Token Vesting */}
-              <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="border-b border-stone-200 pb-4">
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+              <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="border-b border-[#E5E5E5] pb-4">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                     Part 14
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                     Token Vesting &amp; Cliff Architecture
                   </h2>
                 </div>
 
                 <div>
-                  <h3 className="text-base font-bold text-[#18181b]">14.1 Linear Vesting Mathematics</h3>
-                  <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
+                  <h3 className="text-base font-bold text-[#111111]">14.1 Linear Vesting Mathematics</h3>
+                  <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                     Token vesting ensures stakeholders cannot liquidate their allocations immediately upon launch, protecting community holders from sudden sell-offs. The linear vesting formula with cliff period is:
                   </p>
 
-                  <div className="mt-3 p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs space-y-2">
+                  <div className="mt-3 p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-2">
                     <div className="text-amber-400 font-bold">// Linear Vesting Formula with Cliff</div>
                     <div>If t &lt; T_cliff: Vested(t) = 0</div>
                     <div>If T_cliff &le; t &lt; T_total: Vested(t) = TotalAllocation * (t / T_total)</div>
                     <div>If t &ge; T_total: Vested(t) = TotalAllocation</div>
                   </div>
 
-                  <div className="mt-4 p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs text-stone-700">
-                    <strong className="text-stone-900 block font-bold mb-1">Example Calculation:</strong>
+                  <div className="mt-4 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555]">
+                    <strong className="text-[#111111] block font-bold mb-1">Example Calculation:</strong>
                     <p className="leading-relaxed">
                       For a 100,000 PREP grant with a 12-month cliff on a 48-month schedule:
                       <br />• At Month 6: 0 PREP vested (cliff active).
@@ -1650,26 +1650,26 @@ contract PrepToken is ERC20, Ownable2Step {
               </section>
 
               {/* PART 15: Governance Tokens */}
-              <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="border-b border-stone-200 pb-4">
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+              <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="border-b border-[#E5E5E5] pb-4">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                     Part 15
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                     Governance Tokens &amp; On-Chain DAOs
                   </h2>
                 </div>
 
                 <div>
-                  <h3 className="text-base font-bold text-[#18181b]">15.1 Governance Tokens</h3>
-                  <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
-                    Governance tokens represent decentralized voting power in on-chain DAOs. To defend against flash-loan attacks (where an attacker borrows millions in tokens to manipulate a vote within a single block), modern governance contracts use historical block checkpoints (<code className="font-mono text-stone-800">ERC20Votes</code>):
+                  <h3 className="text-base font-bold text-[#111111]">15.1 Governance Tokens</h3>
+                  <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
+                    Governance tokens represent decentralized voting power in on-chain DAOs. To defend against flash-loan attacks (where an attacker borrows millions in tokens to manipulate a vote within a single block), modern governance contracts use historical block checkpoints (<code className="font-mono text-[#111111]">ERC20Votes</code>):
                   </p>
 
-                  <div className="mt-3 p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs">
+                  <div className="mt-3 p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs">
                     <div className="text-amber-400 font-bold">// OpenZeppelin ERC20Votes Checkpointing</div>
                     <div>getPastVotes(account, proposalSnapshotBlock)</div>
-                    <div className="text-stone-400 mt-1">// Voting power is locked to the block PRIOR to proposal launch!</div>
+                    <div className="text-neutral-400 mt-1">// Voting power is locked to the block PRIOR to proposal launch!</div>
                   </div>
                 </div>
               </section>
@@ -1680,16 +1680,16 @@ contract PrepToken is ERC20, Ownable2Step {
           {activeTab === "interactive" && (
             <div className="space-y-10">
               {/* Simulator Selector Header */}
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stone-200 pb-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-6">
                   <div>
-                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] block mb-1">
+                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
                       Hands-On Protocol Laboratory
                     </span>
-                    <h2 className="text-2xl font-bold text-[#18181b]">
+                    <h2 className="text-2xl font-bold text-[#111111]">
                       ERC Token Standards Live Simulators
                     </h2>
-                    <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                    <p className="text-xs sm:text-sm text-[#555555] mt-1">
                       Execute live state transitions, test allowance mechanisms, mint NFTs with IPFS metadata, and compute linear vesting schedules.
                     </p>
                   </div>
@@ -1698,8 +1698,8 @@ contract PrepToken is ERC20, Ownable2Step {
                       onClick={() => setSimulatorTab("erc20")}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                         simulatorTab === "erc20"
-                          ? "bg-[#ea580c] text-white shadow-xs"
-                          : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                          ? "bg-[#C2410C] text-white shadow-xs"
+                          : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
                       1. ERC-20 Engine
@@ -1708,8 +1708,8 @@ contract PrepToken is ERC20, Ownable2Step {
                       onClick={() => setSimulatorTab("erc721")}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                         simulatorTab === "erc721"
-                          ? "bg-[#ea580c] text-white shadow-xs"
-                          : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                          ? "bg-[#C2410C] text-white shadow-xs"
+                          : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
                       2. ERC-721 & Metadata
@@ -1718,8 +1718,8 @@ contract PrepToken is ERC20, Ownable2Step {
                       onClick={() => setSimulatorTab("erc1155")}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                         simulatorTab === "erc1155"
-                          ? "bg-[#ea580c] text-white shadow-xs"
-                          : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                          ? "bg-[#C2410C] text-white shadow-xs"
+                          : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
                       3. ERC-1155 Inventory
@@ -1728,8 +1728,8 @@ contract PrepToken is ERC20, Ownable2Step {
                       onClick={() => setSimulatorTab("vesting")}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                         simulatorTab === "vesting"
-                          ? "bg-[#ea580c] text-white shadow-xs"
-                          : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                          ? "bg-[#C2410C] text-white shadow-xs"
+                          : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
                       4. Token Vesting
@@ -1741,17 +1741,17 @@ contract PrepToken is ERC20, Ownable2Step {
                 {simulatorTab === "erc20" && (
                   <div className="mt-6 space-y-6">
                     {/* Supply Overview Bar */}
-                    <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
+                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
                       <div className="flex flex-wrap items-center justify-between text-xs font-mono mb-2">
-                        <span className="font-bold text-stone-800">
-                          Total Circulating Supply: <span className="text-[#ea580c]">{erc20Supply.toLocaleString()} PREP</span>
+                        <span className="font-bold text-[#111111]">
+                          Total Circulating Supply: <span className="text-[#C2410C]">{erc20Supply.toLocaleString()} PREP</span>
                         </span>
-                        <span className="text-stone-500">
-                          Hard Cap: <span className="font-bold text-stone-700">{erc20Cap.toLocaleString()} PREP</span> (
+                        <span className="text-[#6B6B6B]">
+                          Hard Cap: <span className="font-bold text-[#555555]">{erc20Cap.toLocaleString()} PREP</span> (
                           {((erc20Supply / erc20Cap) * 100).toFixed(1)}% Minted)
                         </span>
                       </div>
-                      <div className="w-full h-3 bg-stone-200 rounded-full overflow-hidden">
+                      <div className="w-full h-3 bg-[#E5E5E5] rounded-full overflow-hidden">
                         <div
                           className="h-full bg-gradient-to-r from-orange-500 to-amber-500 rounded-full transition-all duration-500"
                           style={{ width: `${Math.min(100, (erc20Supply / erc20Cap) * 100)}%` }}
@@ -1761,7 +1761,7 @@ contract PrepToken is ERC20, Ownable2Step {
 
                     {/* Account Balances Table */}
                     <div>
-                      <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-stone-500 mb-2">
+                      <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#6B6B6B] mb-2">
                         Internal Balance Mapping: mapping(address =&gt; uint256) _balances
                       </h3>
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -1771,11 +1771,11 @@ contract PrepToken is ERC20, Ownable2Step {
                             className={`p-3.5 rounded-xl border transition ${
                               erc20Caller === acc
                                 ? "border-orange-500 bg-orange-50/60 ring-2 ring-orange-200"
-                                : "border-stone-200 bg-white"
+                                : "border-[#E5E5E5] bg-white"
                             }`}
                           >
                             <div className="flex items-center justify-between">
-                              <span className="text-xs font-bold capitalize text-stone-800">
+                              <span className="text-xs font-bold capitalize text-[#111111]">
                                 {acc} {acc === "deployer" && "(Owner)"}
                               </span>
                               <button
@@ -1785,10 +1785,10 @@ contract PrepToken is ERC20, Ownable2Step {
                                 {erc20Caller === acc ? "Selected Caller" : "Set Caller"}
                               </button>
                             </div>
-                            <div className="mt-2 text-lg font-bold font-mono text-stone-900">
-                              {bal.toLocaleString()} <span className="text-xs text-stone-500">PREP</span>
+                            <div className="mt-2 text-lg font-bold font-mono text-[#111111]">
+                              {bal.toLocaleString()} <span className="text-xs text-[#6B6B6B]">PREP</span>
                             </div>
-                            <div className="text-[10px] font-mono text-stone-400 truncate mt-1">
+                            <div className="text-[10px] font-mono text-neutral-400 truncate mt-1">
                               {erc20Addresses[acc]}
                             </div>
                           </div>
@@ -1810,10 +1810,10 @@ contract PrepToken is ERC20, Ownable2Step {
                         {Object.entries(erc20Allowances).map(([owner, spenders]) =>
                           Object.entries(spenders).map(([spender, amt]) => (
                             <div key={`${owner}-${spender}`} className="p-2.5 rounded-xl bg-white border border-amber-200/80 text-xs">
-                              <span className="text-stone-500 font-mono text-[10px] block">
+                              <span className="text-[#6B6B6B] font-mono text-[10px] block">
                                 {owner} → {spender}
                               </span>
-                              <span className="font-mono font-bold text-stone-800">
+                              <span className="font-mono font-bold text-[#111111]">
                                 {amt === Infinity || amt > 1000000000 ? "type(uint256).max (Infinite)" : `${amt.toLocaleString()} PREP`}
                               </span>
                             </div>
@@ -1823,10 +1823,10 @@ contract PrepToken is ERC20, Ownable2Step {
                     </div>
 
                     {/* Action Controls */}
-                    <div className="p-5 rounded-2xl bg-stone-900 text-white space-y-4">
-                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-800 pb-3">
+                    <div className="p-5 rounded-2xl bg-[#111111] text-white space-y-4">
+                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#111111] pb-3">
                         <div className="flex items-center gap-2 text-xs">
-                          <span className="text-stone-400">Caller (msg.sender):</span>
+                          <span className="text-neutral-400">Caller (msg.sender):</span>
                           <span className="font-mono font-bold text-orange-400 capitalize">{erc20Caller}</span>
                         </div>
                         <div className="flex gap-2">
@@ -1837,7 +1837,7 @@ contract PrepToken is ERC20, Ownable2Step {
                               className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold transition cursor-pointer ${
                                 erc20Operation === op
                                   ? "bg-orange-600 text-white"
-                                  : "bg-stone-800 text-stone-300 hover:bg-stone-700"
+                                  : "bg-[#262626] text-neutral-300 hover:bg-[#3F3F46]"
                               }`}
                             >
                               {op}()
@@ -1850,11 +1850,11 @@ contract PrepToken is ERC20, Ownable2Step {
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                         {erc20Operation === "transferFrom" && (
                           <div>
-                            <label className="block text-[11px] text-stone-400 mb-1">From (Owner with Allowance):</label>
+                            <label className="block text-[11px] text-neutral-400 mb-1">From (Owner with Allowance):</label>
                             <select
                               value={erc20FromAccount}
                               onChange={(e) => setErc20FromAccount(e.target.value)}
-                              className="w-full rounded-xl bg-stone-800 border border-stone-700 p-2 text-white font-mono"
+                              className="w-full rounded-xl bg-[#262626] border border-[#3F3F46] p-2 text-white font-mono"
                             >
                               {Object.keys(erc20Balances).map((acc) => (
                                 <option key={acc} value={acc}>
@@ -1867,11 +1867,11 @@ contract PrepToken is ERC20, Ownable2Step {
 
                         {(erc20Operation === "transfer" || erc20Operation === "transferFrom" || erc20Operation === "mint") && (
                           <div>
-                            <label className="block text-[11px] text-stone-400 mb-1">To (Recipient Address):</label>
+                            <label className="block text-[11px] text-neutral-400 mb-1">To (Recipient Address):</label>
                             <select
                               value={erc20ToAccount}
                               onChange={(e) => setErc20ToAccount(e.target.value)}
-                              className="w-full rounded-xl bg-stone-800 border border-stone-700 p-2 text-white font-mono"
+                              className="w-full rounded-xl bg-[#262626] border border-[#3F3F46] p-2 text-white font-mono"
                             >
                               {Object.keys(erc20Balances).map((acc) => (
                                 <option key={acc} value={acc}>
@@ -1884,11 +1884,11 @@ contract PrepToken is ERC20, Ownable2Step {
 
                         {erc20Operation === "approve" && (
                           <div>
-                            <label className="block text-[11px] text-stone-400 mb-1">Spender (Contract / Router):</label>
+                            <label className="block text-[11px] text-neutral-400 mb-1">Spender (Contract / Router):</label>
                             <select
                               value={erc20SpenderAccount}
                               onChange={(e) => setErc20SpenderAccount(e.target.value)}
-                              className="w-full rounded-xl bg-stone-800 border border-stone-700 p-2 text-white font-mono"
+                              className="w-full rounded-xl bg-[#262626] border border-[#3F3F46] p-2 text-white font-mono"
                             >
                               {Object.keys(erc20Balances).map((acc) => (
                                 <option key={acc} value={acc}>
@@ -1900,12 +1900,12 @@ contract PrepToken is ERC20, Ownable2Step {
                         )}
 
                         <div>
-                          <label className="block text-[11px] text-stone-400 mb-1">Amount (PREP):</label>
+                          <label className="block text-[11px] text-neutral-400 mb-1">Amount (PREP):</label>
                           <input
                             type="number"
                             value={erc20Amount}
                             onChange={(e) => setErc20Amount(Number(e.target.value))}
-                            className="w-full rounded-xl bg-stone-800 border border-stone-700 p-2 text-white font-mono"
+                            className="w-full rounded-xl bg-[#262626] border border-[#3F3F46] p-2 text-white font-mono"
                             placeholder="Amount..."
                             min="1"
                           />
@@ -1935,21 +1935,21 @@ contract PrepToken is ERC20, Ownable2Step {
                     </div>
 
                     {/* Event Log Output */}
-                    <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
+                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-xs font-mono font-bold text-stone-700 uppercase">
+                        <span className="text-xs font-mono font-bold text-[#555555] uppercase">
                           EVM Event Logs: Transfer & Approval
                         </span>
-                        <span className="text-[10px] font-mono text-stone-500">
+                        <span className="text-[10px] font-mono text-[#6B6B6B]">
                           {erc20Logs.length} events indexed
                         </span>
                       </div>
                       <div className="space-y-1.5 max-h-48 overflow-y-auto font-mono text-[11px]">
                         {erc20Logs.map((log, idx) => (
-                          <div key={idx} className="p-2 rounded-lg bg-white border border-stone-200 flex items-center justify-between">
+                          <div key={idx} className="p-2 rounded-lg bg-white border border-[#E5E5E5] flex items-center justify-between">
                             <span className="text-orange-600 font-bold">{log.event}</span>
-                            <span className="text-stone-600 truncate max-w-xs">{log.details}</span>
-                            <span className="text-stone-400 text-[10px]">{log.time}</span>
+                            <span className="text-[#555555] truncate max-w-xs">{log.details}</span>
+                            <span className="text-neutral-400 text-[10px]">{log.time}</span>
                           </div>
                         ))}
                       </div>
@@ -1962,17 +1962,17 @@ contract PrepToken is ERC20, Ownable2Step {
                   <div className="mt-6 space-y-6">
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                       {/* Left: Mint Form */}
-                      <div className="rounded-2xl border border-stone-200 bg-stone-50 p-5 space-y-4">
-                        <h3 className="text-sm font-bold text-stone-900 border-b border-stone-200 pb-2">
+                      <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 space-y-4">
+                        <h3 className="text-sm font-bold text-[#111111] border-b border-[#E5E5E5] pb-2">
                           Mint PrepSpaces NFT: safeMint(address to, string uri)
                         </h3>
 
                         <div>
-                          <label className="block text-xs font-semibold text-stone-700 mb-1">Recipient Address:</label>
+                          <label className="block text-xs font-semibold text-[#555555] mb-1">Recipient Address:</label>
                           <select
                             value={nftMintRecipient}
                             onChange={(e) => setNftMintRecipient(e.target.value)}
-                            className="w-full rounded-xl bg-white border border-stone-300 p-2 text-xs font-mono"
+                            className="w-full rounded-xl bg-white border border-[#D4D4D8] p-2 text-xs font-mono"
                           >
                             <option value="0x70997970C51812dc3A010C7d01b50e0d17dc79C8">Alice (0x7099...79C8)</option>
                             <option value="0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC">Bob (0x3C44...9BC9)</option>
@@ -1981,23 +1981,23 @@ contract PrepToken is ERC20, Ownable2Step {
                         </div>
 
                         <div>
-                          <label className="block text-xs font-semibold text-stone-700 mb-1">Asset Name:</label>
+                          <label className="block text-xs font-semibold text-[#555555] mb-1">Asset Name:</label>
                           <input
                             type="text"
                             value={nftMintName}
                             onChange={(e) => setNftMintName(e.target.value)}
-                            className="w-full rounded-xl bg-white border border-stone-300 p-2 text-xs"
+                            className="w-full rounded-xl bg-white border border-[#D4D4D8] p-2 text-xs"
                             placeholder="e.g. Genesis Auditor"
                           />
                         </div>
 
                         <div className="grid grid-cols-2 gap-2">
                           <div>
-                            <label className="block text-xs font-semibold text-stone-700 mb-1">Rarity Tier:</label>
+                            <label className="block text-xs font-semibold text-[#555555] mb-1">Rarity Tier:</label>
                             <select
                               value={nftMintRarity}
                               onChange={(e) => setNftMintRarity(e.target.value)}
-                              className="w-full rounded-xl bg-white border border-stone-300 p-2 text-xs"
+                              className="w-full rounded-xl bg-white border border-[#D4D4D8] p-2 text-xs"
                             >
                               <option value="Common">Common</option>
                               <option value="Rare">Rare</option>
@@ -2006,11 +2006,11 @@ contract PrepToken is ERC20, Ownable2Step {
                             </select>
                           </div>
                           <div>
-                            <label className="block text-xs font-semibold text-stone-700 mb-1">Specialization:</label>
+                            <label className="block text-xs font-semibold text-[#555555] mb-1">Specialization:</label>
                             <select
                               value={nftMintTrait}
                               onChange={(e) => setNftMintTrait(e.target.value)}
-                              className="w-full rounded-xl bg-white border border-stone-300 p-2 text-xs"
+                              className="w-full rounded-xl bg-white border border-[#D4D4D8] p-2 text-xs"
                             >
                               <option value="Reentrancy Audit">Reentrancy Audit</option>
                               <option value="EVM Bytecode Analysis">EVM Bytecode</option>
@@ -2029,9 +2029,9 @@ contract PrepToken is ERC20, Ownable2Step {
                       </div>
 
                       {/* Center: Minted NFT Gallery Card */}
-                      <div className="rounded-2xl border border-stone-200 bg-white p-5 space-y-4">
-                        <div className="flex items-center justify-between border-b border-stone-100 pb-2">
-                          <span className="text-xs font-mono font-bold uppercase text-stone-500">
+                      <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 space-y-4">
+                        <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-2">
+                          <span className="text-xs font-mono font-bold uppercase text-[#6B6B6B]">
                             Token Gallery (Click to Inspect)
                           </span>
                           <span className="text-xs font-mono text-orange-600 font-bold">
@@ -2047,7 +2047,7 @@ contract PrepToken is ERC20, Ownable2Step {
                               className={`p-3 rounded-xl border transition cursor-pointer flex items-center justify-between ${
                                 selectedNft.id === nft.id
                                   ? "border-orange-500 bg-orange-50/50 shadow-xs"
-                                  : "border-stone-200 hover:border-stone-300 bg-stone-50/50"
+                                  : "border-[#E5E5E5] hover:border-[#D4D4D8] bg-[#FAFAFA]/50"
                               }`}
                             >
                               <div className="flex items-center gap-3">
@@ -2055,8 +2055,8 @@ contract PrepToken is ERC20, Ownable2Step {
                                   #{nft.id}
                                 </div>
                                 <div>
-                                  <div className="text-xs font-bold text-stone-900">{nft.name}</div>
-                                  <div className="text-[10px] text-stone-500 font-mono truncate max-w-[140px]">
+                                  <div className="text-xs font-bold text-[#111111]">{nft.name}</div>
+                                  <div className="text-[10px] text-[#6B6B6B] font-mono truncate max-w-[140px]">
                                     Owner: {nft.owner.slice(0, 6)}...{nft.owner.slice(-4)}
                                   </div>
                                 </div>
@@ -2066,10 +2066,10 @@ contract PrepToken is ERC20, Ownable2Step {
                                   nft.rarity === "Legendary"
                                     ? "bg-amber-100 text-amber-800 border border-amber-300"
                                     : nft.rarity === "Epic"
-                                    ? "bg-purple-100 text-purple-800 border border-purple-300"
+                                    ? "bg-[#FFF4EE] text-[#C2410C] border border-[#FFD4C0]"
                                     : nft.rarity === "Rare"
-                                    ? "bg-blue-100 text-blue-800 border border-blue-300"
-                                    : "bg-stone-100 text-stone-700"
+                                    ? "bg-[#F4F4F5] text-[#111111] border border-[#D4D4D8]"
+                                    : "bg-[#F4F4F5] text-[#555555]"
                                 }`}
                               >
                                 {nft.rarity}
@@ -2080,17 +2080,17 @@ contract PrepToken is ERC20, Ownable2Step {
                       </div>
 
                       {/* Right: IPFS Metadata JSON Inspector */}
-                      <div className="rounded-2xl border border-stone-800 bg-stone-950 p-5 text-stone-200 font-mono text-xs space-y-3">
-                        <div className="flex items-center justify-between border-b border-stone-800 pb-2">
+                      <div className="rounded-2xl border border-[#111111] bg-[#111111] p-5 text-neutral-200 font-mono text-xs space-y-3">
+                        <div className="flex items-center justify-between border-b border-[#111111] pb-2">
                           <span className="text-amber-400 font-bold">// tokenURI({selectedNft.id}) Inspector</span>
-                          <span className="text-[10px] text-stone-400">ERC-721 Metadata Standard</span>
+                          <span className="text-[10px] text-neutral-400">ERC-721 Metadata Standard</span>
                         </div>
 
-                        <div className="text-[11px] text-stone-400 break-all">
-                          <strong className="text-stone-300">URI:</strong> {selectedNft.tokenUri}
+                        <div className="text-[11px] text-neutral-400 break-all">
+                          <strong className="text-neutral-300">URI:</strong> {selectedNft.tokenUri}
                         </div>
 
-                        <pre className="p-3 rounded-xl bg-stone-900 border border-stone-800 text-[10px] text-stone-300 overflow-x-auto leading-relaxed">
+                        <pre className="p-3 rounded-xl bg-[#111111] border border-[#111111] text-[10px] text-neutral-300 overflow-x-auto leading-relaxed">
 {JSON.stringify(
   {
     name: selectedNft.name,
@@ -2109,10 +2109,10 @@ contract PrepToken is ERC20, Ownable2Step {
                         </pre>
 
                         {/* Receiver Reentrancy / Safety Tester */}
-                        <div className="pt-2 border-t border-stone-800">
+                        <div className="pt-2 border-t border-[#111111]">
                           <div className="flex items-center justify-between text-[11px]">
-                            <span className="text-stone-300 font-bold">safeTransferFrom Test:</span>
-                            <label className="flex items-center gap-1.5 text-stone-400 cursor-pointer">
+                            <span className="text-neutral-300 font-bold">safeTransferFrom Test:</span>
+                            <label className="flex items-center gap-1.5 text-neutral-400 cursor-pointer">
                               <input
                                 type="checkbox"
                                 checked={nftSimulateUnsafeReceiver}
@@ -2124,7 +2124,7 @@ contract PrepToken is ERC20, Ownable2Step {
                           </div>
                           <button
                             onClick={handleNftSafeTransfer}
-                            className="mt-2 w-full py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-white font-mono text-xs transition cursor-pointer"
+                            className="mt-2 w-full py-1.5 rounded-lg bg-[#262626] hover:bg-[#3F3F46] text-white font-mono text-xs transition cursor-pointer"
                           >
                             Execute safeTransferFrom()
                           </button>
@@ -2148,13 +2148,13 @@ contract PrepToken is ERC20, Ownable2Step {
                 {/* SIMULATOR 3: ERC-1155 MULTI-TOKEN INVENTORY */}
                 {simulatorTab === "erc1155" && (
                   <div className="mt-6 space-y-6">
-                    <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
+                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                          <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-stone-800">
+                          <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#111111]">
                             ERC-1155 Multi-Token Inventory Matrix
                           </h3>
-                          <p className="text-xs text-stone-600 mt-0.5">
+                          <p className="text-xs text-[#555555] mt-0.5">
                             Both fungible currencies and non-fungible items reside inside a single smart contract.
                           </p>
                         </div>
@@ -2165,9 +2165,9 @@ contract PrepToken is ERC20, Ownable2Step {
                     </div>
 
                     {/* Inventory Table */}
-                    <div className="overflow-x-auto rounded-2xl border border-stone-200">
+                    <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
                       <table className="w-full text-left text-xs">
-                        <thead className="bg-stone-100/80 border-b border-stone-200 font-mono text-[11px] text-stone-700">
+                        <thead className="bg-[#F4F4F5]/80 border-b border-[#E5E5E5] font-mono text-[11px] text-[#555555]">
                           <tr>
                             <th className="p-3">Token ID</th>
                             <th className="p-3">Item Name</th>
@@ -2177,25 +2177,25 @@ contract PrepToken is ERC20, Ownable2Step {
                             <th className="p-3">Treasury Reserve</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-stone-100 font-mono">
+                        <tbody className="divide-y divide-[#E5E5E5] font-mono">
                           {erc1155Items.map((item) => (
-                            <tr key={item.id} className="hover:bg-stone-50">
+                            <tr key={item.id} className="hover:bg-[#FAFAFA]">
                               <td className="p-3 font-bold text-orange-600">ID #{item.id}</td>
-                              <td className="p-3 font-sans font-bold text-stone-900">{item.name}</td>
+                              <td className="p-3 font-sans font-bold text-[#111111]">{item.name}</td>
                               <td className="p-3">
                                 <span
                                   className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                                     item.type === "Fungible"
-                                      ? "bg-blue-100 text-blue-800"
+                                      ? "bg-[#F4F4F5] text-[#111111]"
                                       : "bg-amber-100 text-amber-800"
                                   }`}
                                 >
                                   {item.type}
                                 </span>
                               </td>
-                              <td className="p-3 text-stone-800 font-bold">{erc1155Balances.alice[item.id] || 0}</td>
-                              <td className="p-3 text-stone-800 font-bold">{erc1155Balances.bob[item.id] || 0}</td>
-                              <td className="p-3 text-stone-600">{erc1155Balances.treasury[item.id] || 0}</td>
+                              <td className="p-3 text-[#111111] font-bold">{erc1155Balances.alice[item.id] || 0}</td>
+                              <td className="p-3 text-[#111111] font-bold">{erc1155Balances.bob[item.id] || 0}</td>
+                              <td className="p-3 text-[#555555]">{erc1155Balances.treasury[item.id] || 0}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -2203,21 +2203,21 @@ contract PrepToken is ERC20, Ownable2Step {
                     </div>
 
                     {/* Batch Transfer Simulator Box */}
-                    <div className="p-5 rounded-2xl bg-stone-900 text-white space-y-4">
-                      <div className="flex items-center justify-between border-b border-stone-800 pb-3">
+                    <div className="p-5 rounded-2xl bg-[#111111] text-white space-y-4">
+                      <div className="flex items-center justify-between border-b border-[#111111] pb-3">
                         <span className="text-xs font-mono font-bold text-amber-400">
                           safeBatchTransferFrom(address from, address to, uint256[] ids, uint256[] amounts, bytes data)
                         </span>
-                        <span className="text-[10px] font-mono text-stone-400">Atomic Multi-Asset Settlement</span>
+                        <span className="text-[10px] font-mono text-neutral-400">Atomic Multi-Asset Settlement</span>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
                         <div>
-                          <label className="block text-[11px] text-stone-400 mb-1">From:</label>
+                          <label className="block text-[11px] text-neutral-400 mb-1">From:</label>
                           <select
                             value={erc1155Sender}
                             onChange={(e) => setErc1155Sender(e.target.value)}
-                            className="w-full rounded-xl bg-stone-800 border border-stone-700 p-2 font-mono"
+                            className="w-full rounded-xl bg-[#262626] border border-[#3F3F46] p-2 font-mono"
                           >
                             <option value="alice">Alice</option>
                             <option value="bob">Bob</option>
@@ -2225,11 +2225,11 @@ contract PrepToken is ERC20, Ownable2Step {
                           </select>
                         </div>
                         <div>
-                          <label className="block text-[11px] text-stone-400 mb-1">To:</label>
+                          <label className="block text-[11px] text-neutral-400 mb-1">To:</label>
                           <select
                             value={erc1155Recipient}
                             onChange={(e) => setErc1155Recipient(e.target.value)}
-                            className="w-full rounded-xl bg-stone-800 border border-stone-700 p-2 font-mono"
+                            className="w-full rounded-xl bg-[#262626] border border-[#3F3F46] p-2 font-mono"
                           >
                             <option value="bob">Bob</option>
                             <option value="alice">Alice</option>
@@ -2237,29 +2237,29 @@ contract PrepToken is ERC20, Ownable2Step {
                           </select>
                         </div>
                         <div>
-                          <label className="block text-[11px] text-stone-400 mb-1">Gold Coins (ID: 1):</label>
+                          <label className="block text-[11px] text-neutral-400 mb-1">Gold Coins (ID: 1):</label>
                           <input
                             type="number"
                             value={batchGoldAmt}
                             onChange={(e) => setBatchGoldAmt(Number(e.target.value))}
-                            className="w-full rounded-xl bg-stone-800 border border-stone-700 p-2 font-mono"
+                            className="w-full rounded-xl bg-[#262626] border border-[#3F3F46] p-2 font-mono"
                             min="0"
                           />
                         </div>
                         <div>
-                          <label className="block text-[11px] text-stone-400 mb-1">Mana Potions (ID: 2):</label>
+                          <label className="block text-[11px] text-neutral-400 mb-1">Mana Potions (ID: 2):</label>
                           <input
                             type="number"
                             value={batchPotionAmt}
                             onChange={(e) => setBatchPotionAmt(Number(e.target.value))}
-                            className="w-full rounded-xl bg-stone-800 border border-stone-700 p-2 font-mono"
+                            className="w-full rounded-xl bg-[#262626] border border-[#3F3F46] p-2 font-mono"
                             min="0"
                           />
                         </div>
                       </div>
 
                       <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-                        <div className="text-xs text-stone-300 font-mono">
+                        <div className="text-xs text-neutral-300 font-mono">
                           Gas Comparison: ERC-721 (2 calls): <span className="line-through text-red-400">142,000 gas</span> → ERC-1155 (1 batch): <span className="text-emerald-400 font-bold">51,800 gas</span> (63.5% saved)
                         </div>
                         <button
@@ -2288,15 +2288,15 @@ contract PrepToken is ERC20, Ownable2Step {
                 {/* SIMULATOR 4: TOKEN VESTING */}
                 {simulatorTab === "vesting" && (
                   <div className="mt-6 space-y-6">
-                    <div className="rounded-2xl border border-stone-200 bg-stone-50 p-6 space-y-6">
-                      <div className="border-b border-stone-200 pb-4">
-                        <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+                    <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-6 space-y-6">
+                      <div className="border-b border-[#E5E5E5] pb-4">
+                        <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                           Linear Vesting Formula with Cliff
                         </span>
-                        <h3 className="text-lg font-bold text-stone-900 mt-1">
+                        <h3 className="text-lg font-bold text-[#111111] mt-1">
                           Vesting Schedule Simulator: 4-Year Linear with 12-Month Cliff
                         </h3>
-                        <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                        <p className="text-xs sm:text-sm text-[#555555] mt-1">
                           Slide elapsed months to observe the cliff unlock cliff threshold and continuous linear vesting rate.
                         </p>
                       </div>
@@ -2304,11 +2304,11 @@ contract PrepToken is ERC20, Ownable2Step {
                       {/* Slider Control */}
                       <div>
                         <div className="flex justify-between items-center text-xs font-mono mb-2">
-                          <span className="font-bold text-stone-800">
+                          <span className="font-bold text-[#111111]">
                             Elapsed Timeline: <span className="text-orange-600 font-bold">{vestingElapsed} Months</span> (
                             {(vestingElapsed / 12).toFixed(1)} Years)
                           </span>
-                          <span className="text-stone-500">Total Duration: 48 Months (4.0 Years)</span>
+                          <span className="text-[#6B6B6B]">Total Duration: 48 Months (4.0 Years)</span>
                         </div>
                         <input
                           type="range"
@@ -2316,9 +2316,9 @@ contract PrepToken is ERC20, Ownable2Step {
                           max="48"
                           value={vestingElapsed}
                           onChange={(e) => setVestingElapsed(Number(e.target.value))}
-                          className="w-full h-2 bg-stone-300 rounded-lg appearance-none cursor-pointer accent-[#ea580c]"
+                          className="w-full h-2 bg-[#D4D4D8] rounded-lg appearance-none cursor-pointer accent-[#C2410C]"
                         />
-                        <div className="flex justify-between text-[10px] font-mono text-stone-400 mt-1">
+                        <div className="flex justify-between text-[10px] font-mono text-neutral-400 mt-1">
                           <span>0m (TGE)</span>
                           <span className="text-amber-600 font-bold">12m (Cliff End)</span>
                           <span>24m (Year 2)</span>
@@ -2329,28 +2329,28 @@ contract PrepToken is ERC20, Ownable2Step {
 
                       {/* Mathematical Output Grid */}
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div className="p-4 rounded-xl bg-white border border-stone-200 text-center">
-                          <span className="text-xs font-mono text-stone-500 uppercase block">Vested Tokens</span>
+                        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] text-center">
+                          <span className="text-xs font-mono text-[#6B6B6B] uppercase block">Vested Tokens</span>
                           <span className="text-xl font-bold font-mono text-emerald-600 mt-1 block">
                             {vestedTokens.toLocaleString()} PREP
                           </span>
-                          <span className="text-[11px] text-stone-400 font-mono">
+                          <span className="text-[11px] text-neutral-400 font-mono">
                             {((vestedTokens / vestingTotal) * 100).toFixed(1)}% of total
                           </span>
                         </div>
 
-                        <div className="p-4 rounded-xl bg-white border border-stone-200 text-center">
-                          <span className="text-xs font-mono text-stone-500 uppercase block">Locked Tokens</span>
-                          <span className="text-xl font-bold font-mono text-stone-700 mt-1 block">
+                        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] text-center">
+                          <span className="text-xs font-mono text-[#6B6B6B] uppercase block">Locked Tokens</span>
+                          <span className="text-xl font-bold font-mono text-[#555555] mt-1 block">
                             {(vestingTotal - vestedTokens).toLocaleString()} PREP
                           </span>
-                          <span className="text-[11px] text-stone-400 font-mono">
+                          <span className="text-[11px] text-neutral-400 font-mono">
                             {(((vestingTotal - vestedTokens) / vestingTotal) * 100).toFixed(1)}% remaining
                           </span>
                         </div>
 
-                        <div className="p-4 rounded-xl bg-white border border-stone-200 text-center">
-                          <span className="text-xs font-mono text-stone-500 uppercase block">Cliff Status</span>
+                        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] text-center">
+                          <span className="text-xs font-mono text-[#6B6B6B] uppercase block">Cliff Status</span>
                           <span
                             className={`text-sm font-bold font-mono mt-1 block ${
                               vestingElapsed < 12 ? "text-amber-600" : "text-emerald-600"
@@ -2358,19 +2358,19 @@ contract PrepToken is ERC20, Ownable2Step {
                           >
                             {vestingElapsed < 12 ? "CLIFF ACTIVE (0% Unlocked)" : "CLIFF PASSED (Linear Stream)"}
                           </span>
-                          <span className="text-[10px] text-stone-400 font-mono">
+                          <span className="text-[10px] text-neutral-400 font-mono">
                             {vestingElapsed < 12 ? "Releases 250,000 PREP at month 12" : "+20,833.33 PREP / month"}
                           </span>
                         </div>
                       </div>
 
                       {/* Formula Card */}
-                      <div className="p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs space-y-2">
+                      <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-2">
                         <div className="text-amber-400 font-bold">// Mathematical Specification</div>
-                        <div className="text-stone-300">
+                        <div className="text-neutral-300">
                           Total Allocation (A) = 1,000,000 PREP | Cliff (T_cliff) = 12 months | Total Duration (T) = 48 months
                         </div>
-                        <div className="p-3 rounded-xl bg-stone-950 border border-stone-800 text-[11px] text-orange-300">
+                        <div className="p-3 rounded-xl bg-[#111111] border border-[#111111] text-[11px] text-orange-300">
                           {vestingElapsed < 12
                             ? "V(t) = 0 (t < T_cliff)"
                             : `V(${vestingElapsed}) = 1,000,000 * (${vestingElapsed} / 48) = ${vestedTokens.toLocaleString()} PREP`}
@@ -2387,48 +2387,48 @@ contract PrepToken is ERC20, Ownable2Step {
           {activeTab === "lab" && (
             <div className="space-y-10">
               {/* PART 16: Practical Lab */}
-              <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="border-b border-stone-200 pb-4">
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+              <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="border-b border-[#E5E5E5] pb-4">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                     Part 16 • Hands-On Engineering Laboratory
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                     Create an ERC-20 Token &amp; NFT Collection
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                  <p className="text-xs sm:text-sm text-[#555555] mt-1">
                     Build, test, deploy, and verify production-grade OpenZeppelin smart contracts on the Ethereum Sepolia testnet.
                   </p>
                 </div>
 
                 {/* Lab Environment Table */}
-                <div className="overflow-x-auto rounded-2xl border border-stone-200">
+                <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-stone-50 border-b border-stone-200 font-mono text-[11px] text-stone-700">
+                    <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] font-mono text-[11px] text-[#555555]">
                       <tr>
                         <th className="p-3">Tool / Framework</th>
                         <th className="p-3">Version / Environment</th>
                         <th className="p-3">Purpose in Architecture</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-100 text-stone-600">
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                       <tr>
-                        <td className="p-3 font-bold text-stone-900">Solidity</td>
+                        <td className="p-3 font-bold text-[#111111]">Solidity</td>
                         <td className="p-3 font-mono text-orange-600">^0.8.24</td>
                         <td className="p-3">Smart contract implementation with built-in arithmetic overflow protection.</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-stone-900">Hardhat</td>
-                        <td className="p-3 font-mono text-stone-800">Latest Node.js</td>
+                        <td className="p-3 font-bold text-[#111111]">Hardhat</td>
+                        <td className="p-3 font-mono text-[#111111]">Latest Node.js</td>
                         <td className="p-3">Local blockchain simulation, compilation, scripting, and automated testing framework.</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-stone-900">@openzeppelin/contracts</td>
-                        <td className="p-3 font-mono text-stone-800">^5.0.0</td>
+                        <td className="p-3 font-bold text-[#111111]">@openzeppelin/contracts</td>
+                        <td className="p-3 font-mono text-[#111111]">^5.0.0</td>
                         <td className="p-3">Audited ERC-20, ERC-721URIStorage, and Ownable security primitives.</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-stone-900">Sepolia Testnet</td>
-                        <td className="p-3 font-mono text-stone-800">Chain ID: 11155111</td>
+                        <td className="p-3 font-bold text-[#111111]">Sepolia Testnet</td>
+                        <td className="p-3 font-mono text-[#111111]">Chain ID: 11155111</td>
                         <td className="p-3">Ethereum PoS public testnet for live testing and explorer verification.</td>
                       </tr>
                     </tbody>
@@ -2437,12 +2437,12 @@ contract PrepToken is ERC20, Ownable2Step {
 
                 {/* Step 1 */}
                 <div className="space-y-3 pt-2">
-                  <h3 className="text-sm font-bold text-[#18181b]">
+                  <h3 className="text-sm font-bold text-[#111111]">
                     Step 1 — Initialize Hardhat Workspace &amp; Directory Tree
                   </h3>
-                  <div className="p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs overflow-x-auto">
+                  <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs overflow-x-auto">
                     <div className="text-amber-400 font-bold mb-1">// Terminal Setup Commands</div>
-                    <pre className="text-stone-300 leading-relaxed text-[11px] overflow-x-auto [scrollbar-width:thin]">
+                    <pre className="text-neutral-300 leading-relaxed text-[11px] overflow-x-auto [scrollbar-width:thin]">
 {`mkdir erc-token-lab
 cd erc-token-lab
 npm init -y
@@ -2451,8 +2451,8 @@ npm install @openzeppelin/contracts`}
                     </pre>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs font-mono text-stone-700">
-                    <strong className="block text-stone-900 font-bold mb-1 font-sans">Required Project Directory Structure:</strong>
+                  <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs font-mono text-[#555555]">
+                    <strong className="block text-[#111111] font-bold mb-1 font-sans">Required Project Directory Structure:</strong>
                     erc-token-lab/<br />
                     ├── contracts/<br />
                     │&nbsp;&nbsp;&nbsp;├── PrepToken.sol<br />
@@ -2469,12 +2469,12 @@ npm install @openzeppelin/contracts`}
                 </div>
 
                 {/* Step 2 */}
-                <div className="space-y-3 pt-4 border-t border-stone-100">
-                  <h3 className="text-sm font-bold text-[#18181b]">
+                <div className="space-y-3 pt-4 border-t border-[#E5E5E5]">
+                  <h3 className="text-sm font-bold text-[#111111]">
                     Step 2 — Implement Capped ERC-20 Token: contracts/PrepToken.sol
                   </h3>
-                  <div className="p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs overflow-x-auto">
-                    <pre className="text-stone-300 leading-relaxed text-[11px] overflow-x-auto [scrollbar-width:thin]">
+                  <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs overflow-x-auto">
+                    <pre className="text-neutral-300 leading-relaxed text-[11px] overflow-x-auto [scrollbar-width:thin]">
 {`// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
@@ -2505,12 +2505,12 @@ contract PrepToken is ERC20, Ownable {
                 </div>
 
                 {/* Step 3 */}
-                <div className="space-y-3 pt-4 border-t border-stone-100">
-                  <h3 className="text-sm font-bold text-[#18181b]">
+                <div className="space-y-3 pt-4 border-t border-[#E5E5E5]">
+                  <h3 className="text-sm font-bold text-[#111111]">
                     Step 3 — Implement ERC-721 NFT Collection: contracts/PrepSpacesNFT.sol
                   </h3>
-                  <div className="p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs overflow-x-auto">
-                    <pre className="text-stone-300 leading-relaxed text-[11px] overflow-x-auto [scrollbar-width:thin]">
+                  <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs overflow-x-auto">
+                    <pre className="text-neutral-300 leading-relaxed text-[11px] overflow-x-auto [scrollbar-width:thin]">
 {`// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
@@ -2535,12 +2535,12 @@ contract PrepSpacesNFT is ERC721URIStorage, Ownable {
                 </div>
 
                 {/* Step 4 */}
-                <div className="space-y-3 pt-4 border-t border-stone-100">
-                  <h3 className="text-sm font-bold text-[#18181b]">
+                <div className="space-y-3 pt-4 border-t border-[#E5E5E5]">
+                  <h3 className="text-sm font-bold text-[#111111]">
                     Step 4 — Create OpenSea Compatible Metadata: metadata/1.json
                   </h3>
-                  <div className="p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs overflow-x-auto">
-                    <pre className="text-stone-300 leading-relaxed text-[11px] overflow-x-auto [scrollbar-width:thin]">
+                  <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs overflow-x-auto">
+                    <pre className="text-neutral-300 leading-relaxed text-[11px] overflow-x-auto [scrollbar-width:thin]">
 {`{
   "name": "PrepSpaces Genesis Certificate #1",
   "description": "Certified University Blockchain Engineering Graduate",
@@ -2557,13 +2557,13 @@ contract PrepSpacesNFT is ERC721URIStorage, Ownable {
                 </div>
 
                 {/* Step 5 & 6 Tests */}
-                <div className="space-y-3 pt-4 border-t border-stone-100">
-                  <h3 className="text-sm font-bold text-[#18181b]">
+                <div className="space-y-3 pt-4 border-t border-[#E5E5E5]">
+                  <h3 className="text-sm font-bold text-[#111111]">
                     Step 5 &amp; 6 — Automated Unit Test Suites (Mocha &amp; Chai)
                   </h3>
-                  <div className="p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs overflow-x-auto">
+                  <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs overflow-x-auto">
                     <div className="text-amber-400 font-bold mb-1">// test/PrepToken.test.js</div>
-                    <pre className="text-stone-300 leading-relaxed text-[11px] overflow-x-auto [scrollbar-width:thin]">
+                    <pre className="text-neutral-300 leading-relaxed text-[11px] overflow-x-auto [scrollbar-width:thin]">
 {`const { expect } = require("chai");
 const { ethers } = require("hardhat");
 
@@ -2606,12 +2606,12 @@ describe("PrepToken ERC-20 Test Suite", function () {
                 </div>
 
                 {/* Step 7 Deployment */}
-                <div className="space-y-3 pt-4 border-t border-stone-100">
-                  <h3 className="text-sm font-bold text-[#18181b]">
+                <div className="space-y-3 pt-4 border-t border-[#E5E5E5]">
+                  <h3 className="text-sm font-bold text-[#111111]">
                     Step 7 — Sepolia Deployment &amp; Etherscan Verification
                   </h3>
-                  <div className="p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs overflow-x-auto">
-                    <pre className="text-stone-300 leading-relaxed text-[11px] overflow-x-auto [scrollbar-width:thin]">
+                  <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs overflow-x-auto">
+                    <pre className="text-neutral-300 leading-relaxed text-[11px] overflow-x-auto [scrollbar-width:thin]">
 {`// Run deployment to Sepolia:
 npx hardhat run scripts/deploy.js --network sepolia
 
@@ -2623,52 +2623,52 @@ npx hardhat verify --network sepolia <DEPLOYED_TOKEN_ADDRESS>`}
               </section>
 
               {/* PART 17: Advanced Project Assignment */}
-              <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="border-b border-stone-200 pb-4">
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+              <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="border-b border-[#E5E5E5] pb-4">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                     Part 17 • Capstone Project Assignment
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                     Build a Complete PrepSpaces Token Ecosystem
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                  <p className="text-xs sm:text-sm text-[#555555] mt-1">
                     Design and deploy a unified Web3 ecosystem combining a capped ERC-20 utility token, a soulbound ERC-721 certification pass, and a linear token vesting vault with cliff protection.
                   </p>
                 </div>
 
                 {/* Rubric Table */}
-                <div className="overflow-x-auto rounded-2xl border border-stone-200">
+                <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-stone-50 border-b border-stone-200 font-mono text-[11px] text-stone-700">
+                    <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] font-mono text-[11px] text-[#555555]">
                       <tr>
                         <th className="p-3">Evaluation Milestone</th>
                         <th className="p-3">Weight</th>
                         <th className="p-3">Technical Specification</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-100 text-stone-600">
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                       <tr>
-                        <td className="p-3 font-bold text-stone-900">1. Capped ERC-20 Utility Token</td>
+                        <td className="p-3 font-bold text-[#111111]">1. Capped ERC-20 Utility Token</td>
                         <td className="p-3 font-mono font-bold text-orange-600">25 Marks</td>
                         <td className="p-3">Implements hard supply ceiling, burning mechanics, access control, and zero-address transfer guards.</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-stone-900">2. ERC-721 NFT Certification Pass</td>
+                        <td className="p-3 font-bold text-[#111111]">2. ERC-721 NFT Certification Pass</td>
                         <td className="p-3 font-mono font-bold text-orange-600">25 Marks</td>
                         <td className="p-3">OpenZeppelin ERC721URIStorage, IPFS JSON metadata schema, safeTransferFrom safety callbacks.</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-stone-900">3. Automated Unit Testing Suite</td>
+                        <td className="p-3 font-bold text-[#111111]">3. Automated Unit Testing Suite</td>
                         <td className="p-3 font-mono font-bold text-orange-600">20 Marks</td>
                         <td className="p-3">&gt;95% line coverage in Hardhat or Foundry, asserting supply cap invariants, revert errors, and allowances.</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-stone-900">4. Linear Vesting Contract with Cliff</td>
+                        <td className="p-3 font-bold text-[#111111]">4. Linear Vesting Contract with Cliff</td>
                         <td className="p-3 font-mono font-bold text-orange-600">15 Marks</td>
                         <td className="p-3">Mathematical implementation of 12-month cliff with 48-month linear release formula, nonReentrant guards.</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-stone-900">5. Sepolia Deployment &amp; Explorer Verification</td>
+                        <td className="p-3 font-bold text-[#111111]">5. Sepolia Deployment &amp; Explorer Verification</td>
                         <td className="p-3 font-mono font-bold text-orange-600">15 Marks</td>
                         <td className="p-3">Live verified contracts on Sepolia Etherscan with documented README and reproduction scripts.</td>
                       </tr>
@@ -2683,26 +2683,26 @@ npx hardhat verify --network sepolia <DEPLOYED_TOKEN_ADDRESS>`}
           {activeTab === "quiz" && (
             <div className="space-y-10">
               {/* SECTION 1: 20 MULTIPLE CHOICE CONCEPTUAL QUESTIONS */}
-              <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-4">
+              <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
-                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                       Part 18 • Knowledge Assessment
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mt-1">
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                       Conceptual Assessment (20 Examination Questions)
                     </h2>
-                    <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                    <p className="text-xs sm:text-sm text-[#555555] mt-1">
                       Validate your comprehension of token architectures, allowance mechanics, safe NFT callbacks, and economic supply invariants.
                     </p>
                   </div>
                   <div className="flex items-center gap-3">
-                    <div className="px-3.5 py-1.5 rounded-xl bg-orange-50 border border-orange-200 text-xs font-mono font-bold text-[#ea580c]">
+                    <div className="px-3.5 py-1.5 rounded-xl bg-orange-50 border border-orange-200 text-xs font-mono font-bold text-[#C2410C]">
                       Score: {quizScore} / {quizQuestions.length} ({quizQuestions.length > 0 ? Math.round((quizScore / quizQuestions.length) * 100) : 0}%)
                     </div>
                     <button
                       onClick={handleResetQuiz}
-                      className="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold transition cursor-pointer"
+                      className="px-3 py-1.5 rounded-xl bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555] text-xs font-bold transition cursor-pointer"
                     >
                       Reset Quiz
                     </button>
@@ -2724,11 +2724,11 @@ npx hardhat verify --network sepolia <DEPLOYED_TOKEN_ADDRESS>`}
                             ? isCorrect
                               ? "border-emerald-200 bg-emerald-50/20"
                               : "border-red-200 bg-red-50/20"
-                            : "border-stone-200 bg-white"
+                            : "border-[#E5E5E5] bg-white"
                         }`}
                       >
                         <div className="flex items-start justify-between gap-3">
-                          <h3 className="text-sm font-bold text-stone-900 leading-snug">
+                          <h3 className="text-sm font-bold text-[#111111] leading-snug">
                             <span className="font-mono text-orange-600 mr-1.5">Q{idx + 1}.</span>
                             {q.question}
                           </h3>
@@ -2736,14 +2736,14 @@ npx hardhat verify --network sepolia <DEPLOYED_TOKEN_ADDRESS>`}
 
                         <div className="mt-3 space-y-2">
                           {q.options.map((opt, optIdx) => {
-                            let btnStyle = "border-stone-200 bg-stone-50 text-stone-700 hover:bg-stone-100";
+                            let btnStyle = "border-[#E5E5E5] bg-[#FAFAFA] text-[#555555] hover:bg-[#F4F4F5]";
                             if (isAnswered) {
                               if (optIdx === q.answer) {
                                 btnStyle = "border-emerald-500 bg-emerald-50 text-emerald-900 font-bold ring-1 ring-emerald-300";
                               } else if (optIdx === selected) {
                                 btnStyle = "border-red-500 bg-red-50 text-red-900 font-bold ring-1 ring-red-300";
                               } else {
-                                btnStyle = "border-stone-200 bg-white text-stone-400 opacity-60";
+                                btnStyle = "border-[#E5E5E5] bg-white text-neutral-400 opacity-60";
                               }
                             }
 
@@ -2782,15 +2782,15 @@ npx hardhat verify --network sepolia <DEPLOYED_TOKEN_ADDRESS>`}
               </section>
 
               {/* SECTION 2: 14 SENIOR WEB3 ARCHITECT INTERVIEW QUESTIONS */}
-              <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="border-b border-stone-200 pb-4">
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+              <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="border-b border-[#E5E5E5] pb-4">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                     Part 18 • Elite Career Preparation
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                     Advanced Senior Web3 Architect Interview Questions (14 In-Depth Scenarios)
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                  <p className="text-xs sm:text-sm text-[#555555] mt-1">
                     Defend token architectures, evaluate front-running vulnerabilities, formulate property invariants, and architect production NFT marketplaces.
                   </p>
                 </div>
@@ -2799,26 +2799,26 @@ npx hardhat verify --network sepolia <DEPLOYED_TOKEN_ADDRESS>`}
                   {interviewQuestions.map((iq) => {
                     const isOpen = expandedInterview === iq.id;
                     return (
-                      <div key={iq.id} className="rounded-2xl border border-stone-200 bg-stone-50/50 overflow-hidden">
+                      <div key={iq.id} className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 overflow-hidden">
                         <button
                           onClick={() => setExpandedInterview(isOpen ? null : iq.id)}
-                          className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 hover:bg-stone-100/60 transition cursor-pointer"
+                          className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 hover:bg-[#F4F4F5]/60 transition cursor-pointer"
                         >
                           <div className="flex items-center gap-3">
                             <span className="w-6 h-6 rounded-lg bg-orange-100 text-orange-700 font-mono font-bold text-xs flex items-center justify-center shrink-0">
                               {iq.id}
                             </span>
-                            <span className="text-xs sm:text-sm font-bold text-stone-900">
+                            <span className="text-xs sm:text-sm font-bold text-[#111111]">
                               {iq.question}
                             </span>
                           </div>
-                          <span className="text-stone-400 shrink-0 font-mono text-xs">
+                          <span className="text-neutral-400 shrink-0 font-mono text-xs">
                             {isOpen ? "Hide ▲" : "Answer ▼"}
                           </span>
                         </button>
 
                         <AccordionPanel isOpen={Boolean(isOpen)}>
-                          <div className="p-4 sm:p-6 bg-white border-t border-stone-200 text-xs text-stone-700 space-y-3 leading-relaxed">
+                          <div className="p-4 sm:p-6 bg-white border-t border-[#E5E5E5] text-xs text-[#555555] space-y-3 leading-relaxed">
                             <div className="whitespace-pre-line font-sans">
                               {iq.answer}
                             </div>
@@ -2846,26 +2846,26 @@ npx hardhat verify --network sepolia <DEPLOYED_TOKEN_ADDRESS>`}
           {activeTab === "tracker" && (
             <div className="space-y-10">
               {/* Checklist Section */}
-              <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-4">
+              <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
-                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                       Academic Competency Tracker
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mt-1">
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                       Module 12 Mastery Checklist (26 Learning Outcomes)
                     </h2>
-                    <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                    <p className="text-xs sm:text-sm text-[#555555] mt-1">
                       Your progress automatically persists in localStorage across browser sessions.
                     </p>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="text-xs font-mono font-bold text-stone-700">
+                    <span className="text-xs font-mono font-bold text-[#555555]">
                       {completedCount} of {checklistItems.length} Complete ({completionPercentage}%)
                     </span>
-                    <div className="w-24 h-2 bg-stone-200 rounded-full overflow-hidden">
+                    <div className="w-24 h-2 bg-[#E5E5E5] rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-[#ea580c] rounded-full transition-all duration-300"
+                        className="h-full bg-[#C2410C] rounded-full transition-all duration-300"
                         style={{ width: `${completionPercentage}%` }}
                       />
                     </div>
@@ -2882,12 +2882,12 @@ npx hardhat verify --network sepolia <DEPLOYED_TOKEN_ADDRESS>`}
                         className={`p-3.5 rounded-xl border transition cursor-pointer flex items-start gap-3 ${
                           isDone
                             ? "border-emerald-300 bg-emerald-50/40 text-emerald-950"
-                            : "border-stone-200 bg-white hover:border-stone-300 text-stone-700"
+                            : "border-[#E5E5E5] bg-white hover:border-[#D4D4D8] text-[#555555]"
                         }`}
                       >
                         <div
                           className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 mt-0.5 transition ${
-                            isDone ? "bg-emerald-600 border-emerald-600 text-white" : "border-stone-300 bg-stone-50"
+                            isDone ? "bg-emerald-600 border-emerald-600 text-white" : "border-[#D4D4D8] bg-[#FAFAFA]"
                           }`}
                         >
                           {isDone && <Check size={13} strokeWidth={3} />}
@@ -2900,58 +2900,58 @@ npx hardhat verify --network sepolia <DEPLOYED_TOKEN_ADDRESS>`}
               </section>
 
               {/* PART 19: Module Summary */}
-              <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="border-b border-stone-200 pb-4">
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+              <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="border-b border-[#E5E5E5] pb-4">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                     Part 19 • Module Summary
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                     Key Concepts to Remember
                   </h2>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <strong className="text-stone-900 font-bold block mb-1">ERC-20 (Fungible)</strong>
-                    <p className="text-stone-600 leading-relaxed">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <strong className="text-[#111111] font-bold block mb-1">ERC-20 (Fungible)</strong>
+                    <p className="text-[#555555] leading-relaxed">
                       Uniform tokens where each unit is interchangeable. Uses balance and allowance mappings.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <strong className="text-stone-900 font-bold block mb-1">ERC-721 (Non-Fungible)</strong>
-                    <p className="text-stone-600 leading-relaxed">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <strong className="text-[#111111] font-bold block mb-1">ERC-721 (Non-Fungible)</strong>
+                    <p className="text-[#555555] leading-relaxed">
                       Unique digital assets identified by discrete uint256 tokenIds with metadata URIs.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <strong className="text-stone-900 font-bold block mb-1">ERC-1155 (Multi-Token)</strong>
-                    <p className="text-stone-600 leading-relaxed">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <strong className="text-[#111111] font-bold block mb-1">ERC-1155 (Multi-Token)</strong>
+                    <p className="text-[#555555] leading-relaxed">
                       Hybrid standard bundling fungible and non-fungible items into one contract with batching.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <strong className="text-stone-900 font-bold block mb-1">Minting &amp; Burning</strong>
-                    <p className="text-stone-600 leading-relaxed">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <strong className="text-[#111111] font-bold block mb-1">Minting &amp; Burning</strong>
+                    <p className="text-[#555555] leading-relaxed">
                       Supply expansion (from 0x0) and contraction (to 0x0) maintaining conservation laws.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <strong className="text-stone-900 font-bold block mb-1">Allowances &amp; Approvals</strong>
-                    <p className="text-stone-600 leading-relaxed">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <strong className="text-[#111111] font-bold block mb-1">Allowances &amp; Approvals</strong>
+                    <p className="text-[#555555] leading-relaxed">
                       Two-step authorization pattern enabling smart contracts to execute transfers on behalf of EOAs.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <strong className="text-stone-900 font-bold block mb-1">Token Vesting &amp; Governance</strong>
-                    <p className="text-stone-600 leading-relaxed">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <strong className="text-[#111111] font-bold block mb-1">Token Vesting &amp; Governance</strong>
+                    <p className="text-[#555555] leading-relaxed">
                       Cliff thresholds, linear unlock formulas, and checkpointed voting power defending against flash loans.
                     </p>
                   </div>
                 </div>
 
                 {/* Recommended Resources */}
-                <div className="pt-4 border-t border-stone-100">
-                  <h3 className="text-sm font-bold text-[#18181b] mb-3">
+                <div className="pt-4 border-t border-[#E5E5E5]">
+                  <h3 className="text-sm font-bold text-[#111111] mb-3">
                     Recommended Official Documentation &amp; Standards
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 text-xs">
@@ -2971,10 +2971,10 @@ npx hardhat verify --network sepolia <DEPLOYED_TOKEN_ADDRESS>`}
                         href={res.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="p-2.5 rounded-xl border border-stone-200 hover:border-orange-300 hover:bg-orange-50/30 transition flex items-center justify-between text-stone-700"
+                        className="p-2.5 rounded-xl border border-[#E5E5E5] hover:border-orange-300 hover:bg-orange-50/30 transition flex items-center justify-between text-[#555555]"
                       >
                         <span className="font-semibold truncate">{res.name}</span>
-                        <ExternalLink size={12} className="text-stone-400 shrink-0 ml-1.5" />
+                        <ExternalLink size={12} className="text-neutral-400 shrink-0 ml-1.5" />
                       </a>
                     ))}
                   </div>
@@ -2986,10 +2986,10 @@ npx hardhat verify --network sepolia <DEPLOYED_TOKEN_ADDRESS>`}
         </div>
 
         {/* Bottom Progression & Navigation Bar */}
-        <div className="mt-12 rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-12 rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/blockchain/wallets-keys")}
-            className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-stone-200 hover:border-stone-300 bg-stone-50 text-stone-700 text-xs font-bold transition cursor-pointer"
+            className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#E5E5E5] hover:border-[#D4D4D8] bg-[#FAFAFA] text-[#555555] text-xs font-bold transition cursor-pointer"
           >
             <ArrowLeft size={14} />
             <span>Previous: 11. Wallets, Keys &amp; Transaction Signing</span>
@@ -2997,7 +2997,7 @@ npx hardhat verify --network sepolia <DEPLOYED_TOKEN_ADDRESS>`}
 
           <button
             onClick={() => navigate("/learning/blockchain/web3-libraries")}
-            className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#f97316] text-white text-xs font-bold hover:bg-[#ea580c] transition cursor-pointer shadow-md"
+            className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#FF6B2C] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer shadow-md"
           >
             <span>Next: 13. Web3.js, Ethers.js &amp; Viem</span>
             <ArrowRight size={14} />

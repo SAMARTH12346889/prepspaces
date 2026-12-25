@@ -247,7 +247,7 @@ export default function CybersecurityOSINT() {
     return <ModuleErrorState track="cybersecurity" currentModuleId="osint" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] antialiased selection:bg-[#f97316] selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white">
       {/* Ambient background glows */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute top-12 left-1/4 w-[500px] h-[500px] bg-orange-500/[0.04] rounded-full blur-[140px]" />
@@ -259,16 +259,16 @@ return (
         <ModuleNav track="cybersecurity" currentModuleId="osint" />
 
         {/* HERO BANNER CARD */}
-        <header className="mb-8 rounded-3xl border border-[#e7e3da] bg-white/85 p-6 sm:p-8 backdrop-blur-xl shadow-xs">
+        <header className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/85 p-6 sm:p-8  shadow-xs">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#ea580c]">
-              <Shield size={12} className="text-[#f97316]" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#C2410C]">
+              <Shield size={12} className="text-[#FF6B2C]" />
               Prepspaces Cybersecurity Masterclass
             </span>
-            <span className="rounded-full bg-stone-100 border border-stone-200 px-3 py-1 text-[11px] font-mono font-medium text-stone-600">
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono font-medium text-[#555555]">
               Module 6 of 24
             </span>
-            <span className="rounded-full bg-stone-100 border border-stone-200 px-3 py-1 text-[11px] font-mono font-medium text-stone-600">
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono font-medium text-[#555555]">
               OWASP WSTG · MITRE ATT&CK TA0043 · NIST SP 800-115
             </span>
             <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-mono font-bold text-emerald-700">
@@ -276,35 +276,35 @@ return (
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#18181b]">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#111111]">
             Open-Source Intelligence (OSINT) and Passive Reconnaissance
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-stone-600 max-w-4xl leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-[#555555] max-w-4xl leading-relaxed">
             Professional Open-Source Intelligence (OSINT) is the disciplined process of collecting, corroborating, and interpreting publicly available information to understand an organization's external digital exposure—without sending direct probe packets against its systems. Master collection planning, DNS intelligence, Certificate Transparency, web archives, source corroboration, and confidence grading under strict ethical boundaries.
           </p>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-stone-200/80">
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Duration</span>
-              <span className="text-sm font-bold text-stone-900">14–18 Hours</span>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-[#E5E5E5]/80">
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Duration</span>
+              <span className="text-sm font-bold text-[#111111]">14–18 Hours</span>
             </div>
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Practical Labs</span>
-              <span className="text-sm font-bold text-stone-900">6 Guided Labs</span>
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Practical Labs</span>
+              <span className="text-sm font-bold text-[#111111]">6 Guided Labs</span>
             </div>
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Sources</span>
-              <span className="text-sm font-bold text-stone-900">DNS · CT · RDAP · Archives</span>
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Sources</span>
+              <span className="text-sm font-bold text-[#111111]">DNS · CT · RDAP · Archives</span>
             </div>
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Capstone</span>
-              <span className="text-sm font-bold text-stone-900">LearnSphere Assessment</span>
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Capstone</span>
+              <span className="text-sm font-bold text-[#111111]">LearnSphere Assessment</span>
             </div>
           </div>
         </header>
 
         {/* WORKSPACE NAVIGATION TABS */}
-        <div className="mb-8 flex flex-wrap items-center gap-2 border-b border-stone-200 pb-3">
+        <div className="mb-8 flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-3">
           {[
             { id: "theory", label: "Theory & Frameworks", icon: BookOpen },
             { id: "labs", label: "Interactive Labs (6)", icon: Terminal },
@@ -320,11 +320,11 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold transition shadow-xs cursor-pointer ${
                   isActive
-                    ? "bg-[#18181b] text-white shadow-stone-900/10"
-                    : "bg-white text-stone-700 hover:bg-stone-100/80 border border-stone-200/70"
+                    ? "bg-[#111111] text-white shadow-stone-900/10"
+                    : "bg-white text-[#555555] hover:bg-[#F4F4F5]/80 border border-[#E5E5E5]/70"
                 }`}
               >
-                <Icon size={16} className={isActive ? "text-[#f97316]" : "text-stone-400"} />
+                <Icon size={16} className={isActive ? "text-[#FF6B2C]" : "text-neutral-400"} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -337,7 +337,7 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-8">
             {/* Quick Pill Selector for Theory Sections */}
-            <div className="flex flex-wrap gap-2 p-3 bg-white rounded-2xl border border-stone-200">
+            <div className="flex flex-wrap gap-2 p-3 bg-white rounded-2xl border border-[#E5E5E5]">
               {[
                 { id: "part-a", label: "Part A: Foundations of OSINT" },
                 { id: "part-b", label: "Part B: Intelligence Lifecycle" },
@@ -353,8 +353,8 @@ return (
                   onClick={() => setActiveTheorySection(pill.id)}
                   className={`text-xs px-3 py-1.5 rounded-lg font-bold transition cursor-pointer ${
                     activeTheorySection === pill.id
-                      ? "bg-[#ea580c] text-white"
-                      : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                      ? "bg-[#C2410C] text-white"
+                      : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                   }`}
                 >
                   {pill.label}
@@ -364,17 +364,17 @@ return (
 
             {/* PART A: FOUNDATIONS OF OSINT */}
             {(activeTheorySection === "part-a" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#ea580c]">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part A</span>
                     <span>·</span>
                     <span>Foundations of OSINT</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     1. What is Open-Source Intelligence (OSINT)?
                   </h2>
-                  <p className="text-sm text-stone-600 mt-2 leading-relaxed">
+                  <p className="text-sm text-[#555555] mt-2 leading-relaxed">
                     Open-Source Intelligence (OSINT) is the disciplined process of collecting and analyzing information
                     from openly or legitimately accessible sources to answer a specific, decision-oriented question.
                     Here, &ldquo;open source&rdquo; refers to public accessibility, not software licensed under GPL or MIT.
@@ -382,11 +382,11 @@ return (
                 </div>
 
                 {/* Data vs Information vs Intelligence Table */}
-                <div className="rounded-2xl border border-stone-200 overflow-hidden">
-                  <div className="bg-stone-900 text-white p-3 font-bold text-xs uppercase font-mono">
+                <div className="rounded-2xl border border-[#E5E5E5] overflow-hidden">
+                  <div className="bg-[#111111] text-white p-3 font-bold text-xs uppercase font-mono">
                     Lesson 1.2: The Intelligence Hierarchy · Data vs. Information vs. Intelligence
                   </div>
-                  <div className="divide-y divide-stone-200 text-xs bg-white">
+                  <div className="divide-y divide-[#E5E5E5] text-xs bg-white">
                     {[
                       {
                         term: "Data",
@@ -415,10 +415,10 @@ return (
                         example: "Enforce automated metadata stripping in CI/CD pipeline prior to publishing public documents.",
                       },
                     ].map((row, idx) => (
-                      <div key={idx} className="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-stone-50">
-                        <div className="w-36 font-bold text-stone-900 font-mono text-xs text-[#ea580c]">{row.term}</div>
-                        <div className="flex-1 text-stone-700 text-xs">{row.meaning}</div>
-                        <div className="w-64 text-stone-500 font-mono text-[11px] bg-stone-50 p-2 rounded-lg border border-stone-200">
+                      <div key={idx} className="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-[#FAFAFA]">
+                        <div className="w-36 font-bold text-[#111111] font-mono text-xs text-[#C2410C]">{row.term}</div>
+                        <div className="flex-1 text-[#555555] text-xs">{row.meaning}</div>
+                        <div className="w-64 text-[#6B6B6B] font-mono text-[11px] bg-[#FAFAFA] p-2 rounded-lg border border-[#E5E5E5]">
                           {row.example}
                         </div>
                       </div>
@@ -428,7 +428,7 @@ return (
 
                 {/* Passive OSINT vs Active Reconnaissance Table */}
                 <div>
-                  <h3 className="text-sm font-extrabold text-stone-900 mb-2">
+                  <h3 className="text-sm font-extrabold text-[#111111] mb-2">
                     Lesson 1.4: OSINT vs. Passive Reconnaissance vs. Active Reconnaissance
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -437,11 +437,11 @@ return (
                         <CheckCircle2 size={15} />
                         <span>Passive Reconnaissance (Zero Direct Target Packets)</span>
                       </div>
-                      <p className="text-xs text-stone-600 mt-2 leading-relaxed">
+                      <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                         Consults third-party caches, public registries, and search indexing services. No direct network
                         packets are transmitted to the target&apos;s servers.
                       </p>
-                      <ul className="mt-3 space-y-1.5 text-[11px] text-stone-700 list-disc list-inside">
+                      <ul className="mt-3 space-y-1.5 text-[11px] text-[#555555] list-disc list-inside">
                         <li>Reading public documentation & corporate announcements</li>
                         <li>Querying public DNS resolvers & ICANN RDAP registries</li>
                         <li>Searching Certificate Transparency logs (crt.sh)</li>
@@ -454,11 +454,11 @@ return (
                         <AlertOctagon size={15} />
                         <span>Active Reconnaissance (Direct Interaction)</span>
                       </div>
-                      <p className="text-xs text-stone-600 mt-2 leading-relaxed">
+                      <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                         Directly transmits network packets, probes, or authentication requests to target infrastructure.
                         Generates server logs and requires strict Rules of Engagement (RoE).
                       </p>
-                      <ul className="mt-3 space-y-1.5 text-[11px] text-stone-700 list-disc list-inside">
+                      <ul className="mt-3 space-y-1.5 text-[11px] text-[#555555] list-disc list-inside">
                         <li>Port scanning target IP addresses (Nmap, Masscan)</li>
                         <li>Direct HTTP banner grabbing and web crawling</li>
                         <li>Active directory DNS zone transfers (AXFR requests)</li>
@@ -472,17 +472,17 @@ return (
 
             {/* PART B: THE OSINT INTELLIGENCE LIFECYCLE */}
             {(activeTheorySection === "part-b" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#ea580c]">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part B</span>
                     <span>·</span>
                     <span>Structured Intelligence Process</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     2. The 8-Step OSINT Intelligence Lifecycle
                   </h2>
-                  <p className="text-sm text-stone-600 mt-2 leading-relaxed">
+                  <p className="text-sm text-[#555555] mt-2 leading-relaxed">
                     Unstructured browsing leads to cognitive bias, missed dependencies, and analytical exhaustion.
                     Professional intelligence analysts adhere to a repeatable, auditable lifecycle.
                   </p>
@@ -499,20 +499,20 @@ return (
                     { step: "07", title: "Report Findings", desc: "Deliver actionable intelligence with explicit confidence ratings." },
                     { step: "08", title: "Review & Sanitization", desc: "Audit limitations, archive evidence, and securely purge temporary data." },
                   ].map((cycle, idx) => (
-                    <div key={idx} className="p-4 rounded-2xl border border-stone-200 bg-stone-50/50 flex flex-col justify-between">
-                      <span className="text-xs font-mono font-bold text-[#ea580c]">Step {cycle.step}</span>
-                      <h4 className="text-xs font-extrabold text-stone-900 mt-1">{cycle.title}</h4>
-                      <p className="text-[11px] text-stone-600 mt-1.5 leading-relaxed">{cycle.desc}</p>
+                    <div key={idx} className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 flex flex-col justify-between">
+                      <span className="text-xs font-mono font-bold text-[#C2410C]">Step {cycle.step}</span>
+                      <h4 className="text-xs font-extrabold text-[#111111] mt-1">{cycle.title}</h4>
+                      <p className="text-[11px] text-[#555555] mt-1.5 leading-relaxed">{cycle.desc}</p>
                     </div>
                   ))}
                 </div>
 
                 {/* Prepspaces Confidence Vocabulary Table */}
-                <div className="rounded-2xl border border-stone-200 overflow-hidden">
-                  <div className="bg-stone-900 text-white p-3 font-bold text-xs uppercase font-mono">
+                <div className="rounded-2xl border border-[#E5E5E5] overflow-hidden">
+                  <div className="bg-[#111111] text-white p-3 font-bold text-xs uppercase font-mono">
                     Lesson 2.5: Prepspaces Intelligence Confidence Vocabulary
                   </div>
-                  <div className="divide-y divide-stone-200 text-xs bg-white">
+                  <div className="divide-y divide-[#E5E5E5] text-xs bg-white">
                     {[
                       {
                         level: "High Confidence",
@@ -524,7 +524,7 @@ return (
                         level: "Moderate Confidence",
                         pattern: "Supported by credible evidence, but with minor unresolved limitations or single-source dependency.",
                         wording: "“The available evidence indicates…”",
-                        badge: "bg-blue-100 text-blue-800",
+                        badge: "bg-[#F4F4F5] text-[#111111]",
                       },
                       {
                         level: "Low Confidence",
@@ -536,15 +536,15 @@ return (
                         level: "Unassessed / Open",
                         pattern: "The evidence has not been evaluated sufficiently or data is completely missing.",
                         wording: "“Further authorized verification is required.”",
-                        badge: "bg-stone-200 text-stone-800",
+                        badge: "bg-[#E5E5E5] text-[#111111]",
                       },
                     ].map((conf, idx) => (
-                      <div key={idx} className="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-stone-50">
+                      <div key={idx} className="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-[#FAFAFA]">
                         <span className={`w-36 text-xs font-bold font-mono px-2.5 py-1 rounded-md text-center ${conf.badge}`}>
                           {conf.level}
                         </span>
-                        <div className="flex-1 text-stone-700 text-xs">{conf.pattern}</div>
-                        <div className="w-56 font-bold text-stone-900 font-mono text-[11px]">{conf.wording}</div>
+                        <div className="flex-1 text-[#555555] text-xs">{conf.pattern}</div>
+                        <div className="w-56 font-bold text-[#111111] font-mono text-[11px]">{conf.wording}</div>
                       </div>
                     ))}
                   </div>
@@ -554,17 +554,17 @@ return (
 
             {/* PART C: PUBLIC RESEARCH SOURCES */}
             {(activeTheorySection === "part-c" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#ea580c]">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part C</span>
                     <span>·</span>
                     <span>Public-Source Research Methods</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     3. Deep Dive into Public Research Sources
                   </h2>
-                  <p className="text-sm text-stone-600 mt-2 leading-relaxed">
+                  <p className="text-sm text-[#555555] mt-2 leading-relaxed">
                     A security researcher must know what each public data source can establish—and more importantly,
                     what it CANNOT prove on its own.
                   </p>
@@ -603,12 +603,12 @@ return (
                       limitation: "Describes aspirational hiring requirements, not guaranteed production configurations.",
                     },
                   ].map((item, idx) => (
-                    <div key={idx} className="p-4 rounded-2xl border border-stone-200 bg-stone-50/50 space-y-1.5">
-                      <h4 className="text-xs font-extrabold text-stone-900">{item.source}</h4>
-                      <p className="text-[11px] text-stone-700 leading-relaxed">
-                        <strong className="text-stone-900">Establishes:</strong> {item.whatItShows}
+                    <div key={idx} className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-1.5">
+                      <h4 className="text-xs font-extrabold text-[#111111]">{item.source}</h4>
+                      <p className="text-[11px] text-[#555555] leading-relaxed">
+                        <strong className="text-[#111111]">Establishes:</strong> {item.whatItShows}
                       </p>
-                      <p className="text-[11px] text-rose-700 leading-relaxed border-t border-stone-200 pt-1.5">
+                      <p className="text-[11px] text-rose-700 leading-relaxed border-t border-[#E5E5E5] pt-1.5">
                         <strong className="text-rose-900">Limitation:</strong> {item.limitation}
                       </p>
                     </div>
@@ -619,63 +619,63 @@ return (
 
             {/* PART D: CORRELATION & REASONING */}
             {(activeTheorySection === "part-d" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#ea580c]">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part D</span>
                     <span>·</span>
                     <span>Analytical Rigor</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     4. Correlation, Verification & Analytical Reasoning
                   </h2>
-                  <p className="text-sm text-stone-600 mt-2 leading-relaxed">
+                  <p className="text-sm text-[#555555] mt-2 leading-relaxed">
                     The hallmark of an expert analyst is distinguishing between directly observed facts, reasonable
                     inferences, and open hypotheses.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50">
-                    <span className="text-[11px] font-mono font-bold text-stone-500 uppercase">Category 1</span>
-                    <h3 className="text-xs font-extrabold text-stone-900 mt-1">Direct Observation</h3>
-                    <p className="text-xs text-stone-600 mt-1.5 leading-relaxed">
+                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                    <span className="text-[11px] font-mono font-bold text-[#6B6B6B] uppercase">Category 1</span>
+                    <h3 className="text-xs font-extrabold text-[#111111] mt-1">Direct Observation</h3>
+                    <p className="text-xs text-[#555555] mt-1.5 leading-relaxed">
                       What the source directly displays without interpretation.
                     </p>
-                    <div className="mt-3 p-2.5 bg-white rounded-xl border border-stone-200 text-[11px] font-mono text-stone-700">
+                    <div className="mt-3 p-2.5 bg-white rounded-xl border border-[#E5E5E5] text-[11px] font-mono text-[#555555]">
                       &ldquo;A public DNS query returned a CNAME pointing to an AWS ELB on 2026-10-15.&rdquo;
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50">
-                    <span className="text-[11px] font-mono font-bold text-[#ea580c] uppercase">Category 2</span>
-                    <h3 className="text-xs font-extrabold text-stone-900 mt-1">Reasonable Inference</h3>
-                    <p className="text-xs text-stone-600 mt-1.5 leading-relaxed">
+                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                    <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Category 2</span>
+                    <h3 className="text-xs font-extrabold text-[#111111] mt-1">Reasonable Inference</h3>
+                    <p className="text-xs text-[#555555] mt-1.5 leading-relaxed">
                       A conclusion reasonably supported by one or more observations.
                     </p>
-                    <div className="mt-3 p-2.5 bg-white rounded-xl border border-stone-200 text-[11px] font-mono text-stone-700">
+                    <div className="mt-3 p-2.5 bg-white rounded-xl border border-[#E5E5E5] text-[11px] font-mono text-[#555555]">
                       &ldquo;The hostname appears to route traffic through an Amazon Web Services load balancer.&rdquo;
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50">
-                    <span className="text-[11px] font-mono font-bold text-stone-500 uppercase">Category 3</span>
-                    <h3 className="text-xs font-extrabold text-stone-900 mt-1">Open Hypothesis</h3>
-                    <p className="text-xs text-stone-600 mt-1.5 leading-relaxed">
+                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                    <span className="text-[11px] font-mono font-bold text-[#6B6B6B] uppercase">Category 3</span>
+                    <h3 className="text-xs font-extrabold text-[#111111] mt-1">Open Hypothesis</h3>
+                    <p className="text-xs text-[#555555] mt-1.5 leading-relaxed">
                       A possible explanation that has not yet been verified by evidence.
                     </p>
-                    <div className="mt-3 p-2.5 bg-white rounded-xl border border-stone-200 text-[11px] font-mono text-stone-700">
+                    <div className="mt-3 p-2.5 bg-white rounded-xl border border-[#E5E5E5] text-[11px] font-mono text-[#555555]">
                       &ldquo;The service might be an unmaintained staging server with default credentials.&rdquo;
                     </div>
                   </div>
                 </div>
 
                 {/* Common OSINT Errors Table */}
-                <div className="rounded-2xl border border-stone-200 overflow-hidden">
-                  <div className="bg-stone-900 text-white p-3 font-bold text-xs uppercase font-mono">
+                <div className="rounded-2xl border border-[#E5E5E5] overflow-hidden">
+                  <div className="bg-[#111111] text-white p-3 font-bold text-xs uppercase font-mono">
                     Lesson 4.4: 8 Common OSINT Pitfalls & Defensive Corrections
                   </div>
-                  <div className="divide-y divide-stone-200 text-xs bg-white">
+                  <div className="divide-y divide-[#E5E5E5] text-xs bg-white">
                     {[
                       {
                         error: "Treating historical records as current",
@@ -698,9 +698,9 @@ return (
                         correction: "Trace source provenance back to the original root publication.",
                       },
                     ].map((pitfall, idx) => (
-                      <div key={idx} className="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-stone-50">
+                      <div key={idx} className="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-[#FAFAFA]">
                         <div className="w-56 font-bold text-rose-900 text-xs">{pitfall.error}</div>
-                        <div className="flex-1 text-stone-600 text-xs">{pitfall.why}</div>
+                        <div className="flex-1 text-[#555555] text-xs">{pitfall.why}</div>
                         <div className="w-72 font-semibold text-emerald-900 text-xs bg-emerald-50 p-2 rounded-lg border border-emerald-200">
                           {pitfall.correction}
                         </div>
@@ -713,42 +713,42 @@ return (
 
             {/* PART E: ETHICAL SECURITY WORKFLOW */}
             {(activeTheorySection === "part-e" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#ea580c]">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part E</span>
                     <span>·</span>
                     <span>Ethical Security Workflow</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     5. From OSINT Observation to Defensive Security Action
                   </h2>
-                  <p className="text-sm text-stone-600 mt-2 leading-relaxed">
+                  <p className="text-sm text-[#555555] mt-2 leading-relaxed">
                     OSINT in a cybersecurity program is not an academic curiosity; it directly feeds External Attack Surface
                     Management (EASM), Threat Intelligence, and vulnerability reduction.
                   </p>
                 </div>
 
-                <div className="p-5 rounded-2xl border border-stone-200 bg-stone-50/60">
-                  <h3 className="text-xs font-extrabold text-stone-900 uppercase">
+                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
+                  <h3 className="text-xs font-extrabold text-[#111111] uppercase">
                     MITRE ATT&CK® Reconnaissance Tactic (TA0043) Mapping
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3 text-xs">
-                    <div className="p-3 bg-white rounded-xl border border-stone-200">
-                      <strong className="text-stone-900 block font-bold">T1593: Search Open Websites</strong>
-                      <span className="text-[11px] text-stone-600 mt-1 block">
+                    <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
+                      <strong className="text-[#111111] block font-bold">T1593: Search Open Websites</strong>
+                      <span className="text-[11px] text-[#555555] mt-1 block">
                         Adversaries search public news, company portals, and code repositories to uncover technical stack details.
                       </span>
                     </div>
-                    <div className="p-3 bg-white rounded-xl border border-stone-200">
-                      <strong className="text-stone-900 block font-bold">T1590: Gather Domain Properties</strong>
-                      <span className="text-[11px] text-stone-600 mt-1 block">
+                    <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
+                      <strong className="text-[#111111] block font-bold">T1590: Gather Domain Properties</strong>
+                      <span className="text-[11px] text-[#555555] mt-1 block">
                         Adversaries enumerate DNS records (A/MX/TXT) and RDAP registrations to map external attack surface.
                       </span>
                     </div>
-                    <div className="p-3 bg-white rounded-xl border border-stone-200">
-                      <strong className="text-stone-900 block font-bold">T1589: Gather Victim Identity Info</strong>
-                      <span className="text-[11px] text-stone-600 mt-1 block">
+                    <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
+                      <strong className="text-[#111111] block font-bold">T1589: Gather Victim Identity Info</strong>
+                      <span className="text-[11px] text-[#555555] mt-1 block">
                         Adversaries harvest employee names, email formats, and organizational roles from public social directories.
                       </span>
                     </div>
@@ -759,26 +759,26 @@ return (
 
             {/* PART F: PASSIVE TOOLS & HYGIENE */}
             {(activeTheorySection === "part-f" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#ea580c]">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part F</span>
                     <span>·</span>
                     <span>Passive Tools & Data Minimization</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     6. Passive OSINT Tool Selection & Analytical Hygiene
                   </h2>
-                  <p className="text-sm text-stone-600 mt-2 leading-relaxed">
+                  <p className="text-sm text-[#555555] mt-2 leading-relaxed">
                     Automated tools are aids, not substitutes for critical thinking. An analyst must understand what automated
                     utilities query and how to sanitize research data.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50/50">
-                    <h3 className="text-xs font-extrabold text-stone-900 uppercase">Core Passive Resources</h3>
-                    <ul className="mt-2 space-y-2 text-xs text-stone-600">
+                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
+                    <h3 className="text-xs font-extrabold text-[#111111] uppercase">Core Passive Resources</h3>
+                    <ul className="mt-2 space-y-2 text-xs text-[#555555]">
                       <li><strong>ICANN Lookup / RDAP:</strong> Query official registration records without contacting the target.</li>
                       <li><strong>crt.sh / Censys:</strong> Inspect public Certificate Transparency logs for historical subdomains.</li>
                       <li><strong>Wayback Machine:</strong> Compare historical snapshots of official documentation.</li>
@@ -786,9 +786,9 @@ return (
                     </ul>
                   </div>
 
-                  <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50/50">
-                    <h3 className="text-xs font-extrabold text-stone-900 uppercase">Tool Hygiene & Data Minimization</h3>
-                    <ul className="mt-2 space-y-2 text-xs text-stone-600">
+                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
+                    <h3 className="text-xs font-extrabold text-[#111111] uppercase">Tool Hygiene & Data Minimization</h3>
+                    <ul className="mt-2 space-y-2 text-xs text-[#555555]">
                       <li>Collect only what is necessary to answer the explicit intelligence question.</li>
                       <li>Never upload confidential client documents to unvetted third-party cloud services.</li>
                       <li>Preserve SHA-256 hashes of collected files to demonstrate chain of custody and data integrity.</li>
@@ -801,42 +801,42 @@ return (
 
             {/* PART G: PRIVACY & INDIAN CYBER LAW */}
             {(activeTheorySection === "part-g" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#ea580c]">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part G</span>
                     <span>·</span>
                     <span>Ethics, Privacy & Legal Boundaries</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     7. Public Availability $\neq$ Unrestricted Use: Privacy & Legal Boundaries
                   </h2>
-                  <p className="text-sm text-stone-600 mt-2 leading-relaxed">
+                  <p className="text-sm text-[#555555] mt-2 leading-relaxed">
                     Just because information is publicly indexed does not grant legal or ethical permission to aggregate,
                     weaponize, or redistribute it.
                   </p>
                 </div>
 
-                <div className="p-5 rounded-2xl border border-stone-200 bg-stone-50/60 space-y-3">
-                  <h3 className="text-xs font-extrabold text-stone-900 uppercase">
+                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60 space-y-3">
+                  <h3 className="text-xs font-extrabold text-[#111111] uppercase">
                     India-Specific Cyber Law Context
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                    <div className="p-3 bg-white rounded-xl border border-stone-200">
-                      <strong className="text-stone-900 block font-bold">Information Technology Act, 2000</strong>
-                      <span className="text-[11px] text-stone-600 mt-1 block">
+                    <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
+                      <strong className="text-[#111111] block font-bold">Information Technology Act, 2000</strong>
+                      <span className="text-[11px] text-[#555555] mt-1 block">
                         Section 43 & Section 66 criminalize unauthorized access, hacking, and extracting data from protected systems.
                       </span>
                     </div>
-                    <div className="p-3 bg-white rounded-xl border border-stone-200">
-                      <strong className="text-stone-900 block font-bold">Digital Personal Data Protection Act, 2023</strong>
-                      <span className="text-[11px] text-stone-600 mt-1 block">
+                    <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
+                      <strong className="text-[#111111] block font-bold">Digital Personal Data Protection Act, 2023</strong>
+                      <span className="text-[11px] text-[#555555] mt-1 block">
                         Mandates strict purpose limitation, consent, and processing standards for personal data of Indian citizens.
                       </span>
                     </div>
-                    <div className="p-3 bg-white rounded-xl border border-stone-200">
-                      <strong className="text-stone-900 block font-bold">CERT-In Vulnerability Disclosure Policy</strong>
-                      <span className="text-[11px] text-stone-600 mt-1 block">
+                    <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
+                      <strong className="text-[#111111] block font-bold">CERT-In Vulnerability Disclosure Policy</strong>
+                      <span className="text-[11px] text-[#555555] mt-1 block">
                         Establishes coordinated reporting guidelines for discovered security flaws to the Indian Computer Emergency Response Team.
                       </span>
                     </div>
@@ -849,7 +849,7 @@ return (
                     <AlertOctagon size={16} />
                     <span>8 Strict Ethical Red Lines for Prepspaces OSINT Students</span>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3 text-xs text-stone-700">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3 text-xs text-[#555555]">
                     <div>1. Do NOT build dossiers on unrelated private individuals.</div>
                     <div>2. Do NOT collect personal data beyond defined research scope.</div>
                     <div>3. Do NOT attempt logins using discovered credentials.</div>
@@ -865,17 +865,17 @@ return (
 
             {/* PART K: UNIVERSITY REFERENCES */}
             {(activeTheorySection === "part-k" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#ea580c]">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part K</span>
                     <span>·</span>
                     <span>Authoritative References</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     8. Academic Curricula & Authoritative Standards
                   </h2>
-                  <p className="text-sm text-stone-600 mt-2 leading-relaxed">
+                  <p className="text-sm text-[#555555] mt-2 leading-relaxed">
                     This module references foundational public guidance from international standards organizations:
                   </p>
                 </div>
@@ -919,18 +919,18 @@ return (
                       url: "https://www.cert-in.org.in/RVDCP.jsp",
                     },
                   ].map((res, idx) => (
-                    <div key={idx} className="p-4 rounded-2xl border border-stone-200 bg-stone-50/70 flex flex-col justify-between">
+                    <div key={idx} className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 flex flex-col justify-between">
                       <div>
-                        <span className="text-[11px] font-mono font-bold text-[#ea580c] uppercase">{res.inst}</span>
-                        <h3 className="text-xs font-extrabold text-[#18181b] mt-1">{res.course}</h3>
-                        <p className="text-[11px] text-stone-600 mt-2 leading-relaxed">{res.focus}</p>
+                        <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">{res.inst}</span>
+                        <h3 className="text-xs font-extrabold text-[#111111] mt-1">{res.course}</h3>
+                        <p className="text-[11px] text-[#555555] mt-2 leading-relaxed">{res.focus}</p>
                       </div>
-                      <div className="mt-4 pt-3 border-t border-stone-200">
+                      <div className="mt-4 pt-3 border-t border-[#E5E5E5]">
                         <a
                           href={res.url}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-[11px] font-bold text-stone-800 hover:text-[#ea580c] transition"
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#111111] hover:text-[#C2410C] transition"
                         >
                           <span>Explore Resource</span>
                           <ExternalLink size={12} />
@@ -950,7 +950,7 @@ return (
         {activeTab === "labs" && (
           <div className="space-y-6">
             {/* Lab Switcher Bar */}
-            <div className="flex flex-wrap gap-2 p-3 bg-white rounded-2xl border border-stone-200">
+            <div className="flex flex-wrap gap-2 p-3 bg-white rounded-2xl border border-[#E5E5E5]">
               {[
                 { id: 1, name: "Lab 1: Collection Plan" },
                 { id: 2, name: "Lab 2: DNS Intelligence" },
@@ -964,8 +964,8 @@ return (
                   onClick={() => setActiveLab(lab.id)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                     activeLab === lab.id
-                      ? "bg-[#18181b] text-white shadow-xs"
-                      : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                      ? "bg-[#111111] text-white shadow-xs"
+                      : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                   }`}
                 >
                   {lab.name}
@@ -975,13 +975,13 @@ return (
 
             {/* LAB 1: COLLECTION PLAN */}
             {activeLab === 1 && (
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
                 <div>
-                  <span className="text-[11px] font-mono font-bold text-[#ea580c] uppercase">Practical Exercise 1</span>
-                  <h3 className="text-xl font-extrabold text-[#18181b] mt-0.5">
+                  <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Practical Exercise 1</span>
+                  <h3 className="text-xl font-extrabold text-[#111111] mt-0.5">
                     Build an OSINT Collection Plan for LearnSphere
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Turn a vague request into a controlled, defensible collection plan. Select valid passive sources and reject
                     prohibited or invasive methods.
                   </p>
@@ -989,7 +989,7 @@ return (
 
                 <div className="space-y-4">
                   <div>
-                    <label className="text-xs font-bold text-stone-900 block mb-1">
+                    <label className="text-xs font-bold text-[#111111] block mb-1">
                       1. Define Specific Intelligence Requirement (Research Question)
                     </label>
                     <input
@@ -997,12 +997,12 @@ return (
                       value={planState.requirement}
                       onChange={(e) => setPlanState({ ...planState, requirement: e.target.value })}
                       placeholder="e.g., Identify public DNS and cloud dependencies of learnsphere.org to support an external attack-surface review."
-                      className="w-full text-xs font-mono p-2.5 rounded-xl border border-stone-300 bg-white"
+                      className="w-full text-xs font-mono p-2.5 rounded-xl border border-[#D4D4D8] bg-white"
                     />
                   </div>
 
                   <div>
-                    <label className="text-xs font-bold text-stone-900 block mb-2">
+                    <label className="text-xs font-bold text-[#111111] block mb-2">
                       2. Select Approved Public Data Sources
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1017,12 +1017,12 @@ return (
                                 ? source.valid
                                   ? "border-emerald-500 bg-emerald-50/40 text-emerald-950"
                                   : "border-rose-500 bg-rose-50/40 text-rose-950"
-                                : "border-stone-200 bg-stone-50/60 hover:bg-stone-100"
+                                : "border-[#E5E5E5] bg-[#FAFAFA]/60 hover:bg-[#F4F4F5]"
                             }`}
                           >
                             <div className="flex items-center justify-between">
                               <span className="text-xs font-bold">{source.name}</span>
-                              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white border border-stone-200">
+                              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white border border-[#E5E5E5]">
                                 {source.type}
                               </span>
                             </div>
@@ -1042,39 +1042,39 @@ return (
 
             {/* LAB 2: DNS INTELLIGENCE */}
             {activeLab === 2 && (
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
                 <div>
-                  <span className="text-[11px] font-mono font-bold text-[#ea580c] uppercase">Practical Exercise 2</span>
-                  <h3 className="text-xl font-extrabold text-[#18181b] mt-0.5">
+                  <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Practical Exercise 2</span>
+                  <h3 className="text-xl font-extrabold text-[#111111] mt-0.5">
                     Domain & DNS Intelligence Table (learnsphere.org)
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Analyze public DNS records to understand infrastructure delegation. Click each record to inspect security implications.
                   </p>
                 </div>
 
-                <div className="divide-y divide-stone-200 rounded-2xl border border-stone-200 overflow-hidden bg-white">
+                <div className="divide-y divide-[#E5E5E5] rounded-2xl border border-[#E5E5E5] overflow-hidden bg-white">
                   {dnsRecords.map((rec) => (
                     <div
                       key={rec.id}
                       onClick={() => setInspectedDns(rec)}
                       className={`p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 cursor-pointer transition ${
-                        inspectedDns?.id === rec.id ? "bg-orange-50/60" : "hover:bg-stone-50"
+                        inspectedDns?.id === rec.id ? "bg-orange-50/60" : "hover:bg-[#FAFAFA]"
                       }`}
                     >
                       <div className="flex items-center gap-3">
-                        <span className="w-12 text-center text-xs font-mono font-extrabold bg-stone-900 text-white py-1 rounded">
+                        <span className="w-12 text-center text-xs font-mono font-extrabold bg-[#111111] text-white py-1 rounded">
                           {rec.type}
                         </span>
                         <div>
-                          <div className="text-xs font-extrabold text-stone-900 font-mono">{rec.hostname}</div>
-                          <div className="text-[11px] text-stone-500 font-mono">{rec.value}</div>
+                          <div className="text-xs font-extrabold text-[#111111] font-mono">{rec.hostname}</div>
+                          <div className="text-[11px] text-[#6B6B6B] font-mono">{rec.value}</div>
                         </div>
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <span className="text-[11px] font-mono text-stone-600">{rec.provider}</span>
-                        <ChevronRight size={14} className="text-stone-400" />
+                        <span className="text-[11px] font-mono text-[#555555]">{rec.provider}</span>
+                        <ChevronRight size={14} className="text-neutral-400" />
                       </div>
                     </div>
                   ))}
@@ -1082,11 +1082,11 @@ return (
 
                 {inspectedDns && (
                   <div className="p-4 rounded-2xl border border-orange-200 bg-orange-50/40 space-y-1">
-                    <span className="text-[10px] font-mono text-[#ea580c] font-bold uppercase">
+                    <span className="text-[10px] font-mono text-[#C2410C] font-bold uppercase">
                       Security Analysis for {inspectedDns.type} Record
                     </span>
-                    <h4 className="text-xs font-bold text-stone-900">{inspectedDns.hostname}</h4>
-                    <p className="text-xs text-stone-700 leading-relaxed mt-1">{inspectedDns.implication}</p>
+                    <h4 className="text-xs font-bold text-[#111111]">{inspectedDns.hostname}</h4>
+                    <p className="text-xs text-[#555555] leading-relaxed mt-1">{inspectedDns.implication}</p>
                   </div>
                 )}
               </div>
@@ -1094,13 +1094,13 @@ return (
 
             {/* LAB 3: CERTIFICATE TRANSPARENCY */}
             {activeLab === 3 && (
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
                 <div>
-                  <span className="text-[11px] font-mono font-bold text-[#ea580c] uppercase">Practical Exercise 3</span>
-                  <h3 className="text-xl font-extrabold text-[#18181b] mt-0.5">
+                  <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Practical Exercise 3</span>
+                  <h3 className="text-xl font-extrabold text-[#111111] mt-0.5">
                     Certificate Transparency Log Explorer (crt.sh Simulator)
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Examine cryptographic certificate logs to discover candidate subdomains. Distinguish current active assets
                     from historical, decommissioned records.
                   </p>
@@ -1115,27 +1115,27 @@ return (
                         className={`p-3.5 rounded-xl border text-left cursor-pointer transition ${
                           selectedCt.id === log.id
                             ? "border-orange-500 bg-orange-50/40 shadow-xs"
-                            : "border-stone-200 bg-stone-50/60 hover:bg-stone-100"
+                            : "border-[#E5E5E5] bg-[#FAFAFA]/60 hover:bg-[#F4F4F5]"
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold font-mono text-stone-900">{log.domain}</span>
-                          <span className="text-[10px] font-mono text-stone-500">{log.loggedDate}</span>
+                          <span className="text-xs font-bold font-mono text-[#111111]">{log.domain}</span>
+                          <span className="text-[10px] font-mono text-[#6B6B6B]">{log.loggedDate}</span>
                         </div>
-                        <span className="text-[11px] font-mono text-[#ea580c] block mt-1">{log.status}</span>
+                        <span className="text-[11px] font-mono text-[#C2410C] block mt-1">{log.status}</span>
                       </div>
                     ))}
                   </div>
 
-                  <div className="p-5 rounded-2xl border border-stone-200 bg-stone-50/70 space-y-3">
-                    <span className="text-[11px] font-mono text-[#ea580c] font-bold uppercase">Certificate Log Inspection</span>
-                    <h4 className="text-sm font-extrabold text-stone-900 font-mono">{selectedCt.domain}</h4>
-                    <div className="text-xs text-stone-700 space-y-1">
+                  <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 space-y-3">
+                    <span className="text-[11px] font-mono text-[#C2410C] font-bold uppercase">Certificate Log Inspection</span>
+                    <h4 className="text-sm font-extrabold text-[#111111] font-mono">{selectedCt.domain}</h4>
+                    <div className="text-xs text-[#555555] space-y-1">
                       <div><strong>Subject Alternative Names (SANs):</strong> {selectedCt.san.join(", ")}</div>
                       <div><strong>Certificate Authority:</strong> {selectedCt.issuer}</div>
                       <div><strong>Logged Date:</strong> {selectedCt.loggedDate}</div>
                     </div>
-                    <div className="p-3 bg-white rounded-xl border border-stone-200 text-xs text-stone-700 leading-relaxed">
+                    <div className="p-3 bg-white rounded-xl border border-[#E5E5E5] text-xs text-[#555555] leading-relaxed">
                       <strong>Security Assessment:</strong> {selectedCt.notes}
                     </div>
                   </div>
@@ -1145,13 +1145,13 @@ return (
 
             {/* LAB 4: HISTORICAL COMPARISON */}
             {activeLab === 4 && (
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
                 <div>
-                  <span className="text-[11px] font-mono font-bold text-[#ea580c] uppercase">Practical Exercise 4</span>
-                  <h3 className="text-xl font-extrabold text-[#18181b] mt-0.5">
+                  <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Practical Exercise 4</span>
+                  <h3 className="text-xl font-extrabold text-[#111111] mt-0.5">
                     Wayback Machine Historical Comparison Simulator
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Compare documentation snapshots between 2022 and 2026 to detect deprecated technical dependencies.
                   </p>
                 </div>
@@ -1163,8 +1163,8 @@ return (
                       onClick={() => setWaybackYear(yr)}
                       className={`px-4 py-1.5 rounded-xl text-xs font-bold font-mono transition cursor-pointer ${
                         waybackYear === yr
-                          ? "bg-stone-900 text-white"
-                          : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                          ? "bg-[#111111] text-white"
+                          : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
                       Snapshot: {yr}
@@ -1172,8 +1172,8 @@ return (
                   ))}
                 </div>
 
-                <div className="p-5 rounded-2xl border border-stone-200 bg-stone-900 text-stone-200 font-mono text-xs leading-relaxed">
-                  <div className="text-[10px] text-stone-500 uppercase mb-2">
+                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#111111] text-neutral-200 font-mono text-xs leading-relaxed">
+                  <div className="text-[10px] text-[#6B6B6B] uppercase mb-2">
                     Source: web.archive.org/web/{waybackYear}0101/https://learnsphere.org/docs/architecture
                   </div>
                   {waybackYear === "2022" ? (
@@ -1193,7 +1193,7 @@ return (
                   )}
                 </div>
 
-                <div className="p-4 rounded-2xl border border-amber-200 bg-amber-50/40 text-xs text-stone-700">
+                <div className="p-4 rounded-2xl border border-amber-200 bg-amber-50/40 text-xs text-[#555555]">
                   <strong>Analytical Lesson:</strong> The 2022 snapshot revealed <code>s3://learnsphere-legacy-backups</code>.
                   An ethical analyst documents this as a candidate asset to check with the client whether the bucket was
                   decommissioned or left publicly accessible—without downloading files.
@@ -1203,31 +1203,31 @@ return (
 
             {/* LAB 5: SOURCE RELIABILITY */}
             {activeLab === 5 && (
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
                 <div>
-                  <span className="text-[11px] font-mono font-bold text-[#ea580c] uppercase">Practical Exercise 5</span>
-                  <h3 className="text-xl font-extrabold text-[#18181b] mt-0.5">
+                  <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Practical Exercise 5</span>
+                  <h3 className="text-xl font-extrabold text-[#111111] mt-0.5">
                     Source Reliability & Corroboration Matrix
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Evaluate public claims to detect circular reporting and assign defensible confidence ratings.
                   </p>
                 </div>
 
                 <div className="space-y-4">
                   {sourceEvidence.map((ev) => (
-                    <div key={ev.id} className="p-4 rounded-2xl border border-stone-200 bg-stone-50/50 space-y-2">
+                    <div key={ev.id} className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-2">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <h4 className="text-xs font-bold text-stone-900">{ev.claim}</h4>
-                        <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded bg-white border border-stone-200 text-[#ea580c]">
+                        <h4 className="text-xs font-bold text-[#111111]">{ev.claim}</h4>
+                        <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded bg-white border border-[#E5E5E5] text-[#C2410C]">
                           Confidence: {ev.confidence}
                         </span>
                       </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-stone-600 pt-1">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-[#555555] pt-1">
                         <div><strong>Source A:</strong> {ev.sourceA}</div>
                         <div><strong>Source B:</strong> {ev.sourceB}</div>
                       </div>
-                      <p className="text-[11px] text-stone-700 border-t border-stone-200 pt-2 leading-relaxed">
+                      <p className="text-[11px] text-[#555555] border-t border-[#E5E5E5] pt-2 leading-relaxed">
                         <strong>Corroboration Analysis:</strong> {ev.verdict}
                       </p>
                     </div>
@@ -1238,19 +1238,19 @@ return (
 
             {/* LAB 6: OSINT REPORT BUILDER */}
             {activeLab === 6 && (
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
                 <div>
-                  <span className="text-[11px] font-mono font-bold text-[#ea580c] uppercase">Practical Exercise 6</span>
-                  <h3 className="text-xl font-extrabold text-[#18181b] mt-0.5">
+                  <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Practical Exercise 6</span>
+                  <h3 className="text-xl font-extrabold text-[#111111] mt-0.5">
                     Professional OSINT Assessment Report Generator
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Review the consolidated intelligence product ready for executive debriefing.
                   </p>
                 </div>
 
-                <div className="p-5 rounded-2xl border border-stone-200 bg-stone-900 text-stone-200 font-mono text-xs leading-relaxed space-y-4">
-                  <div className="text-orange-400 font-bold uppercase text-[11px] border-b border-stone-800 pb-2">
+                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#111111] text-neutral-200 font-mono text-xs leading-relaxed space-y-4">
+                  <div className="text-orange-400 font-bold uppercase text-[11px] border-b border-[#111111] pb-2">
                     Executive Deliverable · External OSINT Exposure Assessment: LearnSphere
                   </div>
                   <div>
@@ -1265,7 +1265,7 @@ return (
                     <strong className="text-white">3. Recommended Action:</strong><br />
                     Remove the dangling CNAME record from authoritative DNS zone or re-claim Azure app name.
                   </div>
-                  <div className="text-stone-500 text-[10px] border-t border-stone-800 pt-2">
+                  <div className="text-[#6B6B6B] text-[10px] border-t border-[#111111] pt-2">
                     Confidence: High · Method: Non-intrusive Passive Reconnaissance · Prepared by Prepspaces OSINT Analyst
                   </div>
                 </div>
@@ -1278,33 +1278,33 @@ return (
         {/* TAB 3: APPLIED CASE STUDY */}
         {/* ========================================================= */}
         {activeTab === "casestudy" && (
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
-            <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#ea580c]">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+            <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
               <span>Applied Case Study</span>
               <span>·</span>
               <span>LearnSphere Platform Footprint</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-1">
+            <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
               Case Study: Mapping LearnSphere&apos;s Public Digital Footprint
             </h2>
-            <p className="text-sm text-stone-600 leading-relaxed">
+            <p className="text-sm text-[#555555] leading-relaxed">
               Examine how a professional security team conducted a 100% passive external reconnaissance audit of LearnSphere,
               uncovering 4 strategic findings without generating a single alert in the target&apos;s SOC.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-              <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50/60">
-                <h3 className="text-xs font-bold text-stone-900 uppercase">1. Reverse CDN Origin Discovery</h3>
-                <p className="text-xs text-stone-600 mt-1 leading-relaxed">
+              <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
+                <h3 className="text-xs font-bold text-[#111111] uppercase">1. Reverse CDN Origin Discovery</h3>
+                <p className="text-xs text-[#555555] mt-1 leading-relaxed">
                   While <code>learnsphere.org</code> resolved to Cloudflare Anycast IPs, an older Certificate Transparency
                   log entry for <code>origin-direct.learnsphere.org</code> pointed directly to a cloud server IP, allowing
                   defenders to identify that origin protections needed reinforcement.
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50/60">
-                <h3 className="text-xs font-bold text-stone-900 uppercase">2. SPF Authentication Hardening</h3>
-                <p className="text-xs text-stone-600 mt-1 leading-relaxed">
+              <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
+                <h3 className="text-xs font-bold text-[#111111] uppercase">2. SPF Authentication Hardening</h3>
+                <p className="text-xs text-[#555555] mt-1 leading-relaxed">
                   The DNS TXT record for email authentication used <code>~all</code> (SoftFail). The assessment recommended
                   migrating to <code>-all</code> (HardFail) and implementing DMARC reporting to block phishing spoofing.
                 </p>
@@ -1317,14 +1317,14 @@ return (
         {/* TAB 4: KNOWLEDGE CHECK QUIZ */}
         {/* ========================================================= */}
         {activeTab === "quiz" && (
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-200">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <span className="text-[11px] font-mono font-bold text-[#ea580c] uppercase">Knowledge Check</span>
-                <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-0.5">
+                <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Knowledge Check</span>
+                <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-0.5">
                   Part I: 12-Question Technical OSINT Knowledge Check
                 </h2>
-                <p className="text-xs text-stone-600 mt-1">
+                <p className="text-xs text-[#555555] mt-1">
                   Test your mastery of OSINT methodology, passive reconnaissance, source corroboration, and ethical boundaries.
                 </p>
               </div>
@@ -1339,7 +1339,7 @@ return (
                 </button>
                 <button
                   onClick={resetQuiz}
-                  className="p-2 rounded-xl border border-stone-200 hover:bg-stone-100 text-stone-600 transition cursor-pointer"
+                  className="p-2 rounded-xl border border-[#E5E5E5] hover:bg-[#F4F4F5] text-[#555555] transition cursor-pointer"
                   title="Reset Quiz"
                 >
                   <RefreshCw size={15} />
@@ -1348,13 +1348,13 @@ return (
             </div>
 
             {showQuizResults && (
-              <div className="p-5 rounded-2xl bg-stone-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="p-5 rounded-2xl bg-[#111111] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <span className="text-xs font-mono font-bold text-orange-400 uppercase">Score Report</span>
                   <h3 className="text-xl font-extrabold mt-0.5">
                     {calculateScore()} / {quizQuestions.length} Questions Correct
                   </h3>
-                  <p className="text-xs text-stone-300 mt-1">
+                  <p className="text-xs text-neutral-300 mt-1">
                     {calculateScore() >= 10
                       ? "Outstanding! You possess professional-grade comprehension of OSINT methodology and source analysis."
                       : "Good effort. Review the detailed pedagogical justifications below to strengthen analytical habits."}
@@ -1379,15 +1379,15 @@ return (
                         ? isCorrect
                           ? "border-emerald-300 bg-emerald-50/20"
                           : "border-rose-300 bg-rose-50/20"
-                        : "border-stone-200 bg-stone-50/40"
+                        : "border-[#E5E5E5] bg-[#FAFAFA]/40"
                     }`}
                   >
                     <div className="flex items-start gap-3">
-                      <span className="w-6 h-6 rounded-lg bg-stone-200 text-stone-800 font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="w-6 h-6 rounded-lg bg-[#E5E5E5] text-[#111111] font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
                         {idx + 1}
                       </span>
                       <div className="flex-1">
-                        <h4 className="text-xs sm:text-sm font-bold text-stone-900 leading-snug">{q.question}</h4>
+                        <h4 className="text-xs sm:text-sm font-bold text-[#111111] leading-snug">{q.question}</h4>
 
                         <div className="mt-3 space-y-2">
                           {q.options.map((option, optIdx) => {
@@ -1402,10 +1402,10 @@ return (
                                       ? optIdx === q.correctAnswer
                                         ? "bg-emerald-100 border-emerald-400 text-emerald-950 font-bold"
                                         : "bg-rose-100 border-rose-400 text-rose-950 font-bold"
-                                      : "bg-stone-900 text-white border-stone-900 font-bold"
+                                      : "bg-[#111111] text-white border-[#111111] font-bold"
                                     : showQuizResults && optIdx === q.correctAnswer
                                     ? "bg-emerald-50 border-emerald-300 text-emerald-900 font-bold"
-                                    : "bg-white border-stone-200 text-stone-800 hover:bg-stone-100"
+                                    : "bg-white border-[#E5E5E5] text-[#111111] hover:bg-[#F4F4F5]"
                                 }`}
                               >
                                 {option}
@@ -1415,8 +1415,8 @@ return (
                         </div>
 
                         {showQuizResults && (
-                          <div className="mt-3 pt-3 border-t border-stone-200 text-[11px] text-stone-700 leading-relaxed">
-                            <strong className="text-stone-900">Pedagogical Justification: </strong>
+                          <div className="mt-3 pt-3 border-t border-[#E5E5E5] text-[11px] text-[#555555] leading-relaxed">
+                            <strong className="text-[#111111]">Pedagogical Justification: </strong>
                             {q.explanation}
                           </div>
                         )}
@@ -1433,59 +1433,59 @@ return (
         {/* TAB 5: CAPSTONE PROJECT & RUBRIC */}
         {/* ========================================================= */}
         {activeTab === "capstone" && (
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
-            <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#ea580c]">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+            <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
               <span>Capstone Project</span>
               <span>·</span>
               <span>Professional Assessment Deliverables</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-1">
+            <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
               Part J: OSINT Assessment of Fictional Platform LearnSphere
             </h2>
-            <p className="text-sm text-stone-600 leading-relaxed">
+            <p className="text-sm text-[#555555] leading-relaxed">
               Conduct a complete, non-intrusive passive OSINT assessment of LearnSphere using supplied records, domain
               registries, and web archives. Produce an evidence-backed intelligence product.
             </p>
 
             {/* Deliverables List */}
-            <div className="p-5 rounded-2xl border border-stone-200 bg-stone-50/60">
-              <h3 className="text-xs font-extrabold text-stone-900 uppercase tracking-wide">
+            <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
+              <h3 className="text-xs font-extrabold text-[#111111] uppercase tracking-wide">
                 7 Required Capstone Deliverables
               </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 text-xs text-stone-700">
-                <div className="p-3 bg-white rounded-xl border border-stone-200">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 text-xs text-[#555555]">
+                <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
                   <strong>Deliverable 1: Intelligence Requirement:</strong> Define research questions, intended decisions, and approved boundaries.
                 </div>
-                <div className="p-3 bg-white rounded-xl border border-stone-200">
+                <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
                   <strong>Deliverable 2: Public Asset Inventory:</strong> Supply domain names, DNS records, CT logs with confidence ratings.
                 </div>
-                <div className="p-3 bg-white rounded-xl border border-stone-200">
+                <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
                   <strong>Deliverable 3: Source Reliability Assessment:</strong> Evaluate 8 source records, identifying circular reporting.
                 </div>
-                <div className="p-3 bg-white rounded-xl border border-stone-200">
+                <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
                   <strong>Deliverable 4: Exposure Analysis:</strong> Document 5 observations relevant to external security posture.
                 </div>
-                <div className="p-3 bg-white rounded-xl border border-stone-200">
+                <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
                   <strong>Deliverable 5: Intelligence Correlation Map:</strong> Diagram connecting domains, IP blocks, and cloud providers.
                 </div>
-                <div className="p-3 bg-white rounded-xl border border-stone-200">
+                <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
                   <strong>Deliverable 6: Ethical & Legal Review:</strong> Data-minimization record and responsible disclosure protocols.
                 </div>
-                <div className="p-3 bg-white rounded-xl border border-stone-200 sm:col-span-2">
+                <div className="p-3 bg-white rounded-xl border border-[#E5E5E5] sm:col-span-2">
                   <strong>Deliverable 7: Final OSINT Report:</strong> Executive summary, collection log, corroborated findings, and defensive guidance.
                 </div>
               </div>
             </div>
 
             {/* Grading Rubric */}
-            <div className="rounded-2xl border border-stone-200 overflow-hidden">
-              <div className="bg-stone-900 text-white p-4 flex items-center justify-between">
+            <div className="rounded-2xl border border-[#E5E5E5] overflow-hidden">
+              <div className="bg-[#111111] text-white p-4 flex items-center justify-between">
                 <span className="font-bold text-xs sm:text-sm">
                   Capstone Grading Rubric · 100% Comprehensive Scale
                 </span>
                 <span className="text-xs font-mono text-orange-400 font-bold">Academic Standard</span>
               </div>
-              <div className="divide-y divide-stone-200 text-xs bg-white">
+              <div className="divide-y divide-[#E5E5E5] text-xs bg-white">
                 {[
                   { criterion: "Intelligence question and scope", weight: "10%" },
                   { criterion: "Public asset inventory", weight: "15%" },
@@ -1496,9 +1496,9 @@ return (
                   { criterion: "Recommendations and follow-up", weight: "10%" },
                   { criterion: "Report clarity and reproducibility", weight: "10%" },
                 ].map((rub, idx) => (
-                  <div key={idx} className="p-3 flex items-center justify-between hover:bg-stone-50">
-                    <span className="font-bold text-stone-900">{rub.criterion}</span>
-                    <span className="text-xs font-mono font-bold text-[#ea580c] bg-orange-50 px-2 py-0.5 rounded">
+                  <div key={idx} className="p-3 flex items-center justify-between hover:bg-[#FAFAFA]">
+                    <span className="font-bold text-[#111111]">{rub.criterion}</span>
+                    <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2 py-0.5 rounded">
                       {rub.weight}
                     </span>
                   </div>
@@ -1509,10 +1509,10 @@ return (
         )}
 
         {/* 5. FOOTER NAVIGATION (PREVIOUS & NEXT MODULE) */}
-        <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#e7e3da] pt-6">
+        <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">
           <button
             onClick={() => navigate("/learning/cybersecurity/methodology")}
-            className="flex items-center gap-2 rounded-2xl border border-stone-200 bg-white px-5 py-3 text-xs font-bold text-stone-700 hover:border-orange-300 hover:text-[#f97316] transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-2xl border border-[#E5E5E5] bg-white px-5 py-3 text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] transition shadow-xs cursor-pointer"
           >
             <ArrowLeft size={14} />
             <span>Previous: Module 5 (Methodology & RoE)</span>
@@ -1520,7 +1520,7 @@ return (
 
           <button
             onClick={() => navigate("/learning/cybersecurity/recon")}
-            className="flex items-center gap-2 rounded-2xl bg-[#ea580c] px-5 py-3 text-xs font-bold text-white hover:bg-orange-600 transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-2xl bg-[#C2410C] px-5 py-3 text-xs font-bold text-white hover:bg-orange-600 transition shadow-xs cursor-pointer"
           >
             <span>Next: Module 7 (Active Recon & Enumeration)</span>
             <ArrowRight size={14} />

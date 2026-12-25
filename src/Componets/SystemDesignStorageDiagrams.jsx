@@ -42,8 +42,8 @@ export function StorageHierarchyDiagram() {
       accessPattern: "Cache line loads (64 bytes)",
       useCase: "Active registers, loop execution, CPU pipeline execution",
       icon: Cpu,
-      color: "border-purple-300 bg-purple-50 text-purple-900",
-      accent: "bg-purple-600",
+      color: "border-[#FFD4C0] bg-[#FFF4EE] text-[#9A3412]",
+      accent: "bg-[#C2410C]",
     },
     ram: {
       name: "Main Memory (DDR4 / DDR5 RAM)",
@@ -54,8 +54,8 @@ export function StorageHierarchyDiagram() {
       accessPattern: "Byte-addressable random access",
       useCase: "Redis, Memcached, database buffer pool, OS page cache",
       icon: Layers,
-      color: "border-blue-300 bg-blue-50 text-blue-900",
-      accent: "bg-blue-600",
+      color: "border-[#D4D4D8] bg-[#FAFAFA] text-[#111111]",
+      accent: "bg-[#262626]",
     },
     nvme: {
       name: "NVMe SSD (PCIe Gen4 / Gen5)",
@@ -110,13 +110,13 @@ export function StorageHierarchyDiagram() {
   const active = tiers[selectedTier];
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
             Interactive Architecture Diagram 1
           </span>
-          <h4 className="text-sm font-bold text-stone-900">
+          <h4 className="text-sm font-bold text-[#111111]">
             Storage Hierarchy: Latency, Bandwidth, &amp; Cost Trade-Offs
           </h4>
         </div>
@@ -128,8 +128,8 @@ export function StorageHierarchyDiagram() {
               onClick={() => setSelectedTier(key)}
               className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${
                 selectedTier === key
-                  ? "bg-stone-900 text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#111111] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               {key.toUpperCase()}
@@ -145,8 +145,8 @@ export function StorageHierarchyDiagram() {
             onClick={() => setSelectedTier("l1")}
             className={`p-2 rounded-lg border transition cursor-pointer text-center font-bold ${
               selectedTier === "l1"
-                ? "border-purple-500 bg-purple-500 text-white shadow-sm"
-                : "border-purple-200 bg-purple-50 text-purple-800 hover:bg-purple-100"
+                ? "border-[#FF6B2C] bg-[#FF6B2C] text-white shadow-sm"
+                : "border-[#FFD4C0] bg-[#FFF4EE] text-[#C2410C] hover:bg-[#FFF4EE]"
             }`}
           >
             CPU L1/L2 Cache (0.5 ns, ~$500/GB)
@@ -155,8 +155,8 @@ export function StorageHierarchyDiagram() {
             onClick={() => setSelectedTier("ram")}
             className={`p-2 rounded-lg border transition cursor-pointer text-center font-bold ${
               selectedTier === "ram"
-                ? "border-blue-500 bg-blue-500 text-white shadow-sm"
-                : "border-blue-200 bg-blue-50 text-blue-800 hover:bg-blue-100"
+                ? "border-[#3F3F46] bg-[#3F3F46] text-white shadow-sm"
+                : "border-[#E5E5E5] bg-[#FAFAFA] text-[#111111] hover:bg-[#F4F4F5]"
             }`}
           >
             RAM (100 ns, ~$4/GB)
@@ -204,41 +204,41 @@ export function StorageHierarchyDiagram() {
         </div>
 
         {/* Selected Tier Deep-Dive Card */}
-        <div className="md:col-span-7 rounded-xl border border-stone-200 bg-[#faf8f4] p-4 text-xs space-y-3">
-          <div className="flex items-center justify-between border-b border-stone-200 pb-2">
+        <div className="md:col-span-7 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 text-xs space-y-3">
+          <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-2">
             <div className="flex items-center gap-2">
               <span className={`w-3 h-3 rounded-full ${active.accent}`} />
-              <strong className="text-stone-900 text-sm">{active.name}</strong>
+              <strong className="text-[#111111] text-sm">{active.name}</strong>
             </div>
-            <span className="font-mono text-[10px] text-stone-500 bg-white px-2 py-0.5 rounded border border-stone-200">
+            <span className="font-mono text-[10px] text-[#6B6B6B] bg-white px-2 py-0.5 rounded border border-[#E5E5E5]">
               {active.persistence}
             </span>
           </div>
 
           <div className="grid grid-cols-2 gap-2 text-[11px]">
-            <div className="bg-white p-2 rounded-lg border border-stone-200">
-              <span className="text-stone-400 font-mono block text-[9px] uppercase">Access Latency</span>
-              <span className="font-bold text-stone-800 font-mono">{active.latency}</span>
+            <div className="bg-white p-2 rounded-lg border border-[#E5E5E5]">
+              <span className="text-neutral-400 font-mono block text-[9px] uppercase">Access Latency</span>
+              <span className="font-bold text-[#111111] font-mono">{active.latency}</span>
             </div>
-            <div className="bg-white p-2 rounded-lg border border-stone-200">
-              <span className="text-stone-400 font-mono block text-[9px] uppercase">Sequential Throughput</span>
-              <span className="font-bold text-stone-800 font-mono">{active.throughput}</span>
+            <div className="bg-white p-2 rounded-lg border border-[#E5E5E5]">
+              <span className="text-neutral-400 font-mono block text-[9px] uppercase">Sequential Throughput</span>
+              <span className="font-bold text-[#111111] font-mono">{active.throughput}</span>
             </div>
-            <div className="bg-white p-2 rounded-lg border border-stone-200">
-              <span className="text-stone-400 font-mono block text-[9px] uppercase">Approx Cost / GB</span>
-              <span className="font-bold text-stone-800 font-mono">{active.costPerGB}</span>
+            <div className="bg-white p-2 rounded-lg border border-[#E5E5E5]">
+              <span className="text-neutral-400 font-mono block text-[9px] uppercase">Approx Cost / GB</span>
+              <span className="font-bold text-[#111111] font-mono">{active.costPerGB}</span>
             </div>
-            <div className="bg-white p-2 rounded-lg border border-stone-200">
-              <span className="text-stone-400 font-mono block text-[9px] uppercase">Access Interface</span>
-              <span className="font-bold text-stone-800 font-mono truncate">{active.accessPattern}</span>
+            <div className="bg-white p-2 rounded-lg border border-[#E5E5E5]">
+              <span className="text-neutral-400 font-mono block text-[9px] uppercase">Access Interface</span>
+              <span className="font-bold text-[#111111] font-mono truncate">{active.accessPattern}</span>
             </div>
           </div>
 
-          <div className="bg-white p-2.5 rounded-lg border border-stone-200">
-            <span className="text-stone-400 font-mono block text-[9px] uppercase mb-1">
+          <div className="bg-white p-2.5 rounded-lg border border-[#E5E5E5]">
+            <span className="text-neutral-400 font-mono block text-[9px] uppercase mb-1">
               Architectural Systems Role
             </span>
-            <p className="text-stone-700 leading-relaxed text-[11px]">{active.useCase}</p>
+            <p className="text-[#555555] leading-relaxed text-[11px]">{active.useCase}</p>
           </div>
         </div>
       </div>
@@ -287,13 +287,13 @@ export function ObjectStorageMultipartDiagram() {
   ];
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
             Interactive Architecture Diagram 2
           </span>
-          <h4 className="text-sm font-bold text-stone-900">
+          <h4 className="text-sm font-bold text-[#111111]">
             Object Storage: Pre-signed Multipart Upload &amp; Event Architecture
           </h4>
         </div>
@@ -306,7 +306,7 @@ export function ObjectStorageMultipartDiagram() {
               className={`w-7 h-7 rounded-lg text-xs font-bold font-mono transition cursor-pointer ${
                 step === s
                   ? "bg-orange-600 text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               {s}
@@ -320,7 +320,7 @@ export function ObjectStorageMultipartDiagram() {
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-center text-xs font-mono">
           <div
             className={`p-3 rounded-xl border transition ${
-              step >= 1 ? "border-stone-900 bg-stone-900 text-white" : "border-stone-200 bg-stone-50 text-stone-400"
+              step >= 1 ? "border-[#111111] bg-[#111111] text-white" : "border-[#E5E5E5] bg-[#FAFAFA] text-neutral-400"
             }`}
           >
             <span className="block font-bold text-[11px]">Client Browser / App</span>
@@ -328,7 +328,7 @@ export function ObjectStorageMultipartDiagram() {
           </div>
           <div
             className={`p-3 rounded-xl border transition ${
-              step === 1 ? "border-orange-500 bg-orange-50 text-orange-900 font-bold" : "border-stone-200 bg-stone-50 text-stone-500"
+              step === 1 ? "border-orange-500 bg-orange-50 text-orange-900 font-bold" : "border-[#E5E5E5] bg-[#FAFAFA] text-[#6B6B6B]"
             }`}
           >
             <span className="block font-bold text-[11px]">API Gateway</span>
@@ -338,7 +338,7 @@ export function ObjectStorageMultipartDiagram() {
             className={`p-3 rounded-xl border transition ${
               step >= 2 && step <= 4
                 ? "border-emerald-600 bg-emerald-50 text-emerald-900 font-bold"
-                : "border-stone-200 bg-stone-50 text-stone-500"
+                : "border-[#E5E5E5] bg-[#FAFAFA] text-[#6B6B6B]"
             }`}
           >
             <span className="block font-bold text-[11px]">Object Storage (S3/MinIO)</span>
@@ -346,7 +346,7 @@ export function ObjectStorageMultipartDiagram() {
           </div>
           <div
             className={`p-3 rounded-xl border transition ${
-              step === 5 ? "border-blue-600 bg-blue-50 text-blue-900 font-bold" : "border-stone-200 bg-stone-50 text-stone-500"
+              step === 5 ? "border-[#3F3F46] bg-[#FAFAFA] text-[#111111] font-bold" : "border-[#E5E5E5] bg-[#FAFAFA] text-[#6B6B6B]"
             }`}
           >
             <span className="block font-bold text-[11px]">Kafka / Event Bridge</span>
@@ -362,7 +362,7 @@ export function ObjectStorageMultipartDiagram() {
               Phase {step} of 5
             </span>
           </div>
-          <p className="text-stone-700 leading-relaxed text-xs">{steps[step - 1].desc}</p>
+          <p className="text-[#555555] leading-relaxed text-xs">{steps[step - 1].desc}</p>
           <div className="bg-white/80 p-2 rounded-lg border border-orange-200 font-mono text-[11px] text-orange-900">
             <strong>Payload Protocol:</strong> {steps[step - 1].flow}
           </div>
@@ -398,18 +398,18 @@ export function DistributedStorageErasureCodingDiagram() {
       : failedNodes.length <= 4;
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
             Interactive Architecture Diagram 3
           </span>
-          <h4 className="text-sm font-bold text-stone-900">
+          <h4 className="text-sm font-bold text-[#111111]">
             Fault Tolerance: 3x Replication vs Reed-Solomon Erasure Coding
           </h4>
         </div>
         <div className="flex items-center gap-2">
-          <div className="flex rounded-lg border border-stone-200 bg-stone-50 p-0.5 text-xs font-semibold">
+          <div className="flex rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] p-0.5 text-xs font-semibold">
             <button
               type="button"
               onClick={() => {
@@ -419,7 +419,7 @@ export function DistributedStorageErasureCodingDiagram() {
               className={`px-2.5 py-1 rounded-md transition cursor-pointer ${
                 mode === "rep"
                   ? "bg-white text-orange-600 shadow-xs font-bold"
-                  : "text-stone-600 hover:text-stone-900"
+                  : "text-[#555555] hover:text-[#111111]"
               }`}
             >
               3x Replication (200% Overhead)
@@ -433,7 +433,7 @@ export function DistributedStorageErasureCodingDiagram() {
               className={`px-2.5 py-1 rounded-md transition cursor-pointer ${
                 mode === "ec"
                   ? "bg-white text-orange-600 shadow-xs font-bold"
-                  : "text-stone-600 hover:text-stone-900"
+                  : "text-[#555555] hover:text-[#111111]"
               }`}
             >
               Reed-Solomon RS(8+4) (50% Overhead)
@@ -442,7 +442,7 @@ export function DistributedStorageErasureCodingDiagram() {
           <button
             type="button"
             onClick={resetCluster}
-            className="px-2.5 py-1 bg-stone-100 text-stone-700 rounded-lg text-xs font-bold hover:bg-stone-200 transition cursor-pointer flex items-center gap-1"
+            className="px-2.5 py-1 bg-[#F4F4F5] text-[#555555] rounded-lg text-xs font-bold hover:bg-[#E5E5E5] transition cursor-pointer flex items-center gap-1"
           >
             <RefreshCw size={12} />
             Reset
@@ -452,9 +452,9 @@ export function DistributedStorageErasureCodingDiagram() {
 
       {/* Cluster Node Grid */}
       <div className="space-y-4">
-        <div className="flex items-center justify-between text-xs bg-stone-50 p-3 rounded-xl border border-stone-200">
+        <div className="flex items-center justify-between text-xs bg-[#FAFAFA] p-3 rounded-xl border border-[#E5E5E5]">
           <div>
-            <span className="font-bold text-stone-900">Cluster Status: </span>
+            <span className="font-bold text-[#111111]">Cluster Status: </span>
             {isHealthy ? (
               <span className="text-emerald-700 font-bold font-mono">
                 DATA RECOVERABLE ({failedNodes.length} node{failedNodes.length === 1 ? "" : "s"} down)
@@ -465,7 +465,7 @@ export function DistributedStorageErasureCodingDiagram() {
               </span>
             )}
           </div>
-          <span className="text-[11px] font-mono text-stone-500">
+          <span className="text-[11px] font-mono text-[#6B6B6B]">
             {mode === "rep" ? "Tolerates 2 node failures" : "Tolerates 4 arbitrary parity failures"}
           </span>
         </div>
@@ -481,7 +481,7 @@ export function DistributedStorageErasureCodingDiagram() {
                   className={`p-4 rounded-xl border cursor-pointer transition text-center ${
                     isDead
                       ? "border-red-400 bg-red-50 text-red-900 shadow-inner"
-                      : "border-stone-200 bg-white hover:border-orange-300 shadow-xs"
+                      : "border-[#E5E5E5] bg-white hover:border-orange-300 shadow-xs"
                   }`}
                 >
                   <Server className="mx-auto mb-2" size={24} />
@@ -489,7 +489,7 @@ export function DistributedStorageErasureCodingDiagram() {
                   <span className="text-[10px] font-mono block mt-1">
                     {isDead ? "FAILED (Click to revive)" : "HEALTHY (Click to fail)"}
                   </span>
-                  <div className="mt-2 text-[10px] bg-stone-100 rounded px-2 py-1 text-stone-600 font-mono">
+                  <div className="mt-2 text-[10px] bg-[#F4F4F5] rounded px-2 py-1 text-[#555555] font-mono">
                     Full 100% File Copy
                   </div>
                 </div>
@@ -507,14 +507,14 @@ export function DistributedStorageErasureCodingDiagram() {
                   className={`p-2.5 rounded-xl border cursor-pointer transition text-center ${
                     isDead
                       ? "border-red-400 bg-red-50 text-red-900"
-                      : "border-blue-200 bg-blue-50/60 hover:border-blue-400"
+                      : "border-[#E5E5E5] bg-[#FAFAFA]/60 hover:border-[#D4D4D8]"
                   }`}
                 >
-                  <span className="text-[9px] font-mono uppercase font-bold text-blue-800 block">
+                  <span className="text-[9px] font-mono uppercase font-bold text-[#111111] block">
                     Data Chunk {dataNode}
                   </span>
                   <span className="text-xs font-bold block">{isDead ? "DEAD" : "ALIVE"}</span>
-                  <span className="text-[9px] font-mono text-stone-500">12.5% of payload</span>
+                  <span className="text-[9px] font-mono text-[#6B6B6B]">12.5% of payload</span>
                 </div>
               );
             })}
@@ -527,14 +527,14 @@ export function DistributedStorageErasureCodingDiagram() {
                   className={`p-2.5 rounded-xl border cursor-pointer transition text-center ${
                     isDead
                       ? "border-red-400 bg-red-50 text-red-900"
-                      : "border-purple-200 bg-purple-50/60 hover:border-purple-400"
+                      : "border-[#FFD4C0] bg-[#FFF4EE]/60 hover:border-[#FF6B2C]"
                   }`}
                 >
-                  <span className="text-[9px] font-mono uppercase font-bold text-purple-800 block">
+                  <span className="text-[9px] font-mono uppercase font-bold text-[#C2410C] block">
                     Parity P{idx + 1}
                   </span>
                   <span className="text-xs font-bold block">{isDead ? "DEAD" : "ALIVE"}</span>
-                  <span className="text-[9px] font-mono text-stone-500">Galois Field Code</span>
+                  <span className="text-[9px] font-mono text-[#6B6B6B]">Galois Field Code</span>
                 </div>
               );
             })}
@@ -542,22 +542,22 @@ export function DistributedStorageErasureCodingDiagram() {
         )}
 
         {/* Comparison Metrics Box */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] font-mono bg-[#faf8f4] p-3 rounded-xl border border-stone-200">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] font-mono bg-[#faf8f4] p-3 rounded-xl border border-[#E5E5E5]">
           <div>
-            <span className="text-stone-400 block text-[9px] uppercase">Storage Overhead</span>
-            <span className="font-bold text-stone-800">
+            <span className="text-neutral-400 block text-[9px] uppercase">Storage Overhead</span>
+            <span className="font-bold text-[#111111]">
               {mode === "rep" ? "200% (3x Raw Disk Cost)" : "50% (1.5x Raw Disk Cost)"}
             </span>
           </div>
           <div>
-            <span className="text-stone-400 block text-[9px] uppercase">Failure Rebuild Penalty</span>
-            <span className="font-bold text-stone-800">
+            <span className="text-neutral-400 block text-[9px] uppercase">Failure Rebuild Penalty</span>
+            <span className="font-bold text-[#111111]">
               {mode === "rep" ? "Low: Simple stream from alive node" : "High: Reads 8 chunks across network + CPU math"}
             </span>
           </div>
           <div>
-            <span className="text-stone-400 block text-[9px] uppercase">Target Workload</span>
-            <span className="font-bold text-stone-800">
+            <span className="text-neutral-400 block text-[9px] uppercase">Target Workload</span>
+            <span className="font-bold text-[#111111]">
               {mode === "rep" ? "Hot write-heavy OLTP & fast failover" : "Petabyte-scale cold data lakes & S3 objects"}
             </span>
           </div>
@@ -604,13 +604,13 @@ export function SearchInvertedIndexDiagram() {
   const active = terms[selectedTerm];
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
             Interactive Architecture Diagram 4
           </span>
-          <h4 className="text-sm font-bold text-stone-900">
+          <h4 className="text-sm font-bold text-[#111111]">
             Information Retrieval: Inverted Index &amp; BM25 Postings List
           </h4>
         </div>
@@ -622,8 +622,8 @@ export function SearchInvertedIndexDiagram() {
               onClick={() => setSelectedTerm(term)}
               className={`px-3 py-1 rounded-lg font-mono text-[11px] font-bold transition cursor-pointer ${
                 selectedTerm === term
-                  ? "bg-stone-900 text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#111111] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               &quot;{term}&quot;
@@ -634,47 +634,47 @@ export function SearchInvertedIndexDiagram() {
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
         {/* Term Dictionary & Index Stats */}
-        <div className="md:col-span-5 rounded-xl border border-stone-200 bg-[#faf8f4] p-3.5 text-xs space-y-3">
-          <span className="font-mono text-[10px] uppercase font-bold text-stone-400 block">
+        <div className="md:col-span-5 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3.5 text-xs space-y-3">
+          <span className="font-mono text-[10px] uppercase font-bold text-neutral-400 block">
             Lucene / OpenSearch Term Dictionary
           </span>
-          <div className="p-3 bg-white rounded-lg border border-stone-200 font-mono text-xs">
-            <span className="text-stone-400 text-[10px] block">LOOKUP TERM:</span>
+          <div className="p-3 bg-white rounded-lg border border-[#E5E5E5] font-mono text-xs">
+            <span className="text-neutral-400 text-[10px] block">LOOKUP TERM:</span>
             <strong className="text-orange-600 text-sm">&quot;{selectedTerm}&quot;</strong>
-            <div className="mt-2 text-[11px] text-stone-600 space-y-1">
-              <div>Document Frequency (DF): <strong className="text-stone-900">{active.df} docs</strong></div>
-              <div>Calculated IDF Weight: <strong className="text-stone-900">{active.idf}</strong></div>
+            <div className="mt-2 text-[11px] text-[#555555] space-y-1">
+              <div>Document Frequency (DF): <strong className="text-[#111111]">{active.df} docs</strong></div>
+              <div>Calculated IDF Weight: <strong className="text-[#111111]">{active.idf}</strong></div>
             </div>
           </div>
-          <p className="text-stone-600 text-[11px] leading-relaxed">
+          <p className="text-[#555555] text-[11px] leading-relaxed">
             The lexicon maps normalized vocabulary tokens to contiguous <strong>Posting Lists</strong> stored on disk using delta-encoded bit-packing (Frame-of-Reference / Roaring Bitmaps).
           </p>
         </div>
 
         {/* Posting List & BM25 Relevance Matches */}
         <div className="md:col-span-7 space-y-2">
-          <span className="font-mono text-[10px] uppercase font-bold text-stone-400 block">
+          <span className="font-mono text-[10px] uppercase font-bold text-neutral-400 block">
             Postings List Pointer &rarr; Matched Documents
           </span>
           <div className="space-y-2">
             {active.postings.map((p) => (
               <div
                 key={p.docId}
-                className="p-3 rounded-xl border border-stone-200 bg-white flex items-center justify-between text-xs hover:border-orange-300 transition"
+                className="p-3 rounded-xl border border-[#E5E5E5] bg-white flex items-center justify-between text-xs hover:border-orange-300 transition"
               >
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="bg-stone-100 font-mono text-[10px] px-1.5 py-0.5 rounded text-stone-600 font-bold">
+                    <span className="bg-[#F4F4F5] font-mono text-[10px] px-1.5 py-0.5 rounded text-[#555555] font-bold">
                       {p.docId}
                     </span>
-                    <strong className="text-stone-900 text-xs">{p.title}</strong>
+                    <strong className="text-[#111111] text-xs">{p.title}</strong>
                   </div>
-                  <span className="text-[10px] text-stone-500 font-mono mt-1 block">
+                  <span className="text-[10px] text-[#6B6B6B] font-mono mt-1 block">
                     Term Frequency (TF) = {p.tf} occurrences
                   </span>
                 </div>
                 <div className="text-right">
-                  <span className="text-[9px] font-mono text-stone-400 block uppercase">BM25 Score</span>
+                  <span className="text-[9px] font-mono text-neutral-400 block uppercase">BM25 Score</span>
                   <span className="font-mono font-bold text-orange-600 text-sm">{p.score}</span>
                 </div>
               </div>
@@ -723,13 +723,13 @@ export function DataPipelineLakehouseDiagram() {
   const curr = stages[activeStage];
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
             Interactive Architecture Diagram 5
           </span>
-          <h4 className="text-sm font-bold text-stone-900">
+          <h4 className="text-sm font-bold text-[#111111]">
             End-to-End Modern Data Pipeline &amp; Lakehouse Architecture
           </h4>
         </div>
@@ -742,7 +742,7 @@ export function DataPipelineLakehouseDiagram() {
               className={`px-2.5 py-1 rounded-lg text-[11px] font-bold font-mono transition cursor-pointer capitalize ${
                 activeStage === st
                   ? "bg-orange-600 text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               {st}
@@ -757,54 +757,54 @@ export function DataPipelineLakehouseDiagram() {
           <div
             onClick={() => setActiveStage("ingest")}
             className={`p-3 rounded-xl border cursor-pointer transition ${
-              activeStage === "ingest" ? "border-orange-500 bg-orange-50 font-bold" : "border-stone-200 bg-white text-stone-600"
+              activeStage === "ingest" ? "border-orange-500 bg-orange-50 font-bold" : "border-[#E5E5E5] bg-white text-[#555555]"
             }`}
           >
             <Radio className="mx-auto mb-1 text-orange-600" size={18} />
             <span className="block text-[11px]">1. Ingest (Kafka)</span>
-            <span className="text-[9px] text-stone-400">Durable Buffering</span>
+            <span className="text-[9px] text-neutral-400">Durable Buffering</span>
           </div>
           <div
             onClick={() => setActiveStage("process")}
             className={`p-3 rounded-xl border cursor-pointer transition ${
-              activeStage === "process" ? "border-orange-500 bg-orange-50 font-bold" : "border-stone-200 bg-white text-stone-600"
+              activeStage === "process" ? "border-orange-500 bg-orange-50 font-bold" : "border-[#E5E5E5] bg-white text-[#555555]"
             }`}
           >
-            <Cpu className="mx-auto mb-1 text-blue-600" size={18} />
+            <Cpu className="mx-auto mb-1 text-[#111111]" size={18} />
             <span className="block text-[11px]">2. Compute (Spark)</span>
-            <span className="text-[9px] text-stone-400">ETL &amp; Watermarks</span>
+            <span className="text-[9px] text-neutral-400">ETL &amp; Watermarks</span>
           </div>
           <div
             onClick={() => setActiveStage("storage")}
             className={`p-3 rounded-xl border cursor-pointer transition ${
-              activeStage === "storage" ? "border-orange-500 bg-orange-50 font-bold" : "border-stone-200 bg-white text-stone-600"
+              activeStage === "storage" ? "border-orange-500 bg-orange-50 font-bold" : "border-[#E5E5E5] bg-white text-[#555555]"
             }`}
           >
             <Boxes className="mx-auto mb-1 text-emerald-600" size={18} />
             <span className="block text-[11px]">3. Lakehouse (Iceberg)</span>
-            <span className="text-[9px] text-stone-400">Parquet on S3</span>
+            <span className="text-[9px] text-neutral-400">Parquet on S3</span>
           </div>
           <div
             onClick={() => setActiveStage("query")}
             className={`p-3 rounded-xl border cursor-pointer transition ${
-              activeStage === "query" ? "border-orange-500 bg-orange-50 font-bold" : "border-stone-200 bg-white text-stone-600"
+              activeStage === "query" ? "border-orange-500 bg-orange-50 font-bold" : "border-[#E5E5E5] bg-white text-[#555555]"
             }`}
           >
-            <Search className="mx-auto mb-1 text-purple-600" size={18} />
+            <Search className="mx-auto mb-1 text-[#C2410C]" size={18} />
             <span className="block text-[11px]">4. Serve (Trino/Search)</span>
-            <span className="text-[9px] text-stone-400">Sub-second Analytics</span>
+            <span className="text-[9px] text-neutral-400">Sub-second Analytics</span>
           </div>
         </div>
 
         {/* Selected Stage Detail */}
-        <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4] text-xs space-y-2">
+        <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] text-xs space-y-2">
           <div className="flex items-center justify-between">
-            <h5 className="font-bold text-stone-900 text-sm">{curr.title}</h5>
-            <span className="font-mono text-[10px] text-stone-500 bg-white px-2.5 py-1 rounded border border-stone-200 font-bold">
+            <h5 className="font-bold text-[#111111] text-sm">{curr.title}</h5>
+            <span className="font-mono text-[10px] text-[#6B6B6B] bg-white px-2.5 py-1 rounded border border-[#E5E5E5] font-bold">
               {curr.tech}
             </span>
           </div>
-          <p className="text-stone-700 leading-relaxed text-xs">{curr.details}</p>
+          <p className="text-[#555555] leading-relaxed text-xs">{curr.details}</p>
         </div>
       </div>
     </div>

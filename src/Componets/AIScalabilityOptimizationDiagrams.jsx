@@ -54,14 +54,14 @@ export function GpuMemoryVramAllocationCalculator() {
   ];
 
   return (
-    <div className="bg-stone-900 text-stone-100 p-5 rounded-2xl border border-stone-800 shadow-xl space-y-5">
-      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-stone-800 pb-3">
+    <div className="bg-[#111111] text-neutral-100 p-5 rounded-2xl border border-[#111111] shadow-xl space-y-5">
+      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-[#111111] pb-3">
         <div>
-          <h3 className="font-bold text-base text-stone-100 flex items-center gap-2">
+          <h3 className="font-bold text-base text-neutral-100 flex items-center gap-2">
             <Cpu className="text-amber-400" size={18} />
             GPU Memory (VRAM) &amp; KV Cache Dimensioning Engine
           </h3>
-          <p className="text-xs text-stone-400">
+          <p className="text-xs text-neutral-400">
             Formulate total memory: M_total = M_weights + 2·L·B·S·H_kv·D_h·Bytes + M_workspace
           </p>
         </div>
@@ -80,8 +80,8 @@ export function GpuMemoryVramAllocationCalculator() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
         {/* Model Size */}
-        <div className="bg-stone-950 p-3 rounded-xl border border-stone-800 space-y-1.5">
-          <label className="text-stone-400 block font-medium">Model Parameters</label>
+        <div className="bg-[#111111] p-3 rounded-xl border border-[#111111] space-y-1.5">
+          <label className="text-neutral-400 block font-medium">Model Parameters</label>
           <div className="flex gap-1.5 flex-wrap">
             {[1.5, 3, 7, 14, 32, 70].map((p) => (
               <button
@@ -89,20 +89,20 @@ export function GpuMemoryVramAllocationCalculator() {
                 onClick={() => setParamsBillion(p)}
                 className={`px-2.5 py-1 rounded-lg font-mono text-xs transition-all ${
                   paramsBillion === p
-                    ? "bg-amber-500 text-stone-950 font-bold"
-                    : "bg-stone-800 text-stone-300 hover:bg-stone-700"
+                    ? "bg-amber-500 text-[#111111] font-bold"
+                    : "bg-[#262626] text-neutral-300 hover:bg-[#3F3F46]"
                 }`}
               >
                 {p}B
               </button>
             ))}
           </div>
-          <span className="text-[11px] text-stone-500 block">Current: {paramsBillion}B parameters</span>
+          <span className="text-[11px] text-[#6B6B6B] block">Current: {paramsBillion}B parameters</span>
         </div>
 
         {/* Quantization */}
-        <div className="bg-stone-950 p-3 rounded-xl border border-stone-800 space-y-1.5">
-          <label className="text-stone-400 block font-medium">Precision (Quantization)</label>
+        <div className="bg-[#111111] p-3 rounded-xl border border-[#111111] space-y-1.5">
+          <label className="text-neutral-400 block font-medium">Precision (Quantization)</label>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-1">
             {[
               { bits: 16, label: "FP16 (2B)" },
@@ -114,20 +114,20 @@ export function GpuMemoryVramAllocationCalculator() {
                 onClick={() => setPrecisionBits(q.bits)}
                 className={`p-1.5 rounded-lg text-center font-mono text-[11px] transition-all ${
                   precisionBits === q.bits
-                    ? "bg-amber-500 text-stone-950 font-bold"
-                    : "bg-stone-800 text-stone-300 hover:bg-stone-700"
+                    ? "bg-amber-500 text-[#111111] font-bold"
+                    : "bg-[#262626] text-neutral-300 hover:bg-[#3F3F46]"
                 }`}
               >
                 {q.label}
               </button>
             ))}
           </div>
-          <span className="text-[11px] text-stone-500 block">{precisionBytes} bytes / weight element</span>
+          <span className="text-[11px] text-[#6B6B6B] block">{precisionBytes} bytes / weight element</span>
         </div>
 
         {/* Concurrency & Sequence Length */}
-        <div className="bg-stone-950 p-3 rounded-xl border border-stone-800 space-y-1.5">
-          <div className="flex justify-between text-stone-400 font-medium">
+        <div className="bg-[#111111] p-3 rounded-xl border border-[#111111] space-y-1.5">
+          <div className="flex justify-between text-neutral-400 font-medium">
             <span>Context: {contextTokens.toLocaleString()} tokens</span>
           </div>
           <input
@@ -139,12 +139,12 @@ export function GpuMemoryVramAllocationCalculator() {
             onChange={(e) => setContextTokens(Number(e.target.value))}
             className="w-full accent-amber-500 cursor-pointer"
           />
-          <div className="flex justify-between items-center text-[11px] text-stone-400 pt-1">
+          <div className="flex justify-between items-center text-[11px] text-neutral-400 pt-1">
             <span>Active Batch (B):</span>
             <select
               value={batchSize}
               onChange={(e) => setBatchSize(Number(e.target.value))}
-              className="bg-stone-800 text-stone-200 px-2 py-0.5 rounded border border-stone-700 text-xs font-mono"
+              className="bg-[#262626] text-neutral-200 px-2 py-0.5 rounded border border-[#3F3F46] text-xs font-mono"
             >
               {[1, 2, 4, 8, 16, 32, 64].map((b) => (
                 <option key={b} value={b}>
@@ -156,15 +156,15 @@ export function GpuMemoryVramAllocationCalculator() {
         </div>
 
         {/* Attention Head Topology */}
-        <div className="bg-stone-950 p-3 rounded-xl border border-stone-800 space-y-1.5">
-          <label className="text-stone-400 block font-medium">Attention Architecture</label>
+        <div className="bg-[#111111] p-3 rounded-xl border border-[#111111] space-y-1.5">
+          <label className="text-neutral-400 block font-medium">Attention Architecture</label>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
             <button
               onClick={() => setUseGqa(true)}
               className={`p-1.5 rounded-lg text-xs font-mono transition-all ${
                 useGqa
                   ? "bg-emerald-600 text-white font-bold"
-                  : "bg-stone-800 text-stone-400 hover:bg-stone-700"
+                  : "bg-[#262626] text-neutral-400 hover:bg-[#3F3F46]"
               }`}
             >
               GQA (8 heads)
@@ -174,13 +174,13 @@ export function GpuMemoryVramAllocationCalculator() {
               className={`p-1.5 rounded-lg text-xs font-mono transition-all ${
                 !useGqa
                   ? "bg-amber-600 text-white font-bold"
-                  : "bg-stone-800 text-stone-400 hover:bg-stone-700"
+                  : "bg-[#262626] text-neutral-400 hover:bg-[#3F3F46]"
               }`}
             >
               MHA (32 heads)
             </button>
           </div>
-          <span className="text-[11px] text-stone-500 block">
+          <span className="text-[11px] text-[#6B6B6B] block">
             {useGqa ? "4x KV Cache compression" : "Standard 1:1 KV cache overhead"}
           </span>
         </div>
@@ -188,15 +188,15 @@ export function GpuMemoryVramAllocationCalculator() {
 
       {/* Target GPU Selector */}
       <div className="flex items-center gap-2 overflow-x-auto text-xs py-1">
-        <span className="text-stone-400 font-mono text-[11px] whitespace-nowrap">Target Hardware:</span>
+        <span className="text-neutral-400 font-mono text-[11px] whitespace-nowrap">Target Hardware:</span>
         {devices.map((d) => (
           <button
             key={d.vram}
             onClick={() => setDeviceVram(d.vram)}
             className={`px-3 py-1 rounded-lg font-mono text-xs whitespace-nowrap border transition-all ${
               deviceVram === d.vram
-                ? "bg-stone-800 text-amber-400 border-amber-500 font-bold"
-                : "border-stone-800 text-stone-400 hover:bg-stone-800"
+                ? "bg-[#262626] text-amber-400 border-amber-500 font-bold"
+                : "border-[#111111] text-neutral-400 hover:bg-[#262626]"
             }`}
           >
             {d.label} ({d.vram} GB)
@@ -206,37 +206,37 @@ export function GpuMemoryVramAllocationCalculator() {
 
       {/* Memory Breakdown Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-        <div className="p-3 rounded-xl bg-stone-950 border border-stone-800">
-          <span className="text-stone-500 block text-[11px]">Model Weights</span>
+        <div className="p-3 rounded-xl bg-[#111111] border border-[#111111]">
+          <span className="text-[#6B6B6B] block text-[11px]">Model Weights</span>
           <span className="text-base font-bold font-mono text-amber-400">{weightsGib.toFixed(2)} GiB</span>
-          <span className="text-[10px] text-stone-500 block">{paramsBillion}B @ {precisionBits}-bit</span>
+          <span className="text-[10px] text-[#6B6B6B] block">{paramsBillion}B @ {precisionBits}-bit</span>
         </div>
-        <div className="p-3 rounded-xl bg-stone-950 border border-stone-800">
-          <span className="text-stone-500 block text-[11px]">KV Cache Buffer</span>
-          <span className="text-base font-bold font-mono text-sky-400">{kvCacheGib.toFixed(2)} GiB</span>
-          <span className="text-[10px] text-stone-500 block">B={batchSize}, S={contextTokens}</span>
+        <div className="p-3 rounded-xl bg-[#111111] border border-[#111111]">
+          <span className="text-[#6B6B6B] block text-[11px]">KV Cache Buffer</span>
+          <span className="text-base font-bold font-mono text-neutral-300">{kvCacheGib.toFixed(2)} GiB</span>
+          <span className="text-[10px] text-[#6B6B6B] block">B={batchSize}, S={contextTokens}</span>
         </div>
-        <div className="p-3 rounded-xl bg-stone-950 border border-stone-800">
-          <span className="text-stone-500 block text-[11px]">Workspace &amp; Context</span>
-          <span className="text-base font-bold font-mono text-purple-400">{workspaceGib.toFixed(2)} GiB</span>
-          <span className="text-[10px] text-stone-500 block">CUDA runtime buffers</span>
+        <div className="p-3 rounded-xl bg-[#111111] border border-[#111111]">
+          <span className="text-[#6B6B6B] block text-[11px]">Workspace &amp; Context</span>
+          <span className="text-base font-bold font-mono text-[#FF8A57]">{workspaceGib.toFixed(2)} GiB</span>
+          <span className="text-[10px] text-[#6B6B6B] block">CUDA runtime buffers</span>
         </div>
-        <div className={`p-3 rounded-xl border ${isOom ? "bg-rose-950/30 border-rose-600/50" : "bg-stone-950 border-stone-800"}`}>
-          <span className="text-stone-500 block text-[11px]">Total VRAM Required</span>
+        <div className={`p-3 rounded-xl border ${isOom ? "bg-rose-950/30 border-rose-600/50" : "bg-[#111111] border-[#111111]"}`}>
+          <span className="text-[#6B6B6B] block text-[11px]">Total VRAM Required</span>
           <span className={`text-base font-bold font-mono ${isOom ? "text-rose-400" : "text-emerald-400"}`}>
             {totalVramGib.toFixed(2)} GiB
           </span>
-          <span className="text-[10px] text-stone-500 block">Limit: {deviceVram} GiB</span>
+          <span className="text-[10px] text-[#6B6B6B] block">Limit: {deviceVram} GiB</span>
         </div>
       </div>
 
       {/* Progress Bar Gauge */}
       <div className="space-y-1.5">
-        <div className="flex justify-between text-[11px] font-mono text-stone-400">
+        <div className="flex justify-between text-[11px] font-mono text-neutral-400">
           <span>VRAM Allocation Gauge</span>
           <span>{vramPercent.toFixed(1)}% ({totalVramGib.toFixed(2)} / {deviceVram} GiB)</span>
         </div>
-        <div className="w-full h-3 bg-stone-950 rounded-full overflow-hidden border border-stone-800 flex">
+        <div className="w-full h-3 bg-[#111111] rounded-full overflow-hidden border border-[#111111] flex">
           <div
             style={{ width: `${Math.min(100, (weightsGib / deviceVram) * 100)}%` }}
             className="bg-amber-500 h-full"
@@ -244,12 +244,12 @@ export function GpuMemoryVramAllocationCalculator() {
           />
           <div
             style={{ width: `${Math.min(100, (kvCacheGib / deviceVram) * 100)}%` }}
-            className="bg-sky-500 h-full"
+            className="bg-[#3F3F46] h-full"
             title="KV Cache"
           />
           <div
             style={{ width: `${Math.min(100, (workspaceGib / deviceVram) * 100)}%` }}
-            className="bg-purple-500 h-full"
+            className="bg-[#FF6B2C] h-full"
             title="Workspace"
           />
         </div>
@@ -283,27 +283,27 @@ export function LittlesLawQueueSaturationSimulator() {
   const queueDelaySec = isOverloaded ? queuedRequests / maxSafeArrivalRate : 0;
 
   return (
-    <div className="bg-stone-900 text-stone-100 p-5 rounded-2xl border border-stone-800 shadow-xl space-y-5">
-      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-stone-800 pb-3">
+    <div className="bg-[#111111] text-neutral-100 p-5 rounded-2xl border border-[#111111] shadow-xl space-y-5">
+      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-[#111111] pb-3">
         <div>
-          <h3 className="font-bold text-base text-stone-100 flex items-center gap-2">
+          <h3 className="font-bold text-base text-neutral-100 flex items-center gap-2">
             <TrendingUp className="text-emerald-400" size={18} />
             Little's Law (L = &lambda;·W) &amp; GPU Saturation Knee Simulator
           </h3>
-          <p className="text-xs text-stone-400">
+          <p className="text-xs text-neutral-400">
             Dimension capacity: arrival rate (&lambda;) &times; residence time (W) determines concurrent active sequences (L)
           </p>
         </div>
-        <div className="font-mono text-xs px-2.5 py-1 rounded bg-stone-950 border border-stone-800 text-stone-300">
+        <div className="font-mono text-xs px-2.5 py-1 rounded bg-[#111111] border border-[#111111] text-neutral-300">
           Capacity Limit: {maxConcurrencyThreshold} slots
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* Arrival Rate */}
-        <div className="bg-stone-950 p-4 rounded-xl border border-stone-800 space-y-2">
+        <div className="bg-[#111111] p-4 rounded-xl border border-[#111111] space-y-2">
           <div className="flex justify-between text-xs font-mono">
-            <span className="text-stone-400">Arrival Rate (&lambda;)</span>
+            <span className="text-neutral-400">Arrival Rate (&lambda;)</span>
             <span className="font-bold text-emerald-400">{arrivalRate} req/sec</span>
           </div>
           <input
@@ -314,14 +314,14 @@ export function LittlesLawQueueSaturationSimulator() {
             onChange={(e) => setArrivalRate(Number(e.target.value))}
             className="w-full accent-emerald-500 cursor-pointer"
           />
-          <span className="text-[11px] text-stone-500 block">API request rate entering gateway</span>
+          <span className="text-[11px] text-[#6B6B6B] block">API request rate entering gateway</span>
         </div>
 
         {/* Service Time */}
-        <div className="bg-stone-950 p-4 rounded-xl border border-stone-800 space-y-2">
+        <div className="bg-[#111111] p-4 rounded-xl border border-[#111111] space-y-2">
           <div className="flex justify-between text-xs font-mono">
-            <span className="text-stone-400">Mean Service Time (W)</span>
-            <span className="font-bold text-sky-400">{serviceTime.toFixed(1)} s</span>
+            <span className="text-neutral-400">Mean Service Time (W)</span>
+            <span className="font-bold text-neutral-300">{serviceTime.toFixed(1)} s</span>
           </div>
           <input
             type="range"
@@ -330,15 +330,15 @@ export function LittlesLawQueueSaturationSimulator() {
             step={0.1}
             value={serviceTime}
             onChange={(e) => setServiceTime(Number(e.target.value))}
-            className="w-full accent-sky-500 cursor-pointer"
+            className="w-full accent-[#555555] cursor-pointer"
           />
-          <span className="text-[11px] text-stone-500 block">Prefill + Decode streaming duration</span>
+          <span className="text-[11px] text-[#6B6B6B] block">Prefill + Decode streaming duration</span>
         </div>
 
         {/* GPU Engine Concurrency Slots */}
-        <div className="bg-stone-950 p-4 rounded-xl border border-stone-800 space-y-2">
+        <div className="bg-[#111111] p-4 rounded-xl border border-[#111111] space-y-2">
           <div className="flex justify-between text-xs font-mono">
-            <span className="text-stone-400">Engine VRAM Limit</span>
+            <span className="text-neutral-400">Engine VRAM Limit</span>
             <span className="font-bold text-amber-400">{maxConcurrencyThreshold} slots</span>
           </div>
           <input
@@ -350,52 +350,52 @@ export function LittlesLawQueueSaturationSimulator() {
             onChange={(e) => setMaxConcurrencyThreshold(Number(e.target.value))}
             className="w-full accent-amber-500 cursor-pointer"
           />
-          <span className="text-[11px] text-stone-500 block">Max active sequences supported in KV cache</span>
+          <span className="text-[11px] text-[#6B6B6B] block">Max active sequences supported in KV cache</span>
         </div>
       </div>
 
       {/* Result Metrics */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-        <div className="p-3 bg-stone-950 rounded-xl border border-stone-800">
-          <span className="text-stone-500 block text-[11px]">Little's Law Concurrency (L)</span>
-          <span className="text-xl font-bold font-mono text-stone-100">{inFlightRequests.toFixed(1)}</span>
-          <span className="text-[10px] text-stone-500 block">Simultaneous active requests</span>
+        <div className="p-3 bg-[#111111] rounded-xl border border-[#111111]">
+          <span className="text-[#6B6B6B] block text-[11px]">Little's Law Concurrency (L)</span>
+          <span className="text-xl font-bold font-mono text-neutral-100">{inFlightRequests.toFixed(1)}</span>
+          <span className="text-[10px] text-[#6B6B6B] block">Simultaneous active requests</span>
         </div>
-        <div className="p-3 bg-stone-950 rounded-xl border border-stone-800">
-          <span className="text-stone-500 block text-[11px]">System Operating Regime</span>
+        <div className="p-3 bg-[#111111] rounded-xl border border-[#111111]">
+          <span className="text-[#6B6B6B] block text-[11px]">System Operating Regime</span>
           <span className={`text-xs font-bold font-mono px-2 py-0.5 rounded inline-block mt-1 ${
             isOverloaded ? "bg-rose-500/20 text-rose-300" : "bg-emerald-500/20 text-emerald-300"
           }`}>
             {isOverloaded ? "SATURATED / COLLAPSE" : "STABLE EQUILIBRIUM"}
           </span>
-          <span className="text-[10px] text-stone-500 block mt-1">{(saturationRatio * 100).toFixed(0)}% capacity load</span>
+          <span className="text-[10px] text-[#6B6B6B] block mt-1">{(saturationRatio * 100).toFixed(0)}% capacity load</span>
         </div>
-        <div className="p-3 bg-stone-950 rounded-xl border border-stone-800">
-          <span className="text-stone-500 block text-[11px]">Inference Queue Stalled</span>
-          <span className={`text-xl font-bold font-mono ${queuedRequests > 0 ? "text-amber-400" : "text-stone-400"}`}>
+        <div className="p-3 bg-[#111111] rounded-xl border border-[#111111]">
+          <span className="text-[#6B6B6B] block text-[11px]">Inference Queue Stalled</span>
+          <span className={`text-xl font-bold font-mono ${queuedRequests > 0 ? "text-amber-400" : "text-neutral-400"}`}>
             {queuedRequests.toFixed(1)} reqs
           </span>
-          <span className="text-[10px] text-stone-500 block">Awaiting free KV blocks</span>
+          <span className="text-[10px] text-[#6B6B6B] block">Awaiting free KV blocks</span>
         </div>
-        <div className="p-3 bg-stone-950 rounded-xl border border-stone-800">
-          <span className="text-stone-500 block text-[11px]">Added Queue Latency</span>
+        <div className="p-3 bg-[#111111] rounded-xl border border-[#111111]">
+          <span className="text-[#6B6B6B] block text-[11px]">Added Queue Latency</span>
           <span className={`text-xl font-bold font-mono ${queueDelaySec > 0 ? "text-rose-400" : "text-emerald-400"}`}>
             +{queueDelaySec.toFixed(2)} s
           </span>
-          <span className="text-[10px] text-stone-500 block">TTFT penalty from queuing</span>
+          <span className="text-[10px] text-[#6B6B6B] block">TTFT penalty from queuing</span>
         </div>
       </div>
 
       {/* Visual Saturation Curve */}
-      <div className="bg-stone-950 p-4 rounded-xl border border-stone-800 space-y-2">
-        <div className="flex justify-between text-xs text-stone-400 font-mono">
+      <div className="bg-[#111111] p-4 rounded-xl border border-[#111111] space-y-2">
+        <div className="flex justify-between text-xs text-neutral-400 font-mono">
           <span>Throughput vs Load Saturation Curve</span>
           <span className={isOverloaded ? "text-rose-400 font-bold" : "text-emerald-400 font-bold"}>
             Operating Point: {inFlightRequests.toFixed(0)} concurrent sequences
           </span>
         </div>
-        <div className="relative h-12 bg-stone-900 rounded-lg overflow-hidden flex items-center px-4">
-          <div className="w-full flex items-center justify-between z-10 text-[11px] font-mono text-stone-400">
+        <div className="relative h-12 bg-[#111111] rounded-lg overflow-hidden flex items-center px-4">
+          <div className="w-full flex items-center justify-between z-10 text-[11px] font-mono text-neutral-400">
             <span>0 req/s (Idle)</span>
             <span className="text-amber-400 font-bold">Knee Point: {maxConcurrencyThreshold}</span>
             <span className="text-rose-400">Collapse Zone (&gt;{maxConcurrencyThreshold})</span>
@@ -408,7 +408,7 @@ export function LittlesLawQueueSaturationSimulator() {
             }`}
           />
         </div>
-        <p className="text-[11px] text-stone-500">
+        <p className="text-[11px] text-[#6B6B6B]">
           {isOverloaded
             ? "CRITICAL: The arrival rate exceeds GPU draining capacity. Admission control must shed requests or auto-scale inference pods."
             : "HEALTHY: The arrival rate is safely below the saturation knee. Requests enter the continuous batching loop without queue delay."}
@@ -441,14 +441,14 @@ export function TtftTpotLatencyDistributionVisualizer() {
   const perceivedLatencyMs = isStreaming ? ttftMs : totalDurationMs;
 
   return (
-    <div className="bg-stone-900 text-stone-100 p-5 rounded-2xl border border-stone-800 shadow-xl space-y-5">
-      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-stone-800 pb-3">
+    <div className="bg-[#111111] text-neutral-100 p-5 rounded-2xl border border-[#111111] shadow-xl space-y-5">
+      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-[#111111] pb-3">
         <div>
-          <h3 className="font-bold text-base text-stone-100 flex items-center gap-2">
-            <Clock className="text-sky-400" size={18} />
+          <h3 className="font-bold text-base text-neutral-100 flex items-center gap-2">
+            <Clock className="text-neutral-300" size={18} />
             TTFT vs. TPOT Latency Decomposition &amp; Streaming Perception
           </h3>
-          <p className="text-xs text-stone-400">
+          <p className="text-xs text-neutral-400">
             Total Latency = TTFT + (N_out - 1)&times;TPOT. Streaming slashes cognitive waiting perception.
           </p>
         </div>
@@ -468,10 +468,10 @@ export function TtftTpotLatencyDistributionVisualizer() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* Prompt Tokens */}
-        <div className="bg-stone-950 p-4 rounded-xl border border-stone-800 space-y-2">
+        <div className="bg-[#111111] p-4 rounded-xl border border-[#111111] space-y-2">
           <div className="flex justify-between text-xs font-mono">
-            <span className="text-stone-400">Prompt Context Tokens</span>
-            <span className="font-bold text-sky-400">{promptTokens.toLocaleString()} tokens</span>
+            <span className="text-neutral-400">Prompt Context Tokens</span>
+            <span className="font-bold text-neutral-300">{promptTokens.toLocaleString()} tokens</span>
           </div>
           <input
             type="range"
@@ -480,15 +480,15 @@ export function TtftTpotLatencyDistributionVisualizer() {
             step={100}
             value={promptTokens}
             onChange={(e) => setPromptTokens(Number(e.target.value))}
-            className="w-full accent-sky-500 cursor-pointer"
+            className="w-full accent-[#555555] cursor-pointer"
           />
-          <span className="text-[11px] text-stone-500 block">Prefill attention workload</span>
+          <span className="text-[11px] text-[#6B6B6B] block">Prefill attention workload</span>
         </div>
 
         {/* Output Tokens */}
-        <div className="bg-stone-950 p-4 rounded-xl border border-stone-800 space-y-2">
+        <div className="bg-[#111111] p-4 rounded-xl border border-[#111111] space-y-2">
           <div className="flex justify-between text-xs font-mono">
-            <span className="text-stone-400">Completion Output Tokens</span>
+            <span className="text-neutral-400">Completion Output Tokens</span>
             <span className="font-bold text-amber-400">{outputTokens} tokens</span>
           </div>
           <input
@@ -500,14 +500,14 @@ export function TtftTpotLatencyDistributionVisualizer() {
             onChange={(e) => setOutputTokens(Number(e.target.value))}
             className="w-full accent-amber-500 cursor-pointer"
           />
-          <span className="text-[11px] text-stone-500 block">Autoregressive decode steps</span>
+          <span className="text-[11px] text-[#6B6B6B] block">Autoregressive decode steps</span>
         </div>
 
         {/* In-Flight Queue Delay */}
-        <div className="bg-stone-950 p-4 rounded-xl border border-stone-800 space-y-2">
+        <div className="bg-[#111111] p-4 rounded-xl border border-[#111111] space-y-2">
           <div className="flex justify-between text-xs font-mono">
-            <span className="text-stone-400">Queue Contention Delay</span>
-            <span className="font-bold text-purple-400">{queueDelayMs} ms</span>
+            <span className="text-neutral-400">Queue Contention Delay</span>
+            <span className="font-bold text-[#FF8A57]">{queueDelayMs} ms</span>
           </div>
           <input
             type="range"
@@ -516,35 +516,35 @@ export function TtftTpotLatencyDistributionVisualizer() {
             step={50}
             value={queueDelayMs}
             onChange={(e) => setQueueDelayMs(Number(e.target.value))}
-            className="w-full accent-purple-500 cursor-pointer"
+            className="w-full accent-[#FF8A57] cursor-pointer"
           />
-          <span className="text-[11px] text-stone-500 block">Time spent waiting before GPU scheduling</span>
+          <span className="text-[11px] text-[#6B6B6B] block">Time spent waiting before GPU scheduling</span>
         </div>
       </div>
 
       {/* Latency Comparison Card */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
-        <div className="p-3 bg-stone-950 rounded-xl border border-stone-800">
-          <span className="text-stone-500 block text-[11px]">Time to First Token (TTFT)</span>
-          <span className="text-lg font-bold text-sky-400">{ttftMs.toFixed(0)} ms</span>
-          <span className="text-[10px] text-stone-500 block">Queue ({queueDelayMs}ms) + Prefill ({prefillMs.toFixed(0)}ms)</span>
+        <div className="p-3 bg-[#111111] rounded-xl border border-[#111111]">
+          <span className="text-[#6B6B6B] block text-[11px]">Time to First Token (TTFT)</span>
+          <span className="text-lg font-bold text-neutral-300">{ttftMs.toFixed(0)} ms</span>
+          <span className="text-[10px] text-[#6B6B6B] block">Queue ({queueDelayMs}ms) + Prefill ({prefillMs.toFixed(0)}ms)</span>
         </div>
-        <div className="p-3 bg-stone-950 rounded-xl border border-stone-800">
-          <span className="text-stone-500 block text-[11px]">Time Per Token (TPOT)</span>
+        <div className="p-3 bg-[#111111] rounded-xl border border-[#111111]">
+          <span className="text-[#6B6B6B] block text-[11px]">Time Per Token (TPOT)</span>
           <span className="text-lg font-bold text-amber-400">{tpotMs.toFixed(1)} ms</span>
-          <span className="text-[10px] text-stone-500 block">~{(1000 / tpotMs).toFixed(1)} tokens/sec per user</span>
+          <span className="text-[10px] text-[#6B6B6B] block">~{(1000 / tpotMs).toFixed(1)} tokens/sec per user</span>
         </div>
-        <div className="p-3 bg-stone-950 rounded-xl border border-stone-800">
-          <span className="text-stone-500 block text-[11px]">Total Completion Duration</span>
-          <span className="text-lg font-bold text-purple-400">{(totalDurationMs / 1000).toFixed(2)} s</span>
-          <span className="text-[10px] text-stone-500 block">Wall-clock socket lifetime</span>
+        <div className="p-3 bg-[#111111] rounded-xl border border-[#111111]">
+          <span className="text-[#6B6B6B] block text-[11px]">Total Completion Duration</span>
+          <span className="text-lg font-bold text-[#FF8A57]">{(totalDurationMs / 1000).toFixed(2)} s</span>
+          <span className="text-[10px] text-[#6B6B6B] block">Wall-clock socket lifetime</span>
         </div>
-        <div className="p-3 bg-stone-950 rounded-xl border border-emerald-900/40 bg-emerald-950/20">
-          <span className="text-stone-400 block text-[11px]">Perceived Human Wait</span>
+        <div className="p-3 bg-[#111111] rounded-xl border border-emerald-900/40 bg-emerald-950/20">
+          <span className="text-neutral-400 block text-[11px]">Perceived Human Wait</span>
           <span className="text-lg font-bold text-emerald-400">
             {isStreaming ? `${perceivedLatencyMs.toFixed(0)} ms` : `${(perceivedLatencyMs / 1000).toFixed(2)} s`}
           </span>
-          <span className="text-[10px] text-stone-500 block">
+          <span className="text-[10px] text-[#6B6B6B] block">
             {isStreaming ? "Immediate reading perception" : "User blocked at blank spinner"}
           </span>
         </div>
@@ -552,19 +552,19 @@ export function TtftTpotLatencyDistributionVisualizer() {
 
       {/* Latency Timeline Bar */}
       <div className="space-y-1.5 text-xs font-mono">
-        <div className="flex justify-between text-[11px] text-stone-400">
+        <div className="flex justify-between text-[11px] text-neutral-400">
           <span>Execution Latency Timeline Breakdown</span>
           <span>Total: {(totalDurationMs / 1000).toFixed(2)}s</span>
         </div>
-        <div className="w-full h-3 bg-stone-950 rounded-full overflow-hidden flex border border-stone-800">
+        <div className="w-full h-3 bg-[#111111] rounded-full overflow-hidden flex border border-[#111111]">
           <div
             style={{ width: `${(queueDelayMs / totalDurationMs) * 100}%` }}
-            className="bg-purple-500 h-full"
+            className="bg-[#FF6B2C] h-full"
             title="Queue Delay"
           />
           <div
             style={{ width: `${(prefillMs / totalDurationMs) * 100}%` }}
-            className="bg-sky-500 h-full"
+            className="bg-[#3F3F46] h-full"
             title="Prefill Phase"
           />
           <div
@@ -573,9 +573,9 @@ export function TtftTpotLatencyDistributionVisualizer() {
             title="Autoregressive Decode"
           />
         </div>
-        <div className="flex gap-4 text-[11px] text-stone-400 pt-1">
-          <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-purple-500 inline-block"></span> Queue Delay ({queueDelayMs}ms)</span>
-          <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-sky-500 inline-block"></span> Prefill ({prefillMs.toFixed(0)}ms)</span>
+        <div className="flex gap-4 text-[11px] text-neutral-400 pt-1">
+          <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span> Queue Delay ({queueDelayMs}ms)</span>
+          <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#3F3F46] inline-block"></span> Prefill ({prefillMs.toFixed(0)}ms)</span>
           <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-amber-500 inline-block"></span> Decode ({(decodeDurationMs / 1000).toFixed(2)}s)</span>
         </div>
       </div>
@@ -657,20 +657,20 @@ export function RedisSemanticAndPrefixCacheSimulator() {
   };
 
   return (
-    <div className="bg-stone-900 text-stone-100 p-5 rounded-2xl border border-stone-800 shadow-xl space-y-5">
-      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-stone-800 pb-3">
+    <div className="bg-[#111111] text-neutral-100 p-5 rounded-2xl border border-[#111111] shadow-xl space-y-5">
+      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-[#111111] pb-3">
         <div>
-          <h3 className="font-bold text-base text-stone-100 flex items-center gap-2">
+          <h3 className="font-bold text-base text-neutral-100 flex items-center gap-2">
             <Database className="text-amber-400" size={18} />
             Multi-Tier AI Cache Simulator (Exact, Prefix &amp; Semantic)
           </h3>
-          <p className="text-xs text-stone-400">
+          <p className="text-xs text-neutral-400">
             Compare latency and token billing across Redis Exact Key, RadixAttention KV Prefix, and Semantic Caching.
           </p>
         </div>
         <button
           onClick={handleRunInference}
-          className="px-4 py-2 rounded-xl text-xs font-bold font-mono bg-amber-500 text-stone-950 hover:bg-amber-400 transition-all flex items-center gap-1.5 shadow-md self-start sm:self-center"
+          className="px-4 py-2 rounded-xl text-xs font-bold font-mono bg-amber-500 text-[#111111] hover:bg-amber-400 transition-all flex items-center gap-1.5 shadow-md self-start sm:self-center"
         >
           <Play size={14} /> Send Test Request
         </button>
@@ -678,7 +678,7 @@ export function RedisSemanticAndPrefixCacheSimulator() {
 
       {/* Query Selector */}
       <div className="space-y-2">
-        <label className="text-xs font-mono text-stone-400 block">Select Candidate Prompt:</label>
+        <label className="text-xs font-mono text-neutral-400 block">Select Candidate Prompt:</label>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
           {samplePrompts.map((q, idx) => (
             <button
@@ -687,11 +687,11 @@ export function RedisSemanticAndPrefixCacheSimulator() {
               className={`p-3 rounded-xl text-left border transition-all ${
                 selectedPromptIdx === idx
                   ? "bg-amber-500/20 border-amber-500 text-amber-200 font-semibold"
-                  : "bg-stone-950 border-stone-800 text-stone-400 hover:bg-stone-850"
+                  : "bg-[#111111] border-[#111111] text-neutral-400 hover:bg-[#1C1C1C]"
               }`}
             >
               <div className="font-bold">{q.title}</div>
-              <div className="text-[11px] text-stone-500 truncate mt-0.5">{q.promptText}</div>
+              <div className="text-[11px] text-[#6B6B6B] truncate mt-0.5">{q.promptText}</div>
             </button>
           ))}
         </div>
@@ -699,10 +699,10 @@ export function RedisSemanticAndPrefixCacheSimulator() {
 
       {/* Cache Tier Toggles */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-        <div className="p-3 bg-stone-950 rounded-xl border border-stone-800 flex justify-between items-center">
+        <div className="p-3 bg-[#111111] rounded-xl border border-[#111111] flex justify-between items-center">
           <div>
-            <div className="font-bold text-stone-200">1. Redis Exact Cache</div>
-            <div className="text-[11px] text-stone-500">SHA-256 prompt hash (~3ms)</div>
+            <div className="font-bold text-neutral-200">1. Redis Exact Cache</div>
+            <div className="text-[11px] text-[#6B6B6B]">SHA-256 prompt hash (~3ms)</div>
           </div>
           <input
             type="checkbox"
@@ -711,10 +711,10 @@ export function RedisSemanticAndPrefixCacheSimulator() {
             className="accent-amber-500 w-4 h-4 cursor-pointer"
           />
         </div>
-        <div className="p-3 bg-stone-950 rounded-xl border border-stone-800 flex justify-between items-center">
+        <div className="p-3 bg-[#111111] rounded-xl border border-[#111111] flex justify-between items-center">
           <div>
-            <div className="font-bold text-stone-200">2. Semantic Vector Cache</div>
-            <div className="text-[11px] text-stone-500">Cosine &gt; 0.95 match (~28ms)</div>
+            <div className="font-bold text-neutral-200">2. Semantic Vector Cache</div>
+            <div className="text-[11px] text-[#6B6B6B]">Cosine &gt; 0.95 match (~28ms)</div>
           </div>
           <input
             type="checkbox"
@@ -723,10 +723,10 @@ export function RedisSemanticAndPrefixCacheSimulator() {
             className="accent-amber-500 w-4 h-4 cursor-pointer"
           />
         </div>
-        <div className="p-3 bg-stone-950 rounded-xl border border-stone-800 flex justify-between items-center">
+        <div className="p-3 bg-[#111111] rounded-xl border border-[#111111] flex justify-between items-center">
           <div>
-            <div className="font-bold text-stone-200">3. vLLM Prefix Cache</div>
-            <div className="text-[11px] text-stone-500">Shared rubric KV reuse (~850ms)</div>
+            <div className="font-bold text-neutral-200">3. vLLM Prefix Cache</div>
+            <div className="text-[11px] text-[#6B6B6B]">Shared rubric KV reuse (~850ms)</div>
           </div>
           <input
             type="checkbox"
@@ -738,13 +738,13 @@ export function RedisSemanticAndPrefixCacheSimulator() {
       </div>
 
       {/* Live Log Stream */}
-      <div className="bg-stone-950 p-4 rounded-xl border border-stone-800 space-y-2">
-        <div className="text-xs font-mono text-stone-400 flex justify-between">
+      <div className="bg-[#111111] p-4 rounded-xl border border-[#111111] space-y-2">
+        <div className="text-xs font-mono text-neutral-400 flex justify-between">
           <span>Inference Routing Log</span>
           <span>{simulationLog.length} requests logged</span>
         </div>
         {simulationLog.length === 0 ? (
-          <div className="text-stone-600 text-xs font-mono py-4 text-center">
+          <div className="text-[#555555] text-xs font-mono py-4 text-center">
             Click 'Send Test Request' to simulate cache resolution paths.
           </div>
         ) : (
@@ -752,15 +752,15 @@ export function RedisSemanticAndPrefixCacheSimulator() {
             {simulationLog.map((log, idx) => (
               <div
                 key={idx}
-                className="p-2.5 rounded-lg bg-stone-900 border border-stone-800 text-xs font-mono flex flex-col sm:flex-row justify-between sm:items-center gap-1.5"
+                className="p-2.5 rounded-lg bg-[#111111] border border-[#111111] text-xs font-mono flex flex-col sm:flex-row justify-between sm:items-center gap-1.5"
               >
                 <div className="space-y-0.5">
-                  <div className="text-stone-300 font-bold">{log.query}</div>
+                  <div className="text-neutral-300 font-bold">{log.query}</div>
                   <div className="text-amber-400 text-[11px]">{log.source}</div>
                 </div>
                 <div className="flex items-center gap-3 text-[11px]">
-                  <span className="text-stone-400">Latency: <strong className="text-sky-400">{log.latencyMs} ms</strong></span>
-                  <span className="text-stone-400">Cost: <strong className="text-emerald-400">${log.costUsd.toFixed(4)}</strong></span>
+                  <span className="text-neutral-400">Latency: <strong className="text-neutral-300">{log.latencyMs} ms</strong></span>
+                  <span className="text-neutral-400">Cost: <strong className="text-emerald-400">${log.costUsd.toFixed(4)}</strong></span>
                 </div>
               </div>
             ))}
@@ -836,14 +836,14 @@ export function CircuitBreakerStateSimulator() {
   };
 
   return (
-    <div className="bg-stone-900 text-stone-100 p-5 rounded-2xl border border-stone-800 shadow-xl space-y-5">
-      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-stone-800 pb-3">
+    <div className="bg-[#111111] text-neutral-100 p-5 rounded-2xl border border-[#111111] shadow-xl space-y-5">
+      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-[#111111] pb-3">
         <div>
-          <h3 className="font-bold text-base text-stone-100 flex items-center gap-2">
+          <h3 className="font-bold text-base text-neutral-100 flex items-center gap-2">
             <Activity className="text-rose-400" size={18} />
             Circuit Breaker State Machine &amp; Graceful Degradation Engine
           </h3>
-          <p className="text-xs text-stone-400">
+          <p className="text-xs text-neutral-400">
             Trips when primary inference cluster fails, shedding load and diverting to fallback models.
           </p>
         </div>
@@ -868,36 +868,36 @@ export function CircuitBreakerStateSimulator() {
           className={`p-4 rounded-xl border text-center transition-all ${
             state === "CLOSED"
               ? "bg-emerald-950/40 border-emerald-500 text-emerald-200 shadow-md"
-              : "bg-stone-950 border-stone-800 text-stone-500"
+              : "bg-[#111111] border-[#111111] text-[#6B6B6B]"
           }`}
         >
           <div className="font-bold text-sm">1. CLOSED</div>
           <div className="text-[11px] mt-1">Normal Operation</div>
-          <div className="text-[10px] text-stone-400 mt-2">Traffic routes 100% to Primary GPU cluster.</div>
+          <div className="text-[10px] text-neutral-400 mt-2">Traffic routes 100% to Primary GPU cluster.</div>
         </div>
 
         <div
           className={`p-4 rounded-xl border text-center transition-all ${
             state === "OPEN"
               ? "bg-rose-950/40 border-rose-500 text-rose-200 shadow-md"
-              : "bg-stone-950 border-stone-800 text-stone-500"
+              : "bg-[#111111] border-[#111111] text-[#6B6B6B]"
           }`}
         >
           <div className="font-bold text-sm">2. OPEN (Tripped)</div>
           <div className="text-[11px] mt-1">Fault Isolation</div>
-          <div className="text-[10px] text-stone-400 mt-2">Fails fast / routes 100% to Backup Lightweight API.</div>
+          <div className="text-[10px] text-neutral-400 mt-2">Fails fast / routes 100% to Backup Lightweight API.</div>
         </div>
 
         <div
           className={`p-4 rounded-xl border text-center transition-all ${
             state === "HALF_OPEN"
               ? "bg-amber-950/40 border-amber-500 text-amber-200 shadow-md"
-              : "bg-stone-950 border-stone-800 text-stone-500"
+              : "bg-[#111111] border-[#111111] text-[#6B6B6B]"
           }`}
         >
           <div className="font-bold text-sm">3. HALF-OPEN</div>
           <div className="text-[11px] mt-1">Probe Trial</div>
-          <div className="text-[10px] text-stone-400 mt-2">Sends single test request to check GPU health.</div>
+          <div className="text-[10px] text-neutral-400 mt-2">Sends single test request to check GPU health.</div>
         </div>
       </div>
 
@@ -928,32 +928,32 @@ export function CircuitBreakerStateSimulator() {
 
         <button
           onClick={handleReset}
-          className="px-3 py-2 rounded-xl text-xs font-mono bg-stone-800 hover:bg-stone-700 text-stone-300 transition-all flex items-center gap-1.5 ml-auto"
+          className="px-3 py-2 rounded-xl text-xs font-mono bg-[#262626] hover:bg-[#3F3F46] text-neutral-300 transition-all flex items-center gap-1.5 ml-auto"
         >
           <RotateCcw size={13} /> Reset Breaker
         </button>
       </div>
 
       {/* Active Routing Display */}
-      <div className="p-3.5 bg-stone-950 rounded-xl border border-stone-800 text-xs font-mono flex items-center justify-between">
+      <div className="p-3.5 bg-[#111111] rounded-xl border border-[#111111] text-xs font-mono flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Server size={14} className="text-stone-400" />
-          <span className="text-stone-400">Current Traffic Target:</span>
+          <Server size={14} className="text-neutral-400" />
+          <span className="text-neutral-400">Current Traffic Target:</span>
           <strong className={state === "OPEN" ? "text-amber-400" : "text-emerald-400"}>
             {state === "OPEN" ? "Secondary Fallback API (Lightweight 3B)" : "Primary High-Throughput GPU Cluster (vLLM 70B)"}
           </strong>
         </div>
-        <span className="text-stone-500">Failures: {failures} / {failureThreshold}</span>
+        <span className="text-[#6B6B6B]">Failures: {failures} / {failureThreshold}</span>
       </div>
 
       {/* Transition History Log */}
       <div className="space-y-1.5 text-xs font-mono">
-        <span className="text-stone-500 text-[11px] block">State Machine Transition Log</span>
+        <span className="text-[#6B6B6B] text-[11px] block">State Machine Transition Log</span>
         <div className="space-y-1">
           {eventLog.map((ev, i) => (
-            <div key={i} className="p-2 rounded bg-stone-950 border border-stone-800/80 text-[11px] flex items-center gap-2">
-              <span className="text-stone-500">[{ev.time}]</span>
-              <span className="text-stone-300">{ev.text}</span>
+            <div key={i} className="p-2 rounded bg-[#111111] border border-[#111111]/80 text-[11px] flex items-center gap-2">
+              <span className="text-[#6B6B6B]">[{ev.time}]</span>
+              <span className="text-neutral-300">{ev.text}</span>
             </div>
           ))}
         </div>

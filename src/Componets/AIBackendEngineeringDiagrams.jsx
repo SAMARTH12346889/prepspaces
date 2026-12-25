@@ -100,14 +100,14 @@ export function TokenBucketRateLimiterSimulator() {
   const fillPercentage = Math.min(100, Math.max(0, (tokens / capacity) * 100));
 
   return (
-    <div className="bg-stone-900 border border-stone-800 rounded-xl p-5 text-stone-200">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-800 gap-3">
+    <div className="bg-[#111111] border border-[#111111] rounded-xl p-5 text-neutral-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#111111] gap-3">
         <div>
           <h3 className="text-lg font-semibold text-white flex items-center gap-2">
             <Shield className="w-5 h-5 text-amber-400" />
             Token Bucket Rate Limiter (T_new = min(C, T_old + r·Δt))
           </h3>
-          <p className="text-xs text-stone-400 mt-1">
+          <p className="text-xs text-neutral-400 mt-1">
             Simulate Redis-backed atomic rate limiting with burst absorption and HTTP 429 Retry-After calculation.
           </p>
         </div>
@@ -124,7 +124,7 @@ export function TokenBucketRateLimiterSimulator() {
           </button>
           <button
             onClick={handleReset}
-            className="px-3 py-1.5 text-xs rounded bg-stone-800 hover:bg-stone-700 text-stone-300 font-medium flex items-center gap-1"
+            className="px-3 py-1.5 text-xs rounded bg-[#262626] hover:bg-[#3F3F46] text-neutral-300 font-medium flex items-center gap-1"
           >
             <RotateCcw size={14} /> Reset
           </button>
@@ -133,9 +133,9 @@ export function TokenBucketRateLimiterSimulator() {
 
       {/* Sliders and Controls */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4 text-xs">
-        <div className="p-3 bg-stone-950 rounded-lg border border-stone-800">
+        <div className="p-3 bg-[#111111] rounded-lg border border-[#111111]">
           <div className="flex justify-between items-center mb-1">
-            <span className="text-stone-400">Max Bucket Capacity ($C$):</span>
+            <span className="text-neutral-400">Max Bucket Capacity ($C$):</span>
             <span className="font-mono text-amber-400 font-bold">{capacity} tokens</span>
           </div>
           <input
@@ -153,9 +153,9 @@ export function TokenBucketRateLimiterSimulator() {
           />
         </div>
 
-        <div className="p-3 bg-stone-950 rounded-lg border border-stone-800">
+        <div className="p-3 bg-[#111111] rounded-lg border border-[#111111]">
           <div className="flex justify-between items-center mb-1">
-            <span className="text-stone-400">Refill Rate ($r$):</span>
+            <span className="text-neutral-400">Refill Rate ($r$):</span>
             <span className="font-mono text-emerald-400 font-bold">{refillRate} tokens / sec</span>
           </div>
           <input
@@ -173,11 +173,11 @@ export function TokenBucketRateLimiterSimulator() {
       {/* Bucket Gauge and Dispatcher */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
         {/* Bucket Visualization */}
-        <div className="md:col-span-5 p-4 bg-stone-950 rounded-xl border border-stone-800 flex flex-col items-center">
-          <span className="text-xs text-stone-400 font-mono mb-2 uppercase tracking-wider">
+        <div className="md:col-span-5 p-4 bg-[#111111] rounded-xl border border-[#111111] flex flex-col items-center">
+          <span className="text-xs text-neutral-400 font-mono mb-2 uppercase tracking-wider">
             Token Reservoir
           </span>
-          <div className="w-32 h-44 border-2 border-stone-700 rounded-b-2xl relative overflow-hidden bg-stone-900/60 shadow-inner flex flex-col justify-end">
+          <div className="w-32 h-44 border-2 border-[#3F3F46] rounded-b-2xl relative overflow-hidden bg-[#111111]/60 shadow-inner flex flex-col justify-end">
             <div
               className={`w-full transition-all duration-200 ${
                 tokens < 1
@@ -192,7 +192,7 @@ export function TokenBucketRateLimiterSimulator() {
             </div>
           </div>
           <div className="mt-3 font-mono text-sm font-bold text-white">
-            {tokens.toFixed(1)} / {capacity} <span className="text-xs text-stone-400 font-normal">tokens</span>
+            {tokens.toFixed(1)} / {capacity} <span className="text-xs text-neutral-400 font-normal">tokens</span>
           </div>
         </div>
 
@@ -201,37 +201,37 @@ export function TokenBucketRateLimiterSimulator() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <button
               onClick={() => handleConsume(1)}
-              className="p-3 bg-stone-800 hover:bg-stone-700 active:scale-95 text-stone-100 rounded-lg text-xs font-bold border border-stone-700 flex flex-col items-center gap-1"
+              className="p-3 bg-[#262626] hover:bg-[#3F3F46] active:scale-95 text-neutral-100 rounded-lg text-xs font-bold border border-[#3F3F46] flex flex-col items-center gap-1"
             >
               <Play size={14} className="text-emerald-400" />
               <span>Send 1 Req</span>
-              <span className="text-[10px] text-stone-400 font-mono">1 Token</span>
+              <span className="text-[10px] text-neutral-400 font-mono">1 Token</span>
             </button>
             <button
               onClick={() => handleConsume(3)}
-              className="p-3 bg-stone-800 hover:bg-stone-700 active:scale-95 text-stone-100 rounded-lg text-xs font-bold border border-stone-700 flex flex-col items-center gap-1"
+              className="p-3 bg-[#262626] hover:bg-[#3F3F46] active:scale-95 text-neutral-100 rounded-lg text-xs font-bold border border-[#3F3F46] flex flex-col items-center gap-1"
             >
               <Zap size={14} className="text-amber-400" />
               <span>AI Prompt</span>
-              <span className="text-[10px] text-stone-400 font-mono">3 Tokens</span>
+              <span className="text-[10px] text-neutral-400 font-mono">3 Tokens</span>
             </button>
             <button
               onClick={() => handleConsume(6)}
-              className="p-3 bg-stone-800 hover:bg-stone-700 active:scale-95 text-stone-100 rounded-lg text-xs font-bold border border-stone-700 flex flex-col items-center gap-1"
+              className="p-3 bg-[#262626] hover:bg-[#3F3F46] active:scale-95 text-neutral-100 rounded-lg text-xs font-bold border border-[#3F3F46] flex flex-col items-center gap-1"
             >
               <AlertTriangle size={14} className="text-rose-400" />
               <span>Burst (6 Req)</span>
-              <span className="text-[10px] text-stone-400 font-mono">6 Tokens</span>
+              <span className="text-[10px] text-neutral-400 font-mono">6 Tokens</span>
             </button>
           </div>
 
           {/* Telemetry Stream Output */}
-          <div className="p-3 bg-stone-950 rounded-lg border border-stone-800 font-mono text-xs min-h-[140px] max-h-[160px] overflow-y-auto space-y-1">
-            <div className="text-[10px] text-stone-500 uppercase tracking-wider pb-1 border-b border-stone-800">
+          <div className="p-3 bg-[#111111] rounded-lg border border-[#111111] font-mono text-xs min-h-[140px] max-h-[160px] overflow-y-auto space-y-1">
+            <div className="text-[10px] text-[#6B6B6B] uppercase tracking-wider pb-1 border-b border-[#111111]">
               API Request Telemetry (Redis Lua Counter)
             </div>
             {requestLog.length === 0 ? (
-              <div className="text-stone-600 italic pt-6 text-center">
+              <div className="text-[#555555] italic pt-6 text-center">
                 Click a button above to dispatch requests through the rate limiter...
               </div>
             ) : (
@@ -250,7 +250,7 @@ export function TokenBucketRateLimiterSimulator() {
                     )}
                     <span>{log.detail}</span>
                   </span>
-                  <span className="text-[10px] text-stone-500">{log.time}</span>
+                  <span className="text-[10px] text-[#6B6B6B]">{log.time}</span>
                 </div>
               ))
             )}
@@ -279,10 +279,10 @@ export function AsyncEventLoopConcurrencySimulator() {
   const timerRef = useRef(null);
 
   const tasks = [
-    { id: "auth", name: "1. Token JWT Verification", duration: 150, color: "bg-sky-500" },
+    { id: "auth", name: "1. Token JWT Verification", duration: 150, color: "bg-[#3F3F46]" },
     { id: "db", name: "2. PostgreSQL Query (User Profile)", duration: 350, color: "bg-emerald-500" },
     { id: "llm", name: "3. Upstream LLM Stream Call (Gemini/Groq)", duration: 900, color: "bg-amber-500" },
-    { id: "file", name: "4. Resume PDF Parse (S3/Disk)", duration: 450, color: "bg-purple-500" }
+    { id: "file", name: "4. Resume PDF Parse (S3/Disk)", duration: 450, color: "bg-[#FF6B2C]" }
   ];
 
   const handleStartSimulation = () => {
@@ -351,26 +351,26 @@ export function AsyncEventLoopConcurrencySimulator() {
   const asyncEstimatedTotal = Math.max(...tasks.map((t) => t.duration)); // 900ms
 
   return (
-    <div className="bg-stone-900 border border-stone-800 rounded-xl p-5 text-stone-200">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-800 gap-3">
+    <div className="bg-[#111111] border border-[#111111] rounded-xl p-5 text-neutral-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#111111] gap-3">
         <div>
           <h3 className="text-lg font-semibold text-white flex items-center gap-2">
             <Zap className="w-5 h-5 text-emerald-400" />
             Async Event Loop vs Synchronous Blocking Execution
           </h3>
-          <p className="text-xs text-stone-400 mt-1">
+          <p className="text-xs text-neutral-400 mt-1">
             Compare sequential thread blocking with non-blocking cooperative coroutine scheduling across 4 typical AI I/O tasks.
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <div className="flex bg-stone-950 p-1 rounded-lg border border-stone-800 text-xs">
+          <div className="flex bg-[#111111] p-1 rounded-lg border border-[#111111] text-xs">
             <button
               onClick={() => {
                 setMode("sync");
                 handleReset();
               }}
               className={`px-3 py-1 rounded font-bold transition-all ${
-                mode === "sync" ? "bg-rose-700 text-white" : "text-stone-400 hover:text-white"
+                mode === "sync" ? "bg-rose-700 text-white" : "text-neutral-400 hover:text-white"
               }`}
             >
               Sync (def)
@@ -381,7 +381,7 @@ export function AsyncEventLoopConcurrencySimulator() {
                 handleReset();
               }}
               className={`px-3 py-1 rounded font-bold transition-all ${
-                mode === "async" ? "bg-emerald-600 text-white" : "text-stone-400 hover:text-white"
+                mode === "async" ? "bg-emerald-600 text-white" : "text-neutral-400 hover:text-white"
               }`}
             >
               Async (async def)
@@ -390,7 +390,7 @@ export function AsyncEventLoopConcurrencySimulator() {
           <button
             disabled={isRunning}
             onClick={handleStartSimulation}
-            className="px-3 py-1.5 text-xs rounded bg-stone-100 hover:bg-white text-stone-900 font-bold flex items-center gap-1 disabled:opacity-40"
+            className="px-3 py-1.5 text-xs rounded bg-[#F4F4F5] hover:bg-white text-[#111111] font-bold flex items-center gap-1 disabled:opacity-40"
           >
             <Play size={14} /> Run
           </button>
@@ -403,37 +403,37 @@ export function AsyncEventLoopConcurrencySimulator() {
           className={`p-3 rounded-lg border ${
             mode === "sync"
               ? "bg-rose-950/40 border-rose-800 text-rose-200"
-              : "bg-stone-950 border-stone-800 text-stone-500"
+              : "bg-[#111111] border-[#111111] text-[#6B6B6B]"
           }`}
         >
           <div className="font-bold uppercase text-[10px] mb-1">Synchronous (Blocking WSGI)</div>
           <div>Total Latency: ~{syncEstimatedTotal} ms (Sum of all tasks)</div>
-          <div className="text-[11px] text-stone-400 mt-0.5">Single thread blocks on each I/O wait sequentially.</div>
+          <div className="text-[11px] text-neutral-400 mt-0.5">Single thread blocks on each I/O wait sequentially.</div>
         </div>
         <div
           className={`p-3 rounded-lg border ${
             mode === "async"
               ? "bg-emerald-950/40 border-emerald-800 text-emerald-200"
-              : "bg-stone-950 border-stone-800 text-stone-500"
+              : "bg-[#111111] border-[#111111] text-[#6B6B6B]"
           }`}
         >
           <div className="font-bold uppercase text-[10px] mb-1">Asynchronous (FastAPI + ASGI)</div>
           <div>Total Latency: ~{asyncEstimatedTotal} ms (Max of longest task)</div>
-          <div className="text-[11px] text-stone-400 mt-0.5">Event loop yields context during I/O wait, overlapping tasks.</div>
+          <div className="text-[11px] text-neutral-400 mt-0.5">Event loop yields context during I/O wait, overlapping tasks.</div>
         </div>
       </div>
 
       {/* Concurrent Task Progress Bars */}
-      <div className="space-y-3 p-4 bg-stone-950 rounded-xl border border-stone-800">
+      <div className="space-y-3 p-4 bg-[#111111] rounded-xl border border-[#111111]">
         {tasks.map((task) => {
           const pct = progress[task.id] || 0;
           return (
             <div key={task.id} className="text-xs">
               <div className="flex justify-between items-center mb-1 font-mono">
-                <span className="text-stone-300 font-medium">{task.name}</span>
-                <span className="text-stone-500">{task.duration} ms ({pct}%)</span>
+                <span className="text-neutral-300 font-medium">{task.name}</span>
+                <span className="text-[#6B6B6B]">{task.duration} ms ({pct}%)</span>
               </div>
-              <div className="w-full h-3 bg-stone-800 rounded-full overflow-hidden">
+              <div className="w-full h-3 bg-[#262626] rounded-full overflow-hidden">
                 <div
                   className={`h-full ${task.color} transition-all duration-100`}
                   style={{ width: `${pct}%` }}
@@ -445,15 +445,15 @@ export function AsyncEventLoopConcurrencySimulator() {
       </div>
 
       {/* Benchmark Summary Footer */}
-      <div className="mt-4 p-3 bg-stone-950 rounded-lg border border-stone-800 flex items-center justify-between text-xs font-mono">
-        <span className="text-stone-400">Execution Status:</span>
+      <div className="mt-4 p-3 bg-[#111111] rounded-lg border border-[#111111] flex items-center justify-between text-xs font-mono">
+        <span className="text-neutral-400">Execution Status:</span>
         <span className="font-bold text-white">
           {isRunning ? (
             <span className="text-amber-400 animate-pulse">Running Tasks in {mode.toUpperCase()} Mode...</span>
           ) : totalTimeMs > 0 ? (
             <span className="text-emerald-400">Completed in ~{mode === "sync" ? syncEstimatedTotal : asyncEstimatedTotal} ms</span>
           ) : (
-            <span className="text-stone-500">Ready to execute</span>
+            <span className="text-[#6B6B6B]">Ready to execute</span>
           )}
         </span>
       </div>
@@ -487,14 +487,14 @@ export function JwtTokenInspectorDebugger() {
   const signatureDisplay = isTampered ? "INVALID_UNMATCHED_SIGNATURE_HASH" : validSignatureB64;
 
   return (
-    <div className="bg-stone-900 border border-stone-800 rounded-xl p-5 text-stone-200">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-800 gap-3">
+    <div className="bg-[#111111] border border-[#111111] rounded-xl p-5 text-neutral-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#111111] gap-3">
         <div>
           <h3 className="text-lg font-semibold text-white flex items-center gap-2">
             <Lock className="w-5 h-5 text-rose-400" />
             JSON Web Token (JWT) Anatomy & Cryptographic Verification
           </h3>
-          <p className="text-xs text-stone-400 mt-1">
+          <p className="text-xs text-neutral-400 mt-1">
             Inspect the 3 token segments (Header, Payload, Signature) and simulate what happens when an attacker tampers with claims.
           </p>
         </div>
@@ -504,7 +504,7 @@ export function JwtTokenInspectorDebugger() {
             className={`px-3 py-1.5 text-xs rounded font-bold flex items-center gap-1.5 transition-all ${
               isTampered
                 ? "bg-red-600 text-white"
-                : "bg-stone-800 hover:bg-stone-700 text-stone-300"
+                : "bg-[#262626] hover:bg-[#3F3F46] text-neutral-300"
             }`}
           >
             <AlertTriangle size={14} className={isTampered ? "text-white" : "text-amber-400"} />
@@ -515,48 +515,48 @@ export function JwtTokenInspectorDebugger() {
 
       {/* Claims Editor */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-4 text-xs">
-        <div className="p-2.5 bg-stone-950 rounded-lg border border-stone-800">
-          <label className="text-stone-400 block mb-1">Subject (User ID):</label>
+        <div className="p-2.5 bg-[#111111] rounded-lg border border-[#111111]">
+          <label className="text-neutral-400 block mb-1">Subject (User ID):</label>
           <input
             type="text"
             value={userId}
             onChange={(e) => setUserId(e.target.value)}
-            className="w-full bg-stone-900 border border-stone-700 rounded px-2 py-1 text-white font-mono"
+            className="w-full bg-[#111111] border border-[#3F3F46] rounded px-2 py-1 text-white font-mono"
           />
         </div>
-        <div className="p-2.5 bg-stone-950 rounded-lg border border-stone-800">
-          <label className="text-stone-400 block mb-1">Assigned Role:</label>
+        <div className="p-2.5 bg-[#111111] rounded-lg border border-[#111111]">
+          <label className="text-neutral-400 block mb-1">Assigned Role:</label>
           <select
             value={role}
             onChange={(e) => setRole(e.target.value)}
-            className="w-full bg-stone-900 border border-stone-700 rounded px-2 py-1 text-white font-mono"
+            className="w-full bg-[#111111] border border-[#3F3F46] rounded px-2 py-1 text-white font-mono"
           >
             <option value="student">student</option>
             <option value="instructor">instructor</option>
             <option value="admin">admin</option>
           </select>
         </div>
-        <div className="p-2.5 bg-stone-950 rounded-lg border border-stone-800">
-          <label className="text-stone-400 block mb-1">Daily Token Budget:</label>
+        <div className="p-2.5 bg-[#111111] rounded-lg border border-[#111111]">
+          <label className="text-neutral-400 block mb-1">Daily Token Budget:</label>
           <input
             type="number"
             value={tokenQuota}
             onChange={(e) => setTokenQuota(Number(e.target.value))}
-            className="w-full bg-stone-900 border border-stone-700 rounded px-2 py-1 text-white font-mono"
+            className="w-full bg-[#111111] border border-[#3F3F46] rounded px-2 py-1 text-white font-mono"
           />
         </div>
       </div>
 
       {/* Raw JWT Token Display */}
-      <div className="p-3 bg-stone-950 rounded-xl border border-stone-800 my-4 font-mono text-xs break-all leading-relaxed">
-        <div className="text-[10px] text-stone-500 uppercase tracking-wider mb-1">
+      <div className="p-3 bg-[#111111] rounded-xl border border-[#111111] my-4 font-mono text-xs break-all leading-relaxed">
+        <div className="text-[10px] text-[#6B6B6B] uppercase tracking-wider mb-1">
           Raw Encoded Token (HTTP Header: Authorization: Bearer &lt;token&gt;)
         </div>
         <span className="text-rose-400">{headerB64}</span>
-        <span className="text-stone-600 font-bold">.</span>
-        <span className="text-purple-400">{payloadB64}</span>
-        <span className="text-stone-600 font-bold">.</span>
-        <span className={isTampered ? "text-red-500 bg-red-950/60 px-1 rounded animate-pulse" : "text-sky-400"}>
+        <span className="text-[#555555] font-bold">.</span>
+        <span className="text-[#FF8A57]">{payloadB64}</span>
+        <span className="text-[#555555] font-bold">.</span>
+        <span className={isTampered ? "text-red-500 bg-red-950/60 px-1 rounded animate-pulse" : "text-neutral-300"}>
           {signatureDisplay}
         </span>
       </div>
@@ -566,26 +566,26 @@ export function JwtTokenInspectorDebugger() {
         {/* Header */}
         <div className="p-3 rounded-lg border border-rose-900/60 bg-rose-950/20">
           <span className="text-rose-400 font-bold block mb-1.5 uppercase text-[10px]">1. Header (Algorithm)</span>
-          <pre className="text-stone-300 text-[11px] overflow-x-auto">
+          <pre className="text-neutral-300 text-[11px] overflow-x-auto">
             {JSON.stringify(headerObj, null, 2)}
           </pre>
         </div>
 
         {/* Payload */}
-        <div className="p-3 rounded-lg border border-purple-900/60 bg-purple-950/20">
-          <span className="text-purple-400 font-bold block mb-1.5 uppercase text-[10px]">
+        <div className="p-3 rounded-lg border border-[#C2410C]/60 bg-[#9A3412]/20">
+          <span className="text-[#FF8A57] font-bold block mb-1.5 uppercase text-[10px]">
             2. Payload (Claims) {isTampered && <span className="text-red-400 font-bold">(TAMPERED)</span>}
           </span>
-          <pre className="text-stone-300 text-[11px] overflow-x-auto">
+          <pre className="text-neutral-300 text-[11px] overflow-x-auto">
             {JSON.stringify(payloadObj, null, 2)}
           </pre>
         </div>
 
         {/* Signature Verification Status */}
-        <div className="p-3 rounded-lg border border-sky-900/60 bg-sky-950/20 flex flex-col justify-between">
+        <div className="p-3 rounded-lg border border-[#3F3F46]/60 bg-[#111111]/20 flex flex-col justify-between">
           <div>
-            <span className="text-sky-400 font-bold block mb-1.5 uppercase text-[10px]">3. Verification Status</span>
-            <p className="text-[11px] text-stone-400 leading-normal">
+            <span className="text-neutral-300 font-bold block mb-1.5 uppercase text-[10px]">3. Verification Status</span>
+            <p className="text-[11px] text-neutral-400 leading-normal">
               HMACSHA256(Base64(Header) + "." + Base64(Payload), SECRET_KEY)
             </p>
           </div>
@@ -651,24 +651,24 @@ export function SseVsWebSocketProtocolComparator() {
   const current = protocols.find((p) => p.id === selectedProtocol);
 
   return (
-    <div className="bg-stone-900 border border-stone-800 rounded-xl p-5 text-stone-200">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-800 gap-3">
+    <div className="bg-[#111111] border border-[#111111] rounded-xl p-5 text-neutral-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#111111] gap-3">
         <div>
           <h3 className="text-lg font-semibold text-white flex items-center gap-2">
-            <Server className="w-5 h-5 text-sky-400" />
+            <Server className="w-5 h-5 text-neutral-300" />
             Communication Protocol Matrix: REST vs SSE vs WebSockets
           </h3>
-          <p className="text-xs text-stone-400 mt-1">
+          <p className="text-xs text-neutral-400 mt-1">
             Compare connection lifecycle, header overhead, and ideal AI workload fit across network protocols.
           </p>
         </div>
-        <div className="flex bg-stone-950 p-1 rounded-lg border border-stone-800 text-xs">
+        <div className="flex bg-[#111111] p-1 rounded-lg border border-[#111111] text-xs">
           {protocols.map((p) => (
             <button
               key={p.id}
               onClick={() => setSelectedProtocol(p.id)}
               className={`px-3 py-1 rounded font-bold transition-all ${
-                selectedProtocol === p.id ? "bg-sky-600 text-white" : "text-stone-400 hover:text-white"
+                selectedProtocol === p.id ? "bg-[#262626] text-white" : "text-neutral-400 hover:text-white"
               }`}
             >
               {p.id.toUpperCase()}
@@ -679,40 +679,40 @@ export function SseVsWebSocketProtocolComparator() {
 
       {/* Protocol Architecture Detail */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4 text-xs font-mono">
-        <div className="p-4 bg-stone-950 rounded-xl border border-stone-800 space-y-3">
+        <div className="p-4 bg-[#111111] rounded-xl border border-[#111111] space-y-3">
           <div>
-            <span className="text-stone-500 uppercase text-[10px] block mb-0.5">Protocol Name</span>
+            <span className="text-[#6B6B6B] uppercase text-[10px] block mb-0.5">Protocol Name</span>
             <span className="text-white font-bold text-sm">{current.name}</span>
           </div>
           <div>
-            <span className="text-stone-500 uppercase text-[10px] block mb-0.5">Data Flow Direction</span>
+            <span className="text-[#6B6B6B] uppercase text-[10px] block mb-0.5">Data Flow Direction</span>
             <span className="text-amber-400">{current.direction}</span>
           </div>
           <div>
-            <span className="text-stone-500 uppercase text-[10px] block mb-0.5">Connection State</span>
+            <span className="text-[#6B6B6B] uppercase text-[10px] block mb-0.5">Connection State</span>
             <span className="text-emerald-400">{current.connection}</span>
           </div>
           <div>
-            <span className="text-stone-500 uppercase text-[10px] block mb-0.5">Frame / Header Overhead</span>
-            <span className="text-stone-300">{current.overhead}</span>
+            <span className="text-[#6B6B6B] uppercase text-[10px] block mb-0.5">Frame / Header Overhead</span>
+            <span className="text-neutral-300">{current.overhead}</span>
           </div>
         </div>
 
-        <div className="p-4 bg-stone-950 rounded-xl border border-stone-800 flex flex-col justify-between">
+        <div className="p-4 bg-[#111111] rounded-xl border border-[#111111] flex flex-col justify-between">
           <div>
-            <span className="text-stone-500 uppercase text-[10px] block mb-1">Production AI Fit</span>
+            <span className="text-[#6B6B6B] uppercase text-[10px] block mb-1">Production AI Fit</span>
             <div className="p-2.5 rounded bg-emerald-950/40 border border-emerald-800/80 text-emerald-200 mb-3">
               <strong>Ideal Use Case:</strong> {current.bestFor}
             </div>
 
-            <span className="text-stone-500 uppercase text-[10px] block mb-1">Tradeoff / Limitation</span>
+            <span className="text-[#6B6B6B] uppercase text-[10px] block mb-1">Tradeoff / Limitation</span>
             <div className="p-2.5 rounded bg-rose-950/40 border border-rose-800/80 text-rose-200">
               <strong>Consideration:</strong> {current.drawback}
             </div>
           </div>
 
-          <div className="mt-4 pt-3 border-t border-stone-800 text-[11px] text-stone-400">
-            <strong>Sample Pattern:</strong> <code className="text-sky-300">{current.sample}</code>
+          <div className="mt-4 pt-3 border-t border-[#111111] text-[11px] text-neutral-400">
+            <strong>Sample Pattern:</strong> <code className="text-neutral-300">{current.sample}</code>
           </div>
         </div>
       </div>
@@ -788,14 +788,14 @@ export function RbacVsBolaObjectAuthorizationAuditor() {
   }
 
   return (
-    <div className="bg-stone-900 border border-stone-800 rounded-xl p-5 text-stone-200">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-800 gap-3">
+    <div className="bg-[#111111] border border-[#111111] rounded-xl p-5 text-neutral-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#111111] gap-3">
         <div>
           <h3 className="text-lg font-semibold text-white flex items-center gap-2">
             <Layers className="w-5 h-5 text-rose-400" />
             OWASP #1: Broken Object-Level Authorization (BOLA / IDOR) Auditor
           </h3>
-          <p className="text-xs text-stone-400 mt-1">
+          <p className="text-xs text-neutral-400 mt-1">
             Test how attackers exploit missing ownership verification to view other users' private interview scores.
           </p>
         </div>
@@ -816,12 +816,12 @@ export function RbacVsBolaObjectAuthorizationAuditor() {
 
       {/* Control Bar: Caller Identity & Target Resource */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-4 text-xs font-mono">
-        <div className="p-3 bg-stone-950 rounded-lg border border-stone-800">
-          <label className="text-stone-400 block mb-1">Authenticated Requesting User:</label>
+        <div className="p-3 bg-[#111111] rounded-lg border border-[#111111]">
+          <label className="text-neutral-400 block mb-1">Authenticated Requesting User:</label>
           <select
             value={currentUser}
             onChange={(e) => setCurrentUser(e.target.value)}
-            className="w-full bg-stone-900 border border-stone-700 rounded px-2.5 py-1.5 text-white font-mono"
+            className="w-full bg-[#111111] border border-[#3F3F46] rounded px-2.5 py-1.5 text-white font-mono"
           >
             <option value="student_a">Student A (Alice) — ID: student_a</option>
             <option value="student_b">Student B (Bob) — ID: student_b</option>
@@ -829,14 +829,14 @@ export function RbacVsBolaObjectAuthorizationAuditor() {
           </select>
         </div>
 
-        <div className="p-3 bg-stone-950 rounded-lg border border-stone-800">
-          <label className="text-stone-400 block mb-1">Target Endpoint URL:</label>
+        <div className="p-3 bg-[#111111] rounded-lg border border-[#111111]">
+          <label className="text-neutral-400 block mb-1">Target Endpoint URL:</label>
           <div className="flex items-center gap-2">
             <span className="text-emerald-400 font-bold">GET</span>
             <select
               value={targetInterviewId}
               onChange={(e) => setTargetInterviewId(Number(e.target.value))}
-              className="flex-1 bg-stone-900 border border-stone-700 rounded px-2.5 py-1.5 text-white font-mono"
+              className="flex-1 bg-[#111111] border border-[#3F3F46] rounded px-2.5 py-1.5 text-white font-mono"
             >
               <option value={500}>/api/v1/interviews/500 (Owner: Bob / Student B)</option>
               <option value={501}>/api/v1/interviews/501 (Owner: Alice / Student A)</option>
@@ -868,7 +868,7 @@ export function RbacVsBolaObjectAuthorizationAuditor() {
             </div>
           </div>
         ) : (
-          <div className="p-3.5 rounded-xl bg-stone-950 border border-stone-800 text-stone-300 text-xs flex items-start gap-2.5">
+          <div className="p-3.5 rounded-xl bg-[#111111] border border-[#111111] text-neutral-300 text-xs flex items-start gap-2.5">
             <CheckCircle2 size={18} className="text-emerald-400 shrink-0 mt-0.5" />
             <div>
               <strong className="block text-white text-sm">AUTHORIZED ACCESS: HTTP 200 OK</strong>
@@ -881,19 +881,19 @@ export function RbacVsBolaObjectAuthorizationAuditor() {
       </div>
 
       {/* Response Payload Inspector */}
-      <div className="p-4 bg-stone-950 rounded-xl border border-stone-800 font-mono text-xs">
-        <div className="flex items-center justify-between pb-2 mb-2 border-b border-stone-800 text-stone-500 text-[11px]">
+      <div className="p-4 bg-[#111111] rounded-xl border border-[#111111] font-mono text-xs">
+        <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#111111] text-[#6B6B6B] text-[11px]">
           <span>HTTP/1.1 {status} {status === 200 ? "OK" : status === 403 ? "Forbidden" : "Not Found"}</span>
           <span>Content-Type: application/json</span>
         </div>
-        <pre className="text-stone-300 overflow-x-auto leading-relaxed">
+        <pre className="text-neutral-300 overflow-x-auto leading-relaxed">
           {JSON.stringify(responseData, null, 2)}
         </pre>
       </div>
 
       {/* Defensive Code Snippet */}
-      <div className="mt-4 p-3 bg-stone-950 rounded-lg border border-stone-800 text-xs">
-        <span className="text-stone-400 font-mono text-[10px] uppercase block mb-1">
+      <div className="mt-4 p-3 bg-[#111111] rounded-lg border border-[#111111] text-xs">
+        <span className="text-neutral-400 font-mono text-[10px] uppercase block mb-1">
           Remediation Pattern (Enforcing SQL Ownership)
         </span>
         <code className="text-amber-300 font-mono text-[11px] block">

@@ -12,7 +12,7 @@ export default function FeedbackAnnouncement() {
   return (
     <section
       aria-label="PrepSpaces Voice announcement"
-      className="relative overflow-hidden rounded-3xl border border-neutral-200/90 bg-white p-5 sm:p-7 lg:p-8 shadow-[0_8px_30px_rgba(17,17,17,0.04)] transition-shadow duration-200 hover:shadow-[0_12px_36px_rgba(17,17,17,0.07)]"
+      className="relative overflow-hidden rounded-xl border border-neutral-200/90 bg-white p-5 sm:p-7 lg:p-8 shadow-[0_8px_30px_rgba(17,17,17,0.04)] transition-shadow duration-200 hover:shadow-[0_12px_36px_rgba(17,17,17,0.07)]"
     >
       {/* Subtle orange corner ambient detail */}
       <div

@@ -183,12 +183,12 @@ export default function DataAnalyticsIndustryAnalyticsSections() {
   ];
 
   return (
-    <div className="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
-      <div className="border-b border-stone-200 bg-stone-50/70 px-4 sm:px-6 py-4">
-        <h2 className="text-base sm:text-lg font-bold text-stone-900">
+    <div className="bg-white rounded-2xl border border-[#E5E5E5] shadow-sm overflow-hidden">
+      <div className="border-b border-[#E5E5E5] bg-[#FAFAFA]/70 px-4 sm:px-6 py-4">
+        <h2 className="text-base sm:text-lg font-bold text-[#111111]">
           DA M26 Cross-Industry Analytics Workbench
         </h2>
-        <p className="text-xs sm:text-sm text-stone-600 mt-1">
+        <p className="text-xs sm:text-sm text-[#555555] mt-1">
           Explore KPIs across 10 business domains, copy SQL/Python KPI queries, track the E-Commerce &amp; HR labs, and solve KPI problems.
         </p>
         <div className="flex flex-wrap gap-2 mt-4">
@@ -201,8 +201,8 @@ export default function DataAnalyticsIndustryAnalyticsSections() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                   active
-                    ? "bg-stone-900 text-white"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-100"
+                    ? "bg-[#111111] text-white"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#F4F4F5]"
                 }`}
               >
                 <Icon size={14} />
@@ -218,17 +218,17 @@ export default function DataAnalyticsIndustryAnalyticsSections() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr className="border-b border-stone-200 bg-stone-50">
-                  <th className="py-2.5 px-3 font-semibold text-stone-800">Industry / Function</th>
-                  <th className="py-2.5 px-3 font-semibold text-stone-800">Primary Objective</th>
-                  <th className="py-2.5 px-3 font-semibold text-stone-800">Core KPIs</th>
+                <tr className="border-b border-[#E5E5E5] bg-[#FAFAFA]">
+                  <th className="py-2.5 px-3 font-semibold text-[#111111]">Industry / Function</th>
+                  <th className="py-2.5 px-3 font-semibold text-[#111111]">Primary Objective</th>
+                  <th className="py-2.5 px-3 font-semibold text-[#111111]">Core KPIs</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-100">
+              <tbody className="divide-y divide-[#E5E5E5]">
                 {DOMAIN_KPIS.map((row, idx) => (
-                  <tr key={idx} className="hover:bg-stone-50/60">
-                    <td className="py-2.5 px-3 font-bold text-stone-900">{row.domain}</td>
-                    <td className="py-2.5 px-3 text-stone-700">{row.objective}</td>
+                  <tr key={idx} className="hover:bg-[#FAFAFA]/60">
+                    <td className="py-2.5 px-3 font-bold text-[#111111]">{row.domain}</td>
+                    <td className="py-2.5 px-3 text-[#555555]">{row.objective}</td>
                     <td className="py-2.5 px-3 text-emerald-800 font-medium">{row.kpis}</td>
                   </tr>
                 ))}
@@ -240,18 +240,18 @@ export default function DataAnalyticsIndustryAnalyticsSections() {
         {activeTab === "code" && (
           <div className="space-y-4">
             {CODE_SNIPPETS.map((snippet, idx) => (
-              <div key={idx} className="rounded-xl border border-stone-200 overflow-hidden">
-                <div className="flex items-center justify-between px-3.5 py-2 bg-stone-50 border-b border-stone-200">
-                  <span className="text-xs sm:text-sm font-semibold text-stone-800">{snippet.title}</span>
+              <div key={idx} className="rounded-xl border border-[#E5E5E5] overflow-hidden">
+                <div className="flex items-center justify-between px-3.5 py-2 bg-[#FAFAFA] border-b border-[#E5E5E5]">
+                  <span className="text-xs sm:text-sm font-semibold text-[#111111]">{snippet.title}</span>
                   <button
                     onClick={() => handleCopy(idx, snippet.code)}
-                    className="flex items-center gap-1 text-xs font-semibold text-stone-600 hover:text-stone-900 cursor-pointer"
+                    className="flex items-center gap-1 text-xs font-semibold text-[#555555] hover:text-[#111111] cursor-pointer"
                   >
                     {copiedIdx === idx ? <Check size={13} className="text-emerald-600" /> : <Copy size={13} />}
                     <span>{copiedIdx === idx ? "Copied" : "Copy"}</span>
                   </button>
                 </div>
-                <pre className="p-3.5 text-xs bg-stone-900 text-stone-100 overflow-x-auto leading-relaxed">
+                <pre className="p-3.5 text-xs bg-[#111111] text-neutral-100 overflow-x-auto leading-relaxed">
                   <code>{snippet.code}</code>
                 </pre>
               </div>
@@ -262,12 +262,12 @@ export default function DataAnalyticsIndustryAnalyticsSections() {
         {activeTab === "lab" && (
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <p className="text-xs sm:text-sm text-stone-600">
+              <p className="text-xs sm:text-sm text-[#555555]">
                 Complete both Lab A (E-Commerce) and Lab B (Human Resources) analytical dashboards.
               </p>
               <button
                 onClick={() => setCheckedLab({})}
-                className="flex items-center gap-1 text-xs font-semibold text-stone-600 hover:text-stone-900 cursor-pointer"
+                className="flex items-center gap-1 text-xs font-semibold text-[#555555] hover:text-[#111111] cursor-pointer"
               >
                 <RotateCcw size={13} />
                 Reset
@@ -283,12 +283,12 @@ export default function DataAnalyticsIndustryAnalyticsSections() {
                     className={`flex items-start gap-2.5 p-3 rounded-xl border text-left transition-colors cursor-pointer ${
                       checked
                         ? "bg-emerald-50/70 border-emerald-200 text-emerald-950"
-                        : "bg-white border-stone-200 hover:bg-stone-50 text-stone-800"
+                        : "bg-white border-[#E5E5E5] hover:bg-[#FAFAFA] text-[#111111]"
                     }`}
                   >
                     <CheckCircle2
                       size={16}
-                      className={`mt-0.5 shrink-0 ${checked ? "text-emerald-600" : "text-stone-300"}`}
+                      className={`mt-0.5 shrink-0 ${checked ? "text-emerald-600" : "text-neutral-300"}`}
                     />
                     <span className="text-xs sm:text-sm leading-snug">
                       {idx + 1}. {item}
@@ -302,13 +302,13 @@ export default function DataAnalyticsIndustryAnalyticsSections() {
 
         {activeTab === "quiz" && (
           <div className="space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-stone-50 border border-stone-200">
-              <span className="text-xs sm:text-sm font-semibold text-stone-800">
+            <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+              <span className="text-xs sm:text-sm font-semibold text-[#111111]">
                 Score: {score} / {QUIZ_QUESTIONS.length}
               </span>
               <button
                 onClick={() => setAnswers({})}
-                className="flex items-center gap-1 text-xs font-semibold text-stone-600 hover:text-stone-900 cursor-pointer"
+                className="flex items-center gap-1 text-xs font-semibold text-[#555555] hover:text-[#111111] cursor-pointer"
               >
                 <RotateCcw size={13} />
                 Reset Quiz
@@ -318,13 +318,13 @@ export default function DataAnalyticsIndustryAnalyticsSections() {
               const selected = answers[qIdx];
               const isAnswered = selected !== undefined;
               return (
-                <div key={qIdx} className="p-4 rounded-xl border border-stone-200 space-y-2.5">
-                  <p className="text-xs sm:text-sm font-semibold text-stone-900">{item.q}</p>
+                <div key={qIdx} className="p-4 rounded-xl border border-[#E5E5E5] space-y-2.5">
+                  <p className="text-xs sm:text-sm font-semibold text-[#111111]">{item.q}</p>
                   <div className="grid grid-cols-1 gap-2">
                     {item.options.map((opt, oIdx) => {
                       const isThis = selected === oIdx;
                       const isRight = item.answer === oIdx;
-                      let btnStyle = "border-stone-200 bg-white hover:bg-stone-50 text-stone-700";
+                      let btnStyle = "border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] text-[#555555]";
                       if (isAnswered) {
                         if (isRight) btnStyle = "border-emerald-300 bg-emerald-50 text-emerald-900 font-semibold";
                         else if (isThis) btnStyle = "border-rose-300 bg-rose-50 text-rose-900";
@@ -343,7 +343,7 @@ export default function DataAnalyticsIndustryAnalyticsSections() {
                     })}
                   </div>
                   {isAnswered && (
-                    <p className="text-xs text-stone-600 bg-stone-50 p-2.5 rounded-lg border border-stone-100">
+                    <p className="text-xs text-[#555555] bg-[#FAFAFA] p-2.5 rounded-lg border border-[#E5E5E5]">
                       {item.explanation}
                     </p>
                   )}

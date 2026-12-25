@@ -821,14 +821,14 @@ export default function BlockchainLayer2Scaling() {
   }, [completedChecklist]);
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-neutral-900 pb-28 sm:pb-36 selection:bg-amber-200 overflow-x-hidden">
+    <div className="min-h-screen bg-[#FAFAFA] text-neutral-900 pb-28 sm:pb-36 selection:bg-amber-200 overflow-x-hidden">
       <ModuleNav track="blockchain" currentModuleId="layer-2-scaling" />
       {/* Module Mode & Tabs Bar */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 mt-1 sm:mt-2">
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#e7e3da] rounded-2xl p-2.5 sm:p-3 shadow-2xs backdrop-blur-md">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#E5E5E5] rounded-2xl p-2.5 sm:p-3 shadow-2xs ">
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 pl-1 hidden sm:inline">View Mode:</span>
-            <div className="flex items-center gap-1 bg-[#f6f4ee] p-1 rounded-xl border border-[#e7e3da] text-xs font-bold">
+            <div className="flex items-center gap-1 bg-[#FAFAFA] p-1 rounded-xl border border-[#E5E5E5] text-xs font-bold">
               <button
                 type="button"
                 onClick={() => setActiveTab("theory")}
@@ -1024,12 +1024,12 @@ export default function BlockchainLayer2Scaling() {
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-blue-50 border border-blue-200">
-                  <div className="text-[11px] font-mono text-blue-800 uppercase font-semibold">Throughput Capacity</div>
-                  <div className="text-xl font-mono font-black text-blue-900 mt-1">
+                <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="text-[11px] font-mono text-[#111111] uppercase font-semibold">Throughput Capacity</div>
+                  <div className="text-xl font-mono font-black text-[#111111] mt-1">
                     ~{Math.round(theoreticalTps)} TPS
                   </div>
-                  <div className="text-[10px] text-blue-700 mt-0.5">
+                  <div className="text-[10px] text-[#111111] mt-0.5">
                     vs ~15 TPS on base Ethereum L1
                   </div>
                 </div>
@@ -1205,32 +1205,32 @@ export default function BlockchainLayer2Scaling() {
               </div>
 
               {/* ZK Rollup Card */}
-              <div className="p-5 rounded-xl bg-purple-50/40 border border-purple-200/80 space-y-4">
+              <div className="p-5 rounded-xl bg-[#FFF4EE]/40 border border-[#FFD4C0]/80 space-y-4">
                 <div className="flex items-center justify-between">
                   <h4 className="font-bold text-neutral-900 text-sm font-mono flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#C2410C]"></span>
                     Zero-Knowledge Rollup (e.g., zkSync, Starknet)
                   </h4>
-                  <span className="text-xs font-mono font-bold text-purple-800">Validity Proof Model</span>
+                  <span className="text-xs font-mono font-bold text-[#C2410C]">Validity Proof Model</span>
                 </div>
 
                 <div className="space-y-3 text-xs font-mono">
-                  <div className="p-2.5 rounded-lg bg-white border border-purple-200">
+                  <div className="p-2.5 rounded-lg bg-white border border-[#FFD4C0]">
                     <div className="text-neutral-500 text-[10px]">1. Soft Finality (Sequencer)</div>
                     <div className="text-neutral-900 font-bold">~250 milliseconds</div>
                     <div className="text-[10px] text-neutral-500">Instant sub-second user responsiveness</div>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-white border border-purple-200">
+                  <div className="p-2.5 rounded-lg bg-white border border-[#FFD4C0]">
                     <div className="text-neutral-500 text-[10px]">2. Proof Generation (GPU/FPGA Cluster)</div>
                     <div className="text-neutral-900 font-bold">~10 to 45 minutes</div>
                     <div className="text-[10px] text-neutral-500">Prover compiles polynomial arithmetic circuit</div>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-purple-100/60 border border-purple-300">
-                    <div className="text-purple-900 font-bold text-[10px]">3. Canonical L1 Hard Finality</div>
-                    <div className="text-purple-950 font-black text-sm">Instant Upon L1 Verification (~1 Hour)</div>
-                    <div className="text-[10px] text-purple-800">Zero waiting period; verified mathematically</div>
+                  <div className="p-2.5 rounded-lg bg-[#FFF4EE]/60 border border-[#FFD4C0]">
+                    <div className="text-[#9A3412] font-bold text-[10px]">3. Canonical L1 Hard Finality</div>
+                    <div className="text-[#9A3412] font-black text-sm">Instant Upon L1 Verification (~1 Hour)</div>
+                    <div className="text-[10px] text-[#C2410C]">Zero waiting period; verified mathematically</div>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-white border border-purple-200">
+                  <div className="p-2.5 rounded-lg bg-white border border-[#FFD4C0]">
                     <div className="text-neutral-500 text-[10px]">4. L1 Verification Cost</div>
                     <div className="text-neutral-900 font-bold">~250,000 - 450,000 gas</div>
                     <div className="text-[10px] text-neutral-500">Fixed pairing check gas cost per batch proof</div>
@@ -1455,7 +1455,7 @@ export default function BlockchainLayer2Scaling() {
 
           {/* Part 2: Layer 1 vs Layer 2 */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-mono font-bold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold tracking-wide">
               <span>PART 2</span>
               <span>•</span>
               <span>ARCHITECTURE DIVISION</span>
@@ -1617,7 +1617,7 @@ export default function BlockchainLayer2Scaling() {
 
           {/* Part 4: State Channels */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 text-purple-900 text-xs font-mono font-bold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF4EE] text-[#9A3412] text-xs font-mono font-bold tracking-wide">
               <span>PART 4</span>
               <span>•</span>
               <span>PEER-TO-PEER CHANNELS</span>
@@ -1951,7 +1951,7 @@ export default function BlockchainLayer2Scaling() {
 
           {/* Part 8: Zero-Knowledge Rollups */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 text-purple-900 text-xs font-mono font-bold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF4EE] text-[#9A3412] text-xs font-mono font-bold tracking-wide">
               <span>PART 8</span>
               <span>•</span>
               <span>ZK ROLLUPS</span>
@@ -1971,7 +1971,7 @@ export default function BlockchainLayer2Scaling() {
               <p className="text-neutral-300">
                 The off-chain Prover runs an arithmetic circuit over the transactions to produce a proof:
               </p>
-              <div className="p-3 rounded-lg bg-neutral-800 text-purple-300 font-bold text-sm">
+              <div className="p-3 rounded-lg bg-neutral-800 text-[#FFD4C0] font-bold text-sm">
                 &pi; = Prove(Circuit, S_n, S_{"{n+1}"}, T_n)
               </div>
               <p className="text-neutral-300">
@@ -2058,7 +2058,7 @@ export default function BlockchainLayer2Scaling() {
                   <tr>
                     <td className="p-3 font-semibold text-neutral-900">1. Security Guarantee</td>
                     <td className="p-3">Cryptoeconomic (relies on at least 1 honest validator being online and un-censored)</td>
-                    <td className="p-3 font-bold text-purple-700">Mathematical (cryptographically impossible to forge invalid state)</td>
+                    <td className="p-3 font-bold text-[#C2410C]">Mathematical (cryptographically impossible to forge invalid state)</td>
                   </tr>
                   <tr>
                     <td className="p-3 font-semibold text-neutral-900">2. Withdrawal Finality Delay</td>
@@ -2078,7 +2078,7 @@ export default function BlockchainLayer2Scaling() {
                   <tr>
                     <td className="p-3 font-semibold text-neutral-900">5. On-Chain Data Requirement</td>
                     <td className="p-3">Must publish full transaction inputs or state diffs to enable dispute replay</td>
-                    <td className="p-3 font-bold text-purple-700">Only needs to publish minimal state diffs (signatures can be omitted)</td>
+                    <td className="p-3 font-bold text-[#C2410C]">Only needs to publish minimal state diffs (signatures can be omitted)</td>
                   </tr>
                   <tr>
                     <td className="p-3 font-semibold text-neutral-900">6. EVM Equivalence Maturity</td>
@@ -2092,7 +2092,7 @@ export default function BlockchainLayer2Scaling() {
 
           {/* Part 10: Data Availability & EIP-4844 */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-mono font-bold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold tracking-wide">
               <span>PART 10</span>
               <span>•</span>
               <span>DATA AVAILABILITY & BLOBS</span>
@@ -2281,7 +2281,7 @@ export default function BlockchainLayer2Scaling() {
 
           {/* Part 13: Ethereum L2 Ecosystem */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-mono font-bold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold tracking-wide">
               <span>PART 13</span>
               <span>•</span>
               <span>ECOSYSTEM LANDSCAPE</span>
@@ -2348,7 +2348,7 @@ export default function BlockchainLayer2Scaling() {
 
           {/* Part 14: Cross-Chain Interoperability */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 text-purple-900 text-xs font-mono font-bold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF4EE] text-[#9A3412] text-xs font-mono font-bold tracking-wide">
               <span>PART 14</span>
               <span>•</span>
               <span>INTEROPERABILITY</span>
@@ -2678,12 +2678,12 @@ export default function BlockchainLayer2Scaling() {
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-blue-50 border border-blue-200">
-                  <div className="text-[11px] font-mono text-blue-800 uppercase font-semibold">Throughput Capacity</div>
-                  <div className="text-xl font-mono font-black text-blue-900 mt-1">
+                <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="text-[11px] font-mono text-[#111111] uppercase font-semibold">Throughput Capacity</div>
+                  <div className="text-xl font-mono font-black text-[#111111] mt-1">
                     ~{Math.round(theoreticalTps)} TPS
                   </div>
-                  <div className="text-[10px] text-blue-700 mt-0.5">
+                  <div className="text-[10px] text-[#111111] mt-0.5">
                     vs ~15 TPS on base Ethereum L1
                   </div>
                 </div>
@@ -2859,32 +2859,32 @@ export default function BlockchainLayer2Scaling() {
               </div>
 
               {/* ZK Rollup Card */}
-              <div className="p-5 rounded-xl bg-purple-50/40 border border-purple-200/80 space-y-4">
+              <div className="p-5 rounded-xl bg-[#FFF4EE]/40 border border-[#FFD4C0]/80 space-y-4">
                 <div className="flex items-center justify-between">
                   <h4 className="font-bold text-neutral-900 text-sm font-mono flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#C2410C]"></span>
                     Zero-Knowledge Rollup (e.g., zkSync, Starknet)
                   </h4>
-                  <span className="text-xs font-mono font-bold text-purple-800">Validity Proof Model</span>
+                  <span className="text-xs font-mono font-bold text-[#C2410C]">Validity Proof Model</span>
                 </div>
 
                 <div className="space-y-3 text-xs font-mono">
-                  <div className="p-2.5 rounded-lg bg-white border border-purple-200">
+                  <div className="p-2.5 rounded-lg bg-white border border-[#FFD4C0]">
                     <div className="text-neutral-500 text-[10px]">1. Soft Finality (Sequencer)</div>
                     <div className="text-neutral-900 font-bold">~250 milliseconds</div>
                     <div className="text-[10px] text-neutral-500">Instant sub-second user responsiveness</div>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-white border border-purple-200">
+                  <div className="p-2.5 rounded-lg bg-white border border-[#FFD4C0]">
                     <div className="text-neutral-500 text-[10px]">2. Proof Generation (GPU/FPGA Cluster)</div>
                     <div className="text-neutral-900 font-bold">~10 to 45 minutes</div>
                     <div className="text-[10px] text-neutral-500">Prover compiles polynomial arithmetic circuit</div>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-purple-100/60 border border-purple-300">
-                    <div className="text-purple-900 font-bold text-[10px]">3. Canonical L1 Hard Finality</div>
-                    <div className="text-purple-950 font-black text-sm">Instant Upon L1 Verification (~1 Hour)</div>
-                    <div className="text-[10px] text-purple-800">Zero waiting period; verified mathematically</div>
+                  <div className="p-2.5 rounded-lg bg-[#FFF4EE]/60 border border-[#FFD4C0]">
+                    <div className="text-[#9A3412] font-bold text-[10px]">3. Canonical L1 Hard Finality</div>
+                    <div className="text-[#9A3412] font-black text-sm">Instant Upon L1 Verification (~1 Hour)</div>
+                    <div className="text-[10px] text-[#C2410C]">Zero waiting period; verified mathematically</div>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-white border border-purple-200">
+                  <div className="p-2.5 rounded-lg bg-white border border-[#FFD4C0]">
                     <div className="text-neutral-500 text-[10px]">4. L1 Verification Cost</div>
                     <div className="text-neutral-900 font-bold">~250,000 - 450,000 gas</div>
                     <div className="text-[10px] text-neutral-500">Fixed pairing check gas cost per batch proof</div>
@@ -3252,7 +3252,7 @@ contract DeployL2Message is Script {
 
           {/* Part 18: Advanced L2 Engineering Capstone */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-mono font-bold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold tracking-wide">
               <span>PART 18</span>
               <span>•</span>
               <span>CAPSTONE PROJECT</span>
@@ -3440,7 +3440,7 @@ contract DeployL2Message is Script {
         <section id="assessment" className="space-y-16">
           {/* Part 19.A: Senior L2 Architect Interview Questions */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 text-purple-900 text-xs font-mono font-bold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF4EE] text-[#9A3412] text-xs font-mono font-bold tracking-wide">
               <span>PART 19.A</span>
               <span>•</span>
               <span>SENIOR ARCHITECT INTERVIEWS</span>
@@ -3629,7 +3629,7 @@ contract DeployL2Message is Script {
         <section id="tracker" className="space-y-16">
           {/* Part 20: Recommended Official Resources */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-mono font-bold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold tracking-wide">
               <span>PART 20</span>
               <span>•</span>
               <span>PRIMARY LITERATURE</span>
@@ -3700,7 +3700,7 @@ contract DeployL2Message is Script {
           </div>
 
           {/* Module 19 Summary & Central Engineering Takeaway */}
-          <div className="p-8 rounded-3xl bg-neutral-900 text-neutral-100 space-y-6">
+          <div className="p-8 rounded-xl bg-neutral-900 text-neutral-100 space-y-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-400 text-xs font-mono font-bold tracking-wide">
               <span>EXECUTIVE SUMMARY</span>
               <span>•</span>

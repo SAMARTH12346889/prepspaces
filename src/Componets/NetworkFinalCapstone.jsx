@@ -262,7 +262,7 @@ export default function NetworkFinalCapstone() {
 
     return {
       action: "ROUTED DIRECTLY (NO NAT)",
-      badge: "bg-blue-50 text-blue-700 border-blue-200",
+      badge: "bg-[#FAFAFA] text-[#111111] border-[#E5E5E5]",
       log: `Routed using internal IP 10.10.10.15:${clientSrcPort}. Header untouched.`,
     };
   }, [conntrackState, simNatType, clientSrcPort]);
@@ -456,41 +456,41 @@ The final capstone successfully demonstrates all 24 learning outcomes across Com
     return <ModuleErrorState track="networks" currentModuleId="final-capstone" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-stone-900">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111]">
       
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
         <ModuleNav track="networks" currentModuleId="final-capstone" />
 
         {/* Capstone Header Banner */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm mb-6">
+        <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm mb-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold text-[#ea580c] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200 flex items-center gap-1.5">
-                  <Trophy size={13} className="text-[#ea580c]" />
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200 flex items-center gap-1.5">
+                  <Trophy size={13} className="text-[#C2410C]" />
                   MODULE 24 &bull; FINAL CAPSTONE PROJECT
                 </span>
                 <span className="text-xs font-mono text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200 font-bold">
                   PORTFOLIO READY &bull; MASTER LEVEL
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-stone-900 mt-2">
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#111111] mt-2">
                 Final Capstone: Network Engineering &amp; Security Lab
               </h1>
-              <p className="text-stone-700 text-sm mt-1 max-w-3xl">
+              <p className="text-[#555555] text-sm mt-1 max-w-3xl">
                 Synthesize all 24 modules: design, build, test, and audit an enterprise-grade segmented network architecture featuring 802.1Q VLAN trunking, inter-VLAN routing, stateful firewall policies, first-hop gateway redundancy (HSRP/VRRP), and Zero Trust access.
               </p>
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono bg-stone-100 px-3 py-1.5 rounded-xl border border-stone-200 text-stone-700 font-semibold">
+              <span className="text-xs font-mono bg-[#F4F4F5] px-3 py-1.5 rounded-xl border border-[#E5E5E5] text-[#555555] font-semibold">
                 100-Point Evaluation Rubric &bull; 5 Interactive Simulators
               </span>
             </div>
           </div>
 
           {/* Navigation Tabs */}
-          <div className="flex flex-wrap gap-2 mt-6 pt-6 border-t border-stone-200">
+          <div className="flex flex-wrap gap-2 mt-6 pt-6 border-t border-[#E5E5E5]">
             {[
               { id: "curriculum", label: "Capstone Blueprint (24.1 - 24.13)", icon: BookOpen },
               { id: "simulators", label: "5 Production Simulators", icon: Sliders },
@@ -506,8 +506,8 @@ return (
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                     isActive
-                      ? "bg-stone-900 text-white shadow-sm"
-                      : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                      ? "bg-[#111111] text-white shadow-sm"
+                      : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                   }`}
                 >
                   <Icon size={14} />
@@ -522,20 +522,20 @@ return (
         {activeTab === "curriculum" && (
           <div className="space-y-6">
             {/* 24.1 & 24.2 */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#ea580c] flex items-center justify-center font-mono font-bold text-sm">
+                <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
                   1
                 </div>
                 <div>
-                  <span className="text-xs font-mono font-semibold text-[#ea580c]">SECTION 24.1 &amp; 24.2</span>
-                  <h2 className="text-xl font-bold text-stone-900">
+                  <span className="text-xs font-mono font-semibold text-[#C2410C]">SECTION 24.1 &amp; 24.2</span>
+                  <h2 className="text-xl font-bold text-[#111111]">
                     Capstone Project Scopes &amp; Measurable Outcomes
                   </h2>
                 </div>
               </div>
 
-              <div className="mt-4 text-stone-700 text-sm leading-relaxed space-y-4">
+              <div className="mt-4 text-[#555555] text-sm leading-relaxed space-y-4">
                 <p>
                   The final capstone evaluates your ability to translate abstract requirements into a verifiable, secure network deployment. Choose from 4 approved engineering scopes:
                 </p>
@@ -543,31 +543,31 @@ return (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="p-4 rounded-2xl bg-orange-50/50 border border-orange-200 space-y-2">
                     <div className="flex items-center justify-between">
-                      <h4 className="font-bold text-sm text-stone-900">Project A: Secure Enterprise Network</h4>
-                      <span className="text-[10px] font-mono font-bold bg-[#ea580c] text-white px-2 py-0.5 rounded">RECOMMENDED</span>
+                      <h4 className="font-bold text-sm text-[#111111]">Project A: Secure Enterprise Network</h4>
+                      <span className="text-[10px] font-mono font-bold bg-[#C2410C] text-white px-2 py-0.5 rounded">RECOMMENDED</span>
                     </div>
-                    <p className="text-xs text-stone-700">
+                    <p className="text-xs text-[#555555]">
                       Multi-tier corporate campus: Staff, Server, Guest, and Management VLANs; inter-VLAN routing; stateful firewall policies; DNS/DHCP; and Wireshark verification.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
-                    <h4 className="font-bold text-sm text-stone-900">Project B: Cloud Network Architecture</h4>
-                    <p className="text-xs text-stone-700">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <h4 className="font-bold text-sm text-[#111111]">Project B: Cloud Network Architecture</h4>
+                    <p className="text-xs text-[#555555]">
                       Multi-tier cloud VPC: Public ingress gateway, private application microservices, database tier isolation, network security groups, and transit routing.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
-                    <h4 className="font-bold text-sm text-stone-900">Project C: Network Security Monitoring (NSM)</h4>
-                    <p className="text-xs text-stone-700">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <h4 className="font-bold text-sm text-[#111111]">Project C: Network Security Monitoring (NSM)</h4>
+                    <p className="text-xs text-[#555555]">
                       Detection lab: Suricata IDS, Zeek metadata extraction, synthetic attack generation (ARP spoofing, DNS exfiltration), and SIEM event correlation.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
-                    <h4 className="font-bold text-sm text-stone-900">Project D: Resilient Routing &amp; Troubleshooting</h4>
-                    <p className="text-xs text-stone-700">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <h4 className="font-bold text-sm text-[#111111]">Project D: Resilient Routing &amp; Troubleshooting</h4>
+                    <p className="text-xs text-[#555555]">
                       High-availability routing: Dual-homed BGP/OSPF multi-router fabric, HSRP/VRRP failover drills, synthetic fault injection, and iperf3 benchmarking.
                     </p>
                   </div>
@@ -576,68 +576,68 @@ return (
             </div>
 
             {/* 24.3 */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#ea580c] flex items-center justify-center font-mono font-bold text-sm">
+                <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
                   2
                 </div>
                 <div>
-                  <span className="text-xs font-mono font-semibold text-[#ea580c]">SECTION 24.3</span>
-                  <h2 className="text-xl font-bold text-stone-900">
+                  <span className="text-xs font-mono font-semibold text-[#C2410C]">SECTION 24.3</span>
+                  <h2 className="text-xl font-bold text-[#111111]">
                     Functional &amp; Non-Functional Requirements Matrix
                   </h2>
                 </div>
               </div>
 
-              <div className="mt-4 text-stone-700 text-sm leading-relaxed space-y-4">
+              <div className="mt-4 text-[#555555] text-sm leading-relaxed space-y-4">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
-                      <tr className="border-b border-stone-200 text-stone-700 font-mono">
+                      <tr className="border-b border-[#E5E5E5] text-[#555555] font-mono">
                         <th className="py-2 pr-4 font-bold">Req ID</th>
                         <th className="py-2 pr-4 font-bold">Requirement Title</th>
                         <th className="py-2 font-bold">Formal Acceptance Criteria</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-100 text-stone-700">
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                       <tr>
-                        <td className="py-2.5 pr-4 font-mono font-bold text-stone-900">FR-01</td>
-                        <td className="py-2.5 pr-4 font-semibold text-stone-900">Segmentation</td>
+                        <td className="py-2.5 pr-4 font-mono font-bold text-[#111111]">FR-01</td>
+                        <td className="py-2.5 pr-4 font-semibold text-[#111111]">Segmentation</td>
                         <td className="py-2.5">Staff, Server, Guest, IoT, and Management reside in separate broadcast domains (802.1Q).</td>
                       </tr>
                       <tr>
-                        <td className="py-2.5 pr-4 font-mono font-bold text-stone-900">FR-02</td>
-                        <td className="py-2.5 pr-4 font-semibold text-stone-900">IP Addressing</td>
+                        <td className="py-2.5 pr-4 font-mono font-bold text-[#111111]">FR-02</td>
+                        <td className="py-2.5 pr-4 font-semibold text-[#111111]">IP Addressing</td>
                         <td className="py-2.5">Every subnet has a documented CIDR allocation, default gateway, and DHCP lease scope.</td>
                       </tr>
                       <tr>
-                        <td className="py-2.5 pr-4 font-mono font-bold text-stone-900">FR-03</td>
-                        <td className="py-2.5 pr-4 font-semibold text-stone-900">Routing</td>
+                        <td className="py-2.5 pr-4 font-mono font-bold text-[#111111]">FR-03</td>
+                        <td className="py-2.5 pr-4 font-semibold text-[#111111]">Routing</td>
                         <td className="py-2.5">Inter-VLAN routing enables permitted communication; no routing loops or black holes exist.</td>
                       </tr>
                       <tr>
-                        <td className="py-2.5 pr-4 font-mono font-bold text-stone-900">FR-04</td>
-                        <td className="py-2.5 pr-4 font-semibold text-stone-900">Core Services</td>
+                        <td className="py-2.5 pr-4 font-mono font-bold text-[#111111]">FR-04</td>
+                        <td className="py-2.5 pr-4 font-semibold text-[#111111]">Core Services</td>
                         <td className="py-2.5">DNS and DHCP services operate with high availability and deterministic lease tables.</td>
                       </tr>
                       <tr>
-                        <td className="py-2.5 pr-4 font-mono font-bold text-stone-900">FR-05</td>
-                        <td className="py-2.5 pr-4 font-semibold text-stone-900">Access Control</td>
+                        <td className="py-2.5 pr-4 font-mono font-bold text-[#111111]">FR-05</td>
+                        <td className="py-2.5 pr-4 font-semibold text-[#111111]">Access Control</td>
                         <td className="py-2.5">Stateful firewall rules enforce default-deny; guest and staff direct database access is blocked.</td>
                       </tr>
                       <tr>
-                        <td className="py-2.5 pr-4 font-mono font-bold text-stone-900">FR-06</td>
-                        <td className="py-2.5 pr-4 font-semibold text-stone-900">Observability</td>
+                        <td className="py-2.5 pr-4 font-mono font-bold text-[#111111]">FR-06</td>
+                        <td className="py-2.5 pr-4 font-semibold text-[#111111]">Observability</td>
                         <td className="py-2.5">PCAP packet captures and firewall audit logs capture both allowed flows and blocked attempts.</td>
                       </tr>
                       <tr>
-                        <td className="py-2.5 pr-4 font-mono font-bold text-stone-900">FR-07</td>
-                        <td className="py-2.5 pr-4 font-semibold text-stone-900">Recovery</td>
+                        <td className="py-2.5 pr-4 font-mono font-bold text-[#111111]">FR-07</td>
+                        <td className="py-2.5 pr-4 font-semibold text-[#111111]">Recovery</td>
                         <td className="py-2.5">A link failure test validates first-hop redundancy protocol (HSRP/VRRP) recovery under 1 second.</td>
                       </tr>
                       <tr>
-                        <td className="py-2.5 pr-4 font-mono font-bold text-stone-900">FR-08</td>
-                        <td className="py-2.5 pr-4 font-semibold text-stone-900">Reproducibility</td>
+                        <td className="py-2.5 pr-4 font-mono font-bold text-[#111111]">FR-08</td>
+                        <td className="py-2.5 pr-4 font-semibold text-[#111111]">Reproducibility</td>
                         <td className="py-2.5">All topology files, sanitized configs, and test scripts allow an independent peer to rebuild the lab.</td>
                       </tr>
                     </tbody>
@@ -647,69 +647,69 @@ return (
             </div>
 
             {/* 24.4 */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#ea580c] flex items-center justify-center font-mono font-bold text-sm">
+                <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
                   3
                 </div>
                 <div>
-                  <span className="text-xs font-mono font-semibold text-[#ea580c]">SECTION 24.4</span>
-                  <h2 className="text-xl font-bold text-stone-900">
+                  <span className="text-xs font-mono font-semibold text-[#C2410C]">SECTION 24.4</span>
+                  <h2 className="text-xl font-bold text-[#111111]">
                     Reference Architecture, IP Plan &amp; Security Traffic Matrix
                   </h2>
                 </div>
               </div>
 
-              <div className="mt-4 text-stone-700 text-sm leading-relaxed space-y-4">
-                <div className="bg-stone-900 text-stone-200 p-4 rounded-2xl font-mono text-xs overflow-x-auto">
+              <div className="mt-4 text-[#555555] text-sm leading-relaxed space-y-4">
+                <div className="bg-[#111111] text-neutral-200 p-4 rounded-2xl font-mono text-xs overflow-x-auto">
                   <div className="text-orange-400 font-bold mb-2">REFERENCE CAMPUS NETWORK ARCHITECTURE:</div>
                   Clients (VLAN 10/30/40) &rarr; Access Switch (SW1/SW2) &rarr; 802.1Q Trunk &rarr; L3 Core Switch &rarr; Firewall &rarr; WAN Gateway (PAT)
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-                  <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-mono font-bold text-stone-900">VLAN 10: Staff (Corporate)</span>
-                    <p className="text-[11px] text-stone-700 mt-1">10.10.10.0/24 &bull; GW: 10.10.10.1 &bull; Approved business access to internal servers and WAN.</p>
+                  <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-mono font-bold text-[#111111]">VLAN 10: Staff (Corporate)</span>
+                    <p className="text-[11px] text-[#555555] mt-1">10.10.10.0/24 &bull; GW: 10.10.10.1 &bull; Approved business access to internal servers and WAN.</p>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-mono font-bold text-stone-900">VLAN 20: Server Farm</span>
-                    <p className="text-[11px] text-stone-700 mt-1">10.10.20.0/24 &bull; GW: 10.10.20.1 &bull; Static services: DNS (.2), App (.10), DB (.50).</p>
+                  <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-mono font-bold text-[#111111]">VLAN 20: Server Farm</span>
+                    <p className="text-[11px] text-[#555555] mt-1">10.10.20.0/24 &bull; GW: 10.10.20.1 &bull; Static services: DNS (.2), App (.10), DB (.50).</p>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-mono font-bold text-stone-900">VLAN 30: Guest Wi-Fi</span>
-                    <p className="text-[11px] text-stone-700 mt-1">10.10.30.0/24 &bull; GW: 10.10.30.1 &bull; Complete isolation from internal subnets; Internet only.</p>
+                  <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-mono font-bold text-[#111111]">VLAN 30: Guest Wi-Fi</span>
+                    <p className="text-[11px] text-[#555555] mt-1">10.10.30.0/24 &bull; GW: 10.10.30.1 &bull; Complete isolation from internal subnets; Internet only.</p>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-mono font-bold text-stone-900">VLAN 40: IoT &amp; Sensors</span>
-                    <p className="text-[11px] text-stone-700 mt-1">10.10.40.0/24 &bull; GW: 10.10.40.1 &bull; Quarantined telemetry devices; MQTT broker exception.</p>
+                  <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-mono font-bold text-[#111111]">VLAN 40: IoT &amp; Sensors</span>
+                    <p className="text-[11px] text-[#555555] mt-1">10.10.40.0/24 &bull; GW: 10.10.40.1 &bull; Quarantined telemetry devices; MQTT broker exception.</p>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-mono font-bold text-stone-900">VLAN 99: Out-of-Band Mgmt</span>
-                    <p className="text-[11px] text-stone-700 mt-1">10.10.99.0/24 &bull; GW: 10.10.99.1 &bull; Switch SSH/SNMP consoles; restricted to Admin Host.</p>
+                  <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-mono font-bold text-[#111111]">VLAN 99: Out-of-Band Mgmt</span>
+                    <p className="text-[11px] text-[#555555] mt-1">10.10.99.0/24 &bull; GW: 10.10.99.1 &bull; Switch SSH/SNMP consoles; restricted to Admin Host.</p>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-mono font-bold text-stone-900">WAN Uplink: Simulated ISP</span>
-                    <p className="text-[11px] text-stone-700 mt-1">198.51.100.0/29 &bull; GW: 198.51.100.1 &bull; PAT public IP: 198.51.100.2.</p>
+                  <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-mono font-bold text-[#111111]">WAN Uplink: Simulated ISP</span>
+                    <p className="text-[11px] text-[#555555] mt-1">198.51.100.0/29 &bull; GW: 198.51.100.1 &bull; PAT public IP: 198.51.100.2.</p>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* 24.5 & 24.10 */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#ea580c] flex items-center justify-center font-mono font-bold text-sm">
+                <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
                   4
                 </div>
                 <div>
-                  <span className="text-xs font-mono font-semibold text-[#ea580c]">SECTION 24.5 &amp; 24.10</span>
-                  <h2 className="text-xl font-bold text-stone-900">
+                  <span className="text-xs font-mono font-semibold text-[#C2410C]">SECTION 24.5 &amp; 24.10</span>
+                  <h2 className="text-xl font-bold text-[#111111]">
                     5-Phase Lifecycle &amp; 100-Point Evaluation Rubric
                   </h2>
                 </div>
               </div>
 
-              <div className="mt-4 text-stone-700 text-sm leading-relaxed space-y-4">
+              <div className="mt-4 text-[#555555] text-sm leading-relaxed space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3">
                   {[
                     { phase: "Phase 1: Design", pts: "15 Pts", desc: "Project charter, topology map, IP plan, threat assumptions." },
@@ -718,16 +718,16 @@ return (
                     { phase: "Phase 4: Verify", pts: "20 Pts", desc: "Positive/negative testing, failover drills, and PCAP collection." },
                     { phase: "Phase 5: Report", pts: "25 Pts", desc: "Final engineering report, risk register, and sanitized repo." },
                   ].map((p, idx) => (
-                    <div key={idx} className="p-3 rounded-xl bg-stone-50 border border-stone-200 text-center">
-                      <span className="text-xs font-mono font-bold text-stone-900">{p.phase}</span>
-                      <div className="text-xs font-mono font-bold text-[#ea580c] mt-0.5">{p.pts}</div>
-                      <p className="text-[11px] text-stone-700 mt-1">{p.desc}</p>
+                    <div key={idx} className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
+                      <span className="text-xs font-mono font-bold text-[#111111]">{p.phase}</span>
+                      <div className="text-xs font-mono font-bold text-[#C2410C] mt-0.5">{p.pts}</div>
+                      <p className="text-[11px] text-[#555555] mt-1">{p.desc}</p>
                     </div>
                   ))}
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 font-mono text-xs text-stone-700">
-                  <span className="font-bold text-stone-900">Grading Target:</span> 80/100 or higher required for master certification. Attractive diagrams without verified test evidence, packet captures, or firewall logs receive a maximum of 40/100.
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs text-[#555555]">
+                  <span className="font-bold text-[#111111]">Grading Target:</span> 80/100 or higher required for master certification. Attractive diagrams without verified test evidence, packet captures, or firewall logs receive a maximum of 40/100.
                 </div>
               </div>
             </div>
@@ -738,16 +738,16 @@ return (
         {activeTab === "simulators" && (
           <div className="space-y-8">
             {/* SIMULATOR 1: Packet Flow Simulator */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm space-y-6">
-              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-stone-200">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#ea580c] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
                     SIMULATOR 1
                   </span>
-                  <h3 className="text-xl font-bold text-stone-900 mt-2">
+                  <h3 className="text-xl font-bold text-[#111111] mt-2">
                     Multi-Segment Topology &amp; Live Packet Flow Simulator
                   </h3>
-                  <p className="text-stone-700 text-xs mt-1">
+                  <p className="text-[#555555] text-xs mt-1">
                     Simulate packet transmission across VLANs, switches, routers, and firewalls with live security policy evaluation.
                   </p>
                 </div>
@@ -760,11 +760,11 @@ return (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="space-y-3">
                   <div>
-                    <label className="text-xs font-mono text-stone-700">Source Host &amp; VLAN:</label>
+                    <label className="text-xs font-mono text-[#555555]">Source Host &amp; VLAN:</label>
                     <select
                       value={flowSource}
                       onChange={(e) => setFlowSource(e.target.value)}
-                      className="w-full mt-1 text-xs border border-stone-300 rounded-lg p-2 bg-white"
+                      className="w-full mt-1 text-xs border border-[#D4D4D8] rounded-lg p-2 bg-white"
                     >
                       <option value="staff_pc">Staff Workstation (10.10.10.15 - VLAN 10)</option>
                       <option value="guest_laptop">Guest Laptop (10.10.30.44 - VLAN 30)</option>
@@ -775,11 +775,11 @@ return (
                   </div>
 
                   <div>
-                    <label className="text-xs font-mono text-stone-700">Destination Resource:</label>
+                    <label className="text-xs font-mono text-[#555555]">Destination Resource:</label>
                     <select
                       value={flowDest}
                       onChange={(e) => setFlowDest(e.target.value)}
-                      className="w-full mt-1 text-xs border border-stone-300 rounded-lg p-2 bg-white"
+                      className="w-full mt-1 text-xs border border-[#D4D4D8] rounded-lg p-2 bg-white"
                     >
                       <option value="app_srv">App Server (10.10.20.10)</option>
                       <option value="db_srv">Database Server (10.10.20.50)</option>
@@ -792,11 +792,11 @@ return (
 
                 <div className="space-y-3">
                   <div>
-                    <label className="text-xs font-mono text-stone-700">Target Destination Port:</label>
+                    <label className="text-xs font-mono text-[#555555]">Target Destination Port:</label>
                     <select
                       value={flowPort}
                       onChange={(e) => setFlowPort(Number(e.target.value))}
-                      className="w-full mt-1 text-xs border border-stone-300 rounded-lg p-2 bg-white"
+                      className="w-full mt-1 text-xs border border-[#D4D4D8] rounded-lg p-2 bg-white"
                     >
                       <option value="443">TCP 443 (HTTPS Web)</option>
                       <option value="5432">TCP 5432 (PostgreSQL Database)</option>
@@ -806,21 +806,21 @@ return (
                     </select>
                   </div>
 
-                  <div className="flex items-center justify-between p-3 rounded-xl bg-stone-50 border border-stone-200 mt-4">
+                  <div className="flex items-center justify-between p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] mt-4">
                     <div>
-                      <div className="text-xs font-bold text-stone-900">Enforce Strict Default-Deny</div>
-                      <div className="text-[11px] text-stone-700">Drops all undeclared cross-VLAN flows</div>
+                      <div className="text-xs font-bold text-[#111111]">Enforce Strict Default-Deny</div>
+                      <div className="text-[11px] text-[#555555]">Drops all undeclared cross-VLAN flows</div>
                     </div>
                     <input
                       type="checkbox"
                       checked={firewallStrict}
                       onChange={(e) => setFirewallStrict(e.target.checked)}
-                      className="w-5 h-5 accent-[#ea580c] cursor-pointer"
+                      className="w-5 h-5 accent-[#C2410C] cursor-pointer"
                     />
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-950 font-mono text-xs text-stone-200 flex flex-col justify-between">
+                <div className="p-4 rounded-2xl bg-[#111111] font-mono text-xs text-neutral-200 flex flex-col justify-between">
                   <div>
                     <span className="text-orange-400 font-bold">FLOW INSPECTION LOG:</span>
                     <p className="mt-2 text-white text-xs leading-relaxed">
@@ -828,8 +828,8 @@ return (
                     </p>
                   </div>
 
-                  <div className="mt-3 pt-3 border-t border-stone-800 text-[11px] text-stone-400">
-                    <span className="text-stone-300 font-bold">Physical Packet Path:</span><br />
+                  <div className="mt-3 pt-3 border-t border-[#111111] text-[11px] text-neutral-400">
+                    <span className="text-neutral-300 font-bold">Physical Packet Path:</span><br />
                     <code className="text-emerald-400">{flowResult.path}</code>
                   </div>
                 </div>
@@ -837,16 +837,16 @@ return (
             </div>
 
             {/* SIMULATOR 2: VLAN Trunking & 802.1Q Tagging Engine */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm space-y-6">
-              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-stone-200">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#ea580c] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
                     SIMULATOR 2
                   </span>
-                  <h3 className="text-xl font-bold text-stone-900 mt-2">
+                  <h3 className="text-xl font-bold text-[#111111] mt-2">
                     VLAN Trunking, 802.1Q Tagging &amp; Inter-VLAN Routing Engine
                   </h3>
-                  <p className="text-stone-700 text-xs mt-1">
+                  <p className="text-[#555555] text-xs mt-1">
                     Inspect 4-byte 802.1Q tag injection on switch trunks and evaluate Router-on-a-Stick sub-interface routing.
                   </p>
                 </div>
@@ -855,7 +855,7 @@ return (
                   <button
                     onClick={() => setRoutingArch("roas")}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                      routingArch === "roas" ? "bg-[#ea580c] text-white" : "bg-stone-100 text-stone-700"
+                      routingArch === "roas" ? "bg-[#C2410C] text-white" : "bg-[#F4F4F5] text-[#555555]"
                     }`}
                   >
                     Router-on-a-Stick
@@ -863,7 +863,7 @@ return (
                   <button
                     onClick={() => setRoutingArch("svi")}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                      routingArch === "svi" ? "bg-[#ea580c] text-white" : "bg-stone-100 text-stone-700"
+                      routingArch === "svi" ? "bg-[#C2410C] text-white" : "bg-[#F4F4F5] text-[#555555]"
                     }`}
                   >
                     Layer 3 Switch SVI
@@ -874,7 +874,7 @@ return (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-4">
                   <div>
-                    <label className="text-xs font-mono text-stone-700">Select Access VLAN:</label>
+                    <label className="text-xs font-mono text-[#555555]">Select Access VLAN:</label>
                     <div className="grid grid-cols-3 gap-2 mt-1">
                       {[10, 20, 30, 40, 99].map((v) => (
                         <button
@@ -882,8 +882,8 @@ return (
                           onClick={() => setSelectedVlan(v)}
                           className={`py-2 rounded-xl text-xs font-mono font-bold transition cursor-pointer ${
                             selectedVlan === v
-                              ? "bg-stone-900 text-white"
-                              : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                              ? "bg-[#111111] text-white"
+                              : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                           }`}
                         >
                           VLAN {v}
@@ -893,7 +893,7 @@ return (
                   </div>
 
                   <div>
-                    <label className="text-xs font-mono text-stone-700 flex justify-between">
+                    <label className="text-xs font-mono text-[#555555] flex justify-between">
                       <span>802.1p Priority Code Point (PCP):</span>
                       <span className="font-bold">PCP {framePcp} (CoS)</span>
                     </label>
@@ -903,28 +903,28 @@ return (
                       max="7"
                       value={framePcp}
                       onChange={(e) => setFramePcp(Number(e.target.value))}
-                      className="w-full mt-1 accent-[#ea580c]"
+                      className="w-full mt-1 accent-[#C2410C]"
                     />
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs font-mono space-y-1">
-                    <div>Subnet: <span className="font-bold text-stone-900">{vlanMetadata.subnet}</span></div>
-                    <div>Gateway IP: <span className="font-bold text-stone-900">{vlanMetadata.gw}</span></div>
-                    <div>Routing Interface: <span className="font-bold text-[#ea580c]">{routingArch === "roas" ? vlanMetadata.subInt : `Vlan${selectedVlan} (SVI)`}</span></div>
+                  <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs font-mono space-y-1">
+                    <div>Subnet: <span className="font-bold text-[#111111]">{vlanMetadata.subnet}</span></div>
+                    <div>Gateway IP: <span className="font-bold text-[#111111]">{vlanMetadata.gw}</span></div>
+                    <div>Routing Interface: <span className="font-bold text-[#C2410C]">{routingArch === "roas" ? vlanMetadata.subInt : `Vlan${selectedVlan} (SVI)`}</span></div>
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-stone-950 font-mono text-xs text-stone-300 space-y-3">
+                <div className="p-5 rounded-2xl bg-[#111111] font-mono text-xs text-neutral-300 space-y-3">
                   <div className="text-orange-400 font-bold">802.1Q ETHERNET FRAME DISSECTION:</div>
-                  <div className="p-3 rounded-xl bg-stone-900 border border-stone-800 text-[11px] leading-relaxed">
-                    <span className="text-stone-400">Preamble (7B) | SFD (1B) | D-MAC | S-MAC |</span><br />
+                  <div className="p-3 rounded-xl bg-[#111111] border border-[#111111] text-[11px] leading-relaxed">
+                    <span className="text-neutral-400">Preamble (7B) | SFD (1B) | D-MAC | S-MAC |</span><br />
                     <span className="text-emerald-400 font-bold">TPID: 0x8100 (2 Bytes)</span> &bull;{" "}
-                    <span className="text-blue-400 font-bold">PCP: {framePcp} (3 bits)</span> &bull;{" "}
+                    <span className="text-neutral-300 font-bold">PCP: {framePcp} (3 bits)</span> &bull;{" "}
                     <span className="text-amber-400 font-bold">DEI: 0 (1 bit)</span> &bull;{" "}
-                    <span className="text-purple-400 font-bold">VID: {selectedVlan} (12 bits)</span><br />
-                    <span className="text-stone-400">| EtherType: 0x0800 (IPv4) | Payload | FCS (4B)</span>
+                    <span className="text-[#FF8A57] font-bold">VID: {selectedVlan} (12 bits)</span><br />
+                    <span className="text-neutral-400">| EtherType: 0x0800 (IPv4) | Payload | FCS (4B)</span>
                   </div>
-                  <p className="text-[11px] text-stone-400 leading-normal">
+                  <p className="text-[11px] text-neutral-400 leading-normal">
                     {routingArch === "roas"
                       ? "ROAS: Tag is stripped by router sub-interface, TTL decremented, route recalculated, re-tagged on egress."
                       : "SVI: Routed directly inside the switch ASIC backplane at wire-speed without traversing an external router link."}
@@ -934,16 +934,16 @@ return (
             </div>
 
             {/* SIMULATOR 3: Stateful Firewall & NAT */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm space-y-6">
-              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-stone-200">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#ea580c] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
                     SIMULATOR 3
                   </span>
-                  <h3 className="text-xl font-bold text-stone-900 mt-2">
+                  <h3 className="text-xl font-bold text-[#111111] mt-2">
                     Stateful Firewall Policy Rule Evaluator &amp; NAT Sandbox
                   </h3>
-                  <p className="text-stone-700 text-xs mt-1">
+                  <p className="text-[#555555] text-xs mt-1">
                     Inspect Conntrack state evaluation (NEW, ESTABLISHED, INVALID) and Port Address Translation (PAT).
                   </p>
                 </div>
@@ -956,11 +956,11 @@ return (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-4">
                   <div>
-                    <label className="text-xs font-mono text-stone-700">TCP Conntrack Session State:</label>
+                    <label className="text-xs font-mono text-[#555555]">TCP Conntrack Session State:</label>
                     <select
                       value={conntrackState}
                       onChange={(e) => setConntrackState(e.target.value)}
-                      className="w-full mt-1 text-xs border border-stone-300 rounded-lg p-2 bg-white"
+                      className="w-full mt-1 text-xs border border-[#D4D4D8] rounded-lg p-2 bg-white"
                     >
                       <option value="NEW">NEW (Initial TCP SYN packet)</option>
                       <option value="ESTABLISHED">ESTABLISHED (SYN-ACK / ACK Handshake Completed)</option>
@@ -970,11 +970,11 @@ return (
                   </div>
 
                   <div>
-                    <label className="text-xs font-mono text-stone-700">Perimeter NAT Translation Mode:</label>
+                    <label className="text-xs font-mono text-[#555555]">Perimeter NAT Translation Mode:</label>
                     <select
                       value={simNatType}
                       onChange={(e) => setSimNatType(e.target.value)}
-                      className="w-full mt-1 text-xs border border-stone-300 rounded-lg p-2 bg-white"
+                      className="w-full mt-1 text-xs border border-[#D4D4D8] rounded-lg p-2 bg-white"
                     >
                       <option value="pat">PAT Overload (Many private IPs to single WAN IP)</option>
                       <option value="none">No NAT (Direct routed private subnet)</option>
@@ -982,7 +982,7 @@ return (
                   </div>
 
                   <div>
-                    <label className="text-xs font-mono text-stone-700 flex justify-between">
+                    <label className="text-xs font-mono text-[#555555] flex justify-between">
                       <span>Client Ephemeral Source Port:</span>
                       <span className="font-bold">{clientSrcPort}</span>
                     </label>
@@ -992,12 +992,12 @@ return (
                       max="65535"
                       value={clientSrcPort}
                       onChange={(e) => setClientSrcPort(Number(e.target.value))}
-                      className="w-full mt-1 accent-[#ea580c]"
+                      className="w-full mt-1 accent-[#C2410C]"
                     />
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-stone-950 font-mono text-xs text-stone-300 flex flex-col justify-between">
+                <div className="p-5 rounded-2xl bg-[#111111] font-mono text-xs text-neutral-300 flex flex-col justify-between">
                   <div>
                     <span className="text-orange-400 font-bold">STATE TABLE &amp; NAT TRANSLATION RECORD:</span>
                     <p className="mt-3 text-white text-xs leading-relaxed">
@@ -1005,8 +1005,8 @@ return (
                     </p>
                   </div>
 
-                  <div className="mt-4 p-3 rounded-xl bg-stone-900 border border-stone-800 text-[11px] text-stone-400">
-                    <span className="text-stone-300 font-bold">Netfilter conntrack command:</span><br />
+                  <div className="mt-4 p-3 rounded-xl bg-[#111111] border border-[#111111] text-[11px] text-neutral-400">
+                    <span className="text-neutral-300 font-bold">Netfilter conntrack command:</span><br />
                     <code className="text-emerald-400">conntrack -L -p tcp --orig-src 10.10.10.15</code>
                   </div>
                 </div>
@@ -1014,16 +1014,16 @@ return (
             </div>
 
             {/* SIMULATOR 4: Redundancy & VRRP Failover */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm space-y-6">
-              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-stone-200">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#ea580c] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
                     SIMULATOR 4
                   </span>
-                  <h3 className="text-xl font-bold text-stone-900 mt-2">
+                  <h3 className="text-xl font-bold text-[#111111] mt-2">
                     Fault Injection, Redundancy &amp; VRRP Failover Simulator
                   </h3>
-                  <p className="text-stone-700 text-xs mt-1">
+                  <p className="text-[#555555] text-xs mt-1">
                     Sever primary gateway uplinks and observe millisecond failover timer convergence on virtual default gateways.
                   </p>
                 </div>
@@ -1035,40 +1035,40 @@ return (
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+                  <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <div>
-                      <div className="text-xs font-bold text-stone-900">Sever Primary Gateway Uplink (R1)</div>
-                      <div className="text-[11px] text-stone-700">Simulate hardware crash or fiber cut on Router 1</div>
+                      <div className="text-xs font-bold text-[#111111]">Sever Primary Gateway Uplink (R1)</div>
+                      <div className="text-[11px] text-[#555555]">Simulate hardware crash or fiber cut on Router 1</div>
                     </div>
                     <input
                       type="checkbox"
                       checked={r1UplinkDown}
                       onChange={(e) => setR1UplinkDown(e.target.checked)}
-                      className="w-5 h-5 accent-[#ea580c] cursor-pointer"
+                      className="w-5 h-5 accent-[#C2410C] cursor-pointer"
                     />
                   </div>
 
                   <div>
-                    <label className="text-xs font-mono text-stone-700">VRRP / HSRP Timer Tuning:</label>
+                    <label className="text-xs font-mono text-[#555555]">VRRP / HSRP Timer Tuning:</label>
                     <select
                       value={timerMode}
                       onChange={(e) => setTimerMode(e.target.value)}
-                      className="w-full mt-1 text-xs border border-stone-300 rounded-lg p-2 bg-white"
+                      className="w-full mt-1 text-xs border border-[#D4D4D8] rounded-lg p-2 bg-white"
                     >
                       <option value="msec">Millisecond Timers (250ms Hello / 750ms Hold - Recommended)</option>
                       <option value="standard">Standard Timers (3s Hello / 10s Hold - High Latency)</option>
                     </select>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs font-mono space-y-1">
-                    <div>Active Gateway: <span className="font-bold text-stone-900">{failoverMetrics.activeRouter}</span></div>
-                    <div>Virtual IP: <span className="font-bold text-[#ea580c]">{failoverMetrics.activeIp}</span></div>
-                    <div>Convergence Duration: <span className="font-bold text-stone-900">{failoverMetrics.failoverTimeMs} ms</span></div>
+                  <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs font-mono space-y-1">
+                    <div>Active Gateway: <span className="font-bold text-[#111111]">{failoverMetrics.activeRouter}</span></div>
+                    <div>Virtual IP: <span className="font-bold text-[#C2410C]">{failoverMetrics.activeIp}</span></div>
+                    <div>Convergence Duration: <span className="font-bold text-[#111111]">{failoverMetrics.failoverTimeMs} ms</span></div>
                     <div>Simulated Packet Drop: <span className="font-bold text-red-600">{failoverMetrics.packetsDropped} packets</span></div>
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-stone-950 font-mono text-xs text-stone-300 flex flex-col justify-between">
+                <div className="p-5 rounded-2xl bg-[#111111] font-mono text-xs text-neutral-300 flex flex-col justify-between">
                   <div>
                     <span className="text-orange-400 font-bold">VRRP STATE MACHINE DRILL:</span>
                     <p className="mt-3 text-white text-xs leading-relaxed">
@@ -1076,8 +1076,8 @@ return (
                     </p>
                   </div>
 
-                  <div className="mt-4 p-3 rounded-xl bg-stone-900 border border-stone-800 text-[11px] text-stone-400">
-                    <span className="text-stone-300 font-bold">Verification CLI:</span><br />
+                  <div className="mt-4 p-3 rounded-xl bg-[#111111] border border-[#111111] text-[11px] text-neutral-400">
+                    <span className="text-neutral-300 font-bold">Verification CLI:</span><br />
                     <code className="text-emerald-400">show vrrp brief &bull; show standby brief</code>
                   </div>
                 </div>
@@ -1085,21 +1085,21 @@ return (
             </div>
 
             {/* SIMULATOR 5: Throughput Benchmarking */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm space-y-6">
-              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-stone-200">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#ea580c] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
                     SIMULATOR 5
                   </span>
-                  <h3 className="text-xl font-bold text-stone-900 mt-2">
+                  <h3 className="text-xl font-bold text-[#111111] mt-2">
                     Throughput, Jitter &amp; Bufferbloat Benchmarking Sandbox (iperf3)
                   </h3>
-                  <p className="text-stone-700 text-xs mt-1">
+                  <p className="text-[#555555] text-xs mt-1">
                     Simulate multi-stream TCP throughput benchmarking and measure latency variation under sustained load.
                   </p>
                 </div>
 
-                <div className="p-3 rounded-2xl bg-stone-900 text-white font-mono text-xs">
+                <div className="p-3 rounded-2xl bg-[#111111] text-white font-mono text-xs">
                   Sustained Rate: <span className="text-emerald-400 font-bold">{benchmarkResults.effectiveMbps} Mbps</span>
                 </div>
               </div>
@@ -1107,14 +1107,14 @@ return (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div className="space-y-4">
                   <div>
-                    <label className="text-xs font-mono text-stone-700 flex justify-between">
+                    <label className="text-xs font-mono text-[#555555] flex justify-between">
                       <span>Physical Link Capacity:</span>
                       <span className="font-bold">{linkBandwidth} Mbps</span>
                     </label>
                     <select
                       value={linkBandwidth}
                       onChange={(e) => setLinkBandwidth(Number(e.target.value))}
-                      className="w-full mt-1 text-xs border border-stone-300 rounded-lg p-2 bg-white"
+                      className="w-full mt-1 text-xs border border-[#D4D4D8] rounded-lg p-2 bg-white"
                     >
                       <option value="100">100 Mbps (FastEthernet)</option>
                       <option value="1000">1 Gbps (GigabitEthernet)</option>
@@ -1123,7 +1123,7 @@ return (
                   </div>
 
                   <div>
-                    <label className="text-xs font-mono text-stone-700 flex justify-between">
+                    <label className="text-xs font-mono text-[#555555] flex justify-between">
                       <span>Parallel TCP Streams (-P):</span>
                       <span className="font-bold">{parallelStreams} streams</span>
                     </label>
@@ -1133,12 +1133,12 @@ return (
                       max="8"
                       value={parallelStreams}
                       onChange={(e) => setParallelStreams(Number(e.target.value))}
-                      className="w-full mt-1 accent-[#ea580c]"
+                      className="w-full mt-1 accent-[#C2410C]"
                     />
                   </div>
 
                   <div>
-                    <label className="text-xs font-mono text-stone-700 flex justify-between">
+                    <label className="text-xs font-mono text-[#555555] flex justify-between">
                       <span>TCP Window Scale:</span>
                       <span className="font-bold">{windowScaleSizeKb} KB</span>
                     </label>
@@ -1149,36 +1149,36 @@ return (
                       step="64"
                       value={windowScaleSizeKb}
                       onChange={(e) => setWindowScaleSizeKb(Number(e.target.value))}
-                      className="w-full mt-1 accent-[#ea580c]"
+                      className="w-full mt-1 accent-[#C2410C]"
                     />
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2 font-mono text-xs">
-                  <div className="text-stone-700">Measured Throughput:</div>
-                  <div className="text-lg font-bold text-stone-900">{benchmarkResults.effectiveMbps} Mbps</div>
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 font-mono text-xs">
+                  <div className="text-[#555555]">Measured Throughput:</div>
+                  <div className="text-lg font-bold text-[#111111]">{benchmarkResults.effectiveMbps} Mbps</div>
 
-                  <div className="pt-2 text-stone-700">Time to Transfer 10 GB:</div>
-                  <div className="text-base font-bold text-[#ea580c]">{benchmarkResults.transferTimeSec} sec</div>
+                  <div className="pt-2 text-[#555555]">Time to Transfer 10 GB:</div>
+                  <div className="text-base font-bold text-[#C2410C]">{benchmarkResults.transferTimeSec} sec</div>
 
-                  <div className="pt-2 text-stone-700">Average Jitter:</div>
-                  <div className="text-sm font-bold text-stone-900">{benchmarkResults.jitterMs} ms</div>
+                  <div className="pt-2 text-[#555555]">Average Jitter:</div>
+                  <div className="text-sm font-bold text-[#111111]">{benchmarkResults.jitterMs} ms</div>
 
-                  <div className="pt-2 text-stone-700">TCP Retransmissions:</div>
-                  <div className="text-sm font-bold text-stone-900">{benchmarkResults.retransmits} pkts</div>
+                  <div className="pt-2 text-[#555555]">TCP Retransmissions:</div>
+                  <div className="text-sm font-bold text-[#111111]">{benchmarkResults.retransmits} pkts</div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-950 font-mono text-xs text-stone-300 flex flex-col justify-between">
+                <div className="p-4 rounded-2xl bg-[#111111] font-mono text-xs text-neutral-300 flex flex-col justify-between">
                   <div>
                     <span className="text-orange-400 font-bold">IPERF3 TERMINAL OUTPUT:</span>
-                    <div className="text-[10px] mt-2 text-stone-300 leading-relaxed font-mono whitespace-pre-wrap">
+                    <div className="text-[10px] mt-2 text-neutral-300 leading-relaxed font-mono whitespace-pre-wrap">
                       [ ID] Interval &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Transfer &nbsp;&nbsp;&nbsp;&nbsp;Bitrate<br />
                       [SUM] 0.00-10.00 sec &nbsp;1.10 GBytes &nbsp;{benchmarkResults.effectiveMbps} Mbits/sec<br />
                       [SUM] Retr: {benchmarkResults.retransmits} &bull; Jitter: {benchmarkResults.jitterMs}ms
                     </div>
                   </div>
 
-                  <div className="mt-3 text-[11px] text-stone-400">
+                  <div className="mt-3 text-[11px] text-neutral-400">
                     CLI: <code className="text-emerald-400">iperf3 -c 10.10.20.10 -P {parallelStreams} -w {windowScaleSizeKb}K -t 10</code>
                   </div>
                 </div>
@@ -1189,22 +1189,22 @@ return (
 
         {/* TAB 3: HANDS-ON CAPSTONE LAB */}
         {activeTab === "lab" && (
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-stone-200">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <span className="text-xs font-mono font-bold text-[#ea580c] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
                   FINAL CAPSTONE LAB 24.1
                 </span>
-                <h2 className="text-2xl font-bold text-stone-900 mt-2">
+                <h2 className="text-2xl font-bold text-[#111111] mt-2">
                   10-Milestone Enterprise Network Implementation &amp; Audit
                 </h2>
-                <p className="text-stone-700 text-xs mt-1">
+                <p className="text-[#555555] text-xs mt-1">
                   Complete each verified engineering milestone from architecture design to packet capture and risk assessment.
                 </p>
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold text-stone-700">
+                <span className="text-xs font-mono font-bold text-[#555555]">
                   Progress: {Object.values(checkedItems).filter(Boolean).length} / 10 Milestones Completed
                 </span>
               </div>
@@ -1278,7 +1278,7 @@ return (
                   <div
                     key={item.id}
                     className={`p-5 rounded-2xl border transition ${
-                      isDone ? "bg-emerald-50/50 border-emerald-200" : "bg-stone-50 border-stone-200"
+                      isDone ? "bg-emerald-50/50 border-emerald-200" : "bg-[#FAFAFA] border-[#E5E5E5]"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-4">
@@ -1288,20 +1288,20 @@ return (
                           className={`mt-0.5 w-5 h-5 rounded-md flex items-center justify-center transition cursor-pointer ${
                             isDone
                               ? "bg-emerald-600 text-white"
-                              : "border-2 border-stone-300 bg-white hover:border-stone-400"
+                              : "border-2 border-[#D4D4D8] bg-white hover:border-[#6B6B6B]"
                           }`}
                         >
                           {isDone && <Check size={14} />}
                         </button>
                         <div>
-                          <h4 className="text-sm font-bold text-stone-900">{item.title}</h4>
-                          <p className="text-xs text-stone-700 mt-1 leading-relaxed">{item.desc}</p>
+                          <h4 className="text-sm font-bold text-[#111111]">{item.title}</h4>
+                          <p className="text-xs text-[#555555] mt-1 leading-relaxed">{item.desc}</p>
                         </div>
                       </div>
                     </div>
 
                     <div className="mt-3 pl-8">
-                      <div className="bg-stone-900 text-stone-200 p-3 rounded-xl font-mono text-[11px] whitespace-pre-wrap">
+                      <div className="bg-[#111111] text-neutral-200 p-3 rounded-xl font-mono text-[11px] whitespace-pre-wrap">
                         {item.cmd}
                       </div>
                     </div>
@@ -1314,23 +1314,23 @@ return (
 
         {/* TAB 4: READINESS ASSESSMENT QUIZ */}
         {activeTab === "quiz" && (
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-stone-200">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <span className="text-xs font-mono font-bold text-[#ea580c] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
                   CAPSTONE READINESS QUIZ
                 </span>
-                <h2 className="text-2xl font-bold text-stone-900 mt-2">
+                <h2 className="text-2xl font-bold text-[#111111] mt-2">
                   Final Comprehensive Knowledge Verification
                 </h2>
-                <p className="text-stone-700 text-xs mt-1">
+                <p className="text-[#555555] text-xs mt-1">
                   10 comprehensive questions verifying technical mastery across switching, routing, firewalls, high availability, and security auditing.
                 </p>
               </div>
 
               {showQuizResults ? (
                 <div className="flex items-center gap-3">
-                  <span className="text-sm font-mono font-bold text-stone-900">
+                  <span className="text-sm font-mono font-bold text-[#111111]">
                     Score: {quizScore} / {quizQuestions.length} ({Math.round((quizScore / quizQuestions.length) * 100)}%)
                   </span>
                   <button
@@ -1338,7 +1338,7 @@ return (
                       setShowQuizResults(false);
                       setQuizAnswers({});
                     }}
-                    className="px-4 py-2 rounded-xl bg-stone-900 text-white text-xs font-bold hover:bg-[#ea580c] transition cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer"
                   >
                     Retake Quiz
                   </button>
@@ -1349,8 +1349,8 @@ return (
                   disabled={Object.keys(quizAnswers).length < quizQuestions.length}
                   className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                     Object.keys(quizAnswers).length === quizQuestions.length
-                      ? "bg-[#ea580c] text-white hover:bg-orange-700"
-                      : "bg-stone-200 text-stone-700 cursor-not-allowed"
+                      ? "bg-[#C2410C] text-white hover:bg-orange-700"
+                      : "bg-[#E5E5E5] text-[#555555] cursor-not-allowed"
                   }`}
                 >
                   Submit Answers ({Object.keys(quizAnswers).length}/{quizQuestions.length})
@@ -1366,19 +1366,19 @@ return (
                 return (
                   <div
                     key={q.id}
-                    className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-3"
+                    className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3"
                   >
                     <div className="flex items-start gap-3">
-                      <span className="w-6 h-6 rounded-full bg-stone-200 text-stone-800 flex items-center justify-center text-xs font-bold shrink-0">
+                      <span className="w-6 h-6 rounded-full bg-[#E5E5E5] text-[#111111] flex items-center justify-center text-xs font-bold shrink-0">
                         {idx + 1}
                       </span>
-                      <h4 className="text-sm font-bold text-stone-900 pt-0.5">{q.question}</h4>
+                      <h4 className="text-sm font-bold text-[#111111] pt-0.5">{q.question}</h4>
                     </div>
 
                     <div className="space-y-2 pl-9">
                       {q.options.map((opt, optIdx) => {
                         const isSelected = userChoice === optIdx;
-                        let btnStyle = "border-stone-200 bg-white hover:bg-stone-100 text-stone-800";
+                        let btnStyle = "border-[#E5E5E5] bg-white hover:bg-[#F4F4F5] text-[#111111]";
 
                         if (showQuizResults) {
                           if (optIdx === q.correctIndex) {
@@ -1387,7 +1387,7 @@ return (
                             btnStyle = "border-red-300 bg-red-50 text-red-900 font-semibold";
                           }
                         } else if (isSelected) {
-                          btnStyle = "border-orange-300 bg-orange-50 text-[#ea580c] font-semibold";
+                          btnStyle = "border-orange-300 bg-orange-50 text-[#C2410C] font-semibold";
                         }
 
                         return (
@@ -1406,8 +1406,8 @@ return (
                     </div>
 
                     {showQuizResults && (
-                      <div className="mt-3 pl-9 text-xs font-mono text-stone-700 bg-white p-3 rounded-xl border border-stone-200">
-                        <span className="font-bold text-stone-900">Explanation: </span>
+                      <div className="mt-3 pl-9 text-xs font-mono text-[#555555] bg-white p-3 rounded-xl border border-[#E5E5E5]">
+                        <span className="font-bold text-[#111111]">Explanation: </span>
                         {q.explanation}
                       </div>
                     )}
@@ -1420,23 +1420,23 @@ return (
 
         {/* TAB 5: ENGINEERING REPORT DELIVERABLE */}
         {activeTab === "audit" && (
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-stone-200">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <span className="text-xs font-mono font-bold text-[#ea580c] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
                   FINAL DELIVERABLE
                 </span>
-                <h2 className="text-2xl font-bold text-stone-900 mt-2">
+                <h2 className="text-2xl font-bold text-[#111111] mt-2">
                   Complete Engineering Report &amp; Risk Assessment
                 </h2>
-                <p className="text-stone-700 text-xs mt-1">
+                <p className="text-[#555555] text-xs mt-1">
                   Ready-to-use Markdown engineering report (FINAL-NET-CAPSTONE-2026-REPORT) ready for portfolio submission, technical interviews, and client audits.
                 </p>
               </div>
 
               <button
                 onClick={() => handleCopy(capstoneReportTemplate, "capstone-report")}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-stone-900 text-white text-xs font-bold hover:bg-[#ea580c] transition cursor-pointer shadow-sm"
+                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer shadow-sm"
               >
                 {copiedKey === "capstone-report" ? (
                   <>
@@ -1452,20 +1452,20 @@ return (
               </button>
             </div>
 
-            <div className="bg-stone-950 rounded-2xl p-5 border border-stone-800 font-mono text-[11px] text-stone-300 max-h-96 overflow-y-auto leading-relaxed whitespace-pre-wrap">
+            <div className="bg-[#111111] rounded-2xl p-5 border border-[#111111] font-mono text-[11px] text-neutral-300 max-h-96 overflow-y-auto leading-relaxed whitespace-pre-wrap">
               {capstoneReportTemplate}
             </div>
           </div>
         )}
 
         {/* Course Completion Banner & Navigation */}
-        <div className="module-footer-nav mt-10 pt-6 border-t border-[#e7e3da] flex flex-wrap items-center justify-between gap-4">
+        <div className="module-footer-nav mt-10 pt-6 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
           <button
             onClick={() => {
               navigate("/learning/networks/security-architecture");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#e7e3da] bg-white text-xs font-bold text-stone-700 hover:border-orange-300 hover:text-[#ea580c] transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#C2410C] transition cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 23 — Modern Network Security Architecture</span>
@@ -1481,7 +1481,7 @@ return (
                 navigate("/learning/networks");
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-stone-900 text-xs font-bold text-white hover:bg-[#ea580c] transition cursor-pointer"
+              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-xs font-bold text-white hover:bg-[#C2410C] transition cursor-pointer"
             >
               <span>Back to Networks Overview</span>
               <ArrowRight size={16} />

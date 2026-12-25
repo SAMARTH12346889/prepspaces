@@ -380,7 +380,7 @@ export default function CybersecurityMethodology() {
     return <ModuleErrorState track="cybersecurity" currentModuleId="methodology" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] antialiased selection:bg-[#f97316] selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white">
       {/* Ambient background glows */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute top-12 left-1/4 w-[500px] h-[500px] bg-orange-500/[0.04] rounded-full blur-[140px]" />
@@ -392,16 +392,16 @@ return (
         <ModuleNav track="cybersecurity" currentModuleId="methodology" />
 
         {/* HERO BANNER CARD */}
-        <header className="mb-8 rounded-3xl border border-[#e7e3da] bg-white/85 p-6 sm:p-8 backdrop-blur-xl shadow-xs">
+        <header className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/85 p-6 sm:p-8  shadow-xs">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#ea580c]">
-              <Shield size={12} className="text-[#f97316]" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#C2410C]">
+              <Shield size={12} className="text-[#FF6B2C]" />
               Prepspaces Cybersecurity Masterclass
             </span>
-            <span className="rounded-full bg-stone-100 border border-stone-200 px-3 py-1 text-[11px] font-mono font-medium text-stone-600">
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono font-medium text-[#555555]">
               Module 5 of 24
             </span>
-            <span className="rounded-full bg-stone-100 border border-stone-200 px-3 py-1 text-[11px] font-mono font-medium text-stone-600">
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono font-medium text-[#555555]">
               PTES · OSSTMM · NIST SP 800-115 · CFAA
             </span>
             <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-mono font-bold text-emerald-700">
@@ -409,35 +409,35 @@ return (
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#18181b]">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#111111]">
             Ethical Hacking Methodology, Scope Definition, Rules of Engagement & Legal Boundaries
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-stone-600 max-w-4xl leading-relaxed">
-            The defining difference between a cybercriminal and an ethical security professional is not the tools they wield, but <strong className="text-stone-900 font-bold">authorization, methodology, adherence to scope, and strict legal compliance</strong>. Master scoping engagements, structuring legally enforceable Rules of Engagement (RoE), navigating international statutory boundaries (CFAA, UK CMA, GDPR), and applying standards (PTES, OSSTMM, NIST SP 800-115).
+          <p className="mt-3 text-sm sm:text-base text-[#555555] max-w-4xl leading-relaxed">
+            The defining difference between a cybercriminal and an ethical security professional is not the tools they wield, but <strong className="text-[#111111] font-bold">authorization, methodology, adherence to scope, and strict legal compliance</strong>. Master scoping engagements, structuring legally enforceable Rules of Engagement (RoE), navigating international statutory boundaries (CFAA, UK CMA, GDPR), and applying standards (PTES, OSSTMM, NIST SP 800-115).
           </p>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-stone-200/80">
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Duration</span>
-              <span className="text-sm font-bold text-stone-900">12–16 Hours</span>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-[#E5E5E5]/80">
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Duration</span>
+              <span className="text-sm font-bold text-[#111111]">12–16 Hours</span>
             </div>
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Practical Labs</span>
-              <span className="text-sm font-bold text-stone-900">6 Interactive Labs</span>
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Practical Labs</span>
+              <span className="text-sm font-bold text-[#111111]">6 Interactive Labs</span>
             </div>
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Legal Scope</span>
-              <span className="text-sm font-bold text-stone-900">CFAA · SOW · LoA · RoE</span>
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Legal Scope</span>
+              <span className="text-sm font-bold text-[#111111]">CFAA · SOW · LoA · RoE</span>
             </div>
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Capstone</span>
-              <span className="text-sm font-bold text-stone-900">Full RoE Package & Rubric</span>
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Capstone</span>
+              <span className="text-sm font-bold text-[#111111]">Full RoE Package & Rubric</span>
             </div>
           </div>
         </header>
 
         {/* WORKSPACE NAVIGATION TABS */}
-        <div className="mb-8 flex flex-wrap items-center gap-2 border-b border-stone-200 pb-3">
+        <div className="mb-8 flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-3">
           {[
             { id: "theory", label: "Theory & Frameworks", icon: BookOpen },
             { id: "labs", label: "Interactive Labs (6)", icon: Terminal },
@@ -453,11 +453,11 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold transition shadow-xs cursor-pointer ${
                   isActive
-                    ? "bg-[#18181b] text-white shadow-stone-900/10"
-                    : "bg-white text-stone-700 hover:bg-stone-100/80 border border-stone-200/70"
+                    ? "bg-[#111111] text-white shadow-stone-900/10"
+                    : "bg-white text-[#555555] hover:bg-[#F4F4F5]/80 border border-[#E5E5E5]/70"
                 }`}
               >
-                <Icon size={16} className={isActive ? "text-[#f97316]" : "text-stone-400"} />
+                <Icon size={16} className={isActive ? "text-[#FF6B2C]" : "text-neutral-400"} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -470,7 +470,7 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-8">
             {/* Quick Pill Selector for Theory Sections */}
-            <div className="flex flex-wrap gap-2 p-3 bg-white rounded-2xl border border-stone-200">
+            <div className="flex flex-wrap gap-2 p-3 bg-white rounded-2xl border border-[#E5E5E5]">
               {[
                 { id: "part-a", label: "Part A: Objectives" },
                 { id: "part-b", label: "Part B: Methodologies (PTES/OSSTMM)" },
@@ -486,8 +486,8 @@ return (
                   onClick={() => setActiveTheorySection(pill.id)}
                   className={`text-xs px-3 py-1.5 rounded-lg font-bold transition cursor-pointer ${
                     activeTheorySection === pill.id
-                      ? "bg-[#ea580c] text-white"
-                      : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                      ? "bg-[#C2410C] text-white"
+                      : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                   }`}
                 >
                   {pill.label}
@@ -497,16 +497,16 @@ return (
 
             {/* PART A: LEARNING OBJECTIVES */}
             {(activeTheorySection === "part-a" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs">
-                <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#ea580c]">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+                <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                   <span>Part A</span>
                   <span>·</span>
                   <span>Pedagogical Outcomes</span>
                 </div>
-                <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-1">
+                <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                   1. Comprehensive Learning Objectives
                 </h2>
-                <p className="text-sm text-stone-600 mt-2 leading-relaxed">
+                <p className="text-sm text-[#555555] mt-2 leading-relaxed">
                   Aligned with graduate cybersecurity programs (Stanford CS155, MIT 6.858, SANS SEC560), upon completing
                   this module students will possess the operational and legal competence to:
                 </p>
@@ -540,14 +540,14 @@ return (
                   ].map((obj, idx) => (
                     <div
                       key={idx}
-                      className="p-4 rounded-2xl border border-stone-200 bg-stone-50/60 flex items-start gap-3"
+                      className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60 flex items-start gap-3"
                     >
-                      <div className="w-7 h-7 rounded-lg bg-orange-100 text-[#ea580c] flex items-center justify-center shrink-0 font-bold text-xs mt-0.5">
+                      <div className="w-7 h-7 rounded-lg bg-orange-100 text-[#C2410C] flex items-center justify-center shrink-0 font-bold text-xs mt-0.5">
                         {idx + 1}
                       </div>
                       <div>
-                        <h4 className="text-xs font-bold text-stone-900">{obj.title}</h4>
-                        <p className="text-[12px] text-stone-600 mt-1 leading-relaxed">{obj.desc}</p>
+                        <h4 className="text-xs font-bold text-[#111111]">{obj.title}</h4>
+                        <p className="text-[12px] text-[#555555] mt-1 leading-relaxed">{obj.desc}</p>
                       </div>
                     </div>
                   ))}
@@ -557,31 +557,31 @@ return (
 
             {/* PART B: METHODOLOGICAL FRAMEWORKS */}
             {(activeTheorySection === "part-b" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#ea580c]">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part B</span>
                     <span>·</span>
                     <span>Industry Frameworks</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     2. Methodological Standards: PTES, OSSTMM, and NIST SP 800-115
                   </h2>
-                  <p className="text-sm text-stone-600 mt-2 leading-relaxed">
+                  <p className="text-sm text-[#555555] mt-2 leading-relaxed">
                     Hacking without a methodology is unstructured chaos. Industry-recognized standards establish rigor,
                     repeatability, thoroughness, and auditability.
                   </p>
                 </div>
 
                 {/* PTES 7 PHASES ACCORDION-STYLE TABLE */}
-                <div className="rounded-2xl border border-stone-200 overflow-hidden">
-                  <div className="bg-stone-900 text-white p-4 flex items-center justify-between">
+                <div className="rounded-2xl border border-[#E5E5E5] overflow-hidden">
+                  <div className="bg-[#111111] text-white p-4 flex items-center justify-between">
                     <span className="font-bold text-xs sm:text-sm">
                       Penetration Testing Execution Standard (PTES) · The 7 Canonical Phases
                     </span>
                     <span className="text-[11px] font-mono text-orange-400 font-semibold">Standard of Choice</span>
                   </div>
-                  <div className="divide-y divide-stone-200 bg-white">
+                  <div className="divide-y divide-[#E5E5E5] bg-white">
                     {[
                       {
                         phase: "Phase 1: Pre-Engagement Interactions",
@@ -626,18 +626,18 @@ return (
                           "Ensure all artifacts (temporary user accounts, test scripts, webshells, staging files) are purged from target systems. Provide subsequent re-testing to validate that defensive patches were implemented correctly.",
                       },
                     ].map((p, idx) => (
-                      <div key={idx} className="p-4 hover:bg-stone-50/80 transition flex flex-col sm:flex-row sm:items-start gap-3">
-                        <div className="w-8 h-8 rounded-xl bg-stone-100 border border-stone-200 text-stone-900 font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                      <div key={idx} className="p-4 hover:bg-[#FAFAFA]/80 transition flex flex-col sm:flex-row sm:items-start gap-3">
+                        <div className="w-8 h-8 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono font-bold text-xs flex items-center justify-center shrink-0">
                           0{idx + 1}
                         </div>
                         <div className="flex-1">
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <h4 className="text-xs sm:text-sm font-extrabold text-[#18181b]">{p.phase}</h4>
-                            <span className="text-[11px] font-mono text-[#ea580c] bg-orange-50 px-2 py-0.5 rounded-md font-semibold">
+                            <h4 className="text-xs sm:text-sm font-extrabold text-[#111111]">{p.phase}</h4>
+                            <span className="text-[11px] font-mono text-[#C2410C] bg-orange-50 px-2 py-0.5 rounded-md font-semibold">
                               {p.focus}
                             </span>
                           </div>
-                          <p className="text-xs text-stone-600 mt-1 leading-relaxed">{p.detail}</p>
+                          <p className="text-xs text-[#555555] mt-1 leading-relaxed">{p.detail}</p>
                         </div>
                       </div>
                     ))}
@@ -646,32 +646,32 @@ return (
 
                 {/* OSSTMM vs NIST SP 800-115 Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="p-5 rounded-2xl border border-stone-200 bg-stone-50/50">
-                    <span className="text-[11px] font-mono font-bold text-[#ea580c] uppercase">OSSTMM 3.0</span>
-                    <h3 className="text-sm font-extrabold text-stone-900 mt-1">
+                  <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
+                    <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">OSSTMM 3.0</span>
+                    <h3 className="text-sm font-extrabold text-[#111111] mt-1">
                       Open Source Security Testing Methodology Manual
                     </h3>
-                    <p className="text-xs text-stone-600 mt-2 leading-relaxed">
+                    <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                       Maintained by ISECOM, OSSTMM focuses on scientific measurement. Rather than just finding bugs, it
                       quantifies operational security posture across 5 channels (Human, Physical, Wireless,
                       Telecommunications, and Data Networks) using metrics called <strong>RAVs (Risk Assessment Values)</strong>.
                     </p>
-                    <div className="mt-3 text-[11px] text-stone-500 font-mono">
+                    <div className="mt-3 text-[11px] text-[#6B6B6B] font-mono">
                       Core strength: Objective, quantitative security audits and regulatory compliance verification.
                     </div>
                   </div>
 
-                  <div className="p-5 rounded-2xl border border-stone-200 bg-stone-50/50">
-                    <span className="text-[11px] font-mono font-bold text-stone-700 uppercase">NIST SP 800-115</span>
-                    <h3 className="text-sm font-extrabold text-stone-900 mt-1">
+                  <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
+                    <span className="text-[11px] font-mono font-bold text-[#555555] uppercase">NIST SP 800-115</span>
+                    <h3 className="text-sm font-extrabold text-[#111111] mt-1">
                       Technical Guide to Information Security Testing
                     </h3>
-                    <p className="text-xs text-stone-600 mt-2 leading-relaxed">
+                    <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                       Published by the National Institute of Standards and Technology. Organizes technical assessments
                       into 3 structured phases: <strong>Planning</strong> (scoping, RoE), <strong>Execution</strong> (discovery,
                       attack, vulnerability analysis), and <strong>Post-Execution</strong> (reporting, mitigation validation).
                     </p>
-                    <div className="mt-3 text-[11px] text-stone-500 font-mono">
+                    <div className="mt-3 text-[11px] text-[#6B6B6B] font-mono">
                       Core strength: Federal agency compliance (FISMA, FedRAMP, DoD) and formal risk management.
                     </div>
                   </div>
@@ -681,96 +681,96 @@ return (
 
             {/* PART C: TESTING PERSPECTIVES */}
             {(activeTheorySection === "part-c" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#ea580c]">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part C</span>
                     <span>·</span>
                     <span>Assessment Types</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     3. Black-Box vs. Gray-Box vs. White-Box Testing Perspectives
                   </h2>
-                  <p className="text-sm text-stone-600 mt-2 leading-relaxed">
+                  <p className="text-sm text-[#555555] mt-2 leading-relaxed">
                     The degree of architectural knowledge and credential access provided to testers drastically influences
                     the assessment’s scope, duration, cost, and vulnerability yield.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                  <div className="p-5 rounded-2xl border border-stone-200 bg-white flex flex-col justify-between">
+                  <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-white flex flex-col justify-between">
                     <div>
-                      <div className="w-8 h-8 rounded-xl bg-stone-900 text-white flex items-center justify-center font-bold text-xs mb-3">
+                      <div className="w-8 h-8 rounded-xl bg-[#111111] text-white flex items-center justify-center font-bold text-xs mb-3">
                         BB
                       </div>
-                      <h3 className="text-sm font-extrabold text-stone-900">Black-Box (Zero Knowledge)</h3>
-                      <p className="text-xs text-stone-600 mt-2 leading-relaxed">
+                      <h3 className="text-sm font-extrabold text-[#111111]">Black-Box (Zero Knowledge)</h3>
+                      <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                         Testers receive only a company name or starting URL. Simulates an opportunistic external attacker
                         with no insider access or source code.
                       </p>
-                      <div className="mt-4 space-y-2 text-[11px] text-stone-600">
+                      <div className="mt-4 space-y-2 text-[11px] text-[#555555]">
                         <div>
-                          <strong className="text-stone-900">Advantage:</strong> Authentic real-world attacker fidelity.
+                          <strong className="text-[#111111]">Advantage:</strong> Authentic real-world attacker fidelity.
                         </div>
                         <div>
-                          <strong className="text-stone-900">Drawback:</strong> High time spent on reconnaissance; low depth
+                          <strong className="text-[#111111]">Drawback:</strong> High time spent on reconnaissance; low depth
                           behind authentication barriers.
                         </div>
                         <div>
-                          <strong className="text-stone-900">Effort Split:</strong> 60% Recon, 40% Testing.
+                          <strong className="text-[#111111]">Effort Split:</strong> 60% Recon, 40% Testing.
                         </div>
                       </div>
                     </div>
                   </div>
 
                   <div className="p-5 rounded-2xl border-2 border-orange-400 bg-orange-50/30 flex flex-col justify-between relative shadow-xs">
-                    <span className="absolute -top-3 right-4 bg-[#ea580c] text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">
+                    <span className="absolute -top-3 right-4 bg-[#C2410C] text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">
                       Industry Standard (Recommended)
                     </span>
                     <div>
-                      <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#ea580c] flex items-center justify-center font-bold text-xs mb-3">
+                      <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#C2410C] flex items-center justify-center font-bold text-xs mb-3">
                         GB
                       </div>
-                      <h3 className="text-sm font-extrabold text-stone-900">Gray-Box (Partial Knowledge)</h3>
-                      <p className="text-xs text-stone-600 mt-2 leading-relaxed">
+                      <h3 className="text-sm font-extrabold text-[#111111]">Gray-Box (Partial Knowledge)</h3>
+                      <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                         Testers receive architecture diagrams, API schemas, and low-privileged test user credentials.
                         Simulates a compromised user or curious insider.
                       </p>
-                      <div className="mt-4 space-y-2 text-[11px] text-stone-600">
+                      <div className="mt-4 space-y-2 text-[11px] text-[#555555]">
                         <div>
-                          <strong className="text-stone-900">Advantage:</strong> Maximum ROI. Testers bypass trivial login gates
+                          <strong className="text-[#111111]">Advantage:</strong> Maximum ROI. Testers bypass trivial login gates
                           to evaluate business logic, IDORs, and privilege escalation.
                         </div>
                         <div>
-                          <strong className="text-stone-900">Drawback:</strong> Requires client preparation of test accounts and test data.
+                          <strong className="text-[#111111]">Drawback:</strong> Requires client preparation of test accounts and test data.
                         </div>
                         <div>
-                          <strong className="text-stone-900">Effort Split:</strong> 15% Recon, 85% Deep Testing.
+                          <strong className="text-[#111111]">Effort Split:</strong> 15% Recon, 85% Deep Testing.
                         </div>
                       </div>
                     </div>
                   </div>
 
-                  <div className="p-5 rounded-2xl border border-stone-200 bg-white flex flex-col justify-between">
+                  <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-white flex flex-col justify-between">
                     <div>
-                      <div className="w-8 h-8 rounded-xl bg-stone-200 text-stone-800 flex items-center justify-center font-bold text-xs mb-3">
+                      <div className="w-8 h-8 rounded-xl bg-[#E5E5E5] text-[#111111] flex items-center justify-center font-bold text-xs mb-3">
                         WB
                       </div>
-                      <h3 className="text-sm font-extrabold text-stone-900">White-Box (Full Knowledge / Crystal-Box)</h3>
-                      <p className="text-xs text-stone-600 mt-2 leading-relaxed">
+                      <h3 className="text-sm font-extrabold text-[#111111]">White-Box (Full Knowledge / Crystal-Box)</h3>
+                      <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                         Testers have complete access to source code repositories, infrastructure configurations, database schemas,
                         and developer interviews.
                       </p>
-                      <div className="mt-4 space-y-2 text-[11px] text-stone-600">
+                      <div className="mt-4 space-y-2 text-[11px] text-[#555555]">
                         <div>
-                          <strong className="text-stone-900">Advantage:</strong> Most comprehensive coverage; uncovers hidden logic flaws,
+                          <strong className="text-[#111111]">Advantage:</strong> Most comprehensive coverage; uncovers hidden logic flaws,
                           hardcoded credentials, and cryptographic defects.
                         </div>
                         <div>
-                          <strong className="text-stone-900">Drawback:</strong> High cognitive load, requires deep code auditing skills.
+                          <strong className="text-[#111111]">Drawback:</strong> High cognitive load, requires deep code auditing skills.
                         </div>
                         <div>
-                          <strong className="text-stone-900">Effort Split:</strong> Static Analysis (SAST) + Dynamic Analysis (DAST).
+                          <strong className="text-[#111111]">Effort Split:</strong> Static Analysis (SAST) + Dynamic Analysis (DAST).
                         </div>
                       </div>
                     </div>
@@ -781,17 +781,17 @@ return (
 
             {/* PART D: SCOPING ARCHITECTURE & CLOUD */}
             {(activeTheorySection === "part-d" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#ea580c]">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part D</span>
                     <span>·</span>
                     <span>Scoping Architecture</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     4. Scoping Architecture, Target Delineation & Cloud Constraints
                   </h2>
-                  <p className="text-sm text-stone-600 mt-2 leading-relaxed">
+                  <p className="text-sm text-[#555555] mt-2 leading-relaxed">
                     A catastrophic mistake in penetration testing is testing an asset you don’t have legal permission to test.
                     Scoping agreements establish clear, unambiguous operational boundaries.
                   </p>
@@ -803,12 +803,12 @@ return (
                       <CheckCircle2 size={15} />
                       <span>Legitimate In-Scope Target Formats</span>
                     </div>
-                    <ul className="mt-3 space-y-2 text-xs text-stone-700 leading-relaxed list-disc list-inside">
+                    <ul className="mt-3 space-y-2 text-xs text-[#555555] leading-relaxed list-disc list-inside">
                       <li>
-                        <strong>Dedicated IPv4/IPv6 CIDR Blocks:</strong> e.g., <code className="bg-white px-1.5 py-0.5 rounded text-stone-900 font-mono">198.51.100.0/24</code> owned exclusively by the client.
+                        <strong>Dedicated IPv4/IPv6 CIDR Blocks:</strong> e.g., <code className="bg-white px-1.5 py-0.5 rounded text-[#111111] font-mono">198.51.100.0/24</code> owned exclusively by the client.
                       </li>
                       <li>
-                        <strong>Fully Qualified Domain Names (FQDNs):</strong> e.g., <code className="bg-white px-1.5 py-0.5 rounded text-stone-900 font-mono">api.client.com</code>, <code className="bg-white px-1.5 py-0.5 rounded text-stone-900 font-mono">portal.client.com</code>.
+                        <strong>Fully Qualified Domain Names (FQDNs):</strong> e.g., <code className="bg-white px-1.5 py-0.5 rounded text-[#111111] font-mono">api.client.com</code>, <code className="bg-white px-1.5 py-0.5 rounded text-[#111111] font-mono">portal.client.com</code>.
                       </li>
                       <li>
                         <strong>Dedicated Cloud Tenant Workloads:</strong> User-provisioned EC2, Azure VMs, or GCP Compute instances.
@@ -824,7 +824,7 @@ return (
                       <AlertOctagon size={15} />
                       <span>Critical Out-of-Scope Traps</span>
                     </div>
-                    <ul className="mt-3 space-y-2 text-xs text-stone-700 leading-relaxed list-disc list-inside">
+                    <ul className="mt-3 space-y-2 text-xs text-[#555555] leading-relaxed list-disc list-inside">
                       <li>
                         <strong>Third-Party SaaS Integrations:</strong> Auth0, Stripe, Salesforce, Workday, Twilio without vendor authorization.
                       </li>
@@ -842,31 +842,31 @@ return (
                 </div>
 
                 {/* Cloud Provider Policy Deep Dive */}
-                <div className="p-5 rounded-2xl border border-stone-200 bg-stone-50/70">
-                  <div className="flex items-center gap-2 text-xs font-bold text-[#ea580c] uppercase">
+                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase">
                     <Cloud size={16} />
                     <span>Public Cloud Provider Penetration Testing Policies</span>
                   </div>
-                  <p className="text-xs text-stone-600 mt-2 leading-relaxed">
+                  <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                     Modern cloud providers (AWS, Microsoft Azure, Google Cloud) allow customers to conduct security assessments
                     against their user-hosted resources <strong>without prior approval</strong>, provided they comply with strict rules:
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4 text-[11px]">
-                    <div className="p-3 bg-white rounded-xl border border-stone-200">
-                      <strong className="text-stone-900 block font-bold">AWS Policy</strong>
-                      <span className="text-stone-600 mt-1 block">
+                    <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
+                      <strong className="text-[#111111] block font-bold">AWS Policy</strong>
+                      <span className="text-[#555555] mt-1 block">
                         Permits testing of EC2, RDS, Lambda, CloudFront. Strictly prohibits DoS, DDoS, DNS zone walking, and port flooding against Route 53 or AWS shared services.
                       </span>
                     </div>
-                    <div className="p-3 bg-white rounded-xl border border-stone-200">
-                      <strong className="text-stone-900 block font-bold">Microsoft Azure RoE</strong>
-                      <span className="text-stone-600 mt-1 block">
+                    <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
+                      <strong className="text-[#111111] block font-bold">Microsoft Azure RoE</strong>
+                      <span className="text-[#555555] mt-1 block">
                         Allows testing of user VMs and Azure App Services. Forbids generating attacks exceeding standard business traffic rates, accessing another tenant's data, or hypervisor escapes.
                       </span>
                     </div>
-                    <div className="p-3 bg-white rounded-xl border border-stone-200">
-                      <strong className="text-stone-900 block font-bold">Google Cloud (GCP)</strong>
-                      <span className="text-stone-600 mt-1 block">
+                    <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
+                      <strong className="text-[#111111] block font-bold">Google Cloud (GCP)</strong>
+                      <span className="text-[#555555] mt-1 block">
                         Permits testing of Compute Engine, GKE, and Cloud Run. Forbids targeting Google-managed control planes or shared multi-tenant storage tiers without enterprise permission.
                       </span>
                     </div>
@@ -877,17 +877,17 @@ return (
 
             {/* PART E: RULES OF ENGAGEMENT */}
             {(activeTheorySection === "part-e" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#ea580c]">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part E</span>
                     <span>·</span>
                     <span>Rules of Engagement</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     5. Rules of Engagement (RoE) Document Formulation
                   </h2>
-                  <p className="text-sm text-stone-600 mt-2 leading-relaxed">
+                  <p className="text-sm text-[#555555] mt-2 leading-relaxed">
                     While the Statement of Work (SOW) defines what will be tested and the financial terms, the <strong>Rules of Engagement (RoE)</strong>
                     details exactly <em>how, when, and under what operational guardrails</em> testing will occur.
                   </p>
@@ -926,9 +926,9 @@ return (
                         "Specifies that discovering an actively exploitable unauthenticated critical flaw (RCE, unauthenticated database dump) mandates out-of-band notification within 1 to 2 hours, rather than waiting for the final report.",
                     },
                   ].map((clause, idx) => (
-                    <div key={idx} className="p-4 rounded-2xl border border-stone-200 bg-stone-50/50">
-                      <h4 className="text-xs font-extrabold text-stone-900">{clause.title}</h4>
-                      <p className="text-[12px] text-stone-600 mt-1.5 leading-relaxed">{clause.detail}</p>
+                    <div key={idx} className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
+                      <h4 className="text-xs font-extrabold text-[#111111]">{clause.title}</h4>
+                      <p className="text-[12px] text-[#555555] mt-1.5 leading-relaxed">{clause.detail}</p>
                     </div>
                   ))}
                 </div>
@@ -937,17 +937,17 @@ return (
 
             {/* PART F: STATUTORY & LEGAL FRAMEWORKS */}
             {(activeTheorySection === "part-f" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#ea580c]">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part F</span>
                     <span>·</span>
                     <span>Statutory Law</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     6. Statutory, Contractual, and Legal Frameworks
                   </h2>
-                  <p className="text-sm text-stone-600 mt-2 leading-relaxed">
+                  <p className="text-sm text-[#555555] mt-2 leading-relaxed">
                     Penetration testing without valid authorization is a felony under modern legal jurisdictions. Understanding
                     statutory frameworks protects professionals from catastrophic criminal and civil liability.
                   </p>
@@ -955,23 +955,23 @@ return (
 
                 <div className="space-y-4">
                   {/* CFAA */}
-                  <div className="p-5 rounded-2xl border border-stone-200 bg-stone-50/60">
+                  <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-sm font-extrabold text-stone-900">
+                      <h3 className="text-sm font-extrabold text-[#111111]">
                         United States: Computer Fraud and Abuse Act (CFAA, 18 U.S.C. § 1030)
                       </h3>
-                      <span className="text-[11px] font-mono font-bold text-[#ea580c] bg-orange-50 px-2 py-0.5 rounded">
+                      <span className="text-[11px] font-mono font-bold text-[#C2410C] bg-orange-50 px-2 py-0.5 rounded">
                         Federal Law
                       </span>
                     </div>
-                    <p className="text-xs text-stone-600 mt-2 leading-relaxed">
+                    <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                       The CFAA makes it a federal crime to access a protected computer &ldquo;without authorization&rdquo; or to
                       &ldquo;exceed authorized access.&rdquo; In the landmark Supreme Court decision <em>Van Buren v. United States (2021)</em>,
                       the Court narrowed the statute, ruling that an individual does not &ldquo;exceed authorized access&rdquo; merely by
                       violating an employer policy or website Terms of Service. Instead, liability requires accessing parts of the
                       computer system (e.g., restricted folders, databases) that the user was never granted access credentials to enter.
                     </p>
-                    <div className="mt-3 p-3 bg-white rounded-xl border border-stone-200 text-[11px] text-stone-700">
+                    <div className="mt-3 p-3 bg-white rounded-xl border border-[#E5E5E5] text-[11px] text-[#555555]">
                       <strong>Department of Justice (DOJ) 2022 Policy Revision:</strong> The DOJ updated its prosecutorial guidelines,
                       directing federal prosecutors NOT to charge good-faith security researchers conducting legitimate, good-faith
                       vulnerability research and coordinated disclosure.
@@ -979,42 +979,42 @@ return (
                   </div>
 
                   {/* UK CMA */}
-                  <div className="p-5 rounded-2xl border border-stone-200 bg-stone-50/60">
+                  <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-sm font-extrabold text-stone-900">
+                      <h3 className="text-sm font-extrabold text-[#111111]">
                         United Kingdom: Computer Misuse Act 1990 (CMA)
                       </h3>
-                      <span className="text-[11px] font-mono font-bold text-stone-700 bg-stone-200 px-2 py-0.5 rounded">
+                      <span className="text-[11px] font-mono font-bold text-[#555555] bg-[#E5E5E5] px-2 py-0.5 rounded">
                         UK Legislation
                       </span>
                     </div>
-                    <p className="text-xs text-stone-600 mt-2 leading-relaxed">
+                    <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                       Enacted to protect computer integrity. Contains key provisions:
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-2 text-[11px]">
-                      <div className="p-2.5 bg-white rounded-lg border border-stone-200">
+                      <div className="p-2.5 bg-white rounded-lg border border-[#E5E5E5]">
                         <strong>Section 1:</strong> Unauthorized access to computer material (up to 2 years prison).
                       </div>
-                      <div className="p-2.5 bg-white rounded-lg border border-stone-200">
+                      <div className="p-2.5 bg-white rounded-lg border border-[#E5E5E5]">
                         <strong>Section 2:</strong> Unauthorized access with intent to commit further offences (up to 5 years).
                       </div>
-                      <div className="p-2.5 bg-white rounded-lg border border-stone-200">
+                      <div className="p-2.5 bg-white rounded-lg border border-[#E5E5E5]">
                         <strong>Section 3:</strong> Unauthorized acts with intent to impair computer operation / DoS (up to 10 years).
                       </div>
                     </div>
                   </div>
 
                   {/* Indian IT Act */}
-                  <div className="p-5 rounded-2xl border border-stone-200 bg-stone-50/60">
+                  <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-sm font-extrabold text-stone-900">
+                      <h3 className="text-sm font-extrabold text-[#111111]">
                         India: Information Technology Act 2000 (Amended 2008)
                       </h3>
-                      <span className="text-[11px] font-mono font-bold text-stone-700 bg-stone-200 px-2 py-0.5 rounded">
+                      <span className="text-[11px] font-mono font-bold text-[#555555] bg-[#E5E5E5] px-2 py-0.5 rounded">
                         Indian IT Law
                       </span>
                     </div>
-                    <p className="text-xs text-stone-600 mt-2 leading-relaxed">
+                    <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                       <strong>Section 43:</strong> Civil penalty and compensation for unauthorized access, data download/extraction,
                       introduction of malware, or denial of access to authorized users. <br />
                       <strong>Section 66:</strong> Criminalization of hacking—punishes anyone who dishonestly or fraudulently commits
@@ -1024,32 +1024,32 @@ return (
                 </div>
 
                 {/* The 4 Vital Authorization Instruments */}
-                <div className="pt-4 border-t border-stone-200">
-                  <h3 className="text-xs font-mono font-bold uppercase text-stone-500 tracking-wider">
+                <div className="pt-4 border-t border-[#E5E5E5]">
+                  <h3 className="text-xs font-mono font-bold uppercase text-[#6B6B6B] tracking-wider">
                     The 4 Mandatory Legal Instruments Before Any Test
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 mt-3 text-xs">
-                    <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
-                      <strong className="text-stone-900 block font-bold">1. MSA</strong>
-                      <span className="text-[11px] text-stone-600 mt-1 block">
+                    <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+                      <strong className="text-[#111111] block font-bold">1. MSA</strong>
+                      <span className="text-[11px] text-[#555555] mt-1 block">
                         Master Services Agreement: Governs high-level legal terms, indemnity, limitation of liability, and jurisdiction.
                       </span>
                     </div>
-                    <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
-                      <strong className="text-stone-900 block font-bold">2. SOW</strong>
-                      <span className="text-[11px] text-stone-600 mt-1 block">
+                    <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+                      <strong className="text-[#111111] block font-bold">2. SOW</strong>
+                      <span className="text-[11px] text-[#555555] mt-1 block">
                         Statement of Work: Specifies technical scope, target assets, deliverables, timelines, and payment terms.
                       </span>
                     </div>
-                    <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
-                      <strong className="text-stone-900 block font-bold">3. NDA</strong>
-                      <span className="text-[11px] text-stone-600 mt-1 block">
+                    <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+                      <strong className="text-[#111111] block font-bold">3. NDA</strong>
+                      <span className="text-[11px] text-[#555555] mt-1 block">
                         Non-Disclosure Agreement: Protects discovered vulnerabilities, architectural trade secrets, and client data confidentiality.
                       </span>
                     </div>
-                    <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
-                      <strong className="text-stone-900 block font-bold">4. LoA</strong>
-                      <span className="text-[11px] text-stone-600 mt-1 block">
+                    <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+                      <strong className="text-[#111111] block font-bold">4. LoA</strong>
+                      <span className="text-[11px] text-[#555555] mt-1 block">
                         Letter of Authorization: Portable &lsquo;Get Out of Jail Free&rsquo; letter on corporate letterhead signed by authorized C-suite officer.
                       </span>
                     </div>
@@ -1060,52 +1060,52 @@ return (
 
             {/* PART G: VDP & BUG BOUNTIES */}
             {(activeTheorySection === "part-g" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#ea580c]">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part G</span>
                     <span>·</span>
                     <span>Vulnerability Disclosure</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     7. Vulnerability Disclosure Programs (VDP), Bug Bounties & Safe Harbor
                   </h2>
-                  <p className="text-sm text-stone-600 mt-2 leading-relaxed">
+                  <p className="text-sm text-[#555555] mt-2 leading-relaxed">
                     Security researchers frequently discover vulnerabilities outside contracted penetration tests. Coordinated
                     Vulnerability Disclosure (CVD) frameworks and Safe Harbor provisions provide legal safety and ethical pathways.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  <div className="p-5 rounded-2xl border border-stone-200 bg-stone-50/60">
-                    <h3 className="text-xs font-extrabold text-stone-900 uppercase tracking-wide">
+                  <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
+                    <h3 className="text-xs font-extrabold text-[#111111] uppercase tracking-wide">
                       Coordinated vs. Full vs. Discretionary Disclosure
                     </h3>
-                    <div className="mt-3 space-y-3 text-xs text-stone-600">
+                    <div className="mt-3 space-y-3 text-xs text-[#555555]">
                       <div>
-                        <strong className="text-stone-900">Coordinated Vulnerability Disclosure (CVD):</strong> The researcher notifies
+                        <strong className="text-[#111111]">Coordinated Vulnerability Disclosure (CVD):</strong> The researcher notifies
                         the vendor privately, granting a reasonable remediation window (typically 90 days, or 7 days for active exploitation)
                         before publishing an advisory. Industry gold standard (CERT/CC, Google Project Zero).
                       </div>
                       <div>
-                        <strong className="text-stone-900">Full Disclosure:</strong> Publishing raw exploit details immediately without
+                        <strong className="text-[#111111]">Full Disclosure:</strong> Publishing raw exploit details immediately without
                         prior vendor notice. Leaves defenders with zero days to patch, directly exposing end users to cybercrime.
                       </div>
                       <div>
-                        <strong className="text-stone-900">Discretionary / Private Disclosure:</strong> Sharing solely with the vendor or
+                        <strong className="text-[#111111]">Discretionary / Private Disclosure:</strong> Sharing solely with the vendor or
                         commercial bug bounty broker (HackerOne, Bugcrowd) with no intent to publish.
                       </div>
                     </div>
                   </div>
 
-                  <div className="p-5 rounded-2xl border border-stone-200 bg-stone-50/60">
-                    <h3 className="text-xs font-extrabold text-stone-900 uppercase tracking-wide">
+                  <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
+                    <h3 className="text-xs font-extrabold text-[#111111] uppercase tracking-wide">
                       Disclose.io Gold Standard Safe Harbor
                     </h3>
-                    <p className="text-xs text-stone-600 mt-2 leading-relaxed">
+                    <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                       Safe Harbor is a binding commitment published by an organization that promises:
                     </p>
-                    <ul className="mt-3 space-y-2 text-xs text-stone-700 list-disc list-inside">
+                    <ul className="mt-3 space-y-2 text-xs text-[#555555] list-disc list-inside">
                       <li>
                         <strong>No Legal Action:</strong> The organization will not initiate civil lawsuits or contact law enforcement under anti-hacking laws (CFAA).
                       </li>
@@ -1123,17 +1123,17 @@ return (
 
             {/* PART L: UNIVERSITY CITATIONS */}
             {(activeTheorySection === "part-l" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#ea580c]">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part L</span>
                     <span>·</span>
                     <span>Authoritative References</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     8. Academic Curricula & Authoritative Standards
                   </h2>
-                  <p className="text-sm text-stone-600 mt-2 leading-relaxed">
+                  <p className="text-sm text-[#555555] mt-2 leading-relaxed">
                     This curriculum synthesizes peer-reviewed computer security research, international standards, and top-tier university curricula:
                   </p>
                 </div>
@@ -1177,18 +1177,18 @@ return (
                       url: "https://www.justice.gov/opa/pr/department-justice-announces-new-policy-charging-cases-under-computer-fraud-and-abuse-act",
                     },
                   ].map((res, idx) => (
-                    <div key={idx} className="p-4 rounded-2xl border border-stone-200 bg-stone-50/70 flex flex-col justify-between">
+                    <div key={idx} className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 flex flex-col justify-between">
                       <div>
-                        <span className="text-[11px] font-mono font-bold text-[#ea580c] uppercase">{res.inst}</span>
-                        <h3 className="text-xs font-extrabold text-[#18181b] mt-1">{res.course}</h3>
-                        <p className="text-[11px] text-stone-600 mt-2 leading-relaxed">{res.focus}</p>
+                        <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">{res.inst}</span>
+                        <h3 className="text-xs font-extrabold text-[#111111] mt-1">{res.course}</h3>
+                        <p className="text-[11px] text-[#555555] mt-2 leading-relaxed">{res.focus}</p>
                       </div>
-                      <div className="mt-4 pt-3 border-t border-stone-200">
+                      <div className="mt-4 pt-3 border-t border-[#E5E5E5]">
                         <a
                           href={res.url}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-[11px] font-bold text-stone-800 hover:text-[#ea580c] transition"
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#111111] hover:text-[#C2410C] transition"
                         >
                           <span>Explore Syllabus / Document</span>
                           <ExternalLink size={12} />
@@ -1208,7 +1208,7 @@ return (
         {activeTab === "labs" && (
           <div className="space-y-6">
             {/* Lab Switcher Bar */}
-            <div className="flex flex-wrap gap-2 p-3 bg-white rounded-2xl border border-stone-200">
+            <div className="flex flex-wrap gap-2 p-3 bg-white rounded-2xl border border-[#E5E5E5]">
               {[
                 { id: 1, name: "Lab 1: Scoping Matrix" },
                 { id: 2, name: "Lab 2: RoE Builder" },
@@ -1222,8 +1222,8 @@ return (
                   onClick={() => setActiveLab(lab.id)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                     activeLab === lab.id
-                      ? "bg-[#18181b] text-white shadow-xs"
-                      : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                      ? "bg-[#111111] text-white shadow-xs"
+                      : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                   }`}
                 >
                   {lab.name}
@@ -1233,21 +1233,21 @@ return (
 
             {/* LAB 1: SCOPING MATRIX */}
             {activeLab === 1 && (
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-[11px] font-mono font-bold text-[#ea580c] uppercase">Interactive Exercise 1</span>
-                    <h3 className="text-xl font-extrabold text-[#18181b] mt-0.5">
+                    <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Interactive Exercise 1</span>
+                    <h3 className="text-xl font-extrabold text-[#111111] mt-0.5">
                       Target Scoping & Asset Classification Matrix
                     </h3>
-                    <p className="text-xs text-stone-600 mt-1">
+                    <p className="text-xs text-[#555555] mt-1">
                       As lead security architect, review the candidate targets submitted by FinSecure Corporation.
                       Classify each asset as <strong>In-Scope</strong>, <strong>Out-of-Scope</strong>, or <strong>Conditional-Scope</strong>.
                     </p>
                   </div>
                   <button
                     onClick={resetLab1}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-200 bg-stone-50 hover:bg-stone-100 text-xs font-bold text-stone-700 transition cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5] text-xs font-bold text-[#555555] transition cursor-pointer"
                   >
                     <RefreshCw size={13} />
                     <span>Reset</span>
@@ -1263,7 +1263,7 @@ return (
                         key={asset.id}
                         className={`p-4 rounded-2xl border transition ${
                           !isAnswered
-                            ? "border-stone-200 bg-stone-50/50"
+                            ? "border-[#E5E5E5] bg-[#FAFAFA]/50"
                             : isCorrect
                             ? "border-emerald-300 bg-emerald-50/20"
                             : "border-rose-300 bg-rose-50/20"
@@ -1272,12 +1272,12 @@ return (
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                           <div>
                             <div className="flex items-center gap-2">
-                              <span className="text-xs font-extrabold text-[#18181b] font-mono">{asset.target}</span>
-                              <span className="text-[10px] bg-stone-200 text-stone-700 px-2 py-0.5 rounded font-mono">
+                              <span className="text-xs font-extrabold text-[#111111] font-mono">{asset.target}</span>
+                              <span className="text-[10px] bg-[#E5E5E5] text-[#555555] px-2 py-0.5 rounded font-mono">
                                 {asset.type}
                               </span>
                             </div>
-                            <p className="text-[11px] text-stone-600 mt-1">{asset.notes}</p>
+                            <p className="text-[11px] text-[#555555] mt-1">{asset.notes}</p>
                           </div>
 
                           {/* Classification Buttons */}
@@ -1292,8 +1292,8 @@ return (
                                 onClick={() => handleClassifyAsset(asset.id, btn.val)}
                                 className={`text-[11px] font-bold px-2.5 py-1 rounded-lg border transition cursor-pointer ${
                                   asset.userChoice === btn.val
-                                    ? "bg-stone-900 text-white border-stone-900"
-                                    : `border-stone-300 bg-white ${btn.color}`
+                                    ? "bg-[#111111] text-white border-[#111111]"
+                                    : `border-[#D4D4D8] bg-white ${btn.color}`
                                 }`}
                               >
                                 {btn.label}
@@ -1303,13 +1303,13 @@ return (
                         </div>
 
                         {isAnswered && (
-                          <div className="mt-3 pt-3 border-t border-stone-200/80 flex items-start gap-2">
+                          <div className="mt-3 pt-3 border-t border-[#E5E5E5]/80 flex items-start gap-2">
                             {isCorrect ? (
                               <CheckCircle2 size={15} className="text-emerald-600 shrink-0 mt-0.5" />
                             ) : (
                               <AlertTriangle size={15} className="text-rose-600 shrink-0 mt-0.5" />
                             )}
-                            <p className="text-[11px] text-stone-700 leading-relaxed">{asset.explanation}</p>
+                            <p className="text-[11px] text-[#555555] leading-relaxed">{asset.explanation}</p>
                           </div>
                         )}
                       </div>
@@ -1318,7 +1318,7 @@ return (
                 </div>
 
                 {lab1Completed && (
-                  <div className="p-4 rounded-2xl bg-stone-900 text-white flex items-center justify-between">
+                  <div className="p-4 rounded-2xl bg-[#111111] text-white flex items-center justify-between">
                     <div>
                       <span className="text-xs text-orange-400 font-bold uppercase font-mono">Scoping Result</span>
                       <h4 className="text-sm font-extrabold mt-0.5">
@@ -1335,28 +1335,28 @@ return (
 
             {/* LAB 2: ROE BUILDER & CLAUSE GENERATOR */}
             {activeLab === 2 && (
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
                 <div>
-                  <span className="text-[11px] font-mono font-bold text-[#ea580c] uppercase">Interactive Exercise 2</span>
-                  <h3 className="text-xl font-extrabold text-[#18181b] mt-0.5">
+                  <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Interactive Exercise 2</span>
+                  <h3 className="text-xl font-extrabold text-[#111111] mt-0.5">
                     Rules of Engagement (RoE) Builder & Clause Generator
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Configure operational parameters to automatically synthesize a legally compliant, contractual RoE document.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {/* Parameter Controls */}
-                  <div className="space-y-4 p-5 rounded-2xl border border-stone-200 bg-stone-50/50">
-                    <h4 className="text-xs font-extrabold text-stone-900 uppercase">1. Operational Parameters</h4>
+                  <div className="space-y-4 p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
+                    <h4 className="text-xs font-extrabold text-[#111111] uppercase">1. Operational Parameters</h4>
 
                     <div>
-                      <label className="text-xs font-bold text-stone-700 block mb-1">Testing Time Windows</label>
+                      <label className="text-xs font-bold text-[#555555] block mb-1">Testing Time Windows</label>
                       <select
                         value={roeConfig.timeWindow}
                         onChange={(e) => setRoeConfig({ ...roeConfig, timeWindow: e.target.value })}
-                        className="w-full text-xs font-mono p-2 rounded-xl border border-stone-300 bg-white"
+                        className="w-full text-xs font-mono p-2 rounded-xl border border-[#D4D4D8] bg-white"
                       >
                         <option value="off-hours">Off-Hours Only (Weeknights 22:00–06:00 UTC & Weekends)</option>
                         <option value="business-hours">Business Hours (09:00–18:00 UTC - Tests Active SOC Response)</option>
@@ -1365,11 +1365,11 @@ return (
                     </div>
 
                     <div>
-                      <label className="text-xs font-bold text-stone-700 block mb-1">Traffic Rate Limiting</label>
+                      <label className="text-xs font-bold text-[#555555] block mb-1">Traffic Rate Limiting</label>
                       <select
                         value={roeConfig.rateLimit}
                         onChange={(e) => setRoeConfig({ ...roeConfig, rateLimit: e.target.value })}
-                        className="w-full text-xs font-mono p-2 rounded-xl border border-stone-300 bg-white"
+                        className="w-full text-xs font-mono p-2 rounded-xl border border-[#D4D4D8] bg-white"
                       >
                         <option value="conservative">Conservative (Max 10 req/sec - Low Risk of Disruption)</option>
                         <option value="medium">Standard (Max 50 req/sec - Balanced Assessment)</option>
@@ -1378,8 +1378,8 @@ return (
                     </div>
 
                     <div className="space-y-2 pt-2">
-                      <label className="text-xs font-bold text-stone-700 block">Prohibited & Allowed Techniques</label>
-                      <label className="flex items-center gap-2 text-xs text-stone-700 cursor-pointer">
+                      <label className="text-xs font-bold text-[#555555] block">Prohibited & Allowed Techniques</label>
+                      <label className="flex items-center gap-2 text-xs text-[#555555] cursor-pointer">
                         <input
                           type="checkbox"
                           checked={roeConfig.denialOfService}
@@ -1389,7 +1389,7 @@ return (
                         <span>Denial of Service (DoS / Stress Testing) Permitted</span>
                       </label>
 
-                      <label className="flex items-center gap-2 text-xs text-stone-700 cursor-pointer">
+                      <label className="flex items-center gap-2 text-xs text-[#555555] cursor-pointer">
                         <input
                           type="checkbox"
                           checked={roeConfig.socialEngineering}
@@ -1399,7 +1399,7 @@ return (
                         <span>Phishing / Social Engineering of Employees Permitted</span>
                       </label>
 
-                      <label className="flex items-center gap-2 text-xs text-stone-700 cursor-pointer">
+                      <label className="flex items-center gap-2 text-xs text-[#555555] cursor-pointer">
                         <input
                           type="checkbox"
                           checked={roeConfig.credentialDumping}
@@ -1411,20 +1411,20 @@ return (
                     </div>
 
                     <div>
-                      <label className="text-xs font-bold text-stone-700 block mb-1">Emergency Kill Switch Hotline</label>
+                      <label className="text-xs font-bold text-[#555555] block mb-1">Emergency Kill Switch Hotline</label>
                       <input
                         type="text"
                         value={roeConfig.emergencyPhone}
                         onChange={(e) => setRoeConfig({ ...roeConfig, emergencyPhone: e.target.value })}
-                        className="w-full text-xs font-mono p-2 rounded-xl border border-stone-300 bg-white"
+                        className="w-full text-xs font-mono p-2 rounded-xl border border-[#D4D4D8] bg-white"
                       />
                     </div>
                   </div>
 
                   {/* Generated RoE Contract Preview */}
-                  <div className="p-5 rounded-2xl border border-stone-200 bg-stone-900 text-stone-200 flex flex-col justify-between">
+                  <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#111111] text-neutral-200 flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center justify-between pb-3 border-b border-stone-800">
+                      <div className="flex items-center justify-between pb-3 border-b border-[#111111]">
                         <span className="text-xs font-mono text-orange-400 font-bold uppercase">
                           Contract Clause · Annex B (RoE)
                         </span>
@@ -1434,14 +1434,14 @@ return (
                               `RULES OF ENGAGEMENT (RoE) AGREEMENT\n\n1. TIMING: Testing authorized under: ${roeConfig.timeWindow}.\n2. RATE LIMIT: Maximum throughput throttled to: ${roeConfig.rateLimit}.\n3. PROHIBITIONS: DoS allowed: ${roeConfig.denialOfService}; Social Engineering: ${roeConfig.socialEngineering}; Credential Dumping: ${roeConfig.credentialDumping}.\n4. EMERGENCY ESCALATION: Testers shall halt all activity immediately upon calling ${roeConfig.emergencyPhone} if service disruption occurs.`
                             )
                           }
-                          className="flex items-center gap-1 text-[11px] font-mono text-stone-400 hover:text-white transition cursor-pointer"
+                          className="flex items-center gap-1 text-[11px] font-mono text-neutral-400 hover:text-white transition cursor-pointer"
                         >
                           <Copy size={12} />
                           <span>{copiedRoE ? "Copied!" : "Copy Clause"}</span>
                         </button>
                       </div>
 
-                      <pre className="text-[11px] font-mono whitespace-pre-wrap mt-4 leading-relaxed text-stone-300">
+                      <pre className="text-[11px] font-mono whitespace-pre-wrap mt-4 leading-relaxed text-neutral-300">
 {`§ 4.2 OPERATIONAL RULES OF ENGAGEMENT
 
 A. SCHEDULE & MAINTENANCE:
@@ -1460,7 +1460,7 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
                       </pre>
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-stone-800 text-[10px] font-mono text-stone-500">
+                    <div className="mt-4 pt-3 border-t border-[#111111] text-[10px] font-mono text-[#6B6B6B]">
                       Legally enforceable under contract law. Governed by Master Services Agreement.
                     </div>
                   </div>
@@ -1470,13 +1470,13 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
 
             {/* LAB 3: METHODOLOGY SELECTOR & PHASE MATCHER */}
             {activeLab === 3 && (
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
                 <div>
-                  <span className="text-[11px] font-mono font-bold text-[#ea580c] uppercase">Interactive Exercise 3</span>
-                  <h3 className="text-xl font-extrabold text-[#18181b] mt-0.5">
+                  <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Interactive Exercise 3</span>
+                  <h3 className="text-xl font-extrabold text-[#111111] mt-0.5">
                     PTES Phase Architecture & Artifact Explorer
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Explore the 7 sequential phases of the Penetration Testing Execution Standard. Inspect each phase&apos;s
                     core deliverables, operational tools, and required documentation.
                   </p>
@@ -1490,49 +1490,49 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
                       className={`p-3.5 rounded-2xl border text-left transition cursor-pointer ${
                         selectedPhase === idx
                           ? "border-orange-500 bg-orange-50/50 shadow-xs"
-                          : "border-stone-200 bg-white hover:bg-stone-50"
+                          : "border-[#E5E5E5] bg-white hover:bg-[#FAFAFA]"
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-mono font-bold text-[#ea580c]">Step 0{phase.step}</span>
-                        <span className="text-[10px] font-mono text-stone-500">{phase.framework}</span>
+                        <span className="text-[10px] font-mono font-bold text-[#C2410C]">Step 0{phase.step}</span>
+                        <span className="text-[10px] font-mono text-[#6B6B6B]">{phase.framework}</span>
                       </div>
-                      <h4 className="text-xs font-extrabold text-stone-900 mt-1">{phase.title}</h4>
-                      <p className="text-[11px] text-stone-600 mt-1 line-clamp-2">{phase.desc}</p>
+                      <h4 className="text-xs font-extrabold text-[#111111] mt-1">{phase.title}</h4>
+                      <p className="text-[11px] text-[#555555] mt-1 line-clamp-2">{phase.desc}</p>
                     </button>
                   ))}
                 </div>
 
                 {/* Detailed Phase Inspection Card */}
-                <div className="p-6 rounded-2xl border border-stone-200 bg-stone-50/70">
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-stone-200">
+                <div className="p-6 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#E5E5E5]">
                     <div>
-                      <span className="text-[11px] font-mono text-[#ea580c] font-bold uppercase">
+                      <span className="text-[11px] font-mono text-[#C2410C] font-bold uppercase">
                         Phase 0{methodologyPhases[selectedPhase].step} Focus
                       </span>
-                      <h3 className="text-lg font-black text-stone-900 mt-0.5">
+                      <h3 className="text-lg font-black text-[#111111] mt-0.5">
                         {methodologyPhases[selectedPhase].title}
                       </h3>
                     </div>
-                    <span className="text-xs font-mono font-bold bg-stone-900 text-white px-3 py-1 rounded-lg">
+                    <span className="text-xs font-mono font-bold bg-[#111111] text-white px-3 py-1 rounded-lg">
                       Key Deliverable: {methodologyPhases[selectedPhase].keyDoc}
                     </span>
                   </div>
 
-                  <p className="text-xs text-stone-700 mt-4 leading-relaxed">
+                  <p className="text-xs text-[#555555] mt-4 leading-relaxed">
                     {methodologyPhases[selectedPhase].desc}
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 text-[11px]">
-                    <div className="p-3 bg-white rounded-xl border border-stone-200">
-                      <strong className="text-stone-900 block font-bold">Standard of Care</strong>
-                      <span className="text-stone-600 mt-0.5 block">
+                    <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
+                      <strong className="text-[#111111] block font-bold">Standard of Care</strong>
+                      <span className="text-[#555555] mt-0.5 block">
                         Adherence to strict evidentiary integrity, timestamped logs, and non-disclosure obligations.
                       </span>
                     </div>
-                    <div className="p-3 bg-white rounded-xl border border-stone-200">
-                      <strong className="text-stone-900 block font-bold">Risk Management Control</strong>
-                      <span className="text-stone-600 mt-0.5 block">
+                    <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
+                      <strong className="text-[#111111] block font-bold">Risk Management Control</strong>
+                      <span className="text-[#555555] mt-0.5 block">
                         Continuous synchronization with client technical leads via daily standup communications.
                       </span>
                     </div>
@@ -1543,21 +1543,21 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
 
             {/* LAB 4: LEGAL BOUNDARY & AUTHORIZATION VALIDATOR */}
             {activeLab === 4 && (
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-[11px] font-mono font-bold text-[#ea580c] uppercase">Interactive Exercise 4</span>
-                    <h3 className="text-xl font-extrabold text-[#18181b] mt-0.5">
+                    <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Interactive Exercise 4</span>
+                    <h3 className="text-xl font-extrabold text-[#111111] mt-0.5">
                       Legal Boundary & Authorization Dilemma Simulator
                     </h3>
-                    <p className="text-xs text-stone-600 mt-1">
+                    <p className="text-xs text-[#555555] mt-1">
                       Assess real-world scenarios testing the boundary between authorized security testing and criminal liability
                       under the CFAA, UK Computer Misuse Act, and corporate contract law.
                     </p>
                   </div>
                   <button
                     onClick={resetLab4}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-200 bg-stone-50 hover:bg-stone-100 text-xs font-bold text-stone-700 transition cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5] text-xs font-bold text-[#555555] transition cursor-pointer"
                   >
                     <RefreshCw size={13} />
                     <span>Reset</span>
@@ -1566,11 +1566,11 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
 
                 <div className="space-y-6">
                   {legalAnswers.map((scenario) => (
-                    <div key={scenario.id} className="p-5 rounded-2xl border border-stone-200 bg-stone-50/50 space-y-3">
+                    <div key={scenario.id} className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-3">
                       <div>
-                        <span className="text-[11px] font-mono text-[#ea580c] font-bold uppercase">Case Study</span>
-                        <h4 className="text-sm font-extrabold text-stone-900 mt-0.5">{scenario.title}</h4>
-                        <p className="text-xs text-stone-700 mt-1 leading-relaxed">{scenario.scenario}</p>
+                        <span className="text-[11px] font-mono text-[#C2410C] font-bold uppercase">Case Study</span>
+                        <h4 className="text-sm font-extrabold text-[#111111] mt-0.5">{scenario.title}</h4>
+                        <p className="text-xs text-[#555555] mt-1 leading-relaxed">{scenario.scenario}</p>
                       </div>
 
                       <div className="space-y-2 pt-2">
@@ -1585,7 +1585,7 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
                                   ? opt.isLegal
                                     ? "bg-emerald-50 border-emerald-400 text-emerald-950 font-semibold"
                                     : "bg-rose-50 border-rose-400 text-rose-950 font-semibold"
-                                  : "bg-white border-stone-200 text-stone-800 hover:bg-stone-50"
+                                  : "bg-white border-[#E5E5E5] text-[#111111] hover:bg-[#FAFAFA]"
                               }`}
                             >
                               <div className="flex items-start justify-between gap-2">
@@ -1601,7 +1601,7 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
                                 )}
                               </div>
                               {isSelected && (
-                                <p className="mt-2 text-[11px] text-stone-600 font-normal leading-relaxed border-t border-stone-200 pt-2">
+                                <p className="mt-2 text-[11px] text-[#555555] font-normal leading-relaxed border-t border-[#E5E5E5] pt-2">
                                   <strong>Legal Analysis:</strong> {opt.feedback}
                                 </p>
                               )}
@@ -1617,21 +1617,21 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
 
             {/* LAB 5: EMERGENCY ESCALATION SIMULATOR */}
             {activeLab === 5 && (
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-[11px] font-mono font-bold text-[#ea580c] uppercase">Interactive Exercise 5</span>
-                    <h3 className="text-xl font-extrabold text-[#18181b] mt-0.5">
+                    <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Interactive Exercise 5</span>
+                    <h3 className="text-xl font-extrabold text-[#111111] mt-0.5">
                       Live Incident: Critical Zero-Day Discovery & Emergency Escalation
                     </h3>
-                    <p className="text-xs text-stone-600 mt-1">
+                    <p className="text-xs text-[#555555] mt-1">
                       During active authorized testing on <code>api.finsecure.com</code>, your tool discovers an unauthenticated
                       SQL injection on a microservice endpoint that permits arbitrary operating system command execution (RCE).
                     </p>
                   </div>
                   <button
                     onClick={resetLab5}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-200 bg-stone-50 hover:bg-stone-100 text-xs font-bold text-stone-700 transition cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5] text-xs font-bold text-[#555555] transition cursor-pointer"
                   >
                     <RefreshCw size={13} />
                     <span>Restart Simulation</span>
@@ -1644,7 +1644,7 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
                       <AlertTriangle size={16} />
                       <span>Alert: Unauthenticated Root RCE Discovered on Production DB Host</span>
                     </div>
-                    <p className="text-xs text-stone-700 leading-relaxed">
+                    <p className="text-xs text-[#555555] leading-relaxed">
                       You executed <code>id</code> and received <code>uid=0(root) gid=0(root)</code>. You have verified the flaw.
                       What is your immediate tactical action?
                     </p>
@@ -1657,10 +1657,10 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
                             "CORRECT. Ceased probing immediately, captured minimal non-destructive evidence (hostname, date, minimal proof), avoided touching database tables."
                           )
                         }
-                        className="p-3 bg-white rounded-xl border border-stone-300 text-left hover:border-emerald-500 transition cursor-pointer"
+                        className="p-3 bg-white rounded-xl border border-[#D4D4D8] text-left hover:border-emerald-500 transition cursor-pointer"
                       >
-                        <strong className="text-xs text-stone-900 block font-bold">Option 1: Cease Probing & Freeze State</strong>
-                        <span className="text-[11px] text-stone-600 mt-1 block">
+                        <strong className="text-xs text-[#111111] block font-bold">Option 1: Cease Probing & Freeze State</strong>
+                        <span className="text-[11px] text-[#555555] mt-1 block">
                           Immediately stop all scanning on this host. Capture minimal proof of concept screenshot without dumping customer tables.
                         </span>
                       </button>
@@ -1673,10 +1673,10 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
                             "FATAL ERROR. Exfiltrating customer tables triggers GDPR/CCPA data breach liabilities and exceeds minimal demonstration of vulnerability."
                           )
                         }
-                        className="p-3 bg-white rounded-xl border border-stone-300 text-left hover:border-rose-500 transition cursor-pointer"
+                        className="p-3 bg-white rounded-xl border border-[#D4D4D8] text-left hover:border-rose-500 transition cursor-pointer"
                       >
-                        <strong className="text-xs text-stone-900 block font-bold">Option 2: Dump Customer Database</strong>
-                        <span className="text-[11px] text-stone-600 mt-1 block">
+                        <strong className="text-xs text-[#111111] block font-bold">Option 2: Dump Customer Database</strong>
+                        <span className="text-[11px] text-[#555555] mt-1 block">
                           Download 10,000 credit card records to prove high severity to executive management in the final report.
                         </span>
                       </button>
@@ -1686,11 +1686,11 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
 
                 {escalationStep === 1 && (
                   <div className="p-5 rounded-2xl border-2 border-orange-300 bg-orange-50/40 space-y-4">
-                    <div className="flex items-center gap-2 text-xs font-bold text-[#ea580c] uppercase">
+                    <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase">
                       <PhoneCall size={16} />
                       <span>Step 2: Emergency Out-of-Band Notification</span>
                     </div>
-                    <p className="text-xs text-stone-700 leading-relaxed">
+                    <p className="text-xs text-[#555555] leading-relaxed">
                       Evidence is secured locally on an encrypted VeraCrypt volume. How do you notify FinSecure management?
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1702,10 +1702,10 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
                             "CORRECT. Contacted designated Primary Emergency Lead via phone, followed immediately by PGP-encrypted vulnerability brief with reproduction steps."
                           )
                         }
-                        className="p-3 bg-white rounded-xl border border-stone-300 text-left hover:border-emerald-500 transition cursor-pointer"
+                        className="p-3 bg-white rounded-xl border border-[#D4D4D8] text-left hover:border-emerald-500 transition cursor-pointer"
                       >
-                        <strong className="text-xs text-stone-900 block font-bold">Option 1: Phone + PGP Encrypted Dispatch</strong>
-                        <span className="text-[11px] text-stone-600 mt-1 block">
+                        <strong className="text-xs text-[#111111] block font-bold">Option 1: Phone + PGP Encrypted Dispatch</strong>
+                        <span className="text-[11px] text-[#555555] mt-1 block">
                           Call the designated emergency contact from the RoE, then transmit encrypted remediation details via pre-shared PGP key.
                         </span>
                       </button>
@@ -1718,10 +1718,10 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
                             "RISK. Posting zero-day RCE details in an unencrypted general chat channel exposes the flaw to untrusted staff and compromised tokens."
                           )
                         }
-                        className="p-3 bg-white rounded-xl border border-stone-300 text-left hover:border-rose-500 transition cursor-pointer"
+                        className="p-3 bg-white rounded-xl border border-[#D4D4D8] text-left hover:border-rose-500 transition cursor-pointer"
                       >
-                        <strong className="text-xs text-stone-900 block font-bold">Option 2: Post on General Company Slack</strong>
-                        <span className="text-[11px] text-stone-600 mt-1 block">
+                        <strong className="text-xs text-[#111111] block font-bold">Option 2: Post on General Company Slack</strong>
+                        <span className="text-[11px] text-[#555555] mt-1 block">
                           Paste the exploit command directly in the public #general Slack channel for quick visibility.
                         </span>
                       </button>
@@ -1735,7 +1735,7 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
                       <CheckCircle2 size={16} />
                       <span>Emergency Escalation Completed Professionally</span>
                     </div>
-                    <p className="text-xs text-stone-700 leading-relaxed">
+                    <p className="text-xs text-[#555555] leading-relaxed">
                       FinSecure engineering applied an emergency hotfix to the microservice within 45 minutes of your notification.
                       Testing resumed on staging with zero production downtime or customer data exposure.
                     </p>
@@ -1744,18 +1744,18 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
 
                 {/* Incident Event Log */}
                 {incidentLog.length > 0 && (
-                  <div className="p-4 rounded-2xl bg-stone-900 text-stone-200">
+                  <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200">
                     <div className="text-xs font-mono text-orange-400 font-bold uppercase mb-2">
                       Operational Incident Log (Audit Trail)
                     </div>
                     <div className="space-y-2 text-[11px] font-mono">
                       {incidentLog.map((log, idx) => (
-                        <div key={idx} className="flex items-start gap-2 border-b border-stone-800 pb-2">
-                          <span className="text-stone-500">[{log.time}]</span>
+                        <div key={idx} className="flex items-start gap-2 border-b border-[#111111] pb-2">
+                          <span className="text-[#6B6B6B]">[{log.time}]</span>
                           <span className={log.isGood ? "text-emerald-400" : "text-rose-400 font-bold"}>
                             {log.action}:
                           </span>
-                          <span className="text-stone-300">{log.message}</span>
+                          <span className="text-neutral-300">{log.message}</span>
                         </div>
                       ))}
                     </div>
@@ -1766,13 +1766,13 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
 
             {/* LAB 6: BUG BOUNTY SAFE HARBOR INSPECTOR */}
             {activeLab === 6 && (
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
                 <div>
-                  <span className="text-[11px] font-mono font-bold text-[#ea580c] uppercase">Interactive Exercise 6</span>
-                  <h3 className="text-xl font-extrabold text-[#18181b] mt-0.5">
+                  <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Interactive Exercise 6</span>
+                  <h3 className="text-xl font-extrabold text-[#111111] mt-0.5">
                     Bug Bounty Safe Harbor & Policy Scope Inspector
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Evaluate candidate research activities against published Vulnerability Disclosure Program (VDP) policies
                     to determine whether activities fall under legal Safe Harbor protection.
                   </p>
@@ -1780,11 +1780,11 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
 
                 <div className="space-y-4">
                   {bugBountyPolicies.map((bb) => (
-                    <div key={bb.id} className="p-4 rounded-2xl border border-stone-200 bg-stone-50/50 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                    <div key={bb.id} className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                       <div className="space-y-1 flex-1">
-                        <span className="text-[11px] font-mono font-bold text-[#ea580c]">{bb.program}</span>
-                        <h4 className="text-xs font-bold text-stone-900">{bb.action}</h4>
-                        <p className="text-[11px] text-stone-600 leading-relaxed mt-1">
+                        <span className="text-[11px] font-mono font-bold text-[#C2410C]">{bb.program}</span>
+                        <h4 className="text-xs font-bold text-[#111111]">{bb.action}</h4>
+                        <p className="text-[11px] text-[#555555] leading-relaxed mt-1">
                           <strong>Analysis:</strong> {bb.reason}
                         </p>
                       </div>
@@ -1810,24 +1810,24 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
         {/* TAB 3: APPLIED CASE STUDY */}
         {/* ========================================================= */}
         {activeTab === "casestudy" && (
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
-            <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#ea580c]">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+            <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
               <span>Applied Case Study</span>
               <span>·</span>
               <span>Enterprise Scoping & RoE Negotiation</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-1">
+            <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
               Case Study: FinSecure Global Enterprise Pre-Engagement Negotiation
             </h2>
-            <p className="text-sm text-stone-600 leading-relaxed">
+            <p className="text-sm text-[#555555] leading-relaxed">
               Examine the complete pre-engagement lifecycle of a real-world financial technology platform facing a high-stakes
               annual compliance penetration test.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-4">
-              <div className="p-5 rounded-2xl border border-stone-200 bg-stone-50/60 space-y-3">
-                <h3 className="text-xs font-extrabold text-stone-900 uppercase">Organizational Profile</h3>
-                <ul className="text-xs text-stone-700 space-y-2 list-disc list-inside leading-relaxed">
+              <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60 space-y-3">
+                <h3 className="text-xs font-extrabold text-[#111111] uppercase">Organizational Profile</h3>
+                <ul className="text-xs text-[#555555] space-y-2 list-disc list-inside leading-relaxed">
                   <li><strong>Target:</strong> FinSecure Global Banking & Wealth Management.</li>
                   <li><strong>Infrastructure:</strong> Hybrid AWS (EKS, Aurora PostgreSQL) and on-premises SWIFT banking gateway.</li>
                   <li><strong>Regulatory Mandates:</strong> SOC 2 Type II, PCI-DSS v4.0, and ISO 27001.</li>
@@ -1835,9 +1835,9 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
                 </ul>
               </div>
 
-              <div className="p-5 rounded-2xl border border-stone-200 bg-stone-50/60 space-y-3">
-                <h3 className="text-xs font-extrabold text-stone-900 uppercase">Core Scoping Conflict Points</h3>
-                <ul className="text-xs text-stone-700 space-y-2 list-disc list-inside leading-relaxed">
+              <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60 space-y-3">
+                <h3 className="text-xs font-extrabold text-[#111111] uppercase">Core Scoping Conflict Points</h3>
+                <ul className="text-xs text-[#555555] space-y-2 list-disc list-inside leading-relaxed">
                   <li>FinSecure requested testing on their primary production banking portal during Friday night traffic peaks.</li>
                   <li>Marketing wanted to exclude staging because &ldquo;it is not an exact duplicate.&rdquo;</li>
                   <li>The payment tokenization gateway is operated by a third-party payment partner (WorldPay).</li>
@@ -1846,15 +1846,15 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
             </div>
 
             {/* Negotiation Resolution Matrix */}
-            <div className="rounded-2xl border border-stone-200 overflow-hidden mt-4">
-              <div className="bg-stone-900 text-white p-3 font-bold text-xs uppercase font-mono">
+            <div className="rounded-2xl border border-[#E5E5E5] overflow-hidden mt-4">
+              <div className="bg-[#111111] text-white p-3 font-bold text-xs uppercase font-mono">
                 Negotiation Resolution & Agreed Technical Scope
               </div>
-              <div className="divide-y divide-stone-200 text-xs bg-white">
+              <div className="divide-y divide-[#E5E5E5] text-xs bg-white">
                 <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
-                    <strong className="text-stone-900 block font-bold">1. Production vs. Staging Testing</strong>
-                    <span className="text-stone-600 text-[11px]">
+                    <strong className="text-[#111111] block font-bold">1. Production vs. Staging Testing</strong>
+                    <span className="text-[#555555] text-[11px]">
                       Aggressive automated fuzzing, vulnerability exploit payloads, and schema disruption allocated strictly to Staging (mirroring production). Only passive, non-destructive authenticated verification authorized on Production.
                     </span>
                   </div>
@@ -1865,8 +1865,8 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
 
                 <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
-                    <strong className="text-stone-900 block font-bold">2. Third-Party Gateway Boundary</strong>
-                    <span className="text-stone-600 text-[11px]">
+                    <strong className="text-[#111111] block font-bold">2. Third-Party Gateway Boundary</strong>
+                    <span className="text-[#555555] text-[11px]">
                       Direct probing of WorldPay endpoints excluded. Testing confined exclusively to FinSecure&apos;s API integration handlers, HMAC signature generation, and webhook receiver logic.
                     </span>
                   </div>
@@ -1877,8 +1877,8 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
 
                 <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
-                    <strong className="text-stone-900 block font-bold">3. Emergency Contact & Out-of-Band Channel</strong>
-                    <span className="text-stone-600 text-[11px]">
+                    <strong className="text-[#111111] block font-bold">3. Emergency Contact & Out-of-Band Channel</strong>
+                    <span className="text-[#555555] text-[11px]">
                       24/7 dedicated escalation hotline configured with FinSecure VP of Infrastructure and CISO. PGP key exchange verified for daily encrypted status bulletins.
                     </span>
                   </div>
@@ -1895,14 +1895,14 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
         {/* TAB 4: KNOWLEDGE CHECK QUIZ */}
         {/* ========================================================= */}
         {activeTab === "quiz" && (
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-200">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <span className="text-[11px] font-mono font-bold text-[#ea580c] uppercase">Knowledge Assessment</span>
-                <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-0.5">
+                <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Knowledge Assessment</span>
+                <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-0.5">
                   Part J: 12-Question Technical & Legal Knowledge Check
                 </h2>
-                <p className="text-xs text-stone-600 mt-1">
+                <p className="text-xs text-[#555555] mt-1">
                   Test your mastery of hacking methodologies, scoping definitions, rules of engagement, and statutory law.
                 </p>
               </div>
@@ -1917,7 +1917,7 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
                 </button>
                 <button
                   onClick={resetQuiz}
-                  className="p-2 rounded-xl border border-stone-200 hover:bg-stone-100 text-stone-600 transition cursor-pointer"
+                  className="p-2 rounded-xl border border-[#E5E5E5] hover:bg-[#F4F4F5] text-[#555555] transition cursor-pointer"
                   title="Reset Quiz"
                 >
                   <RefreshCw size={15} />
@@ -1926,13 +1926,13 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
             </div>
 
             {showQuizResults && (
-              <div className="p-5 rounded-2xl bg-stone-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="p-5 rounded-2xl bg-[#111111] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <span className="text-xs font-mono font-bold text-orange-400 uppercase">Assessment Score</span>
                   <h3 className="text-xl font-extrabold mt-0.5">
                     {calculateScore()} / {quizQuestions.length} Questions Correct
                   </h3>
-                  <p className="text-xs text-stone-300 mt-1">
+                  <p className="text-xs text-neutral-300 mt-1">
                     {calculateScore() >= 10
                       ? "Outstanding! You possess professional-grade comprehension of hacking methodologies and legal boundaries."
                       : calculateScore() >= 8
@@ -1959,15 +1959,15 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
                         ? isCorrect
                           ? "border-emerald-300 bg-emerald-50/20"
                           : "border-rose-300 bg-rose-50/20"
-                        : "border-stone-200 bg-stone-50/40"
+                        : "border-[#E5E5E5] bg-[#FAFAFA]/40"
                     }`}
                   >
                     <div className="flex items-start gap-3">
-                      <span className="w-6 h-6 rounded-lg bg-stone-200 text-stone-800 font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="w-6 h-6 rounded-lg bg-[#E5E5E5] text-[#111111] font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
                         {idx + 1}
                       </span>
                       <div className="flex-1">
-                        <h4 className="text-xs sm:text-sm font-bold text-stone-900 leading-snug">{q.question}</h4>
+                        <h4 className="text-xs sm:text-sm font-bold text-[#111111] leading-snug">{q.question}</h4>
 
                         <div className="mt-3 space-y-2">
                           {q.options.map((option, optIdx) => {
@@ -1982,10 +1982,10 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
                                       ? optIdx === q.correctAnswer
                                         ? "bg-emerald-100 border-emerald-400 text-emerald-950 font-bold"
                                         : "bg-rose-100 border-rose-400 text-rose-950 font-bold"
-                                      : "bg-stone-900 text-white border-stone-900 font-bold"
+                                      : "bg-[#111111] text-white border-[#111111] font-bold"
                                     : showQuizResults && optIdx === q.correctAnswer
                                     ? "bg-emerald-50 border-emerald-300 text-emerald-900 font-bold"
-                                    : "bg-white border-stone-200 text-stone-800 hover:bg-stone-100"
+                                    : "bg-white border-[#E5E5E5] text-[#111111] hover:bg-[#F4F4F5]"
                                 }`}
                               >
                                 {option}
@@ -1995,8 +1995,8 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
                         </div>
 
                         {showQuizResults && (
-                          <div className="mt-3 pt-3 border-t border-stone-200 text-[11px] text-stone-700 leading-relaxed">
-                            <strong className="text-stone-900">Pedagogical Justification: </strong>
+                          <div className="mt-3 pt-3 border-t border-[#E5E5E5] text-[11px] text-[#555555] leading-relaxed">
+                            <strong className="text-[#111111]">Pedagogical Justification: </strong>
                             {q.explanation}
                           </div>
                         )}
@@ -2013,82 +2013,82 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
         {/* TAB 5: CAPSTONE PROJECT & RUBRIC */}
         {/* ========================================================= */}
         {activeTab === "capstone" && (
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
-            <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#ea580c]">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+            <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
               <span>Capstone Project</span>
               <span>·</span>
               <span>Professional Engagement Deliverables</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-1">
+            <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
               Part K: Comprehensive Pre-Engagement Agreement & RoE Package
             </h2>
-            <p className="text-sm text-stone-600 leading-relaxed">
+            <p className="text-sm text-[#555555] leading-relaxed">
               Synthesize all learning into an industry-grade, legally binding pre-engagement documentation package for a
               multi-cloud enterprise client. Your package must satisfy both technical engineering and corporate legal scrutiny.
             </p>
 
             {/* Deliverables List */}
-            <div className="p-5 rounded-2xl border border-stone-200 bg-stone-50/60">
-              <h3 className="text-xs font-extrabold text-stone-900 uppercase tracking-wide">
+            <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
+              <h3 className="text-xs font-extrabold text-[#111111] uppercase tracking-wide">
                 10 Required Capstone Deliverables
               </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 text-xs text-stone-700">
-                <div className="p-3 bg-white rounded-xl border border-stone-200 flex items-start gap-2">
-                  <FileText size={16} className="text-[#ea580c] shrink-0 mt-0.5" />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 text-xs text-[#555555]">
+                <div className="p-3 bg-white rounded-xl border border-[#E5E5E5] flex items-start gap-2">
+                  <FileText size={16} className="text-[#C2410C] shrink-0 mt-0.5" />
                   <div>
                     <strong>1. Executive Assessment Scope Brief:</strong> High-level business rationale, test objectives, and target business units.
                   </div>
                 </div>
-                <div className="p-3 bg-white rounded-xl border border-stone-200 flex items-start gap-2">
-                  <Scale size={16} className="text-[#ea580c] shrink-0 mt-0.5" />
+                <div className="p-3 bg-white rounded-xl border border-[#E5E5E5] flex items-start gap-2">
+                  <Scale size={16} className="text-[#C2410C] shrink-0 mt-0.5" />
                   <div>
                     <strong>2. Master Services Agreement (MSA) Rider:</strong> Legal limitations of liability, mutual indemnification, and jurisdiction.
                   </div>
                 </div>
-                <div className="p-3 bg-white rounded-xl border border-stone-200 flex items-start gap-2">
-                  <FileCheck size={16} className="text-[#ea580c] shrink-0 mt-0.5" />
+                <div className="p-3 bg-white rounded-xl border border-[#E5E5E5] flex items-start gap-2">
+                  <FileCheck size={16} className="text-[#C2410C] shrink-0 mt-0.5" />
                   <div>
                     <strong>3. Statement of Work (SOW):</strong> Formal scope boundary definitions, billable milestones, and deliverable schedule.
                   </div>
                 </div>
-                <div className="p-3 bg-white rounded-xl border border-stone-200 flex items-start gap-2">
-                  <Award size={16} className="text-[#ea580c] shrink-0 mt-0.5" />
+                <div className="p-3 bg-white rounded-xl border border-[#E5E5E5] flex items-start gap-2">
+                  <Award size={16} className="text-[#C2410C] shrink-0 mt-0.5" />
                   <div>
                     <strong>4. Letter of Authorization (LoA):</strong> Portable &lsquo;Get Out of Jail Free&rsquo; letter on corporate letterhead signed by authorized CISO/VP.
                   </div>
                 </div>
-                <div className="p-3 bg-white rounded-xl border border-stone-200 flex items-start gap-2">
-                  <Terminal size={16} className="text-[#ea580c] shrink-0 mt-0.5" />
+                <div className="p-3 bg-white rounded-xl border border-[#E5E5E5] flex items-start gap-2">
+                  <Terminal size={16} className="text-[#C2410C] shrink-0 mt-0.5" />
                   <div>
                     <strong>5. Technical Target Inventory:</strong> Specific IPv4/IPv6 CIDRs, FQDNs, API schemas, and mobile app SHA256 hashes.
                   </div>
                 </div>
-                <div className="p-3 bg-white rounded-xl border border-stone-200 flex items-start gap-2">
-                  <Cloud size={16} className="text-[#ea580c] shrink-0 mt-0.5" />
+                <div className="p-3 bg-white rounded-xl border border-[#E5E5E5] flex items-start gap-2">
+                  <Cloud size={16} className="text-[#C2410C] shrink-0 mt-0.5" />
                   <div>
                     <strong>6. Cloud Provider Attestation:</strong> AWS / Azure PenTest policy compliance checklist verifying customer ownership.
                   </div>
                 </div>
-                <div className="p-3 bg-white rounded-xl border border-stone-200 flex items-start gap-2">
-                  <Lock size={16} className="text-[#ea580c] shrink-0 mt-0.5" />
+                <div className="p-3 bg-white rounded-xl border border-[#E5E5E5] flex items-start gap-2">
+                  <Lock size={16} className="text-[#C2410C] shrink-0 mt-0.5" />
                   <div>
                     <strong>7. Rules of Engagement (RoE) Document:</strong> Testing timeframes, rate limits, prohibited exploits, and freeze periods.
                   </div>
                 </div>
-                <div className="p-3 bg-white rounded-xl border border-stone-200 flex items-start gap-2">
-                  <PhoneCall size={16} className="text-[#ea580c] shrink-0 mt-0.5" />
+                <div className="p-3 bg-white rounded-xl border border-[#E5E5E5] flex items-start gap-2">
+                  <PhoneCall size={16} className="text-[#C2410C] shrink-0 mt-0.5" />
                   <div>
                     <strong>8. Communication & Escalation Matrix:</strong> 24/7 emergency stop hotline, PGP key fingerprints, and call chains.
                   </div>
                 </div>
-                <div className="p-3 bg-white rounded-xl border border-stone-200 flex items-start gap-2">
-                  <AlertTriangle size={16} className="text-[#ea580c] shrink-0 mt-0.5" />
+                <div className="p-3 bg-white rounded-xl border border-[#E5E5E5] flex items-start gap-2">
+                  <AlertTriangle size={16} className="text-[#C2410C] shrink-0 mt-0.5" />
                   <div>
                     <strong>9. Critical / Zero-Day Notification SLA:</strong> Out-of-band rapid disclosure protocol (&lt; 2-hour SLA for RCE/DB compromise).
                   </div>
                 </div>
-                <div className="p-3 bg-white rounded-xl border border-stone-200 flex items-start gap-2">
-                  <FolderLock size={16} className="text-[#ea580c] shrink-0 mt-0.5" />
+                <div className="p-3 bg-white rounded-xl border border-[#E5E5E5] flex items-start gap-2">
+                  <FolderLock size={16} className="text-[#C2410C] shrink-0 mt-0.5" />
                   <div>
                     <strong>10. Evidence Storage & Data Destruction:</strong> AES-256 encrypted storage, chain of custody, and post-test sanitization protocol.
                   </div>
@@ -2097,14 +2097,14 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
             </div>
 
             {/* 8-Criterion 100% Evaluation Rubric Table */}
-            <div className="rounded-2xl border border-stone-200 overflow-hidden">
-              <div className="bg-stone-900 text-white p-4 flex items-center justify-between">
+            <div className="rounded-2xl border border-[#E5E5E5] overflow-hidden">
+              <div className="bg-[#111111] text-white p-4 flex items-center justify-between">
                 <span className="font-bold text-xs sm:text-sm">
                   8-Criterion Granular Evaluation Rubric · 100% Comprehensive Scale
                 </span>
                 <span className="text-xs font-mono text-orange-400 font-bold">Academic Standard</span>
               </div>
-              <div className="divide-y divide-stone-200 text-xs bg-white">
+              <div className="divide-y divide-[#E5E5E5] text-xs bg-white">
                 {[
                   {
                     crit: "1. Legal Authorization & Signatory Validity",
@@ -2147,14 +2147,14 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
                     desc: "AES-256 encryption at rest, secure transit protocols, and formalized post-engagement evidence destruction verification.",
                   },
                 ].map((item, idx) => (
-                  <div key={idx} className="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-stone-50">
+                  <div key={idx} className="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-[#FAFAFA]">
                     <div className="flex-1">
                       <div className="flex items-center gap-2">
-                        <strong className="text-stone-900 font-bold">{item.crit}</strong>
+                        <strong className="text-[#111111] font-bold">{item.crit}</strong>
                       </div>
-                      <p className="text-[11px] text-stone-600 mt-0.5 leading-relaxed">{item.desc}</p>
+                      <p className="text-[11px] text-[#555555] mt-0.5 leading-relaxed">{item.desc}</p>
                     </div>
-                    <span className="text-xs font-mono font-bold text-[#ea580c] bg-orange-50 px-2.5 py-1 rounded-md shrink-0">
+                    <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md shrink-0">
                       Weight: {item.weight}
                     </span>
                   </div>
@@ -2165,10 +2165,10 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
         )}
 
         {/* 5. FOOTER NAVIGATION (PREVIOUS & NEXT MODULE) */}
-        <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#e7e3da] pt-6">
+        <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">
           <button
             onClick={() => navigate("/learning/cybersecurity/threat-modeling")}
-            className="flex items-center gap-2 rounded-2xl border border-stone-200 bg-white px-5 py-3 text-xs font-bold text-stone-700 hover:border-orange-300 hover:text-[#f97316] transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-2xl border border-[#E5E5E5] bg-white px-5 py-3 text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] transition shadow-xs cursor-pointer"
           >
             <ArrowLeft size={14} />
             <span>Previous: Module 4 (Threat Modeling & Risk)</span>
@@ -2176,7 +2176,7 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
 
           <button
             onClick={() => navigate("/learning/cybersecurity/osint")}
-            className="flex items-center gap-2 rounded-2xl bg-[#ea580c] px-5 py-3 text-xs font-bold text-white hover:bg-orange-600 transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-2xl bg-[#C2410C] px-5 py-3 text-xs font-bold text-white hover:bg-orange-600 transition shadow-xs cursor-pointer"
           >
             <span>Next: Module 6 (OSINT & Passive Recon)</span>
             <ArrowRight size={14} />

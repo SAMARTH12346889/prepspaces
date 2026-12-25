@@ -228,12 +228,12 @@ export default function DataAnalyticsDecisionIntelligenceSections() {
   ];
 
   return (
-    <div className="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
-      <div className="border-b border-stone-200 bg-stone-50/70 px-4 sm:px-6 py-4">
-        <h2 className="text-base sm:text-lg font-bold text-stone-900">
+    <div className="bg-white rounded-2xl border border-[#E5E5E5] shadow-sm overflow-hidden">
+      <div className="border-b border-[#E5E5E5] bg-[#FAFAFA]/70 px-4 sm:px-6 py-4">
+        <h2 className="text-base sm:text-lg font-bold text-[#111111]">
           DA M27 Decision Intelligence &amp; Responsible AI Workbench
         </h2>
-        <p className="text-xs sm:text-sm text-stone-600 mt-1">
+        <p className="text-xs sm:text-sm text-[#555555] mt-1">
           Calculate insight priority scores, review ROI/NPV/EMV decision models, audit AI outputs, and complete the 12-question assessment.
         </p>
         <div className="flex flex-wrap gap-2 mt-4">
@@ -246,8 +246,8 @@ export default function DataAnalyticsDecisionIntelligenceSections() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                   active
-                    ? "bg-stone-900 text-white"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-100"
+                    ? "bg-[#111111] text-white"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#F4F4F5]"
                 }`}
               >
                 <Icon size={14} />
@@ -264,30 +264,30 @@ export default function DataAnalyticsDecisionIntelligenceSections() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-b border-stone-200 bg-stone-50">
-                    <th className="py-2.5 px-3 font-semibold text-stone-800">Framework</th>
-                    <th className="py-2.5 px-3 font-semibold text-stone-800">Best For</th>
-                    <th className="py-2.5 px-3 font-semibold text-stone-800">Narrative Flow</th>
+                  <tr className="border-b border-[#E5E5E5] bg-[#FAFAFA]">
+                    <th className="py-2.5 px-3 font-semibold text-[#111111]">Framework</th>
+                    <th className="py-2.5 px-3 font-semibold text-[#111111]">Best For</th>
+                    <th className="py-2.5 px-3 font-semibold text-[#111111]">Narrative Flow</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-stone-100">
+                <tbody className="divide-y divide-[#E5E5E5]">
                   {STORY_FRAMEWORKS.map((f, idx) => (
-                    <tr key={idx} className="hover:bg-stone-50/60">
-                      <td className="py-2.5 px-3 font-bold text-stone-900">{f.name}</td>
+                    <tr key={idx} className="hover:bg-[#FAFAFA]/60">
+                      <td className="py-2.5 px-3 font-bold text-[#111111]">{f.name}</td>
                       <td className="py-2.5 px-3 text-emerald-700 font-semibold">{f.bestFor}</td>
-                      <td className="py-2.5 px-3 text-stone-600">{f.flow}</td>
+                      <td className="py-2.5 px-3 text-[#555555]">{f.flow}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
 
-            <div className="p-4 rounded-xl border border-stone-200 bg-stone-50/70 space-y-3">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-xs sm:text-sm font-bold text-stone-900">
+                <h3 className="text-xs sm:text-sm font-bold text-[#111111]">
                   Interactive Insight Priority Calculator (P = 0.30I + 0.20U + 0.20C + 0.20A + 0.10R)
                 </h3>
-                <span className="px-3 py-1 rounded-full bg-stone-900 text-white text-xs font-bold">
+                <span className="px-3 py-1 rounded-full bg-[#111111] text-white text-xs font-bold">
                   Score: {priorityScore} / 5.00
                 </span>
               </div>
@@ -299,8 +299,8 @@ export default function DataAnalyticsDecisionIntelligenceSections() {
                   { label: "Actionability (20%)", val: actionability, set: setActionability },
                   { label: "Reach (10%)", val: reach, set: setReach },
                 ].map((dim, i) => (
-                  <label key={i} className="bg-white p-2.5 rounded-lg border border-stone-200 space-y-1">
-                    <span className="font-semibold text-stone-700 block">{dim.label}: {dim.val}</span>
+                  <label key={i} className="bg-white p-2.5 rounded-lg border border-[#E5E5E5] space-y-1">
+                    <span className="font-semibold text-[#555555] block">{dim.label}: {dim.val}</span>
                     <input
                       type="range"
                       min="1"
@@ -318,18 +318,18 @@ export default function DataAnalyticsDecisionIntelligenceSections() {
 
         {activeTab === "finance" && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-            <div className="p-4 rounded-xl border border-stone-200 space-y-2">
-              <h3 className="font-bold text-stone-900">Financial Evaluation Formulas</h3>
-              <ul className="space-y-1.5 text-stone-700">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] space-y-2">
+              <h3 className="font-bold text-[#111111]">Financial Evaluation Formulas</h3>
+              <ul className="space-y-1.5 text-[#555555]">
                 <li><strong>ROI:</strong> ((Total Benefits - Total Costs) / Investment Cost) * 100</li>
                 <li><strong>Payback Period:</strong> Initial Investment / Annual Net Cash Inflow</li>
                 <li><strong>NPV:</strong> Sum(CF_t / (1 + r)^t) - C_0</li>
                 <li><strong>Example (30L invest, 15L/yr, 3 yrs, 10%):</strong> Payback = 2.0 yrs, ROI = 50%, NPV = ~₹7.30L</li>
               </ul>
             </div>
-            <div className="p-4 rounded-xl border border-stone-200 space-y-2">
-              <h3 className="font-bold text-stone-900">Decision Tree (EMV) &amp; Linear Optimization</h3>
-              <ul className="space-y-1.5 text-stone-700">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] space-y-2">
+              <h3 className="font-bold text-[#111111]">Decision Tree (EMV) &amp; Linear Optimization</h3>
+              <ul className="space-y-1.5 text-[#555555]">
                 <li><strong>EMV:</strong> Sum(P_i * V_i) = (0.55 * 10L) + (0.45 * -3L) = <strong>+₹4.15L</strong></li>
                 <li><strong>LP Objective:</strong> Maximize Z = 50x + 40y</li>
                 <li><strong>Constraints:</strong> 2x + y &lt;= 100 (Labor), x + 2y &lt;= 80 (Machine)</li>
@@ -343,25 +343,25 @@ export default function DataAnalyticsDecisionIntelligenceSections() {
           <div className="space-y-5">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
               {AI_VALIDATION_STAGES.map((stage, idx) => (
-                <div key={idx} className="p-3 rounded-xl border border-stone-200 bg-stone-50/70 text-xs sm:text-sm text-stone-800">
+                <div key={idx} className="p-3 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 text-xs sm:text-sm text-[#111111]">
                   {stage}
                 </div>
               ))}
             </div>
-            <div className="rounded-xl border border-stone-200 overflow-hidden">
-              <div className="flex items-center justify-between px-3.5 py-2 bg-stone-50 border-b border-stone-200">
-                <span className="text-xs sm:text-sm font-semibold text-stone-800">
+            <div className="rounded-xl border border-[#E5E5E5] overflow-hidden">
+              <div className="flex items-center justify-between px-3.5 py-2 bg-[#FAFAFA] border-b border-[#E5E5E5]">
+                <span className="text-xs sm:text-sm font-semibold text-[#111111]">
                   Validated Python Daily Sales Automation Pipeline
                 </span>
                 <button
                   onClick={handleCopy}
-                  className="flex items-center gap-1 text-xs font-semibold text-stone-600 hover:text-stone-900 cursor-pointer"
+                  className="flex items-center gap-1 text-xs font-semibold text-[#555555] hover:text-[#111111] cursor-pointer"
                 >
                   {copied ? <Check size={13} className="text-emerald-600" /> : <Copy size={13} />}
                   <span>{copied ? "Copied" : "Copy"}</span>
                 </button>
               </div>
-              <pre className="p-3.5 text-xs bg-stone-900 text-stone-100 overflow-x-auto leading-relaxed">
+              <pre className="p-3.5 text-xs bg-[#111111] text-neutral-100 overflow-x-auto leading-relaxed">
                 <code>{PYTHON_AUTOMATION_SNIPPET}</code>
               </pre>
             </div>
@@ -370,13 +370,13 @@ export default function DataAnalyticsDecisionIntelligenceSections() {
 
         {activeTab === "quiz" && (
           <div className="space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-stone-50 border border-stone-200">
-              <span className="text-xs sm:text-sm font-semibold text-stone-800">
+            <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+              <span className="text-xs sm:text-sm font-semibold text-[#111111]">
                 Score: {score} / {QUIZ_QUESTIONS.length}
               </span>
               <button
                 onClick={() => setAnswers({})}
-                className="flex items-center gap-1 text-xs font-semibold text-stone-600 hover:text-stone-900 cursor-pointer"
+                className="flex items-center gap-1 text-xs font-semibold text-[#555555] hover:text-[#111111] cursor-pointer"
               >
                 <RotateCcw size={13} />
                 Reset Quiz
@@ -386,13 +386,13 @@ export default function DataAnalyticsDecisionIntelligenceSections() {
               const selected = answers[qIdx];
               const isAnswered = selected !== undefined;
               return (
-                <div key={qIdx} className="p-4 rounded-xl border border-stone-200 space-y-2.5">
-                  <p className="text-xs sm:text-sm font-semibold text-stone-900">{item.q}</p>
+                <div key={qIdx} className="p-4 rounded-xl border border-[#E5E5E5] space-y-2.5">
+                  <p className="text-xs sm:text-sm font-semibold text-[#111111]">{item.q}</p>
                   <div className="grid grid-cols-1 gap-2">
                     {item.options.map((opt, oIdx) => {
                       const isThis = selected === oIdx;
                       const isRight = item.answer === oIdx;
-                      let btnStyle = "border-stone-200 bg-white hover:bg-stone-50 text-stone-700";
+                      let btnStyle = "border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] text-[#555555]";
                       if (isAnswered) {
                         if (isRight) btnStyle = "border-emerald-300 bg-emerald-50 text-emerald-900 font-semibold";
                         else if (isThis) btnStyle = "border-rose-300 bg-rose-50 text-rose-900";
@@ -411,7 +411,7 @@ export default function DataAnalyticsDecisionIntelligenceSections() {
                     })}
                   </div>
                   {isAnswered && (
-                    <p className="text-xs text-stone-600 bg-stone-50 p-2.5 rounded-lg border border-stone-100">
+                    <p className="text-xs text-[#555555] bg-[#FAFAFA] p-2.5 rounded-lg border border-[#E5E5E5]">
                       {item.explanation}
                     </p>
                   )}

@@ -418,7 +418,7 @@ int main(void) {
     return <ModuleErrorState track="os" currentModuleId="concurrency" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-stone-900 flex flex-col font-sans selection:bg-orange-500/20 selection:text-orange-900">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-orange-500/20 selection:text-orange-900">
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {/* Module Navigation Header */}
         <ModuleNav
@@ -427,7 +427,7 @@ return (
         />
 
         {/* Hero Section */}
-        <section className="bg-white rounded-2xl border border-stone-200/80 p-6 sm:p-8 shadow-xs mb-8 transition-all">
+        <section className="bg-white rounded-2xl border border-[#E5E5E5]/80 p-6 sm:p-8 shadow-xs mb-8 transition-all">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2">
@@ -435,45 +435,45 @@ return (
                   <Lock className="w-3.5 h-3.5" />
                   Module 8 of 15
                 </span>
-                <span className="px-3 py-1 rounded-full text-xs font-medium bg-stone-100 text-stone-600">
+                <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#F4F4F5] text-[#555555]">
                   PrepSpaces Operating Systems Master Course
                 </span>
                 <span className="px-3 py-1 rounded-full text-xs font-medium bg-rose-50 text-rose-700">
                   POSIX Mutexes · Condition Variables · Coffman Conditions · Linearizability
                 </span>
               </div>
-              <h1 className="text-3xl sm:text-4xl font-serif font-bold text-stone-900 tracking-tight">
+              <h1 className="text-3xl sm:text-4xl font-serif font-bold text-[#111111] tracking-tight">
                 Concurrency, Synchronization and Deadlocks
               </h1>
-              <p className="text-stone-600 max-w-3xl text-base sm:text-lg leading-relaxed">
+              <p className="text-[#555555] max-w-3xl text-base sm:text-lg leading-relaxed">
                 A concurrent program must be correct under every execution order permitted by its synchronization rules—not just the execution order observed during one test. Master critical sections, mutual exclusion, condition variables, C11 memory ordering, happens-before, the four Coffman deadlock conditions, and linearizability.
               </p>
             </div>
 
-            <div className="flex flex-row md:flex-col items-center md:items-end justify-between gap-3 pt-4 md:pt-0 border-t md:border-t-0 border-stone-100">
+            <div className="flex flex-row md:flex-col items-center md:items-end justify-between gap-3 pt-4 md:pt-0 border-t md:border-t-0 border-[#E5E5E5]">
               <div className="text-left md:text-right">
-                <div className="text-xs text-stone-500 uppercase tracking-wider font-semibold">
+                <div className="text-xs text-[#6B6B6B] uppercase tracking-wider font-semibold">
                   Estimated Time
                 </div>
-                <div className="text-lg font-bold text-stone-800">2.5–3.5 Hours</div>
+                <div className="text-lg font-bold text-[#111111]">2.5–3.5 Hours</div>
               </div>
               <div className="text-left md:text-right">
-                <div className="text-xs text-stone-500 uppercase tracking-wider font-semibold">
+                <div className="text-xs text-[#6B6B6B] uppercase tracking-wider font-semibold">
                   Capstone Lab
                 </div>
-                <div className="text-sm font-medium text-stone-700">Race Reproduction & ThreadSanitizer</div>
+                <div className="text-sm font-medium text-[#555555]">Race Reproduction & ThreadSanitizer</div>
               </div>
             </div>
           </div>
 
           {/* Navigation Tabs */}
-          <div className="mt-8 flex items-center gap-2 border-b border-stone-200 overflow-x-auto pb-px">
+          <div className="mt-8 flex items-center gap-2 border-b border-[#E5E5E5] overflow-x-auto pb-px">
             <button
               onClick={() => setActiveTab("theory")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "theory"
                   ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
-                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-50"
+                  : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
               <BookOpen className="w-4 h-4" />
@@ -484,7 +484,7 @@ return (
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "interactive-lab"
                   ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
-                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-50"
+                  : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
               <ShieldAlert className="w-4 h-4" />
@@ -495,7 +495,7 @@ return (
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "checklist"
                   ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
-                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-50"
+                  : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
               <CheckCircle2 className="w-4 h-4" />
@@ -506,7 +506,7 @@ return (
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "quiz"
                   ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
-                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-50"
+                  : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
               <Award className="w-4 h-4" />
@@ -521,11 +521,11 @@ return (
           <div className="space-y-8">
             {/* Learning Outcomes Box */}
             <div className="bg-gradient-to-br from-amber-500/10 via-orange-500/5 to-transparent border border-orange-200 rounded-2xl p-6 sm:p-7">
-              <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2 mb-3">
+              <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2 mb-3">
                 <Sparkles className="w-5 h-5 text-orange-600" />
                 Module 8 Learning Outcomes
               </h3>
-              <p className="text-stone-700 text-sm leading-relaxed mb-4">
+              <p className="text-[#555555] text-sm leading-relaxed mb-4">
                 By completing this module, you will master the engineering discipline required to build correct, race-free, and deadlock-free concurrent software:
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
@@ -565,50 +565,50 @@ return (
             </div>
 
             {/* LESSON 1: RACE CONDITIONS & CRITICAL SECTIONS */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
                 Lesson 1
               </div>
-              <h2 className="text-2xl font-serif font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
                 Race Conditions, Critical Sections, and Atomicity
               </h2>
-              <div className="prose prose-stone max-w-none text-stone-700 leading-relaxed space-y-4">
+              <div className="prose prose-stone max-w-none text-[#555555] leading-relaxed space-y-4">
                 <p>
                   A <strong>race condition</strong> occurs when the output or correctness of a system depends on the timing or ordering of concurrent operations in a manner that violates intended invariant contracts.
                 </p>
 
-                <div className="bg-stone-50 border border-stone-200 rounded-xl p-5 my-4">
-                  <h4 className="font-bold text-stone-900 text-sm mb-2">The Classic Bank Account Withdrawal Invariant</h4>
-                  <p className="text-sm text-stone-700 mb-2">
+                <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl p-5 my-4">
+                  <h4 className="font-bold text-[#111111] text-sm mb-2">The Classic Bank Account Withdrawal Invariant</h4>
+                  <p className="text-sm text-[#555555] mb-2">
                     Suppose an account holds a balance of $100, and two threads simultaneously attempt to withdraw $80. The required invariant is:
                   </p>
-                  <div className="bg-white border border-stone-300 rounded p-2 text-center font-mono text-sm font-bold text-stone-900">
+                  <div className="bg-white border border-[#D4D4D8] rounded p-2 text-center font-mono text-sm font-bold text-[#111111]">
                     balance ≥ 0
                   </div>
-                  <p className="text-xs text-stone-600 mt-2">
+                  <p className="text-xs text-[#555555] mt-2">
                     If Thread A reads 100, passes the check (<code className="font-mono">100 ≥ 80</code>), but is descheduled before writing, Thread B also reads 100 and approves its withdrawal. Both threads subtract 80, writing back $20 and then -$60. The invariant is shattered because the check and update were not indivisible.
                   </p>
                 </div>
 
-                <h3 className="text-lg font-bold text-stone-900 mt-6 mb-2">
+                <h3 className="text-lg font-bold text-[#111111] mt-6 mb-2">
                   Three Classical Critical Section Properties
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-4">
-                  <div className="p-3.5 rounded-xl border border-blue-200 bg-blue-50/50">
-                    <div className="font-bold text-blue-900 text-sm mb-1">1. Mutual Exclusion</div>
-                    <div className="text-xs text-stone-600">
+                  <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
+                    <div className="font-bold text-[#111111] text-sm mb-1">1. Mutual Exclusion</div>
+                    <div className="text-xs text-[#555555]">
                       At most one thread executes inside the critical section at any instant in time.
                     </div>
                   </div>
                   <div className="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/50">
                     <div className="font-bold text-emerald-900 text-sm mb-1">2. Progress</div>
-                    <div className="text-xs text-stone-600">
+                    <div className="text-xs text-[#555555]">
                       If the critical section is vacant, threads waiting to enter cannot be blocked indefinitely by non-competing threads.
                     </div>
                   </div>
                   <div className="p-3.5 rounded-xl border border-amber-200 bg-amber-50/50">
                     <div className="font-bold text-amber-900 text-sm mb-1">3. Bounded Waiting</div>
-                    <div className="text-xs text-stone-600">
+                    <div className="text-xs text-[#555555]">
                       A bound exists on the number of times other threads can enter the critical section after a thread has requested admission.
                     </div>
                   </div>
@@ -625,8 +625,8 @@ return (
                 </div>
 
                 {/* race.c Code Block */}
-                <div className="relative rounded-xl overflow-hidden border border-stone-800 bg-stone-900 text-stone-200 font-mono text-xs my-4">
-                  <div className="flex items-center justify-between px-4 py-2 bg-stone-950 border-b border-stone-800 text-stone-400">
+                <div className="relative rounded-xl overflow-hidden border border-[#111111] bg-[#111111] text-neutral-200 font-mono text-xs my-4">
+                  <div className="flex items-center justify-between px-4 py-2 bg-[#111111] border-b border-[#111111] text-neutral-400">
                     <span className="flex items-center gap-2">
                       <FileCode className="w-4 h-4 text-orange-500" />
                       race.c — Reproducing Lost Updates
@@ -656,22 +656,22 @@ return (
             </article>
 
             {/* LESSON 2: SYNCHRONIZATION PRIMITIVES */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
                 Lesson 2
               </div>
-              <h2 className="text-2xl font-serif font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
                 Synchronization Primitives: Mutexes, Semaphores, Condition Variables & Spinlocks
               </h2>
-              <div className="prose prose-stone max-w-none text-stone-700 leading-relaxed space-y-4">
+              <div className="prose prose-stone max-w-none text-[#555555] leading-relaxed space-y-4">
                 <p>
                   No single synchronization primitive is optimal for all scenarios. The engineer must choose based on ownership rules, blocking semantics, and event coordination requirements.
                 </p>
 
                 {/* Primitive Matrix Table */}
-                <div className="overflow-x-auto my-6 border border-stone-200 rounded-xl shadow-xs">
+                <div className="overflow-x-auto my-6 border border-[#E5E5E5] rounded-xl shadow-xs">
                   <table className="min-w-full text-left text-sm">
-                    <thead className="bg-stone-50 border-b border-stone-200 text-stone-900 font-semibold">
+                    <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] text-[#111111] font-semibold">
                       <tr>
                         <th className="px-4 py-3">Primitive</th>
                         <th className="px-4 py-3">Main Purpose</th>
@@ -679,35 +679,35 @@ return (
                         <th className="px-4 py-3">Common Mistake</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-100 font-mono text-xs">
-                      <tr className="hover:bg-stone-50/50">
-                        <td className="px-4 py-3 font-bold font-sans text-stone-900">Mutex</td>
-                        <td className="px-4 py-3 text-stone-600">Exclusive access to shared state</td>
+                    <tbody className="divide-y divide-[#E5E5E5] font-mono text-xs">
+                      <tr className="hover:bg-[#FAFAFA]/50">
+                        <td className="px-4 py-3 font-bold font-sans text-[#111111]">Mutex</td>
+                        <td className="px-4 py-3 text-[#555555]">Exclusive access to shared state</td>
                         <td className="px-4 py-3 text-emerald-700 font-semibold">Strict (Lock holder must unlock)</td>
                         <td className="px-4 py-3 text-rose-700">Holding too long or forgetting to unlock on error paths</td>
                       </tr>
-                      <tr className="hover:bg-stone-50/50">
-                        <td className="px-4 py-3 font-bold font-sans text-stone-900">Semaphore</td>
-                        <td className="px-4 py-3 text-stone-600">Count available resources or signal events</td>
-                        <td className="px-4 py-3 text-blue-700">None (Any thread can call sem_post)</td>
+                      <tr className="hover:bg-[#FAFAFA]/50">
+                        <td className="px-4 py-3 font-bold font-sans text-[#111111]">Semaphore</td>
+                        <td className="px-4 py-3 text-[#555555]">Count available resources or signal events</td>
+                        <td className="px-4 py-3 text-[#111111]">None (Any thread can call sem_post)</td>
                         <td className="px-4 py-3 text-rose-700">Using as a mutex or releasing wrong permit count</td>
                       </tr>
-                      <tr className="hover:bg-stone-50/50">
-                        <td className="px-4 py-3 font-bold font-sans text-stone-900">Condition Variable</td>
-                        <td className="px-4 py-3 text-stone-600">Wait until a protected predicate changes</td>
-                        <td className="px-4 py-3 text-purple-700">Coupled with associated mutex</td>
+                      <tr className="hover:bg-[#FAFAFA]/50">
+                        <td className="px-4 py-3 font-bold font-sans text-[#111111]">Condition Variable</td>
+                        <td className="px-4 py-3 text-[#555555]">Wait until a protected predicate changes</td>
+                        <td className="px-4 py-3 text-[#C2410C]">Coupled with associated mutex</td>
                         <td className="px-4 py-3 text-rose-700 font-bold">Using 'if' instead of 'while' (spurious wakeups)</td>
                       </tr>
-                      <tr className="hover:bg-stone-50/50">
-                        <td className="px-4 py-3 font-bold font-sans text-stone-900">Spinlock</td>
-                        <td className="px-4 py-3 text-stone-600">Busy-wait for microsecond critical sections</td>
+                      <tr className="hover:bg-[#FAFAFA]/50">
+                        <td className="px-4 py-3 font-bold font-sans text-[#111111]">Spinlock</td>
+                        <td className="px-4 py-3 text-[#555555]">Busy-wait for microsecond critical sections</td>
                         <td className="px-4 py-3 text-amber-700">Strict ownership</td>
                         <td className="px-4 py-3 text-rose-700">Spinning while the lock holder is descheduled</td>
                       </tr>
-                      <tr className="hover:bg-stone-50/50">
-                        <td className="px-4 py-3 font-bold font-sans text-stone-900">Atomic Operations</td>
-                        <td className="px-4 py-3 text-stone-600">Hardware lock-free indivisible state transitions</td>
-                        <td className="px-4 py-3 text-stone-500">None</td>
+                      <tr className="hover:bg-[#FAFAFA]/50">
+                        <td className="px-4 py-3 font-bold font-sans text-[#111111]">Atomic Operations</td>
+                        <td className="px-4 py-3 text-[#555555]">Hardware lock-free indivisible state transitions</td>
+                        <td className="px-4 py-3 text-[#6B6B6B]">None</td>
                         <td className="px-4 py-3 text-rose-700">Assuming multi-step compound operations become atomic</td>
                       </tr>
                     </tbody>
@@ -715,10 +715,10 @@ return (
                 </div>
 
                 {/* Condition Variable Deep Dive */}
-                <h3 className="text-lg font-bold text-stone-900 mt-6 mb-2">
+                <h3 className="text-lg font-bold text-[#111111] mt-6 mb-2">
                   The Canonical Condition Variable Pattern: Why While, Not If?
                 </h3>
-                <div className="bg-stone-900 text-stone-100 p-4 rounded-xl font-mono text-xs my-2">
+                <div className="bg-[#111111] text-neutral-100 p-4 rounded-xl font-mono text-xs my-2">
                   <pre>{`pthread_mutex_lock(&mutex);
 while (queue_is_empty()) { // MUST BE WHILE! NEVER IF!
     pthread_cond_wait(&condition, &mutex);
@@ -727,48 +727,48 @@ while (queue_is_empty()) { // MUST BE WHILE! NEVER IF!
 void *item = dequeue_item();
 pthread_mutex_unlock(&mutex);`}</pre>
                 </div>
-                <p className="text-sm text-stone-700 leading-relaxed">
-                  When <code className="bg-stone-100 px-1 py-0.5 rounded font-mono text-xs">pthread_cond_wait()</code> returns, it has reacquired the mutex, but the predicate might no longer be true: another consumer may have woken up first and emptied the queue, or the OS may have issued a <em>spurious wake-up</em>. Rechecking in a <code className="bg-stone-100 px-1 py-0.5 rounded font-mono text-xs">while</code> loop is mathematically required for correctness.
+                <p className="text-sm text-[#555555] leading-relaxed">
+                  When <code className="bg-[#F4F4F5] px-1 py-0.5 rounded font-mono text-xs">pthread_cond_wait()</code> returns, it has reacquired the mutex, but the predicate might no longer be true: another consumer may have woken up first and emptied the queue, or the OS may have issued a <em>spurious wake-up</em>. Rechecking in a <code className="bg-[#F4F4F5] px-1 py-0.5 rounded font-mono text-xs">while</code> loop is mathematically required for correctness.
                 </p>
               </div>
             </article>
 
             {/* LESSON 3: CLASSICAL CONCURRENCY PROBLEMS */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
                 Lesson 3
               </div>
-              <h2 className="text-2xl font-serif font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
                 Classical Concurrency Problems: Producer–Consumer, Readers–Writers & Dining Philosophers
               </h2>
-              <div className="prose prose-stone max-w-none text-stone-700 leading-relaxed space-y-4">
+              <div className="prose prose-stone max-w-none text-[#555555] leading-relaxed space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-4">
-                  <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                    <h4 className="font-bold text-stone-900 text-sm mb-1.5 flex items-center gap-1.5">
-                      <Layers className="w-4 h-4 text-blue-600" />
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                    <h4 className="font-bold text-[#111111] text-sm mb-1.5 flex items-center gap-1.5">
+                      <Layers className="w-4 h-4 text-[#111111]" />
                       Producer–Consumer
                     </h4>
-                    <p className="text-xs text-stone-600 leading-relaxed">
+                    <p className="text-xs text-[#555555] leading-relaxed">
                       Coordinates producers generating items into a bounded buffer of capacity <code className="font-mono">C</code> with consumers processing items. Uses two counting semaphores (<code className="font-mono">empty</code> initialized to <code className="font-mono">C</code>, <code className="font-mono">full</code> initialized to <code className="font-mono">0</code>) and a mutex for buffer insertion.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                    <h4 className="font-bold text-stone-900 text-sm mb-1.5 flex items-center gap-1.5">
-                      <Eye className="w-4 h-4 text-purple-600" />
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                    <h4 className="font-bold text-[#111111] text-sm mb-1.5 flex items-center gap-1.5">
+                      <Eye className="w-4 h-4 text-[#C2410C]" />
                       Readers–Writers
                     </h4>
-                    <p className="text-xs text-stone-600 leading-relaxed">
+                    <p className="text-xs text-[#555555] leading-relaxed">
                       Allows unlimited concurrent readers when no writer is active, but requires strictly exclusive access for writers. Reader-preference designs cause writer starvation; writer-preference designs cause reader starvation. Solved cleanly with fair <code className="font-mono">pthread_rwlock_t</code>.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                    <h4 className="font-bold text-stone-900 text-sm mb-1.5 flex items-center gap-1.5">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                    <h4 className="font-bold text-[#111111] text-sm mb-1.5 flex items-center gap-1.5">
                       <RotateCcw className="w-4 h-4 text-rose-600" />
                       Dining Philosophers
                     </h4>
-                    <p className="text-xs text-stone-600 leading-relaxed">
+                    <p className="text-xs text-[#555555] leading-relaxed">
                       Five philosophers sit around a table with 5 forks. Each needs left and right forks to eat. If every philosopher picks up their left fork simultaneously, all wait forever for the right fork—a classic circular-wait deadlock!
                     </p>
                   </div>
@@ -786,50 +786,50 @@ pthread_mutex_unlock(&mutex);`}</pre>
             </article>
 
             {/* LESSON 4: ATOMICS & MEMORY ORDERING */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
                 Lesson 4
               </div>
-              <h2 className="text-2xl font-serif font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
                 Atomics, Memory Ordering, and Happens-Before
               </h2>
-              <div className="prose prose-stone max-w-none text-stone-700 leading-relaxed space-y-4">
+              <div className="prose prose-stone max-w-none text-[#555555] leading-relaxed space-y-4">
                 <p>
-                  C11 introduced standard atomic primitives in <code className="bg-stone-100 px-1 py-0.5 rounded font-mono text-sm">&lt;stdatomic.h&gt;</code>. An atomic operation executes indivisibly without locks via CPU hardware bus-locking or cache-coherence reservation mechanisms (e.g., x86 <code className="font-mono text-xs">LOCK XADD</code> or ARM <code className="font-mono text-xs">LDREX/STREX</code>).
+                  C11 introduced standard atomic primitives in <code className="bg-[#F4F4F5] px-1 py-0.5 rounded font-mono text-sm">&lt;stdatomic.h&gt;</code>. An atomic operation executes indivisibly without locks via CPU hardware bus-locking or cache-coherence reservation mechanisms (e.g., x86 <code className="font-mono text-xs">LOCK XADD</code> or ARM <code className="font-mono text-xs">LDREX/STREX</code>).
                 </p>
 
-                <h3 className="text-lg font-bold text-stone-900 mt-6 mb-2">
+                <h3 className="text-lg font-bold text-[#111111] mt-6 mb-2">
                   The C11 Memory Ordering Hierarchy
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4">
-                  <div className="p-3.5 rounded-xl border border-stone-200 bg-stone-50">
-                    <div className="font-mono font-bold text-xs text-stone-800">memory_order_relaxed</div>
-                    <div className="text-xs text-stone-600 mt-1">
+                  <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                    <div className="font-mono font-bold text-xs text-[#111111]">memory_order_relaxed</div>
+                    <div className="text-xs text-[#555555] mt-1">
                       Guarantees indivisible atomicity of the target variable only, but imposes zero synchronization or ordering guarantees on neighboring memory accesses.
                     </div>
                   </div>
-                  <div className="p-3.5 rounded-xl border border-blue-200 bg-blue-50/50">
-                    <div className="font-mono font-bold text-xs text-blue-900">memory_order_release</div>
-                    <div className="text-xs text-stone-600 mt-1">
+                  <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
+                    <div className="font-mono font-bold text-xs text-[#111111]">memory_order_release</div>
+                    <div className="text-xs text-[#555555] mt-1">
                       Ensures that all prior memory stores (ordinary or atomic) become visible to any consumer thread that synchronizes with a matching acquire load.
                     </div>
                   </div>
                   <div className="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/50">
                     <div className="font-mono font-bold text-xs text-emerald-900">memory_order_acquire</div>
-                    <div className="text-xs text-stone-600 mt-1">
+                    <div className="text-xs text-[#555555] mt-1">
                       Ensures that all subsequent memory reads cannot be reordered before this operation, observing all writes published prior to the release store.
                     </div>
                   </div>
-                  <div className="p-3.5 rounded-xl border border-purple-200 bg-purple-50/50">
-                    <div className="font-mono font-bold text-xs text-purple-900">memory_order_seq_cst</div>
-                    <div className="text-xs text-stone-600 mt-1">
+                  <div className="p-3.5 rounded-xl border border-[#FFD4C0] bg-[#FFF4EE]/50">
+                    <div className="font-mono font-bold text-xs text-[#9A3412]">memory_order_seq_cst</div>
+                    <div className="text-xs text-[#555555] mt-1">
                       Default mode. Enforces a single globally consistent total order across all threads in the system. Highest overhead, but simplest to reason about.
                     </div>
                   </div>
                 </div>
 
-                <div className="bg-stone-100 border border-stone-200 rounded-xl p-4 font-mono text-xs">
-                  <div className="font-sans font-bold text-stone-900 mb-2">Safe Data Publication Pattern (Acquire-Release):</div>
+                <div className="bg-[#F4F4F5] border border-[#E5E5E5] rounded-xl p-4 font-mono text-xs">
+                  <div className="font-sans font-bold text-[#111111] mb-2">Safe Data Publication Pattern (Acquire-Release):</div>
                   <pre>{`/* Publisher Thread */
 payload = 42; // Regular unsynchronized memory write
 atomic_store_explicit(&ready, 1, memory_order_release); // Establishes release fence
@@ -841,96 +841,96 @@ while (atomic_load_explicit(&ready, memory_order_acquire) == 0) {
 printf("Payload: %d\\n", payload); // GUARANTEED to read 42 without a race!`}</pre>
                 </div>
 
-                <div className="text-xs text-stone-500 italic">
+                <div className="text-xs text-[#6B6B6B] italic">
                   * Note: Declaring a variable <code className="font-mono">volatile</code> in C does NOT prevent data races, does NOT emit memory fences, and does NOT guarantee cross-core visibility. It only prevents the compiler from optimizing away memory accesses to hardware memory-mapped I/O addresses.
                 </div>
               </div>
             </article>
 
             {/* LESSON 5: DEADLOCKS & PROGRESS FAILURES */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
                 Lesson 5
               </div>
-              <h2 className="text-2xl font-serif font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
                 Deadlocks, Livelocks, Starvation & Priority Inversion
               </h2>
-              <div className="prose prose-stone max-w-none text-stone-700 leading-relaxed space-y-4">
+              <div className="prose prose-stone max-w-none text-[#555555] leading-relaxed space-y-4">
                 <p>
                   A deadlock occurs when a set of concurrent processes are permanently blocked because each process holds a resource and waits for another resource held by another process in the set.
                 </p>
 
-                <h3 className="text-lg font-bold text-stone-900 mt-4 mb-2">
+                <h3 className="text-lg font-bold text-[#111111] mt-4 mb-2">
                   The Four Coffman Conditions (Must ALL Hold for Deadlock)
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4">
                   <div className="p-3.5 rounded-xl border border-rose-200 bg-rose-50/40">
                     <div className="font-bold text-rose-900 text-sm">1. Mutual Exclusion</div>
-                    <div className="text-xs text-stone-600 mt-1">
+                    <div className="text-xs text-[#555555] mt-1">
                       Resources cannot be shared simultaneously; only one thread holds a resource at a time.
                     </div>
                   </div>
                   <div className="p-3.5 rounded-xl border border-rose-200 bg-rose-50/40">
                     <div className="font-bold text-rose-900 text-sm">2. Hold and Wait</div>
-                    <div className="text-xs text-stone-600 mt-1">
+                    <div className="text-xs text-[#555555] mt-1">
                       Threads hold already-allocated resources while actively waiting for additional resources.
                     </div>
                   </div>
                   <div className="p-3.5 rounded-xl border border-rose-200 bg-rose-50/40">
                     <div className="font-bold text-rose-900 text-sm">3. No Preemption</div>
-                    <div className="text-xs text-stone-600 mt-1">
+                    <div className="text-xs text-[#555555] mt-1">
                       Resources cannot be forcibly revoked from a thread; they can only be released voluntarily.
                     </div>
                   </div>
                   <div className="p-3.5 rounded-xl border border-rose-200 bg-rose-50/40">
                     <div className="font-bold text-rose-900 text-sm">4. Circular Wait</div>
-                    <div className="text-xs text-stone-600 mt-1">
+                    <div className="text-xs text-[#555555] mt-1">
                       A closed cycle exists: Thread 1 waits for Thread 2, Thread 2 waits for Thread 3 ... Thread N waits for Thread 1.
                     </div>
                   </div>
                 </div>
 
-                <div className="bg-stone-50 border border-stone-200 rounded-xl p-4 my-4">
-                  <h4 className="font-bold text-stone-900 text-sm mb-1">Deadlock Prevention: Lock Ordering Hierarchy</h4>
-                  <p className="text-xs text-stone-600 leading-relaxed">
+                <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl p-4 my-4">
+                  <h4 className="font-bold text-[#111111] text-sm mb-1">Deadlock Prevention: Lock Ordering Hierarchy</h4>
+                  <p className="text-xs text-[#555555] leading-relaxed">
                     The industry-standard prevention technique is to impose a global total ordering on all locks (e.g. <code className="font-mono">Rank(Lock A) &lt; Rank(Lock B)</code>). Every thread in the entire codebase must acquire lower-ranked locks before higher-ranked locks. Because no thread can acquire Lock A while holding Lock B, circular wait is mathematically impossible!
                   </p>
                 </div>
 
-                <h3 className="text-lg font-bold text-stone-900 mt-6 mb-2">
+                <h3 className="text-lg font-bold text-[#111111] mt-6 mb-2">
                   Other Progress Failures: Livelock, Starvation & Priority Inversion
                 </h3>
-                <div className="space-y-3 text-xs text-stone-700">
-                  <div className="p-3 rounded-lg border border-stone-200 bg-white">
-                    <strong className="text-stone-900">Livelock:</strong> Threads stay running and consume 100% CPU, but repeatedly release and retry locks in lockstep without doing useful work (like two polite people stepping back and forth in a doorway).
+                <div className="space-y-3 text-xs text-[#555555]">
+                  <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+                    <strong className="text-[#111111]">Livelock:</strong> Threads stay running and consume 100% CPU, but repeatedly release and retry locks in lockstep without doing useful work (like two polite people stepping back and forth in a doorway).
                   </div>
-                  <div className="p-3 rounded-lg border border-stone-200 bg-white">
-                    <strong className="text-stone-900">Starvation:</strong> A ready thread is indefinitely denied a resource or CPU time because higher-priority or faster threads continuously bypass it.
+                  <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+                    <strong className="text-[#111111]">Starvation:</strong> A ready thread is indefinitely denied a resource or CPU time because higher-priority or faster threads continuously bypass it.
                   </div>
-                  <div className="p-3 rounded-lg border border-stone-200 bg-white">
-                    <strong className="text-stone-900">Priority Inversion & Priority Inheritance:</strong> A low-priority thread holds a mutex needed by a high-priority thread, but a medium-priority thread keeps preempting the low-priority thread. Solved with <strong>Priority Inheritance</strong>: the kernel temporarily raises the low-priority thread's priority to match the high-priority thread until it releases the lock.
+                  <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+                    <strong className="text-[#111111]">Priority Inversion & Priority Inheritance:</strong> A low-priority thread holds a mutex needed by a high-priority thread, but a medium-priority thread keeps preempting the low-priority thread. Solved with <strong>Priority Inheritance</strong>: the kernel temporarily raises the low-priority thread's priority to match the high-priority thread until it releases the lock.
                   </div>
                 </div>
               </div>
             </article>
 
             {/* LESSON 6: LINEARIZABILITY & CORRECTNESS */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
                 Lesson 6
               </div>
-              <h2 className="text-2xl font-serif font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
                 Linearizability and Concurrent Correctness
               </h2>
-              <div className="prose prose-stone max-w-none text-stone-700 leading-relaxed space-y-4">
+              <div className="prose prose-stone max-w-none text-[#555555] leading-relaxed space-y-4">
                 <p>
                   Linearizability (formalized by Herlihy and Wing) provides the gold standard for defining whether a concurrent data structure is correct.
                 </p>
-                <div className="bg-stone-50 border border-stone-200 rounded-xl p-4 my-2 text-xs text-stone-700 leading-relaxed">
+                <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl p-4 my-2 text-xs text-[#555555] leading-relaxed">
                   <strong>Definition:</strong> A concurrent execution history is linearizable if every operation appears to take effect instantaneously at a specific <em>linearization point</em> between its invocation and its return, and the sequential order matches a valid single-threaded execution history.
                 </div>
-                <p className="text-sm text-stone-700">
-                  A program cannot be proven linearizable by running it once or even 10,000 times without errors. Stress testing under massive contention and running with <strong>ThreadSanitizer (<code className="font-mono text-xs bg-stone-100 px-1 py-0.5 rounded">-fsanitize=thread</code>)</strong> are mandatory practices in professional systems engineering.
+                <p className="text-sm text-[#555555]">
+                  A program cannot be proven linearizable by running it once or even 10,000 times without errors. Stress testing under massive contention and running with <strong>ThreadSanitizer (<code className="font-mono text-xs bg-[#F4F4F5] px-1 py-0.5 rounded">-fsanitize=thread</code>)</strong> are mandatory practices in professional systems engineering.
                 </p>
               </div>
             </article>
@@ -941,14 +941,14 @@ printf("Payload: %d\\n", payload); // GUARANTEED to read 42 without a race!`}</p
         {activeTab === "interactive-lab" && (
           <div className="space-y-8">
             {/* TOOL 1: DEADLOCK & LOCK ORDERING SIMULATOR */}
-            <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
-                  <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+                  <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                     <ShieldAlert className="w-5 h-5 text-rose-600" />
                     Interactive Deadlock & Lock-Ordering Simulator
                   </h3>
-                  <p className="text-stone-600 text-sm mt-1">
+                  <p className="text-[#555555] text-sm mt-1">
                     Visualize how circular wait triggers classical deadlocks, and how strict lock hierarchy prevents them.
                   </p>
                 </div>
@@ -961,7 +961,7 @@ printf("Payload: %d\\n", payload); // GUARANTEED to read 42 without a race!`}</p
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                       lockOrderStrategy === "unordered"
                         ? "bg-rose-600 text-white shadow-xs"
-                        : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                        : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     Unordered (Deadlock Hazard)
@@ -974,7 +974,7 @@ printf("Payload: %d\\n", payload); // GUARANTEED to read 42 without a race!`}</p
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                       lockOrderStrategy === "ordered"
                         ? "bg-emerald-600 text-white shadow-xs"
-                        : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                        : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     Ordered (Strict Lock Hierarchy)
@@ -983,14 +983,14 @@ printf("Payload: %d\\n", payload); // GUARANTEED to read 42 without a race!`}</p
               </div>
 
               {/* Step Navigation */}
-              <div className="flex items-center justify-between bg-stone-50 border border-stone-200 rounded-xl p-3 mb-6">
-                <span className="text-xs font-bold text-stone-700">
+              <div className="flex items-center justify-between bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl p-3 mb-6">
+                <span className="text-xs font-bold text-[#555555]">
                   Simulation Step: {deadlockStep} of 2
                 </span>
                 <div className="flex items-center gap-2">
                   <button
                     onClick={handleResetDeadlock}
-                    className="px-3 py-1 rounded bg-white border border-stone-300 text-stone-700 text-xs font-semibold hover:bg-stone-100 transition cursor-pointer"
+                    className="px-3 py-1 rounded bg-white border border-[#D4D4D8] text-[#555555] text-xs font-semibold hover:bg-[#F4F4F5] transition cursor-pointer"
                   >
                     Reset
                   </button>
@@ -1004,12 +1004,12 @@ printf("Payload: %d\\n", payload); // GUARANTEED to read 42 without a race!`}</p
               </div>
 
               {/* Graphic Resource Allocation Diagram */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-4 rounded-xl bg-stone-50 border border-stone-200">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                 {/* Thread 1 Box */}
-                <div className="p-4 rounded-xl bg-white border border-stone-200 shadow-xs">
-                  <div className="font-bold text-stone-900 text-sm flex items-center justify-between mb-2">
+                <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] shadow-xs">
+                  <div className="font-bold text-[#111111] text-sm flex items-center justify-between mb-2">
                     <span>Thread 1</span>
-                    <span className="text-[11px] font-mono text-stone-500">
+                    <span className="text-[11px] font-mono text-[#6B6B6B]">
                       {lockOrderStrategy === "unordered" ? "Acquires Lock A → then Lock B" : "Acquires Lock A → then Lock B"}
                     </span>
                   </div>
@@ -1018,7 +1018,7 @@ printf("Payload: %d\\n", payload); // GUARANTEED to read 42 without a race!`}</p
                       className={`p-2 rounded border ${
                         deadlockStep >= 1
                           ? "bg-emerald-100 border-emerald-300 text-emerald-900 font-bold"
-                          : "bg-stone-100 border-stone-200 text-stone-500"
+                          : "bg-[#F4F4F5] border-[#E5E5E5] text-[#6B6B6B]"
                       }`}
                     >
                       Lock A: {deadlockStep >= 1 ? "HELD BY THREAD 1" : "Available"}
@@ -1029,7 +1029,7 @@ printf("Payload: %d\\n", payload); // GUARANTEED to read 42 without a race!`}</p
                           ? lockOrderStrategy === "unordered"
                             ? "bg-rose-100 border-rose-400 text-rose-900 font-bold animate-pulse"
                             : "bg-emerald-100 border-emerald-300 text-emerald-900 font-bold"
-                          : "bg-stone-100 border-stone-200 text-stone-500"
+                          : "bg-[#F4F4F5] border-[#E5E5E5] text-[#6B6B6B]"
                       }`}
                     >
                       Lock B:{" "}
@@ -1043,10 +1043,10 @@ printf("Payload: %d\\n", payload); // GUARANTEED to read 42 without a race!`}</p
                 </div>
 
                 {/* Thread 2 Box */}
-                <div className="p-4 rounded-xl bg-white border border-stone-200 shadow-xs">
-                  <div className="font-bold text-stone-900 text-sm flex items-center justify-between mb-2">
+                <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] shadow-xs">
+                  <div className="font-bold text-[#111111] text-sm flex items-center justify-between mb-2">
                     <span>Thread 2</span>
-                    <span className="text-[11px] font-mono text-stone-500">
+                    <span className="text-[11px] font-mono text-[#6B6B6B]">
                       {lockOrderStrategy === "unordered" ? "Acquires Lock B → then Lock A" : "Acquires Lock A → then Lock B"}
                     </span>
                   </div>
@@ -1056,10 +1056,10 @@ printf("Payload: %d\\n", payload); // GUARANTEED to read 42 without a race!`}</p
                         lockOrderStrategy === "unordered"
                           ? deadlockStep >= 1
                             ? "bg-emerald-100 border-emerald-300 text-emerald-900 font-bold"
-                            : "bg-stone-100 border-stone-200 text-stone-500"
+                            : "bg-[#F4F4F5] border-[#E5E5E5] text-[#6B6B6B]"
                           : deadlockStep >= 1
                           ? "bg-amber-100 border-amber-300 text-amber-900 font-bold"
-                          : "bg-stone-100 border-stone-200 text-stone-500"
+                          : "bg-[#F4F4F5] border-[#E5E5E5] text-[#6B6B6B]"
                       }`}
                     >
                       {lockOrderStrategy === "unordered"
@@ -1071,10 +1071,10 @@ printf("Payload: %d\\n", payload); // GUARANTEED to read 42 without a race!`}</p
                         lockOrderStrategy === "unordered"
                           ? deadlockStep >= 2
                             ? "bg-rose-100 border-rose-400 text-rose-900 font-bold animate-pulse"
-                            : "bg-stone-100 border-stone-200 text-stone-500"
+                            : "bg-[#F4F4F5] border-[#E5E5E5] text-[#6B6B6B]"
                           : deadlockStep >= 2
                           ? "bg-emerald-100 border-emerald-300 text-emerald-900 font-bold"
-                          : "bg-stone-100 border-stone-200 text-stone-500"
+                          : "bg-[#F4F4F5] border-[#E5E5E5] text-[#6B6B6B]"
                       }`}
                     >
                       {lockOrderStrategy === "unordered"
@@ -1117,14 +1117,14 @@ printf("Payload: %d\\n", payload); // GUARANTEED to read 42 without a race!`}</p
             </div>
 
             {/* TOOL 2: RACE CONDITION VS MUTEX VS ATOMICS SIMULATOR */}
-            <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
-                  <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+                  <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                     <Activity className="w-5 h-5 text-orange-600" />
                     Contention & Lost-Update Live Visualizer
                   </h3>
-                  <p className="text-stone-600 text-sm mt-1">
+                  <p className="text-[#555555] text-sm mt-1">
                     Watch how unsynchronized shared memory causes lost updates compared to Mutexes and C11 Atomics.
                   </p>
                 </div>
@@ -1134,7 +1134,7 @@ printf("Payload: %d\\n", payload); // GUARANTEED to read 42 without a race!`}</p
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                       syncMode === "race"
                         ? "bg-rose-600 text-white shadow-xs"
-                        : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                        : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     Unsynchronized (Race)
@@ -1143,8 +1143,8 @@ printf("Payload: %d\\n", payload); // GUARANTEED to read 42 without a race!`}</p
                     onClick={() => setSyncMode("mutex")}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                       syncMode === "mutex"
-                        ? "bg-blue-600 text-white shadow-xs"
-                        : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                        ? "bg-[#262626] text-white shadow-xs"
+                        : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     POSIX Mutex
@@ -1154,7 +1154,7 @@ printf("Payload: %d\\n", payload); // GUARANTEED to read 42 without a race!`}</p
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                       syncMode === "atomic"
                         ? "bg-emerald-600 text-white shadow-xs"
-                        : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                        : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     C11 Atomics
@@ -1164,14 +1164,14 @@ printf("Payload: %d\\n", payload); // GUARANTEED to read 42 without a race!`}</p
 
               {/* Progress & Counter Displays */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-                <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 text-center">
-                  <div className="text-xs text-stone-500 font-semibold uppercase">Expected Total</div>
-                  <div className="text-3xl font-bold text-stone-800 font-mono mt-1">20</div>
-                  <div className="text-[11px] text-stone-500 mt-1">10 updates × 2 threads</div>
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] text-center">
+                  <div className="text-xs text-[#6B6B6B] font-semibold uppercase">Expected Total</div>
+                  <div className="text-3xl font-bold text-[#111111] font-mono mt-1">20</div>
+                  <div className="text-[11px] text-[#6B6B6B] mt-1">10 updates × 2 threads</div>
                 </div>
 
-                <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 text-center">
-                  <div className="text-xs text-stone-500 font-semibold uppercase">Actual Shared Counter</div>
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] text-center">
+                  <div className="text-xs text-[#6B6B6B] font-semibold uppercase">Actual Shared Counter</div>
                   <div
                     className={`text-3xl font-bold font-mono mt-1 ${
                       simCounter === 20 || simCounter === 0
@@ -1181,7 +1181,7 @@ printf("Payload: %d\\n", payload); // GUARANTEED to read 42 without a race!`}</p
                   >
                     {simCounter}
                   </div>
-                  <div className="text-[11px] text-stone-500 mt-1">
+                  <div className="text-[11px] text-[#6B6B6B] mt-1">
                     {simCounter === 20
                       ? "100% Correct / Preserved"
                       : simCounter > 0
@@ -1190,7 +1190,7 @@ printf("Payload: %d\\n", payload); // GUARANTEED to read 42 without a race!`}</p
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 flex flex-col justify-center items-center">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] flex flex-col justify-center items-center">
                   <button
                     disabled={simRunning}
                     onClick={runContentionSimulation}
@@ -1203,29 +1203,29 @@ printf("Payload: %d\\n", payload); // GUARANTEED to read 42 without a race!`}</p
               </div>
 
               {/* Worker Threads Progress Bars */}
-              <div className="space-y-3 p-4 rounded-xl bg-stone-50 border border-stone-200">
+              <div className="space-y-3 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                 <div>
-                  <div className="flex justify-between text-xs font-semibold text-stone-700 mb-1">
+                  <div className="flex justify-between text-xs font-semibold text-[#555555] mb-1">
                     <span>Thread 1 (10 increments)</span>
                     <span className="font-mono">{threadAProgress}%</span>
                   </div>
-                  <div className="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+                  <div className="w-full h-2 bg-[#E5E5E5] rounded-full overflow-hidden">
                     <div
                       style={{ width: `${threadAProgress}%` }}
-                      className="h-full bg-blue-600 transition-all duration-150"
+                      className="h-full bg-[#262626] transition-all duration-150"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <div className="flex justify-between text-xs font-semibold text-stone-700 mb-1">
+                  <div className="flex justify-between text-xs font-semibold text-[#555555] mb-1">
                     <span>Thread 2 (10 increments)</span>
                     <span className="font-mono">{threadBProgress}%</span>
                   </div>
-                  <div className="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+                  <div className="w-full h-2 bg-[#E5E5E5] rounded-full overflow-hidden">
                     <div
                       style={{ width: `${threadBProgress}%` }}
-                      className="h-full bg-purple-600 transition-all duration-150"
+                      className="h-full bg-[#C2410C] transition-all duration-150"
                     />
                   </div>
                 </div>
@@ -1233,22 +1233,22 @@ printf("Payload: %d\\n", payload); // GUARANTEED to read 42 without a race!`}</p
             </div>
 
             {/* TOOL 3: INTERACTIVE TERMINAL SANDBOX */}
-            <div className="bg-stone-900 rounded-2xl border border-stone-800 overflow-hidden shadow-xl text-stone-200 font-mono text-xs">
-              <div className="flex items-center justify-between px-4 py-3 bg-stone-950 border-b border-stone-800">
+            <div className="bg-[#111111] rounded-2xl border border-[#111111] overflow-hidden shadow-xl text-neutral-200 font-mono text-xs">
+              <div className="flex items-center justify-between px-4 py-3 bg-[#111111] border-b border-[#111111]">
                 <div className="flex items-center gap-2">
                   <Terminal className="w-4 h-4 text-orange-500" />
-                  <span className="font-bold text-stone-300">Linux ThreadSanitizer & Synchronization Sandbox</span>
+                  <span className="font-bold text-neutral-300">Linux ThreadSanitizer & Synchronization Sandbox</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => executeTerminalCommand("help")}
-                    className="px-2 py-1 bg-stone-800 hover:bg-stone-700 rounded text-stone-300 transition cursor-pointer"
+                    className="px-2 py-1 bg-[#262626] hover:bg-[#3F3F46] rounded text-neutral-300 transition cursor-pointer"
                   >
                     Help
                   </button>
                   <button
                     onClick={() => executeTerminalCommand("clear")}
-                    className="px-2 py-1 bg-stone-800 hover:bg-stone-700 rounded text-stone-300 transition cursor-pointer"
+                    className="px-2 py-1 bg-[#262626] hover:bg-[#3F3F46] rounded text-neutral-300 transition cursor-pointer"
                   >
                     Clear
                   </button>
@@ -1269,7 +1269,7 @@ printf("Payload: %d\\n", payload); // GUARANTEED to read 42 without a race!`}</p
                           ? "text-emerald-400"
                           : item.type === "error"
                           ? "text-rose-400"
-                          : "text-stone-300"
+                          : "text-neutral-300"
                       }`}
                     >
                       {item.output}
@@ -1279,7 +1279,7 @@ printf("Payload: %d\\n", payload); // GUARANTEED to read 42 without a race!`}</p
               </div>
 
               {/* Command Input & Quick Buttons */}
-              <div className="p-3 bg-stone-950 border-t border-stone-800 space-y-2">
+              <div className="p-3 bg-[#111111] border-t border-[#111111] space-y-2">
                 <div className="flex items-center gap-2">
                   <span className="text-orange-400 font-bold">$</span>
                   <input
@@ -1288,7 +1288,7 @@ printf("Payload: %d\\n", payload); // GUARANTEED to read 42 without a race!`}</p
                     onChange={(e) => setCustomCommand(e.target.value)}
                     onKeyDown={(e) => e.key === "Enter" && executeTerminalCommand(customCommand)}
                     placeholder="Type command (e.g. ./race, ./mutex_counter, ./race_tsan, help)..."
-                    className="flex-1 bg-transparent border-none outline-none text-stone-100 placeholder-stone-600 font-mono text-xs"
+                    className="flex-1 bg-transparent border-none outline-none text-neutral-100 placeholder-stone-600 font-mono text-xs"
                   />
                   <button
                     onClick={() => executeTerminalCommand(customCommand)}
@@ -1298,29 +1298,29 @@ printf("Payload: %d\\n", payload); // GUARANTEED to read 42 without a race!`}</p
                   </button>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[11px] text-stone-500">
+                <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[11px] text-[#6B6B6B]">
                   <span>Quick commands:</span>
                   <button
                     onClick={() => executeTerminalCommand("gcc -O2 -pthread race.c -o race && ./race")}
-                    className="px-2 py-0.5 rounded bg-stone-800 hover:bg-stone-700 text-stone-300 cursor-pointer"
+                    className="px-2 py-0.5 rounded bg-[#262626] hover:bg-[#3F3F46] text-neutral-300 cursor-pointer"
                   >
                     ./race
                   </button>
                   <button
                     onClick={() => executeTerminalCommand("gcc -O2 -pthread mutex_counter.c -o mutex_counter && ./mutex_counter")}
-                    className="px-2 py-0.5 rounded bg-stone-800 hover:bg-stone-700 text-stone-300 cursor-pointer"
+                    className="px-2 py-0.5 rounded bg-[#262626] hover:bg-[#3F3F46] text-neutral-300 cursor-pointer"
                   >
                     ./mutex_counter
                   </button>
                   <button
                     onClick={() => executeTerminalCommand("gcc -std=c11 -O2 -pthread atomic_counter.c -o atomic_counter && ./atomic_counter")}
-                    className="px-2 py-0.5 rounded bg-stone-800 hover:bg-stone-700 text-stone-300 cursor-pointer"
+                    className="px-2 py-0.5 rounded bg-[#262626] hover:bg-[#3F3F46] text-neutral-300 cursor-pointer"
                   >
                     ./atomic_counter
                   </button>
                   <button
                     onClick={() => executeTerminalCommand("gcc -O1 -g -fsanitize=thread -pthread race.c -o race_tsan && ./race_tsan")}
-                    className="px-2 py-0.5 rounded bg-stone-800 hover:bg-stone-700 text-stone-300 cursor-pointer"
+                    className="px-2 py-0.5 rounded bg-[#262626] hover:bg-[#3F3F46] text-neutral-300 cursor-pointer"
                   >
                     ThreadSanitizer
                   </button>
@@ -1332,19 +1332,19 @@ printf("Payload: %d\\n", payload); // GUARANTEED to read 42 without a race!`}</p
 
         {/* TAB 3: CAPSTONE CHECKLIST */}
         {activeTab === "checklist" && (
-          <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
               <div>
-                <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+                <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                   <CheckCircle2 className="w-5 h-5 text-emerald-600" />
                   Module 8 Completion Criteria Checklist
                 </h3>
-                <p className="text-stone-600 text-sm mt-1">
+                <p className="text-[#555555] text-sm mt-1">
                   Track your deliverables: reproduce data races, implement POSIX mutex and C11 atomic repairs, analyze deadlocks, and verify with ThreadSanitizer.
                 </p>
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-sm font-bold text-stone-700">
+                <span className="text-sm font-bold text-[#555555]">
                   Progress: {completedChecklistCount} / 8 Completed
                 </span>
                 <button
@@ -1427,7 +1427,7 @@ Completion Score: ${Math.round((completedChecklistCount / 8) * 100)}%`;
                   className={`flex items-start gap-3.5 p-4 rounded-xl border transition cursor-pointer ${
                     checklist[item.key]
                       ? "bg-emerald-50/60 border-emerald-300"
-                      : "bg-white border-stone-200 hover:border-stone-300"
+                      : "bg-white border-[#E5E5E5] hover:border-[#D4D4D8]"
                   }`}
                 >
                   <input
@@ -1437,10 +1437,10 @@ Completion Score: ${Math.round((completedChecklistCount / 8) * 100)}%`;
                     className="mt-1 h-4 w-4 rounded text-orange-600 accent-orange-600 cursor-pointer"
                   />
                   <div>
-                    <div className={`text-sm font-bold ${checklist[item.key] ? "text-emerald-900" : "text-stone-900"}`}>
+                    <div className={`text-sm font-bold ${checklist[item.key] ? "text-emerald-900" : "text-[#111111]"}`}>
                       {item.title}
                     </div>
-                    <div className="text-xs text-stone-600 mt-0.5">{item.desc}</div>
+                    <div className="text-xs text-[#555555] mt-0.5">{item.desc}</div>
                   </div>
                 </div>
               ))}
@@ -1450,25 +1450,25 @@ Completion Score: ${Math.round((completedChecklistCount / 8) * 100)}%`;
 
         {/* TAB 4: KNOWLEDGE ASSESSMENT (QUIZ) */}
         {activeTab === "quiz" && (
-          <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
               <div>
-                <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+                <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                   <Award className="w-5 h-5 text-orange-600" />
                   Module 8 Knowledge Assessment
                 </h3>
-                <p className="text-stone-600 text-sm mt-1">
+                <p className="text-[#555555] text-sm mt-1">
                   Evaluate your understanding of critical sections, condition variables, Coffman conditions, and memory ordering.
                 </p>
               </div>
               {quizSubmitted && (
                 <div className="flex items-center gap-3">
-                  <span className="text-sm font-bold text-stone-800">
+                  <span className="text-sm font-bold text-[#111111]">
                     Score: {quizScore} / {quizQuestions.length} ({Math.round((quizScore / quizQuestions.length) * 100)}%)
                   </span>
                   <button
                     onClick={handleResetQuiz}
-                    className="px-3 py-1.5 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-lg text-xs font-bold transition cursor-pointer"
+                    className="px-3 py-1.5 bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555] rounded-lg text-xs font-bold transition cursor-pointer"
                   >
                     Reset Quiz
                   </button>
@@ -1489,10 +1489,10 @@ Completion Score: ${Math.round((completedChecklistCount / 8) * 100)}%`;
                         ? isCorrect
                           ? "bg-emerald-50/50 border-emerald-300"
                           : "bg-rose-50/50 border-rose-300"
-                        : "bg-stone-50/60 border-stone-200"
+                        : "bg-[#FAFAFA]/60 border-[#E5E5E5]"
                     }`}
                   >
-                    <div className="font-bold text-stone-900 text-sm sm:text-base mb-3">
+                    <div className="font-bold text-[#111111] text-sm sm:text-base mb-3">
                       {q.question}
                     </div>
 
@@ -1510,10 +1510,10 @@ Completion Score: ${Math.round((completedChecklistCount / 8) * 100)}%`;
                                   ? "bg-emerald-100 text-emerald-900 font-bold border border-emerald-300"
                                   : isThisChosen
                                   ? "bg-rose-100 text-rose-900 line-through border border-rose-300"
-                                  : "bg-white text-stone-500 border border-stone-200"
+                                  : "bg-white text-[#6B6B6B] border border-[#E5E5E5]"
                                 : isThisChosen
                                 ? "bg-orange-100 text-orange-900 font-semibold border border-orange-300"
-                                : "bg-white text-stone-700 hover:bg-stone-100 border border-stone-200"
+                                : "bg-white text-[#555555] hover:bg-[#F4F4F5] border border-[#E5E5E5]"
                             }`}
                           >
                             <span>{opt}</span>
@@ -1526,8 +1526,8 @@ Completion Score: ${Math.round((completedChecklistCount / 8) * 100)}%`;
                     </div>
 
                     {quizSubmitted && (
-                      <div className="mt-3 text-xs leading-relaxed p-3 rounded-lg bg-white border border-stone-200 text-stone-700">
-                        <strong className="text-stone-900">Explanation: </strong>
+                      <div className="mt-3 text-xs leading-relaxed p-3 rounded-lg bg-white border border-[#E5E5E5] text-[#555555]">
+                        <strong className="text-[#111111]">Explanation: </strong>
                         {q.explanation}
                       </div>
                     )}
@@ -1551,10 +1551,10 @@ Completion Score: ${Math.round((completedChecklistCount / 8) * 100)}%`;
         )}
 
         {/* Bottom Pagination */}
-        <div className="module-footer-nav mt-8 flex items-center justify-between border-t border-stone-200 pt-6">
+        <div className="module-footer-nav mt-8 flex items-center justify-between border-t border-[#E5E5E5] pt-6">
           <button
             onClick={() => navigate("/learning/os/threads")}
-            className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-stone-700 hover:text-stone-900 hover:bg-white rounded-xl transition border border-stone-200/80 cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-[#555555] hover:text-[#111111] hover:bg-white rounded-xl transition border border-[#E5E5E5]/80 cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             Previous: Module 7 (Threads & Multithreading)

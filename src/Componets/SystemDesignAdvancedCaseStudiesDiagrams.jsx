@@ -57,18 +57,18 @@ export function VideoTranscodingPipelineDiagram() {
   else abrQuality = "1080p";
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-800 mb-1">
             <Video className="w-3.5 h-3.5 text-red-600" />
             Video Pipeline Simulator
           </div>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             Ingestion, Transcoding Ladder &amp; HLS CDN Delivery
           </h4>
         </div>
-        <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-stone-200 text-xs">
+        <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-[#E5E5E5] text-xs">
           {Object.keys(renditions).map((res) => (
             <button
               key={res}
@@ -76,7 +76,7 @@ export function VideoTranscodingPipelineDiagram() {
               className={`px-2.5 py-1 rounded-lg font-semibold transition-all ${
                 selectedResolution === res
                   ? "bg-red-600 text-white shadow-sm"
-                  : "text-stone-600 hover:text-stone-900"
+                  : "text-[#555555] hover:text-[#111111]"
               }`}
             >
               {res}
@@ -86,8 +86,8 @@ export function VideoTranscodingPipelineDiagram() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-        <div className="p-4 rounded-xl bg-white border border-stone-200">
-          <div className="flex justify-between text-xs text-stone-700 font-medium mb-1.5">
+        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="flex justify-between text-xs text-[#555555] font-medium mb-1.5">
             <span>Video Duration:</span>
             <span className="font-mono font-bold text-red-600">{videoDurationMins} minutes</span>
           </div>
@@ -100,16 +100,16 @@ export function VideoTranscodingPipelineDiagram() {
             onChange={(e) => setVideoDurationMins(Number(e.target.value))}
             className="w-full accent-red-600 cursor-pointer"
           />
-          <div className="flex justify-between text-[10px] text-stone-700 font-mono mt-1">
+          <div className="flex justify-between text-[10px] text-[#555555] font-mono mt-1">
             <span>2 min</span>
             <span>30 min</span>
             <span>60 min</span>
           </div>
 
-          <div className="mt-4 pt-3 border-t border-stone-100">
-            <div className="flex justify-between text-xs text-stone-700 font-medium mb-1.5">
+          <div className="mt-4 pt-3 border-t border-[#E5E5E5]">
+            <div className="flex justify-between text-xs text-[#555555] font-medium mb-1.5">
               <span>Client Network Speed:</span>
-              <span className="font-mono font-bold text-blue-600">{networkSpeedMbps.toFixed(1)} Mbps</span>
+              <span className="font-mono font-bold text-[#111111]">{networkSpeedMbps.toFixed(1)} Mbps</span>
             </div>
             <input
               type="range"
@@ -118,39 +118,39 @@ export function VideoTranscodingPipelineDiagram() {
               step="0.5"
               value={networkSpeedMbps}
               onChange={(e) => setNetworkSpeedMbps(Number(e.target.value))}
-              className="w-full accent-blue-600 cursor-pointer"
+              className="w-full accent-[#111111] cursor-pointer"
             />
-            <div className="mt-2 text-[11px] font-semibold text-stone-700">
+            <div className="mt-2 text-[11px] font-semibold text-[#555555]">
               ABR Auto-Selected Quality:{" "}
-              <span className="text-blue-600 font-bold">{abrQuality}</span>
+              <span className="text-[#111111] font-bold">{abrQuality}</span>
             </div>
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-white border border-stone-200 md:col-span-2">
-          <div className="text-xs font-semibold text-stone-900 mb-2">Transcoding &amp; Packaging Output</div>
+        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] md:col-span-2">
+          <div className="text-xs font-semibold text-[#111111] mb-2">Transcoding &amp; Packaging Output</div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-            <div className="p-2.5 rounded-lg bg-stone-50 border border-stone-200">
-              <div className="text-stone-700 text-[11px]">Target Bitrate</div>
-              <div className="text-sm font-bold text-stone-900 mt-0.5">{currentRendition.bitrateMbps} Mbps</div>
+            <div className="p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
+              <div className="text-[#555555] text-[11px]">Target Bitrate</div>
+              <div className="text-sm font-bold text-[#111111] mt-0.5">{currentRendition.bitrateMbps} Mbps</div>
             </div>
-            <div className="p-2.5 rounded-lg bg-stone-50 border border-stone-200">
-              <div className="text-stone-700 text-[11px]">HLS 6s Segments</div>
-              <div className="text-sm font-bold text-stone-900 mt-0.5">{numSegments} .ts files</div>
+            <div className="p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
+              <div className="text-[#555555] text-[11px]">HLS 6s Segments</div>
+              <div className="text-sm font-bold text-[#111111] mt-0.5">{numSegments} .ts files</div>
             </div>
-            <div className="p-2.5 rounded-lg bg-stone-50 border border-stone-200">
-              <div className="text-stone-700 text-[11px]">Delivered Size</div>
+            <div className="p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
+              <div className="text-[#555555] text-[11px]">Delivered Size</div>
               <div className="text-sm font-bold text-red-600 mt-0.5">~{deliveredMb} MB</div>
             </div>
-            <div className="p-2.5 rounded-lg bg-stone-50 border border-stone-200">
-              <div className="text-stone-700 text-[11px]">Transcode Compute</div>
-              <div className="text-sm font-bold text-stone-900 mt-0.5">{currentRendition.vramCost}</div>
+            <div className="p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
+              <div className="text-[#555555] text-[11px]">Transcode Compute</div>
+              <div className="text-sm font-bold text-[#111111] mt-0.5">{currentRendition.vramCost}</div>
             </div>
           </div>
 
-          <div className="mt-3 p-3 rounded-lg bg-stone-50 border border-stone-200 text-xs text-stone-700">
+          <div className="mt-3 p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555]">
             <strong>Adaptive Bitrate (ABR) Logic:</strong> The video player downloads the root manifest{" "}
-            <code className="text-stone-900 font-mono text-[11px]">master.m3u8</code> containing playlist references for 360p, 480p, 720p, and 1080p.
+            <code className="text-[#111111] font-mono text-[11px]">master.m3u8</code> containing playlist references for 360p, 480p, 720p, and 1080p.
             At current network speed of <strong>{networkSpeedMbps} Mbps</strong>, the player smoothly switches to <strong>{abrQuality}</strong> segments
             to prevent playback buffer underruns.
           </div>
@@ -158,25 +158,25 @@ export function VideoTranscodingPipelineDiagram() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="text-stone-700 font-medium">1. Direct Upload</div>
-          <div className="font-bold text-stone-900 mt-0.5">S3 Pre-signed URL</div>
-          <div className="text-[11px] text-stone-700 mt-1">Chunked multipart direct to object storage, bypassing API servers.</div>
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="text-[#555555] font-medium">1. Direct Upload</div>
+          <div className="font-bold text-[#111111] mt-0.5">S3 Pre-signed URL</div>
+          <div className="text-[11px] text-[#555555] mt-1">Chunked multipart direct to object storage, bypassing API servers.</div>
         </div>
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="text-stone-700 font-medium">2. Async Pipeline</div>
-          <div className="font-bold text-stone-900 mt-0.5">FFmpeg Worker Pool</div>
-          <div className="text-[11px] text-stone-700 mt-1">Decoupled queue generates H.264/AV1 renditions and thumbnail sprites.</div>
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="text-[#555555] font-medium">2. Async Pipeline</div>
+          <div className="font-bold text-[#111111] mt-0.5">FFmpeg Worker Pool</div>
+          <div className="text-[11px] text-[#555555] mt-1">Decoupled queue generates H.264/AV1 renditions and thumbnail sprites.</div>
         </div>
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="text-stone-700 font-medium">3. Packaging</div>
-          <div className="font-bold text-stone-900 mt-0.5">HLS / MPEG-DASH</div>
-          <div className="text-[11px] text-stone-700 mt-1">Generates .m3u8 index playlists and 6-second chunked .ts/.m4s segments.</div>
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="text-[#555555] font-medium">3. Packaging</div>
+          <div className="font-bold text-[#111111] mt-0.5">HLS / MPEG-DASH</div>
+          <div className="text-[11px] text-[#555555] mt-1">Generates .m3u8 index playlists and 6-second chunked .ts/.m4s segments.</div>
         </div>
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="text-stone-700 font-medium">4. Edge Delivery</div>
-          <div className="font-bold text-stone-900 mt-0.5">CloudFront / CDN</div>
-          <div className="text-[11px] text-stone-700 mt-1">Signed cookies for protected courses; 98%+ edge cache hit ratio.</div>
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="text-[#555555] font-medium">4. Edge Delivery</div>
+          <div className="font-bold text-[#111111] mt-0.5">CloudFront / CDN</div>
+          <div className="text-[11px] text-[#555555] mt-1">Signed cookies for protected courses; 98%+ edge cache hit ratio.</div>
         </div>
       </div>
     </div>
@@ -218,14 +218,14 @@ export function RideHailingDispatchDiagram() {
   };
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-1">
             <Navigation className="w-3.5 h-3.5 text-emerald-600" />
             Ride-Hailing Dispatch Simulator
           </div>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             H3 Geospatial Indexing &amp; Atomic Conditional Reservation
           </h4>
         </div>
@@ -246,8 +246,8 @@ export function RideHailingDispatchDiagram() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-        <div className="p-4 rounded-xl bg-white border border-stone-200">
-          <div className="flex justify-between text-xs text-stone-700 font-medium mb-1.5">
+        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="flex justify-between text-xs text-[#555555] font-medium mb-1.5">
             <span>H3 Search Ring Radius:</span>
             <span className="font-mono font-bold text-emerald-600">{searchRadiusKm} km</span>
           </div>
@@ -260,22 +260,22 @@ export function RideHailingDispatchDiagram() {
             onChange={(e) => setSearchRadiusKm(Number(e.target.value))}
             className="w-full accent-emerald-600 cursor-pointer"
           />
-          <div className="flex justify-between text-[10px] text-stone-700 font-mono mt-1">
+          <div className="flex justify-between text-[10px] text-[#555555] font-mono mt-1">
             <span>1 km (Cell 8)</span>
             <span>3 km (Ring 1)</span>
             <span>5 km (Ring 2)</span>
           </div>
 
           <div className="mt-3 space-y-2">
-            <div className="text-xs font-bold text-stone-900">Candidate Drivers in Spatial Bucket:</div>
+            <div className="text-xs font-bold text-[#111111]">Candidate Drivers in Spatial Bucket:</div>
             {filteredDrivers.length === 0 ? (
-              <div className="text-xs text-stone-700 italic">No available drivers found in radius. Expanding ring...</div>
+              <div className="text-xs text-[#555555] italic">No available drivers found in radius. Expanding ring...</div>
             ) : (
               filteredDrivers.map((d) => (
-                <div key={d.id} className="p-2 rounded-lg bg-stone-50 border border-stone-200 text-xs flex justify-between items-center">
+                <div key={d.id} className="p-2 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] text-xs flex justify-between items-center">
                   <div>
-                    <span className="font-bold text-stone-900">{d.id}</span>
-                    <span className="text-stone-700 ml-2">({d.distKm} km, ~{d.etaMins}m ETA)</span>
+                    <span className="font-bold text-[#111111]">{d.id}</span>
+                    <span className="text-[#555555] ml-2">({d.distKm} km, ~{d.etaMins}m ETA)</span>
                   </div>
                   <span className="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono text-[10px]">
                     ★ {d.rating}
@@ -286,9 +286,9 @@ export function RideHailingDispatchDiagram() {
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-white border border-stone-200">
-          <div className="text-xs font-semibold text-stone-900 mb-2">Atomic Reservation Lifecycle</div>
-          <div className="p-3 rounded-xl bg-stone-900 text-stone-100 font-mono text-xs mb-3">
+        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="text-xs font-semibold text-[#111111] mb-2">Atomic Reservation Lifecycle</div>
+          <div className="p-3 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs mb-3">
             -- PostgreSQL Atomic Conditional Update<br />
             UPDATE drivers<br />
             SET status = &apos;RESERVED&apos;, trip_id = $trip_id, reserved_at = NOW()<br />
@@ -303,7 +303,7 @@ export function RideHailingDispatchDiagram() {
                 ? "bg-rose-50 border-rose-300 text-rose-900"
                 : reservationState === "RESERVING"
                 ? "bg-amber-50 border-amber-300 text-amber-900"
-                : "bg-stone-50 border-stone-200 text-stone-700"
+                : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555]"
             }`}
           >
             {reservationState === "IDLE" && "Ready to trigger driver dispatch."}
@@ -378,27 +378,27 @@ export function PaymentStateLedgerDiagram() {
   };
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 mb-1">
-            <CreditCard className="w-3.5 h-3.5 text-blue-600" />
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#111111] mb-1">
+            <CreditCard className="w-3.5 h-3.5 text-[#111111]" />
             Payment &amp; Ledger Simulator
           </div>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             Idempotency Key Deduplication &amp; Double-Entry Accounting
           </h4>
         </div>
         <div className="flex items-center gap-2">
           <button
             onClick={() => handleCharge(false)}
-            className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-900 text-white hover:bg-stone-800 shadow-sm"
+            className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111111] text-white hover:bg-[#262626] shadow-sm"
           >
             Process Payment
           </button>
           <button
             onClick={handleClear}
-            className="p-1.5 rounded-lg text-stone-600 hover:text-stone-900 border border-stone-200 bg-white"
+            className="p-1.5 rounded-lg text-[#555555] hover:text-[#111111] border border-[#E5E5E5] bg-white"
             title="Reset"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -407,25 +407,25 @@ export function PaymentStateLedgerDiagram() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-        <div className="p-4 rounded-xl bg-white border border-stone-200">
-          <div className="text-xs font-bold text-stone-900 mb-2">Request Parameters</div>
+        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="text-xs font-bold text-[#111111] mb-2">Request Parameters</div>
           <div className="space-y-3 text-xs">
             <div>
-              <label className="text-stone-700 block mb-1">Idempotency-Key Header:</label>
+              <label className="text-[#555555] block mb-1">Idempotency-Key Header:</label>
               <input
                 type="text"
                 value={idempotencyKey}
                 onChange={(e) => setIdempotencyKey(e.target.value)}
-                className="w-full p-2 rounded-lg border border-stone-300 font-mono text-xs bg-stone-50"
+                className="w-full p-2 rounded-lg border border-[#D4D4D8] font-mono text-xs bg-[#FAFAFA]"
               />
             </div>
             <div>
-              <label className="text-stone-700 block mb-1">Amount (INR):</label>
+              <label className="text-[#555555] block mb-1">Amount (INR):</label>
               <input
                 type="number"
                 value={paymentAmountInr}
                 onChange={(e) => setPaymentAmountInr(Number(e.target.value))}
-                className="w-full p-2 rounded-lg border border-stone-300 font-mono text-xs bg-stone-50"
+                className="w-full p-2 rounded-lg border border-[#D4D4D8] font-mono text-xs bg-[#FAFAFA]"
               />
             </div>
             <div className="flex items-center gap-2 pt-1">
@@ -434,63 +434,63 @@ export function PaymentStateLedgerDiagram() {
                 id="simTimeout"
                 checked={networkTimeoutSimulated}
                 onChange={(e) => setNetworkTimeoutSimulated(e.target.checked)}
-                className="accent-blue-600 rounded"
+                className="accent-[#111111] rounded"
               />
-              <label htmlFor="simTimeout" className="text-stone-700 text-xs cursor-pointer">
+              <label htmlFor="simTimeout" className="text-[#555555] text-xs cursor-pointer">
                 Simulate dropped client response (ambiguous network timeout)
               </label>
             </div>
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-white border border-stone-200">
-          <div className="text-xs font-bold text-stone-900 mb-2">Double-Entry Ledger Balancing Invariant</div>
+        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="text-xs font-bold text-[#111111] mb-2">Double-Entry Ledger Balancing Invariant</div>
           <div className="overflow-x-auto text-xs">
-            <table className="w-full text-left border border-stone-200 rounded-lg overflow-hidden">
-              <thead className="bg-stone-100 text-stone-700 text-[11px] uppercase font-bold">
+            <table className="w-full text-left border border-[#E5E5E5] rounded-lg overflow-hidden">
+              <thead className="bg-[#F4F4F5] text-[#555555] text-[11px] uppercase font-bold">
                 <tr>
                   <th className="p-2 border-b">Account</th>
                   <th className="p-2 border-b">Debit (Dr)</th>
                   <th className="p-2 border-b">Credit (Cr)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-200 font-mono text-[11px]">
+              <tbody className="divide-y divide-[#E5E5E5] font-mono text-[11px]">
                 <tr>
                   <td className="p-2">Provider Clearing Asset</td>
                   <td className="p-2 text-emerald-600 font-bold">₹{paymentAmountInr.toLocaleString()}</td>
-                  <td className="p-2 text-stone-700">—</td>
+                  <td className="p-2 text-[#555555]">—</td>
                 </tr>
                 <tr>
                   <td className="p-2">Merchant Payable Liability</td>
-                  <td className="p-2 text-stone-700">—</td>
-                  <td className="p-2 text-blue-600 font-bold">₹{paymentAmountInr.toLocaleString()}</td>
+                  <td className="p-2 text-[#555555]">—</td>
+                  <td className="p-2 text-[#111111] font-bold">₹{paymentAmountInr.toLocaleString()}</td>
                 </tr>
-                <tr className="bg-stone-50 font-bold">
+                <tr className="bg-[#FAFAFA] font-bold">
                   <td className="p-2">Total (Dr == Cr)</td>
                   <td className="p-2 text-emerald-700">₹{paymentAmountInr.toLocaleString()}</td>
-                  <td className="p-2 text-blue-700">₹{paymentAmountInr.toLocaleString()}</td>
+                  <td className="p-2 text-[#111111]">₹{paymentAmountInr.toLocaleString()}</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <div className="mt-2 text-[11px] text-stone-700">
+          <div className="mt-2 text-[11px] text-[#555555]">
             Invariant: Sum(Debits) - Sum(Credits) === 0. Money cannot be created or destroyed.
           </div>
         </div>
       </div>
 
-      <div className="p-3.5 rounded-xl bg-white border border-stone-200 text-xs">
-        <div className="font-bold text-stone-900 mb-1">Transaction History &amp; Idempotency Audit:</div>
+      <div className="p-3.5 rounded-xl bg-white border border-[#E5E5E5] text-xs">
+        <div className="font-bold text-[#111111] mb-1">Transaction History &amp; Idempotency Audit:</div>
         {paymentLog.length === 0 ? (
-          <div className="text-stone-700 italic">No transactions processed yet. Click &quot;Process Payment&quot; above.</div>
+          <div className="text-[#555555] italic">No transactions processed yet. Click &quot;Process Payment&quot; above.</div>
         ) : (
           <div className="space-y-1.5 font-mono text-[11px]">
             {paymentLog.map((log, idx) => (
-              <div key={idx} className="p-2 rounded bg-stone-50 border border-stone-200 flex justify-between items-center">
+              <div key={idx} className="p-2 rounded bg-[#FAFAFA] border border-[#E5E5E5] flex justify-between items-center">
                 <div>
-                  <span className="font-bold text-stone-900">{log.key}</span>
-                  <span className="text-stone-700 ml-2">₹{log.amount}</span>
-                  <span className="text-stone-700 ml-2">({log.note})</span>
+                  <span className="font-bold text-[#111111]">{log.key}</span>
+                  <span className="text-[#555555] ml-2">₹{log.amount}</span>
+                  <span className="text-[#555555] ml-2">({log.note})</span>
                 </div>
                 <span
                   className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
@@ -529,24 +529,24 @@ export function AIServiceSchedulerDiagram() {
   const kvCacheGb = Math.round((concurrency * (avgInputTokens + avgOutputTokens) * 2 * 32 * 4) / (1024 * 1024 * 1024)); // rough formula
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-purple-100 text-purple-800 mb-1">
-            <Cpu className="w-3.5 h-3.5 text-purple-600" />
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FFF4EE] text-[#C2410C] mb-1">
+            <Cpu className="w-3.5 h-3.5 text-[#C2410C]" />
             AI Serving Scheduler Simulator
           </div>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             Continuous Batching, KV-Cache &amp; Token Scheduling
           </h4>
         </div>
-        <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-stone-200 text-xs">
+        <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-[#E5E5E5] text-xs">
           <button
             onClick={() => setBatchingMode("continuous")}
             className={`px-3 py-1 rounded-lg font-semibold transition-all ${
               batchingMode === "continuous"
-                ? "bg-purple-600 text-white shadow-sm"
-                : "text-stone-600 hover:text-stone-900"
+                ? "bg-[#C2410C] text-white shadow-sm"
+                : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             Continuous Batching (vLLM)
@@ -555,8 +555,8 @@ export function AIServiceSchedulerDiagram() {
             onClick={() => setBatchingMode("static")}
             className={`px-3 py-1 rounded-lg font-semibold transition-all ${
               batchingMode === "static"
-                ? "bg-purple-600 text-white shadow-sm"
-                : "text-stone-600 hover:text-stone-900"
+                ? "bg-[#C2410C] text-white shadow-sm"
+                : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             Static Batching
@@ -565,10 +565,10 @@ export function AIServiceSchedulerDiagram() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-        <div className="p-4 rounded-xl bg-white border border-stone-200">
-          <div className="flex justify-between text-xs text-stone-700 font-medium mb-1.5">
+        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="flex justify-between text-xs text-[#555555] font-medium mb-1.5">
             <span>Peak Arrival RPS:</span>
-            <span className="font-mono font-bold text-purple-600">{arrivalRps} req/s</span>
+            <span className="font-mono font-bold text-[#C2410C]">{arrivalRps} req/s</span>
           </div>
           <input
             type="range"
@@ -577,47 +577,47 @@ export function AIServiceSchedulerDiagram() {
             step="10"
             value={arrivalRps}
             onChange={(e) => setArrivalRps(Number(e.target.value))}
-            className="w-full accent-purple-600 cursor-pointer"
+            className="w-full accent-[#C2410C] cursor-pointer"
           />
-          <div className="flex justify-between text-[10px] text-stone-700 font-mono mt-1">
+          <div className="flex justify-between text-[10px] text-[#555555] font-mono mt-1">
             <span>10 req/s</span>
             <span>75 req/s</span>
             <span>150 req/s</span>
           </div>
 
-          <div className="mt-4 pt-3 border-t border-stone-100">
-            <div className="flex justify-between text-xs text-stone-700 font-medium mb-1.5">
+          <div className="mt-4 pt-3 border-t border-[#E5E5E5]">
+            <div className="flex justify-between text-xs text-[#555555] font-medium mb-1.5">
               <span>Avg Input / Output Tokens:</span>
-              <span className="font-mono font-bold text-stone-900">{avgInputTokens} in / {avgOutputTokens} out</span>
+              <span className="font-mono font-bold text-[#111111]">{avgInputTokens} in / {avgOutputTokens} out</span>
             </div>
-            <div className="text-[11px] text-stone-700">
+            <div className="text-[11px] text-[#555555]">
               Inference time is dominated by output token generation (autoregressive sequential decoding).
             </div>
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-white border border-stone-200 md:col-span-2">
-          <div className="text-xs font-semibold text-stone-900 mb-2">Accelerator Demand Metrics</div>
+        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] md:col-span-2">
+          <div className="text-xs font-semibold text-[#111111] mb-2">Accelerator Demand Metrics</div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-            <div className="p-2.5 rounded-lg bg-stone-50 border border-stone-200">
-              <div className="text-stone-700 text-[11px]">Input Throughput</div>
-              <div className="text-sm font-bold text-stone-900 mt-0.5">{inputThroughput.toLocaleString()} t/s</div>
+            <div className="p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
+              <div className="text-[#555555] text-[11px]">Input Throughput</div>
+              <div className="text-sm font-bold text-[#111111] mt-0.5">{inputThroughput.toLocaleString()} t/s</div>
             </div>
-            <div className="p-2.5 rounded-lg bg-stone-50 border border-stone-200">
-              <div className="text-stone-700 text-[11px]">Output Generation</div>
-              <div className="text-sm font-bold text-purple-600 mt-0.5">{outputThroughput.toLocaleString()} t/s</div>
+            <div className="p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
+              <div className="text-[#555555] text-[11px]">Output Generation</div>
+              <div className="text-sm font-bold text-[#C2410C] mt-0.5">{outputThroughput.toLocaleString()} t/s</div>
             </div>
-            <div className="p-2.5 rounded-lg bg-stone-50 border border-stone-200">
-              <div className="text-stone-700 text-[11px]">Concurrent In-Flight</div>
-              <div className="text-sm font-bold text-stone-900 mt-0.5">~{concurrency} reqs</div>
+            <div className="p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
+              <div className="text-[#555555] text-[11px]">Concurrent In-Flight</div>
+              <div className="text-sm font-bold text-[#111111] mt-0.5">~{concurrency} reqs</div>
             </div>
-            <div className="p-2.5 rounded-lg bg-stone-50 border border-stone-200">
-              <div className="text-stone-700 text-[11px]">KV Cache Overhead</div>
-              <div className="text-sm font-bold text-stone-900 mt-0.5">~{kvCacheGb} GB VRAM</div>
+            <div className="p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
+              <div className="text-[#555555] text-[11px]">KV Cache Overhead</div>
+              <div className="text-sm font-bold text-[#111111] mt-0.5">~{kvCacheGb} GB VRAM</div>
             </div>
           </div>
 
-          <div className="mt-3 p-3 rounded-lg bg-purple-50 border border-purple-200 text-xs text-purple-900">
+          <div className="mt-3 p-3 rounded-lg bg-[#FFF4EE] border border-[#FFD4C0] text-xs text-[#9A3412]">
             {batchingMode === "continuous" ? (
               <span>
                 <strong>Continuous Batching Active (Iteration-Level Scheduling):</strong> The GPU does not wait for slow sequences to finish. As soon as Request A finishes a token, Request B can be admitted on the very next decoding step. Eliminates GPU idle bubbles!

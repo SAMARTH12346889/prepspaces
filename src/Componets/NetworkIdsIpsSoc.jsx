@@ -508,7 +508,7 @@ alert tcp $HOME_NET any -> $EXTERNAL_NET 4444 (
     return <ModuleErrorState track="networks" currentModuleId="ids-ips-soc" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-stone-900 font-sans">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] font-sans">
       
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <ModuleNav
@@ -517,49 +517,49 @@ return (
       />
 
         {/* Breadcrumb Header */}
-        <div className="flex items-center gap-2 text-xs font-mono text-stone-700 mb-4">
+        <div className="flex items-center gap-2 text-xs font-mono text-[#555555] mb-4">
           <span>COMPUTER NETWORKS &amp; INTERNET ENGINEERING</span>
           <span>/</span>
           <span>MODULE 20</span>
           <span>/</span>
-          <span className="text-[#ea580c] font-bold">IDS/IPS, SOC MONITORING &amp; INCIDENT RESPONSE</span>
+          <span className="text-[#C2410C] font-bold">IDS/IPS, SOC MONITORING &amp; INCIDENT RESPONSE</span>
         </div>
 
         {/* Title Card */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm mb-8">
+        <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm mb-8">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
             <div className="flex items-center gap-2">
               <span className="px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200 flex items-center gap-1.5">
                 <ShieldAlert size={14} />
                 Security Operations &amp; Threat Detection
               </span>
-              <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-[#ea580c] border border-orange-200">
+              <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-[#C2410C] border border-orange-200">
                 Suricata · Snort 3 · Zeek · SIEM
               </span>
-              <span className="px-3 py-1 rounded-full text-xs font-bold bg-stone-100 text-stone-700 border border-stone-200">
+              <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
                 NIST SP 800-61 Rev 3
               </span>
             </div>
-            <div className="flex items-center gap-3 text-xs font-mono text-stone-700">
+            <div className="flex items-center gap-3 text-xs font-mono text-[#555555]">
               <span>Level: Intermediate to Advanced</span>
             </div>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight mb-3">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#111111] tracking-tight mb-3">
             IDS/IPS, SOC Monitoring and Incident Response
           </h1>
-          <p className="text-stone-700 text-base sm:text-lg leading-relaxed max-w-4xl">
+          <p className="text-[#555555] text-base sm:text-lg leading-relaxed max-w-4xl">
             Modern network defense is not just about blocking suspicious traffic. Security operations teams must collect rich wire-level telemetry, author testable detection signatures, reconstruct connection flows using Zeek, correlate multi-source indicators of compromise (IoCs), triage alerts without operational fatigue, and execute defensible incident response runbooks.
           </p>
 
           {/* Navigation Tabs */}
-          <div className="flex flex-wrap items-center gap-2 mt-6 pt-6 border-t border-stone-100">
+          <div className="flex flex-wrap items-center gap-2 mt-6 pt-6 border-t border-[#E5E5E5]">
             <button
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-[#ea580c] text-white shadow-sm"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#C2410C] text-white shadow-sm"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <FileText size={15} />
@@ -569,8 +569,8 @@ return (
               onClick={() => setActiveTab("simulators")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                 activeTab === "simulators"
-                  ? "bg-[#ea580c] text-white shadow-sm"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#C2410C] text-white shadow-sm"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <Activity size={15} />
@@ -580,8 +580,8 @@ return (
               onClick={() => setActiveTab("lab")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                 activeTab === "lab"
-                  ? "bg-[#ea580c] text-white shadow-sm"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#C2410C] text-white shadow-sm"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <Terminal size={15} />
@@ -591,8 +591,8 @@ return (
               onClick={() => setActiveTab("quiz")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                 activeTab === "quiz"
-                  ? "bg-[#ea580c] text-white shadow-sm"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#C2410C] text-white shadow-sm"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <HelpCircle size={15} />
@@ -602,8 +602,8 @@ return (
               onClick={() => setActiveTab("audit")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                 activeTab === "audit"
-                  ? "bg-[#ea580c] text-white shadow-sm"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#C2410C] text-white shadow-sm"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <ShieldCheck size={15} />
@@ -616,44 +616,44 @@ return (
         {activeTab === "curriculum" && (
           <div className="space-y-8">
             {/* 20.1 IDS vs IPS */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#ea580c] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
                   SECTION 20.1
                 </span>
-                <span className="text-xs font-semibold text-stone-700">Architectural Topologies</span>
+                <span className="text-xs font-semibold text-[#555555]">Architectural Topologies</span>
               </div>
-              <h2 className="text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-bold text-[#111111] mb-4">
                 20.1 IDS vs. IPS: Architectural Topologies and Failure Modes
               </h2>
-              <p className="text-stone-700 leading-relaxed mb-4">
+              <p className="text-[#555555] leading-relaxed mb-4">
                 An <strong>Intrusion Detection System (IDS)</strong> and an <strong>Intrusion Prevention System (IPS)</strong> can run the exact same underlying detection engine (e.g. Suricata or Snort 3). What distinguishes them is their <em>physical and logical network placement</em> and the configured rule actions:
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5 my-6">
-                <div className="p-5 rounded-2xl border border-stone-200 bg-[#f6f4ee]">
+                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
                   <div className="flex items-center justify-between mb-2">
-                    <h4 className="font-bold text-stone-900 text-sm">Pattern A: Passive IDS (Out-of-Band)</h4>
-                    <span className="text-[10px] font-mono bg-blue-100 text-blue-800 px-2 py-0.5 rounded font-bold">TAP / SPAN</span>
+                    <h4 className="font-bold text-[#111111] text-sm">Pattern A: Passive IDS (Out-of-Band)</h4>
+                    <span className="text-[10px] font-mono bg-[#F4F4F5] text-[#111111] px-2 py-0.5 rounded font-bold">TAP / SPAN</span>
                   </div>
-                  <p className="text-xs text-stone-600 leading-relaxed mb-3">
+                  <p className="text-xs text-[#555555] leading-relaxed mb-3">
                     The sensor connects to a switch SPAN (mirror) port or optical network TAP. It analyzes a <em>duplicate copy</em> of live traffic.
                   </p>
-                  <ul className="text-xs text-stone-700 space-y-1.5 list-disc pl-4">
+                  <ul className="text-xs text-[#555555] space-y-1.5 list-disc pl-4">
                     <li><strong>Advantage:</strong> Zero latency added to live production flows. A sensor crash or buffer overload never interrupts traffic.</li>
                     <li><strong>Limitation:</strong> Cannot block packets in-flight. At best, it can emit a reactive TCP RST packet (often arriving after the exploit payload has executed).</li>
                   </ul>
                 </div>
 
-                <div className="p-5 rounded-2xl border border-stone-200 bg-[#f6f4ee]">
+                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
                   <div className="flex items-center justify-between mb-2">
-                    <h4 className="font-bold text-stone-900 text-sm">Pattern B: Inline IPS (Bump-in-the-Wire)</h4>
+                    <h4 className="font-bold text-[#111111] text-sm">Pattern B: Inline IPS (Bump-in-the-Wire)</h4>
                     <span className="text-[10px] font-mono bg-rose-100 text-rose-800 px-2 py-0.5 rounded font-bold">Inline Bridge</span>
                   </div>
-                  <p className="text-xs text-stone-600 leading-relaxed mb-3">
+                  <p className="text-xs text-[#555555] leading-relaxed mb-3">
                     The device sits directly in the forwarding path between routers and core switches. Packets physically enter one NIC and exit another.
                   </p>
-                  <ul className="text-xs text-stone-700 space-y-1.5 list-disc pl-4">
+                  <ul className="text-xs text-[#555555] space-y-1.5 list-disc pl-4">
                     <li><strong>Advantage:</strong> Can evaluate rules and execute <code>drop</code> or <code>reject</code> actions, dropping the exploit packet before it reaches the target server.</li>
                     <li><strong>Main Operational Risk:</strong> False positive rules block legitimate customer traffic. Sensor hardware failure severs the link unless protected by an optical/copper hardware bypass switch (Fail-Open vs Fail-Closed).</li>
                   </ul>
@@ -661,15 +661,15 @@ return (
               </div>
 
               <div className="overflow-x-auto my-4">
-                <table className="w-full text-xs text-left border border-stone-200 rounded-xl overflow-hidden">
-                  <thead className="bg-stone-100 text-stone-800 font-mono">
+                <table className="w-full text-xs text-left border border-[#E5E5E5] rounded-xl overflow-hidden">
+                  <thead className="bg-[#F4F4F5] text-[#111111] font-mono">
                     <tr>
                       <th className="p-3">Feature</th>
                       <th className="p-3">Passive IDS</th>
                       <th className="p-3">Inline IPS</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-200 text-stone-700">
+                  <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                     <tr>
                       <td className="p-3 font-semibold">Primary Purpose</td>
                       <td className="p-3">Detect, record telemetry, and alert</td>
@@ -696,171 +696,171 @@ return (
             </div>
 
             {/* 20.2 Detection Strategies */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#ea580c] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
                   SECTION 20.2
                 </span>
-                <span className="text-xs font-semibold text-stone-700">Detection Science</span>
+                <span className="text-xs font-semibold text-[#555555]">Detection Science</span>
               </div>
-              <h2 className="text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-bold text-[#111111] mb-4">
                 20.2 Detection Strategies: Signature, Anomaly, Behavior, and Policy
               </h2>
-              <p className="text-stone-700 leading-relaxed mb-4">
+              <p className="text-[#555555] leading-relaxed mb-4">
                 A resilient threat detection architecture does not rely on a single mechanism. High-performing SOCs blend four complementary detection strategies:
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
-                <div className="p-4 rounded-2xl bg-[#f6f4ee] border border-stone-200">
-                  <div className="text-xs font-mono font-bold text-purple-700 mb-1">1. SIGNATURE-BASED</div>
-                  <h4 className="font-bold text-stone-900 text-sm mb-1">Deterministic Pattern Matching</h4>
-                  <p className="text-xs text-stone-600 leading-relaxed mb-2">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="text-xs font-mono font-bold text-[#C2410C] mb-1">1. SIGNATURE-BASED</div>
+                  <h4 className="font-bold text-[#111111] text-sm mb-1">Deterministic Pattern Matching</h4>
+                  <p className="text-xs text-[#555555] leading-relaxed mb-2">
                     Matches observed bytes or protocol sequences against explicit known indicators (e.g. Log4j <code>jndi:ldap</code>, Cobalt Strike default named pipes).
                   </p>
-                  <span className="text-[10px] text-stone-700 font-mono">High Precision · Vulnerable to encoding/zero-days</span>
+                  <span className="text-[10px] text-[#555555] font-mono">High Precision · Vulnerable to encoding/zero-days</span>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#f6f4ee] border border-stone-200">
-                  <div className="text-xs font-mono font-bold text-blue-700 mb-1">2. ANOMALY-BASED</div>
-                  <h4 className="font-bold text-stone-900 text-sm mb-1">Statistical Baseline Deviation</h4>
-                  <p className="text-xs text-stone-600 leading-relaxed mb-2">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="text-xs font-mono font-bold text-[#111111] mb-1">2. ANOMALY-BASED</div>
+                  <h4 className="font-bold text-[#111111] text-sm mb-1">Statistical Baseline Deviation</h4>
+                  <p className="text-xs text-[#555555] leading-relaxed mb-2">
                     Establishes historical baseline metrics (e.g. mean DNS query volume &plusmn; 3 standard deviations). Flags sudden departures from expected parameters.
                   </p>
-                  <span className="text-[10px] text-stone-700 font-mono">Catches novel attacks · Susceptible to maintenance false alarms</span>
+                  <span className="text-[10px] text-[#555555] font-mono">Catches novel attacks · Susceptible to maintenance false alarms</span>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#f6f4ee] border border-stone-200">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div className="text-xs font-mono font-bold text-emerald-700 mb-1">3. BEHAVIOR-BASED</div>
-                  <h4 className="font-bold text-stone-900 text-sm mb-1">Multi-Stage State Machine Sequences</h4>
-                  <p className="text-xs text-stone-600 leading-relaxed mb-2">
+                  <h4 className="font-bold text-[#111111] text-sm mb-1">Multi-Stage State Machine Sequences</h4>
+                  <p className="text-xs text-[#555555] leading-relaxed mb-2">
                     Evaluates multi-event causal sequences (e.g., rapid port sweep followed by successful SSH login, immediately followed by an outbound connection on port 4444).
                   </p>
-                  <span className="text-[10px] text-stone-700 font-mono">Context-aware · High confidence on complex attacks</span>
+                  <span className="text-[10px] text-[#555555] font-mono">Context-aware · High confidence on complex attacks</span>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#f6f4ee] border border-stone-200">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div className="text-xs font-mono font-bold text-orange-700 mb-1">4. POLICY-BASED</div>
-                  <h4 className="font-bold text-stone-900 text-sm mb-1">Approved Network Boundary Enforcement</h4>
-                  <p className="text-xs text-stone-600 leading-relaxed mb-2">
+                  <h4 className="font-bold text-[#111111] text-sm mb-1">Approved Network Boundary Enforcement</h4>
+                  <p className="text-xs text-[#555555] leading-relaxed mb-2">
                     Enforces enterprise structural constraints (e.g. IoT building sensors communicating directly with database servers, or cleartext HTTP on administrative subnets).
                   </p>
-                  <span className="text-[10px] text-stone-700 font-mono">Zero Trust enforcement · Low false positive rate</span>
+                  <span className="text-[10px] text-[#555555] font-mono">Zero Trust enforcement · Low false positive rate</span>
                 </div>
               </div>
             </div>
 
             {/* 20.3 Suricata and Snort 3 Engines */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#ea580c] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
                   SECTION 20.3
                 </span>
-                <span className="text-xs font-semibold text-stone-700">Sensor Internals</span>
+                <span className="text-xs font-semibold text-[#555555]">Sensor Internals</span>
               </div>
-              <h2 className="text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-bold text-[#111111] mb-4">
                 20.3 Suricata and Snort 3 Detection Engine Architecture
               </h2>
-              <p className="text-stone-700 leading-relaxed mb-4">
+              <p className="text-[#555555] leading-relaxed mb-4">
                 Both Suricata and Snort 3 follow a multi-threaded, high-throughput pipeline designed to ingest multi-gigabit traffic streams with low latency:
               </p>
 
-              <div className="p-5 rounded-2xl bg-stone-950 text-stone-200 font-mono text-xs my-5 overflow-x-auto">
-                <div className="text-stone-400 mb-3">// 5-Stage Packet Processing Pipeline</div>
+              <div className="p-5 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs my-5 overflow-x-auto">
+                <div className="text-neutral-400 mb-3">// 5-Stage Packet Processing Pipeline</div>
                 <div className="space-y-2">
                   <div>1. <span className="text-orange-400 font-bold">Packet Acquisition:</span> AF_PACKET, DPDK, or PF_RING captures frames with zero-copy ring buffers.</div>
-                  <div>2. <span className="text-blue-400 font-bold">Protocol Decoding:</span> Parses Ethernet, 802.1Q, IPv4/IPv6, TCP/UDP headers and performs TCP flow stream reassembly.</div>
-                  <div>3. <span className="text-purple-400 font-bold">App-Layer Parsers:</span> Decodes application protocols (HTTP, TLS, DNS, SSH, SMB, DCERPC) into structured metadata buffers.</div>
+                  <div>2. <span className="text-neutral-300 font-bold">Protocol Decoding:</span> Parses Ethernet, 802.1Q, IPv4/IPv6, TCP/UDP headers and performs TCP flow stream reassembly.</div>
+                  <div>3. <span className="text-[#FF8A57] font-bold">App-Layer Parsers:</span> Decodes application protocols (HTTP, TLS, DNS, SSH, SMB, DCERPC) into structured metadata buffers.</div>
                   <div>4. <span className="text-emerald-400 font-bold">Detection Engine:</span> Evaluates multi-pattern search algorithms (Aho-Corasick) to match thousands of rule fast-patterns simultaneously.</div>
                   <div>5. <span className="text-rose-400 font-bold">Action &amp; Output:</span> Drops/rejects matching frames (if inline) and logs structured JSON events to <code>eve.json</code>.</div>
                 </div>
               </div>
 
-              <p className="text-stone-700 text-sm leading-relaxed">
+              <p className="text-[#555555] text-sm leading-relaxed">
                 Suricata provides native multithreading across CPU cores and outputs structured <strong>EVE JSON</strong> (Extensible Event Format), enabling seamless ingestion into SIEM tools like Elasticsearch, Splunk, and OpenSearch.
               </p>
             </div>
 
             {/* 20.4 Anatomy of Detection Rules */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#ea580c] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
                   SECTION 20.4
                 </span>
-                <span className="text-xs font-semibold text-stone-700">Detection Engineering</span>
+                <span className="text-xs font-semibold text-[#555555]">Detection Engineering</span>
               </div>
-              <h2 className="text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-bold text-[#111111] mb-4">
                 20.4 Anatomy of a Detection Rule: Header, Flow, and Modifiers
               </h2>
-              <p className="text-stone-700 leading-relaxed mb-4">
+              <p className="text-[#555555] leading-relaxed mb-4">
                 A rule is divided into two distinct components: the <strong>Rule Header</strong> (which defines who and what to inspect) and the <strong>Rule Options</strong> enclosed in parentheses (which define exact match criteria, metadata, and alert IDs):
               </p>
 
-              <div className="p-4 bg-stone-900 text-stone-100 rounded-2xl font-mono text-xs my-4 leading-relaxed overflow-x-auto">
-                <span className="text-rose-400 font-bold">alert</span> <span className="text-blue-400">tcp</span> <span className="text-emerald-400">$EXTERNAL_NET</span> any <span className="text-stone-400">-&gt;</span> <span className="text-emerald-400">$HOME_NET</span> 80 ( <br />
+              <div className="p-4 bg-[#111111] text-neutral-100 rounded-2xl font-mono text-xs my-4 leading-relaxed overflow-x-auto">
+                <span className="text-rose-400 font-bold">alert</span> <span className="text-neutral-300">tcp</span> <span className="text-emerald-400">$EXTERNAL_NET</span> any <span className="text-neutral-400">-&gt;</span> <span className="text-emerald-400">$HOME_NET</span> 80 ( <br />
                 &nbsp;&nbsp;msg:<span className="text-amber-300">&quot;ET EXPLOIT Apache Log4j RCE Attempt (CVE-2021-44228)&quot;</span>;<br />
                 &nbsp;&nbsp;flow:to_server,established;<br />
                 &nbsp;&nbsp;content:<span className="text-amber-300">&quot;jndi:ldap&quot;</span>; nocase; fast_pattern;<br />
                 &nbsp;&nbsp;classtype:attempted-admin;<br />
-                &nbsp;&nbsp;sid:<span className="text-purple-400">2034001</span>; rev:<span className="text-purple-400">1</span>;<br />
+                &nbsp;&nbsp;sid:<span className="text-[#FF8A57]">2034001</span>; rev:<span className="text-[#FF8A57]">1</span>;<br />
                 )
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs font-mono my-4">
-                <div className="p-3 bg-[#f6f4ee] rounded-xl border border-stone-200">
-                  <span className="text-[#ea580c] font-bold block mb-1">flow:established,to_server</span>
-                  <span className="text-stone-600 font-sans">Requires completed TCP 3-way handshake before inspecting payload, avoiding noise from blind SYN probes.</span>
+                <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+                  <span className="text-[#C2410C] font-bold block mb-1">flow:established,to_server</span>
+                  <span className="text-[#555555] font-sans">Requires completed TCP 3-way handshake before inspecting payload, avoiding noise from blind SYN probes.</span>
                 </div>
-                <div className="p-3 bg-[#f6f4ee] rounded-xl border border-stone-200">
-                  <span className="text-[#ea580c] font-bold block mb-1">nocase &amp; fast_pattern</span>
-                  <span className="text-stone-600 font-sans">Performs case-insensitive matching and designates the string for pre-filtering in the Aho-Corasick matrix.</span>
+                <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+                  <span className="text-[#C2410C] font-bold block mb-1">nocase &amp; fast_pattern</span>
+                  <span className="text-[#555555] font-sans">Performs case-insensitive matching and designates the string for pre-filtering in the Aho-Corasick matrix.</span>
                 </div>
-                <div className="p-3 bg-[#f6f4ee] rounded-xl border border-stone-200">
-                  <span className="text-[#ea580c] font-bold block mb-1">sid &amp; rev</span>
-                  <span className="text-stone-600 font-sans">Signature ID (&gt;1,000,000 for local custom rules) and revision number for change management.</span>
+                <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+                  <span className="text-[#C2410C] font-bold block mb-1">sid &amp; rev</span>
+                  <span className="text-[#555555] font-sans">Signature ID (&gt;1,000,000 for local custom rules) and revision number for change management.</span>
                 </div>
               </div>
             </div>
 
             {/* 20.5 Zeek Network Telemetry */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#ea580c] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
                   SECTION 20.5
                 </span>
-                <span className="text-xs font-semibold text-stone-700">Network Telemetry Engine</span>
+                <span className="text-xs font-semibold text-[#555555]">Network Telemetry Engine</span>
               </div>
-              <h2 className="text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-bold text-[#111111] mb-4">
                 20.5 Zeek Network Telemetry &amp; Protocol Log Architecture
               </h2>
-              <p className="text-stone-700 leading-relaxed mb-4">
+              <p className="text-[#555555] leading-relaxed mb-4">
                 Unlike Suricata, which is optimized to trigger alerts on matching signatures, <strong>Zeek</strong> is a stateful protocol analysis framework. It silently records every observed conversation, transaction, DNS resolution, and certificate handshake into clean, structured, tab-separated or JSON logs:
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 my-5">
-                <div className="p-4 rounded-2xl bg-[#f6f4ee] border border-stone-200">
-                  <h4 className="font-bold text-stone-900 font-mono text-xs mb-1">conn.log</h4>
-                  <p className="text-xs text-stone-600 leading-relaxed">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <h4 className="font-bold text-[#111111] font-mono text-xs mb-1">conn.log</h4>
+                  <p className="text-xs text-[#555555] leading-relaxed">
                     Every TCP/UDP/ICMP connection: endpoints, duration, bytes in/out, protocol, service, and connection state (e.g. <code>SF</code> for normal completion, <code>S0</code> for unanswered probe).
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#f6f4ee] border border-stone-200">
-                  <h4 className="font-bold text-stone-900 font-mono text-xs mb-1">dns.log</h4>
-                  <p className="text-xs text-stone-600 leading-relaxed">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <h4 className="font-bold text-[#111111] font-mono text-xs mb-1">dns.log</h4>
+                  <p className="text-xs text-[#555555] leading-relaxed">
                     Every DNS query, response code (<code>NOERROR</code>, <code>NXDOMAIN</code>), query type (A, AAAA, TXT), TTL, and returned IP address answers.
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#f6f4ee] border border-stone-200">
-                  <h4 className="font-bold text-stone-900 font-mono text-xs mb-1">http.log / ssl.log</h4>
-                  <p className="text-xs text-stone-600 leading-relaxed">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <h4 className="font-bold text-[#111111] font-mono text-xs mb-1">http.log / ssl.log</h4>
+                  <p className="text-xs text-[#555555] leading-relaxed">
                     Decoded HTTP methods, URIs, User-Agents, status codes, and TLS certificate SNI, issuer, cipher suites, and validation states.
                   </p>
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs overflow-x-auto">
-                <div className="text-stone-400 mb-2">// Querying Zeek Logs with zeek-cut:</div>
+              <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs overflow-x-auto">
+                <div className="text-neutral-400 mb-2">// Querying Zeek Logs with zeek-cut:</div>
                 <div className="text-emerald-400">zeek-cut ts id.orig_h id.resp_h id.resp_p proto service conn_state &lt; conn.log | head -n 5</div>
-                <div className="text-stone-400 mt-2 text-[11px]">
+                <div className="text-neutral-400 mt-2 text-[11px]">
                   1697380102.110 &nbsp;10.0.1.45 &nbsp;198.51.100.88 &nbsp;80 &nbsp;tcp &nbsp;http &nbsp;SF<br />
                   1697380110.002 &nbsp;10.0.1.45 &nbsp;198.51.100.99 &nbsp;4444 &nbsp;tcp &nbsp;- &nbsp;&nbsp;&nbsp;SF
                 </div>
@@ -868,20 +868,20 @@ return (
             </div>
 
             {/* 20.6 Zeek and Suricata Complementary Fusion */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#ea580c] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
                   SECTION 20.6
                 </span>
-                <span className="text-xs font-semibold text-stone-700">Sensor Fusion</span>
+                <span className="text-xs font-semibold text-[#555555]">Sensor Fusion</span>
               </div>
-              <h2 className="text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-bold text-[#111111] mb-4">
                 20.6 Suricata &amp; Zeek Sensor Fusion: The Detection &amp; Context Pipeline
               </h2>
-              <p className="text-stone-700 leading-relaxed mb-4">
+              <p className="text-[#555555] leading-relaxed mb-4">
                 Suricata and Zeek are not competitors; they are complementary halves of a modern Network Security Monitoring (NSM) sensor:
               </p>
-              <div className="p-5 rounded-2xl bg-[#f6f4ee] border border-stone-200 text-xs text-stone-700 leading-relaxed space-y-3">
+              <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555] leading-relaxed space-y-3">
                 <div className="flex items-start gap-3">
                   <ShieldAlert className="text-rose-600 shrink-0 mt-0.5" size={16} />
                   <div>
@@ -889,7 +889,7 @@ return (
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Activity className="text-blue-600 shrink-0 mt-0.5" size={16} />
+                  <Activity className="text-[#111111] shrink-0 mt-0.5" size={16} />
                   <div>
                     <strong>Zeek provides the SURROUNDING CONTEXT:</strong> <em>&quot;Host 10.0.1.45 has been online for 4 hours; 6 seconds after the Suricata alert, it resolved a dynamic DNS domain in dns.log, and opened a persistent TCP connection in conn.log that transmitted 14.2 MB over 30 minutes.&quot;</em>
                   </div>
@@ -898,28 +898,28 @@ return (
             </div>
 
             {/* 20.7 Indicators of Compromise & Correlation */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#ea580c] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
                   SECTION 20.7
                 </span>
-                <span className="text-xs font-semibold text-stone-700">Threat Intelligence</span>
+                <span className="text-xs font-semibold text-[#555555]">Threat Intelligence</span>
               </div>
-              <h2 className="text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-bold text-[#111111] mb-4">
                 20.7 Indicators of Compromise (IoCs) &amp; Multi-Source Event Correlation
               </h2>
-              <p className="text-stone-700 leading-relaxed mb-4">
+              <p className="text-[#555555] leading-relaxed mb-4">
                 An <strong>Indicator of Compromise (IoC)</strong> is an observable digital artifact suggesting malicious activity. According to David Bianco&apos;s <em>Pyramid of Pain</em>, indicators vary dramatically in how difficult they are for an adversary to modify:
               </p>
 
               <div className="space-y-2 my-4 text-xs font-mono">
-                <div className="p-2.5 rounded-xl bg-stone-100 border border-stone-200 flex justify-between items-center">
+                <div className="p-2.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex justify-between items-center">
                   <span>Hash Values (SHA-256, MD5)</span>
-                  <span className="text-stone-700">Trivial for attacker to change (1 bit change = new hash)</span>
+                  <span className="text-[#555555]">Trivial for attacker to change (1 bit change = new hash)</span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-stone-100 border border-stone-200 flex justify-between items-center">
+                <div className="p-2.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex justify-between items-center">
                   <span>IP Addresses &amp; Domain Names</span>
-                  <span className="text-stone-700">Simple to change (Fast-flux, dynamic DNS, VPS hops)</span>
+                  <span className="text-[#555555]">Simple to change (Fast-flux, dynamic DNS, VPS hops)</span>
                 </div>
                 <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 flex justify-between items-center text-amber-900 font-bold">
                   <span>Network / Host Artifacts (User-Agents, C2 URIs)</span>
@@ -937,58 +937,58 @@ return (
             </div>
 
             {/* 20.8 SIEM Integration & Alert Triage */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#ea580c] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
                   SECTION 20.8
                 </span>
-                <span className="text-xs font-semibold text-stone-700">SOC Operations</span>
+                <span className="text-xs font-semibold text-[#555555]">SOC Operations</span>
               </div>
-              <h2 className="text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-bold text-[#111111] mb-4">
                 20.8 SIEM Ingestion, Normalization, Enrichment, and Alert Triage
               </h2>
-              <p className="text-stone-700 leading-relaxed mb-4">
+              <p className="text-[#555555] leading-relaxed mb-4">
                 A Security Information and Event Management (SIEM) platform centralizes security telemetry across thousands of endpoints and sensors through a standardized ingestion pipeline:
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-4 gap-3 my-5 text-xs">
-                <div className="p-3 bg-[#f6f4ee] rounded-xl border border-stone-200">
-                  <span className="font-bold text-[#ea580c] block mb-1">1. Normalization</span>
-                  <p className="text-stone-600">Maps disparate sensor fields into a common schema (e.g. Elastic Common Schema ECS, Splunk CIM).</p>
+                <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+                  <span className="font-bold text-[#C2410C] block mb-1">1. Normalization</span>
+                  <p className="text-[#555555]">Maps disparate sensor fields into a common schema (e.g. Elastic Common Schema ECS, Splunk CIM).</p>
                 </div>
-                <div className="p-3 bg-[#f6f4ee] rounded-xl border border-stone-200">
-                  <span className="font-bold text-[#ea580c] block mb-1">2. Enrichment</span>
-                  <p className="text-stone-600">Appends CMDB asset criticality (Tier 1 vs Guest), GeoIP location, and threat intel reputation.</p>
+                <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+                  <span className="font-bold text-[#C2410C] block mb-1">2. Enrichment</span>
+                  <p className="text-[#555555]">Appends CMDB asset criticality (Tier 1 vs Guest), GeoIP location, and threat intel reputation.</p>
                 </div>
-                <div className="p-3 bg-[#f6f4ee] rounded-xl border border-stone-200">
-                  <span className="font-bold text-[#ea580c] block mb-1">3. Correlation</span>
-                  <p className="text-stone-600">Aggregates related alerts across time windows to generate unified incident cases.</p>
+                <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+                  <span className="font-bold text-[#C2410C] block mb-1">3. Correlation</span>
+                  <p className="text-[#555555]">Aggregates related alerts across time windows to generate unified incident cases.</p>
                 </div>
-                <div className="p-3 bg-[#f6f4ee] rounded-xl border border-stone-200">
-                  <span className="font-bold text-[#ea580c] block mb-1">4. Triage</span>
-                  <p className="text-stone-600">Assesses Severity vs. Confidence to prioritize analyst response without alert fatigue.</p>
+                <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+                  <span className="font-bold text-[#C2410C] block mb-1">4. Triage</span>
+                  <p className="text-[#555555]">Assesses Severity vs. Confidence to prioritize analyst response without alert fatigue.</p>
                 </div>
               </div>
             </div>
 
             {/* 20.9 Incident Containment & Recovery */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#ea580c] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
                   SECTION 20.9
                 </span>
-                <span className="text-xs font-semibold text-stone-700">Incident Response</span>
+                <span className="text-xs font-semibold text-[#555555]">Incident Response</span>
               </div>
-              <h2 className="text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-bold text-[#111111] mb-4">
                 20.9 NIST SP 800-61 Incident Containment, Evidence Collection &amp; Recovery
               </h2>
-              <p className="text-stone-700 leading-relaxed mb-4">
+              <p className="text-[#555555] leading-relaxed mb-4">
                 Incident response must follow disciplined operational governance. The NIST SP 800-61 Rev 3 framework defines a continuous lifecycle:
               </p>
 
-              <div className="p-5 rounded-2xl bg-[#f6f4ee] border border-stone-200 space-y-3 text-xs text-stone-700 leading-relaxed">
+              <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3 text-xs text-[#555555] leading-relaxed">
                 <div>
-                  <strong className="text-stone-900">Containment Strategy Decisions:</strong> Prior to isolating a host or executing firewall shuns, the analyst must evaluate:
+                  <strong className="text-[#111111]">Containment Strategy Decisions:</strong> Prior to isolating a host or executing firewall shuns, the analyst must evaluate:
                   <ul className="list-disc pl-5 mt-1 space-y-1">
                     <li>Is the threat verified, or is there a possibility of an operational false positive?</li>
                     <li>Is the affected asset mission-critical (e.g. Core Database vs individual kiosk)?</li>
@@ -1000,35 +1000,35 @@ return (
             </div>
 
             {/* 20.10 Detection Quality Engineering */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#ea580c] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
                   SECTION 20.10
                 </span>
-                <span className="text-xs font-semibold text-stone-700">Metrics &amp; Tuning</span>
+                <span className="text-xs font-semibold text-[#555555]">Metrics &amp; Tuning</span>
               </div>
-              <h2 className="text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-bold text-[#111111] mb-4">
                 20.10 Detection Quality Engineering: Precision, Recall, and Rule Tuning
               </h2>
-              <p className="text-stone-700 leading-relaxed mb-4">
+              <p className="text-[#555555] leading-relaxed mb-4">
                 A rule that triggers 1,000 alerts per hour causes severe analyst burnout and leads to genuine attacks being overlooked. Detection engineers evaluate detectors using formal statistical metrics:
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-5 text-xs font-mono">
-                <div className="p-4 rounded-2xl bg-[#f6f4ee] border border-stone-200">
-                  <span className="text-stone-700 font-bold block mb-1">PRECISION</span>
-                  <div className="text-sm font-bold text-stone-900 mb-1">TP / (TP + FP)</div>
-                  <span className="text-stone-600 font-sans">Measures how many triggered alerts are genuinely malicious. Low precision = alert fatigue!</span>
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <span className="text-[#555555] font-bold block mb-1">PRECISION</span>
+                  <div className="text-sm font-bold text-[#111111] mb-1">TP / (TP + FP)</div>
+                  <span className="text-[#555555] font-sans">Measures how many triggered alerts are genuinely malicious. Low precision = alert fatigue!</span>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#f6f4ee] border border-stone-200">
-                  <span className="text-stone-700 font-bold block mb-1">RECALL (SENSITIVITY)</span>
-                  <div className="text-sm font-bold text-stone-900 mb-1">TP / (TP + FN)</div>
-                  <span className="text-stone-600 font-sans">Measures what percentage of actual attacks were caught. Low recall = missed breaches!</span>
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <span className="text-[#555555] font-bold block mb-1">RECALL (SENSITIVITY)</span>
+                  <div className="text-sm font-bold text-[#111111] mb-1">TP / (TP + FN)</div>
+                  <span className="text-[#555555] font-sans">Measures what percentage of actual attacks were caught. Low recall = missed breaches!</span>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#f6f4ee] border border-stone-200">
-                  <span className="text-stone-700 font-bold block mb-1">F1-SCORE</span>
-                  <div className="text-sm font-bold text-stone-900 mb-1">2 &times; (P &times; R) / (P + R)</div>
-                  <span className="text-stone-600 font-sans">The harmonic mean balancing precision and recall into a single score.</span>
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <span className="text-[#555555] font-bold block mb-1">F1-SCORE</span>
+                  <div className="text-sm font-bold text-[#111111] mb-1">2 &times; (P &times; R) / (P + R)</div>
+                  <span className="text-[#555555] font-sans">The harmonic mean balancing precision and recall into a single score.</span>
                 </div>
               </div>
             </div>
@@ -1039,13 +1039,13 @@ return (
         {activeTab === "simulators" && (
           <div className="space-y-10">
             {/* SIMULATOR 1: Inline IPS vs Passive IDS */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-stone-200">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#ea580c] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
                     SIMULATOR 1
                   </span>
-                  <h3 className="text-xl font-bold text-stone-900 mt-2">
+                  <h3 className="text-xl font-bold text-[#111111] mt-2">
                     Inline IPS vs. Passive IDS Traffic Interception Sandbox
                   </h3>
                 </div>
@@ -1054,7 +1054,7 @@ return (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
                 <div className="space-y-4">
                   <div>
-                    <label className="text-xs font-bold text-stone-700 block mb-1">
+                    <label className="text-xs font-bold text-[#555555] block mb-1">
                       Sensor Deployment Architecture:
                     </label>
                     <div className="grid grid-cols-2 gap-2">
@@ -1062,8 +1062,8 @@ return (
                         onClick={() => setSensorDeployment("passive")}
                         className={`py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                           sensorDeployment === "passive"
-                            ? "bg-[#ea580c] text-white shadow-sm"
-                            : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                            ? "bg-[#C2410C] text-white shadow-sm"
+                            : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                         }`}
                       >
                         Passive IDS (TAP)
@@ -1072,8 +1072,8 @@ return (
                         onClick={() => setSensorDeployment("inline")}
                         className={`py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                           sensorDeployment === "inline"
-                            ? "bg-[#ea580c] text-white shadow-sm"
-                            : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                            ? "bg-[#C2410C] text-white shadow-sm"
+                            : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                         }`}
                       >
                         Inline IPS (Bridge)
@@ -1083,13 +1083,13 @@ return (
 
                   {sensorDeployment === "inline" && (
                     <div>
-                      <label className="text-xs font-bold text-stone-700 block mb-1">
+                      <label className="text-xs font-bold text-[#555555] block mb-1">
                         Hardware Bypass State:
                       </label>
                       <select
                         value={bypassMode}
                         onChange={(e) => setBypassMode(e.target.value)}
-                        className="w-full text-xs font-semibold p-2 rounded-xl border border-stone-300 bg-white"
+                        className="w-full text-xs font-semibold p-2 rounded-xl border border-[#D4D4D8] bg-white"
                       >
                         <option value="normal">Normal (Active Inline Filtering)</option>
                         <option value="fail-open">Fail-Open Bypass (Relay passes all traffic)</option>
@@ -1099,13 +1099,13 @@ return (
                   )}
 
                   <div>
-                    <label className="text-xs font-bold text-stone-700 block mb-1">
+                    <label className="text-xs font-bold text-[#555555] block mb-1">
                       Ingress Packet Payload Stream:
                     </label>
                     <select
                       value={trafficPayload}
                       onChange={(e) => setTrafficPayload(e.target.value)}
-                      className="w-full text-xs font-semibold p-2.5 rounded-xl border border-stone-300 bg-white"
+                      className="w-full text-xs font-semibold p-2.5 rounded-xl border border-[#D4D4D8] bg-white"
                     >
                       <option value="clean-web">Benign HTTP GET /index.html (Clean)</option>
                       <option value="port-scan">Horizontal SYN Port Scan (Ports 21-445)</option>
@@ -1116,20 +1116,20 @@ return (
 
                   <button
                     onClick={runInterceptionSimulation}
-                    className="w-full py-2.5 bg-stone-900 hover:bg-[#ea580c] text-white rounded-xl text-xs font-bold transition cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full py-2.5 bg-[#111111] hover:bg-[#C2410C] text-white rounded-xl text-xs font-bold transition cursor-pointer flex items-center justify-center gap-2"
                   >
                     <Play size={14} />
                     Transmit Packet Stream Through Sensor
                   </button>
                 </div>
 
-                <div className="md:col-span-2 p-5 rounded-2xl bg-[#f6f4ee] border border-stone-200">
-                  <div className="text-xs font-bold text-stone-800 mb-3">SENSOR HARDWARE &amp; TRAFFIC OUTCOME:</div>
+                <div className="md:col-span-2 p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="text-xs font-bold text-[#111111] mb-3">SENSOR HARDWARE &amp; TRAFFIC OUTCOME:</div>
                   {simRunResult ? (
                     <div className="space-y-3 font-mono text-xs">
                       <div className="grid grid-cols-2 gap-3">
-                        <div className="p-3 bg-white rounded-xl border border-stone-200">
-                          <span className="text-[10px] text-stone-700 block">DESTINATION SERVER RECEIPT:</span>
+                        <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
+                          <span className="text-[10px] text-[#555555] block">DESTINATION SERVER RECEIPT:</span>
                           <span
                             className={`font-bold ${
                               simRunResult.trafficColor === "emerald"
@@ -1142,8 +1142,8 @@ return (
                             {simRunResult.trafficStatus}
                           </span>
                         </div>
-                        <div className="p-3 bg-white rounded-xl border border-stone-200">
-                          <span className="text-[10px] text-stone-700 block">SENSOR ACTION:</span>
+                        <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
+                          <span className="text-[10px] text-[#555555] block">SENSOR ACTION:</span>
                           <span
                             className={`font-bold ${
                               simRunResult.alertColor === "rose"
@@ -1152,7 +1152,7 @@ return (
                                 ? "text-emerald-600"
                                 : simRunResult.alertColor === "amber"
                                 ? "text-amber-600"
-                                : "text-stone-700"
+                                : "text-[#555555]"
                             }`}
                           >
                             {simRunResult.sensorAction}
@@ -1160,19 +1160,19 @@ return (
                         </div>
                       </div>
 
-                      <div className="p-3 bg-white rounded-xl border border-stone-200 font-sans text-xs text-stone-800">
+                      <div className="p-3 bg-white rounded-xl border border-[#E5E5E5] font-sans text-xs text-[#111111]">
                         {simRunResult.explanation}
                       </div>
 
                       {simRunResult.rawEvent && (
-                        <div className="p-3 bg-stone-950 text-stone-300 rounded-xl border border-stone-800 text-[11px] leading-relaxed overflow-x-auto whitespace-pre-wrap">
-                          <span className="text-stone-700 block mb-1">// Structured Suricata eve.json Event:</span>
+                        <div className="p-3 bg-[#111111] text-neutral-300 rounded-xl border border-[#111111] text-[11px] leading-relaxed overflow-x-auto whitespace-pre-wrap">
+                          <span className="text-[#555555] block mb-1">// Structured Suricata eve.json Event:</span>
                           {simRunResult.rawEvent}
                         </div>
                       )}
                     </div>
                   ) : (
-                    <div className="p-8 rounded-xl border border-dashed border-stone-300 text-center text-xs text-stone-700 font-mono">
+                    <div className="p-8 rounded-xl border border-dashed border-[#D4D4D8] text-center text-xs text-[#555555] font-mono">
                       Select deployment mode, payload, and click &quot;Transmit Packet Stream&quot;.
                     </div>
                   )}
@@ -1181,13 +1181,13 @@ return (
             </div>
 
             {/* SIMULATOR 2: Rule Builder & Regex Matcher */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-stone-200">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#ea580c] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
                     SIMULATOR 2
                   </span>
-                  <h3 className="text-xl font-bold text-stone-900 mt-2">
+                  <h3 className="text-xl font-bold text-[#111111] mt-2">
                     Suricata &amp; Snort 3 Detection Rule Builder &amp; Fast-Pattern Matcher
                   </h3>
                 </div>
@@ -1196,14 +1196,14 @@ return (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
                 <div className="space-y-3">
                   <div>
-                    <label className="text-xs font-bold text-stone-700 block mb-1">Rule Action:</label>
+                    <label className="text-xs font-bold text-[#555555] block mb-1">Rule Action:</label>
                     <div className="grid grid-cols-3 gap-2">
                       {["alert", "drop", "pass"].map((act) => (
                         <button
                           key={act}
                           onClick={() => setRuleAction(act)}
                           className={`py-1.5 rounded-xl text-xs font-bold uppercase transition cursor-pointer ${
-                            ruleAction === act ? "bg-[#ea580c] text-white" : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                            ruleAction === act ? "bg-[#C2410C] text-white" : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                           }`}
                         >
                           {act}
@@ -1213,11 +1213,11 @@ return (
                   </div>
 
                   <div>
-                    <label className="text-xs font-bold text-stone-700 block mb-1">Protocol:</label>
+                    <label className="text-xs font-bold text-[#555555] block mb-1">Protocol:</label>
                     <select
                       value={ruleProto}
                       onChange={(e) => setRuleProto(e.target.value)}
-                      className="w-full text-xs font-semibold p-2 rounded-xl border border-stone-300 bg-white"
+                      className="w-full text-xs font-semibold p-2 rounded-xl border border-[#D4D4D8] bg-white"
                     >
                       <option value="http">http (Decoded HTTP Layer)</option>
                       <option value="tcp">tcp (Raw TCP Stream)</option>
@@ -1226,12 +1226,12 @@ return (
                   </div>
 
                   <div>
-                    <label className="text-xs font-bold text-stone-700 block mb-1">Match Content Substring:</label>
+                    <label className="text-xs font-bold text-[#555555] block mb-1">Match Content Substring:</label>
                     <input
                       type="text"
                       value={ruleContent}
                       onChange={(e) => setRuleContent(e.target.value)}
-                      className="w-full text-xs font-mono p-2 rounded-xl border border-stone-300 bg-white"
+                      className="w-full text-xs font-mono p-2 rounded-xl border border-[#D4D4D8] bg-white"
                     />
                   </div>
 
@@ -1243,37 +1243,37 @@ return (
                       onChange={(e) => setRuleNocase(e.target.checked)}
                       className="accent-orange-600 cursor-pointer"
                     />
-                    <label htmlFor="nocaseCheck" className="text-xs font-bold text-stone-700 cursor-pointer">
+                    <label htmlFor="nocaseCheck" className="text-xs font-bold text-[#555555] cursor-pointer">
                       Enable nocase (Case-insensitive)
                     </label>
                   </div>
 
                   <div>
-                    <label className="text-xs font-bold text-stone-700 block mb-1">Rule Message:</label>
+                    <label className="text-xs font-bold text-[#555555] block mb-1">Rule Message:</label>
                     <input
                       type="text"
                       value={ruleMsg}
                       onChange={(e) => setRuleMsg(e.target.value)}
-                      className="w-full text-xs p-2 rounded-xl border border-stone-300 bg-white"
+                      className="w-full text-xs p-2 rounded-xl border border-[#D4D4D8] bg-white"
                     />
                   </div>
                 </div>
 
                 <div className="md:col-span-2 space-y-4">
                   <div>
-                    <div className="text-xs font-bold text-stone-800 mb-1">GENERATED SURICATA / SNORT 3 RULE:</div>
-                    <pre className="p-3 bg-stone-950 text-emerald-400 rounded-xl font-mono text-xs overflow-x-auto whitespace-pre-wrap">
+                    <div className="text-xs font-bold text-[#111111] mb-1">GENERATED SURICATA / SNORT 3 RULE:</div>
+                    <pre className="p-3 bg-[#111111] text-emerald-400 rounded-xl font-mono text-xs overflow-x-auto whitespace-pre-wrap">
                       {ruleCode}
                     </pre>
                   </div>
 
                   <div>
-                    <div className="text-xs font-bold text-stone-800 mb-1">TEST INGRESS PACKET PAYLOAD:</div>
+                    <div className="text-xs font-bold text-[#111111] mb-1">TEST INGRESS PACKET PAYLOAD:</div>
                     <textarea
                       value={testPayloadText}
                       onChange={(e) => setTestPayloadText(e.target.value)}
                       rows={3}
-                      className="w-full p-2.5 rounded-xl border border-stone-300 font-mono text-xs bg-white"
+                      className="w-full p-2.5 rounded-xl border border-[#D4D4D8] font-mono text-xs bg-white"
                       placeholder="Paste packet raw payload here..."
                     />
                   </div>
@@ -1284,7 +1284,7 @@ return (
                         ? "bg-rose-50 border-rose-300 text-rose-950"
                         : ruleMatchEvaluation.color === "amber"
                         ? "bg-amber-50 border-amber-300 text-amber-950"
-                        : "bg-stone-100 border-stone-300 text-stone-700"
+                        : "bg-[#F4F4F5] border-[#D4D4D8] text-[#555555]"
                     }`}
                   >
                     <div>
@@ -1300,23 +1300,23 @@ return (
             </div>
 
             {/* SIMULATOR 3: Zeek Telemetry & Multi-Log Correlation */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-stone-200">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#ea580c] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
                     SIMULATOR 3
                   </span>
-                  <h3 className="text-xl font-bold text-stone-900 mt-2">
+                  <h3 className="text-xl font-bold text-[#111111] mt-2">
                     Zeek Telemetry &amp; Multi-Log Cross-Correlation Engine
                   </h3>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-stone-700">Filter by Connection UID:</span>
+                  <span className="text-xs font-bold text-[#555555]">Filter by Connection UID:</span>
                   <select
                     value={zeekFilterUid}
                     onChange={(e) => setZeekFilterUid(e.target.value)}
-                    className="text-xs font-mono font-bold p-1.5 rounded-xl border border-stone-300 bg-white"
+                    className="text-xs font-mono font-bold p-1.5 rounded-xl border border-[#D4D4D8] bg-white"
                   >
                     <option value="ALL">Show All UIDs</option>
                     <option value="C6p0m21xZf9">UID: C6p0m21xZf9 (HTTP Exploit)</option>
@@ -1329,14 +1329,14 @@ return (
               {/* Log Tabs / Sections */}
               <div className="space-y-4">
                 {/* conn.log */}
-                <div className="p-4 bg-[#f6f4ee] rounded-2xl border border-stone-200">
+                <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="font-mono font-bold text-xs text-stone-900">ZEEK conn.log (Session Records)</span>
-                    <span className="text-[10px] text-stone-700 font-mono">{filteredConn.length} entries</span>
+                    <span className="font-mono font-bold text-xs text-[#111111]">ZEEK conn.log (Session Records)</span>
+                    <span className="text-[10px] text-[#555555] font-mono">{filteredConn.length} entries</span>
                   </div>
                   <div className="overflow-x-auto">
-                    <table className="w-full text-[11px] font-mono text-left bg-white rounded-xl border border-stone-200">
-                      <thead className="bg-stone-100 text-stone-700">
+                    <table className="w-full text-[11px] font-mono text-left bg-white rounded-xl border border-[#E5E5E5]">
+                      <thead className="bg-[#F4F4F5] text-[#555555]">
                         <tr>
                           <th className="p-2">UID</th>
                           <th className="p-2">Time</th>
@@ -1348,17 +1348,17 @@ return (
                           <th className="p-2">Analyst Note</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-200">
+                      <tbody className="divide-y divide-[#E5E5E5]">
                         {filteredConn.map((row) => (
-                          <tr key={row.uid} className="hover:bg-stone-50">
-                            <td className="p-2 font-bold text-[#ea580c]">{row.uid}</td>
+                          <tr key={row.uid} className="hover:bg-[#FAFAFA]">
+                            <td className="p-2 font-bold text-[#C2410C]">{row.uid}</td>
                             <td className="p-2">{row.ts}</td>
                             <td className="p-2">{row.orig_h}:{row.orig_p} &rarr; {row.resp_h}:{row.resp_p}</td>
                             <td className="p-2 uppercase">{row.proto}/{row.service}</td>
                             <td className="p-2">{row.duration}s</td>
                             <td className="p-2">{row.orig_bytes} / {row.resp_bytes}</td>
-                            <td className="p-2 font-bold text-blue-700">{row.conn_state}</td>
-                            <td className="p-2 font-sans text-xs text-stone-700">{row.note}</td>
+                            <td className="p-2 font-bold text-[#111111]">{row.conn_state}</td>
+                            <td className="p-2 font-sans text-xs text-[#555555]">{row.note}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -1368,37 +1368,37 @@ return (
 
                 {/* dns.log & http.log */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="p-4 bg-[#f6f4ee] rounded-2xl border border-stone-200">
-                    <div className="font-mono font-bold text-xs text-stone-900 mb-2">ZEEK dns.log (Naming Telemetry)</div>
+                  <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                    <div className="font-mono font-bold text-xs text-[#111111] mb-2">ZEEK dns.log (Naming Telemetry)</div>
                     {filteredDns.length > 0 ? (
                       <div className="space-y-2 text-[11px] font-mono">
                         {filteredDns.map((d, i) => (
-                          <div key={i} className="p-2.5 bg-white rounded-xl border border-stone-200 space-y-1">
-                            <div><span className="text-stone-700">UID:</span> <span className="font-bold text-[#ea580c]">{d.uid}</span></div>
-                            <div><span className="text-stone-700">Query:</span> {d.query} ({d.qtype_name})</div>
-                            <div><span className="text-stone-700">Answer:</span> <span className="text-rose-700 font-bold">{d.answers}</span></div>
+                          <div key={i} className="p-2.5 bg-white rounded-xl border border-[#E5E5E5] space-y-1">
+                            <div><span className="text-[#555555]">UID:</span> <span className="font-bold text-[#C2410C]">{d.uid}</span></div>
+                            <div><span className="text-[#555555]">Query:</span> {d.query} ({d.qtype_name})</div>
+                            <div><span className="text-[#555555]">Answer:</span> <span className="text-rose-700 font-bold">{d.answers}</span></div>
                           </div>
                         ))}
                       </div>
                     ) : (
-                      <div className="p-4 text-center text-xs text-stone-700 font-mono">No matching records in dns.log</div>
+                      <div className="p-4 text-center text-xs text-[#555555] font-mono">No matching records in dns.log</div>
                     )}
                   </div>
 
-                  <div className="p-4 bg-[#f6f4ee] rounded-2xl border border-stone-200">
-                    <div className="font-mono font-bold text-xs text-stone-900 mb-2">ZEEK http.log (Application Records)</div>
+                  <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                    <div className="font-mono font-bold text-xs text-[#111111] mb-2">ZEEK http.log (Application Records)</div>
                     {filteredHttp.length > 0 ? (
                       <div className="space-y-2 text-[11px] font-mono">
                         {filteredHttp.map((h, i) => (
-                          <div key={i} className="p-2.5 bg-white rounded-xl border border-stone-200 space-y-1">
-                            <div><span className="text-stone-700">UID:</span> <span className="font-bold text-[#ea580c]">{h.uid}</span></div>
-                            <div><span className="text-stone-700">Request:</span> {h.method} {h.host}{h.uri} &rarr; <span className="text-emerald-700 font-bold">{h.status_code}</span></div>
-                            <div className="text-[10px] text-stone-700 truncate"><span className="text-stone-700">Body:</span> {h.request_body_snippet}</div>
+                          <div key={i} className="p-2.5 bg-white rounded-xl border border-[#E5E5E5] space-y-1">
+                            <div><span className="text-[#555555]">UID:</span> <span className="font-bold text-[#C2410C]">{h.uid}</span></div>
+                            <div><span className="text-[#555555]">Request:</span> {h.method} {h.host}{h.uri} &rarr; <span className="text-emerald-700 font-bold">{h.status_code}</span></div>
+                            <div className="text-[10px] text-[#555555] truncate"><span className="text-[#555555]">Body:</span> {h.request_body_snippet}</div>
                           </div>
                         ))}
                       </div>
                     ) : (
-                      <div className="p-4 text-center text-xs text-stone-700 font-mono">No matching records in http.log</div>
+                      <div className="p-4 text-center text-xs text-[#555555] font-mono">No matching records in http.log</div>
                     )}
                   </div>
                 </div>
@@ -1406,19 +1406,19 @@ return (
             </div>
 
             {/* SIMULATOR 4: SIEM Alert Triage Queue */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-stone-200">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#ea580c] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
                     SIMULATOR 4
                   </span>
-                  <h3 className="text-xl font-bold text-stone-900 mt-2">
+                  <h3 className="text-xl font-bold text-[#111111] mt-2">
                     SOC Tier 1 SIEM Alert Triage &amp; Incident Escalation Queue
                   </h3>
                 </div>
                 <button
                   onClick={resetTriageQueue}
-                  className="px-3 py-1.5 rounded-xl border border-stone-300 text-xs font-semibold text-stone-700 hover:bg-stone-100 transition cursor-pointer flex items-center gap-1.5"
+                  className="px-3 py-1.5 rounded-xl border border-[#D4D4D8] text-xs font-semibold text-[#555555] hover:bg-[#F4F4F5] transition cursor-pointer flex items-center gap-1.5"
                 >
                   <RefreshCw size={13} />
                   Reset Queue
@@ -1431,16 +1431,16 @@ return (
                     key={al.id}
                     className={`p-5 rounded-2xl border transition ${
                       al.status === "Resolved"
-                        ? "bg-stone-50 border-stone-300 opacity-80"
-                        : "bg-[#f6f4ee] border-stone-200"
+                        ? "bg-[#FAFAFA] border-[#D4D4D8] opacity-80"
+                        : "bg-[#FAFAFA] border-[#E5E5E5]"
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs font-bold text-[#ea580c] bg-orange-50 px-2 py-0.5 rounded border border-orange-200">
+                        <span className="font-mono text-xs font-bold text-[#C2410C] bg-orange-50 px-2 py-0.5 rounded border border-orange-200">
                           {al.id}
                         </span>
-                        <h4 className="font-bold text-stone-900 text-sm">{al.title}</h4>
+                        <h4 className="font-bold text-[#111111] text-sm">{al.title}</h4>
                       </div>
                       <span
                         className={`text-[10px] font-bold px-2 py-0.5 rounded ${
@@ -1453,14 +1453,14 @@ return (
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-mono text-stone-700 my-2">
-                      <div><span className="text-stone-700">Source:</span> {al.src}</div>
-                      <div><span className="text-stone-700">Destination:</span> {al.dst}</div>
-                      <div><span className="text-stone-700">Asset:</span> {al.assetTier}</div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-mono text-[#555555] my-2">
+                      <div><span className="text-[#555555]">Source:</span> {al.src}</div>
+                      <div><span className="text-[#555555]">Destination:</span> {al.dst}</div>
+                      <div><span className="text-[#555555]">Asset:</span> {al.assetTier}</div>
                     </div>
 
-                    <div className="flex items-center justify-between pt-3 mt-3 border-t border-stone-200">
-                      <div className="text-xs text-stone-600">
+                    <div className="flex items-center justify-between pt-3 mt-3 border-t border-[#E5E5E5]">
+                      <div className="text-xs text-[#555555]">
                         {al.status === "Resolved" ? (
                           <span className="font-bold text-emerald-700 font-mono">
                             Disposition: {al.disposition}
@@ -1474,13 +1474,13 @@ return (
                         <div className="flex flex-wrap items-center gap-2">
                           <button
                             onClick={() => handleTriageAction(al.id, "False Positive / Whitelisted")}
-                            className="px-2.5 py-1 bg-white hover:bg-stone-100 text-stone-700 text-xs font-bold rounded-lg border border-stone-300 transition cursor-pointer"
+                            className="px-2.5 py-1 bg-white hover:bg-[#F4F4F5] text-[#555555] text-xs font-bold rounded-lg border border-[#D4D4D8] transition cursor-pointer"
                           >
                             Mark Benign
                           </button>
                           <button
                             onClick={() => handleTriageAction(al.id, "Escalated to Tier 2 P1 Incident")}
-                            className="px-2.5 py-1 bg-[#ea580c] hover:bg-orange-700 text-white text-xs font-bold rounded-lg transition cursor-pointer"
+                            className="px-2.5 py-1 bg-[#C2410C] hover:bg-orange-700 text-white text-xs font-bold rounded-lg transition cursor-pointer"
                           >
                             Escalate Incident
                           </button>
@@ -1493,13 +1493,13 @@ return (
             </div>
 
             {/* SIMULATOR 5: Detection Quality & Confusion Matrix Calculator */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-stone-200">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#ea580c] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
                     SIMULATOR 5
                   </span>
-                  <h3 className="text-xl font-bold text-stone-900 mt-2">
+                  <h3 className="text-xl font-bold text-[#111111] mt-2">
                     Detection Quality Engineering &amp; Confusion Matrix Calculator
                   </h3>
                 </div>
@@ -1508,9 +1508,9 @@ return (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
                 <div className="space-y-4">
                   <div>
-                    <div className="flex justify-between text-xs font-bold text-stone-700 mb-1">
+                    <div className="flex justify-between text-xs font-bold text-[#555555] mb-1">
                       <span>Ground Truth Malicious Events:</span>
-                      <span className="font-mono text-[#ea580c] font-bold">{maliciousEvents}</span>
+                      <span className="font-mono text-[#C2410C] font-bold">{maliciousEvents}</span>
                     </div>
                     <input
                       type="range"
@@ -1524,9 +1524,9 @@ return (
                   </div>
 
                   <div>
-                    <div className="flex justify-between text-xs font-bold text-stone-700 mb-1">
+                    <div className="flex justify-between text-xs font-bold text-[#555555] mb-1">
                       <span>Ground Truth Benign Events:</span>
-                      <span className="font-mono text-[#ea580c] font-bold">{benignEvents}</span>
+                      <span className="font-mono text-[#C2410C] font-bold">{benignEvents}</span>
                     </div>
                     <input
                       type="range"
@@ -1540,9 +1540,9 @@ return (
                   </div>
 
                   <div>
-                    <div className="flex justify-between text-xs font-bold text-stone-700 mb-1">
+                    <div className="flex justify-between text-xs font-bold text-[#555555] mb-1">
                       <span>Detection Sensitivity Threshold:</span>
-                      <span className="font-mono text-purple-700 font-bold">{detectionSensitivity}%</span>
+                      <span className="font-mono text-[#C2410C] font-bold">{detectionSensitivity}%</span>
                     </div>
                     <input
                       type="range"
@@ -1551,9 +1551,9 @@ return (
                       step={1}
                       value={detectionSensitivity}
                       onChange={(e) => setDetectionSensitivity(Number(e.target.value))}
-                      className="w-full accent-purple-600"
+                      className="w-full accent-[#C2410C]"
                     />
-                    <div className="flex justify-between text-[10px] text-stone-700">
+                    <div className="flex justify-between text-[10px] text-[#555555]">
                       <span>Conservative (Few FPs)</span>
                       <span>Aggressive (High Recall)</span>
                     </div>
@@ -1562,57 +1562,57 @@ return (
 
                 <div className="md:col-span-2 space-y-4">
                   {/* Confusion Matrix Table */}
-                  <div className="p-4 bg-[#f6f4ee] rounded-2xl border border-stone-200">
-                    <div className="text-xs font-bold text-stone-800 mb-2">2&times;2 CONTINGENCY MATRIX:</div>
+                  <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                    <div className="text-xs font-bold text-[#111111] mb-2">2&times;2 CONTINGENCY MATRIX:</div>
                     <div className="grid grid-cols-2 gap-3 text-xs font-mono">
                       <div className="p-3 bg-white rounded-xl border border-emerald-300">
                         <span className="text-[10px] text-emerald-800 block font-bold">TRUE POSITIVES (TP):</span>
                         <span className="text-xl font-extrabold text-emerald-700">{qualityMetrics.tp}</span>
-                        <span className="text-[10px] text-stone-700 block mt-0.5">Correctly Detected Attacks</span>
+                        <span className="text-[10px] text-[#555555] block mt-0.5">Correctly Detected Attacks</span>
                       </div>
                       <div className="p-3 bg-white rounded-xl border border-rose-300">
                         <span className="text-[10px] text-rose-800 block font-bold">FALSE POSITIVES (FP):</span>
                         <span className="text-xl font-extrabold text-rose-700">{qualityMetrics.fp}</span>
-                        <span className="text-[10px] text-stone-700 block mt-0.5">Benign Traffic Flagged as Attacks</span>
+                        <span className="text-[10px] text-[#555555] block mt-0.5">Benign Traffic Flagged as Attacks</span>
                       </div>
                       <div className="p-3 bg-white rounded-xl border border-amber-300">
                         <span className="text-[10px] text-amber-800 block font-bold">FALSE NEGATIVES (FN):</span>
                         <span className="text-xl font-extrabold text-amber-700">{qualityMetrics.fn}</span>
-                        <span className="text-[10px] text-stone-700 block mt-0.5">Missed Real Attacks</span>
+                        <span className="text-[10px] text-[#555555] block mt-0.5">Missed Real Attacks</span>
                       </div>
-                      <div className="p-3 bg-white rounded-xl border border-stone-300">
-                        <span className="text-[10px] text-stone-700 block font-bold">TRUE NEGATIVES (TN):</span>
-                        <span className="text-xl font-extrabold text-stone-700">{qualityMetrics.tn}</span>
-                        <span className="text-[10px] text-stone-700 block mt-0.5">Benign Traffic Passed Cleanly</span>
+                      <div className="p-3 bg-white rounded-xl border border-[#D4D4D8]">
+                        <span className="text-[10px] text-[#555555] block font-bold">TRUE NEGATIVES (TN):</span>
+                        <span className="text-xl font-extrabold text-[#555555]">{qualityMetrics.tn}</span>
+                        <span className="text-[10px] text-[#555555] block mt-0.5">Benign Traffic Passed Cleanly</span>
                       </div>
                     </div>
                   </div>
 
                   {/* Calculated KPI Badges */}
                   <div className="grid grid-cols-4 gap-2 text-center text-xs font-mono">
-                    <div className="p-3 bg-white rounded-xl border border-stone-200">
-                      <span className="text-[10px] text-stone-700 block">PRECISION</span>
-                      <span className="text-base font-bold text-[#ea580c]">{qualityMetrics.precision}%</span>
+                    <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
+                      <span className="text-[10px] text-[#555555] block">PRECISION</span>
+                      <span className="text-base font-bold text-[#C2410C]">{qualityMetrics.precision}%</span>
                     </div>
-                    <div className="p-3 bg-white rounded-xl border border-stone-200">
-                      <span className="text-[10px] text-stone-700 block">RECALL</span>
-                      <span className="text-base font-bold text-blue-700">{qualityMetrics.recall}%</span>
+                    <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
+                      <span className="text-[10px] text-[#555555] block">RECALL</span>
+                      <span className="text-base font-bold text-[#111111]">{qualityMetrics.recall}%</span>
                     </div>
-                    <div className="p-3 bg-white rounded-xl border border-stone-200">
-                      <span className="text-[10px] text-stone-700 block">FALSE POS. RATE</span>
+                    <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
+                      <span className="text-[10px] text-[#555555] block">FALSE POS. RATE</span>
                       <span className="text-base font-bold text-rose-700">{qualityMetrics.fpr}%</span>
                     </div>
-                    <div className="p-3 bg-white rounded-xl border border-stone-200">
-                      <span className="text-[10px] text-stone-700 block">F1-SCORE</span>
-                      <span className="text-base font-bold text-purple-700">{qualityMetrics.f1}%</span>
+                    <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
+                      <span className="text-[10px] text-[#555555] block">F1-SCORE</span>
+                      <span className="text-base font-bold text-[#C2410C]">{qualityMetrics.f1}%</span>
                     </div>
                   </div>
 
                   {/* Operational Fatigue Status */}
-                  <div className="p-3 bg-white rounded-xl border border-stone-200 text-xs flex items-center justify-between">
+                  <div className="p-3 bg-white rounded-xl border border-[#E5E5E5] text-xs flex items-center justify-between">
                     <div>
-                      <span className="text-[10px] font-mono text-stone-700 block">ANALYST BURDEN:</span>
-                      <span className="font-semibold text-stone-900">{qualityMetrics.dailyAlertVolume} Alerts Generated</span>
+                      <span className="text-[10px] font-mono text-[#555555] block">ANALYST BURDEN:</span>
+                      <span className="font-semibold text-[#111111]">{qualityMetrics.dailyAlertVolume} Alerts Generated</span>
                     </div>
                     <span
                       className={`px-3 py-1 rounded-full text-xs font-bold ${
@@ -1634,26 +1634,26 @@ return (
 
         {/* TAB 3: HANDS-ON LAB 20.1 */}
         {activeTab === "lab" && (
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm space-y-8">
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-stone-200">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-8">
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <span className="text-xs font-mono font-bold text-[#ea580c] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
                   LAB 20.1
                 </span>
-                <h2 className="text-2xl font-bold text-stone-900 mt-2">
+                <h2 className="text-2xl font-bold text-[#111111] mt-2">
                   IDS/IPS Detection Engineering &amp; SOC Investigation Lab
                 </h2>
-                <p className="text-stone-700 text-xs mt-1">
+                <p className="text-[#555555] text-xs mt-1">
                   Complete the 9-point operational checklist to validate Suricata detection rules, Zeek correlation, and incident triage.
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold text-stone-700">
+                <span className="text-xs font-mono font-bold text-[#555555]">
                   Progress: {Object.values(checkedItems).filter(Boolean).length} / 9 Completed
                 </span>
                 <button
                   onClick={() => setCheckedItems({})}
-                  className="px-3 py-1.5 rounded-xl border border-stone-300 text-xs font-semibold text-stone-700 hover:bg-stone-100 transition cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl border border-[#D4D4D8] text-xs font-semibold text-[#555555] hover:bg-[#F4F4F5] transition cursor-pointer"
                 >
                   Reset Checklist
                 </button>
@@ -1723,21 +1723,21 @@ return (
                   className={`p-4 rounded-2xl border transition cursor-pointer flex items-start gap-4 ${
                     checkedItems[item.id]
                       ? "bg-emerald-50/50 border-emerald-300"
-                      : "bg-[#f6f4ee] border-stone-200 hover:border-stone-300"
+                      : "bg-[#FAFAFA] border-[#E5E5E5] hover:border-[#D4D4D8]"
                   }`}
                 >
                   <div className="pt-0.5">
                     {checkedItems[item.id] ? (
                       <CheckCircle2 className="text-emerald-600" size={20} />
                     ) : (
-                      <div className="w-5 h-5 rounded-md border-2 border-stone-400" />
+                      <div className="w-5 h-5 rounded-md border-2 border-[#6B6B6B]" />
                     )}
                   </div>
                   <div className="flex-1">
-                    <h4 className="text-sm font-bold text-stone-900">{item.title}</h4>
-                    <p className="text-xs text-stone-600 my-1">{item.desc}</p>
+                    <h4 className="text-sm font-bold text-[#111111]">{item.title}</h4>
+                    <p className="text-xs text-[#555555] my-1">{item.desc}</p>
                     <div className="relative mt-2">
-                      <pre className="p-3 bg-stone-950 text-stone-200 rounded-xl font-mono text-[11px] overflow-x-auto whitespace-pre-wrap">
+                      <pre className="p-3 bg-[#111111] text-neutral-200 rounded-xl font-mono text-[11px] overflow-x-auto whitespace-pre-wrap">
                         {item.cmd}
                       </pre>
                       <button
@@ -1745,7 +1745,7 @@ return (
                           e.stopPropagation();
                           handleCopy(item.cmd, `lab-${item.id}`);
                         }}
-                        className="absolute top-2 right-2 p-1.5 rounded-lg bg-stone-800 text-stone-300 hover:text-white transition cursor-pointer"
+                        className="absolute top-2 right-2 p-1.5 rounded-lg bg-[#262626] text-neutral-300 hover:text-white transition cursor-pointer"
                         title="Copy command"
                       >
                         {copiedKey === `lab-${item.id}` ? <Check size={13} className="text-emerald-400" /> : <Copy size={13} />}
@@ -1760,16 +1760,16 @@ return (
 
         {/* TAB 4: KNOWLEDGE CHECK (10 Questions) */}
         {activeTab === "quiz" && (
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm space-y-8">
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-stone-200">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-8">
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <span className="text-xs font-mono font-bold text-[#ea580c] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
                   ASSESSMENT
                 </span>
-                <h2 className="text-2xl font-bold text-stone-900 mt-2">
+                <h2 className="text-2xl font-bold text-[#111111] mt-2">
                   Module 20 Technical Knowledge Check
                 </h2>
-                <p className="text-stone-700 text-xs mt-1">
+                <p className="text-[#555555] text-xs mt-1">
                   10 comprehensive questions on IDS/IPS architecture, Suricata/Snort 3 rules, Zeek correlation, and SOC triage.
                 </p>
               </div>
@@ -1777,14 +1777,14 @@ return (
               {quizSubmitted ? (
                 <div className="flex items-center gap-3">
                   <div className="text-right">
-                    <div className="text-xs text-stone-700">Final Score</div>
-                    <div className="text-lg font-bold font-mono text-[#ea580c]">
+                    <div className="text-xs text-[#555555]">Final Score</div>
+                    <div className="text-lg font-bold font-mono text-[#C2410C]">
                       {calculateScore()} / {quizQuestions.length} ({Math.round((calculateScore() / quizQuestions.length) * 100)}%)
                     </div>
                   </div>
                   <button
                     onClick={resetQuiz}
-                    className="px-4 py-2 rounded-xl bg-stone-900 text-white text-xs font-bold hover:bg-[#ea580c] transition cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer"
                   >
                     Retake Quiz
                   </button>
@@ -1795,8 +1795,8 @@ return (
                   disabled={Object.keys(quizAnswers).length < quizQuestions.length}
                   className={`px-5 py-2.5 rounded-xl text-xs font-bold transition ${
                     Object.keys(quizAnswers).length === quizQuestions.length
-                      ? "bg-[#ea580c] text-white hover:bg-orange-700 cursor-pointer"
-                      : "bg-stone-200 text-stone-700 cursor-not-allowed"
+                      ? "bg-[#C2410C] text-white hover:bg-orange-700 cursor-pointer"
+                      : "bg-[#E5E5E5] text-[#555555] cursor-not-allowed"
                   }`}
                 >
                   Submit Answers ({Object.keys(quizAnswers).length}/{quizQuestions.length})
@@ -1806,19 +1806,19 @@ return (
 
             <div className="space-y-6">
               {quizQuestions.map((q, idx) => (
-                <div key={q.id} className="p-5 rounded-2xl bg-[#f6f4ee] border border-stone-200">
+                <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div className="flex items-start gap-3 mb-3">
-                    <span className="w-6 h-6 rounded-lg bg-stone-900 text-white text-xs font-mono font-bold flex items-center justify-center shrink-0">
+                    <span className="w-6 h-6 rounded-lg bg-[#111111] text-white text-xs font-mono font-bold flex items-center justify-center shrink-0">
                       {idx + 1}
                     </span>
-                    <h4 className="text-sm font-bold text-stone-900 leading-snug">{q.question}</h4>
+                    <h4 className="text-sm font-bold text-[#111111] leading-snug">{q.question}</h4>
                   </div>
 
                   <div className="space-y-2 mt-3 pl-9">
                     {q.options.map((opt, optIdx) => {
                       const isSelected = quizAnswers[q.id] === optIdx;
                       const isCorrect = q.correct === optIdx;
-                      let btnStyle = "bg-white border-stone-200 text-stone-800 hover:border-stone-400";
+                      let btnStyle = "bg-white border-[#E5E5E5] text-[#111111] hover:border-[#6B6B6B]";
 
                       if (quizSubmitted) {
                         if (isCorrect) {
@@ -1826,10 +1826,10 @@ return (
                         } else if (isSelected && !isCorrect) {
                           btnStyle = "bg-rose-100 border-rose-400 text-rose-950 font-medium";
                         } else {
-                          btnStyle = "bg-white/50 border-stone-200 text-stone-700 opacity-60";
+                          btnStyle = "bg-white/50 border-[#E5E5E5] text-[#555555] opacity-60";
                         }
                       } else if (isSelected) {
-                        btnStyle = "bg-orange-50 border-[#ea580c] text-[#ea580c] font-bold";
+                        btnStyle = "bg-orange-50 border-[#C2410C] text-[#C2410C] font-bold";
                       }
 
                       return (
@@ -1847,8 +1847,8 @@ return (
                   </div>
 
                   {quizSubmitted && (
-                    <div className="mt-3 pl-9 text-xs text-stone-600 bg-stone-100 p-3 rounded-xl border border-stone-200">
-                      <span className="font-bold text-stone-800 block mb-0.5">Rationale:</span>
+                    <div className="mt-3 pl-9 text-xs text-[#555555] bg-[#F4F4F5] p-3 rounded-xl border border-[#E5E5E5]">
+                      <span className="font-bold text-[#111111] block mb-0.5">Rationale:</span>
                       {q.explanation}
                     </div>
                   )}
@@ -1860,23 +1860,23 @@ return (
 
         {/* TAB 5: SRE INCIDENT REPORT DELIVERABLE */}
         {activeTab === "audit" && (
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-stone-200">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <span className="text-xs font-mono font-bold text-[#ea580c] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
                   DELIVERABLE TEMPLATE
                 </span>
-                <h2 className="text-2xl font-bold text-stone-900 mt-2">
+                <h2 className="text-2xl font-bold text-[#111111] mt-2">
                   SOC Incident Assessment &amp; Detection Engineering Report
                 </h2>
-                <p className="text-stone-700 text-xs mt-1">
+                <p className="text-[#555555] text-xs mt-1">
                   Ready-to-use Markdown post-incident review deliverable for SOC engineering and detection audits.
                 </p>
               </div>
 
               <button
                 onClick={() => handleCopy(socIncidentReport, "soc-report")}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-stone-900 text-white text-xs font-bold hover:bg-[#ea580c] transition cursor-pointer shadow-sm"
+                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer shadow-sm"
               >
                 {copiedKey === "soc-report" ? (
                   <>
@@ -1892,20 +1892,20 @@ return (
               </button>
             </div>
 
-            <div className="bg-stone-950 rounded-2xl p-5 border border-stone-800 font-mono text-[11px] text-stone-300 max-h-96 overflow-y-auto leading-relaxed whitespace-pre-wrap">
+            <div className="bg-[#111111] rounded-2xl p-5 border border-[#111111] font-mono text-[11px] text-neutral-300 max-h-96 overflow-y-auto leading-relaxed whitespace-pre-wrap">
               {socIncidentReport}
             </div>
           </div>
         )}
 
         {/* Footer Navigation Bar */}
-        <div className="module-footer-nav mt-10 pt-6 border-t border-[#e7e3da] flex flex-wrap items-center justify-between gap-4">
+        <div className="module-footer-nav mt-10 pt-6 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
           <button
             onClick={() => {
               navigate("/learning/networks/attacks-defenses");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#e7e3da] bg-white text-xs font-bold text-stone-700 hover:border-orange-300 hover:text-[#ea580c] transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#C2410C] transition cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 19 — Attacks &amp; Countermeasures</span>
@@ -1916,7 +1916,7 @@ return (
               navigate("/learning/networks/network-automation");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-stone-900 text-xs font-bold text-white hover:bg-[#ea580c] transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-xs font-bold text-white hover:bg-[#C2410C] transition cursor-pointer"
           >
             <span>Next: Module 21 — Network Programming &amp; Automation</span>
             <ArrowRight size={16} />

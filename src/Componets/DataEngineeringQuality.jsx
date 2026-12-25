@@ -522,12 +522,12 @@ data_contract:
   };
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-stone-900 font-sans selection:bg-orange-500 selection:text-white pb-24">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] font-sans selection:bg-orange-500 selection:text-white pb-24">
       {/* Universal Module Navigation */}
       <ModuleNav currentModuleId="data-quality-lineage" />
 
       {/* Top Hero Section */}
-      <header className="border-b border-[#e7e3da] bg-white/80 backdrop-blur-md sticky top-0 z-30">
+      <header className="border-b border-[#E5E5E5] bg-white/80  sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
@@ -535,16 +535,16 @@ data_contract:
                 <span className="px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
                   Module 14
                 </span>
-                <span className="text-stone-400 text-xs">•</span>
-                <span className="text-stone-600 text-xs font-medium">Data Engineering Master Course</span>
-                <span className="text-stone-400 text-xs">•</span>
+                <span className="text-neutral-400 text-xs">•</span>
+                <span className="text-[#555555] text-xs font-medium">Data Engineering Master Course</span>
+                <span className="text-neutral-400 text-xs">•</span>
                 <span className="text-orange-600 text-xs font-bold">Advanced Level</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-stone-900 tracking-tight flex items-center gap-3">
-                <ShieldCheck className="text-[#f97316] w-8 h-8 sm:w-9 sm:h-9 shrink-0" />
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#111111] tracking-tight flex items-center gap-3">
+                <ShieldCheck className="text-[#FF6B2C] w-8 h-8 sm:w-9 sm:h-9 shrink-0" />
                 <span>Data Quality, Testing, Metadata & Lineage</span>
               </h1>
-              <p className="text-stone-600 text-sm sm:text-base mt-1.5 max-w-4xl">
+              <p className="text-[#555555] text-sm sm:text-base mt-1.5 max-w-4xl">
                 The comprehensive handbook for production data trust: data profiling, rule-based validation, schema registries, referential integrity, automated testing, statistical anomaly detection, active metadata, data contracts, and column-level impact lineage.
               </p>
             </div>
@@ -553,7 +553,7 @@ data_contract:
             <div className="flex items-center gap-2">
               <button
                 onClick={goBack}
-                className="px-4 py-2 rounded-xl bg-white border border-[#e7e3da] text-stone-700 hover:bg-stone-50 font-semibold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA] font-semibold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5 cursor-pointer"
               >
                 <ArrowLeft size={16} />
                 <span>Back</span>
@@ -562,13 +562,13 @@ data_contract:
           </div>
 
           {/* Master 2-Mode Switcher */}
-          <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-[#e7e3da] pt-4">
+          <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-[#E5E5E5] pt-4">
             <button
               onClick={() => setActiveTab("curriculum")}
               className={`px-4 py-2 rounded-xl font-bold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer ${
                 activeTab === "curriculum"
                   ? "bg-orange-600 text-white shadow-sm"
-                  : "bg-white text-stone-700 border border-[#e7e3da] hover:bg-stone-50"
+                  : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
               }`}
             >
               <BookOpen size={16} />
@@ -580,7 +580,7 @@ data_contract:
               className={`px-4 py-2 rounded-xl font-bold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer ${
                 activeTab === "workbench"
                   ? "bg-orange-600 text-white shadow-sm"
-                  : "bg-white text-stone-700 border border-[#e7e3da] hover:bg-stone-50"
+                  : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
               }`}
             >
               <Sparkles size={16} />
@@ -599,90 +599,90 @@ data_contract:
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
             {/* Table of contents sidebar */}
             <aside className="lg:col-span-1 hidden lg:block">
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-5 sticky top-32 shadow-sm space-y-4 max-h-[calc(100vh-160px)] overflow-y-auto [scrollbar-width:thin]">
-                <div className="flex items-center gap-2 pb-2 border-b border-[#e7e3da]">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-5 sticky top-32 shadow-sm space-y-4 max-h-[calc(100vh-160px)] overflow-y-auto [scrollbar-width:thin]">
+                <div className="flex items-center gap-2 pb-2 border-b border-[#E5E5E5]">
                   <FileText className="text-orange-600" size={18} />
-                  <span className="font-bold text-sm text-stone-900 uppercase tracking-wide">
+                  <span className="font-bold text-sm text-[#111111] uppercase tracking-wide">
                     Module Index (25)
                   </span>
                 </div>
                 <nav className="space-y-1 text-xs">
-                  <a href="#overview" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-stone-600 transition font-medium">
+                  <a href="#overview" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
                     0. Overview & Roadmap
                   </a>
-                  <a href="#section-1" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-stone-600 transition font-medium">
+                  <a href="#section-1" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
                     1. Introduction to Data Quality
                   </a>
-                  <a href="#section-2" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-stone-600 transition font-medium">
+                  <a href="#section-2" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
                     2. Dimensions of Data Quality
                   </a>
-                  <a href="#section-3" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-stone-600 transition font-medium">
+                  <a href="#section-3" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
                     3. Data Profiling
                   </a>
-                  <a href="#section-4" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-stone-600 transition font-medium">
+                  <a href="#section-4" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
                     4. Data Validation Techniques
                   </a>
-                  <a href="#section-5" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-stone-600 transition font-medium">
+                  <a href="#section-5" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
                     5. Schema Validation
                   </a>
-                  <a href="#section-6" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-stone-600 transition font-medium">
+                  <a href="#section-6" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
                     6. Null and Duplicate Detection
                   </a>
-                  <a href="#section-7" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-stone-600 transition font-medium">
+                  <a href="#section-7" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
                     7. Referential Integrity
                   </a>
-                  <a href="#section-8" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-stone-600 transition font-medium">
+                  <a href="#section-8" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
                     8. Data Freshness Checks
                   </a>
-                  <a href="#section-9" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-stone-600 transition font-medium">
+                  <a href="#section-9" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
                     9. Data Reconciliation
                   </a>
-                  <a href="#section-10" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-stone-600 transition font-medium">
+                  <a href="#section-10" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
                     10. Anomaly Detection
                   </a>
-                  <a href="#section-11" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-stone-600 transition font-medium">
+                  <a href="#section-11" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
                     11. Automated Quality Testing
                   </a>
-                  <a href="#section-12" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-stone-600 transition font-medium">
+                  <a href="#section-12" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
                     12. Unit and Integration Testing
                   </a>
-                  <a href="#section-13" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-stone-600 transition font-medium">
+                  <a href="#section-13" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
                     13. Pipeline Testing
                   </a>
-                  <a href="#section-14" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-stone-600 transition font-medium">
+                  <a href="#section-14" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
                     14. Data Contracts
                   </a>
-                  <a href="#section-15" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-stone-600 transition font-medium">
+                  <a href="#section-15" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
                     15. Metadata Management
                   </a>
-                  <a href="#section-16" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-stone-600 transition font-medium">
+                  <a href="#section-16" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
                     16. Data Catalog Architecture
                   </a>
-                  <a href="#section-17" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-stone-600 transition font-medium">
+                  <a href="#section-17" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
                     17. Lineage and Impact Analysis
                   </a>
-                  <a href="#section-18" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-stone-600 transition font-medium">
+                  <a href="#section-18" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
                     18. Ownership and Stewardship
                   </a>
-                  <a href="#section-19" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-stone-600 transition font-medium">
+                  <a href="#section-19" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
                     19. Quality Monitoring & Reporting
                   </a>
-                  <a href="#section-20" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-stone-600 transition font-medium">
+                  <a href="#section-20" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
                     20. Real-World Architecture
                   </a>
-                  <a href="#section-21" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-stone-600 transition font-medium">
+                  <a href="#section-21" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
                     21. Practical Laboratory
                   </a>
-                  <a href="#section-22" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-stone-600 transition font-medium">
+                  <a href="#section-22" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
                     22. Common Mistakes
                   </a>
-                  <a href="#section-23" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-stone-600 transition font-medium">
+                  <a href="#section-23" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
                     23. Interview Questions & Answers
                   </a>
-                  <a href="#section-24" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-stone-600 transition font-medium">
+                  <a href="#section-24" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
                     24. Final Revision Matrix
                   </a>
-                  <a href="#section-25" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-stone-600 transition font-medium">
+                  <a href="#section-25" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
                     25. Learning Resources
                   </a>
                 </nav>
@@ -702,13 +702,13 @@ data_contract:
         {activeTab === "workbench" && (
           <div className="space-y-8">
             {/* Workbench Navigation Pills */}
-            <div className="flex flex-wrap items-center gap-2 bg-white p-3 rounded-2xl border border-[#e7e3da] shadow-sm">
+            <div className="flex flex-wrap items-center gap-2 bg-white p-3 rounded-2xl border border-[#E5E5E5] shadow-sm">
               <button
                 onClick={() => setActiveWorkbench("profiler")}
                 className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "profiler"
                     ? "bg-orange-600 text-white"
-                    : "text-stone-700 hover:bg-stone-100"
+                    : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
                 <Activity size={16} />
@@ -720,7 +720,7 @@ data_contract:
                 className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "sieve"
                     ? "bg-orange-600 text-white"
-                    : "text-stone-700 hover:bg-stone-100"
+                    : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
                 <Filter size={16} />
@@ -732,7 +732,7 @@ data_contract:
                 className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "anomaly"
                     ? "bg-orange-600 text-white"
-                    : "text-stone-700 hover:bg-stone-100"
+                    : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
                 <BarChart3 size={16} />
@@ -744,7 +744,7 @@ data_contract:
                 className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "reconciliation"
                     ? "bg-orange-600 text-white"
-                    : "text-stone-700 hover:bg-stone-100"
+                    : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
                 <Hash size={16} />
@@ -756,7 +756,7 @@ data_contract:
                 className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "lineage"
                     ? "bg-orange-600 text-white"
-                    : "text-stone-700 hover:bg-stone-100"
+                    : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
                 <GitBranch size={16} />
@@ -768,7 +768,7 @@ data_contract:
                 className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "contracts_quiz"
                     ? "bg-orange-600 text-white"
-                    : "text-stone-700 hover:bg-stone-100"
+                    : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
                 <ShieldAlert size={16} />
@@ -781,24 +781,24 @@ data_contract:
             {/* ---------------------------------------------------- */}
             {activeWorkbench === "profiler" && (
               <div className="space-y-6">
-                <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-sm space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e7e3da] pb-4">
+                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4">
                     <div>
                       <span className="text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
                         Workbench 1 · Dataset Health Profiling
                       </span>
-                      <h2 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                      <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                         Data Quality Dimension Profiler & Health Scorer
                       </h2>
-                      <p className="text-stone-600 text-xs sm:text-sm mt-1">
+                      <p className="text-[#555555] text-xs sm:text-sm mt-1">
                         Inspect a realistic incoming dataset with real-world nulls, format violations, negative amounts, and duplicates. Adjust dimension weights to observe real-time health score changes.
                       </p>
                     </div>
 
                     {/* Overall Score Badge */}
-                    <div className="flex items-center gap-3 bg-stone-50 border border-[#e7e3da] rounded-xl px-4 py-2.5">
+                    <div className="flex items-center gap-3 bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl px-4 py-2.5">
                       <div className="text-right">
-                        <div className="text-xs text-stone-500 font-semibold uppercase">Overall Quality</div>
+                        <div className="text-xs text-[#6B6B6B] font-semibold uppercase">Overall Quality</div>
                         <div className={`text-2xl font-black ${
                           profileStats.weightedQualityScore >= 90 ? "text-emerald-600" :
                           profileStats.weightedQualityScore >= 75 ? "text-amber-600" : "text-rose-600"
@@ -816,41 +816,41 @@ data_contract:
                   {/* 6 Dimension Score Grid */}
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
                     <div className="p-3.5 rounded-xl bg-orange-50/50 border border-orange-200">
-                      <div className="text-xs font-bold text-stone-600">Accuracy</div>
-                      <div className="text-xl font-black text-stone-900 mt-1">{profileStats.accuracyScore}%</div>
-                      <div className="text-[11px] text-stone-500 mt-1">Outliers: {profileStats.extremeOutliers}</div>
+                      <div className="text-xs font-bold text-[#555555]">Accuracy</div>
+                      <div className="text-xl font-black text-[#111111] mt-1">{profileStats.accuracyScore}%</div>
+                      <div className="text-[11px] text-[#6B6B6B] mt-1">Outliers: {profileStats.extremeOutliers}</div>
                     </div>
                     <div className="p-3.5 rounded-xl bg-orange-50/50 border border-orange-200">
-                      <div className="text-xs font-bold text-stone-600">Completeness</div>
-                      <div className="text-xl font-black text-stone-900 mt-1">{profileStats.completenessScore}%</div>
-                      <div className="text-[11px] text-stone-500 mt-1">Null emails: {profileStats.nullEmails}</div>
+                      <div className="text-xs font-bold text-[#555555]">Completeness</div>
+                      <div className="text-xl font-black text-[#111111] mt-1">{profileStats.completenessScore}%</div>
+                      <div className="text-[11px] text-[#6B6B6B] mt-1">Null emails: {profileStats.nullEmails}</div>
                     </div>
                     <div className="p-3.5 rounded-xl bg-orange-50/50 border border-orange-200">
-                      <div className="text-xs font-bold text-stone-600">Uniqueness</div>
-                      <div className="text-xl font-black text-stone-900 mt-1">{profileStats.uniquenessScore}%</div>
-                      <div className="text-[11px] text-stone-500 mt-1">Duplicate IDs: {profileStats.dupCount}</div>
+                      <div className="text-xs font-bold text-[#555555]">Uniqueness</div>
+                      <div className="text-xl font-black text-[#111111] mt-1">{profileStats.uniquenessScore}%</div>
+                      <div className="text-[11px] text-[#6B6B6B] mt-1">Duplicate IDs: {profileStats.dupCount}</div>
                     </div>
                     <div className="p-3.5 rounded-xl bg-orange-50/50 border border-orange-200">
-                      <div className="text-xs font-bold text-stone-600">Validity</div>
-                      <div className="text-xl font-black text-stone-900 mt-1">{profileStats.validityScore}%</div>
-                      <div className="text-[11px] text-stone-500 mt-1">Range/Enum fails: {profileStats.invalidAges + profileStats.negativeAmounts}</div>
+                      <div className="text-xs font-bold text-[#555555]">Validity</div>
+                      <div className="text-xl font-black text-[#111111] mt-1">{profileStats.validityScore}%</div>
+                      <div className="text-[11px] text-[#6B6B6B] mt-1">Range/Enum fails: {profileStats.invalidAges + profileStats.negativeAmounts}</div>
                     </div>
                     <div className="p-3.5 rounded-xl bg-orange-50/50 border border-orange-200">
-                      <div className="text-xs font-bold text-stone-600">Consistency</div>
-                      <div className="text-xl font-black text-stone-900 mt-1">{profileStats.consistencyScore}%</div>
-                      <div className="text-[11px] text-stone-500 mt-1">Standardized cities</div>
+                      <div className="text-xs font-bold text-[#555555]">Consistency</div>
+                      <div className="text-xl font-black text-[#111111] mt-1">{profileStats.consistencyScore}%</div>
+                      <div className="text-[11px] text-[#6B6B6B] mt-1">Standardized cities</div>
                     </div>
                     <div className="p-3.5 rounded-xl bg-orange-50/50 border border-orange-200">
-                      <div className="text-xs font-bold text-stone-600">Freshness</div>
-                      <div className="text-xl font-black text-stone-900 mt-1">{profileStats.freshnessScore}%</div>
-                      <div className="text-[11px] text-stone-500 mt-1">Lag: 4.2 minutes</div>
+                      <div className="text-xs font-bold text-[#555555]">Freshness</div>
+                      <div className="text-xl font-black text-[#111111] mt-1">{profileStats.freshnessScore}%</div>
+                      <div className="text-[11px] text-[#6B6B6B] mt-1">Lag: 4.2 minutes</div>
                     </div>
                   </div>
 
                   {/* Weight Sliders */}
-                  <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#e7e3da] space-y-3">
+                  <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#E5E5E5] space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-stone-800 uppercase tracking-wide flex items-center gap-1.5">
+                      <span className="text-xs font-bold text-[#111111] uppercase tracking-wide flex items-center gap-1.5">
                         <SlidersVertical size={14} className="text-orange-600" />
                         Custom Dimension Weight Configuration
                       </span>
@@ -864,7 +864,7 @@ data_contract:
                     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
                       {Object.keys(dimensionWeights).map(dim => (
                         <div key={dim} className="space-y-1">
-                          <div className="flex justify-between text-xs text-stone-600 capitalize">
+                          <div className="flex justify-between text-xs text-[#555555] capitalize">
                             <span>{dim}</span>
                             <span className="font-bold">{dimensionWeights[dim]}%</span>
                           </div>
@@ -883,13 +883,13 @@ data_contract:
 
                   {/* Sample Dataset Table */}
                   <div className="space-y-2">
-                    <div className="text-xs font-bold text-stone-700 flex items-center justify-between">
+                    <div className="text-xs font-bold text-[#555555] flex items-center justify-between">
                       <span>Incoming Raw Customers & Orders Batch (10 Records)</span>
-                      <span className="text-stone-500">Flags highlighted inline</span>
+                      <span className="text-[#6B6B6B]">Flags highlighted inline</span>
                     </div>
-                    <div className="overflow-x-auto rounded-xl border border-[#e7e3da]">
+                    <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
                       <table className="w-full text-left text-xs">
-                        <thead className="bg-[#faf8f5] text-stone-900 border-b border-[#e7e3da] font-semibold">
+                        <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                           <tr>
                             <th className="px-3 py-2.5">ID</th>
                             <th className="px-3 py-2.5">Customer Name</th>
@@ -901,7 +901,7 @@ data_contract:
                             <th className="px-3 py-2.5">Audit Note</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#e7e3da]">
+                        <tbody className="divide-y divide-[#E5E5E5]">
                           {rawDataset.map((row, idx) => {
                             const isDup = row.name.includes("Dup");
                             const isNullEmail = row.email === null || row.email === "";
@@ -912,29 +912,29 @@ data_contract:
 
                             return (
                               <tr key={idx} className={idx % 2 === 0 ? "bg-white" : "bg-[#fcfbf9]"}>
-                                <td className={`px-3 py-2 font-mono font-bold ${isDup ? "text-rose-600 bg-rose-50" : "text-stone-800"}`}>
+                                <td className={`px-3 py-2 font-mono font-bold ${isDup ? "text-rose-600 bg-rose-50" : "text-[#111111]"}`}>
                                   {row.id}
                                 </td>
-                                <td className="px-3 py-2 text-stone-800 font-medium">{row.name}</td>
-                                <td className={`px-3 py-2 ${isNullEmail ? "text-rose-600 font-bold bg-rose-50/60" : "text-stone-600"}`}>
+                                <td className="px-3 py-2 text-[#111111] font-medium">{row.name}</td>
+                                <td className={`px-3 py-2 ${isNullEmail ? "text-rose-600 font-bold bg-rose-50/60" : "text-[#555555]"}`}>
                                   {row.email === null ? "NULL" : row.email === "" ? "'' (Empty String)" : row.email}
                                 </td>
-                                <td className={`px-3 py-2 ${isBadAge ? "text-rose-600 font-bold bg-rose-50/60" : "text-stone-700"}`}>
+                                <td className={`px-3 py-2 ${isBadAge ? "text-rose-600 font-bold bg-rose-50/60" : "text-[#555555]"}`}>
                                   {row.age}
                                 </td>
-                                <td className={`px-3 py-2 font-mono ${isNegAmount || isExtreme ? "text-rose-600 font-bold bg-rose-50/60" : "text-stone-700"}`}>
+                                <td className={`px-3 py-2 font-mono ${isNegAmount || isExtreme ? "text-rose-600 font-bold bg-rose-50/60" : "text-[#555555]"}`}>
                                   ₹{row.amount.toLocaleString()}
                                 </td>
-                                <td className={`px-3 py-2 ${isBadStatus ? "text-rose-600 font-bold bg-rose-50/60" : "text-stone-700"}`}>
+                                <td className={`px-3 py-2 ${isBadStatus ? "text-rose-600 font-bold bg-rose-50/60" : "text-[#555555]"}`}>
                                   {row.status}
                                 </td>
-                                <td className="px-3 py-2 text-stone-600">{row.city || "NULL"}</td>
+                                <td className="px-3 py-2 text-[#555555]">{row.city || "NULL"}</td>
                                 <td className="px-3 py-2 text-[11px]">
                                   {isDup && <span className="text-rose-600 font-semibold">[Duplicate ID] </span>}
                                   {isNullEmail && <span className="text-amber-600 font-semibold">[Missing Email] </span>}
                                   {isBadAge && <span className="text-rose-600 font-semibold">[Invalid Age Range] </span>}
                                   {isNegAmount && <span className="text-rose-600 font-semibold">[Negative Amount] </span>}
-                                  {isExtreme && <span className="text-purple-600 font-semibold">[Statistical Outlier] </span>}
+                                  {isExtreme && <span className="text-[#C2410C] font-semibold">[Statistical Outlier] </span>}
                                   {isBadStatus && <span className="text-rose-600 font-semibold">[Invalid Status Enum] </span>}
                                   {!isDup && !isNullEmail && !isBadAge && !isNegAmount && !isExtreme && !isBadStatus && (
                                     <span className="text-emerald-600 font-medium">Valid</span>
@@ -956,26 +956,26 @@ data_contract:
             {/* ---------------------------------------------------- */}
             {activeWorkbench === "sieve" && (
               <div className="space-y-6">
-                <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-sm space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e7e3da] pb-4">
+                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4">
                     <div>
                       <span className="text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
                         Workbench 2 · Stream Sieve
                       </span>
-                      <h2 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                      <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                         Live Rule-Based Validation & Quarantine (DLQ) Sieve
                       </h2>
-                      <p className="text-stone-600 text-xs sm:text-sm mt-1">
+                      <p className="text-[#555555] text-xs sm:text-sm mt-1">
                         Demonstrates real-world stream processing: valid transactions move directly into warehouse fact tables, while rule-violating transactions are safely diverted into the Dead-Letter Queue (DLQ) for audit.
                       </p>
                     </div>
 
                     {/* Filter controls */}
-                    <div className="flex items-center gap-1.5 bg-[#faf8f5] p-1 rounded-xl border border-[#e7e3da]">
+                    <div className="flex items-center gap-1.5 bg-[#faf8f5] p-1 rounded-xl border border-[#E5E5E5]">
                       <button
                         onClick={() => setStreamFilter("all")}
                         className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                          streamFilter === "all" ? "bg-stone-900 text-white" : "text-stone-600 hover:bg-stone-200"
+                          streamFilter === "all" ? "bg-[#111111] text-white" : "text-[#555555] hover:bg-[#E5E5E5]"
                         }`}
                       >
                         All (7)
@@ -983,7 +983,7 @@ data_contract:
                       <button
                         onClick={() => setStreamFilter("valid")}
                         className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                          streamFilter === "valid" ? "bg-emerald-600 text-white" : "text-stone-600 hover:bg-stone-200"
+                          streamFilter === "valid" ? "bg-emerald-600 text-white" : "text-[#555555] hover:bg-[#E5E5E5]"
                         }`}
                       >
                         Valid (3)
@@ -991,7 +991,7 @@ data_contract:
                       <button
                         onClick={() => setStreamFilter("quarantine")}
                         className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                          streamFilter === "quarantine" ? "bg-rose-600 text-white" : "text-stone-600 hover:bg-stone-200"
+                          streamFilter === "quarantine" ? "bg-rose-600 text-white" : "text-[#555555] hover:bg-[#E5E5E5]"
                         }`}
                       >
                         Quarantined DLQ (4)
@@ -1001,40 +1001,40 @@ data_contract:
 
                   {/* 4 Active Validation Rules */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-                    <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
-                      <div className="font-bold text-stone-800 flex items-center gap-1.5">
+                    <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                      <div className="font-bold text-[#111111] flex items-center gap-1.5">
                         <CheckCircle size={14} className="text-emerald-600" />
                         Rule 1: Domain Check
                       </div>
-                      <div className="font-mono text-stone-600">amount &gt; 0</div>
+                      <div className="font-mono text-[#555555]">amount &gt; 0</div>
                     </div>
-                    <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
-                      <div className="font-bold text-stone-800 flex items-center gap-1.5">
+                    <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                      <div className="font-bold text-[#111111] flex items-center gap-1.5">
                         <CheckCircle size={14} className="text-emerald-600" />
                         Rule 2: Not-Null Check
                       </div>
-                      <div className="font-mono text-stone-600">customer_id IS NOT NULL</div>
+                      <div className="font-mono text-[#555555]">customer_id IS NOT NULL</div>
                     </div>
-                    <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
-                      <div className="font-bold text-stone-800 flex items-center gap-1.5">
+                    <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                      <div className="font-bold text-[#111111] flex items-center gap-1.5">
                         <CheckCircle size={14} className="text-emerald-600" />
                         Rule 3: Enum Constraint
                       </div>
-                      <div className="font-mono text-stone-600">status IN ('pending', 'completed', 'cancelled')</div>
+                      <div className="font-mono text-[#555555]">status IN ('pending', 'completed', 'cancelled')</div>
                     </div>
-                    <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
-                      <div className="font-bold text-stone-800 flex items-center gap-1.5">
+                    <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                      <div className="font-bold text-[#111111] flex items-center gap-1.5">
                         <CheckCircle size={14} className="text-emerald-600" />
                         Rule 4: Freshness Bounds
                       </div>
-                      <div className="font-mono text-stone-600">order_date &lt;= CURRENT_DATE</div>
+                      <div className="font-mono text-[#555555]">order_date &lt;= CURRENT_DATE</div>
                     </div>
                   </div>
 
                   {/* Sieve Table */}
-                  <div className="overflow-x-auto rounded-xl border border-[#e7e3da]">
+                  <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-[#faf8f5] text-stone-900 border-b border-[#e7e3da] font-semibold">
+                      <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                         <tr>
                           <th className="px-3 py-2.5">TX ID</th>
                           <th className="px-3 py-2.5">Customer ID</th>
@@ -1046,7 +1046,7 @@ data_contract:
                           <th className="px-3 py-2.5">Validation Reason</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#e7e3da]">
+                      <tbody className="divide-y divide-[#E5E5E5]">
                         {validatedStream
                           .filter(r => {
                             if (streamFilter === "valid") return r.isValid;
@@ -1055,22 +1055,22 @@ data_contract:
                           })
                           .map((row, idx) => (
                             <tr key={idx} className={row.isValid ? "bg-white hover:bg-emerald-50/20" : "bg-rose-50/30 hover:bg-rose-50/50"}>
-                              <td className="px-3 py-2 font-mono font-bold text-stone-900">{row.txId}</td>
-                              <td className="px-3 py-2 font-mono text-stone-700">{row.customerId || "NULL"}</td>
-                              <td className={`px-3 py-2 font-mono ${row.amount < 0 ? "text-rose-600 font-bold" : "text-stone-700"}`}>
+                              <td className="px-3 py-2 font-mono font-bold text-[#111111]">{row.txId}</td>
+                              <td className="px-3 py-2 font-mono text-[#555555]">{row.customerId || "NULL"}</td>
+                              <td className={`px-3 py-2 font-mono ${row.amount < 0 ? "text-rose-600 font-bold" : "text-[#555555]"}`}>
                                 {row.amount}
                               </td>
-                              <td className="px-3 py-2 text-stone-600">{row.currency}</td>
+                              <td className="px-3 py-2 text-[#555555]">{row.currency}</td>
                               <td className="px-3 py-2">
                                 <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                                   row.status === "completed" ? "bg-emerald-100 text-emerald-800" :
                                   row.status === "pending" ? "bg-amber-100 text-amber-800" :
-                                  row.status === "cancelled" ? "bg-stone-200 text-stone-700" : "bg-rose-100 text-rose-800"
+                                  row.status === "cancelled" ? "bg-[#E5E5E5] text-[#555555]" : "bg-rose-100 text-rose-800"
                                 }`}>
                                   {row.status}
                                 </span>
                               </td>
-                              <td className="px-3 py-2 text-stone-600">{row.date}</td>
+                              <td className="px-3 py-2 text-[#555555]">{row.date}</td>
                               <td className="px-3 py-2">
                                 <span className={`px-2 py-0.5 rounded font-bold text-[11px] flex items-center gap-1 w-fit ${
                                   row.isValid ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"
@@ -1079,7 +1079,7 @@ data_contract:
                                   {row.route}
                                 </span>
                               </td>
-                              <td className="px-3 py-2 font-mono text-[11px] text-stone-600">
+                              <td className="px-3 py-2 font-mono text-[11px] text-[#555555]">
                                 {row.reason || <span className="text-emerald-700">All 4 rules satisfied</span>}
                               </td>
                             </tr>
@@ -1096,15 +1096,15 @@ data_contract:
             {/* ---------------------------------------------------- */}
             {activeWorkbench === "anomaly" && (
               <div className="space-y-6">
-                <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-sm space-y-6">
-                  <div className="border-b border-[#e7e3da] pb-4">
+                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-6">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <span className="text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
                       Workbench 3 · Statistical Outliers
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                       Statistical (Z-Score & IQR) & Time-Series Anomaly Detector
                     </h2>
-                    <p className="text-stone-600 text-xs sm:text-sm mt-1">
+                    <p className="text-[#555555] text-xs sm:text-sm mt-1">
                       Discover both statistical outliers in continuous numerical fields and dramatic hourly volume drops in ingestion pipelines using mathematical formulas.
                     </p>
                   </div>
@@ -1112,12 +1112,12 @@ data_contract:
                   {/* Part A: Z-Score & IQR Outliers */}
                   <div className="space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <h3 className="font-bold text-stone-900 text-sm flex items-center gap-2">
+                      <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
                         <span className="w-2 h-2 rounded-full bg-orange-500" />
                         Part A: Mathematical Z-Score & Interquartile Range (IQR) Analysis
                       </h3>
                       <div className="flex items-center gap-2 text-xs">
-                        <span className="text-stone-600">Z-Score Cutoff:</span>
+                        <span className="text-[#555555]">Z-Score Cutoff:</span>
                         <input
                           type="range"
                           min="1.5"
@@ -1133,27 +1133,27 @@ data_contract:
 
                     {/* Stats Summary Cards */}
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                      <div className="p-3 rounded-xl bg-[#faf8f5] border border-[#e7e3da]">
-                        <div className="text-stone-500">Sample Mean (&mu;)</div>
-                        <div className="text-lg font-bold text-stone-900 mt-0.5">₹{anomalyStats.mean}</div>
+                      <div className="p-3 rounded-xl bg-[#faf8f5] border border-[#E5E5E5]">
+                        <div className="text-[#6B6B6B]">Sample Mean (&mu;)</div>
+                        <div className="text-lg font-bold text-[#111111] mt-0.5">₹{anomalyStats.mean}</div>
                       </div>
-                      <div className="p-3 rounded-xl bg-[#faf8f5] border border-[#e7e3da]">
-                        <div className="text-stone-500">Std Deviation (&sigma;)</div>
-                        <div className="text-lg font-bold text-stone-900 mt-0.5">&plusmn;₹{anomalyStats.stdDev}</div>
+                      <div className="p-3 rounded-xl bg-[#faf8f5] border border-[#E5E5E5]">
+                        <div className="text-[#6B6B6B]">Std Deviation (&sigma;)</div>
+                        <div className="text-lg font-bold text-[#111111] mt-0.5">&plusmn;₹{anomalyStats.stdDev}</div>
                       </div>
-                      <div className="p-3 rounded-xl bg-[#faf8f5] border border-[#e7e3da]">
-                        <div className="text-stone-500">IQR (Q3 - Q1)</div>
-                        <div className="text-lg font-bold text-stone-900 mt-0.5">₹{anomalyStats.iqr}</div>
+                      <div className="p-3 rounded-xl bg-[#faf8f5] border border-[#E5E5E5]">
+                        <div className="text-[#6B6B6B]">IQR (Q3 - Q1)</div>
+                        <div className="text-lg font-bold text-[#111111] mt-0.5">₹{anomalyStats.iqr}</div>
                       </div>
-                      <div className="p-3 rounded-xl bg-[#faf8f5] border border-[#e7e3da]">
-                        <div className="text-stone-500">IQR Fences [Lower, Upper]</div>
-                        <div className="text-lg font-bold text-stone-900 mt-0.5">[{anomalyStats.lowerFence}, {anomalyStats.upperFence}]</div>
+                      <div className="p-3 rounded-xl bg-[#faf8f5] border border-[#E5E5E5]">
+                        <div className="text-[#6B6B6B]">IQR Fences [Lower, Upper]</div>
+                        <div className="text-lg font-bold text-[#111111] mt-0.5">[{anomalyStats.lowerFence}, {anomalyStats.upperFence}]</div>
                       </div>
                     </div>
 
                     {/* Numerical items pills */}
-                    <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#e7e3da] space-y-2">
-                      <div className="text-xs text-stone-600 font-semibold">Evaluated Transaction Amounts:</div>
+                    <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#E5E5E5] space-y-2">
+                      <div className="text-xs text-[#555555] font-semibold">Evaluated Transaction Amounts:</div>
                       <div className="flex flex-wrap gap-2">
                         {anomalyStats.items.map((item, idx) => (
                           <div
@@ -1161,7 +1161,7 @@ data_contract:
                             className={`px-3 py-1.5 rounded-xl border text-xs font-mono flex items-center gap-1.5 ${
                               item.isZOutlier
                                 ? "bg-rose-100 border-rose-300 text-rose-800 font-bold"
-                                : "bg-white border-[#e7e3da] text-stone-800"
+                                : "bg-white border-[#E5E5E5] text-[#111111]"
                             }`}
                           >
                             <span>₹{item.val}</span>
@@ -1170,21 +1170,21 @@ data_contract:
                           </div>
                         ))}
                       </div>
-                      <p className="text-[11px] text-stone-500 mt-1">
+                      <p className="text-[11px] text-[#6B6B6B] mt-1">
                         Notice how ₹980 has a Z-score of +3.82 and lies far above the upper IQR fence (₹193), triggering both statistical alarms.
                       </p>
                     </div>
                   </div>
 
                   {/* Part B: Time-Series Ingestion Volume Anomaly */}
-                  <div className="space-y-3 pt-4 border-t border-[#e7e3da]">
-                    <h3 className="font-bold text-stone-900 text-sm flex items-center gap-2">
+                  <div className="space-y-3 pt-4 border-t border-[#E5E5E5]">
+                    <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-orange-500" />
                       Part B: Time-Series Pipeline Ingestion Volume Monitoring
                     </h3>
-                    <div className="overflow-x-auto rounded-xl border border-[#e7e3da]">
+                    <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
                       <table className="w-full text-left text-xs">
-                        <thead className="bg-[#faf8f5] text-stone-900 border-b border-[#e7e3da] font-semibold">
+                        <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                           <tr>
                             <th className="px-3 py-2.5">Hour Window</th>
                             <th className="px-3 py-2.5">Expected Volume</th>
@@ -1194,16 +1194,16 @@ data_contract:
                             <th className="px-3 py-2.5">Health State</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#e7e3da]">
+                        <tbody className="divide-y divide-[#E5E5E5]">
                           {hourlyData.map((row, idx) => (
                             <tr key={idx} className={row.status === "CRITICAL_ANOMALY" ? "bg-rose-50/70" : "bg-white"}>
-                              <td className="px-3 py-2 font-mono font-bold text-stone-900">{row.hour}</td>
-                              <td className="px-3 py-2 font-mono text-stone-700">{row.expected.toLocaleString()}</td>
-                              <td className="px-3 py-2 font-mono font-bold text-stone-900">{row.actual.toLocaleString()}</td>
-                              <td className="px-3 py-2 font-mono text-[11px] text-stone-500">
+                              <td className="px-3 py-2 font-mono font-bold text-[#111111]">{row.hour}</td>
+                              <td className="px-3 py-2 font-mono text-[#555555]">{row.expected.toLocaleString()}</td>
+                              <td className="px-3 py-2 font-mono font-bold text-[#111111]">{row.actual.toLocaleString()}</td>
+                              <td className="px-3 py-2 font-mono text-[11px] text-[#6B6B6B]">
                                 |{row.actual} - {row.expected}| / {row.expected} * 100
                               </td>
-                              <td className={`px-3 py-2 font-mono font-bold ${row.deviation > 50 ? "text-rose-600" : "text-stone-700"}`}>
+                              <td className={`px-3 py-2 font-mono font-bold ${row.deviation > 50 ? "text-rose-600" : "text-[#555555]"}`}>
                                 {row.deviation}%
                               </td>
                               <td className="px-3 py-2">
@@ -1228,15 +1228,15 @@ data_contract:
             {/* ---------------------------------------------------- */}
             {activeWorkbench === "reconciliation" && (
               <div className="space-y-6">
-                <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-sm space-y-6">
-                  <div className="border-b border-[#e7e3da] pb-4">
+                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-6">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <span className="text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
                       Workbench 4 · Source vs Warehouse
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                       Source-to-Warehouse Reconciliation & Checksum Auditor
                     </h2>
-                    <p className="text-stone-600 text-xs sm:text-sm mt-1">
+                    <p className="text-[#555555] text-xs sm:text-sm mt-1">
                       Compare transactional production data with data warehouse storage. Detect missing rows, financial balance discrepancies, and payload hash mismatches.
                     </p>
                   </div>
@@ -1244,49 +1244,49 @@ data_contract:
                   {/* Summary Comparison Grid */}
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {/* Count Reconciliation */}
-                    <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#e7e3da] space-y-2">
-                      <div className="text-xs font-bold text-stone-600 uppercase tracking-wide">1. Record Count Reconciliation</div>
+                    <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#E5E5E5] space-y-2">
+                      <div className="text-xs font-bold text-[#555555] uppercase tracking-wide">1. Record Count Reconciliation</div>
                       <div className="flex justify-between items-center text-sm pt-1">
-                        <span className="text-stone-600">Source:</span>
-                        <span className="font-mono font-bold text-stone-900">{reconciliationData.sourceCount.toLocaleString()}</span>
+                        <span className="text-[#555555]">Source:</span>
+                        <span className="font-mono font-bold text-[#111111]">{reconciliationData.sourceCount.toLocaleString()}</span>
                       </div>
                       <div className="flex justify-between items-center text-sm">
-                        <span className="text-stone-600">Warehouse:</span>
-                        <span className="font-mono font-bold text-stone-900">{reconciliationData.warehouseCount.toLocaleString()}</span>
+                        <span className="text-[#555555]">Warehouse:</span>
+                        <span className="font-mono font-bold text-[#111111]">{reconciliationData.warehouseCount.toLocaleString()}</span>
                       </div>
-                      <div className="pt-2 border-t border-[#e7e3da] flex justify-between items-center text-xs font-bold">
+                      <div className="pt-2 border-t border-[#E5E5E5] flex justify-between items-center text-xs font-bold">
                         <span className="text-rose-600">Discrepancy:</span>
                         <span className="text-rose-600 font-mono">-{reconciliationData.countDiff} records (2.0%)</span>
                       </div>
                     </div>
 
                     {/* Financial Reconciliation */}
-                    <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#e7e3da] space-y-2">
-                      <div className="text-xs font-bold text-stone-600 uppercase tracking-wide">2. Financial Revenue Audit</div>
+                    <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#E5E5E5] space-y-2">
+                      <div className="text-xs font-bold text-[#555555] uppercase tracking-wide">2. Financial Revenue Audit</div>
                       <div className="flex justify-between items-center text-sm pt-1">
-                        <span className="text-stone-600">Source Revenue:</span>
-                        <span className="font-mono font-bold text-stone-900">₹{reconciliationData.sourceSum.toLocaleString()}</span>
+                        <span className="text-[#555555]">Source Revenue:</span>
+                        <span className="font-mono font-bold text-[#111111]">₹{reconciliationData.sourceSum.toLocaleString()}</span>
                       </div>
                       <div className="flex justify-between items-center text-sm">
-                        <span className="text-stone-600">Warehouse Revenue:</span>
-                        <span className="font-mono font-bold text-stone-900">₹{reconciliationData.warehouseSum.toLocaleString()}</span>
+                        <span className="text-[#555555]">Warehouse Revenue:</span>
+                        <span className="font-mono font-bold text-[#111111]">₹{reconciliationData.warehouseSum.toLocaleString()}</span>
                       </div>
-                      <div className="pt-2 border-t border-[#e7e3da] flex justify-between items-center text-xs font-bold">
+                      <div className="pt-2 border-t border-[#E5E5E5] flex justify-between items-center text-xs font-bold">
                         <span className="text-rose-600">Financial Leakage:</span>
                         <span className="text-rose-600 font-mono">-₹{reconciliationData.financialDiff.toLocaleString()}</span>
                       </div>
                     </div>
 
                     {/* Checksum Hash Verification */}
-                    <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#e7e3da] space-y-2">
-                      <div className="text-xs font-bold text-stone-600 uppercase tracking-wide">3. SHA-256 Batch Fingerprint</div>
+                    <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#E5E5E5] space-y-2">
+                      <div className="text-xs font-bold text-[#555555] uppercase tracking-wide">3. SHA-256 Batch Fingerprint</div>
                       <div className="space-y-1 text-[11px] font-mono">
-                        <div className="text-stone-500">Source Checksum:</div>
+                        <div className="text-[#6B6B6B]">Source Checksum:</div>
                         <div className="text-emerald-700 truncate">{reconciliationData.sourceChecksum}</div>
-                        <div className="text-stone-500 mt-1">Warehouse Checksum:</div>
+                        <div className="text-[#6B6B6B] mt-1">Warehouse Checksum:</div>
                         <div className="text-rose-700 truncate">{reconciliationData.warehouseChecksum}</div>
                       </div>
-                      <div className="pt-2 border-t border-[#e7e3da] text-xs font-bold text-rose-600 flex items-center gap-1">
+                      <div className="pt-2 border-t border-[#E5E5E5] text-xs font-bold text-rose-600 flex items-center gap-1">
                         <AlertTriangle size={12} />
                         <span>Hash Mismatch: Data Corrupted in Transit</span>
                       </div>
@@ -1295,12 +1295,12 @@ data_contract:
 
                   {/* Sample Discrepancies Table */}
                   <div className="space-y-2">
-                    <h3 className="text-xs font-bold text-stone-800 uppercase tracking-wide">
+                    <h3 className="text-xs font-bold text-[#111111] uppercase tracking-wide">
                       Identified Record-Level Discrepancies
                     </h3>
-                    <div className="overflow-x-auto rounded-xl border border-[#e7e3da]">
+                    <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
                       <table className="w-full text-left text-xs">
-                        <thead className="bg-[#faf8f5] text-stone-900 border-b border-[#e7e3da] font-semibold">
+                        <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                           <tr>
                             <th className="px-3 py-2.5">Order ID</th>
                             <th className="px-3 py-2.5">Source Amount</th>
@@ -1308,13 +1308,13 @@ data_contract:
                             <th className="px-3 py-2.5">Root Cause Diagnostic</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#e7e3da]">
+                        <tbody className="divide-y divide-[#E5E5E5]">
                           {reconciliationData.sampleDiscrepancies.map((d, idx) => (
                             <tr key={idx} className="bg-white">
-                              <td className="px-3 py-2 font-mono font-bold text-stone-900">#{d.orderId}</td>
+                              <td className="px-3 py-2 font-mono font-bold text-[#111111]">#{d.orderId}</td>
                               <td className="px-3 py-2 font-mono text-emerald-700 font-semibold">₹{d.sourceAmt.toLocaleString()}</td>
                               <td className="px-3 py-2 font-mono text-rose-700 font-semibold">₹{d.warehouseAmt.toLocaleString()}</td>
-                              <td className="px-3 py-2 text-stone-700">{d.reason}</td>
+                              <td className="px-3 py-2 text-[#555555]">{d.reason}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -1330,27 +1330,27 @@ data_contract:
             {/* ---------------------------------------------------- */}
             {activeWorkbench === "lineage" && (
               <div className="space-y-6">
-                <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-sm space-y-6">
-                  <div className="border-b border-[#e7e3da] pb-4">
+                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-6">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <span className="text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
                       Workbench 5 · Column-Level Lineage
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                       Data Lineage & Column-Level Blast Radius Simulator
                     </h2>
-                    <p className="text-stone-600 text-xs sm:text-sm mt-1">
+                    <p className="text-[#555555] text-xs sm:text-sm mt-1">
                       Select an upstream column or table to simulate schema changes. The interactive graph computes the blast radius, showing every impacted downstream model, metric, and dashboard.
                     </p>
                   </div>
 
                   {/* Simulator Controls */}
-                  <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#e7e3da] flex flex-wrap items-center justify-between gap-4">
+                  <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
-                      <span className="text-xs font-bold text-stone-700">Target Field:</span>
+                      <span className="text-xs font-bold text-[#555555]">Target Field:</span>
                       <select
                         value={selectedLineageColumn}
                         onChange={(e) => setSelectedLineageColumn(e.target.value)}
-                        className="px-3 py-1.5 rounded-lg border border-[#e7e3da] bg-white text-xs font-mono font-bold text-stone-800 cursor-pointer"
+                        className="px-3 py-1.5 rounded-lg border border-[#E5E5E5] bg-white text-xs font-mono font-bold text-[#111111] cursor-pointer"
                       >
                         <option value="raw_orders.amount">raw_orders.amount (Order Price)</option>
                         <option value="CRM.customers.id">CRM.customers.id (Customer Key)</option>
@@ -1359,12 +1359,12 @@ data_contract:
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-stone-700">Simulate Mutation:</span>
+                      <span className="text-xs font-bold text-[#555555]">Simulate Mutation:</span>
                       <div className="flex gap-1.5">
                         <button
                           onClick={() => setSimulatedChange("rename")}
                           className={`px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer ${
-                            simulatedChange === "rename" ? "bg-orange-600 text-white" : "bg-white border border-[#e7e3da] text-stone-700"
+                            simulatedChange === "rename" ? "bg-orange-600 text-white" : "bg-white border border-[#E5E5E5] text-[#555555]"
                           }`}
                         >
                           Rename Field
@@ -1372,7 +1372,7 @@ data_contract:
                         <button
                           onClick={() => setSimulatedChange("drop")}
                           className={`px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer ${
-                            simulatedChange === "drop" ? "bg-rose-600 text-white" : "bg-white border border-[#e7e3da] text-stone-700"
+                            simulatedChange === "drop" ? "bg-rose-600 text-white" : "bg-white border border-[#E5E5E5] text-[#555555]"
                           }`}
                         >
                           Drop Field
@@ -1383,7 +1383,7 @@ data_contract:
 
                   {/* Visual Lineage Nodes Grid */}
                   <div className="space-y-3">
-                    <div className="text-xs font-bold text-stone-800 flex items-center justify-between">
+                    <div className="text-xs font-bold text-[#111111] flex items-center justify-between">
                       <span>End-to-End Lineage Flow</span>
                       <span className="text-xs text-rose-600 font-bold">
                         Impacted Nodes ({impactedDownstream.length}) Highlighted
@@ -1399,11 +1399,11 @@ data_contract:
                             className={`p-3.5 rounded-xl border transition ${
                               isImpacted
                                 ? "bg-rose-50 border-rose-300 ring-2 ring-rose-400/40"
-                                : "bg-white border-[#e7e3da]"
+                                : "bg-white border-[#E5E5E5]"
                             }`}
                           >
                             <div className="flex items-center justify-between">
-                              <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-stone-100 text-stone-700">
+                              <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#F4F4F5] text-[#555555]">
                                 {node.layer}
                               </span>
                               {isImpacted && (
@@ -1413,8 +1413,8 @@ data_contract:
                                 </span>
                               )}
                             </div>
-                            <div className="font-mono text-xs font-bold text-stone-900 mt-2">{node.id}</div>
-                            <div className="text-[11px] text-stone-500 mt-0.5">{node.desc}</div>
+                            <div className="font-mono text-xs font-bold text-[#111111] mt-2">{node.id}</div>
+                            <div className="text-[11px] text-[#6B6B6B] mt-0.5">{node.desc}</div>
                           </div>
                         );
                       })}
@@ -1441,16 +1441,16 @@ data_contract:
             {activeWorkbench === "contracts_quiz" && (
               <div className="space-y-8">
                 {/* Contract Spec Editor */}
-                <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-sm space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e7e3da] pb-4">
+                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4">
                     <div>
                       <span className="text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
                         Workbench 6 · Contracts & Assessment
                       </span>
-                      <h2 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                      <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                         Production Data Contract Specification Studio
                       </h2>
-                      <p className="text-stone-600 text-xs sm:text-sm mt-1">
+                      <p className="text-[#555555] text-xs sm:text-sm mt-1">
                         Review the formal data contract enforcing schema guarantees, semantic constraints, SLA freshness targets, and consumer registrations.
                       </p>
                     </div>
@@ -1472,16 +1472,16 @@ data_contract:
                 </div>
 
                 {/* 15-Question Curriculum Mastery Quiz */}
-                <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-sm space-y-6">
-                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e7e3da] pb-4">
+                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-6">
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                     <div>
                       <span className="px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
                         Curriculum Assessment
                       </span>
-                      <h2 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                      <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                         15-Question Data Quality & Governance Mastery Quiz
                       </h2>
-                      <p className="text-stone-600 text-xs sm:text-sm mt-1">
+                      <p className="text-[#555555] text-xs sm:text-sm mt-1">
                         Test your technical understanding across profiling, validation rules, schema evolution, referential integrity, anomaly detection, metadata, and contracts.
                       </p>
                     </div>
@@ -1489,7 +1489,7 @@ data_contract:
                     {showQuizResults ? (
                       <div className="flex items-center gap-3">
                         <div className="text-right">
-                          <div className="text-xs text-stone-500 font-semibold">Your Score</div>
+                          <div className="text-xs text-[#6B6B6B] font-semibold">Your Score</div>
                           <div className={`text-xl font-black ${
                             quizScore >= 12 ? "text-emerald-600" :
                             quizScore >= 9 ? "text-amber-600" : "text-rose-600"
@@ -1499,7 +1499,7 @@ data_contract:
                         </div>
                         <button
                           onClick={handleResetQuiz}
-                          className="px-3.5 py-2 rounded-xl bg-stone-100 border border-stone-300 text-stone-700 hover:bg-stone-200 font-bold text-xs flex items-center gap-1.5 cursor-pointer"
+                          className="px-3.5 py-2 rounded-xl bg-[#F4F4F5] border border-[#D4D4D8] text-[#555555] hover:bg-[#E5E5E5] font-bold text-xs flex items-center gap-1.5 cursor-pointer"
                         >
                           <RotateCcw size={14} />
                           <span>Retake</span>
@@ -1524,12 +1524,12 @@ data_contract:
                       const isCorrect = selectedOpt === q.correct;
 
                       return (
-                        <div key={q.id} className="p-4 sm:p-5 rounded-xl bg-[#faf8f5] border border-[#e7e3da] space-y-3">
+                        <div key={q.id} className="p-4 sm:p-5 rounded-xl bg-[#faf8f5] border border-[#E5E5E5] space-y-3">
                           <div className="flex items-start gap-2.5">
                             <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
                               {idx + 1}
                             </span>
-                            <span className="font-bold text-stone-900 text-sm sm:text-base leading-snug">
+                            <span className="font-bold text-[#111111] text-sm sm:text-base leading-snug">
                               {q.q}
                             </span>
                           </div>
@@ -1538,7 +1538,7 @@ data_contract:
                           <div className="space-y-2 pt-1 pl-8">
                             {q.options.map((opt, optIdx) => {
                               const isThisSelected = selectedOpt === optIdx;
-                              let optClass = "bg-white border-[#e7e3da] text-stone-700 hover:bg-stone-50";
+                              let optClass = "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]";
 
                               if (showQuizResults) {
                                 if (optIdx === q.correct) {
@@ -1546,7 +1546,7 @@ data_contract:
                                 } else if (isThisSelected && !isCorrect) {
                                   optClass = "bg-rose-50 border-rose-300 text-rose-900";
                                 } else {
-                                  optClass = "bg-white border-[#e7e3da] text-stone-400 opacity-60";
+                                  optClass = "bg-white border-[#E5E5E5] text-neutral-400 opacity-60";
                                 }
                               } else if (isThisSelected) {
                                 optClass = "bg-orange-50 border-orange-400 text-orange-950 font-semibold ring-1 ring-orange-300";
@@ -1573,7 +1573,7 @@ data_contract:
 
                           {/* Explanation */}
                           {showQuizResults && (
-                            <div className="mt-3 ml-8 p-3 rounded-lg bg-orange-50/70 border border-orange-200 text-stone-800 text-xs leading-relaxed">
+                            <div className="mt-3 ml-8 p-3 rounded-lg bg-orange-50/70 border border-orange-200 text-[#111111] text-xs leading-relaxed">
                               <span className="font-bold text-orange-900">Explanation: </span>
                               {q.expl}
                             </div>

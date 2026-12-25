@@ -845,14 +845,14 @@ export default function BlockchainOraclesChainlink() {
   }, [completedChecklist]);
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-neutral-900 pb-28 sm:pb-36 selection:bg-amber-200 overflow-x-hidden">
+    <div className="min-h-screen bg-[#FAFAFA] text-neutral-900 pb-28 sm:pb-36 selection:bg-amber-200 overflow-x-hidden">
       <ModuleNav track="blockchain" currentModuleId="oracles-chainlink" />
       {/* Module Mode & Tabs Bar */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 mt-1 sm:mt-2">
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#e7e3da] rounded-2xl p-2.5 sm:p-3 shadow-2xs backdrop-blur-md">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#E5E5E5] rounded-2xl p-2.5 sm:p-3 shadow-2xs ">
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 pl-1 hidden sm:inline">View Mode:</span>
-            <div className="flex items-center gap-1 bg-[#f6f4ee] p-1 rounded-xl border border-[#e7e3da] text-xs font-bold">
+            <div className="flex items-center gap-1 bg-[#FAFAFA] p-1 rounded-xl border border-[#E5E5E5] text-xs font-bold">
               <button
                 type="button"
                 onClick={() => setActiveTab("theory")}
@@ -1011,7 +1011,7 @@ export default function BlockchainOraclesChainlink() {
                 <div>
                   <div className="flex justify-between text-xs font-mono font-bold text-neutral-700 mb-1">
                     <span>Simulated Borrowed Debt</span>
-                    <span className="text-blue-600">${borrowedDebt.toLocaleString()} USDC</span>
+                    <span className="text-[#111111]">${borrowedDebt.toLocaleString()} USDC</span>
                   </div>
                   <input
                     type="range"
@@ -1020,7 +1020,7 @@ export default function BlockchainOraclesChainlink() {
                     step="100"
                     value={borrowedDebt}
                     onChange={(e) => setBorrowedDebt(Number(e.target.value))}
-                    className="w-full accent-blue-600 h-1.5 bg-neutral-200 rounded-lg cursor-pointer"
+                    className="w-full accent-[#111111] h-1.5 bg-neutral-200 rounded-lg cursor-pointer"
                   />
                 </div>
               </div>
@@ -1159,18 +1159,18 @@ export default function BlockchainOraclesChainlink() {
 
             {/* Sorted Array & Aggregation Results */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="p-4 rounded-xl bg-purple-50/60 border border-purple-200 space-y-2">
+              <div className="p-4 rounded-xl bg-[#FFF4EE]/60 border border-[#FFD4C0] space-y-2">
                 <div className="flex items-center justify-between text-xs font-mono">
-                  <span className="font-bold text-purple-900">Median Aggregation (Chainlink Model)</span>
+                  <span className="font-bold text-[#9A3412]">Median Aggregation (Chainlink Model)</span>
                   <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">ROBUST</span>
                 </div>
-                <div className="text-2xl font-mono font-bold text-purple-950">
+                <div className="text-2xl font-mono font-bold text-[#9A3412]">
                   ${calculatedMedian.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </div>
-                <div className="text-xs font-mono text-purple-800">
+                <div className="text-xs font-mono text-[#C2410C]">
                   Sorted Set: [{sortedObservations.map(n => `$${n.toLocaleString()}`).join(", ")}]
                 </div>
-                <div className="text-[11px] text-purple-700">
+                <div className="text-[11px] text-[#C2410C]">
                   The median selects the 3rd element. Outliers at position 1 or 5 have <strong>0% influence</strong> on the final reported on-chain price!
                 </div>
               </div>
@@ -1218,15 +1218,15 @@ export default function BlockchainOraclesChainlink() {
                 <div className="text-base font-bold text-neutral-900 mt-0.5">Roll: 00 - 59</div>
                 <div className="text-[10px] text-neutral-500 mt-1">Observed: {vrfStats.common} ({totalVrfRolls ? Math.round((vrfStats.common / totalVrfRolls) * 100) : 0}%)</div>
               </div>
-              <div className="p-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-950">
-                <div className="text-blue-700 text-[10px] font-bold">RARE TIER (25%)</div>
+              <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-[#111111]">
+                <div className="text-[#111111] text-[10px] font-bold">RARE TIER (25%)</div>
                 <div className="text-base font-bold mt-0.5">Roll: 60 - 84</div>
-                <div className="text-[10px] text-blue-700 mt-1">Observed: {vrfStats.rare} ({totalVrfRolls ? Math.round((vrfStats.rare / totalVrfRolls) * 100) : 0}%)</div>
+                <div className="text-[10px] text-[#111111] mt-1">Observed: {vrfStats.rare} ({totalVrfRolls ? Math.round((vrfStats.rare / totalVrfRolls) * 100) : 0}%)</div>
               </div>
-              <div className="p-3 rounded-xl bg-purple-50 border border-purple-200 text-purple-950">
-                <div className="text-purple-700 text-[10px] font-bold">EPIC TIER (10%)</div>
+              <div className="p-3 rounded-xl bg-[#FFF4EE] border border-[#FFD4C0] text-[#9A3412]">
+                <div className="text-[#C2410C] text-[10px] font-bold">EPIC TIER (10%)</div>
                 <div className="text-base font-bold mt-0.5">Roll: 85 - 94</div>
-                <div className="text-[10px] text-purple-700 mt-1">Observed: {vrfStats.epic} ({totalVrfRolls ? Math.round((vrfStats.epic / totalVrfRolls) * 100) : 0}%)</div>
+                <div className="text-[10px] text-[#C2410C] mt-1">Observed: {vrfStats.epic} ({totalVrfRolls ? Math.round((vrfStats.epic / totalVrfRolls) * 100) : 0}%)</div>
               </div>
               <div className="p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-950">
                 <div className="text-amber-800 text-[10px] font-bold">LEGENDARY (5%)</div>
@@ -1242,8 +1242,8 @@ export default function BlockchainOraclesChainlink() {
                   <span className="text-amber-400 font-bold uppercase">VRF Callback Result Verified</span>
                   <span className={`px-2 py-0.5 rounded font-bold text-xs ${
                     lastVrfResult.tier === "Legendary" ? "bg-amber-400 text-neutral-900" :
-                    lastVrfResult.tier === "Epic" ? "bg-purple-400 text-neutral-900" :
-                    lastVrfResult.tier === "Rare" ? "bg-blue-400 text-neutral-900" : "bg-neutral-300 text-neutral-900"
+                    lastVrfResult.tier === "Epic" ? "bg-[#FF6B2C] text-neutral-900" :
+                    lastVrfResult.tier === "Rare" ? "bg-[#3F3F46] text-neutral-900" : "bg-neutral-300 text-neutral-900"
                   }`}>
                     {lastVrfResult.tier.toUpperCase()} ITEM AWARDED
                   </span>
@@ -1251,7 +1251,7 @@ export default function BlockchainOraclesChainlink() {
                 <div className="space-y-1">
                   <div>Raw 256-bit Random Word: <code className="text-neutral-400 text-[11px] break-all">{lastVrfResult.word}</code></div>
                   <div>Modulo 100 Calculation: <code className="text-emerald-400 font-bold">{lastVrfResult.word.slice(-4)} % 100 = {lastVrfResult.roll}</code></div>
-                  <div>Cryptographic Proof &pi;: <code className="text-blue-300 text-[11px]">Valid Secp256k1 Elliptic Curve Pairing Verified by VRFCoordinatorV2_5</code></div>
+                  <div>Cryptographic Proof &pi;: <code className="text-neutral-300 text-[11px]">Valid Secp256k1 Elliptic Curve Pairing Verified by VRFCoordinatorV2_5</code></div>
                 </div>
               </div>
             )}
@@ -1314,7 +1314,7 @@ export default function BlockchainOraclesChainlink() {
 
             {attackMode === "stale" && (
               <div className="space-y-4">
-                <div className="p-4 rounded-xl bg-blue-50 border border-blue-200 text-xs font-mono text-blue-950 leading-relaxed">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs font-mono text-[#111111] leading-relaxed">
                   <strong>Stale Data Scenario:</strong> An upstream network congestion event prevents the price feed from updating for 4 hours. Market price of ETH crashes from $3,000 to $2,000 during this window.
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1343,7 +1343,7 @@ export default function BlockchainOraclesChainlink() {
 
             {attackMode === "circuit" && (
               <div className="space-y-4">
-                <div className="p-4 rounded-xl bg-purple-50 border border-purple-200 text-xs font-mono text-purple-950 leading-relaxed">
+                <div className="p-4 rounded-xl bg-[#FFF4EE] border border-[#FFD4C0] text-xs font-mono text-[#9A3412] leading-relaxed">
                   <strong>Circuit Breaker Bounds:</strong> Protocol configures <code>MIN_PRICE = $500</code> and <code>MAX_PRICE = $10,000</code>. If an extreme black-swan event or multi-sig key compromise broadcasts an impossible price, the circuit breaker automatically halts operations.
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
@@ -1595,7 +1595,7 @@ export default function BlockchainOraclesChainlink() {
 
           {/* Part 3: Centralized vs Decentralized Oracles */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-mono font-bold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold tracking-wide">
               <span>PART 3</span>
               <span>•</span>
               <span>ORACLE PARADIGMS</span>
@@ -1694,7 +1694,7 @@ export default function BlockchainOraclesChainlink() {
 
           {/* Part 4: Oracle Architecture */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 text-purple-900 text-xs font-mono font-bold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF4EE] text-[#9A3412] text-xs font-mono font-bold tracking-wide">
               <span>PART 4</span>
               <span>•</span>
               <span>END-TO-END PIPELINE</span>
@@ -1910,7 +1910,7 @@ export default function BlockchainOraclesChainlink() {
 
           {/* Part 7: Price Feed Integration */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-mono font-bold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold tracking-wide">
               <span>PART 7</span>
               <span>•</span>
               <span>SMART CONTRACT INTEGRATION</span>
@@ -2074,7 +2074,7 @@ contract PriceFeedConsumer {
 
           {/* Part 8: Decentralized Oracle Networks & OCR */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 text-purple-900 text-xs font-mono font-bold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF4EE] text-[#9A3412] text-xs font-mono font-bold tracking-wide">
               <span>PART 8</span>
               <span>•</span>
               <span>OFFCHAIN REPORTING (OCR)</span>
@@ -2152,7 +2152,7 @@ function performUpkeep(bytes calldata) external {
 
           {/* Part 10 & 11: Chainlink VRF v2.5 */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 text-purple-900 text-xs font-mono font-bold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF4EE] text-[#9A3412] text-xs font-mono font-bold tracking-wide">
               <span>PARTS 10 & 11</span>
               <span>•</span>
               <span>VERIFIABLE RANDOMNESS</span>
@@ -2220,7 +2220,7 @@ if (rewardRoll < 60) {
 
           {/* Part 12: Chainlink Runtime Environment (CRE) */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-mono font-bold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold tracking-wide">
               <span>PART 12</span>
               <span>•</span>
               <span>OFF-CHAIN COMPUTATION & CRE</span>
@@ -2269,7 +2269,7 @@ if (rewardRoll < 60) {
               </p>
               <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs space-y-2">
                 <div>Reported Observations: <code>[$3,000, $3,002, $3,005, $3,500, $4,000]</code></div>
-                <div className="pt-1 text-purple-300 font-bold">
+                <div className="pt-1 text-[#FFD4C0] font-bold">
                   Median Aggregation: Middle element of sorted set = $3,005.00
                 </div>
                 <div className="text-red-400 font-bold">
@@ -2607,7 +2607,7 @@ if (rewardRoll < 60) {
                 <div>
                   <div className="flex justify-between text-xs font-mono font-bold text-neutral-700 mb-1">
                     <span>Simulated Borrowed Debt</span>
-                    <span className="text-blue-600">${borrowedDebt.toLocaleString()} USDC</span>
+                    <span className="text-[#111111]">${borrowedDebt.toLocaleString()} USDC</span>
                   </div>
                   <input
                     type="range"
@@ -2616,7 +2616,7 @@ if (rewardRoll < 60) {
                     step="100"
                     value={borrowedDebt}
                     onChange={(e) => setBorrowedDebt(Number(e.target.value))}
-                    className="w-full accent-blue-600 h-1.5 bg-neutral-200 rounded-lg cursor-pointer"
+                    className="w-full accent-[#111111] h-1.5 bg-neutral-200 rounded-lg cursor-pointer"
                   />
                 </div>
               </div>
@@ -2755,18 +2755,18 @@ if (rewardRoll < 60) {
 
             {/* Sorted Array & Aggregation Results */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="p-4 rounded-xl bg-purple-50/60 border border-purple-200 space-y-2">
+              <div className="p-4 rounded-xl bg-[#FFF4EE]/60 border border-[#FFD4C0] space-y-2">
                 <div className="flex items-center justify-between text-xs font-mono">
-                  <span className="font-bold text-purple-900">Median Aggregation (Chainlink Model)</span>
+                  <span className="font-bold text-[#9A3412]">Median Aggregation (Chainlink Model)</span>
                   <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">ROBUST</span>
                 </div>
-                <div className="text-2xl font-mono font-bold text-purple-950">
+                <div className="text-2xl font-mono font-bold text-[#9A3412]">
                   ${calculatedMedian.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </div>
-                <div className="text-xs font-mono text-purple-800">
+                <div className="text-xs font-mono text-[#C2410C]">
                   Sorted Set: [{sortedObservations.map(n => `$${n.toLocaleString()}`).join(", ")}]
                 </div>
-                <div className="text-[11px] text-purple-700">
+                <div className="text-[11px] text-[#C2410C]">
                   The median selects the 3rd element. Outliers at position 1 or 5 have <strong>0% influence</strong> on the final reported on-chain price!
                 </div>
               </div>
@@ -2814,15 +2814,15 @@ if (rewardRoll < 60) {
                 <div className="text-base font-bold text-neutral-900 mt-0.5">Roll: 00 - 59</div>
                 <div className="text-[10px] text-neutral-500 mt-1">Observed: {vrfStats.common} ({totalVrfRolls ? Math.round((vrfStats.common / totalVrfRolls) * 100) : 0}%)</div>
               </div>
-              <div className="p-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-950">
-                <div className="text-blue-700 text-[10px] font-bold">RARE TIER (25%)</div>
+              <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-[#111111]">
+                <div className="text-[#111111] text-[10px] font-bold">RARE TIER (25%)</div>
                 <div className="text-base font-bold mt-0.5">Roll: 60 - 84</div>
-                <div className="text-[10px] text-blue-700 mt-1">Observed: {vrfStats.rare} ({totalVrfRolls ? Math.round((vrfStats.rare / totalVrfRolls) * 100) : 0}%)</div>
+                <div className="text-[10px] text-[#111111] mt-1">Observed: {vrfStats.rare} ({totalVrfRolls ? Math.round((vrfStats.rare / totalVrfRolls) * 100) : 0}%)</div>
               </div>
-              <div className="p-3 rounded-xl bg-purple-50 border border-purple-200 text-purple-950">
-                <div className="text-purple-700 text-[10px] font-bold">EPIC TIER (10%)</div>
+              <div className="p-3 rounded-xl bg-[#FFF4EE] border border-[#FFD4C0] text-[#9A3412]">
+                <div className="text-[#C2410C] text-[10px] font-bold">EPIC TIER (10%)</div>
                 <div className="text-base font-bold mt-0.5">Roll: 85 - 94</div>
-                <div className="text-[10px] text-purple-700 mt-1">Observed: {vrfStats.epic} ({totalVrfRolls ? Math.round((vrfStats.epic / totalVrfRolls) * 100) : 0}%)</div>
+                <div className="text-[10px] text-[#C2410C] mt-1">Observed: {vrfStats.epic} ({totalVrfRolls ? Math.round((vrfStats.epic / totalVrfRolls) * 100) : 0}%)</div>
               </div>
               <div className="p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-950">
                 <div className="text-amber-800 text-[10px] font-bold">LEGENDARY (5%)</div>
@@ -2838,8 +2838,8 @@ if (rewardRoll < 60) {
                   <span className="text-amber-400 font-bold uppercase">VRF Callback Result Verified</span>
                   <span className={`px-2 py-0.5 rounded font-bold text-xs ${
                     lastVrfResult.tier === "Legendary" ? "bg-amber-400 text-neutral-900" :
-                    lastVrfResult.tier === "Epic" ? "bg-purple-400 text-neutral-900" :
-                    lastVrfResult.tier === "Rare" ? "bg-blue-400 text-neutral-900" : "bg-neutral-300 text-neutral-900"
+                    lastVrfResult.tier === "Epic" ? "bg-[#FF6B2C] text-neutral-900" :
+                    lastVrfResult.tier === "Rare" ? "bg-[#3F3F46] text-neutral-900" : "bg-neutral-300 text-neutral-900"
                   }`}>
                     {lastVrfResult.tier.toUpperCase()} ITEM AWARDED
                   </span>
@@ -2847,7 +2847,7 @@ if (rewardRoll < 60) {
                 <div className="space-y-1">
                   <div>Raw 256-bit Random Word: <code className="text-neutral-400 text-[11px] break-all">{lastVrfResult.word}</code></div>
                   <div>Modulo 100 Calculation: <code className="text-emerald-400 font-bold">{lastVrfResult.word.slice(-4)} % 100 = {lastVrfResult.roll}</code></div>
-                  <div>Cryptographic Proof &pi;: <code className="text-blue-300 text-[11px]">Valid Secp256k1 Elliptic Curve Pairing Verified by VRFCoordinatorV2_5</code></div>
+                  <div>Cryptographic Proof &pi;: <code className="text-neutral-300 text-[11px]">Valid Secp256k1 Elliptic Curve Pairing Verified by VRFCoordinatorV2_5</code></div>
                 </div>
               </div>
             )}
@@ -2910,7 +2910,7 @@ if (rewardRoll < 60) {
 
             {attackMode === "stale" && (
               <div className="space-y-4">
-                <div className="p-4 rounded-xl bg-blue-50 border border-blue-200 text-xs font-mono text-blue-950 leading-relaxed">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs font-mono text-[#111111] leading-relaxed">
                   <strong>Stale Data Scenario:</strong> An upstream network congestion event prevents the price feed from updating for 4 hours. Market price of ETH crashes from $3,000 to $2,000 during this window.
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -2939,7 +2939,7 @@ if (rewardRoll < 60) {
 
             {attackMode === "circuit" && (
               <div className="space-y-4">
-                <div className="p-4 rounded-xl bg-purple-50 border border-purple-200 text-xs font-mono text-purple-950 leading-relaxed">
+                <div className="p-4 rounded-xl bg-[#FFF4EE] border border-[#FFD4C0] text-xs font-mono text-[#9A3412] leading-relaxed">
                   <strong>Circuit Breaker Bounds:</strong> Protocol configures <code>MIN_PRICE = $500</code> and <code>MAX_PRICE = $10,000</code>. If an extreme black-swan event or multi-sig key compromise broadcasts an impossible price, the circuit breaker automatically halts operations.
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
@@ -3304,7 +3304,7 @@ if (rewardRoll < 60) {
         <section id="assessment" className="space-y-16">
           {/* Part 19.A: Senior Oracle Architect Interview Questions */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 text-purple-900 text-xs font-mono font-bold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF4EE] text-[#9A3412] text-xs font-mono font-bold tracking-wide">
               <span>PART 19.A</span>
               <span>•</span>
               <span>SENIOR ARCHITECT INTERVIEWS</span>
@@ -3493,7 +3493,7 @@ if (rewardRoll < 60) {
         <section id="tracker" className="space-y-16">
           {/* Official Resources Table */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-mono font-bold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold tracking-wide">
               <span>PRIMARY LITERATURE</span>
               <span>•</span>
               <span>OFFICIAL RESOURCES</span>
@@ -3579,7 +3579,7 @@ if (rewardRoll < 60) {
           </div>
 
           {/* Module 20 Final Learning Outcomes */}
-          <div className="p-8 rounded-3xl bg-neutral-900 text-neutral-100 space-y-6">
+          <div className="p-8 rounded-xl bg-neutral-900 text-neutral-100 space-y-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-400 text-xs font-mono font-bold tracking-wide">
               <span>EXECUTIVE SUMMARY</span>
               <span>•</span>

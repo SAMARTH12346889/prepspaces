@@ -248,7 +248,7 @@ Child exit code: 0
     return <ModuleErrorState track="os" currentModuleId="processes" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col font-sans selection:bg-[#f97316] selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-[#FF6B2C] selection:text-white">
 
       {/* Main Container */}
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
@@ -259,52 +259,52 @@ return (
       />
 
         {/* Module Header Card */}
-        <section className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-3">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="px-3 py-1 rounded-full text-xs font-semibold bg-orange-100 text-orange-800 tracking-wide uppercase">
                   Module 5 · Core OS Internals
                 </span>
-                <span className="px-3 py-1 rounded-full text-xs font-medium bg-stone-100 text-stone-600">
+                <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#F4F4F5] text-[#555555]">
                   PrepSpaces Operating Systems Master Course
                 </span>
-                <span className="px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700">
+                <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#FAFAFA] text-[#111111]">
                   OSTEP · MIT 6.1810 · CMU CS:APP Standard
                 </span>
               </div>
-              <h1 className="text-3xl sm:text-4xl font-serif font-bold text-stone-900 tracking-tight">
+              <h1 className="text-3xl sm:text-4xl font-serif font-bold text-[#111111] tracking-tight">
                 Processes and Process Lifecycle
               </h1>
-              <p className="text-stone-600 max-w-3xl text-base sm:text-lg leading-relaxed">
-                Master the fundamental operating system abstraction: how the kernel represents processes in memory via the Process Control Block (<code className="font-mono text-stone-900">task_struct</code>), schedules state transitions, enforces memory isolation, reaps terminated children, and navigates the process tree hierarchy.
+              <p className="text-[#555555] max-w-3xl text-base sm:text-lg leading-relaxed">
+                Master the fundamental operating system abstraction: how the kernel represents processes in memory via the Process Control Block (<code className="font-mono text-[#111111]">task_struct</code>), schedules state transitions, enforces memory isolation, reaps terminated children, and navigates the process tree hierarchy.
               </p>
             </div>
 
-            <div className="flex flex-row md:flex-col items-center md:items-end justify-between gap-3 pt-4 md:pt-0 border-t md:border-t-0 border-stone-100">
+            <div className="flex flex-row md:flex-col items-center md:items-end justify-between gap-3 pt-4 md:pt-0 border-t md:border-t-0 border-[#E5E5E5]">
               <div className="text-left md:text-right">
-                <div className="text-xs text-stone-500 uppercase tracking-wider font-semibold">
+                <div className="text-xs text-[#6B6B6B] uppercase tracking-wider font-semibold">
                   Estimated Time
                 </div>
-                <div className="text-lg font-bold text-stone-800">2–3 Hours</div>
+                <div className="text-lg font-bold text-[#111111]">2–3 Hours</div>
               </div>
               <div className="text-left md:text-right">
-                <div className="text-xs text-stone-500 uppercase tracking-wider font-semibold">
+                <div className="text-xs text-[#6B6B6B] uppercase tracking-wider font-semibold">
                   Capstone Project
                 </div>
-                <div className="text-sm font-medium text-stone-700">ProcTree Explorer</div>
+                <div className="text-sm font-medium text-[#555555]">ProcTree Explorer</div>
               </div>
             </div>
           </div>
 
           {/* Navigation Tabs */}
-          <div className="mt-8 flex items-center gap-2 border-b border-stone-200 overflow-x-auto pb-px">
+          <div className="mt-8 flex items-center gap-2 border-b border-[#E5E5E5] overflow-x-auto pb-px">
             <button
               onClick={() => setActiveTab("theory")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "theory"
                   ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
-                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-50"
+                  : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
               <BookOpen className="w-4 h-4" />
@@ -315,7 +315,7 @@ return (
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "interactive-lab"
                   ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
-                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-50"
+                  : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
               <Terminal className="w-4 h-4" />
@@ -326,7 +326,7 @@ return (
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "checklist"
                   ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
-                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-50"
+                  : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
               <CheckCircle2 className="w-4 h-4" />
@@ -337,7 +337,7 @@ return (
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "quiz"
                   ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
-                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-50"
+                  : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
               <Award className="w-4 h-4" />
@@ -350,106 +350,106 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-10">
             {/* Roadmap Overview */}
-            <div className="bg-stone-900 text-stone-100 rounded-2xl p-6 sm:p-8 shadow-sm">
+            <div className="bg-[#111111] text-neutral-100 rounded-2xl p-6 sm:p-8 shadow-sm">
               <h2 className="text-xl font-bold font-serif tracking-tight text-white mb-4 flex items-center gap-2">
                 <Compass className="w-5 h-5 text-orange-400" />
                 Module Roadmap: Process Internals & Lifecycle
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
-                <div className="p-3.5 bg-stone-800/80 rounded-xl border border-stone-700/60">
+                <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
                   <span className="text-orange-400 font-bold font-mono">Lesson 1</span>
                   <h4 className="font-semibold text-white mt-1">Process & PCB</h4>
-                  <p className="text-xs text-stone-400 mt-1">Program vs process vs thread, task_struct, saved registers, mm_struct.</p>
+                  <p className="text-xs text-neutral-400 mt-1">Program vs process vs thread, task_struct, saved registers, mm_struct.</p>
                 </div>
-                <div className="p-3.5 bg-stone-800/80 rounded-xl border border-stone-700/60">
+                <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
                   <span className="text-orange-400 font-bold font-mono">Lesson 2</span>
                   <h4 className="font-semibold text-white mt-1">States & Transitions</h4>
-                  <p className="text-xs text-stone-400 mt-1">5-state model, Linux states (R, S, D, T, Z), preemptive scheduling.</p>
+                  <p className="text-xs text-neutral-400 mt-1">5-state model, Linux states (R, S, D, T, Z), preemptive scheduling.</p>
                 </div>
-                <div className="p-3.5 bg-stone-800/80 rounded-xl border border-stone-700/60">
+                <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
                   <span className="text-orange-400 font-bold font-mono">Lesson 3</span>
                   <h4 className="font-semibold text-white mt-1">Creation & Execution</h4>
-                  <p className="text-xs text-stone-400 mt-1">fork() COW, execvp(), _exit(), robust supervisor patterns with waitpid().</p>
+                  <p className="text-xs text-neutral-400 mt-1">fork() COW, execvp(), _exit(), robust supervisor patterns with waitpid().</p>
                 </div>
-                <div className="p-3.5 bg-stone-800/80 rounded-xl border border-stone-700/60">
+                <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
                   <span className="text-orange-400 font-bold font-mono">Lesson 4</span>
                   <h4 className="font-semibold text-white mt-1">Trees, Orphans & Zombies</h4>
-                  <p className="text-xs text-stone-400 mt-1">pstree, parent-child hierarchy, systemd adoption, zombie_demo.c.</p>
+                  <p className="text-xs text-neutral-400 mt-1">pstree, parent-child hierarchy, systemd adoption, zombie_demo.c.</p>
                 </div>
-                <div className="p-3.5 bg-stone-800/80 rounded-xl border border-stone-700/60">
+                <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
                   <span className="text-orange-400 font-bold font-mono">Lesson 5</span>
                   <h4 className="font-semibold text-white mt-1">Context Switching</h4>
-                  <p className="text-xs text-stone-400 mt-1">Mode switch vs context switch, CPU register swap, cache and TLB costs.</p>
+                  <p className="text-xs text-neutral-400 mt-1">Mode switch vs context switch, CPU register swap, cache and TLB costs.</p>
                 </div>
-                <div className="p-3.5 bg-stone-800/80 rounded-xl border border-stone-700/60">
+                <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
                   <span className="text-orange-400 font-bold font-mono">Lesson 6</span>
                   <h4 className="font-semibold text-white mt-1">Lifecycle & Ownership</h4>
-                  <p className="text-xs text-stone-400 mt-1">PID reuse hazards, descriptor reclamation, termination error handling.</p>
+                  <p className="text-xs text-neutral-400 mt-1">PID reuse hazards, descriptor reclamation, termination error handling.</p>
                 </div>
-                <div className="p-3.5 bg-stone-800/80 rounded-xl border border-stone-700/60">
+                <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
                   <span className="text-orange-400 font-bold font-mono">Lesson 7</span>
                   <h4 className="font-semibold text-white mt-1">ProcTree Explorer</h4>
-                  <p className="text-xs text-stone-400 mt-1">Parsing Linux /proc, building the hierarchy, race conditions, cleanup.</p>
+                  <p className="text-xs text-neutral-400 mt-1">Parsing Linux /proc, building the hierarchy, race conditions, cleanup.</p>
                 </div>
-                <div className="p-3.5 bg-stone-800/80 rounded-xl border border-stone-700/60">
+                <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
                   <span className="text-orange-400 font-bold font-mono">Capstone</span>
                   <h4 className="font-semibold text-white mt-1">ProcTree Lab</h4>
-                  <p className="text-xs text-stone-400 mt-1">Build proctree.py, reproduce and reap zombies, generate verified report.</p>
+                  <p className="text-xs text-neutral-400 mt-1">Build proctree.py, reproduce and reap zombies, generate verified report.</p>
                 </div>
               </div>
             </div>
 
             {/* LESSON 1: PROCESS ABSTRACTION AND PCB */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6">
-              <div className="border-b border-stone-100 pb-4">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+              <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                   Lesson 1
                 </span>
-                <h2 className="text-2xl font-serif font-bold text-stone-900 mt-1">
+                <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
                   Process Abstraction and the Process Control Block (PCB)
                 </h2>
               </div>
 
               {/* 1.1 Program vs Process */}
               <div className="space-y-4">
-                <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+                <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
                   <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-mono font-bold">1.1</span>
                   Program versus Process
                 </h3>
-                <p className="text-stone-700 leading-relaxed">
+                <p className="text-[#555555] leading-relaxed">
                   A <strong>program</strong> is a passive collection of machine instructions and static data stored on disk (e.g., an ELF executable like <code className="font-mono">/bin/bash</code>). A <strong>process</strong> is an active, executing instance of a program managed by the kernel, equipped with its own virtual address space, execution threads, credentials, and file descriptors.
                 </p>
 
                 {/* Process vs Thread Table */}
                 <div className="overflow-x-auto">
-                  <table className="min-w-full text-xs text-left border border-stone-200 rounded-lg">
-                    <thead className="bg-stone-100 text-stone-700 font-semibold">
+                  <table className="min-w-full text-xs text-left border border-[#E5E5E5] rounded-lg">
+                    <thead className="bg-[#F4F4F5] text-[#555555] font-semibold">
                       <tr>
                         <th className="py-2.5 px-3 border-b">Property</th>
                         <th className="py-2.5 px-3 border-b">Process</th>
                         <th className="py-2.5 px-3 border-b">Thread</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200">
+                    <tbody className="divide-y divide-[#E5E5E5]">
                       <tr>
-                        <td className="py-2 px-3 font-semibold text-stone-900">Address Space</td>
-                        <td className="py-2 px-3 text-stone-600">Isolated virtual address space; separate page tables</td>
-                        <td className="py-2 px-3 text-stone-600">Shared with all threads in the same process</td>
+                        <td className="py-2 px-3 font-semibold text-[#111111]">Address Space</td>
+                        <td className="py-2 px-3 text-[#555555]">Isolated virtual address space; separate page tables</td>
+                        <td className="py-2 px-3 text-[#555555]">Shared with all threads in the same process</td>
                       </tr>
                       <tr>
-                        <td className="py-2 px-3 font-semibold text-stone-900">Stack</td>
-                        <td className="py-2 px-3 text-stone-600">Has dedicated stacks for each of its threads</td>
-                        <td className="py-2 px-3 text-stone-600">Dedicated private stack frame area</td>
+                        <td className="py-2 px-3 font-semibold text-[#111111]">Stack</td>
+                        <td className="py-2 px-3 text-[#555555]">Has dedicated stacks for each of its threads</td>
+                        <td className="py-2 px-3 text-[#555555]">Dedicated private stack frame area</td>
                       </tr>
                       <tr>
-                        <td className="py-2 px-3 font-semibold text-stone-900">Global Variables</td>
-                        <td className="py-2 px-3 text-stone-600">Private to process (unless explicit shared memory)</td>
-                        <td className="py-2 px-3 text-stone-600">Shared directly; requires synchronization locks</td>
+                        <td className="py-2 px-3 font-semibold text-[#111111]">Global Variables</td>
+                        <td className="py-2 px-3 text-[#555555]">Private to process (unless explicit shared memory)</td>
+                        <td className="py-2 px-3 text-[#555555]">Shared directly; requires synchronization locks</td>
                       </tr>
                       <tr>
-                        <td className="py-2 px-3 font-semibold text-stone-900">Fault Isolation</td>
-                        <td className="py-2 px-3 text-stone-600">A crash (SIGSEGV) in one process does not affect others</td>
-                        <td className="py-2 px-3 text-stone-600">A fatal crash usually terminates the entire process</td>
+                        <td className="py-2 px-3 font-semibold text-[#111111]">Fault Isolation</td>
+                        <td className="py-2 px-3 text-[#555555]">A crash (SIGSEGV) in one process does not affect others</td>
+                        <td className="py-2 px-3 text-[#555555]">A fatal crash usually terminates the entire process</td>
                       </tr>
                     </tbody>
                   </table>
@@ -457,18 +457,18 @@ return (
               </div>
 
               {/* 1.2 The Linux task_struct (PCB) */}
-              <div className="space-y-4 pt-4 border-t border-stone-100">
-                <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+              <div className="space-y-4 pt-4 border-t border-[#E5E5E5]">
+                <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
                   <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-mono font-bold">1.2</span>
                   Inside the Linux Process Control Block (<code className="font-mono text-base">struct task_struct</code>)
                 </h3>
-                <p className="text-stone-700 leading-relaxed">
-                  In Linux, the textbook "PCB" is implemented as <code className="font-mono font-bold text-stone-900">struct task_struct</code> in <code className="font-mono">include/linux/sched.h</code>. It tracks everything needed to pause and resume execution:
+                <p className="text-[#555555] leading-relaxed">
+                  In Linux, the textbook "PCB" is implemented as <code className="font-mono font-bold text-[#111111]">struct task_struct</code> in <code className="font-mono">include/linux/sched.h</code>. It tracks everything needed to pause and resume execution:
                 </p>
 
                 {/* Interactive PCB Inspector */}
-                <div className="p-5 bg-stone-50 border border-stone-200 rounded-xl space-y-4">
-                  <div className="text-xs font-bold text-stone-800 uppercase tracking-wide">
+                <div className="p-5 bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl space-y-4">
+                  <div className="text-xs font-bold text-[#111111] uppercase tracking-wide">
                     Interactive Kernel task_struct Field Inspector
                   </div>
 
@@ -489,7 +489,7 @@ return (
                         className={`p-2.5 rounded-lg border text-left transition ${
                           activePcbField === tab.id
                             ? "bg-orange-600 text-white border-orange-700 shadow-sm"
-                            : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                            : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         <div className="font-bold text-[11px]">{tab.label}</div>
@@ -497,11 +497,11 @@ return (
                     ))}
                   </div>
 
-                  <div className="bg-stone-900 text-stone-100 p-4 rounded-xl font-mono text-xs">
+                  <div className="bg-[#111111] text-neutral-100 p-4 rounded-xl font-mono text-xs">
                     {activePcbField === "identity" && (
                       <div>
                         <span className="text-emerald-400 font-bold">// Process Identity &amp; Credentials</span>
-                        <pre className="text-stone-300 mt-1">{`pid_t pid;                // Process ID
+                        <pre className="text-neutral-300 mt-1">{`pid_t pid;                // Process ID
 pid_t tgid;               // Thread group ID (matches PID for main thread)
 const struct cred *cred;  // Real UID/GID, effective UID/GID, capabilities`}</pre>
                       </div>
@@ -509,7 +509,7 @@ const struct cred *cred;  // Real UID/GID, effective UID/GID, capabilities`}</pr
                     {activePcbField === "state" && (
                       <div>
                         <span className="text-emerald-400 font-bold">// Execution State Flags</span>
-                        <pre className="text-stone-300 mt-1">{`unsigned int __state;     // 0 = TASK_RUNNING (R)
+                        <pre className="text-neutral-300 mt-1">{`unsigned int __state;     // 0 = TASK_RUNNING (R)
                           // 1 = TASK_INTERRUPTIBLE (S)
                           // 2 = TASK_UNINTERRUPTIBLE (D)
 int exit_state;           // EXIT_ZOMBIE (Z), EXIT_DEAD`}</pre>
@@ -518,7 +518,7 @@ int exit_state;           // EXIT_ZOMBIE (Z), EXIT_DEAD`}</pre>
                     {activePcbField === "context" && (
                       <div>
                         <span className="text-emerald-400 font-bold">// Hardware Execution Context (saved during switch_to)</span>
-                        <pre className="text-stone-300 mt-1">{`struct thread_struct thread; // Saved RSP (stack pointer)
+                        <pre className="text-neutral-300 mt-1">{`struct thread_struct thread; // Saved RSP (stack pointer)
                              // Saved RIP (instruction pointer)
                              // Callee-saved general registers
                              // Floating-point / AVX state`}</pre>
@@ -527,7 +527,7 @@ int exit_state;           // EXIT_ZOMBIE (Z), EXIT_DEAD`}</pre>
                     {activePcbField === "memory" && (
                       <div>
                         <span className="text-emerald-400 font-bold">// Virtual Memory Descriptor</span>
-                        <pre className="text-stone-300 mt-1">{`struct mm_struct *mm;     // Pointer to page table root (CR3 on x86)
+                        <pre className="text-neutral-300 mt-1">{`struct mm_struct *mm;     // Pointer to page table root (CR3 on x86)
                           // Memory areas (vm_area_struct: text, heap, stack)
                           // Start/end addresses of text, data, brk`}</pre>
                       </div>
@@ -535,14 +535,14 @@ int exit_state;           // EXIT_ZOMBIE (Z), EXIT_DEAD`}</pre>
                     {activePcbField === "files" && (
                       <div>
                         <span className="text-emerald-400 font-bold">// Open File Descriptor Table</span>
-                        <pre className="text-stone-300 mt-1">{`struct files_struct *files; // Array of struct file* indexed by fd (0,1,2..)
+                        <pre className="text-neutral-300 mt-1">{`struct files_struct *files; // Array of struct file* indexed by fd (0,1,2..)
 struct fs_struct *fs;       // Current working directory (pwd) and root (/)`}</pre>
                       </div>
                     )}
                     {activePcbField === "signals" && (
                       <div>
                         <span className="text-emerald-400 font-bold">// Signal Dispositions</span>
-                        <pre className="text-stone-300 mt-1">{`struct sighand_struct *sighand; // Array of sigaction structs (handlers)
+                        <pre className="text-neutral-300 mt-1">{`struct sighand_struct *sighand; // Array of sigaction structs (handlers)
 sigset_t blocked;               // Mask of currently blocked signals
 struct sigpending pending;      // Signals queued for delivery`}</pre>
                       </div>
@@ -550,7 +550,7 @@ struct sigpending pending;      // Signals queued for delivery`}</pre>
                     {activePcbField === "sched" && (
                       <div>
                         <span className="text-emerald-400 font-bold">// Completely Fair Scheduler (CFS) Metadata</span>
-                        <pre className="text-stone-300 mt-1">{`struct sched_entity se;     // Virtual runtime (vruntime)
+                        <pre className="text-neutral-300 mt-1">{`struct sched_entity se;     // Virtual runtime (vruntime)
 int prio, static_prio;      // Dynamic and static nice values (-20 to +19)
 struct rb_node run_node;    // Position in CFS red-black run-queue`}</pre>
                       </div>
@@ -558,7 +558,7 @@ struct rb_node run_node;    // Position in CFS red-black run-queue`}</pre>
                     {activePcbField === "links" && (
                       <div>
                         <span className="text-emerald-400 font-bold">// Process Tree Hierarchy Links</span>
-                        <pre className="text-stone-300 mt-1">{`struct task_struct *real_parent; // True creator parent
+                        <pre className="text-neutral-300 mt-1">{`struct task_struct *real_parent; // True creator parent
 struct task_struct *parent;      // Recipient of SIGCHLD (subreaper/tracer)
 struct list_head children;       // Linked list of child processes
 struct list_head sibling;        // Linked list of sibling processes`}</pre>
@@ -570,25 +570,25 @@ struct list_head sibling;        // Linked list of sibling processes`}</pre>
             </article>
 
             {/* LESSON 2: PROCESS STATES AND TRANSITIONS */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6">
-              <div className="border-b border-stone-100 pb-4">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+              <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                   Lesson 2
                 </span>
-                <h2 className="text-2xl font-serif font-bold text-stone-900 mt-1">
+                <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
                   Process States and Preemptive Scheduling Transitions
                 </h2>
               </div>
 
               <div className="space-y-4">
-                <p className="text-stone-700 leading-relaxed">
+                <p className="text-[#555555] leading-relaxed">
                   During its lifecycle, a process transitions through distinct states managed by the kernel scheduler. The standard operating system model consists of 5 conceptual states:
                 </p>
 
                 {/* State Machine Visualizer */}
-                <div className="p-5 bg-stone-50 border border-stone-200 rounded-xl space-y-4">
+                <div className="p-5 bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-stone-800 uppercase tracking-wide">
+                    <span className="text-xs font-bold text-[#111111] uppercase tracking-wide">
                       Interactive 5-State Life Cycle Model
                     </span>
                     <span className="text-xs font-mono text-orange-700 font-bold">
@@ -610,7 +610,7 @@ struct list_head sibling;        // Linked list of sibling processes`}</pre>
                         className={`p-3 rounded-lg border text-left transition ${
                           activeProcessState === st.id
                             ? "bg-orange-600 text-white border-orange-700 shadow-sm"
-                            : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                            : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         <div className="font-bold">{st.name}</div>
@@ -619,11 +619,11 @@ struct list_head sibling;        // Linked list of sibling processes`}</pre>
                     ))}
                   </div>
 
-                  <div className="bg-stone-900 text-stone-100 p-4 rounded-xl font-mono text-xs space-y-2">
+                  <div className="bg-[#111111] text-neutral-100 p-4 rounded-xl font-mono text-xs space-y-2">
                     {activeProcessState === "new" && (
                       <div>
                         <div className="text-orange-400 font-bold">[State: NEW]</div>
-                        <p className="text-stone-300 mt-1">
+                        <p className="text-neutral-300 mt-1">
                           The kernel allocates a new <code className="text-amber-300">task_struct</code> and allocates a unique PID. It copies the parent's memory layout with Copy-On-Write (COW) and sets up kernel stack pages. Once initialization completes, the process is moved to the <strong>READY</strong> run-queue.
                         </p>
                       </div>
@@ -631,15 +631,15 @@ struct list_head sibling;        // Linked list of sibling processes`}</pre>
                     {activeProcessState === "ready" && (
                       <div>
                         <div className="text-emerald-400 font-bold">[State: READY / RUNNABLE — Linux State R]</div>
-                        <p className="text-stone-300 mt-1">
+                        <p className="text-neutral-300 mt-1">
                           The process is completely ready to execute instructions, waiting in the CFS run-queue. It consumes zero CPU cycles while waiting for the scheduler to allocate a timeslice.
                         </p>
                       </div>
                     )}
                     {activeProcessState === "running" && (
                       <div>
-                        <div className="text-blue-400 font-bold">[State: RUNNING — Linux State R]</div>
-                        <p className="text-stone-300 mt-1">
+                        <div className="text-neutral-300 font-bold">[State: RUNNING — Linux State R]</div>
+                        <p className="text-neutral-300 mt-1">
                           The CPU's program counter (RIP) is actively fetching and executing this process's instructions.
                           <br />
                           • <strong>Preemption:</strong> If its timeslice expires (timer interrupt), scheduler moves it back to <strong>READY</strong>.
@@ -651,7 +651,7 @@ struct list_head sibling;        // Linked list of sibling processes`}</pre>
                     {activeProcessState === "blocked" && (
                       <div>
                         <div className="text-amber-400 font-bold">[State: BLOCKED / SLEEPING — Linux State S or D]</div>
-                        <p className="text-stone-300 mt-1">
+                        <p className="text-neutral-300 mt-1">
                           The process cannot run until an external hardware event occurs.
                           <br />
                           • <strong>State S (Interruptible Sleep):</strong> Wakes on hardware event OR signal (SIGINT).
@@ -663,7 +663,7 @@ struct list_head sibling;        // Linked list of sibling processes`}</pre>
                     {activeProcessState === "terminated" && (
                       <div>
                         <div className="text-red-400 font-bold">[State: TERMINATED / ZOMBIE — Linux State Z]</div>
-                        <p className="text-stone-300 mt-1">
+                        <p className="text-neutral-300 mt-1">
                           The process called <code className="text-amber-300">exit()</code> or was killed by a signal. Memory mappings, heap, stack, and open descriptors are immediately unmapped. Only the entry in the kernel's process table remains (<code className="text-red-300">&lt;defunct&gt;</code>) until the parent calls <code className="text-amber-300">waitpid()</code>.
                         </p>
                       </div>
@@ -674,23 +674,23 @@ struct list_head sibling;        // Linked list of sibling processes`}</pre>
             </article>
 
             {/* LESSON 3: CREATION, EXECUTION AND TERMINATION */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6">
-              <div className="border-b border-stone-100 pb-4">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+              <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                   Lesson 3
                 </span>
-                <h2 className="text-2xl font-serif font-bold text-stone-900 mt-1">
+                <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
                   Creation, Execution, and Robust Supervisor Patterns
                 </h2>
               </div>
 
               <div className="space-y-4">
-                <p className="text-stone-700 leading-relaxed">
+                <p className="text-[#555555] leading-relaxed">
                   A production process supervisor or shell must deliberately handle every possible failure point: fork exhaustion (`EAGAIN`), exec failure (`ENOENT`/`EACCES`), and interrupted wait system calls (`EINTR`).
                 </p>
 
-                <div className="relative bg-stone-950 text-stone-100 rounded-xl p-4 font-mono text-xs overflow-x-auto">
-                  <div className="flex justify-between items-center text-stone-400 mb-2 font-sans text-xs">
+                <div className="relative bg-[#111111] text-neutral-100 rounded-xl p-4 font-mono text-xs overflow-x-auto">
+                  <div className="flex justify-between items-center text-neutral-400 mb-2 font-sans text-xs">
                     <span>Robust Process Supervisor Pattern (supervisor.c)</span>
                     <button
                       onClick={() => copyToClipboard(`#include <errno.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <sys/types.h>\n#include <sys/wait.h>\n#include <unistd.h>\n\nint main(void) {\n    pid_t pid = fork();\n    if (pid == -1) {\n        perror("fork");\n        return EXIT_FAILURE;\n    }\n    if (pid == 0) {\n        execlp("sleep", "sleep", "2", (char *)NULL);\n        perror("exec");\n        _exit(127); // Crucial: avoid flushing parent's stdio buffers\n    }\n\n    printf("Started child PID %ld\\n", (long)pid);\n    int status;\n    pid_t result;\n    do {\n        result = waitpid(pid, &status, 0);\n    } while (result == -1 && errno == EINTR); // Handle signal interruptions\n\n    if (result == -1) {\n        perror("waitpid");\n        return EXIT_FAILURE;\n    }\n\n    if (WIFEXITED(status)) {\n        printf("Child exit code: %d\\n", WEXITSTATUS(status));\n    } else if (WIFSIGNALED(status)) {\n        printf("Child terminated by signal %d\\n", WTERMSIG(status));\n    }\n    return EXIT_SUCCESS;\n}`, "supervisor-c")}
@@ -718,18 +718,18 @@ do {
             </article>
 
             {/* LESSON 4: PROCESS TREES, ORPHANS AND ZOMBIES */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6">
-              <div className="border-b border-stone-100 pb-4">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+              <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                   Lesson 4
                 </span>
-                <h2 className="text-2xl font-serif font-bold text-stone-900 mt-1">
+                <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
                   Process Trees, Orphans, and Zombie Mechanics
                 </h2>
               </div>
 
               <div className="space-y-4">
-                <p className="text-stone-700 leading-relaxed">
+                <p className="text-[#555555] leading-relaxed">
                   Every process on a Linux system (except PID 1) has a parent process (<code className="font-mono">PPID</code>), forming a strict tree hierarchy. Understanding how parent termination and child termination interact is fundamental:
                 </p>
 
@@ -747,26 +747,26 @@ do {
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-blue-50 border border-blue-200 space-y-2">
-                    <div className="font-bold text-blue-900 text-sm flex items-center gap-1.5">
-                      <GitBranch className="w-4 h-4 text-blue-600" />
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <div className="font-bold text-[#111111] text-sm flex items-center gap-1.5">
+                      <GitBranch className="w-4 h-4 text-[#111111]" />
                       Orphan Process (Reparented to PID 1)
                     </div>
-                    <p className="text-blue-950">
+                    <p className="text-[#111111]">
                       <strong>Condition:</strong> Parent process exits while the child is still actively running.
                     </p>
-                    <p className="text-blue-950">
+                    <p className="text-[#111111]">
                       <strong>Resolution:</strong> The kernel reparents the orphan to <code className="font-mono">systemd</code> (or an init subreaper configured via <code className="font-mono">prctl(PR_SET_CHILD_SUBREAPER)</code>), which automatically reaps the child when it terminates.
                     </p>
                   </div>
                 </div>
 
                 {/* Reproducing Zombies Safely */}
-                <div className="bg-stone-50 border border-stone-200 rounded-xl p-4 space-y-3 text-xs">
-                  <div className="font-bold text-stone-900">Controlled Zombie Demonstration Program (zombie_demo.c):</div>
-                  <div className="bg-stone-900 text-stone-100 p-3 rounded-lg font-mono">
+                <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl p-4 space-y-3 text-xs">
+                  <div className="font-bold text-[#111111]">Controlled Zombie Demonstration Program (zombie_demo.c):</div>
+                  <div className="bg-[#111111] text-neutral-100 p-3 rounded-lg font-mono">
                     pid_t pid = fork();<br />
-                    if (pid == 0) &#123; _exit(42); &#125; <span className="text-stone-400">// Child exits immediately with code 42</span><br />
+                    if (pid == 0) &#123; _exit(42); &#125; <span className="text-neutral-400">// Child exits immediately with code 42</span><br />
                     printf("Child PID: %ld\\n", (long)pid);<br />
                     sleep(20); <span className="text-amber-400">// During this 20s window, inspect child with 'ps -p PID' &rarr; state Z!</span><br />
                     waitpid(pid, &amp;status, 0); <span className="text-emerald-400">// Reaped! Zombie entry vanishes immediately</span>
@@ -776,25 +776,25 @@ do {
             </article>
 
             {/* LESSON 5: CONTEXT SWITCHING AND PROCESS ISOLATION */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6">
-              <div className="border-b border-stone-100 pb-4">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+              <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                   Lesson 5
                 </span>
-                <h2 className="text-2xl font-serif font-bold text-stone-900 mt-1">
+                <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
                   Context Switching and Hardware-Enforced Process Isolation
                 </h2>
               </div>
 
               <div className="space-y-4">
-                <p className="text-stone-700 leading-relaxed">
+                <p className="text-[#555555] leading-relaxed">
                   A <strong>context switch</strong> is the core mechanism enabling multitasking. When the scheduler switches from Task A to Task B:
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <div className="font-bold text-stone-900 text-sm mb-2 font-sans">Context Switch Steps</div>
-                    <ol className="list-decimal pl-4 space-y-1 text-stone-700 font-sans">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="font-bold text-[#111111] text-sm mb-2 font-sans">Context Switch Steps</div>
+                    <ol className="list-decimal pl-4 space-y-1 text-[#555555] font-sans">
                       <li>Save general registers, RSP, RIP into Task A's PCB.</li>
                       <li>Switch CPU page table root register (CR3 on x86-64) to Task B's address space.</li>
                       <li>Restore Task B's registers and stack pointer.</li>
@@ -802,9 +802,9 @@ do {
                     </ol>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <div className="font-bold text-stone-900 text-sm mb-2 font-sans">Performance Costs</div>
-                    <ul className="list-disc pl-4 space-y-1 text-stone-700 font-sans">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="font-bold text-[#111111] text-sm mb-2 font-sans">Performance Costs</div>
+                    <ul className="list-disc pl-4 space-y-1 text-[#555555] font-sans">
                       <li><strong>Direct Cost:</strong> ~1–2 microseconds of kernel register copying.</li>
                       <li><strong>Indirect Cost:</strong> Cache pollution (L1/L2 data invalidated).</li>
                       <li><strong>TLB Flushes:</strong> Address space switch invalidates translation lookaside buffer (mitigated by PCID).</li>
@@ -819,24 +819,24 @@ do {
             </article>
 
             {/* LESSON 7: PROCTREE EXPLORER DESIGN */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6">
-              <div className="border-b border-stone-100 pb-4">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+              <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                   Lesson 7
                 </span>
-                <h2 className="text-2xl font-serif font-bold text-stone-900 mt-1">
+                <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
                   Building the ProcTree Explorer: Traversing Linux /proc
                 </h2>
               </div>
 
               <div className="space-y-4">
-                <p className="text-stone-700 leading-relaxed">
+                <p className="text-[#555555] leading-relaxed">
                   On Linux, <code className="font-mono">/proc</code> is a pseudo-filesystem generated dynamically by the kernel. Each numeric directory corresponds to an active PID. The ProcTree explorer reads <code className="font-mono">/proc/[PID]/status</code>, extracts <code className="font-mono">Pid</code>, <code className="font-mono">PPid</code>, <code className="font-mono">Name</code>, and <code className="font-mono">State</code>, and constructs a tree.
                 </p>
 
-                <div className="bg-stone-50 border border-stone-200 rounded-xl p-4 text-xs space-y-2">
-                  <span className="font-bold text-stone-900">Handling Concurrent Process Disappearance:</span>
-                  <p className="text-stone-600">
+                <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl p-4 text-xs space-y-2">
+                  <span className="font-bold text-[#111111]">Handling Concurrent Process Disappearance:</span>
+                  <p className="text-[#555555]">
                     Because processes terminate concurrently while your tool is traversing <code className="font-mono">os.listdir("/proc")</code>, opening <code className="font-mono">/proc/[PID]/status</code> may raise <code className="font-mono">FileNotFoundError</code> or <code className="font-mono">ProcessLookupError</code>. Robust code must catch these exceptions gracefully rather than crashing.
                   </p>
                 </div>
@@ -844,27 +844,27 @@ do {
             </article>
 
             {/* UNIVERSITY REFERENCES */}
-            <section className="bg-stone-100 border border-stone-200 rounded-2xl p-6 sm:p-8 space-y-4">
-              <h3 className="font-serif font-bold text-stone-900 text-lg flex items-center gap-2">
+            <section className="bg-[#F4F4F5] border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 space-y-4">
+              <h3 className="font-serif font-bold text-[#111111] text-lg flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-orange-600" />
                 University &amp; Kernel Engineering Standards
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                <div className="bg-white p-4 rounded-xl border border-stone-200">
-                  <h5 className="font-bold text-stone-900">OSTEP (Remzi &amp; Andrea Arpaci-Dusseau)</h5>
-                  <p className="text-stone-600 mt-1">Direct Execution, Limited Direct Execution, and Process Scheduling algorithms.</p>
+                <div className="bg-white p-4 rounded-xl border border-[#E5E5E5]">
+                  <h5 className="font-bold text-[#111111]">OSTEP (Remzi &amp; Andrea Arpaci-Dusseau)</h5>
+                  <p className="text-[#555555] mt-1">Direct Execution, Limited Direct Execution, and Process Scheduling algorithms.</p>
                 </div>
-                <div className="bg-white p-4 rounded-xl border border-stone-200">
-                  <h5 className="font-bold text-stone-900">MIT 6.1810 Operating System Engineering</h5>
-                  <p className="text-stone-600 mt-1">xv6 process tables (`struct proc`), context switching via `swtch.S`, and sleep/wakeup.</p>
+                <div className="bg-white p-4 rounded-xl border border-[#E5E5E5]">
+                  <h5 className="font-bold text-[#111111]">MIT 6.1810 Operating System Engineering</h5>
+                  <p className="text-[#555555] mt-1">xv6 process tables (`struct proc`), context switching via `swtch.S`, and sleep/wakeup.</p>
                 </div>
-                <div className="bg-white p-4 rounded-xl border border-stone-200">
-                  <h5 className="font-bold text-stone-900">The Linux Programming Interface (TLPI)</h5>
-                  <p className="text-stone-600 mt-1">Chapters 24–28: Process Creation, Process Termination, Monitoring Children, and Programs Execution.</p>
+                <div className="bg-white p-4 rounded-xl border border-[#E5E5E5]">
+                  <h5 className="font-bold text-[#111111]">The Linux Programming Interface (TLPI)</h5>
+                  <p className="text-[#555555] mt-1">Chapters 24–28: Process Creation, Process Termination, Monitoring Children, and Programs Execution.</p>
                 </div>
-                <div className="bg-white p-4 rounded-xl border border-stone-200">
-                  <h5 className="font-bold text-stone-900">Linux Kernel Documentation (docs.kernel.org)</h5>
-                  <p className="text-stone-600 mt-1">Completely Fair Scheduler (CFS) design, vruntime calculation, and process namespaces.</p>
+                <div className="bg-white p-4 rounded-xl border border-[#E5E5E5]">
+                  <h5 className="font-bold text-[#111111]">Linux Kernel Documentation (docs.kernel.org)</h5>
+                  <p className="text-[#555555] mt-1">Completely Fair Scheduler (CFS) design, vruntime calculation, and process namespaces.</p>
                 </div>
               </div>
             </section>
@@ -874,20 +874,20 @@ do {
         {/* TAB 2: PROCTREE SANDBOX & INTERACTIVE LAB */}
         {activeTab === "interactive-lab" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-4">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <div>
-                  <h3 className="text-xl font-bold font-serif text-stone-900 flex items-center gap-2">
+                  <h3 className="text-xl font-bold font-serif text-[#111111] flex items-center gap-2">
                     <Terminal className="w-5 h-5 text-orange-600" />
                     ProcTree &amp; Process Lifecycle Sandbox
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                  <p className="text-xs sm:text-sm text-[#555555] mt-1">
                     Execute <code className="font-mono">proctree.py</code>, inspect the live process tree from <code className="font-mono">/proc</code>, and run the controlled zombie creation &amp; reaping experiment.
                   </p>
                 </div>
                 <button
                   onClick={() => executeTerminalCommand("clear")}
-                  className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 transition"
+                  className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555] transition"
                 >
                   Clear Terminal
                 </button>
@@ -895,7 +895,7 @@ do {
 
               {/* Command Suggestion Pills */}
               <div className="space-y-2 pt-2">
-                <div className="text-xs font-semibold text-stone-500 uppercase tracking-wider">
+                <div className="text-xs font-semibold text-[#6B6B6B] uppercase tracking-wider">
                   Clickable Commands:
                 </div>
                 <div className="flex flex-wrap gap-2 text-xs">
@@ -911,7 +911,7 @@ do {
                     <button
                       key={cmd}
                       onClick={() => executeTerminalCommand(cmd)}
-                      className="px-2.5 py-1 bg-stone-100 hover:bg-orange-100 hover:text-orange-900 border border-stone-300 rounded-md font-mono text-[11px] transition text-stone-800"
+                      className="px-2.5 py-1 bg-[#F4F4F5] hover:bg-orange-100 hover:text-orange-900 border border-[#D4D4D8] rounded-md font-mono text-[11px] transition text-[#111111]"
                     >
                       {cmd}
                     </button>
@@ -920,8 +920,8 @@ do {
               </div>
 
               {/* Terminal Screen */}
-              <div className="bg-stone-950 text-stone-100 rounded-xl p-4 sm:p-6 font-mono text-xs shadow-inner min-h-[420px] max-h-[600px] overflow-y-auto space-y-4">
-                <div className="text-stone-400 text-[11px] pb-2 border-b border-stone-800 flex justify-between">
+              <div className="bg-[#111111] text-neutral-100 rounded-xl p-4 sm:p-6 font-mono text-xs shadow-inner min-h-[420px] max-h-[600px] overflow-y-auto space-y-4">
+                <div className="text-neutral-400 text-[11px] pb-2 border-b border-[#111111] flex justify-between">
                   <span>engineer@prepspaces:~/module5-processes$</span>
                   <span>Linux 6.8 · /proc pseudo-fs · Python 3.12</span>
                 </div>
@@ -940,7 +940,7 @@ do {
                           ? "text-emerald-300"
                           : item.type === "warning"
                           ? "text-amber-300"
-                          : "text-stone-300"
+                          : "text-neutral-300"
                       }`}
                     >
                       {item.out}
@@ -962,7 +962,7 @@ do {
                     value={customCommand}
                     onChange={(e) => setCustomCommand(e.target.value)}
                     placeholder="Type command (e.g., 'python3 proctree.py', 'pstree -p', 'help')..."
-                    className="flex-1 bg-transparent border-none outline-none text-white font-mono text-xs focus:ring-0 placeholder:text-stone-600"
+                    className="flex-1 bg-transparent border-none outline-none text-white font-mono text-xs focus:ring-0 placeholder:text-[#555555]"
                   />
                   <button
                     type="submit"
@@ -978,13 +978,13 @@ do {
 
         {/* TAB 3: CAPSTONE CHECKLIST */}
         {activeTab === "checklist" && (
-          <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6">
-            <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-100 pb-4">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+            <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5] pb-4">
               <div>
-                <h3 className="text-xl font-bold font-serif text-stone-900">
+                <h3 className="text-xl font-bold font-serif text-[#111111]">
                   Capstone Lab Completion Checklist
                 </h3>
-                <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                <p className="text-xs sm:text-sm text-[#555555] mt-1">
                   Complete all 7 practical milestones to verify process tree exploration, zombie reproduction, and lifecycle management.
                 </p>
               </div>
@@ -1009,7 +1009,7 @@ Timestamp: ${new Date().toISOString()}`;
                     navigator.clipboard.writeText(report);
                     alert("Lab completion report copied to clipboard!");
                   }}
-                  className="flex items-center gap-1.5 px-3 py-1.5 bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold rounded-lg transition"
+                  className="flex items-center gap-1.5 px-3 py-1.5 bg-[#111111] hover:bg-[#262626] text-white text-xs font-semibold rounded-lg transition"
                 >
                   <Copy className="w-3.5 h-3.5" />
                   Copy Report
@@ -1062,7 +1062,7 @@ Timestamp: ${new Date().toISOString()}`;
                   className={`p-4 rounded-xl border flex items-start gap-3 cursor-pointer transition ${
                     checklist[item.key]
                       ? "bg-emerald-50/60 border-emerald-200"
-                      : "bg-stone-50 border-stone-200 hover:bg-stone-100"
+                      : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                   }`}
                 >
                   <div className="pt-0.5">
@@ -1074,10 +1074,10 @@ Timestamp: ${new Date().toISOString()}`;
                     />
                   </div>
                   <div>
-                    <div className={`text-sm font-semibold ${checklist[item.key] ? "text-emerald-950" : "text-stone-900"}`}>
+                    <div className={`text-sm font-semibold ${checklist[item.key] ? "text-emerald-950" : "text-[#111111]"}`}>
                       {item.title}
                     </div>
-                    <p className="text-xs text-stone-600 mt-0.5 leading-relaxed">
+                    <p className="text-xs text-[#555555] mt-0.5 leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
@@ -1089,13 +1089,13 @@ Timestamp: ${new Date().toISOString()}`;
 
         {/* TAB 4: KNOWLEDGE ASSESSMENT */}
         {activeTab === "quiz" && (
-          <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6">
-            <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-100 pb-4">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+            <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5] pb-4">
               <div>
-                <h3 className="text-xl font-bold font-serif text-stone-900">
+                <h3 className="text-xl font-bold font-serif text-[#111111]">
                   Module 5 Knowledge Check (8 Questions)
                 </h3>
-                <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                <p className="text-xs sm:text-sm text-[#555555] mt-1">
                   Validate your understanding of process control blocks, states, fork/exec semantics, context switching, and zombie processes.
                 </p>
               </div>
@@ -1106,7 +1106,7 @@ Timestamp: ${new Date().toISOString()}`;
                   </span>
                   <button
                     onClick={handleResetQuiz}
-                    className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 transition"
+                    className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555] transition"
                   >
                     Retake Quiz
                   </button>
@@ -1128,16 +1128,16 @@ Timestamp: ${new Date().toISOString()}`;
                         ? isCorrect
                           ? "bg-emerald-50/40 border-emerald-300"
                           : "bg-red-50/40 border-red-300"
-                        : "bg-stone-50 border-stone-200"
+                        : "bg-[#FAFAFA] border-[#E5E5E5]"
                     }`}
                   >
-                    <div className="font-bold text-sm text-stone-900 mb-3">
+                    <div className="font-bold text-sm text-[#111111] mb-3">
                       {q.question}
                     </div>
 
                     <div className="space-y-2">
                       {q.options.map((opt, optIdx) => {
-                        let btnStyle = "bg-white border-stone-200 text-stone-700 hover:bg-stone-100";
+                        let btnStyle = "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]";
 
                         if (quizSubmitted) {
                           if (optIdx === q.correctIndex) {
@@ -1145,7 +1145,7 @@ Timestamp: ${new Date().toISOString()}`;
                           } else if (selectedOpt === optIdx) {
                             btnStyle = "bg-red-100 border-red-400 text-red-950 line-through";
                           } else {
-                            btnStyle = "bg-white border-stone-200 text-stone-400 opacity-60";
+                            btnStyle = "bg-white border-[#E5E5E5] text-neutral-400 opacity-60";
                           }
                         } else if (selectedOpt === optIdx) {
                           btnStyle = "bg-orange-100 border-orange-400 text-orange-950 font-bold";
@@ -1168,8 +1168,8 @@ Timestamp: ${new Date().toISOString()}`;
                     </div>
 
                     {quizSubmitted && (
-                      <div className="mt-3 pt-3 border-t border-stone-200/60 text-xs text-stone-600 leading-relaxed">
-                        <strong className="text-stone-800">Explanation: </strong>
+                      <div className="mt-3 pt-3 border-t border-[#E5E5E5]/60 text-xs text-[#555555] leading-relaxed">
+                        <strong className="text-[#111111]">Explanation: </strong>
                         {q.explanation}
                       </div>
                     )}
@@ -1186,7 +1186,7 @@ Timestamp: ${new Date().toISOString()}`;
                   className={`px-6 py-2.5 rounded-xl font-semibold text-xs tracking-wide transition shadow-sm ${
                     Object.keys(quizAnswers).length === quizQuestions.length
                       ? "bg-orange-600 hover:bg-orange-500 text-white cursor-pointer"
-                      : "bg-stone-300 text-stone-500 cursor-not-allowed"
+                      : "bg-[#D4D4D8] text-[#6B6B6B] cursor-not-allowed"
                   }`}
                 >
                   {Object.keys(quizAnswers).length === quizQuestions.length
@@ -1199,16 +1199,16 @@ Timestamp: ${new Date().toISOString()}`;
         )}
 
         {/* Footer Navigation Bar */}
-        <section className="bg-white rounded-2xl border border-stone-200 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/os/syscalls")}
-            className="flex items-center gap-2 text-xs font-semibold text-stone-700 hover:text-stone-900 transition"
+            className="flex items-center gap-2 text-xs font-semibold text-[#555555] hover:text-[#111111] transition"
           >
             <ArrowLeft className="w-4 h-4" />
             Previous: Module 4 (OS Interfaces &amp; Syscalls)
           </button>
 
-          <div className="text-xs text-stone-500 font-medium">
+          <div className="text-xs text-[#6B6B6B] font-medium">
             Module 5 of 13 · PrepSpaces Operating Systems Master Course
           </div>
 

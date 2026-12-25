@@ -268,12 +268,12 @@ public class StudentController {
   const currentLayer = SPRING_LAYERS[layerStep];
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col antialiased selection:bg-[#f97316] selection:text-white pb-24">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col antialiased selection:bg-[#FF6B2C] selection:text-white pb-24">
       <ModuleNav track="backend-engineering" currentModuleId="spring-boot" />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
         {/* Module Header */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 mb-4">
             <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider flex items-center gap-1.5">
               <Server size={12} className="text-orange-600" />
@@ -284,20 +284,20 @@ public class StudentController {
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#18181b] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#111111] tracking-tight">
             Module 03 &mdash; Java Backend Development with Spring Boot
           </h1>
-          <p className="mt-3 text-sm sm:text-base md:text-lg leading-relaxed text-stone-600 max-w-4xl">
+          <p className="mt-3 text-sm sm:text-base md:text-lg leading-relaxed text-[#555555] max-w-4xl">
             Implement production-structured backends using Java 21 and Spring Boot 4.2.0: controllers, services, Spring Data JPA repositories, constructor dependency injection, DTO/entity separation, validation, and centralized error handling.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-stone-200 pt-6">
+          <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-[#E5E5E5] pt-6">
             <button
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-stone-900 text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#111111] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <BookOpen size={16} />
@@ -308,8 +308,8 @@ public class StudentController {
               onClick={() => setActiveTab("workbench")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "workbench"
-                  ? "bg-[#f97316] text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <Activity size={16} />
@@ -323,13 +323,13 @@ public class StudentController {
           <BackendSpringBootSections />
         ) : (
           <div className="space-y-8">
-            <div className="flex flex-wrap items-center gap-2 border-b border-stone-200 pb-4">
+            <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">
               <button
                 onClick={() => setActiveWorkbenchTab("tracer")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "tracer"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 1. Spring MVC Layer Tracer
@@ -338,8 +338,8 @@ public class StudentController {
                 onClick={() => setActiveWorkbenchTab("arch")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "arch"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 2. Layered vs Clean vs Hexagonal
@@ -348,8 +348,8 @@ public class StudentController {
                 onClick={() => setActiveWorkbenchTab("lab")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "lab"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 3. Spring Boot 4.2.0 Controller
@@ -358,8 +358,8 @@ public class StudentController {
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 4. Knowledge Assessment (10 Qs)
@@ -367,27 +367,27 @@ public class StudentController {
             </div>
 
             {activeWorkbenchTab === "tracer" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
                       Spring Boot Request Flow
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                       Trace POST /api/v1/students Through Spring Layers
                     </h2>
                   </div>
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setLayerStep((prev) => (prev + 1) % SPRING_LAYERS.length)}
-                      className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#f97316] text-white hover:bg-orange-600 text-xs font-semibold cursor-pointer"
+                      className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FF6B2C] text-white hover:bg-orange-600 text-xs font-semibold cursor-pointer"
                     >
                       <Play size={14} />
                       <span>Next Layer</span>
                     </button>
                     <button
                       onClick={() => setLayerStep(0)}
-                      className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-xs font-semibold cursor-pointer"
+                      className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] text-xs font-semibold cursor-pointer"
                     >
                       <RefreshCw size={14} />
                       <span>Reset</span>
@@ -402,10 +402,10 @@ public class StudentController {
                       onClick={() => setLayerStep(idx)}
                       className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                         layerStep === idx
-                          ? "border-[#f97316] bg-orange-50 text-orange-950 font-bold"
+                          ? "border-[#FF6B2C] bg-orange-50 text-orange-950 font-bold"
                           : idx < layerStep
                           ? "border-emerald-200 bg-emerald-50/50 text-emerald-900"
-                          : "border-stone-200 bg-stone-50 text-stone-600"
+                          : "border-[#E5E5E5] bg-[#FAFAFA] text-[#555555]"
                       }`}
                     >
                       <div className="text-xs">{s.title}</div>
@@ -413,12 +413,12 @@ public class StudentController {
                   ))}
                 </div>
 
-                <div className="p-5 rounded-2xl border border-stone-200 bg-stone-50 space-y-3">
-                  <div className="text-sm font-bold text-stone-900">
+                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-3">
+                  <div className="text-sm font-bold text-[#111111]">
                     {currentLayer.title} &mdash; {currentLayer.layer}
                   </div>
-                  <p className="text-xs sm:text-sm text-stone-700">{currentLayer.detail}</p>
-                  <pre className="p-4 rounded-xl bg-stone-950 text-stone-100 font-mono text-xs overflow-x-auto">
+                  <p className="text-xs sm:text-sm text-[#555555]">{currentLayer.detail}</p>
+                  <pre className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
                     {currentLayer.code}
                   </pre>
                 </div>
@@ -426,12 +426,12 @@ public class StudentController {
             )}
 
             {activeWorkbenchTab === "arch" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
                     Architecture Comparison
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-1">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                     Layered vs Clean vs Hexagonal Architecture
                   </h2>
                 </div>
@@ -443,23 +443,23 @@ public class StudentController {
                       onClick={() => setSelectedArch(a)}
                       className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
                         selectedArch.id === a.id
-                          ? "border-[#f97316] bg-orange-50 text-orange-950 font-bold"
-                          : "border-stone-200 bg-stone-50 text-stone-700 hover:bg-stone-100"
+                          ? "border-[#FF6B2C] bg-orange-50 text-orange-950 font-bold"
+                          : "border-[#E5E5E5] bg-[#FAFAFA] text-[#555555] hover:bg-[#F4F4F5]"
                       }`}
                     >
                       <div className="text-sm font-bold">{a.name}</div>
-                      <div className="text-xs text-stone-600 font-normal mt-1">{a.summary}</div>
+                      <div className="text-xs text-[#555555] font-normal mt-1">{a.summary}</div>
                     </button>
                   ))}
                 </div>
 
-                <div className="p-5 rounded-2xl border border-stone-200 bg-stone-50 space-y-3">
-                  <div className="flex items-center gap-2 text-sm font-bold text-stone-900">
+                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-3">
+                  <div className="flex items-center gap-2 text-sm font-bold text-[#111111]">
                     <Layers size={16} className="text-orange-600" />
                     <span>{selectedArch.name}</span>
                   </div>
-                  <p className="text-xs sm:text-sm text-stone-700">{selectedArch.pros}</p>
-                  <pre className="p-4 rounded-xl bg-stone-950 text-stone-100 font-mono text-xs overflow-x-auto">
+                  <p className="text-xs sm:text-sm text-[#555555]">{selectedArch.pros}</p>
+                  <pre className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
                     {selectedArch.snippet}
                   </pre>
                 </div>
@@ -467,40 +467,40 @@ public class StudentController {
             )}
 
             {activeWorkbenchTab === "lab" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
                       Student Management REST API
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                       Spring Boot 4.2.0 Controller Starter
                     </h2>
                   </div>
 
                   <button
                     onClick={handleCopyLab}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-stone-900 text-white hover:bg-stone-800 text-xs font-semibold cursor-pointer shadow-xs transition-all"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#111111] text-white hover:bg-[#262626] text-xs font-semibold cursor-pointer shadow-xs transition-all"
                   >
                     {copiedLab ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
                     <span>{copiedLab ? "Copied!" : "Copy StudentController.java"}</span>
                   </button>
                 </div>
 
-                <pre className="p-5 rounded-2xl bg-stone-950 text-stone-100 font-mono text-xs overflow-x-auto leading-relaxed border border-stone-800">
+                <pre className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto leading-relaxed border border-[#111111]">
                   {springBootLabSnippet}
                 </pre>
               </div>
             )}
 
             {activeWorkbenchTab === "quiz" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
                     <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
                       Module 03 Knowledge Assessment
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                       Java &amp; Spring Boot Examination
                     </h2>
                   </div>
@@ -513,7 +513,7 @@ public class StudentController {
                     )}
                     <button
                       onClick={() => setShowResults(!showResults)}
-                      className="px-4 py-2 rounded-xl bg-[#f97316] text-white hover:bg-orange-600 text-xs font-semibold cursor-pointer shadow-xs transition-all"
+                      className="px-4 py-2 rounded-xl bg-[#FF6B2C] text-white hover:bg-orange-600 text-xs font-semibold cursor-pointer shadow-xs transition-all"
                     >
                       {showResults ? "Hide Explanations" : "Check Answers"}
                     </button>
@@ -526,12 +526,12 @@ public class StudentController {
                     const isCorrect = selected === q.correct;
 
                     return (
-                      <div key={q.id} className="p-5 rounded-2xl border border-stone-200 bg-stone-50/40 space-y-3">
-                        <div className="font-bold text-stone-900 text-sm">{q.question}</div>
+                      <div key={q.id} className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/40 space-y-3">
+                        <div className="font-bold text-[#111111] text-sm">{q.question}</div>
                         <div className="space-y-2">
                           {q.options.map((opt, oIdx) => {
                             const isChosen = selected === oIdx;
-                            let btnStyle = "border-stone-200 bg-white text-stone-700 hover:bg-stone-50";
+                            let btnStyle = "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]";
 
                             if (showResults) {
                               if (oIdx === q.correct) {
@@ -540,7 +540,7 @@ public class StudentController {
                                 btnStyle = "border-rose-300 bg-rose-50 text-rose-900";
                               }
                             } else if (isChosen) {
-                              btnStyle = "border-[#f97316] bg-orange-50 text-orange-950 font-semibold";
+                              btnStyle = "border-[#FF6B2C] bg-orange-50 text-orange-950 font-semibold";
                             }
 
                             return (
@@ -556,7 +556,7 @@ public class StudentController {
                         </div>
 
                         {showResults && (
-                          <div className={`p-3 rounded-xl text-xs ${isCorrect ? "bg-emerald-50 text-emerald-900 border border-emerald-200" : "bg-stone-100 text-stone-800 border border-stone-200"}`}>
+                          <div className={`p-3 rounded-xl text-xs ${isCorrect ? "bg-emerald-50 text-emerald-900 border border-emerald-200" : "bg-[#F4F4F5] text-[#111111] border border-[#E5E5E5]"}`}>
                             <strong>Explanation:</strong> {q.explanation}
                           </div>
                         )}
@@ -570,10 +570,10 @@ public class StudentController {
         )}
 
         {/* Bottom Nav */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/backend-engineering/http-api-design")}
-            className="flex items-center gap-2 text-stone-600 hover:text-stone-900 font-bold text-xs sm:text-sm cursor-pointer"
+            className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 2 &mdash; HTTP Protocol and API Design</span>

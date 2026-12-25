@@ -1016,7 +1016,7 @@ jobs:
     return <ModuleErrorState track="devops" currentModuleId="cicd" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] antialiased selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-orange-500 selection:text-white">
       {/* Background ambient lighting */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute top-10 left-1/4 w-96 h-96 bg-orange-500/[0.04] rounded-full blur-[130px]" />
@@ -1031,29 +1031,29 @@ return (
         />
 
         {/* HERO SECTION */}
-        <div className="rounded-3xl border border-stone-200/80 bg-white/90 backdrop-blur-md p-6 sm:p-10 shadow-sm mb-10">
+        <div className="rounded-xl border border-[#E5E5E5]/80 bg-white/90  p-6 sm:p-10 shadow-sm mb-10">
           <div className="max-w-4xl">
             <div className="inline-flex items-center gap-2 rounded-lg bg-orange-500/10 border border-orange-500/20 px-3 py-1 text-xs font-bold text-orange-700 mb-3">
               <RefreshCw size={14} />
               <span>Continuous Integration, Delivery, GitOps & Release Engineering</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-stone-900 leading-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#111111] leading-tight">
               Module 6 — CI/CD & GitOps
             </h1>
-            <p className="mt-4 text-base sm:text-lg text-stone-600 leading-relaxed font-sans">
+            <p className="mt-4 text-base sm:text-lg text-[#555555] leading-relaxed font-sans">
               CI/CD is the automation system that takes software from a developer's commit to a tested, versioned, deployable release.{" "}
-              <strong className="text-stone-900 font-semibold">
+              <strong className="text-[#111111] font-semibold">
                 The objective is not merely to automate commands. It is to make every release repeatable, traceable, testable and recoverable.
               </strong>{" "}
               Grounded in software engineering foundations from{" "}
-              <span className="font-semibold text-stone-900">Cornell CS 5150</span>,{" "}
-              <span className="font-semibold text-stone-900">Cambridge Software & Security Engineering</span>,{" "}
-              <span className="font-semibold text-stone-900">OWASP CI/CD Guidance</span>, and official GitHub Actions, Jenkins, GitLab CI, and Argo CD documentation.
+              <span className="font-semibold text-[#111111]">Cornell CS 5150</span>,{" "}
+              <span className="font-semibold text-[#111111]">Cambridge Software & Security Engineering</span>,{" "}
+              <span className="font-semibold text-[#111111]">OWASP CI/CD Guidance</span>, and official GitHub Actions, Jenkins, GitLab CI, and Argo CD documentation.
             </p>
           </div>
 
           {/* TAB BAR NAVIGATION */}
-          <div className="mt-8 flex flex-wrap gap-2 border-b border-stone-200 pb-3">
+          <div className="mt-8 flex flex-wrap gap-2 border-b border-[#E5E5E5] pb-3">
             {[
               { id: "theory", label: "Curriculum & Theory (10 Topics)", icon: BookOpen },
               { id: "pipeline-lab", label: "Lab 1: Notes API End-to-End Pipeline", icon: Activity },
@@ -1070,7 +1070,7 @@ return (
                   className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition-all shadow-sm ${
                     isActive
                       ? "bg-orange-500 text-white shadow-orange-500/20 shadow-md"
-                      : "bg-stone-100 text-stone-700 hover:bg-stone-200/80 border border-stone-200"
+                      : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]/80 border border-[#E5E5E5]"
                   }`}
                 >
                   <Icon size={16} />
@@ -1088,7 +1088,7 @@ return (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
             {/* TOPICS SIDEBAR */}
             <div className="lg:col-span-4 space-y-2">
-              <div className="px-3 py-2 text-xs font-bold uppercase tracking-wider text-stone-600 font-mono">
+              <div className="px-3 py-2 text-xs font-bold uppercase tracking-wider text-[#555555] font-mono">
                 Curriculum Topics (10)
               </div>
               {curriculumTopics.map((topic, idx) => {
@@ -1100,15 +1100,15 @@ return (
                     onClick={() => setSelectedTopic(idx)}
                     className={`w-full text-left p-3.5 rounded-2xl border transition-all flex items-start gap-3 ${
                       isSelected
-                        ? "bg-stone-900 text-white border-stone-900 shadow-md"
-                        : "bg-white/80 hover:bg-white border-stone-200/80 text-stone-800"
+                        ? "bg-[#111111] text-white border-[#111111] shadow-md"
+                        : "bg-white/80 hover:bg-white border-[#E5E5E5]/80 text-[#111111]"
                     }`}
                   >
                     <div
                       className={`p-2 rounded-xl shrink-0 ${
                         isSelected
                           ? "bg-orange-500 text-white"
-                          : "bg-stone-100 text-stone-600"
+                          : "bg-[#F4F4F5] text-[#555555]"
                       }`}
                     >
                       <Icon size={18} />
@@ -1118,8 +1118,8 @@ return (
                         <span
                           className={`text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full ${
                             isSelected
-                              ? "bg-stone-800 text-orange-400"
-                              : "bg-stone-100 text-stone-600"
+                              ? "bg-[#262626] text-orange-400"
+                              : "bg-[#F4F4F5] text-[#555555]"
                           }`}
                         >
                           {topic.badge}
@@ -1127,7 +1127,7 @@ return (
                       </div>
                       <h4
                         className={`text-sm font-bold mt-1 truncate ${
-                          isSelected ? "text-white" : "text-stone-900"
+                          isSelected ? "text-white" : "text-[#111111]"
                         }`}
                       >
                         {topic.title}
@@ -1141,22 +1141,22 @@ return (
             {/* TOPIC CONTENT DISPLAY */}
             <div className="lg:col-span-8">
               {curriculumTopics[selectedTopic] && (
-                <div className="rounded-3xl border border-stone-200/90 bg-white p-6 sm:p-10 shadow-sm space-y-8">
+                <div className="rounded-xl border border-[#E5E5E5]/90 bg-white p-6 sm:p-10 shadow-sm space-y-8">
                   <div>
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200 text-xs font-bold font-mono uppercase mb-3">
                       {curriculumTopics[selectedTopic].badge}
                     </div>
-                    <h2 className="text-2xl sm:text-3xl font-black text-stone-900 tracking-tight">
+                    <h2 className="text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
                       {curriculumTopics[selectedTopic].title}
                     </h2>
-                    <p className="mt-3 text-stone-600 text-sm sm:text-base leading-relaxed">
+                    <p className="mt-3 text-[#555555] text-sm sm:text-base leading-relaxed">
                       {curriculumTopics[selectedTopic].summary}
                     </p>
-                    <div className="mt-4 flex items-center gap-2 text-xs font-mono text-stone-600 bg-stone-50 border border-stone-200 p-2.5 rounded-xl">
+                    <div className="mt-4 flex items-center gap-2 text-xs font-mono text-[#555555] bg-[#FAFAFA] border border-[#E5E5E5] p-2.5 rounded-xl">
                       <BookOpen size={14} className="text-orange-600 shrink-0" />
                       <span>
                         Academic Source:{" "}
-                        <strong className="text-stone-800">
+                        <strong className="text-[#111111]">
                           {curriculumTopics[selectedTopic].academicSource}
                         </strong>
                       </span>
@@ -1164,17 +1164,17 @@ return (
                   </div>
 
                   {/* DEEP DIVE DETAILS */}
-                  <div className="space-y-6 pt-4 border-t border-stone-100">
+                  <div className="space-y-6 pt-4 border-t border-[#E5E5E5]">
                     {curriculumTopics[selectedTopic].details.map((detail, dIdx) => (
                       <div
                         key={dIdx}
-                        className="rounded-2xl border border-stone-200/70 bg-stone-50/50 p-5"
+                        className="rounded-2xl border border-[#E5E5E5]/70 bg-[#FAFAFA]/50 p-5"
                       >
-                        <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
+                        <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
                           <CheckCircle size={16} className="text-orange-600" />
                           <span>{detail.heading}</span>
                         </h3>
-                        <p className="mt-2 text-sm text-stone-700 leading-relaxed whitespace-pre-line font-sans">
+                        <p className="mt-2 text-sm text-[#555555] leading-relaxed whitespace-pre-line font-sans">
                           {detail.body}
                         </p>
                       </div>
@@ -1183,8 +1183,8 @@ return (
 
                   {/* CODE SNIPPET BOX */}
                   {curriculumTopics[selectedTopic].codeSnippet && (
-                    <div className="rounded-2xl border border-stone-800 bg-[#18181b] overflow-hidden shadow-lg">
-                      <div className="flex items-center justify-between px-4 py-2.5 bg-stone-900 border-b border-stone-800 text-xs font-mono text-stone-400">
+                    <div className="rounded-2xl border border-[#111111] bg-[#111111] overflow-hidden shadow-lg">
+                      <div className="flex items-center justify-between px-4 py-2.5 bg-[#111111] border-b border-[#111111] text-xs font-mono text-neutral-400">
                         <div className="flex items-center gap-2">
                           <FileCode size={14} className="text-orange-400" />
                           <span>Production Manifest / Pipeline Code</span>
@@ -1196,7 +1196,7 @@ return (
                               curriculumTopics[selectedTopic].codeSnippet
                             )
                           }
-                          className="inline-flex items-center gap-1 text-[11px] text-stone-300 hover:text-white transition"
+                          className="inline-flex items-center gap-1 text-[11px] text-neutral-300 hover:text-white transition"
                         >
                           {copiedCodeId === selectedTopic ? (
                             <>
@@ -1211,7 +1211,7 @@ return (
                           )}
                         </button>
                       </div>
-                      <pre className="p-5 text-xs sm:text-sm font-mono text-stone-200 overflow-x-auto leading-relaxed">
+                      <pre className="p-5 text-xs sm:text-sm font-mono text-neutral-200 overflow-x-auto leading-relaxed">
                         <code>{curriculumTopics[selectedTopic].codeSnippet}</code>
                       </pre>
                     </div>
@@ -1228,16 +1228,16 @@ return (
         {activeTab === "pipeline-lab" && (
           <div className="space-y-8 mb-16">
             {/* INTRO BANNER */}
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                 <div>
                   <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
                     Interactive Production Simulator • Lab 1
                   </span>
-                  <h2 className="text-2xl sm:text-3xl font-black text-stone-900 mt-1">
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
                     Notes API End-to-End GitOps CI/CD Pipeline
                   </h2>
-                  <p className="text-sm text-stone-600 mt-2 max-w-3xl leading-relaxed">
+                  <p className="text-sm text-[#555555] mt-2 max-w-3xl leading-relaxed">
                     Step through the ten-stage production lifecycle for the Notes API:{" "}
                     <strong>Developer</strong> → <strong>Git Push</strong> → <strong>CI Runner</strong> →{" "}
                     <strong>Pytest</strong> → <strong>pip-audit & Gitleaks</strong> → <strong>Docker Buildx</strong> →{" "}
@@ -1257,7 +1257,7 @@ return (
                   </button>
                   <button
                     onClick={handleResetPipeline}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-stone-100 px-3.5 py-2.5 text-xs font-bold text-stone-700 hover:bg-stone-200 transition"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#D4D4D8] bg-[#F4F4F5] px-3.5 py-2.5 text-xs font-bold text-[#555555] hover:bg-[#E5E5E5] transition"
                   >
                     <RotateCcw size={14} />
                     <span>Reset</span>
@@ -1266,8 +1266,8 @@ return (
               </div>
 
               {/* FAILURE INJECTION CONTROLS */}
-              <div className="mt-6 pt-5 border-t border-stone-200 flex flex-wrap items-center gap-3">
-                <span className="text-xs font-bold text-stone-700 flex items-center gap-1.5 font-mono">
+              <div className="mt-6 pt-5 border-t border-[#E5E5E5] flex flex-wrap items-center gap-3">
+                <span className="text-xs font-bold text-[#555555] flex items-center gap-1.5 font-mono">
                   <Sliders size={13} className="text-orange-600" />
                   <span>Failure Injection Mode:</span>
                 </span>
@@ -1283,8 +1283,8 @@ return (
                     onClick={() => setInjectedFailure(f.id)}
                     className={`rounded-lg px-2.5 py-1 text-xs font-bold font-mono transition border ${
                       injectedFailure === f.id
-                        ? "bg-stone-900 text-white border-stone-900 shadow-sm"
-                        : "bg-white text-stone-700 border-stone-300 hover:bg-stone-50"
+                        ? "bg-[#111111] text-white border-[#111111] shadow-sm"
+                        : "bg-white text-[#555555] border-[#D4D4D8] hover:bg-[#FAFAFA]"
                     }`}
                   >
                     {f.label}
@@ -1294,8 +1294,8 @@ return (
             </div>
 
             {/* 10-STAGE HORIZONTAL PIPELINE VISUALIZER */}
-            <div className="rounded-3xl border border-stone-800 bg-[#18181b] p-6 text-white shadow-xl overflow-x-auto">
-              <div className="text-xs font-mono text-stone-400 uppercase tracking-wider mb-4 flex items-center justify-between">
+            <div className="rounded-xl border border-[#111111] bg-[#111111] p-6 text-white shadow-xl overflow-x-auto">
+              <div className="text-xs font-mono text-neutral-400 uppercase tracking-wider mb-4 flex items-center justify-between">
                 <span>Notes API Delivery Pipeline (10 Discrete Stages)</span>
                 <span className="text-orange-400 font-bold">
                   Status: {pipelineStatus.toUpperCase()}
@@ -1304,7 +1304,7 @@ return (
 
               <div className="min-w-[840px] flex items-center justify-between relative py-4">
                 {/* Connecting Line */}
-                <div className="absolute top-1/2 left-6 right-6 h-1 bg-stone-800 -translate-y-1/2 z-0" />
+                <div className="absolute top-1/2 left-6 right-6 h-1 bg-[#262626] -translate-y-1/2 z-0" />
 
                 {pipelineSteps.map((step, idx) => {
                   const StepIcon = step.icon;
@@ -1312,7 +1312,7 @@ return (
                   const isPast = currentStepIndex > idx;
                   const isFailedAtThis = pipelineStatus === "failed" && isCurrent;
 
-                  let nodeBg = "bg-stone-800 text-stone-400 border-stone-700";
+                  let nodeBg = "bg-[#262626] text-neutral-400 border-[#3F3F46]";
                   if (isPast) nodeBg = "bg-emerald-500 text-white border-emerald-400 shadow-md";
                   if (isCurrent && !isFailedAtThis)
                     nodeBg = "bg-orange-500 text-white border-orange-300 ring-4 ring-orange-500/20";
@@ -1330,10 +1330,10 @@ return (
                       >
                         <StepIcon size={18} />
                       </div>
-                      <span className="text-[11px] font-bold mt-2 text-stone-300 group-hover:text-white transition">
+                      <span className="text-[11px] font-bold mt-2 text-neutral-300 group-hover:text-white transition">
                         {step.short}
                       </span>
-                      <span className="text-[9px] font-mono text-stone-500">
+                      <span className="text-[9px] font-mono text-[#6B6B6B]">
                         {idx + 1} of 10
                       </span>
                     </button>
@@ -1342,16 +1342,16 @@ return (
               </div>
 
               {/* STEP CONTROLS (PREV / NEXT) */}
-              <div className="module-footer-nav mt-4 pt-4 border-t border-stone-800 flex items-center justify-between text-xs font-mono">
+              <div className="module-footer-nav mt-4 pt-4 border-t border-[#111111] flex items-center justify-between text-xs font-mono">
                 <button
                   onClick={handlePrevStep}
                   disabled={currentStepIndex === 0}
-                  className="inline-flex items-center gap-1 text-stone-300 hover:text-white disabled:opacity-40 transition"
+                  className="inline-flex items-center gap-1 text-neutral-300 hover:text-white disabled:opacity-40 transition"
                 >
                   <ArrowLeft size={14} />
                   <span>Previous Step</span>
                 </button>
-                <span className="text-stone-400">
+                <span className="text-neutral-400">
                   Inspecting Stage:{" "}
                   <strong className="text-orange-400">
                     {pipelineSteps[currentStepIndex].name}
@@ -1360,7 +1360,7 @@ return (
                 <button
                   onClick={handleNextStep}
                   disabled={currentStepIndex === pipelineSteps.length - 1}
-                  className="inline-flex items-center gap-1 text-stone-300 hover:text-white disabled:opacity-40 transition"
+                  className="inline-flex items-center gap-1 text-neutral-300 hover:text-white disabled:opacity-40 transition"
                 >
                   <span>Next Step</span>
                   <ArrowRight size={14} />
@@ -1371,42 +1371,42 @@ return (
             {/* STAGE DETAILS & LIVE TERMINAL LOGS */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               {/* STAGE DETAILS & INSPECTION CARD */}
-              <div className="lg:col-span-6 rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="lg:col-span-6 rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 text-stone-700 text-xs font-mono font-bold uppercase mb-2">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-mono font-bold uppercase mb-2">
                     {pipelineSteps[currentStepIndex].actor}
                   </div>
-                  <h3 className="text-2xl font-black text-stone-900">
+                  <h3 className="text-2xl font-black text-[#111111]">
                     {stepDetails.title}
                   </h3>
-                  <p className="text-sm text-stone-600 mt-1">
+                  <p className="text-sm text-[#555555] mt-1">
                     {pipelineSteps[currentStepIndex].desc}
                   </p>
                 </div>
 
                 {/* COMMAND */}
                 <div>
-                  <div className="text-xs font-mono font-bold text-stone-500 uppercase tracking-wider mb-1.5">
+                  <div className="text-xs font-mono font-bold text-[#6B6B6B] uppercase tracking-wider mb-1.5">
                     Command Executed in Stage
                   </div>
-                  <div className="rounded-xl border border-stone-800 bg-[#18181b] p-3 text-xs font-mono text-emerald-400 overflow-x-auto">
+                  <div className="rounded-xl border border-[#111111] bg-[#111111] p-3 text-xs font-mono text-emerald-400 overflow-x-auto">
                     $ {stepDetails.command}
                   </div>
                 </div>
 
                 {/* INSPECTABLE ARTIFACTS / ATTRIBUTES */}
                 <div>
-                  <div className="text-xs font-mono font-bold text-stone-500 uppercase tracking-wider mb-2">
+                  <div className="text-xs font-mono font-bold text-[#6B6B6B] uppercase tracking-wider mb-2">
                     Inspectable Artifacts & Cryptographic Metadata
                   </div>
-                  <div className="rounded-2xl border border-stone-200 bg-stone-50 p-4 space-y-2 text-xs font-mono">
+                  <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 space-y-2 text-xs font-mono">
                     {Object.entries(stepDetails.inspect).map(([key, val]) => (
                       <div
                         key={key}
-                        className="flex flex-col sm:flex-row sm:items-center justify-between py-1 border-b border-stone-200/60 last:border-none gap-1"
+                        className="flex flex-col sm:flex-row sm:items-center justify-between py-1 border-b border-[#E5E5E5]/60 last:border-none gap-1"
                       >
-                        <span className="text-stone-500 font-bold">{key}:</span>
-                        <span className="text-stone-800 font-semibold break-all">
+                        <span className="text-[#6B6B6B] font-bold">{key}:</span>
+                        <span className="text-[#111111] font-semibold break-all">
                           {String(val)}
                         </span>
                       </div>
@@ -1416,9 +1416,9 @@ return (
               </div>
 
               {/* TERMINAL LOG STREAM */}
-              <div className="lg:col-span-6 rounded-3xl border border-stone-800 bg-[#18181b] p-6 text-white shadow-xl flex flex-col justify-between">
+              <div className="lg:col-span-6 rounded-xl border border-[#111111] bg-[#111111] p-6 text-white shadow-xl flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between pb-3 border-b border-stone-800 text-xs font-mono text-stone-400">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#111111] text-xs font-mono text-neutral-400">
                     <div className="flex items-center gap-2">
                       <Terminal size={14} className="text-orange-400" />
                       <span>Real-Time CI/CD Orchestration Log Stream</span>
@@ -1430,21 +1430,21 @@ return (
                     {stepDetails.outputs.map((line, lIdx) => (
                       <div
                         key={lIdx}
-                        className="text-stone-300 leading-relaxed flex items-start gap-2"
+                        className="text-neutral-300 leading-relaxed flex items-start gap-2"
                       >
-                        <span className="text-stone-600 select-none">{">"}</span>
+                        <span className="text-[#555555] select-none">{">"}</span>
                         <span>{line}</span>
                       </div>
                     ))}
 
-                    <div className="pt-4 border-t border-stone-800/80">
-                      <div className="text-[10px] uppercase font-bold text-stone-500 mb-2">
+                    <div className="pt-4 border-t border-[#111111]/80">
+                      <div className="text-[10px] uppercase font-bold text-[#6B6B6B] mb-2">
                         Global Pipeline Event History:
                       </div>
                       {pipelineLogs.map((log, pIdx) => (
                         <div
                           key={pIdx}
-                          className="text-[11px] text-stone-400 leading-relaxed font-mono"
+                          className="text-[11px] text-neutral-400 leading-relaxed font-mono"
                         >
                           {log}
                         </div>
@@ -1453,7 +1453,7 @@ return (
                   </div>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-stone-800 flex items-center justify-between text-xs font-mono text-stone-500">
+                <div className="mt-4 pt-3 border-t border-[#111111] flex items-center justify-between text-xs font-mono text-[#6B6B6B]">
                   <span>Engine: GitHub Actions + Pytest + Argo CD</span>
                   <span>Exit Code: {pipelineStatus === "failed" ? "1 (Error)" : "0 (Success)"}</span>
                 </div>
@@ -1468,16 +1468,16 @@ return (
         {activeTab === "argocd-lab" && (
           <div className="space-y-8 mb-16">
             {/* BANNER */}
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                 <div>
                   <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
                     Interactive Production Sandbox • Lab 2
                   </span>
-                  <h2 className="text-2xl sm:text-3xl font-black text-stone-900 mt-1">
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
                     Argo CD Declarative Sync & Cluster Drift Sandbox
                   </h2>
-                  <p className="text-sm text-stone-600 mt-2 max-w-3xl leading-relaxed">
+                  <p className="text-sm text-[#555555] mt-2 max-w-3xl leading-relaxed">
                     Compare Git repository desired state (`platform-config/apps/notes-api`) against live Kubernetes cluster state.
                     Simulate out-of-band mutations (e.g. rogue <code>kubectl edit</code>), test
                     automated <strong>selfHeal</strong> reconciliation, and observe automated pruning.
@@ -1496,15 +1496,15 @@ return (
               </div>
 
               {/* AUTOMATION TOGGLES */}
-              <div className="mt-6 pt-5 border-t border-stone-200 flex flex-wrap items-center gap-6 text-xs font-mono">
+              <div className="mt-6 pt-5 border-t border-[#E5E5E5] flex flex-wrap items-center gap-6 text-xs font-mono">
                 <label className="flex items-center gap-2 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={selfHealEnabled}
                     onChange={(e) => setSelfHealEnabled(e.target.checked)}
-                    className="rounded border-stone-300 text-orange-600 focus:ring-orange-500 h-4 w-4"
+                    className="rounded border-[#D4D4D8] text-orange-600 focus:ring-orange-500 h-4 w-4"
                   />
-                  <span className="font-bold text-stone-800">
+                  <span className="font-bold text-[#111111]">
                     spec.syncPolicy.automated.selfHeal (Auto-revert cluster drift)
                   </span>
                 </label>
@@ -1514,15 +1514,15 @@ return (
                     type="checkbox"
                     checked={autoPruneEnabled}
                     onChange={(e) => setAutoPruneEnabled(e.target.checked)}
-                    className="rounded border-stone-300 text-orange-600 focus:ring-orange-500 h-4 w-4"
+                    className="rounded border-[#D4D4D8] text-orange-600 focus:ring-orange-500 h-4 w-4"
                   />
-                  <span className="font-bold text-stone-800">
+                  <span className="font-bold text-[#111111]">
                     spec.syncPolicy.automated.prune (Auto-delete removed resources)
                   </span>
                 </label>
 
                 <div className="ml-auto flex items-center gap-2">
-                  <span className="font-bold text-stone-600">Application Status:</span>
+                  <span className="font-bold text-[#555555]">Application Status:</span>
                   <span
                     className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
                       isDrifted
@@ -1539,22 +1539,22 @@ return (
             {/* SIDE-BY-SIDE: GIT REPO (DESIRED) VS LIVE CLUSTER (OBSERVED) */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               {/* GIT REPOSITORY (DESIRED STATE) */}
-              <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
-                <div className="flex items-center justify-between pb-3 border-b border-stone-200">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
                   <div className="flex items-center gap-2">
                     <GitBranch size={16} className="text-orange-600" />
-                    <h3 className="text-base font-bold text-stone-900">
+                    <h3 className="text-base font-bold text-[#111111]">
                       Git Config Repo: Desired State (Source of Truth)
                     </h3>
                   </div>
-                  <span className="text-[11px] font-mono text-stone-500">
+                  <span className="text-[11px] font-mono text-[#6B6B6B]">
                     platform-config/apps/notes-api/overlays/staging
                   </span>
                 </div>
 
                 <div className="space-y-4">
                   <div>
-                    <label className="text-xs font-mono font-bold text-stone-600 block mb-1">
+                    <label className="text-xs font-mono font-bold text-[#555555] block mb-1">
                       Deployment Replicas: {gitReplicas}
                     </label>
                     <input
@@ -1568,7 +1568,7 @@ return (
                   </div>
 
                   <div>
-                    <label className="text-xs font-mono font-bold text-stone-600 block mb-1">
+                    <label className="text-xs font-mono font-bold text-[#555555] block mb-1">
                       Immutable Image SHA Digest:
                     </label>
                     <div className="flex items-center gap-2">
@@ -1578,8 +1578,8 @@ return (
                           onClick={() => setGitImageDigest(dig)}
                           className={`px-3 py-1.5 rounded-xl border text-xs font-mono font-bold transition truncate max-w-[200px] ${
                             gitImageDigest === dig
-                              ? "bg-stone-900 text-white border-stone-900 shadow-sm"
-                              : "bg-stone-50 text-stone-700 border-stone-300 hover:bg-stone-100"
+                              ? "bg-[#111111] text-white border-[#111111] shadow-sm"
+                              : "bg-[#FAFAFA] text-[#555555] border-[#D4D4D8] hover:bg-[#F4F4F5]"
                           }`}
                         >
                           {dig}
@@ -1589,7 +1589,7 @@ return (
                   </div>
 
                   <div>
-                    <label className="text-xs font-mono font-bold text-stone-600 block mb-1">
+                    <label className="text-xs font-mono font-bold text-[#555555] block mb-1">
                       CPU Limit:
                     </label>
                     <div className="flex items-center gap-2">
@@ -1599,8 +1599,8 @@ return (
                           onClick={() => setGitCpuLimit(cpu)}
                           className={`px-3 py-1.5 rounded-xl border text-xs font-mono font-bold transition ${
                             gitCpuLimit === cpu
-                              ? "bg-stone-900 text-white border-stone-900 shadow-sm"
-                              : "bg-stone-50 text-stone-700 border-stone-300 hover:bg-stone-100"
+                              ? "bg-[#111111] text-white border-[#111111] shadow-sm"
+                              : "bg-[#FAFAFA] text-[#555555] border-[#D4D4D8] hover:bg-[#F4F4F5]"
                           }`}
                         >
                           {cpu}
@@ -1611,8 +1611,8 @@ return (
                 </div>
 
                 {/* YAML DESIRED PREVIEW */}
-                <div className="rounded-2xl border border-stone-800 bg-[#18181b] p-4 text-xs font-mono text-stone-200">
-                  <div className="text-stone-400 text-[10px] uppercase font-bold mb-2">
+                <div className="rounded-2xl border border-[#111111] bg-[#111111] p-4 text-xs font-mono text-neutral-200">
+                  <div className="text-neutral-400 text-[10px] uppercase font-bold mb-2">
                     Git Manifest: deployment.yaml
                   </div>
                   <div>spec:</div>
@@ -1633,15 +1633,15 @@ return (
               </div>
 
               {/* LIVE KUBERNETES CLUSTER (OBSERVED STATE) */}
-              <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
-                <div className="flex items-center justify-between pb-3 border-b border-stone-200">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
                   <div className="flex items-center gap-2">
                     <Layers size={16} className="text-orange-600" />
-                    <h3 className="text-base font-bold text-stone-900">
+                    <h3 className="text-base font-bold text-[#111111]">
                       Live Kubernetes Cluster (Observed State)
                     </h3>
                   </div>
-                  <span className="text-[11px] font-mono text-stone-500">
+                  <span className="text-[11px] font-mono text-[#6B6B6B]">
                     namespace: notes
                   </span>
                 </div>
@@ -1675,8 +1675,8 @@ return (
                 </div>
 
                 {/* YAML OBSERVED PREVIEW WITH DRIFT HIGHLIGHTING */}
-                <div className="rounded-2xl border border-stone-800 bg-[#18181b] p-4 text-xs font-mono text-stone-200">
-                  <div className="text-stone-400 text-[10px] uppercase font-bold mb-2 flex items-center justify-between">
+                <div className="rounded-2xl border border-[#111111] bg-[#111111] p-4 text-xs font-mono text-neutral-200">
+                  <div className="text-neutral-400 text-[10px] uppercase font-bold mb-2 flex items-center justify-between">
                     <span>Live Cluster: pods & deployment</span>
                     {isDrifted && (
                       <span className="text-amber-400 font-bold">
@@ -1725,8 +1725,8 @@ return (
             </div>
 
             {/* SYNC HISTORY LOGS */}
-            <div className="rounded-3xl border border-stone-800 bg-[#18181b] p-6 text-white shadow-xl">
-              <div className="flex items-center justify-between pb-3 border-b border-stone-800 text-xs font-mono text-stone-400">
+            <div className="rounded-xl border border-[#111111] bg-[#111111] p-6 text-white shadow-xl">
+              <div className="flex items-center justify-between pb-3 border-b border-[#111111] text-xs font-mono text-neutral-400">
                 <div className="flex items-center gap-2">
                   <RefreshCw size={14} className="text-orange-400" />
                   <span>Argo CD Application Controller Reconciliation Log</span>
@@ -1735,7 +1735,7 @@ return (
               </div>
               <div className="mt-4 space-y-1.5 font-mono text-xs max-h-48 overflow-y-auto">
                 {syncHistory.map((item, idx) => (
-                  <div key={idx} className="text-stone-300 leading-relaxed">
+                  <div key={idx} className="text-neutral-300 leading-relaxed">
                     {item}
                   </div>
                 ))}
@@ -1750,14 +1750,14 @@ return (
         {activeTab === "devsecops-gameday" && (
           <div className="space-y-8 mb-16">
             {/* BANNER */}
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
               <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
                 Production Incident GameDay • Lab 3
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-stone-900 mt-1">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
                 DevSecOps & CI/CD Failure Triage GameDay
               </h2>
-              <p className="text-sm text-stone-600 mt-2 max-w-3xl leading-relaxed">
+              <p className="text-sm text-[#555555] mt-2 max-w-3xl leading-relaxed">
                 Tackle 5 realistic production incidents: compromised third-party GitHub Actions,
                 blocking dependency CVEs (pip-audit), mutating webhook drift loops in Argo CD,
                 insecure pull_request_target token exfiltration, and CI runner cache poisoning.
@@ -1774,8 +1774,8 @@ return (
                     }}
                     className={`px-3 py-2 rounded-xl text-xs font-mono font-bold transition border ${
                       activeGamedayIndex === sIdx
-                        ? "bg-stone-900 text-white border-stone-900 shadow-sm"
-                        : "bg-stone-100 text-stone-700 border-stone-200 hover:bg-stone-200"
+                        ? "bg-[#111111] text-white border-[#111111] shadow-sm"
+                        : "bg-[#F4F4F5] text-[#555555] border-[#E5E5E5] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     {sc.badge}
@@ -1785,26 +1785,26 @@ return (
             </div>
 
             {/* SCENARIO CARD */}
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-10 shadow-sm space-y-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-10 shadow-sm space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-xs font-mono font-bold">
                   <ShieldAlert size={14} />
                   <span>Severity: {currentScenario.severity}</span>
                 </div>
-                <span className="text-xs font-mono text-stone-500">
+                <span className="text-xs font-mono text-[#6B6B6B]">
                   Incident {activeGamedayIndex + 1} of {gamedayScenarios.length}
                 </span>
               </div>
 
               <div>
-                <h3 className="text-2xl font-black text-stone-900">
+                <h3 className="text-2xl font-black text-[#111111]">
                   {currentScenario.title}
                 </h3>
-                <div className="mt-4 p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
-                  <div className="text-xs font-mono font-bold text-stone-500 uppercase">
+                <div className="mt-4 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                  <div className="text-xs font-mono font-bold text-[#6B6B6B] uppercase">
                     Incident Description:
                   </div>
-                  <p className="text-sm text-stone-800 leading-relaxed">
+                  <p className="text-sm text-[#111111] leading-relaxed">
                     {currentScenario.situation}
                   </p>
                   <div className="text-xs text-rose-700 font-bold mt-2">
@@ -1814,8 +1814,8 @@ return (
               </div>
 
               {/* REMEDIATION CHOICES */}
-              <div className="space-y-3 pt-4 border-t border-stone-200">
-                <div className="text-xs font-mono font-bold text-stone-700 uppercase tracking-wider">
+              <div className="space-y-3 pt-4 border-t border-[#E5E5E5]">
+                <div className="text-xs font-mono font-bold text-[#555555] uppercase tracking-wider">
                   Select the Architecturally Correct SRE Remediation:
                 </div>
                 {currentScenario.remediationChoices.map((choice, cIdx) => {
@@ -1829,7 +1829,7 @@ return (
                           ? choice.correct
                             ? "bg-emerald-50 border-emerald-300 text-emerald-950 ring-2 ring-emerald-500/20"
                             : "bg-rose-50 border-rose-300 text-rose-950 ring-2 ring-rose-500/20"
-                          : "bg-white border-stone-200 hover:bg-stone-50 text-stone-800"
+                          : "bg-white border-[#E5E5E5] hover:bg-[#FAFAFA] text-[#111111]"
                       }`}
                     >
                       <div className="flex items-start gap-3">
@@ -1839,7 +1839,7 @@ return (
                               ? choice.correct
                                 ? "bg-emerald-600 text-white"
                                 : "bg-rose-600 text-white"
-                              : "bg-stone-100 text-stone-600"
+                              : "bg-[#F4F4F5] text-[#555555]"
                           }`}
                         >
                           {String.fromCharCode(65 + cIdx)}
@@ -1877,14 +1877,14 @@ return (
         {/* =================================================================== */}
         {activeTab === "mastery" && (
           <div className="space-y-8 mb-16">
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
               <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
                 Comprehensive Assessment • 15 Questions
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-stone-900 mt-1">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
                 CI/CD, GitOps & SRE Mastery Certification
               </h2>
-              <p className="text-sm text-stone-600 mt-2 max-w-3xl leading-relaxed">
+              <p className="text-sm text-[#555555] mt-2 max-w-3xl leading-relaxed">
                 Test your conceptual and operational depth across Continuous Delivery vs Deployment,
                 pipeline invariants, the testing pyramid, pip-audit, immutable digests, GitHub Actions,
                 Jenkins distributed architecture, GitLab DAG execution, and Argo CD GitOps.
@@ -1897,27 +1897,27 @@ return (
                 return (
                   <div
                     key={mIdx}
-                    className="rounded-2xl border border-stone-200 bg-white shadow-sm overflow-hidden"
+                    className="rounded-2xl border border-[#E5E5E5] bg-white shadow-sm overflow-hidden"
                   >
                     <button
                       onClick={() => setOpenMasteryIndex(isOpen ? null : mIdx)}
-                      className="w-full text-left p-5 flex items-center justify-between gap-4 hover:bg-stone-50/80 transition"
+                      className="w-full text-left p-5 flex items-center justify-between gap-4 hover:bg-[#FAFAFA]/80 transition"
                     >
                       <div className="flex items-start gap-3">
                         <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-orange-100 text-orange-800 text-xs font-mono font-bold shrink-0 mt-0.5">
                           {mIdx + 1}
                         </span>
-                        <h4 className="text-base font-bold text-stone-900 leading-snug">
+                        <h4 className="text-base font-bold text-[#111111] leading-snug">
                           {mq.q}
                         </h4>
                       </div>
-                      <div className="p-1 rounded-lg text-stone-500 shrink-0">
+                      <div className="p-1 rounded-lg text-[#6B6B6B] shrink-0">
                         {isOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
                       </div>
                     </button>
 
                     <AccordionPanel isOpen={Boolean(isOpen)}>
-                      <div className="p-6 pt-0 border-t border-stone-100 space-y-4 mt-2">
+                      <div className="p-6 pt-0 border-t border-[#E5E5E5] space-y-4 mt-2">
                         <div className="space-y-2">
                           {mq.options.map((opt, oIdx) => (
                             <div
@@ -1925,14 +1925,14 @@ return (
                               className={`p-3.5 rounded-xl border text-xs sm:text-sm font-sans flex items-start gap-3 ${
                                 oIdx === mq.correctIndex
                                   ? "bg-emerald-50 border-emerald-300 text-emerald-950 font-semibold"
-                                  : "bg-stone-50 border-stone-200 text-stone-700"
+                                  : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555]"
                               }`}
                             >
                               <span
                                 className={`flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold shrink-0 mt-0.5 ${
                                   oIdx === mq.correctIndex
                                     ? "bg-emerald-600 text-white"
-                                    : "bg-stone-200 text-stone-600"
+                                    : "bg-[#E5E5E5] text-[#555555]"
                                 }`}
                               >
                                 {String.fromCharCode(65 + oIdx)}
@@ -1942,7 +1942,7 @@ return (
                           ))}
                         </div>
 
-                        <div className="p-4 rounded-xl bg-orange-50/80 border border-orange-200 text-xs text-stone-800 leading-relaxed font-sans">
+                        <div className="p-4 rounded-xl bg-orange-50/80 border border-orange-200 text-xs text-[#111111] leading-relaxed font-sans">
                           <strong className="text-orange-900 font-bold block mb-1">
                             Architectural Rationale:
                           </strong>
@@ -1958,7 +1958,7 @@ return (
         )}
 
         {/* BOTTOM CURRICULUM FOOTER */}
-        <div className="rounded-3xl border border-[#27272a] bg-[#18181b] p-8 md:p-12 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 mb-16">
+        <div className="rounded-xl border border-[#27272a] bg-[#111111] p-8 md:p-12 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 mb-16">
           <div>
             <span className="font-mono text-xs font-bold text-orange-400 uppercase tracking-wider">
               DevOps & SRE Track • Module 6 Complete
@@ -1966,7 +1966,7 @@ return (
             <h3 className="text-2xl font-black text-white mt-1">
               CI/CD & GitOps Completed
             </h3>
-            <p className="text-xs md:text-sm text-stone-300 mt-2 max-w-2xl leading-relaxed">
+            <p className="text-xs md:text-sm text-neutral-300 mt-2 max-w-2xl leading-relaxed">
               You understand the full pipeline: Developer → Source Control → CI (verify) → Build Image →
               Container Registry → CD → Kubernetes → Production. You have mastered GitHub Actions,
               Jenkins, GitLab CI, Argo CD, pip-audit, and cryptographic provenance.
@@ -1975,7 +1975,7 @@ return (
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <button
               onClick={() => navigate("/learning/devops/iac")}
-              className="rounded-xl border border-stone-700 bg-stone-800 px-4 py-2.5 text-xs font-bold text-stone-200 hover:bg-stone-700 transition"
+              className="rounded-xl border border-[#3F3F46] bg-[#262626] px-4 py-2.5 text-xs font-bold text-neutral-200 hover:bg-[#3F3F46] transition"
             >
               ← Module 5: IaC
             </button>
@@ -1987,7 +1987,7 @@ return (
             </button>
             <button
               onClick={() => navigate("/learning")}
-              className="rounded-xl border border-stone-700 bg-stone-800 px-4 py-2.5 text-xs font-bold text-stone-200 hover:bg-stone-700 transition"
+              className="rounded-xl border border-[#3F3F46] bg-[#262626] px-4 py-2.5 text-xs font-bold text-neutral-200 hover:bg-[#3F3F46] transition"
             >
               Dashboard
             </button>

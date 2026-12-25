@@ -1,11 +1,11 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { MessageSquarePlus } from "lucide-react";
+import { MessageSquare } from "lucide-react";
 import { useFeedback } from "../context/FeedbackContext";
 
 function inferCategoryForPath(pathname = "/") {
   const path = String(pathname || "/").toLowerCase();
-  if (path.startsWith("/interview") || path.startsWith("/ai-interview")) {
+  if (path.startsWith("/interview") || path.startsWith("/ai-interview") || path.startsWith("/interviews")) {
     return "AI Interview experience";
   }
   if (
@@ -19,15 +19,38 @@ function inferCategoryForPath(pathname = "/") {
   return "General feedback";
 }
 
+/**
+ * Single quiet Feedback button. Automatically hides while the compact cookie bar
+ * is open or on the public homepage/footer where the Feedback link is already present.
+ */
 export default function FeedbackFloatingButton() {
   const { pathname } = useLocation();
   const { isOpen, floatingSuppressed, pendingInterviewFeedbackId, openFeedback } = useFeedback();
+  const [cookieBannerOpen, setCookieBannerOpen] = useState(
+    () => typeof document !== "undefined" && document.body.dataset.cookieBannerOpen === "true"
+  );
+
+  useEffect(() => {
+    const onBannerVisibility = (e) => {
+      setCookieBannerOpen(Boolean(e?.detail?.open));
+    };
+    window.addEventListener("prepspaces:cookie-banner-visibility", onBannerVisibility);
+    return () =>
+      window.removeEventListener("prepspaces:cookie-banner-visibility", onBannerVisibility);
+  }, []);
 
   if (isOpen || floatingSuppressed) {
     return null;
   }
 
   const cleanPath = String(pathname || "/").toLowerCase();
+  const isInterviewPath = cleanPath.startsWith("/interview");
+
+  // Keep bottom edge completely uncluttered while cookie bar is open
+  if (cookieBannerOpen && !isInterviewPath) {
+    return null;
+  }
+
   const hasMobileStickyBar =
     cleanPath.startsWith("/learning") ||
     cleanPath.startsWith("/courses") ||
@@ -38,7 +61,7 @@ export default function FeedbackFloatingButton() {
     <button
       type="button"
       onClick={() => {
-        if (cleanPath.startsWith("/interview") && pendingInterviewFeedbackId) {
+        if (isInterviewPath && pendingInterviewFeedbackId) {
           openFeedback({
             category: "AI Interview experience",
             entryPoint: "interview_completion_compulsory",
@@ -53,15 +76,13 @@ export default function FeedbackFloatingButton() {
         });
       }}
       aria-label="Open PrepSpaces feedback form"
-      className={`fixed right-4 sm:right-6 z-40 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-stone-800 bg-[#18181b]/95 px-3.5 py-2 text-xs font-bold text-white shadow-[0_8px_24px_rgba(0,0,0,0.2)] transition-all hover:border-[#f97316] hover:bg-[#18181b] active:scale-95 cursor-pointer touch-manipulation select-none ${
+      className={`fixed right-4 sm:right-5 z-30 inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#E5E5E5] bg-white px-3.5 py-2 text-[13px] font-semibold text-[#111111] shadow-[0_2px_10px_rgba(17,17,17,0.06)] hover:border-[#111111] hover:shadow-[0_6px_18px_rgba(17,17,17,0.1)] transition-all cursor-pointer touch-manipulation select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B2C] ${
         hasMobileStickyBar
-          ? "bottom-[4.75rem] md:bottom-6"
-          : "bottom-[max(1rem,env(safe-area-inset-bottom))] sm:bottom-5"
+          ? "bottom-[4.75rem] md:bottom-4"
+          : "bottom-[max(1rem,env(safe-area-inset-bottom))] sm:bottom-4"
       }`}
     >
-      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#f97316] text-white">
-        <MessageSquarePlus size={13} />
-      </span>
+      <MessageSquare size={14} className="text-[#555555]" aria-hidden="true" />
       <span>Feedback</span>
     </button>
   );

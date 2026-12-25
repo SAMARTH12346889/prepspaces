@@ -540,7 +540,7 @@ int main(void) {
     return <ModuleErrorState track="os" currentModuleId="memory" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-stone-900 flex flex-col font-sans selection:bg-orange-500/20 selection:text-orange-900">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-orange-500/20 selection:text-orange-900">
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {/* Module Navigation Header */}
         <ModuleNav
@@ -549,7 +549,7 @@ return (
         />
 
         {/* Hero Section */}
-        <section className="bg-white rounded-2xl border border-stone-200/80 p-6 sm:p-8 shadow-xs mb-8 transition-all">
+        <section className="bg-white rounded-2xl border border-[#E5E5E5]/80 p-6 sm:p-8 shadow-xs mb-8 transition-all">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2">
@@ -557,45 +557,45 @@ return (
                   <Database className="w-3.5 h-3.5" />
                   Module 9 of 15
                 </span>
-                <span className="px-3 py-1 rounded-full text-xs font-medium bg-stone-100 text-stone-600">
+                <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#F4F4F5] text-[#555555]">
                   PrepSpaces Operating Systems Master Course
                 </span>
                 <span className="px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700">
                   Address Spaces · Dynamic Allocators · Free Lists · Cache Locality
                 </span>
               </div>
-              <h1 className="text-3xl sm:text-4xl font-serif font-bold text-stone-900 tracking-tight">
+              <h1 className="text-3xl sm:text-4xl font-serif font-bold text-[#111111] tracking-tight">
                 Memory Hierarchy and Memory Allocation
               </h1>
-              <p className="text-stone-600 max-w-3xl text-base sm:text-lg leading-relaxed">
+              <p className="text-[#555555] max-w-3xl text-base sm:text-lg leading-relaxed">
                 Move beyond high-level memory concepts to inspect process virtual address spaces, build a custom free-list memory allocator in C, evaluate first-fit vs best-fit vs worst-fit fragmentation, diagnose memory safety bugs, and measure hardware cache locality.
               </p>
             </div>
 
-            <div className="flex flex-row md:flex-col items-center md:items-end justify-between gap-3 pt-4 md:pt-0 border-t md:border-t-0 border-stone-100">
+            <div className="flex flex-row md:flex-col items-center md:items-end justify-between gap-3 pt-4 md:pt-0 border-t md:border-t-0 border-[#E5E5E5]">
               <div className="text-left md:text-right">
-                <div className="text-xs text-stone-500 uppercase tracking-wider font-semibold">
+                <div className="text-xs text-[#6B6B6B] uppercase tracking-wider font-semibold">
                   Estimated Time
                 </div>
-                <div className="text-lg font-bold text-stone-800">2.5–3.5 Hours</div>
+                <div className="text-lg font-bold text-[#111111]">2.5–3.5 Hours</div>
               </div>
               <div className="text-left md:text-right">
-                <div className="text-xs text-stone-500 uppercase tracking-wider font-semibold">
+                <div className="text-xs text-[#6B6B6B] uppercase tracking-wider font-semibold">
                   Capstone Lab
                 </div>
-                <div className="text-sm font-medium text-stone-700">Custom Free-List Allocator in C</div>
+                <div className="text-sm font-medium text-[#555555]">Custom Free-List Allocator in C</div>
               </div>
             </div>
           </div>
 
           {/* Navigation Tabs */}
-          <div className="mt-8 flex items-center gap-2 border-b border-stone-200 overflow-x-auto pb-px">
+          <div className="mt-8 flex items-center gap-2 border-b border-[#E5E5E5] overflow-x-auto pb-px">
             <button
               onClick={() => setActiveTab("theory")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "theory"
                   ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
-                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-50"
+                  : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
               <BookOpen className="w-4 h-4" />
@@ -606,7 +606,7 @@ return (
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "interactive-lab"
                   ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
-                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-50"
+                  : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
               <Grid className="w-4 h-4" />
@@ -617,7 +617,7 @@ return (
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "checklist"
                   ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
-                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-50"
+                  : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
               <CheckCircle2 className="w-4 h-4" />
@@ -628,7 +628,7 @@ return (
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "quiz"
                   ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
-                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-50"
+                  : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
               <Award className="w-4 h-4" />
@@ -643,11 +643,11 @@ return (
           <div className="space-y-8">
             {/* Learning Outcomes Box */}
             <div className="bg-gradient-to-br from-amber-500/10 via-orange-500/5 to-transparent border border-orange-200 rounded-2xl p-6 sm:p-7">
-              <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2 mb-3">
+              <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2 mb-3">
                 <Sparkles className="w-5 h-5 text-orange-600" />
                 Module 9 Learning Outcomes
               </h3>
-              <p className="text-stone-700 text-sm leading-relaxed mb-4">
+              <p className="text-[#555555] text-sm leading-relaxed mb-4">
                 By completing this module, you will master low-level memory mechanics, dynamic allocation internals, and cache performance:
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
@@ -661,7 +661,7 @@ return (
                 </div>
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
-                  <span>Allocate and release memory safely using <code className="text-xs bg-stone-200 px-1 py-0.5 rounded font-mono">malloc</code>, <code className="text-xs bg-stone-200 px-1 py-0.5 rounded font-mono">calloc</code>, <code className="text-xs bg-stone-200 px-1 py-0.5 rounded font-mono">realloc</code>, and <code className="text-xs bg-stone-200 px-1 py-0.5 rounded font-mono">free</code>.</span>
+                  <span>Allocate and release memory safely using <code className="text-xs bg-[#E5E5E5] px-1 py-0.5 rounded font-mono">malloc</code>, <code className="text-xs bg-[#E5E5E5] px-1 py-0.5 rounded font-mono">calloc</code>, <code className="text-xs bg-[#E5E5E5] px-1 py-0.5 rounded font-mono">realloc</code>, and <code className="text-xs bg-[#E5E5E5] px-1 py-0.5 rounded font-mono">free</code>.</span>
                 </div>
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
@@ -687,34 +687,34 @@ return (
             </div>
 
             {/* LESSON 1: ADDRESS SPACES & STORAGE LIFETIME */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
                 Lesson 1
               </div>
-              <h2 className="text-2xl font-serif font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
                 Process Virtual Address Spaces, Stack Frames & Heap
               </h2>
-              <div className="prose prose-stone max-w-none text-stone-700 leading-relaxed space-y-4">
+              <div className="prose prose-stone max-w-none text-[#555555] leading-relaxed space-y-4">
                 <p>
                   An <strong>address space</strong> is the complete set of virtual memory addresses available to an executing process. The CPU's Memory Management Unit (MMU), assisted by OS-configured page tables, translates these virtual addresses to physical RAM addresses.
                 </p>
 
                 {/* Address Space Memory Diagram */}
-                <div className="bg-stone-100 border border-stone-200 rounded-xl p-5 my-4 font-mono text-xs">
-                  <div className="text-stone-900 font-bold font-sans text-sm mb-3">
+                <div className="bg-[#F4F4F5] border border-[#E5E5E5] rounded-xl p-5 my-4 font-mono text-xs">
+                  <div className="text-[#111111] font-bold font-sans text-sm mb-3">
                     Simplified Linux 64-Bit Process Virtual Address Space Layout:
                   </div>
                   <div className="space-y-1.5">
                     <div className="p-2.5 bg-rose-100 border border-rose-300 rounded text-center text-rose-950 font-bold">
                       [0x7FFF... High Memory]: Stack (Grows Downward ↓, Function Call Frames, Local Variables)
                     </div>
-                    <div className="p-2 bg-stone-200 rounded text-center text-stone-600">
+                    <div className="p-2 bg-[#E5E5E5] rounded text-center text-[#555555]">
                       ↓ Unallocated Gap / Shared Libraries (mmap, libc.so, ld.so) ↑
                     </div>
                     <div className="p-2.5 bg-amber-100 border border-amber-300 rounded text-center text-amber-950 font-bold">
                       Heap (Grows Upward ↑ via brk/sbrk and mmap, Dynamic Objects)
                     </div>
-                    <div className="p-2.5 bg-blue-100 border border-blue-300 rounded text-center text-blue-950 font-bold">
+                    <div className="p-2.5 bg-[#F4F4F5] border border-[#D4D4D8] rounded text-center text-[#111111] font-bold">
                       BSS & Data Segments (Uninitialized & Initialized Globals/Statics)
                     </div>
                     <div className="p-2.5 bg-emerald-100 border border-emerald-300 rounded text-center text-emerald-950 font-bold">
@@ -723,41 +723,41 @@ return (
                   </div>
                 </div>
 
-                <h3 className="text-lg font-bold text-stone-900 mt-6 mb-2">
+                <h3 className="text-lg font-bold text-[#111111] mt-6 mb-2">
                   Stack Frames and the Dangling Pointer Hazard
                 </h3>
                 <p>
                   Local variables have automatic storage duration. Their memory lives exclusively on the current function's call stack frame. The moment the function returns, that frame is reclaimed:
                 </p>
-                <div className="bg-stone-900 text-stone-100 p-4 rounded-xl font-mono text-xs my-2">
+                <div className="bg-[#111111] text-neutral-100 p-4 rounded-xl font-mono text-xs my-2">
                   <pre>{`int *bad_pointer(void) {
     int value = 42; 
     return &value; // FATAL ERROR: Returns pointer to a dead stack frame!
 }`}</pre>
                 </div>
-                <p className="text-xs text-stone-600">
+                <p className="text-xs text-[#555555]">
                   Dereferencing the returned pointer invokes Undefined Behavior; subsequent function calls will overwrite that stack memory with new activation records.
                 </p>
               </div>
             </article>
 
             {/* LESSON 2: ALLOCATION FUNDAMENTALS */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
                 Lesson 2
               </div>
-              <h2 className="text-2xl font-serif font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
                 Allocation Fundamentals: malloc, free, and Metadata Overhead
               </h2>
-              <div className="prose prose-stone max-w-none text-stone-700 leading-relaxed space-y-4">
+              <div className="prose prose-stone max-w-none text-[#555555] leading-relaxed space-y-4">
                 <p>
-                  Modern memory allocators (like glibc's <code className="bg-stone-100 px-1 py-0.5 rounded font-mono text-xs">ptmalloc</code>, Google's <code className="bg-stone-100 px-1 py-0.5 rounded font-mono text-xs">tcmalloc</code>, or FreeBSD's <code className="bg-stone-100 px-1 py-0.5 rounded font-mono text-xs">jemalloc</code>) are user-space libraries. Calling <code className="bg-stone-100 px-1 py-0.5 rounded font-mono text-xs">malloc()</code> does not necessarily issue a system call; it carves out space from pre-mapped heap arenas.
+                  Modern memory allocators (like glibc's <code className="bg-[#F4F4F5] px-1 py-0.5 rounded font-mono text-xs">ptmalloc</code>, Google's <code className="bg-[#F4F4F5] px-1 py-0.5 rounded font-mono text-xs">tcmalloc</code>, or FreeBSD's <code className="bg-[#F4F4F5] px-1 py-0.5 rounded font-mono text-xs">jemalloc</code>) are user-space libraries. Calling <code className="bg-[#F4F4F5] px-1 py-0.5 rounded font-mono text-xs">malloc()</code> does not necessarily issue a system call; it carves out space from pre-mapped heap arenas.
                 </p>
 
                 {/* Storage Duration Table */}
-                <div className="overflow-x-auto my-4 border border-stone-200 rounded-xl shadow-xs">
+                <div className="overflow-x-auto my-4 border border-[#E5E5E5] rounded-xl shadow-xs">
                   <table className="min-w-full text-left text-sm">
-                    <thead className="bg-stone-50 border-b border-stone-200 text-stone-900 font-semibold">
+                    <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] text-[#111111] font-semibold">
                       <tr>
                         <th className="px-4 py-3">Storage Category</th>
                         <th className="px-4 py-3">Language Construct</th>
@@ -765,37 +765,37 @@ return (
                         <th className="px-4 py-3">Lifetime Duration</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-100 font-mono text-xs">
-                      <tr className="hover:bg-stone-50/50">
-                        <td className="px-4 py-3 font-bold font-sans text-stone-900">Static Storage</td>
-                        <td className="px-4 py-3 text-stone-600">Global, static local</td>
-                        <td className="px-4 py-3 text-blue-700">Data / BSS Segment</td>
-                        <td className="px-4 py-3 text-stone-600">Entire program execution</td>
+                    <tbody className="divide-y divide-[#E5E5E5] font-mono text-xs">
+                      <tr className="hover:bg-[#FAFAFA]/50">
+                        <td className="px-4 py-3 font-bold font-sans text-[#111111]">Static Storage</td>
+                        <td className="px-4 py-3 text-[#555555]">Global, static local</td>
+                        <td className="px-4 py-3 text-[#111111]">Data / BSS Segment</td>
+                        <td className="px-4 py-3 text-[#555555]">Entire program execution</td>
                       </tr>
-                      <tr className="hover:bg-stone-50/50">
-                        <td className="px-4 py-3 font-bold font-sans text-stone-900">Automatic Storage</td>
-                        <td className="px-4 py-3 text-stone-600">Ordinary local variables</td>
+                      <tr className="hover:bg-[#FAFAFA]/50">
+                        <td className="px-4 py-3 font-bold font-sans text-[#111111]">Automatic Storage</td>
+                        <td className="px-4 py-3 text-[#555555]">Ordinary local variables</td>
                         <td className="px-4 py-3 text-rose-700">Stack Frame</td>
-                        <td className="px-4 py-3 text-stone-600">Enclosing function / block</td>
+                        <td className="px-4 py-3 text-[#555555]">Enclosing function / block</td>
                       </tr>
-                      <tr className="hover:bg-stone-50/50">
-                        <td className="px-4 py-3 font-bold font-sans text-stone-900">Allocated Storage</td>
-                        <td className="px-4 py-3 text-stone-600">malloc(), calloc()</td>
+                      <tr className="hover:bg-[#FAFAFA]/50">
+                        <td className="px-4 py-3 font-bold font-sans text-[#111111]">Allocated Storage</td>
+                        <td className="px-4 py-3 text-[#555555]">malloc(), calloc()</td>
                         <td className="px-4 py-3 text-amber-700">Heap / Anonymous Mappings</td>
                         <td className="px-4 py-3 text-emerald-700 font-semibold">Until explicitly passed to free()</td>
                       </tr>
-                      <tr className="hover:bg-stone-50/50">
-                        <td className="px-4 py-3 font-bold font-sans text-stone-900">Thread-Local</td>
-                        <td className="px-4 py-3 text-stone-600">_Thread_local, __thread</td>
-                        <td className="px-4 py-3 text-purple-700">TLS segment</td>
-                        <td className="px-4 py-3 text-stone-600">Associated thread's lifetime</td>
+                      <tr className="hover:bg-[#FAFAFA]/50">
+                        <td className="px-4 py-3 font-bold font-sans text-[#111111]">Thread-Local</td>
+                        <td className="px-4 py-3 text-[#555555]">_Thread_local, __thread</td>
+                        <td className="px-4 py-3 text-[#C2410C]">TLS segment</td>
+                        <td className="px-4 py-3 text-[#555555]">Associated thread's lifetime</td>
                       </tr>
                     </tbody>
                   </table>
                 </div>
 
-                <div className="bg-stone-50 border border-stone-200 rounded-xl p-4 my-2 text-xs text-stone-700 space-y-1">
-                  <div className="font-bold text-stone-900 text-sm mb-1">Key Allocator Metrics:</div>
+                <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl p-4 my-2 text-xs text-[#555555] space-y-1">
+                  <div className="font-bold text-[#111111] text-sm mb-1">Key Allocator Metrics:</div>
                   <p>• <strong>Requested Bytes:</strong> Exact bytes asked for by application (<code className="font-mono">malloc(13)</code>).</p>
                   <p>• <strong>Allocated Capacity:</strong> Rounded-up payload aligned to 8 or 16-byte boundaries (16 bytes).</p>
                   <p>• <strong>Bookkeeping Overhead:</strong> Block headers stored immediately adjacent to payload (16–32 bytes per chunk).</p>
@@ -805,59 +805,59 @@ return (
             </article>
 
             {/* LESSON 3: FRAGMENTATION & ALGORITHMS */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
                 Lesson 3
               </div>
-              <h2 className="text-2xl font-serif font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
                 Internal vs External Fragmentation & Allocation Strategies
               </h2>
-              <div className="prose prose-stone max-w-none text-stone-700 leading-relaxed space-y-4">
+              <div className="prose prose-stone max-w-none text-[#555555] leading-relaxed space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
                   <div className="p-4 rounded-xl border border-amber-200 bg-amber-50/50">
                     <h4 className="font-bold text-amber-950 text-sm mb-1">Internal Fragmentation</h4>
-                    <p className="text-xs text-stone-600 leading-relaxed">
+                    <p className="text-xs text-[#555555] leading-relaxed">
                       Unused space <em>inside</em> an allocated memory block. Occurs because allocators enforce hardware alignment (e.g. 8 or 16-byte boundaries) or use fixed size classes. If an app requests 13 bytes and receives a 16-byte slot, 3 bytes are wasted internally.
                     </p>
                   </div>
                   <div className="p-4 rounded-xl border border-rose-200 bg-rose-50/50">
                     <h4 className="font-bold text-rose-950 text-sm mb-1">External Fragmentation</h4>
-                    <p className="text-xs text-stone-600 leading-relaxed">
+                    <p className="text-xs text-[#555555] leading-relaxed">
                       Total free capacity in the arena is sufficient to satisfy a request, but the free space is fragmented into separate, non-contiguous holes such that no single available block is large enough.
                     </p>
                   </div>
                 </div>
 
-                <div className="bg-stone-50 border border-stone-200 rounded-xl p-4 text-center font-mono text-sm my-2">
-                  <span className="font-bold text-stone-900">External Fragmentation Indicator: </span>
+                <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl p-4 text-center font-mono text-sm my-2">
+                  <span className="font-bold text-[#111111]">External Fragmentation Indicator: </span>
                   <code className="text-orange-700 font-bold">F_ext = 1.0 - (Largest Free Block / Total Free Capacity)</code>
                 </div>
 
-                <h3 className="text-lg font-bold text-stone-900 mt-6 mb-2">
+                <h3 className="text-lg font-bold text-[#111111] mt-6 mb-2">
                   Classic Free-List Selection Strategies
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-4">
-                  <div className="p-3.5 rounded-xl border border-stone-200 bg-stone-50">
-                    <div className="font-bold text-stone-900 text-sm mb-1">First-Fit</div>
-                    <div className="text-xs text-stone-600">
+                  <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                    <div className="font-bold text-[#111111] text-sm mb-1">First-Fit</div>
+                    <div className="text-xs text-[#555555]">
                       Scans from list head and picks the first block large enough. Fast, but tends to accumulate small unusable holes near the front.
                     </div>
                   </div>
-                  <div className="p-3.5 rounded-xl border border-stone-200 bg-stone-50">
-                    <div className="font-bold text-stone-900 text-sm mb-1">Best-Fit</div>
-                    <div className="text-xs text-stone-600">
+                  <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                    <div className="font-bold text-[#111111] text-sm mb-1">Best-Fit</div>
+                    <div className="text-xs text-[#555555]">
                       Scans the entire list to find the smallest block that fits. Minimizes immediate leftover, but creates many tiny residual fragments.
                     </div>
                   </div>
-                  <div className="p-3.5 rounded-xl border border-stone-200 bg-stone-50">
-                    <div className="font-bold text-stone-900 text-sm mb-1">Worst-Fit</div>
-                    <div className="text-xs text-stone-600">
+                  <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                    <div className="font-bold text-[#111111] text-sm mb-1">Worst-Fit</div>
+                    <div className="text-xs text-[#555555]">
                       Picks the largest available block. Leaves a substantial remainder, but quickly destroys blocks needed for future large allocations.
                     </div>
                   </div>
-                  <div className="p-3.5 rounded-xl border border-stone-200 bg-stone-50">
-                    <div className="font-bold text-stone-900 text-sm mb-1">Buddy Allocation</div>
-                    <div className="text-xs text-stone-600">
+                  <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                    <div className="font-bold text-[#111111] text-sm mb-1">Buddy Allocation</div>
+                    <div className="text-xs text-[#555555]">
                       Partitions memory into power-of-two blocks ($2^k$). When freed, buddy blocks are recursively merged. Fast coalescing, but causes internal waste.
                     </div>
                   </div>
@@ -866,14 +866,14 @@ return (
             </article>
 
             {/* LESSON 4: MEMORY SAFETY & GC */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
                 Lesson 4
               </div>
-              <h2 className="text-2xl font-serif font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
                 Memory Safety, Sanitizers & Garbage Collection
               </h2>
-              <div className="prose prose-stone max-w-none text-stone-700 leading-relaxed space-y-4">
+              <div className="prose prose-stone max-w-none text-[#555555] leading-relaxed space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4">
                   <div className="p-3 rounded-lg border border-rose-200 bg-rose-50/40 text-xs">
                     <strong className="text-rose-900 text-sm block mb-0.5">Memory Leak</strong>
@@ -896,54 +896,54 @@ return (
             </article>
 
             {/* LESSON 5: LOCALITY & MEMORY PERFORMANCE */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
                 Lesson 5
               </div>
-              <h2 className="text-2xl font-serif font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
                 Cache Locality and Memory Hierarchy Performance
               </h2>
-              <div className="prose prose-stone max-w-none text-stone-700 leading-relaxed space-y-4">
+              <div className="prose prose-stone max-w-none text-[#555555] leading-relaxed space-y-4">
                 <p>
                   A memory allocator can be mathematically optimal and yet yield terrible throughput if data structures fight against the CPU's hardware memory hierarchy:
                 </p>
 
-                <div className="bg-stone-50 border border-stone-200 rounded-xl p-4 my-2 text-xs font-mono">
-                  <div className="font-bold text-stone-900 font-sans text-sm mb-2">The Latency Pyramid:</div>
+                <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl p-4 my-2 text-xs font-mono">
+                  <div className="font-bold text-[#111111] font-sans text-sm mb-2">The Latency Pyramid:</div>
                   <div className="space-y-1">
                     <div className="bg-emerald-100 text-emerald-950 p-1.5 rounded">CPU Registers: ~0.5 ns (Tens of registers)</div>
                     <div className="bg-emerald-50 text-emerald-900 p-1.5 rounded">L1 Cache: ~1.2 ns (48 KiB per core, 64-byte line size)</div>
-                    <div className="bg-blue-50 text-blue-900 p-1.5 rounded">L2 Cache: ~4 ns (1.25 MiB per core)</div>
-                    <div className="bg-purple-50 text-purple-900 p-1.5 rounded">L3 Cache: ~15 ns (24+ MiB shared)</div>
+                    <div className="bg-[#FAFAFA] text-[#111111] p-1.5 rounded">L2 Cache: ~4 ns (1.25 MiB per core)</div>
+                    <div className="bg-[#FFF4EE] text-[#9A3412] p-1.5 rounded">L3 Cache: ~15 ns (24+ MiB shared)</div>
                     <div className="bg-amber-50 text-amber-900 p-1.5 rounded">Main Memory (DRAM): ~60–100 ns (Gigabytes)</div>
                     <div className="bg-rose-50 text-rose-900 p-1.5 rounded">NVMe SSD / Disk: ~10,000–100,000 ns (Terabytes)</div>
                   </div>
                 </div>
 
-                <h3 className="text-lg font-bold text-stone-900 mt-6 mb-2">
+                <h3 className="text-lg font-bold text-[#111111] mt-6 mb-2">
                   Matrix Traversal: Row-Major vs Column-Major
                 </h3>
-                <p className="text-sm text-stone-700 leading-relaxed">
+                <p className="text-sm text-[#555555] leading-relaxed">
                   C stores multidimensional arrays in <strong>row-major order</strong> (elements in the same row are adjacent in memory). Iterating row-wise (<code className="font-mono text-xs">matrix[i][j]</code>) visits consecutive bytes in RAM, maximizing spatial locality and prefetcher throughput. Iterating column-wise (<code className="font-mono text-xs">matrix[j][i]</code>) jumps by an entire row ($N \times 4$ bytes) per iteration, triggering an L1/L2 cache miss on nearly every access and running up to <strong>10x–12x slower</strong>!
                 </p>
               </div>
             </article>
 
             {/* LESSON 6: PRACTICAL ALLOCATOR LAB */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
                 Lesson 6 & Capstone Lab
               </div>
-              <h2 className="text-2xl font-serif font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
                 Capstone Lab: Building a Fixed-Arena Free-List Allocator in C
               </h2>
-              <div className="prose prose-stone max-w-none text-stone-700 leading-relaxed space-y-4">
+              <div className="prose prose-stone max-w-none text-[#555555] leading-relaxed space-y-4">
                 <p>
                   In this lab, you implement a complete 64KB fixed arena allocator featuring doubly-linked free-list nodes, block splitting, contiguous coalescing, and support for First-Fit, Best-Fit, and Worst-Fit policies.
                 </p>
 
-                <div className="relative rounded-xl overflow-hidden border border-stone-800 bg-stone-900 text-stone-200 font-mono text-xs my-4">
-                  <div className="flex items-center justify-between px-4 py-2 bg-stone-950 border-b border-stone-800 text-stone-400">
+                <div className="relative rounded-xl overflow-hidden border border-[#111111] bg-[#111111] text-neutral-200 font-mono text-xs my-4">
+                  <div className="flex items-center justify-between px-4 py-2 bg-[#111111] border-b border-[#111111] text-neutral-400">
                     <span className="flex items-center gap-2">
                       <FileCode className="w-4 h-4 text-orange-500" />
                       allocator_lab.c — Complete Free-List Allocator Implementation
@@ -978,14 +978,14 @@ return (
         {activeTab === "interactive-lab" && (
           <div className="space-y-8">
             {/* TOOL 1: ALLOCATION STRATEGY VISUALIZER */}
-            <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
-                  <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+                  <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                     <Boxes className="w-5 h-5 text-orange-600" />
                     Interactive Free-List Allocation Policy Simulator
                   </h3>
-                  <p className="text-stone-600 text-sm mt-1">
+                  <p className="text-[#555555] text-sm mt-1">
                     Simulate how First-Fit, Best-Fit, and Worst-Fit select blocks and split free capacity.
                   </p>
                 </div>
@@ -995,7 +995,7 @@ return (
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                       allocPolicy === "first-fit"
                         ? "bg-orange-600 text-white shadow-xs"
-                        : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                        : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     First-Fit
@@ -1004,8 +1004,8 @@ return (
                     onClick={() => setAllocPolicy("best-fit")}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                       allocPolicy === "best-fit"
-                        ? "bg-blue-600 text-white shadow-xs"
-                        : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                        ? "bg-[#262626] text-white shadow-xs"
+                        : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     Best-Fit
@@ -1014,15 +1014,15 @@ return (
                     onClick={() => setAllocPolicy("worst-fit")}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                       allocPolicy === "worst-fit"
-                        ? "bg-purple-600 text-white shadow-xs"
-                        : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                        ? "bg-[#C2410C] text-white shadow-xs"
+                        : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     Worst-Fit
                   </button>
                   <button
                     onClick={resetBlocks}
-                    className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-200 text-stone-700 hover:bg-stone-300 ml-2 cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#E5E5E5] text-[#555555] hover:bg-[#D4D4D8] ml-2 cursor-pointer"
                   >
                     Reset Arena
                   </button>
@@ -1030,9 +1030,9 @@ return (
               </div>
 
               {/* Request Slider & Action */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-xl bg-stone-50 border border-stone-200 mb-6 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] mb-6 items-center">
                 <div className="md:col-span-2">
-                  <div className="flex justify-between items-center text-xs font-bold text-stone-800 mb-1">
+                  <div className="flex justify-between items-center text-xs font-bold text-[#111111] mb-1">
                     <span>Incoming Allocation Request:</span>
                     <span className="font-mono text-orange-600 text-sm">{requestSize} Bytes</span>
                   </div>
@@ -1045,7 +1045,7 @@ return (
                     onChange={(e) => setRequestSize(parseInt(e.target.value))}
                     className="w-full accent-orange-600 cursor-pointer"
                   />
-                  <div className="flex justify-between text-[10px] text-stone-500 mt-0.5">
+                  <div className="flex justify-between text-[10px] text-[#6B6B6B] mt-0.5">
                     <span>50 Bytes (Small)</span>
                     <span>212 Bytes (Curriculum Standard)</span>
                     <span>550 Bytes (Large)</span>
@@ -1064,8 +1064,8 @@ return (
               </div>
 
               {/* Memory Arena Blocks Visualizer */}
-              <div className="border border-stone-200 rounded-xl p-4 bg-stone-50 mb-4">
-                <div className="text-xs font-bold text-stone-700 uppercase tracking-wider mb-3">
+              <div className="border border-[#E5E5E5] rounded-xl p-4 bg-[#FAFAFA] mb-4">
+                <div className="text-xs font-bold text-[#555555] uppercase tracking-wider mb-3">
                   Current Free-List Memory Arena (Total: 1700 Bytes)
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-5 gap-3">
@@ -1074,17 +1074,17 @@ return (
                       key={b.id}
                       className={`p-3 rounded-lg border text-center transition ${
                         b.free
-                          ? "bg-white border-stone-300 shadow-2xs"
+                          ? "bg-white border-[#D4D4D8] shadow-2xs"
                           : "bg-emerald-50 border-emerald-400 ring-2 ring-emerald-300"
                       }`}
                     >
-                      <div className="text-[11px] font-bold text-stone-500">Block #{b.id}</div>
-                      <div className="text-lg font-bold font-mono text-stone-900 mt-0.5">
+                      <div className="text-[11px] font-bold text-[#6B6B6B]">Block #{b.id}</div>
+                      <div className="text-lg font-bold font-mono text-[#111111] mt-0.5">
                         {b.size} B
                       </div>
                       <div className="mt-2">
                         {b.free ? (
-                          <span className="text-[10px] px-2 py-0.5 rounded bg-stone-100 text-stone-600 font-semibold">
+                          <span className="text-[10px] px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555] font-semibold">
                             FREE
                           </span>
                         ) : (
@@ -1092,7 +1092,7 @@ return (
                             <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold block">
                               Alloc: {b.allocatedSize} B
                             </span>
-                            <span className="text-[9px] text-stone-500 block">
+                            <span className="text-[9px] text-[#6B6B6B] block">
                               Leftover: {b.leftover} B
                             </span>
                           </div>
@@ -1105,20 +1105,20 @@ return (
 
               {/* Statistics & Allocation Feedback */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="p-3 rounded-xl border border-stone-200 bg-white text-center">
-                  <div className="text-[11px] text-stone-500 uppercase font-semibold">Free Capacity</div>
-                  <div className="text-2xl font-bold font-mono text-stone-800 mt-0.5">
+                <div className="p-3 rounded-xl border border-[#E5E5E5] bg-white text-center">
+                  <div className="text-[11px] text-[#6B6B6B] uppercase font-semibold">Free Capacity</div>
+                  <div className="text-2xl font-bold font-mono text-[#111111] mt-0.5">
                     {fragmentationStats.freeTotal} B
                   </div>
                 </div>
-                <div className="p-3 rounded-xl border border-stone-200 bg-white text-center">
-                  <div className="text-[11px] text-stone-500 uppercase font-semibold">Largest Free Block</div>
-                  <div className="text-2xl font-bold font-mono text-blue-600 mt-0.5">
+                <div className="p-3 rounded-xl border border-[#E5E5E5] bg-white text-center">
+                  <div className="text-[11px] text-[#6B6B6B] uppercase font-semibold">Largest Free Block</div>
+                  <div className="text-2xl font-bold font-mono text-[#111111] mt-0.5">
                     {fragmentationStats.largestFree} B
                   </div>
                 </div>
-                <div className="p-3 rounded-xl border border-stone-200 bg-white text-center">
-                  <div className="text-[11px] text-stone-500 uppercase font-semibold">External Fragmentation (F_ext)</div>
+                <div className="p-3 rounded-xl border border-[#E5E5E5] bg-white text-center">
+                  <div className="text-[11px] text-[#6B6B6B] uppercase font-semibold">External Fragmentation (F_ext)</div>
                   <div className="text-2xl font-bold font-mono text-orange-600 mt-0.5">
                     {fragmentationStats.fExt}
                   </div>
@@ -1147,14 +1147,14 @@ return (
             </div>
 
             {/* TOOL 2: CACHE LOCALITY & MATRIX TRAVERSAL VISUALIZER */}
-            <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
-                  <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
-                    <Grid className="w-5 h-5 text-blue-600" />
+                  <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
+                    <Grid className="w-5 h-5 text-[#111111]" />
                     Cache Locality & Matrix Traversal Visualizer
                   </h3>
-                  <p className="text-stone-600 text-sm mt-1">
+                  <p className="text-[#555555] text-sm mt-1">
                     Watch how row-major access enjoys continuous cache-line spatial hits while column-major access triggers cache misses.
                   </p>
                 </div>
@@ -1167,7 +1167,7 @@ return (
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                       traversalMode === "row-major"
                         ? "bg-emerald-600 text-white shadow-xs"
-                        : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                        : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     Row-Major (Spatial Locality)
@@ -1180,7 +1180,7 @@ return (
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                       traversalMode === "col-major"
                         ? "bg-rose-600 text-white shadow-xs"
-                        : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                        : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     Column-Major (Cache Thrashing)
@@ -1197,8 +1197,8 @@ return (
               </div>
 
               {/* Matrix Grid Visualization */}
-              <div className="flex flex-col items-center p-4 bg-stone-50 rounded-xl border border-stone-200 mb-4">
-                <div className="text-xs font-mono font-bold text-stone-600 mb-3">
+              <div className="flex flex-col items-center p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] mb-4">
+                <div className="text-xs font-mono font-bold text-[#555555] mb-3">
                   8 × 8 Matrix Elements in Memory (Active Element: [{currentCoord.r >= 0 ? currentCoord.r : "—"}, {currentCoord.c >= 0 ? currentCoord.c : "—"}])
                 </div>
                 <div className="grid grid-cols-8 gap-1.5 max-w-sm w-full">
@@ -1215,7 +1215,7 @@ return (
                             ? traversalMode === "row-major"
                               ? "bg-emerald-500 text-white scale-110 shadow-md ring-2 ring-emerald-300"
                               : "bg-rose-500 text-white scale-110 shadow-md ring-2 ring-rose-300"
-                            : "bg-white border border-stone-200 text-stone-400"
+                            : "bg-white border border-[#E5E5E5] text-neutral-400"
                         }`}
                       >
                         {r},{c}
@@ -1241,22 +1241,22 @@ return (
             </div>
 
             {/* TOOL 3: INTERACTIVE TERMINAL SANDBOX */}
-            <div className="bg-stone-900 rounded-2xl border border-stone-800 overflow-hidden shadow-xl text-stone-200 font-mono text-xs">
-              <div className="flex items-center justify-between px-4 py-3 bg-stone-950 border-b border-stone-800">
+            <div className="bg-[#111111] rounded-2xl border border-[#111111] overflow-hidden shadow-xl text-neutral-200 font-mono text-xs">
+              <div className="flex items-center justify-between px-4 py-3 bg-[#111111] border-b border-[#111111]">
                 <div className="flex items-center gap-2">
                   <Terminal className="w-4 h-4 text-orange-500" />
-                  <span className="font-bold text-stone-300">Linux Memory Allocator & Sanitizer Sandbox</span>
+                  <span className="font-bold text-neutral-300">Linux Memory Allocator & Sanitizer Sandbox</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => executeTerminalCommand("help")}
-                    className="px-2 py-1 bg-stone-800 hover:bg-stone-700 rounded text-stone-300 transition cursor-pointer"
+                    className="px-2 py-1 bg-[#262626] hover:bg-[#3F3F46] rounded text-neutral-300 transition cursor-pointer"
                   >
                     Help
                   </button>
                   <button
                     onClick={() => executeTerminalCommand("clear")}
-                    className="px-2 py-1 bg-stone-800 hover:bg-stone-700 rounded text-stone-300 transition cursor-pointer"
+                    className="px-2 py-1 bg-[#262626] hover:bg-[#3F3F46] rounded text-neutral-300 transition cursor-pointer"
                   >
                     Clear
                   </button>
@@ -1277,7 +1277,7 @@ return (
                           ? "text-emerald-400"
                           : item.type === "error"
                           ? "text-rose-400"
-                          : "text-stone-300"
+                          : "text-neutral-300"
                       }`}
                     >
                       {item.output}
@@ -1287,7 +1287,7 @@ return (
               </div>
 
               {/* Command Input & Quick Buttons */}
-              <div className="p-3 bg-stone-950 border-t border-stone-800 space-y-2">
+              <div className="p-3 bg-[#111111] border-t border-[#111111] space-y-2">
                 <div className="flex items-center gap-2">
                   <span className="text-orange-400 font-bold">$</span>
                   <input
@@ -1296,7 +1296,7 @@ return (
                     onChange={(e) => setCustomCommand(e.target.value)}
                     onKeyDown={(e) => e.key === "Enter" && executeTerminalCommand(customCommand)}
                     placeholder="Type command (e.g. ./allocator_lab, ./locality, ./mem_asan, help)..."
-                    className="flex-1 bg-transparent border-none outline-none text-stone-100 placeholder-stone-600 font-mono text-xs"
+                    className="flex-1 bg-transparent border-none outline-none text-neutral-100 placeholder-stone-600 font-mono text-xs"
                   />
                   <button
                     onClick={() => executeTerminalCommand(customCommand)}
@@ -1306,29 +1306,29 @@ return (
                   </button>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[11px] text-stone-500">
+                <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[11px] text-[#6B6B6B]">
                   <span>Quick commands:</span>
                   <button
                     onClick={() => executeTerminalCommand("gcc -std=c11 -O0 -g -Wall -Wextra allocator_lab.c -o allocator_lab && ./allocator_lab")}
-                    className="px-2 py-0.5 rounded bg-stone-800 hover:bg-stone-700 text-stone-300 cursor-pointer"
+                    className="px-2 py-0.5 rounded bg-[#262626] hover:bg-[#3F3F46] text-neutral-300 cursor-pointer"
                   >
                     ./allocator_lab
                   </button>
                   <button
                     onClick={() => executeTerminalCommand("gcc -O2 locality.c -o locality && ./locality")}
-                    className="px-2 py-0.5 rounded bg-stone-800 hover:bg-stone-700 text-stone-300 cursor-pointer"
+                    className="px-2 py-0.5 rounded bg-[#262626] hover:bg-[#3F3F46] text-neutral-300 cursor-pointer"
                   >
                     ./locality
                   </button>
                   <button
                     onClick={() => executeTerminalCommand("gcc -fsanitize=address,undefined -g memory_safety.c -o mem_asan && ./mem_asan")}
-                    className="px-2 py-0.5 rounded bg-stone-800 hover:bg-stone-700 text-stone-300 cursor-pointer"
+                    className="px-2 py-0.5 rounded bg-[#262626] hover:bg-[#3F3F46] text-neutral-300 cursor-pointer"
                   >
                     AddressSanitizer
                   </button>
                   <button
                     onClick={() => executeTerminalCommand("cat /proc/self/maps")}
-                    className="px-2 py-0.5 rounded bg-stone-800 hover:bg-stone-700 text-stone-300 cursor-pointer"
+                    className="px-2 py-0.5 rounded bg-[#262626] hover:bg-[#3F3F46] text-neutral-300 cursor-pointer"
                   >
                     /proc/self/maps
                   </button>
@@ -1340,19 +1340,19 @@ return (
 
         {/* TAB 3: CAPSTONE CHECKLIST */}
         {activeTab === "checklist" && (
-          <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
               <div>
-                <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+                <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                   <CheckCircle2 className="w-5 h-5 text-emerald-600" />
                   Module 9 Completion Criteria Checklist
                 </h3>
-                <p className="text-stone-600 text-sm mt-1">
+                <p className="text-[#555555] text-sm mt-1">
                   Track your deliverables: implement a free-list allocator, evaluate fragmentation, analyze cache locality, and verify with AddressSanitizer.
                 </p>
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-sm font-bold text-stone-700">
+                <span className="text-sm font-bold text-[#555555]">
                   Progress: {completedChecklistCount} / 9 Completed
                 </span>
                 <button
@@ -1441,7 +1441,7 @@ Completion Score: ${Math.round((completedChecklistCount / 9) * 100)}%`;
                   className={`flex items-start gap-3.5 p-4 rounded-xl border transition cursor-pointer ${
                     checklist[item.key]
                       ? "bg-emerald-50/60 border-emerald-300"
-                      : "bg-white border-stone-200 hover:border-stone-300"
+                      : "bg-white border-[#E5E5E5] hover:border-[#D4D4D8]"
                   }`}
                 >
                   <input
@@ -1451,10 +1451,10 @@ Completion Score: ${Math.round((completedChecklistCount / 9) * 100)}%`;
                     className="mt-1 h-4 w-4 rounded text-orange-600 accent-orange-600 cursor-pointer"
                   />
                   <div>
-                    <div className={`text-sm font-bold ${checklist[item.key] ? "text-emerald-900" : "text-stone-900"}`}>
+                    <div className={`text-sm font-bold ${checklist[item.key] ? "text-emerald-900" : "text-[#111111]"}`}>
                       {item.title}
                     </div>
-                    <div className="text-xs text-stone-600 mt-0.5">{item.desc}</div>
+                    <div className="text-xs text-[#555555] mt-0.5">{item.desc}</div>
                   </div>
                 </div>
               ))}
@@ -1464,25 +1464,25 @@ Completion Score: ${Math.round((completedChecklistCount / 9) * 100)}%`;
 
         {/* TAB 4: KNOWLEDGE ASSESSMENT (QUIZ) */}
         {activeTab === "quiz" && (
-          <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
               <div>
-                <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+                <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                   <Award className="w-5 h-5 text-orange-600" />
                   Module 9 Knowledge Assessment
                 </h3>
-                <p className="text-stone-600 text-sm mt-1">
+                <p className="text-[#555555] text-sm mt-1">
                   Evaluate your understanding of address spaces, fragmentation, allocation policies, free() mechanics, and cache locality.
                 </p>
               </div>
               {quizSubmitted && (
                 <div className="flex items-center gap-3">
-                  <span className="text-sm font-bold text-stone-800">
+                  <span className="text-sm font-bold text-[#111111]">
                     Score: {quizScore} / {quizQuestions.length} ({Math.round((quizScore / quizQuestions.length) * 100)}%)
                   </span>
                   <button
                     onClick={handleResetQuiz}
-                    className="px-3 py-1.5 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-lg text-xs font-bold transition cursor-pointer"
+                    className="px-3 py-1.5 bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555] rounded-lg text-xs font-bold transition cursor-pointer"
                   >
                     Reset Quiz
                   </button>
@@ -1503,10 +1503,10 @@ Completion Score: ${Math.round((completedChecklistCount / 9) * 100)}%`;
                         ? isCorrect
                           ? "bg-emerald-50/50 border-emerald-300"
                           : "bg-rose-50/50 border-rose-300"
-                        : "bg-stone-50/60 border-stone-200"
+                        : "bg-[#FAFAFA]/60 border-[#E5E5E5]"
                     }`}
                   >
-                    <div className="font-bold text-stone-900 text-sm sm:text-base mb-3">
+                    <div className="font-bold text-[#111111] text-sm sm:text-base mb-3">
                       {q.question}
                     </div>
 
@@ -1524,10 +1524,10 @@ Completion Score: ${Math.round((completedChecklistCount / 9) * 100)}%`;
                                   ? "bg-emerald-100 text-emerald-900 font-bold border border-emerald-300"
                                   : isThisChosen
                                   ? "bg-rose-100 text-rose-900 line-through border border-rose-300"
-                                  : "bg-white text-stone-500 border border-stone-200"
+                                  : "bg-white text-[#6B6B6B] border border-[#E5E5E5]"
                                 : isThisChosen
                                 ? "bg-orange-100 text-orange-900 font-semibold border border-orange-300"
-                                : "bg-white text-stone-700 hover:bg-stone-100 border border-stone-200"
+                                : "bg-white text-[#555555] hover:bg-[#F4F4F5] border border-[#E5E5E5]"
                             }`}
                           >
                             <span>{opt}</span>
@@ -1540,8 +1540,8 @@ Completion Score: ${Math.round((completedChecklistCount / 9) * 100)}%`;
                     </div>
 
                     {quizSubmitted && (
-                      <div className="mt-3 text-xs leading-relaxed p-3 rounded-lg bg-white border border-stone-200 text-stone-700">
-                        <strong className="text-stone-900">Explanation: </strong>
+                      <div className="mt-3 text-xs leading-relaxed p-3 rounded-lg bg-white border border-[#E5E5E5] text-[#555555]">
+                        <strong className="text-[#111111]">Explanation: </strong>
                         {q.explanation}
                       </div>
                     )}
@@ -1565,10 +1565,10 @@ Completion Score: ${Math.round((completedChecklistCount / 9) * 100)}%`;
         )}
 
         {/* Bottom Pagination */}
-        <div className="module-footer-nav mt-8 flex items-center justify-between border-t border-stone-200 pt-6">
+        <div className="module-footer-nav mt-8 flex items-center justify-between border-t border-[#E5E5E5] pt-6">
           <button
             onClick={() => navigate("/learning/os/concurrency")}
-            className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-stone-700 hover:text-stone-900 hover:bg-white rounded-xl transition border border-stone-200/80 cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-[#555555] hover:text-[#111111] hover:bg-white rounded-xl transition border border-[#E5E5E5]/80 cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             Previous: Module 8 (Synchronization & Deadlocks)

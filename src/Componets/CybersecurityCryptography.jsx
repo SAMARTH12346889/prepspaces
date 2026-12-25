@@ -206,7 +206,7 @@ export default function CybersecurityCryptography() {
     return <ModuleErrorState track="cybersecurity" currentModuleId="cryptography" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] relative overflow-hidden selection:bg-[#ea580c] selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] relative overflow-hidden selection:bg-[#C2410C] selection:text-white">
       {/* Ambient background glows */}
       <div className="pointer-events-none absolute -top-40 right-0 h-96 w-96 rounded-full bg-orange-100/60 blur-3xl" />
       <div className="pointer-events-none absolute top-1/3 -left-32 h-80 w-80 rounded-full bg-amber-100/50 blur-3xl" />
@@ -216,16 +216,16 @@ return (
         <ModuleNav track="cybersecurity" currentModuleId="cryptography" />
 
         {/* Hero Banner Card */}
-        <header className="mb-8 rounded-3xl border border-[#e7e3da] bg-white/85 p-6 sm:p-8 backdrop-blur-xl shadow-xs">
+        <header className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/85 p-6 sm:p-8  shadow-xs">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#ea580c]">
-              <Shield size={12} className="text-[#ea580c]" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#C2410C]">
+              <Shield size={12} className="text-[#C2410C]" />
               PrepSpaces Cybersecurity Masterclass
             </span>
-            <span className="rounded-full bg-stone-100 border border-stone-200 px-3 py-1 text-[11px] font-mono font-medium text-stone-600">
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono font-medium text-[#555555]">
               Module 12 of 24
             </span>
-            <span className="rounded-full bg-stone-100 border border-stone-200 px-3 py-1 text-[11px] font-mono font-medium text-stone-600">
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono font-medium text-[#555555]">
               Academic Lineage · NIST FIPS 197 / 180-4 / 186-5 & IETF RFC 5280 / 9846
             </span>
             <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-mono font-bold text-emerald-700">
@@ -233,35 +233,35 @@ return (
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#18181b]">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#111111]">
             Cryptography, Encryption, Hashing, PKI, TLS & Digital Certificates
           </h1>
-          <p className="mt-2 text-sm md:text-base text-stone-600 max-w-4xl leading-relaxed">
+          <p className="mt-2 text-sm md:text-base text-[#555555] max-w-4xl leading-relaxed">
             Master the mathematical and engineering foundations of digital trust. Understand symmetric and asymmetric encryption, cryptographic hashing, authenticated encryption (AEAD), digital signatures, public key infrastructure (PKI), TLS 1.3 protocol mechanics, secure key management, and post-quantum cryptography migration.
           </p>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-stone-200/80">
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Duration</span>
-              <span className="text-sm font-bold text-stone-900">12–16 Hours</span>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-[#E5E5E5]/80">
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Duration</span>
+              <span className="text-sm font-bold text-[#111111]">12–16 Hours</span>
             </div>
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Track</span>
-              <span className="text-sm font-bold text-stone-900">Cryptographic Defense</span>
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Track</span>
+              <span className="text-sm font-bold text-[#111111]">Cryptographic Defense</span>
             </div>
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Standards</span>
-              <span className="text-sm font-bold text-stone-900">NIST, IETF & OWASP</span>
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Standards</span>
+              <span className="text-sm font-bold text-[#111111]">NIST, IETF & OWASP</span>
             </div>
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Practical Labs</span>
-              <span className="text-sm font-bold text-stone-900">6 Interactive Sandboxes</span>
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Practical Labs</span>
+              <span className="text-sm font-bold text-[#111111]">6 Interactive Sandboxes</span>
             </div>
           </div>
         </header>
 
         {/* Workspace Mode Tabs */}
-        <div className="mb-8 flex flex-wrap items-center gap-2 border-b border-stone-200 pb-3">
+        <div className="mb-8 flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-3">
           {[
             { id: "theory", label: "Curriculum & Lessons", icon: BookOpen },
             { id: "labs", label: "Practical Labs Suite (1–6)", icon: Terminal },
@@ -277,11 +277,11 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold transition shadow-xs cursor-pointer ${
                   isActive
-                    ? "bg-[#18181b] text-white shadow-stone-900/10"
-                    : "bg-white text-stone-700 hover:bg-stone-100/80 border border-stone-200/70"
+                    ? "bg-[#111111] text-white shadow-stone-900/10"
+                    : "bg-white text-[#555555] hover:bg-[#F4F4F5]/80 border border-[#E5E5E5]/70"
                 }`}
               >
-                <Icon className={`w-4 h-4 ${isActive ? "text-[#f97316]" : "text-stone-400"}`} />
+                <Icon className={`w-4 h-4 ${isActive ? "text-[#FF6B2C]" : "text-neutral-400"}`} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -294,8 +294,8 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-8">
             {/* Quick jump pills */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-stone-200">
-              <span className="text-xs font-mono text-stone-400 uppercase tracking-wider font-bold">
+            <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-[#E5E5E5]">
+              <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider font-bold">
                 Jump To:
               </span>
               {[
@@ -312,7 +312,7 @@ return (
                   onClick={() => {
                     document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth" });
                   }}
-                  className="rounded-xl border border-stone-200 bg-white/80 px-3 py-1.5 text-xs font-medium text-stone-700 hover:border-orange-300 hover:text-[#f97316] whitespace-nowrap transition cursor-pointer"
+                  className="rounded-xl border border-[#E5E5E5] bg-white/80 px-3 py-1.5 text-xs font-medium text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] whitespace-nowrap transition cursor-pointer"
                 >
                   {item.label}
                 </button>
@@ -320,67 +320,67 @@ return (
             </div>
 
             {/* LESSON 1 */}
-            <section id="lesson-1" className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section id="lesson-1" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 mb-2">
                 <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
                   Lesson 1
                 </span>
-                <span className="text-xs font-mono text-stone-400">Core Foundations</span>
+                <span className="text-xs font-mono text-neutral-400">Core Foundations</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 Cryptographic Foundations and Security Objectives
               </h2>
 
-              <div className="space-y-4 text-sm sm:text-base text-stone-700 leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base text-[#555555] leading-relaxed">
                 <p>
                   Cryptography is the science and engineering of protecting information and communications using mathematical techniques. It forms the foundational bedrock of modern digital security—enabling secure web browsing, online banking, identity assertion, encrypted storage, and authenticated communications across the globe.
                 </p>
 
                 <div className="grid sm:grid-cols-2 gap-4 my-6">
                   <div className="p-4 rounded-2xl bg-orange-50/60 border border-orange-200/80">
-                    <h3 className="font-bold text-stone-900 mb-1 flex items-center gap-1.5">
+                    <h3 className="font-bold text-[#111111] mb-1 flex items-center gap-1.5">
                       <Lock className="w-4 h-4 text-orange-600" />
                       1. Confidentiality
                     </h3>
-                    <p className="text-xs text-stone-600">
+                    <p className="text-xs text-[#555555]">
                       Protection of information from unauthorized disclosure. Even if an adversary intercepts or captures the raw bytes of a file or backup drive, they cannot interpret the plaintext without the cryptographic key.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-blue-50/60 border border-blue-200/80">
-                    <h3 className="font-bold text-stone-900 mb-1 flex items-center gap-1.5">
-                      <CheckCircle2 className="w-4 h-4 text-blue-600" />
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA]/60 border border-[#E5E5E5]/80">
+                    <h3 className="font-bold text-[#111111] mb-1 flex items-center gap-1.5">
+                      <CheckCircle2 className="w-4 h-4 text-[#111111]" />
                       2. Integrity
                     </h3>
-                    <p className="text-xs text-stone-600">
+                    <p className="text-xs text-[#555555]">
                       Detection or prevention of unauthorized modification. Ensures that data cannot be altered, substituted, or corrupted in transit or storage without mathematically failing verification checks.
                     </p>
                   </div>
                   <div className="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200/80">
-                    <h3 className="font-bold text-stone-900 mb-1 flex items-center gap-1.5">
+                    <h3 className="font-bold text-[#111111] mb-1 flex items-center gap-1.5">
                       <Fingerprint className="w-4 h-4 text-emerald-600" />
                       3. Authenticity
                     </h3>
-                    <p className="text-xs text-stone-600">
+                    <p className="text-xs text-[#555555]">
                       Verifiable assurance that a message, key, or connection originated from the claimed source or identity under a defined trust anchor (such as a verified TLS certificate or signed commit).
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-purple-50/60 border border-purple-200/80">
-                    <h3 className="font-bold text-stone-900 mb-1 flex items-center gap-1.5">
-                      <FileCheck className="w-4 h-4 text-purple-600" />
+                  <div className="p-4 rounded-2xl bg-[#FFF4EE]/60 border border-[#FFD4C0]/80">
+                    <h3 className="font-bold text-[#111111] mb-1 flex items-center gap-1.5">
+                      <FileCheck className="w-4 h-4 text-[#C2410C]" />
                       4. Accountability & Non-Repudiation
                     </h3>
-                    <p className="text-xs text-stone-600">
+                    <p className="text-xs text-[#555555]">
                       Cryptographic evidence linking specific actions to a key holder. When combined with strict private key protection and audit logs, a sender cannot plausibly deny having authorized a signed transaction.
                     </p>
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs my-6">
+                <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs my-6">
                   <div className="text-orange-400 font-bold mb-2">KERCKHOFFS’S PRINCIPLE (1883) & SHANNON'S MAXIM:</div>
-                  <p className="text-stone-300 leading-relaxed">
+                  <p className="text-neutral-300 leading-relaxed">
                     "A cryptosystem should be secure even if everything about the system, except the key, is public knowledge."
                   </p>
-                  <p className="mt-2 text-stone-400">
+                  <p className="mt-2 text-neutral-400">
                     The security of an organization must NEVER rely on "security through obscurity" (inventing a secret custom cipher). Attackers will reverse-engineer binaries and inspect code. True cryptographic resilience relies on open, peer-reviewed mathematics and stringent key governance.
                   </p>
                 </div>
@@ -388,18 +388,18 @@ return (
             </section>
 
             {/* LESSON 2 */}
-            <section id="lesson-2" className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section id="lesson-2" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 mb-2">
                 <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
                   Lesson 2
                 </span>
-                <span className="text-xs font-mono text-stone-400">Ciphers & Algorithms</span>
+                <span className="text-xs font-mono text-neutral-400">Ciphers & Algorithms</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 Symmetric Encryption, Asymmetric Cryptography, and Hybrid Encryption
               </h2>
 
-              <div className="space-y-4 text-sm sm:text-base text-stone-700 leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base text-[#555555] leading-relaxed">
                 <p>
                   Modern systems rely on two distinct cryptographic paradigms that complement each other: symmetric block ciphers for high-speed bulk data encryption, and asymmetric public-key systems for key exchange and identity authentication.
                 </p>
@@ -407,30 +407,30 @@ return (
                 <div className="overflow-x-auto my-4">
                   <table className="w-full text-left text-xs sm:text-sm border-collapse">
                     <thead>
-                      <tr className="border-b border-stone-200 text-stone-500 font-mono">
+                      <tr className="border-b border-[#E5E5E5] text-[#6B6B6B] font-mono">
                         <th className="p-2">Property</th>
                         <th className="p-2">Symmetric Encryption (e.g., AES-256-GCM)</th>
                         <th className="p-2">Asymmetric Cryptography (e.g., RSA, ECDSA, Ed25519)</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-100 text-stone-700">
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                       <tr>
-                        <td className="p-2 font-bold text-stone-900">Key Model</td>
+                        <td className="p-2 font-bold text-[#111111]">Key Model</td>
                         <td className="p-2">Single shared secret key for encryption & decryption</td>
                         <td className="p-2">Mathematically linked key pair (Public key + Private key)</td>
                       </tr>
                       <tr>
-                        <td className="p-2 font-bold text-stone-900">Performance</td>
+                        <td className="p-2 font-bold text-[#111111]">Performance</td>
                         <td className="p-2">Extremely fast (Hardware accelerated via AES-NI, Gbps speeds)</td>
                         <td className="p-2">Computationally intensive (100x to 1000x slower than symmetric)</td>
                       </tr>
                       <tr>
-                        <td className="p-2 font-bold text-stone-900">Primary Role</td>
+                        <td className="p-2 font-bold text-[#111111]">Primary Role</td>
                         <td className="p-2">Bulk data encryption (databases, disk, TLS application payloads)</td>
                         <td className="p-2">Digital signatures, certificate chains, and key exchange (ECDHE)</td>
                       </tr>
                       <tr>
-                        <td className="p-2 font-bold text-stone-900">Key Distribution</td>
+                        <td className="p-2 font-bold text-[#111111]">Key Distribution</td>
                         <td className="p-2">Hard challenge: How to securely share the secret initially?</td>
                         <td className="p-2">Public keys freely distributed; Private key strictly held</td>
                       </tr>
@@ -438,15 +438,15 @@ return (
                   </table>
                 </div>
 
-                <div className="rounded-2xl border border-stone-200 bg-stone-50 p-4">
-                  <h4 className="font-bold text-stone-900 text-sm mb-2 flex items-center gap-1.5">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-4">
+                  <h4 className="font-bold text-[#111111] text-sm mb-2 flex items-center gap-1.5">
                     <Zap className="w-4 h-4 text-orange-600" />
                     Why Authenticated Encryption (AEAD) is Mandatory:
                   </h4>
-                  <p className="text-xs text-stone-600 mb-2">
+                  <p className="text-xs text-[#555555] mb-2">
                     Traditional unauthenticated modes like CBC (Cipher Block Chaining) or obsolete ECB (Electronic Codebook) are vulnerable to bit-flipping attacks and padding oracle attacks (e.g., POODLE).
                   </p>
-                  <p className="text-xs text-stone-600">
+                  <p className="text-xs text-[#555555]">
                     Modern cryptographic standards mandate <strong>AEAD (Authenticated Encryption with Associated Data)</strong>, such as <strong>AES-GCM</strong> or <strong>ChaCha20-Poly1305</strong>. AEAD simultaneously computes ciphertext and a 128-bit authentication tag over both the ciphertext and unencrypted metadata (Associated Data). If even 1 bit is modified, decryption immediately halts.
                   </p>
                 </div>
@@ -464,34 +464,34 @@ return (
             </section>
 
             {/* LESSON 3 */}
-            <section id="lesson-3" className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section id="lesson-3" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 mb-2">
                 <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
                   Lesson 3
                 </span>
-                <span className="text-xs font-mono text-stone-400">Integrity & Passwords</span>
+                <span className="text-xs font-mono text-neutral-400">Integrity & Passwords</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 Hashing, Message Authentication Codes (MACs), and Password Storage
               </h2>
 
-              <div className="space-y-4 text-sm sm:text-base text-stone-700 leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base text-[#555555] leading-relaxed">
                 <p>
                   A cryptographic hash function takes an arbitrary-length byte stream and produces a fixed-size digest (e.g., SHA-256 produces exactly 256 bits / 32 bytes). Hashing is mathematically strictly one-way—it cannot be reversed or decrypted.
                 </p>
 
                 <div className="grid sm:grid-cols-3 gap-3 my-4">
-                  <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
+                  <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <div className="font-mono text-xs font-bold text-orange-600 mb-1">Preimage Resistance</div>
-                    <div className="text-xs text-stone-600">Given hash digest <code className="bg-stone-200 px-1 py-0.5 rounded">h</code>, it is computationally impossible to find any input <code className="bg-stone-200 px-1 py-0.5 rounded">m</code> such that <code className="bg-stone-200 px-1 py-0.5 rounded">H(m) = h</code>.</div>
+                    <div className="text-xs text-[#555555]">Given hash digest <code className="bg-[#E5E5E5] px-1 py-0.5 rounded">h</code>, it is computationally impossible to find any input <code className="bg-[#E5E5E5] px-1 py-0.5 rounded">m</code> such that <code className="bg-[#E5E5E5] px-1 py-0.5 rounded">H(m) = h</code>.</div>
                   </div>
-                  <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
+                  <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <div className="font-mono text-xs font-bold text-orange-600 mb-1">Second Preimage Resistance</div>
-                    <div className="text-xs text-stone-600">Given a specific input <code className="bg-stone-200 px-1 py-0.5 rounded">m1</code>, it is impossible to find a different input <code className="bg-stone-200 px-1 py-0.5 rounded">m2</code> such that <code className="bg-stone-200 px-1 py-0.5 rounded">H(m1) = H(m2)</code>.</div>
+                    <div className="text-xs text-[#555555]">Given a specific input <code className="bg-[#E5E5E5] px-1 py-0.5 rounded">m1</code>, it is impossible to find a different input <code className="bg-[#E5E5E5] px-1 py-0.5 rounded">m2</code> such that <code className="bg-[#E5E5E5] px-1 py-0.5 rounded">H(m1) = H(m2)</code>.</div>
                   </div>
-                  <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
+                  <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <div className="font-mono text-xs font-bold text-orange-600 mb-1">Collision Resistance</div>
-                    <div className="text-xs text-stone-600">It is computationally infeasible to find ANY two arbitrary distinct inputs <code className="bg-stone-200 px-1 py-0.5 rounded">m1 ≠ m2</code> that produce the same digest.</div>
+                    <div className="text-xs text-[#555555]">It is computationally infeasible to find ANY two arbitrary distinct inputs <code className="bg-[#E5E5E5] px-1 py-0.5 rounded">m1 ≠ m2</code> that produce the same digest.</div>
                   </div>
                 </div>
 
@@ -516,41 +516,41 @@ return (
             </section>
 
             {/* LESSON 4 */}
-            <section id="lesson-4" className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section id="lesson-4" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 mb-2">
                 <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
                   Lesson 4
                 </span>
-                <span className="text-xs font-mono text-stone-400">Signatures & Keys</span>
+                <span className="text-xs font-mono text-neutral-400">Signatures & Keys</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 Digital Signatures and Cryptographic Key Management
               </h2>
 
-              <div className="space-y-4 text-sm sm:text-base text-stone-700 leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base text-[#555555] leading-relaxed">
                 <p>
                   A digital signature provides origin authentication and integrity protection. It is generated by hashing the input message and encrypting that digest with the sender's private signing key ($SK$). Anyone in possession of the sender's public verification key ($PK$) can decrypt and verify that the digest matches.
                 </p>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs">
-                  <div className="font-bold text-stone-900 mb-2">NIST SP 800-57 Key Lifecycle Phases:</div>
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                  <div className="font-bold text-[#111111] mb-2">NIST SP 800-57 Key Lifecycle Phases:</div>
                   <div className="grid sm:grid-cols-3 gap-2">
-                    <div className="p-2 bg-white rounded-xl border border-stone-200">
+                    <div className="p-2 bg-white rounded-xl border border-[#E5E5E5]">
                       <strong>1. Generation:</strong> Using OS CSPRNG (<code className="text-orange-600">/dev/urandom</code> or <code className="text-orange-600">BCryptGenRandom</code>).
                     </div>
-                    <div className="p-2 bg-white rounded-xl border border-stone-200">
+                    <div className="p-2 bg-white rounded-xl border border-[#E5E5E5]">
                       <strong>2. Storage & Use:</strong> In Hardware Security Modules (HSM) or cloud KMS with strict RBAC.
                     </div>
-                    <div className="p-2 bg-white rounded-xl border border-stone-200">
+                    <div className="p-2 bg-white rounded-xl border border-[#E5E5E5]">
                       <strong>3. Rotation:</strong> Scheduled cryptographic replacement based on cryptoperiod policies.
                     </div>
-                    <div className="p-2 bg-white rounded-xl border border-stone-200">
+                    <div className="p-2 bg-white rounded-xl border border-[#E5E5E5]">
                       <strong>4. Revocation:</strong> Immediate invalidation if compromise is suspected via CRL or OCSP.
                     </div>
-                    <div className="p-2 bg-white rounded-xl border border-stone-200">
+                    <div className="p-2 bg-white rounded-xl border border-[#E5E5E5]">
                       <strong>5. Destruction:</strong> Cryptographic zeroization (DOD 5220.22-M) ensuring no remnant keys remain.
                     </div>
-                    <div className="p-2 bg-white rounded-xl border border-stone-200">
+                    <div className="p-2 bg-white rounded-xl border border-[#E5E5E5]">
                       <strong>6. Cryptographic Agility:</strong> Ability to switch algorithms without code refactoring.
                     </div>
                   </div>
@@ -559,23 +559,23 @@ return (
             </section>
 
             {/* LESSON 5 */}
-            <section id="lesson-5" className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section id="lesson-5" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 mb-2">
                 <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
                   Lesson 5
                 </span>
-                <span className="text-xs font-mono text-stone-400">Trust Anchors</span>
+                <span className="text-xs font-mono text-neutral-400">Trust Anchors</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 Public Key Infrastructure (PKI) and Digital Certificates
               </h2>
 
-              <div className="space-y-4 text-sm sm:text-base text-stone-700 leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base text-[#555555] leading-relaxed">
                 <p>
-                  How do you know that a public key belonging to <code className="bg-stone-100 px-1 py-0.5 rounded text-orange-600">api.prepspaces.com</code> actually belongs to PrepSpaces and not an active Man-in-the-Middle adversary? Public Key Infrastructure (PKI) solves this through a hierarchical chain of trust governed by X.509 certificates (RFC 5280).
+                  How do you know that a public key belonging to <code className="bg-[#F4F4F5] px-1 py-0.5 rounded text-orange-600">api.prepspaces.com</code> actually belongs to PrepSpaces and not an active Man-in-the-Middle adversary? Public Key Infrastructure (PKI) solves this through a hierarchical chain of trust governed by X.509 certificates (RFC 5280).
                 </p>
 
-                <div className="p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs">
+                <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs">
                   <div className="text-emerald-400 font-bold mb-2">THE 3-TIER PKI TRUST CHAIN:</div>
                   <pre className="overflow-x-auto leading-relaxed">
 {`[ ROOT CA ] (Trust Anchor)
@@ -596,25 +596,25 @@ return (
             </section>
 
             {/* LESSON 6 */}
-            <section id="lesson-6" className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section id="lesson-6" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 mb-2">
                 <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
                   Lesson 6
                 </span>
-                <span className="text-xs font-mono text-stone-400">Transport Security</span>
+                <span className="text-xs font-mono text-neutral-400">Transport Security</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 TLS 1.3, HTTPS, and Secure Network Communication
               </h2>
 
-              <div className="space-y-4 text-sm sm:text-base text-stone-700 leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base text-[#555555] leading-relaxed">
                 <p>
                   Transport Layer Security (TLS) encrypts web traffic over the Internet. The latest standard, <strong>TLS 1.3 (RFC 9846)</strong>, radically redesigned the protocol to eliminate obsolete, insecure cipher suites (RC4, DES, 3DES, CBC mode) and static RSA key exchange (which lacked Perfect Forward Secrecy).
                 </p>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs space-y-2">
-                  <h4 className="font-bold text-stone-900 text-sm">Key Features of Modern TLS 1.3:</h4>
-                  <ul className="list-disc pl-5 space-y-1 text-stone-700">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-2">
+                  <h4 className="font-bold text-[#111111] text-sm">Key Features of Modern TLS 1.3:</h4>
+                  <ul className="list-disc pl-5 space-y-1 text-[#555555]">
                     <li><strong>1-RTT Handshake:</strong> Establishes encryption in a single round-trip, halving latency compared to TLS 1.2.</li>
                     <li><strong>Mandatory Perfect Forward Secrecy (PFS):</strong> Uses Ephemeral Diffie-Hellman (ECDHE / X25519). If the server private key is leaked in the future, past recorded sessions CANNOT be decrypted.</li>
                     <li><strong>AEAD Only:</strong> Restricts all traffic encryption to authenticated ciphers (<code className="text-orange-600">TLS_AES_256_GCM_SHA384</code> and <code className="text-orange-600">TLS_CHACHA20_POLY1305_SHA256</code>).</li>
@@ -625,47 +625,47 @@ return (
             </section>
 
             {/* LESSON 7 */}
-            <section id="lesson-7" className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section id="lesson-7" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 mb-2">
                 <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
                   Lesson 7
                 </span>
-                <span className="text-xs font-mono text-stone-400">Future Resilience</span>
+                <span className="text-xs font-mono text-neutral-400">Future Resilience</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 Cryptographic Failures and Post-Quantum Readiness (PQC)
               </h2>
 
-              <div className="space-y-4 text-sm sm:text-base text-stone-700 leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base text-[#555555] leading-relaxed">
                 <p>
                   Sufficiently advanced quantum computers executing Shor's Algorithm will be capable of breaking public-key cryptosystems based on integer factorization (RSA) and discrete logarithms (ECDSA, Diffie-Hellman). In August 2024, NIST officially standardized post-quantum cryptography to prepare global defense infrastructure.
                 </p>
 
                 <div className="grid sm:grid-cols-3 gap-3 my-4">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <div className="font-mono text-xs font-bold text-purple-600 mb-1">FIPS 203: ML-KEM</div>
-                    <div className="text-xs font-semibold text-stone-900">Module-Lattice Key Encapsulation</div>
-                    <p className="text-xs text-stone-600 mt-1">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="font-mono text-xs font-bold text-[#C2410C] mb-1">FIPS 203: ML-KEM</div>
+                    <div className="text-xs font-semibold text-[#111111]">Module-Lattice Key Encapsulation</div>
+                    <p className="text-xs text-[#555555] mt-1">
                       Derived from CRYSTALS-Kyber. Replaces classical ECDH key exchange for deriving shared symmetric secrets across TLS and VPNs.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <div className="font-mono text-xs font-bold text-purple-600 mb-1">FIPS 204: ML-DSA</div>
-                    <div className="text-xs font-semibold text-stone-900">Module-Lattice Digital Signatures</div>
-                    <p className="text-xs text-stone-600 mt-1">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="font-mono text-xs font-bold text-[#C2410C] mb-1">FIPS 204: ML-DSA</div>
+                    <div className="text-xs font-semibold text-[#111111]">Module-Lattice Digital Signatures</div>
+                    <p className="text-xs text-[#555555] mt-1">
                       Derived from CRYSTALS-Dilithium. Primary post-quantum digital signature standard for certificates, software signing, and authentication.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <div className="font-mono text-xs font-bold text-purple-600 mb-1">FIPS 205: SLH-DSA</div>
-                    <div className="text-xs font-semibold text-stone-900">Stateless Hash-Based Signatures</div>
-                    <p className="text-xs text-stone-600 mt-1">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="font-mono text-xs font-bold text-[#C2410C] mb-1">FIPS 205: SLH-DSA</div>
+                    <div className="text-xs font-semibold text-[#111111]">Stateless Hash-Based Signatures</div>
+                    <p className="text-xs text-[#555555] mt-1">
                       Derived from SPHINCS+. Built entirely on cryptographic hash functions as a resilient mathematical backup if lattice cryptography encounters theoretical attacks.
                     </p>
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-stone-200 bg-stone-100/70 p-4 text-xs text-stone-700 leading-relaxed">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#F4F4F5]/70 p-4 text-xs text-[#555555] leading-relaxed">
                   <strong>The "Harvest Now, Decrypt Later" (HNDL) Threat:</strong> Adversaries are currently capturing encrypted corporate and governmental communications over the Internet and storing them. Once cryptographically relevant quantum computers become operational, they will decrypt this stored historical data. Organizations must adopt hybrid post-quantum key exchange (e.g., X25519 + ML-KEM-768) today for long-lived sensitive data.
                 </div>
               </div>
@@ -679,7 +679,7 @@ return (
         {activeTab === "labs" && (
           <div className="space-y-8">
             {/* Lab Sub-tabs */}
-            <div className="flex flex-wrap items-center gap-2 border-b border-stone-200 pb-3">
+            <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-3">
               {[
                 { id: "lab1-hash", label: "Lab 1: Hashing & Avalanche", icon: Fingerprint },
                 { id: "lab2-aead", label: "Lab 2: AEAD Encryption", icon: Lock },
@@ -696,8 +696,8 @@ return (
                     onClick={() => setActiveLabTab(lab.id)}
                     className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
                       isActive
-                        ? "bg-[#ea580c] text-white shadow-xs"
-                        : "bg-white text-stone-700 hover:bg-stone-100 border border-stone-200"
+                        ? "bg-[#C2410C] text-white shadow-xs"
+                        : "bg-white text-[#555555] hover:bg-[#F4F4F5] border border-[#E5E5E5]"
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5" />
@@ -709,36 +709,36 @@ return (
 
             {/* LAB 1: HASHING & AVALANCHE EFFECT */}
             {activeLabTab === "lab1-hash" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase mb-1">
                     <Fingerprint className="w-4 h-4" />
                     Interactive Lab 1 · SHA-256 Digest & The Avalanche Effect
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     Cryptographic Integrity Verification Simulator
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Observe how altering a single character causes a radical, unpredictable transformation of the entire digest.
                   </p>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-6">
                   {/* Message A */}
-                  <div className="space-y-3 p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <label className="text-xs font-bold text-stone-800 flex items-center justify-between">
+                  <div className="space-y-3 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <label className="text-xs font-bold text-[#111111] flex items-center justify-between">
                       <span>Original Input Message:</span>
-                      <span className="font-mono text-[10px] text-stone-500">{hashInput.length} chars</span>
+                      <span className="font-mono text-[10px] text-[#6B6B6B]">{hashInput.length} chars</span>
                     </label>
                     <textarea
                       rows={3}
                       value={hashInput}
                       onChange={(e) => setHashInput(e.target.value)}
-                      className="w-full rounded-xl border border-stone-300 bg-white p-3 font-mono text-xs text-stone-900 focus:border-orange-500 focus:outline-none"
+                      className="w-full rounded-xl border border-[#D4D4D8] bg-white p-3 font-mono text-xs text-[#111111] focus:border-orange-500 focus:outline-none"
                     />
                     <div>
-                      <div className="text-[11px] font-mono text-stone-500 font-bold mb-1">SHA-256 Digest:</div>
-                      <div className="p-2.5 rounded-xl bg-stone-900 font-mono text-xs text-emerald-400 break-all select-all flex items-center justify-between gap-2">
+                      <div className="text-[11px] font-mono text-[#6B6B6B] font-bold mb-1">SHA-256 Digest:</div>
+                      <div className="p-2.5 rounded-xl bg-[#111111] font-mono text-xs text-emerald-400 break-all select-all flex items-center justify-between gap-2">
                         <span>{hashOutput || "Computing..."}</span>
                         <button
                           onClick={() => {
@@ -746,7 +746,7 @@ return (
                             setHashCopied(true);
                             setTimeout(() => setHashCopied(false), 2000);
                           }}
-                          className="shrink-0 p-1 text-stone-400 hover:text-white"
+                          className="shrink-0 p-1 text-neutral-400 hover:text-white"
                         >
                           {hashCopied ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
                         </button>
@@ -755,8 +755,8 @@ return (
                   </div>
 
                   {/* Message B */}
-                  <div className="space-y-3 p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <label className="text-xs font-bold text-stone-800 flex items-center justify-between">
+                  <div className="space-y-3 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <label className="text-xs font-bold text-[#111111] flex items-center justify-between">
                       <span>Modified Input Message (Notice 1-character difference):</span>
                       <button
                         onClick={() => setCompareHashInput(hashInput + "!")}
@@ -769,18 +769,18 @@ return (
                       rows={3}
                       value={compareHashInput}
                       onChange={(e) => setCompareHashInput(e.target.value)}
-                      className="w-full rounded-xl border border-stone-300 bg-white p-3 font-mono text-xs text-stone-900 focus:border-orange-500 focus:outline-none"
+                      className="w-full rounded-xl border border-[#D4D4D8] bg-white p-3 font-mono text-xs text-[#111111] focus:border-orange-500 focus:outline-none"
                     />
                     <div>
-                      <div className="text-[11px] font-mono text-stone-500 font-bold mb-1">SHA-256 Digest:</div>
-                      <div className="p-2.5 rounded-xl bg-stone-900 font-mono text-xs text-amber-400 break-all select-all">
+                      <div className="text-[11px] font-mono text-[#6B6B6B] font-bold mb-1">SHA-256 Digest:</div>
+                      <div className="p-2.5 rounded-xl bg-[#111111] font-mono text-xs text-amber-400 break-all select-all">
                         {compareHashOutput || "Computing..."}
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-orange-50/80 border border-orange-200 text-xs text-stone-800 space-y-1">
+                <div className="p-4 rounded-2xl bg-orange-50/80 border border-orange-200 text-xs text-[#111111] space-y-1">
                   <div className="font-bold text-orange-800 flex items-center gap-1.5">
                     <AlertTriangle className="w-4 h-4 text-orange-600" />
                     Security Takeaway: Provenance vs Integrity
@@ -794,16 +794,16 @@ return (
 
             {/* LAB 2: AEAD ENCRYPTION */}
             {activeLabTab === "lab2-aead" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase mb-1">
                     <Lock className="w-4 h-4" />
                     Interactive Lab 2 · Authenticated Encryption (AES-256-GCM)
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     AEAD Integrity Tag & Nonce Tamper Simulator
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     See how modern AEAD ciphers detect unauthorized bit modification and prevent forgery attacks.
                   </p>
                 </div>
@@ -811,46 +811,46 @@ return (
                 <div className="space-y-4">
                   <div className="grid md:grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <label className="text-xs font-bold text-stone-800">Plaintext Payload:</label>
+                      <label className="text-xs font-bold text-[#111111]">Plaintext Payload:</label>
                       <input
                         type="text"
                         value={aeadPlaintext}
                         onChange={(e) => setAeadPlaintext(e.target.value)}
-                        className="w-full p-2.5 rounded-xl border border-stone-300 text-xs font-mono bg-stone-50"
+                        className="w-full p-2.5 rounded-xl border border-[#D4D4D8] text-xs font-mono bg-[#FAFAFA]"
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-xs font-bold text-stone-800">Associated Data (AAD - Unencrypted Metadata):</label>
+                      <label className="text-xs font-bold text-[#111111]">Associated Data (AAD - Unencrypted Metadata):</label>
                       <input
                         type="text"
                         value={aeadAAD}
                         onChange={(e) => setAeadAAD(e.target.value)}
-                        className="w-full p-2.5 rounded-xl border border-stone-300 text-xs font-mono bg-stone-50"
+                        className="w-full p-2.5 rounded-xl border border-[#D4D4D8] text-xs font-mono bg-[#FAFAFA]"
                       />
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs space-y-2">
-                    <div className="flex justify-between items-center text-stone-400 border-b border-stone-800 pb-2">
+                  <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-2">
+                    <div className="flex justify-between items-center text-neutral-400 border-b border-[#111111] pb-2">
                       <span>AES-256 Secret Key (256-bit):</span>
                       <span className="text-emerald-400">{aeadKey}</span>
                     </div>
-                    <div className="flex justify-between items-center text-stone-400 border-b border-stone-800 pb-2">
+                    <div className="flex justify-between items-center text-neutral-400 border-b border-[#111111] pb-2">
                       <span>96-bit Nonce / IV:</span>
-                      <span className="text-blue-400">{aeadNonce} (Used: 1 time)</span>
+                      <span className="text-neutral-300">{aeadNonce} (Used: 1 time)</span>
                     </div>
-                    <div className="flex justify-between items-center text-stone-400 border-b border-stone-800 pb-2">
+                    <div className="flex justify-between items-center text-neutral-400 border-b border-[#111111] pb-2">
                       <span>Ciphertext Output (Confidential):</span>
                       <span className="text-amber-400 break-all">{aeadCiphertext}</span>
                     </div>
-                    <div className="flex justify-between items-center text-stone-400">
+                    <div className="flex justify-between items-center text-neutral-400">
                       <span>128-bit Authentication Tag (MAC):</span>
-                      <span className="text-purple-400">{aeadTag}</span>
+                      <span className="text-[#FF8A57]">{aeadTag}</span>
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-xs font-bold text-stone-800">Simulate Adversary Tampering:</label>
+                    <label className="text-xs font-bold text-[#111111]">Simulate Adversary Tampering:</label>
                     <div className="grid sm:grid-cols-4 gap-2">
                       {[
                         { id: "none", label: "No Tampering (Normal)" },
@@ -866,8 +866,8 @@ return (
                           }}
                           className={`p-2.5 rounded-xl text-xs font-bold border text-left transition cursor-pointer ${
                             aeadTamperMode === mode.id
-                              ? "bg-stone-900 text-white border-stone-900"
-                              : "bg-white text-stone-700 border-stone-200 hover:bg-stone-50"
+                              ? "bg-[#111111] text-white border-[#111111]"
+                              : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#FAFAFA]"
                           }`}
                         >
                           {mode.label}
@@ -879,7 +879,7 @@ return (
                   <div className="flex items-center gap-3 pt-2">
                     <button
                       onClick={handleDecryptionTest}
-                      className="px-5 py-2.5 rounded-xl bg-[#ea580c] text-white text-xs font-bold hover:bg-orange-600 transition flex items-center gap-2 cursor-pointer"
+                      className="px-5 py-2.5 rounded-xl bg-[#C2410C] text-white text-xs font-bold hover:bg-orange-600 transition flex items-center gap-2 cursor-pointer"
                     >
                       <Play className="w-3.5 h-3.5" />
                       <span>Execute AEAD Decryption & Tag Verification</span>
@@ -916,31 +916,31 @@ return (
 
             {/* LAB 3: DIGITAL SIGNATURES */}
             {activeLabTab === "lab3-sig" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase mb-1">
                     <FileCheck className="w-4 h-4" />
                     Interactive Lab 3 · Asymmetric Digital Signatures (Ed25519)
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     Signing and Verification Workflow
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Understand how a private key creates a signature and how any verifier uses the matching public key to detect message tampering.
                   </p>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-4">
                   {/* Signing Side */}
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
-                    <div className="font-bold text-xs text-stone-800 flex items-center gap-1.5">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                    <div className="font-bold text-xs text-[#111111] flex items-center gap-1.5">
                       <Key className="w-4 h-4 text-orange-600" />
                       Signer: Alice (Holds Private Key)
                     </div>
-                    <div className="text-[11px] font-mono text-stone-500">
+                    <div className="text-[11px] font-mono text-[#6B6B6B]">
                       Private Key: <span className="text-red-600 font-bold">prv_ed25519_88a91f4b... (SECRET)</span>
                     </div>
-                    <label className="text-xs font-bold text-stone-700 block">Message to Sign:</label>
+                    <label className="text-xs font-bold text-[#555555] block">Message to Sign:</label>
                     <textarea
                       rows={3}
                       value={sigDoc}
@@ -948,10 +948,10 @@ return (
                         setSigDoc(e.target.value);
                         setSigStatus(sigTampered ? "invalid" : "valid");
                       }}
-                      className="w-full rounded-xl border border-stone-300 p-2 text-xs font-mono bg-white"
+                      className="w-full rounded-xl border border-[#D4D4D8] p-2 text-xs font-mono bg-white"
                     />
-                    <div className="p-2.5 rounded-xl bg-stone-900 text-stone-200 font-mono text-[11px]">
-                      <div className="text-stone-400">Calculated Signature (σ):</div>
+                    <div className="p-2.5 rounded-xl bg-[#111111] text-neutral-200 font-mono text-[11px]">
+                      <div className="text-neutral-400">Calculated Signature (σ):</div>
                       <div className="text-emerald-400 break-all">
                         {sigTampered
                           ? "7b82f019a4e928c0391fa8b193e82b419c8f94..."
@@ -961,17 +961,17 @@ return (
                   </div>
 
                   {/* Verification Side */}
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
-                    <div className="font-bold text-xs text-stone-800 flex items-center gap-1.5">
-                      <ShieldCheck className="w-4 h-4 text-blue-600" />
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                    <div className="font-bold text-xs text-[#111111] flex items-center gap-1.5">
+                      <ShieldCheck className="w-4 h-4 text-[#111111]" />
                       Verifier: Bob / System (Holds Public Key)
                     </div>
-                    <div className="text-[11px] font-mono text-stone-500">
+                    <div className="text-[11px] font-mono text-[#6B6B6B]">
                       Public Key: <span className="text-emerald-700 font-bold">pub_ed25519_23f019a8... (PUBLIC)</span>
                     </div>
 
                     <div className="space-y-2">
-                      <label className="text-xs font-bold text-stone-700 block">Tamper Simulation:</label>
+                      <label className="text-xs font-bold text-[#555555] block">Tamper Simulation:</label>
                       <button
                         onClick={() => {
                           const nextState = !sigTampered;
@@ -981,7 +981,7 @@ return (
                         className={`w-full p-2.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
                           sigTampered
                             ? "bg-red-600 text-white border-red-700"
-                            : "bg-white text-stone-700 border-stone-300 hover:bg-stone-100"
+                            : "bg-white text-[#555555] border-[#D4D4D8] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         {sigTampered ? "Message Altered by Attacker!" : "Tamper with Message in Transit"}
@@ -1014,23 +1014,23 @@ return (
 
             {/* LAB 4: PKI & CERTIFICATE INSPECTION */}
             {activeLabTab === "lab4-cert" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase mb-1">
                     <Award className="w-4 h-4" />
                     Interactive Lab 4 · X.509 Certificate Chain & Trust Validation
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     X.509 Certificate Decoder & Path Validator
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Inspect digital certificate fields, traverse the hierarchical chain of trust, and simulate common PKI validation failures.
                   </p>
                 </div>
 
                 {/* Scenario buttons */}
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-stone-800">Select Test Certificate Scenario:</label>
+                  <label className="text-xs font-bold text-[#111111]">Select Test Certificate Scenario:</label>
                   <div className="grid sm:grid-cols-4 gap-2">
                     {[
                       { id: "valid", label: "Valid Chain (api.prepspaces.com)" },
@@ -1043,8 +1043,8 @@ return (
                         onClick={() => setCertScenario(item.id)}
                         className={`p-2.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
                           certScenario === item.id
-                            ? "bg-stone-900 text-white border-stone-900"
-                            : "bg-white text-stone-700 border-stone-200 hover:bg-stone-50"
+                            ? "bg-[#111111] text-white border-[#111111]"
+                            : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#FAFAFA]"
                         }`}
                       >
                         {item.label}
@@ -1054,31 +1054,31 @@ return (
                 </div>
 
                 {/* Certificate Details */}
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 font-mono text-xs space-y-3">
-                  <div className="flex justify-between items-center border-b border-stone-200 pb-2">
-                    <span className="text-stone-500 font-bold">Certificate Subject:</span>
-                    <span className="font-bold text-stone-900">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs space-y-3">
+                  <div className="flex justify-between items-center border-b border-[#E5E5E5] pb-2">
+                    <span className="text-[#6B6B6B] font-bold">Certificate Subject:</span>
+                    <span className="font-bold text-[#111111]">
                       {certScenario === "mismatch" ? "CN=old-internal-service.local" : "CN=api.prepspaces.com"}
                     </span>
                   </div>
-                  <div className="flex justify-between items-center border-b border-stone-200 pb-2">
-                    <span className="text-stone-500 font-bold">Subject Alternative Names (SAN):</span>
+                  <div className="flex justify-between items-center border-b border-[#E5E5E5] pb-2">
+                    <span className="text-[#6B6B6B] font-bold">Subject Alternative Names (SAN):</span>
                     <span className="text-orange-600 font-bold">
                       {certScenario === "mismatch"
                         ? "DNS:old-internal-service.local"
                         : "DNS:api.prepspaces.com, DNS:auth.prepspaces.com"}
                     </span>
                   </div>
-                  <div className="flex justify-between items-center border-b border-stone-200 pb-2">
-                    <span className="text-stone-500 font-bold">Issuer (Intermediate CA):</span>
-                    <span className="text-stone-800">CN=PrepSpaces Intermediate CA G2, O=PrepSpaces Global Trust</span>
+                  <div className="flex justify-between items-center border-b border-[#E5E5E5] pb-2">
+                    <span className="text-[#6B6B6B] font-bold">Issuer (Intermediate CA):</span>
+                    <span className="text-[#111111]">CN=PrepSpaces Intermediate CA G2, O=PrepSpaces Global Trust</span>
                   </div>
-                  <div className="flex justify-between items-center border-b border-stone-200 pb-2">
-                    <span className="text-stone-500 font-bold">Root Trust Anchor:</span>
-                    <span className="text-stone-800">CN=GlobalTrust Root CA X1 (In Browser Trust Store)</span>
+                  <div className="flex justify-between items-center border-b border-[#E5E5E5] pb-2">
+                    <span className="text-[#6B6B6B] font-bold">Root Trust Anchor:</span>
+                    <span className="text-[#111111]">CN=GlobalTrust Root CA X1 (In Browser Trust Store)</span>
                   </div>
-                  <div className="flex justify-between items-center border-b border-stone-200 pb-2">
-                    <span className="text-stone-500 font-bold">Validity Period:</span>
+                  <div className="flex justify-between items-center border-b border-[#E5E5E5] pb-2">
+                    <span className="text-[#6B6B6B] font-bold">Validity Period:</span>
                     <span className={certScenario === "expired" ? "text-red-600 font-bold" : "text-emerald-700"}>
                       {certScenario === "expired"
                         ? "EXPIRED: 2025-01-01 to 2025-04-01 (Expired 560 days ago)"
@@ -1086,7 +1086,7 @@ return (
                     </span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-stone-500 font-bold">Revocation Status (OCSP / CRL):</span>
+                    <span className="text-[#6B6B6B] font-bold">Revocation Status (OCSP / CRL):</span>
                     <span className={certScenario === "revoked" ? "text-red-600 font-bold" : "text-emerald-700 font-bold"}>
                       {certScenario === "revoked"
                         ? "REVOKED (CRL Reason: keyCompromise, Date: 2026-09-12)"
@@ -1127,16 +1127,16 @@ return (
 
             {/* LAB 5: TLS 1.3 HANDSHAKE */}
             {activeLabTab === "lab5-tls" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase mb-1">
                     <Globe className="w-4 h-4" />
                     Interactive Lab 5 · TLS 1.3 (RFC 9846) Handshake Visualizer
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     Ephemeral Key Exchange & Handshake Steps
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Walk through the modern 1-RTT handshake protocol that secures HTTPS web traffic.
                   </p>
                 </div>
@@ -1148,8 +1148,8 @@ return (
                       onClick={() => setTlsStep(step)}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer whitespace-nowrap ${
                         tlsStep === step
-                          ? "bg-[#18181b] text-white"
-                          : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                          ? "bg-[#111111] text-white"
+                          : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
                       Step {step}: {
@@ -1162,27 +1162,27 @@ return (
                   ))}
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs space-y-3">
+                <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-3">
                   {tlsStep === 1 && (
                     <div>
                       <div className="text-orange-400 font-bold mb-1">STEP 1: ClientHello (Client → Server)</div>
-                      <p className="text-stone-300">
-                        The client sends supported TLS version (TLS 1.3), cipher suites (<code className="text-emerald-400">TLS_AES_256_GCM_SHA384</code>), and immediately sends its ephemeral Diffie-Hellman key share (<code className="text-blue-400">KeyShare: X25519</code>) to achieve 1-RTT connection speed.
+                      <p className="text-neutral-300">
+                        The client sends supported TLS version (TLS 1.3), cipher suites (<code className="text-emerald-400">TLS_AES_256_GCM_SHA384</code>), and immediately sends its ephemeral Diffie-Hellman key share (<code className="text-neutral-300">KeyShare: X25519</code>) to achieve 1-RTT connection speed.
                       </p>
                     </div>
                   )}
                   {tlsStep === 2 && (
                     <div>
-                      <div className="text-blue-400 font-bold mb-1">STEP 2: ServerHello & Server Key Share (Server → Client)</div>
-                      <p className="text-stone-300">
-                        The server selects the cipher suite, responds with its own ephemeral public key share (<code className="text-blue-400">ServerKeyShare: X25519</code>), and begins encrypting all subsequent handshake packets!
+                      <div className="text-neutral-300 font-bold mb-1">STEP 2: ServerHello & Server Key Share (Server → Client)</div>
+                      <p className="text-neutral-300">
+                        The server selects the cipher suite, responds with its own ephemeral public key share (<code className="text-neutral-300">ServerKeyShare: X25519</code>), and begins encrypting all subsequent handshake packets!
                       </p>
                     </div>
                   )}
                   {tlsStep === 3 && (
                     <div>
-                      <div className="text-purple-400 font-bold mb-1">STEP 3: Encrypted Certificate & CertificateVerify (Server → Client)</div>
-                      <p className="text-stone-300">
+                      <div className="text-[#FF8A57] font-bold mb-1">STEP 3: Encrypted Certificate & CertificateVerify (Server → Client)</div>
+                      <p className="text-neutral-300">
                         The server transmits its X.509 certificate chain and a signature (<code className="text-emerald-400">CertificateVerify</code>) computed with its private key over the entire handshake transcript to prove it owns the certificate.
                       </p>
                     </div>
@@ -1190,7 +1190,7 @@ return (
                   {tlsStep === 4 && (
                     <div>
                       <div className="text-amber-400 font-bold mb-1">STEP 4: Symmetric Traffic Key Derivation (Both Endpoints)</div>
-                      <p className="text-stone-300">
+                      <p className="text-neutral-300">
                         Both client and server combine their ephemeral X25519 key shares through HKDF (HMAC-based Extract-and-Expand Key Derivation) to derive identical symmetric session keys (<code className="text-emerald-400">client_traffic_key</code> and <code className="text-emerald-400">server_traffic_key</code>). Perfect Forward Secrecy is guaranteed.
                       </p>
                     </div>
@@ -1198,7 +1198,7 @@ return (
                   {tlsStep === 5 && (
                     <div>
                       <div className="text-emerald-400 font-bold mb-1">STEP 5: Protected Application Data (Bidirectional HTTPS)</div>
-                      <p className="text-stone-300">
+                      <p className="text-neutral-300">
                         Full HTTP/2 or HTTP/3 traffic begins, authenticated and encrypted using AES-256-GCM. An eavesdropper on the wire sees only randomized ciphertext.
                       </p>
                     </div>
@@ -1209,16 +1209,16 @@ return (
 
             {/* LAB 6: KEY MANAGEMENT PLAYBOOK */}
             {activeLabTab === "lab6-keys" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase mb-1">
                     <Key className="w-4 h-4" />
                     Interactive Lab 6 · Key Governance & Leaked Secret Playbook
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     Cryptographic Key Register & Incident Response
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Maintain an authoritative key inventory and execute an emergency rotation when a private key leaks.
                   </p>
                 </div>
@@ -1227,7 +1227,7 @@ return (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs font-mono border-collapse">
                     <thead>
-                      <tr className="border-b border-stone-200 text-stone-500">
+                      <tr className="border-b border-[#E5E5E5] text-[#6B6B6B]">
                         <th className="p-2">Key ID</th>
                         <th className="p-2">Name & Purpose</th>
                         <th className="p-2">Algorithm</th>
@@ -1236,8 +1236,8 @@ return (
                         <th className="p-2">Status</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-100 text-stone-800">
-                      <tr className="hover:bg-stone-50">
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#111111]">
+                      <tr className="hover:bg-[#FAFAFA]">
                         <td className="p-2 font-bold text-orange-600">KEY-01</td>
                         <td className="p-2">Production Web Server TLS</td>
                         <td className="p-2">ECDSA P-256</td>
@@ -1245,7 +1245,7 @@ return (
                         <td className="p-2">90 Days</td>
                         <td className="p-2"><span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">ACTIVE</span></td>
                       </tr>
-                      <tr className="hover:bg-stone-50">
+                      <tr className="hover:bg-[#FAFAFA]">
                         <td className="p-2 font-bold text-orange-600">KEY-02</td>
                         <td className="p-2">Database Column Encryption (PII)</td>
                         <td className="p-2">AES-256-GCM</td>
@@ -1253,7 +1253,7 @@ return (
                         <td className="p-2">365 Days</td>
                         <td className="p-2"><span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">ACTIVE</span></td>
                       </tr>
-                      <tr className="hover:bg-stone-50">
+                      <tr className="hover:bg-[#FAFAFA]">
                         <td className="p-2 font-bold text-orange-600">KEY-03</td>
                         <td className="p-2">JWT API Access Token Signing</td>
                         <td className="p-2">Ed25519</td>
@@ -1266,7 +1266,7 @@ return (
                 </div>
 
                 {/* Incident Response Playbook */}
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                   <div className="font-bold text-xs text-red-700 flex items-center gap-1.5">
                     <AlertTriangle className="w-4 h-4 text-red-600" />
                     EMERGENCY INCIDENT: TLS Private Key Leaked to Public Git Repo!
@@ -1282,8 +1282,8 @@ return (
                         key={item.step}
                         className={`p-3 rounded-xl border text-xs cursor-pointer transition ${
                           incidentStep === item.step
-                            ? "bg-stone-900 text-white border-stone-900"
-                            : "bg-white text-stone-700 border-stone-200"
+                            ? "bg-[#111111] text-white border-[#111111]"
+                            : "bg-white text-[#555555] border-[#E5E5E5]"
                         }`}
                         onClick={() => setIncidentStep(item.step)}
                       >
@@ -1297,21 +1297,21 @@ return (
             )}
 
             {/* LAB SUBMISSION CHECKLIST */}
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-4 mb-4 pb-4 border-b border-stone-200">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-4 mb-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <h4 className="text-base sm:text-lg font-bold text-stone-900">
+                  <h4 className="text-base sm:text-lg font-bold text-[#111111]">
                     Lab Practical Submission Checklist
                   </h4>
-                  <p className="text-xs text-stone-500">
+                  <p className="text-xs text-[#6B6B6B]">
                     Confirm all cryptographic deliverables and experiments are verified prior to final evaluation.
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-bold text-stone-600">
+                  <span className="font-mono text-xs font-bold text-[#555555]">
                     {completedChecklistCount} / 8 Completed
                   </span>
-                  <div className="w-24 h-2 bg-stone-200 rounded-full overflow-hidden">
+                  <div className="w-24 h-2 bg-[#E5E5E5] rounded-full overflow-hidden">
                     <div
                       className="h-full bg-emerald-500 transition-all duration-300"
                       style={{ width: `${(completedChecklistCount / 8) * 100}%` }}
@@ -1337,14 +1337,14 @@ return (
                     className={`flex items-start gap-2.5 p-3 rounded-xl border text-left transition cursor-pointer ${
                       checklist[item.key]
                         ? "bg-emerald-50/70 border-emerald-300 text-emerald-950 font-medium"
-                        : "bg-stone-50 border-stone-200 text-stone-700 hover:bg-stone-100"
+                        : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                     }`}
                   >
                     <div
                       className={`w-4 h-4 rounded-md border flex items-center justify-center shrink-0 mt-0.5 ${
                         checklist[item.key]
                           ? "bg-emerald-600 border-emerald-600 text-white"
-                          : "border-stone-300 bg-white"
+                          : "border-[#D4D4D8] bg-white"
                       }`}
                     >
                       {checklist[item.key] && <Check size={12} strokeWidth={3} />}
@@ -1361,32 +1361,32 @@ return (
         {/* TAB 3: APPLIED CASE STUDY (LearnSphere Platform)                          */}
         {/* ========================================================================= */}
         {activeTab === "case-study" && (
-          <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
             <div>
               <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
                 Applied Case Study
               </span>
-              <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-2">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-2">
                 LearnSphere Architecture: Cryptographic Architecture Design
               </h2>
-              <p className="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#555555] mt-1 leading-relaxed">
                 LearnSphere is a fictional online learning platform storing user data, generating interview evaluation reports, distributing downloadable course material, and exposing web APIs.
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs space-y-3">
+            <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-3">
               <div className="text-orange-400 font-bold">LEARNSPHERE CRYPTOGRAPHIC CONTROL MATRIX:</div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-[11px]">
                   <thead>
-                    <tr className="border-b border-stone-800 text-stone-400">
+                    <tr className="border-b border-[#111111] text-neutral-400">
                       <th className="p-2">Asset / Channel</th>
                       <th className="p-2">Mechanism</th>
                       <th className="p-2">Algorithm & Parameters</th>
                       <th className="p-2">Key Management</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-800 text-stone-300">
+                  <tbody className="divide-y divide-[#111111] text-neutral-300">
                     <tr>
                       <td className="p-2 font-bold text-white">Learner Passwords</td>
                       <td className="p-2">Adaptive Password Hash</td>
@@ -1422,22 +1422,22 @@ return (
         {/* TAB 4: KNOWLEDGE ASSESSMENT QUIZ                                          */}
         {/* ========================================================================= */}
         {activeTab === "quiz" && (
-          <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-stone-200">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
                 <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
                   Assessment
                 </span>
-                <h3 className="text-xl font-bold text-stone-900 mt-1">
+                <h3 className="text-xl font-bold text-[#111111] mt-1">
                   Module 12 Knowledge Assessment
                 </h3>
-                <p className="text-xs text-stone-500">
+                <p className="text-xs text-[#6B6B6B]">
                   6 questions testing core cryptographic concepts, hashing, signatures, PKI, and TLS.
                 </p>
               </div>
               {quizSubmitted && (
-                <div className="p-3 rounded-2xl bg-stone-100 border border-stone-200 text-center font-mono">
-                  <span className="text-xs text-stone-500 block">Score</span>
+                <div className="p-3 rounded-2xl bg-[#F4F4F5] border border-[#E5E5E5] text-center font-mono">
+                  <span className="text-xs text-[#6B6B6B] block">Score</span>
                   <span className="text-lg font-black text-orange-600">
                     {calculateScore()} / {quizQuestions.length} ({Math.round((calculateScore() / quizQuestions.length) * 100)}%)
                   </span>
@@ -1450,27 +1450,27 @@ return (
                 const selected = quizAnswers[q.id];
                 const isCorrect = selected === q.correctAnswer;
                 return (
-                  <div key={q.id} className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
-                    <div className="text-xs font-mono font-bold text-stone-400 uppercase">
+                  <div key={q.id} className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                    <div className="text-xs font-mono font-bold text-neutral-400 uppercase">
                       Question {idx + 1} of {quizQuestions.length}
                     </div>
-                    <h4 className="text-sm font-bold text-stone-900 leading-snug">
+                    <h4 className="text-sm font-bold text-[#111111] leading-snug">
                       {q.question}
                     </h4>
 
                     <div className="space-y-2">
                       {q.options.map((opt, optIdx) => {
-                        let btnStyle = "bg-white text-stone-700 border-stone-200 hover:bg-stone-100/70";
+                        let btnStyle = "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]/70";
                         if (quizSubmitted) {
                           if (optIdx === q.correctAnswer) {
                             btnStyle = "bg-emerald-100/80 border-emerald-400 text-emerald-900 font-bold";
                           } else if (selected === optIdx) {
                             btnStyle = "bg-red-100/80 border-red-300 text-red-900";
                           } else {
-                            btnStyle = "opacity-50 border-stone-200";
+                            btnStyle = "opacity-50 border-[#E5E5E5]";
                           }
                         } else if (selected === optIdx) {
-                          btnStyle = "bg-stone-900 text-white border-stone-900 font-medium";
+                          btnStyle = "bg-[#111111] text-white border-[#111111] font-medium";
                         }
 
                         return (
@@ -1499,12 +1499,12 @@ return (
               })}
             </div>
 
-            <div className="flex items-center gap-3 pt-4 border-t border-stone-200">
+            <div className="flex items-center gap-3 pt-4 border-t border-[#E5E5E5]">
               {!quizSubmitted ? (
                 <button
                   onClick={() => setQuizSubmitted(true)}
                   disabled={Object.keys(quizAnswers).length < quizQuestions.length}
-                  className="px-6 py-2.5 rounded-2xl bg-[#ea580c] text-white text-xs font-bold hover:bg-orange-600 transition disabled:opacity-50 cursor-pointer"
+                  className="px-6 py-2.5 rounded-2xl bg-[#C2410C] text-white text-xs font-bold hover:bg-orange-600 transition disabled:opacity-50 cursor-pointer"
                 >
                   Submit Assessment
                 </button>
@@ -1514,7 +1514,7 @@ return (
                     setQuizAnswers({});
                     setQuizSubmitted(false);
                   }}
-                  className="flex items-center gap-1.5 px-5 py-2 rounded-xl border border-stone-300 bg-white text-xs font-bold text-stone-700 hover:bg-stone-50 cursor-pointer"
+                  className="flex items-center gap-1.5 px-5 py-2 rounded-xl border border-[#D4D4D8] bg-white text-xs font-bold text-[#555555] hover:bg-[#FAFAFA] cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Retake Assessment</span>
@@ -1528,116 +1528,116 @@ return (
         {/* TAB 5: CAPSTONE & RUBRIC                                                  */}
         {/* ========================================================================= */}
         {activeTab === "capstone" && (
-          <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
             <div>
               <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
                 Portfolio Capstone
               </span>
-              <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-2">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-2">
                 Capstone Project: Design a Secure Cryptographic Communication System
               </h2>
-              <p className="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#555555] mt-1 leading-relaxed">
                 Design a comprehensive, end-to-end cryptographic architecture for the LearnSphere platform, covering data at rest, data in transit, software signing, PKI certificate governance, abuse scenarios, and post-quantum readiness.
               </p>
             </div>
 
             <div className="space-y-4">
-              <h3 className="font-bold text-stone-900 text-sm">Required Capstone Deliverables (Parts A through H):</h3>
+              <h3 className="font-bold text-[#111111] text-sm">Required Capstone Deliverables (Parts A through H):</h3>
               <div className="grid sm:grid-cols-2 gap-3 text-xs">
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                  <div className="font-bold text-stone-900 mb-1">Part A: Threat Model & Objectives</div>
-                  <p className="text-stone-600">Asset classification, adversary profiles, confidentiality, integrity, authenticity, and provenance boundaries.</p>
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="font-bold text-[#111111] mb-1">Part A: Threat Model & Objectives</div>
+                  <p className="text-[#555555]">Asset classification, adversary profiles, confidentiality, integrity, authenticity, and provenance boundaries.</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                  <div className="font-bold text-stone-900 mb-1">Part B: Cryptographic Design</div>
-                  <p className="text-stone-600">Selection of AEAD symmetric ciphers, Argon2id password hashing, Ed25519 signatures, and SHA-256 digests.</p>
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="font-bold text-[#111111] mb-1">Part B: Cryptographic Design</div>
+                  <p className="text-[#555555]">Selection of AEAD symmetric ciphers, Argon2id password hashing, Ed25519 signatures, and SHA-256 digests.</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                  <div className="font-bold text-stone-900 mb-1">Part C: PKI & Certificate Plan</div>
-                  <p className="text-stone-600">Hierarchy design, Root/Intermediate trust anchors, ACME automated renewals, and OCSP revocation procedures.</p>
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="font-bold text-[#111111] mb-1">Part C: PKI & Certificate Plan</div>
+                  <p className="text-[#555555]">Hierarchy design, Root/Intermediate trust anchors, ACME automated renewals, and OCSP revocation procedures.</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                  <div className="font-bold text-stone-900 mb-1">Part D: TLS 1.3 Configuration</div>
-                  <p className="text-stone-600">Enforcement of RFC 9846, deprecation of legacy TLS 1.0/1.1, SAN validation, and cipher suite restriction.</p>
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="font-bold text-[#111111] mb-1">Part D: TLS 1.3 Configuration</div>
+                  <p className="text-[#555555]">Enforcement of RFC 9846, deprecation of legacy TLS 1.0/1.1, SAN validation, and cipher suite restriction.</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                  <div className="font-bold text-stone-900 mb-1">Part E: Key Management Register</div>
-                  <p className="text-stone-600">Full lifecycle inventory (Generation, Storage in HSM/KMS, Access control, Cryptoperiod, Destruction).</p>
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="font-bold text-[#111111] mb-1">Part E: Key Management Register</div>
+                  <p className="text-[#555555]">Full lifecycle inventory (Generation, Storage in HSM/KMS, Access control, Cryptoperiod, Destruction).</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                  <div className="font-bold text-stone-900 mb-1">Part F: Cryptographic Abuse Cases</div>
-                  <p className="text-stone-600">Detection, containment, and recovery plans for 5 failure cases: key leakage, nonce reuse, expired certs, and padding attacks.</p>
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="font-bold text-[#111111] mb-1">Part F: Cryptographic Abuse Cases</div>
+                  <p className="text-[#555555]">Detection, containment, and recovery plans for 5 failure cases: key leakage, nonce reuse, expired certs, and padding attacks.</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                  <div className="font-bold text-stone-900 mb-1">Part G: Post-Quantum Readiness (PQC)</div>
-                  <p className="text-stone-600">FIPS 203/204/205 migration assessment, cryptographic agility architecture, and hybrid X25519+ML-KEM roadmap.</p>
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="font-bold text-[#111111] mb-1">Part G: Post-Quantum Readiness (PQC)</div>
+                  <p className="text-[#555555]">FIPS 203/204/205 migration assessment, cryptographic agility architecture, and hybrid X25519+ML-KEM roadmap.</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                  <div className="font-bold text-stone-900 mb-1">Part H: Final Report & Evidence</div>
-                  <p className="text-stone-600">Executive summary, control matrix, network diagrams, and lab test results.</p>
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="font-bold text-[#111111] mb-1">Part H: Final Report & Evidence</div>
+                  <p className="text-[#555555]">Executive summary, control matrix, network diagrams, and lab test results.</p>
                 </div>
               </div>
             </div>
 
             {/* Rubric Table */}
             <div className="space-y-3">
-              <h3 className="font-bold text-stone-900 text-sm">Capstone Evaluation Rubric (100% Total):</h3>
+              <h3 className="font-bold text-[#111111] text-sm">Capstone Evaluation Rubric (100% Total):</h3>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-stone-200 text-stone-500 font-mono">
+                    <tr className="border-b border-[#E5E5E5] text-[#6B6B6B] font-mono">
                       <th className="p-2">Assessment Area</th>
                       <th className="p-2">Weight</th>
                       <th className="p-2">Passing Criteria</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-100 text-stone-700">
+                  <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                     <tr>
-                      <td className="p-2 font-bold text-stone-900">Threat Model & Objectives</td>
+                      <td className="p-2 font-bold text-[#111111]">Threat Model & Objectives</td>
                       <td className="p-2 font-mono font-bold text-orange-600">10%</td>
                       <td className="p-2">Comprehensive asset inventory with defensible CIA mappings.</td>
                     </tr>
                     <tr>
-                      <td className="p-2 font-bold text-stone-900">Cryptographic Mechanism Selection</td>
+                      <td className="p-2 font-bold text-[#111111]">Cryptographic Mechanism Selection</td>
                       <td className="p-2 font-mono font-bold text-orange-600">20%</td>
                       <td className="p-2">Accurate distinction between encryption, hashing, signing, and MACs; vetted modern ciphers only.</td>
                     </tr>
                     <tr>
-                      <td className="p-2 font-bold text-stone-900">Hashing, Signatures & Encryption Validation</td>
+                      <td className="p-2 font-bold text-[#111111]">Hashing, Signatures & Encryption Validation</td>
                       <td className="p-2 font-mono font-bold text-orange-600">15%</td>
                       <td className="p-2">Empirical lab evidence demonstrating AEAD integrity and signature verification under tampering.</td>
                     </tr>
                     <tr>
-                      <td className="p-2 font-bold text-stone-900">PKI & Certificate Validation</td>
+                      <td className="p-2 font-bold text-[#111111]">PKI & Certificate Validation</td>
                       <td className="p-2 font-mono font-bold text-orange-600">15%</td>
                       <td className="p-2">Defensible 3-tier CA hierarchy, SAN compliance, and automated ACME renewal workflow.</td>
                     </tr>
                     <tr>
-                      <td className="p-2 font-bold text-stone-900">TLS Configuration & Assessment</td>
+                      <td className="p-2 font-bold text-[#111111]">TLS Configuration & Assessment</td>
                       <td className="p-2 font-mono font-bold text-orange-600">15%</td>
                       <td className="p-2">Strict TLS 1.3 policy with PFS and elimination of legacy insecure cipher suites.</td>
                     </tr>
                     <tr>
-                      <td className="p-2 font-bold text-stone-900">Key Lifecycle & Compromise Response</td>
+                      <td className="p-2 font-bold text-[#111111]">Key Lifecycle & Compromise Response</td>
                       <td className="p-2 font-mono font-bold text-orange-600">15%</td>
                       <td className="p-2">NIST SP 800-57 aligned key register and actionable leaked key incident playbook.</td>
                     </tr>
                     <tr>
-                      <td className="p-2 font-bold text-stone-900">Reporting & Migration Planning</td>
+                      <td className="p-2 font-bold text-[#111111]">Reporting & Migration Planning</td>
                       <td className="p-2 font-mono font-bold text-orange-600">10%</td>
                       <td className="p-2">Professional formatting, executive clarity, and realistic Post-Quantum (PQC) transition plan.</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-              <div className="p-3 rounded-xl bg-stone-100 text-stone-700 text-xs">
+              <div className="p-3 rounded-xl bg-[#F4F4F5] text-[#555555] text-xs">
                 <strong>Passing Threshold:</strong> 70% or higher, with correct cryptographic mechanism distinctions, validated certificate trust, and evidence-supported conclusions.
               </div>
             </div>
 
             {/* Official References */}
-            <div className="space-y-3 pt-4 border-t border-stone-200">
-              <h3 className="font-bold text-stone-900 text-sm">Official Standards & References:</h3>
+            <div className="space-y-3 pt-4 border-t border-[#E5E5E5]">
+              <h3 className="font-bold text-[#111111] text-sm">Official Standards & References:</h3>
               <div className="grid sm:grid-cols-2 gap-2 text-xs">
                 {[
                   { title: "NIST FIPS 197 — Advanced Encryption Standard (AES)", link: "https://csrc.nist.gov/pubs/fips/197/final" },
@@ -1654,10 +1654,10 @@ return (
                     href={ref.link}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center justify-between p-2.5 rounded-xl border border-stone-200 bg-stone-50 hover:bg-white hover:border-orange-300 transition text-stone-800"
+                    className="flex items-center justify-between p-2.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-white hover:border-orange-300 transition text-[#111111]"
                   >
                     <span className="truncate">{ref.title}</span>
-                    <ExternalLink className="w-3.5 h-3.5 text-stone-400 shrink-0 ml-2" />
+                    <ExternalLink className="w-3.5 h-3.5 text-neutral-400 shrink-0 ml-2" />
                   </a>
                 ))}
               </div>
@@ -1668,10 +1668,10 @@ return (
         {/* ========================================================================= */}
         {/* FOOTER NAVIGATION (PREVIOUS & NEXT MODULE)                                */}
         {/* ========================================================================= */}
-        <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#e7e3da] pt-6">
+        <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">
           <button
             onClick={() => navigate("/learning/cybersecurity/iam")}
-            className="flex items-center gap-2 rounded-2xl border border-stone-200 bg-white px-5 py-3 text-xs font-bold text-stone-700 hover:border-orange-300 hover:text-[#f97316] transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-2xl border border-[#E5E5E5] bg-white px-5 py-3 text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] transition shadow-xs cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Previous: Module 11 (Identity & Access Management)</span>
@@ -1679,7 +1679,7 @@ return (
 
           <button
             onClick={() => navigate("/learning/cybersecurity/web-security")}
-            className="flex items-center gap-2 rounded-2xl bg-[#ea580c] px-5 py-3 text-xs font-bold text-white hover:bg-orange-600 transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-2xl bg-[#C2410C] px-5 py-3 text-xs font-bold text-white hover:bg-orange-600 transition shadow-xs cursor-pointer"
           >
             <span>Next: Module 13 (Web Security & OWASP)</span>
             <ArrowRight className="w-3.5 h-3.5" />

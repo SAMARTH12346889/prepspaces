@@ -467,7 +467,7 @@ A targeted packet investigation was conducted on mirrored network interface traf
     return <ModuleErrorState track="networks" currentModuleId="packet-analysis" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-stone-900 font-sans">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] font-sans">
       
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <ModuleNav
@@ -476,20 +476,20 @@ return (
       />
 
         {/* Breadcrumb Header */}
-        <div className="flex items-center gap-2 text-xs font-mono text-stone-700 mb-4">
+        <div className="flex items-center gap-2 text-xs font-mono text-[#555555] mb-4">
           <span>COMPUTER NETWORKS &amp; INTERNET ENGINEERING</span>
           <span>/</span>
-          <span className="text-[#ea580c] font-semibold">MODULE 18</span>
+          <span className="text-[#C2410C] font-semibold">MODULE 18</span>
         </div>
 
         {/* Hero Section */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm mb-8">
+        <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm mb-8">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-semibold">
               <Search size={14} />
               <span>Network Forensics &amp; Packet Dissection</span>
             </div>
-            <div className="flex items-center gap-2 text-xs font-mono text-stone-700">
+            <div className="flex items-center gap-2 text-xs font-mono text-[#555555]">
               <span>WIRESHARK</span>
               <span>•</span>
               <span>TCPDUMP</span>
@@ -500,36 +500,36 @@ return (
             </div>
           </div>
 
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-stone-900 tracking-tight mb-3">
+          <h1 className="text-2xl sm:text-4xl font-extrabold text-[#111111] tracking-tight mb-3">
             Packet Analysis &amp; Network Reconnaissance
           </h1>
-          <p className="text-stone-600 text-sm sm:text-base max-w-4xl leading-relaxed mb-6">
+          <p className="text-[#555555] text-sm sm:text-base max-w-4xl leading-relaxed mb-6">
             Master the definitive toolkit of network engineers and security investigators. Reconstruct raw byte streams in Wireshark, script command-line captures with tcpdump, evaluate BPF filters, analyze TCP flags, infer Nmap port states, and build evidence-backed forensic network assessment reports.
           </p>
 
           {/* Quick Metrics Bar */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-[#e7e3da] text-xs font-mono">
-            <div className="bg-stone-50 p-3 rounded-2xl border border-stone-200">
-              <span className="text-stone-700 block text-[11px]">PACKET DISSECTOR</span>
-              <span className="font-bold text-stone-900">Wireshark (3-Pane)</span>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-[#E5E5E5] text-xs font-mono">
+            <div className="bg-[#FAFAFA] p-3 rounded-2xl border border-[#E5E5E5]">
+              <span className="text-[#555555] block text-[11px]">PACKET DISSECTOR</span>
+              <span className="font-bold text-[#111111]">Wireshark (3-Pane)</span>
             </div>
-            <div className="bg-stone-50 p-3 rounded-2xl border border-stone-200">
-              <span className="text-stone-700 block text-[11px]">CAPTURE ENGINE</span>
-              <span className="font-bold text-stone-900">tcpdump &amp; BPF</span>
+            <div className="bg-[#FAFAFA] p-3 rounded-2xl border border-[#E5E5E5]">
+              <span className="text-[#555555] block text-[11px]">CAPTURE ENGINE</span>
+              <span className="font-bold text-[#111111]">tcpdump &amp; BPF</span>
             </div>
-            <div className="bg-stone-50 p-3 rounded-2xl border border-stone-200">
-              <span className="text-stone-700 block text-[11px]">PORT STATE INFERENCE</span>
-              <span className="font-bold text-stone-900">Open / Closed / Filtered</span>
+            <div className="bg-[#FAFAFA] p-3 rounded-2xl border border-[#E5E5E5]">
+              <span className="text-[#555555] block text-[11px]">PORT STATE INFERENCE</span>
+              <span className="font-bold text-[#111111]">Open / Closed / Filtered</span>
             </div>
-            <div className="bg-stone-50 p-3 rounded-2xl border border-stone-200">
-              <span className="text-stone-700 block text-[11px]">EVIDENCE INTEGRITY</span>
-              <span className="font-bold text-[#ea580c]">SHA-256 Chain of Custody</span>
+            <div className="bg-[#FAFAFA] p-3 rounded-2xl border border-[#E5E5E5]">
+              <span className="text-[#555555] block text-[11px]">EVIDENCE INTEGRITY</span>
+              <span className="font-bold text-[#C2410C]">SHA-256 Chain of Custody</span>
             </div>
           </div>
         </div>
 
         {/* Tab Controls */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-6 border-b border-[#e7e3da]">
+        <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-6 border-b border-[#E5E5E5]">
           {[
             { id: "curriculum", label: "Curriculum & Theory", icon: FileText },
             { id: "simulators", label: "Interactive Simulators (5)", icon: Sliders },
@@ -545,8 +545,8 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap ${
                   isActive
-                    ? "bg-stone-900 text-white shadow-sm"
-                    : "bg-white text-stone-600 border border-[#e7e3da] hover:bg-stone-50"
+                    ? "bg-[#111111] text-white shadow-sm"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 <Icon size={16} />
@@ -562,88 +562,88 @@ return (
         {activeTab === "curriculum" && (
           <div className="space-y-8">
             {/* Section 18.1 & 18.2: Packet Analysis Fundamentals */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
               <div className="flex items-center gap-2 text-orange-600 text-xs font-mono font-bold mb-2">
                 <Search size={16} />
                 <span>SECTION 18.1 — 18.2</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 Packet Analysis Fundamentals &amp; The Five Essential Questions
               </h2>
-              <p className="text-stone-700 text-sm sm:text-base leading-relaxed mb-6">
+              <p className="text-[#555555] text-sm sm:text-base leading-relaxed mb-6">
                 A packet capture (PCAP) records raw network frames observed at a physical or virtual network interface. When opening an unfamiliar capture file during an outage or security investigation, disciplined analysts answer five structured questions:
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-6">
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs">
-                  <span className="font-bold text-stone-900 block mb-1">1. Who is Talking?</span>
-                  <p className="text-stone-600">Identify source/destination IP addresses, MAC addresses, ports, and protocols.</p>
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                  <span className="font-bold text-[#111111] block mb-1">1. Who is Talking?</span>
+                  <p className="text-[#555555]">Identify source/destination IP addresses, MAC addresses, ports, and protocols.</p>
                 </div>
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs">
-                  <span className="font-bold text-stone-900 block mb-1">2. When Did It Happen?</span>
-                  <p className="text-stone-600">Establish precise timestamps, sequence intervals, session duration, and frequency.</p>
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                  <span className="font-bold text-[#111111] block mb-1">2. When Did It Happen?</span>
+                  <p className="text-[#555555]">Establish precise timestamps, sequence intervals, session duration, and frequency.</p>
                 </div>
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs">
-                  <span className="font-bold text-stone-900 block mb-1">3. What Was Exchanged?</span>
-                  <p className="text-stone-600">Trace TCP handshakes, payload lengths, resets, errors, and retransmissions.</p>
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                  <span className="font-bold text-[#111111] block mb-1">3. What Was Exchanged?</span>
+                  <p className="text-[#555555]">Trace TCP handshakes, payload lengths, resets, errors, and retransmissions.</p>
                 </div>
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs">
-                  <span className="font-bold text-stone-900 block mb-1">4. What is Unusual?</span>
-                  <p className="text-stone-600">Compare against normal application baselines, expected ports, and approved subnets.</p>
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                  <span className="font-bold text-[#111111] block mb-1">4. What is Unusual?</span>
+                  <p className="text-[#555555]">Compare against normal application baselines, expected ports, and approved subnets.</p>
                 </div>
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs">
-                  <span className="font-bold text-[#ea580c] block mb-1">5. What is the Evidence?</span>
-                  <p className="text-stone-600">Record exact packet numbers, hex offsets, hashes, and rule out alternative causes.</p>
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                  <span className="font-bold text-[#C2410C] block mb-1">5. What is the Evidence?</span>
+                  <p className="text-[#555555]">Record exact packet numbers, hex offsets, hashes, and rule out alternative causes.</p>
                 </div>
               </div>
             </div>
 
             {/* Section 18.3: Wireshark Dissection & Filters */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
               <div className="flex items-center gap-2 text-orange-600 text-xs font-mono font-bold mb-2">
                 <Filter size={16} />
                 <span>SECTION 18.3</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 Wireshark: 3-Pane Architecture &amp; Display Filter Reference
               </h2>
-              <p className="text-stone-700 text-sm sm:text-base leading-relaxed mb-4">
+              <p className="text-[#555555] text-sm sm:text-base leading-relaxed mb-4">
                 Wireshark provides three core inspection panes: <strong>Packet List</strong> (summary rows), <strong>Packet Details</strong> (expandable protocol headers: Ethernet &rarr; IPv4 &rarr; TCP), and <strong>Packet Bytes</strong> (raw hex and ASCII dump).
               </p>
 
               <div className="overflow-x-auto mb-6">
-                <table className="w-full text-xs text-left border border-stone-200 rounded-xl overflow-hidden font-mono">
-                  <thead className="bg-stone-100 text-stone-700 font-bold uppercase text-[11px]">
+                <table className="w-full text-xs text-left border border-[#E5E5E5] rounded-xl overflow-hidden font-mono">
+                  <thead className="bg-[#F4F4F5] text-[#555555] font-bold uppercase text-[11px]">
                     <tr>
                       <th className="p-3">Analysis Objective</th>
                       <th className="p-3">Wireshark Display Filter</th>
                       <th className="p-3">Diagnostic Purpose</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-200 text-stone-600 text-[11px]">
+                  <tbody className="divide-y divide-[#E5E5E5] text-[#555555] text-[11px]">
                     <tr>
-                      <td className="p-3 font-semibold text-stone-900">Unanswered Connection Setup</td>
-                      <td className="p-3 text-[#ea580c] font-bold">tcp.flags.syn == 1 &amp;&amp; tcp.flags.ack == 0</td>
+                      <td className="p-3 font-semibold text-[#111111]">Unanswered Connection Setup</td>
+                      <td className="p-3 text-[#C2410C] font-bold">tcp.flags.syn == 1 &amp;&amp; tcp.flags.ack == 0</td>
                       <td className="p-3">Isolates initial SYN packets (detects scans or unresponsive servers)</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-stone-900">Connection Resets</td>
-                      <td className="p-3 text-[#ea580c] font-bold">tcp.flags.reset == 1</td>
+                      <td className="p-3 font-semibold text-[#111111]">Connection Resets</td>
+                      <td className="p-3 text-[#C2410C] font-bold">tcp.flags.reset == 1</td>
                       <td className="p-3">Detects abruptly rejected connections or firewall active drops</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-stone-900">Packet Loss &amp; Retransmissions</td>
-                      <td className="p-3 text-[#ea580c] font-bold">tcp.analysis.retransmission</td>
+                      <td className="p-3 font-semibold text-[#111111]">Packet Loss &amp; Retransmissions</td>
+                      <td className="p-3 text-[#C2410C] font-bold">tcp.analysis.retransmission</td>
                       <td className="p-3">Identifies packet drops, latency jitter, and buffer congestion</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-stone-900">Failed DNS Lookups</td>
-                      <td className="p-3 text-[#ea580c] font-bold">dns.flags.rcode != 0</td>
+                      <td className="p-3 font-semibold text-[#111111]">Failed DNS Lookups</td>
+                      <td className="p-3 text-[#C2410C] font-bold">dns.flags.rcode != 0</td>
                       <td className="p-3">Catches NXDOMAIN (non-existent domain) and SERVFAIL errors</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-stone-900">TLS Handshake Exchange</td>
-                      <td className="p-3 text-[#ea580c] font-bold">tls.handshake.type == 1</td>
+                      <td className="p-3 font-semibold text-[#111111]">TLS Handshake Exchange</td>
+                      <td className="p-3 text-[#C2410C] font-bold">tls.handshake.type == 1</td>
                       <td className="p-3">Inspects client SNI (Server Name Indication) and supported ciphers</td>
                     </tr>
                   </tbody>
@@ -652,57 +652,57 @@ return (
             </div>
 
             {/* Section 18.4: tcpdump CLI & Evidence Integrity */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
               <div className="flex items-center gap-2 text-orange-600 text-xs font-mono font-bold mb-2">
                 <Terminal size={16} />
                 <span>SECTION 18.4</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 Command-Line Capture with tcpdump &amp; Evidence Handling
               </h2>
-              <p className="text-stone-700 text-sm sm:text-base leading-relaxed mb-4">
+              <p className="text-[#555555] text-sm sm:text-base leading-relaxed mb-4">
                 On remote production servers, headless containers, or high-throughput core routers, <code>tcpdump</code> provides lightweight, scriptable packet capture using kernel-level Berkeley Packet Filters (BPF).
               </p>
 
-              <div className="p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs mb-6 space-y-2">
-                <div className="text-stone-500"># 1. Capture full packets (-s 0) on eth0, up to 1000 frames, save to disk:</div>
+              <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs mb-6 space-y-2">
+                <div className="text-[#6B6B6B]"># 1. Capture full packets (-s 0) on eth0, up to 1000 frames, save to disk:</div>
                 <div className="text-orange-400">sudo tcpdump -i eth0 -s 0 -c 1000 -w security-investigation.pcap &apos;tcp port 443 or udp port 53&apos;</div>
-                <div className="text-stone-500 mt-3"># 2. Inspect saved PCAP with human-readable timestamps without resolving DNS (-nn):</div>
+                <div className="text-[#6B6B6B] mt-3"># 2. Inspect saved PCAP with human-readable timestamps without resolving DNS (-nn):</div>
                 <div className="text-emerald-400">tcpdump -nn -tttt -r security-investigation.pcap</div>
-                <div className="text-stone-500 mt-3"># 3. Compute immutable SHA-256 hash immediately to preserve chain of custody:</div>
-                <div className="text-blue-400">sha256sum security-investigation.pcap &gt; security-investigation.pcap.sha256</div>
+                <div className="text-[#6B6B6B] mt-3"># 3. Compute immutable SHA-256 hash immediately to preserve chain of custody:</div>
+                <div className="text-neutral-300">sha256sum security-investigation.pcap &gt; security-investigation.pcap.sha256</div>
               </div>
             </div>
 
             {/* Section 18.5 & 18.6: Port Scanning & Nmap States */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
               <div className="flex items-center gap-2 text-orange-600 text-xs font-mono font-bold mb-2">
                 <Radio size={16} />
                 <span>SECTION 18.5 — 18.6</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 Authorized Reconnaissance &amp; Nmap Port State Inference
               </h2>
-              <p className="text-stone-700 text-sm sm:text-base leading-relaxed mb-4">
+              <p className="text-[#555555] text-sm sm:text-base leading-relaxed mb-4">
                 Network scanners do not directly see whether an application is installed. They send targeted protocol probes and infer the port state based on responses:
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <span className="font-bold text-emerald-700 text-sm block mb-1">State: OPEN</span>
-                  <p className="text-xs text-stone-600 leading-relaxed mb-2">
+                  <p className="text-xs text-[#555555] leading-relaxed mb-2">
                     The target system returned a TCP <strong>SYN/ACK</strong> or active protocol response. An application is actively accepting connections.
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <span className="font-bold text-rose-700 text-sm block mb-1">State: CLOSED</span>
-                  <p className="text-xs text-stone-600 leading-relaxed mb-2">
+                  <p className="text-xs text-[#555555] leading-relaxed mb-2">
                     The target IP stack returned a TCP <strong>RST/ACK</strong> or ICMP Port Unreachable. The host is online, but no process is bound to the port.
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <span className="font-bold text-amber-700 text-sm block mb-1">State: FILTERED</span>
-                  <p className="text-xs text-stone-600 leading-relaxed mb-2">
+                  <p className="text-xs text-[#555555] leading-relaxed mb-2">
                     No response returned (probe timed out) or an ICMP <strong>Admin Prohibited</strong> error was returned. A firewall is dropping the packet.
                   </p>
                 </div>
@@ -717,22 +717,22 @@ return (
         {activeTab === "simulators" && (
           <div className="space-y-8">
             {/* SIMULATOR 1: Virtual 3-Pane Wireshark Dissector */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
               <div className="mb-4">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-semibold mb-2">
                   <Search size={14} />
                   <span>SIMULATOR 1</span>
                 </div>
-                <h3 className="text-lg sm:text-xl font-bold text-stone-900">
+                <h3 className="text-lg sm:text-xl font-bold text-[#111111]">
                   Virtual 3-Pane Wireshark Packet Dissector &amp; Display Filter Engine
                 </h3>
-                <p className="text-stone-600 text-xs sm:text-sm">
+                <p className="text-[#555555] text-xs sm:text-sm">
                   Filter packet captures and expand hierarchical protocol layers (Ethernet &rarr; IP &rarr; TCP &rarr; Payload) with raw hex view.
                 </p>
               </div>
 
               {/* Filter Bar */}
-              <div className="flex flex-wrap items-center gap-2 mb-4 p-3 rounded-2xl bg-stone-900 text-white">
+              <div className="flex flex-wrap items-center gap-2 mb-4 p-3 rounded-2xl bg-[#111111] text-white">
                 <span className="text-xs font-mono text-orange-400 font-bold flex items-center gap-1.5">
                   <Filter size={14} />
                   <span>Filter:</span>
@@ -742,11 +742,11 @@ return (
                   value={displayFilter}
                   onChange={(e) => setDisplayFilter(e.target.value)}
                   placeholder="e.g. tcp, dns, tcp.flags.syn == 1, 443"
-                  className="flex-1 min-w-[200px] p-1.5 rounded-lg bg-stone-800 text-stone-100 font-mono text-xs border border-stone-700 focus:outline-none focus:border-orange-500"
+                  className="flex-1 min-w-[200px] p-1.5 rounded-lg bg-[#262626] text-neutral-100 font-mono text-xs border border-[#3F3F46] focus:outline-none focus:border-orange-500"
                 />
                 <button
                   onClick={() => setDisplayFilter("")}
-                  className="px-2.5 py-1 rounded-lg bg-stone-700 text-stone-200 text-xs font-mono hover:bg-stone-600 cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-[#3F3F46] text-neutral-200 text-xs font-mono hover:bg-[#555555] cursor-pointer"
                 >
                   Clear
                 </button>
@@ -754,7 +754,7 @@ return (
 
               {/* Quick Filter Shortcuts */}
               <div className="flex flex-wrap items-center gap-1.5 mb-4 text-[11px] font-mono">
-                <span className="text-stone-500 text-[10px] mr-1">Quick Filters:</span>
+                <span className="text-[#6B6B6B] text-[10px] mr-1">Quick Filters:</span>
                 {[
                   { label: "TCP SYN Only", f: "tcp.flags.syn == 1 && tcp.flags.ack == 0" },
                   { label: "TCP Resets", f: "tcp.flags.reset == 1" },
@@ -765,7 +765,7 @@ return (
                   <button
                     key={i}
                     onClick={() => setDisplayFilter(qf.f)}
-                    className="px-2 py-0.5 rounded-md bg-stone-100 text-stone-700 hover:bg-orange-100 hover:text-orange-800 transition cursor-pointer"
+                    className="px-2 py-0.5 rounded-md bg-[#F4F4F5] text-[#555555] hover:bg-orange-100 hover:text-orange-800 transition cursor-pointer"
                   >
                     {qf.label}
                   </button>
@@ -773,14 +773,14 @@ return (
               </div>
 
               {/* PANE 1: Packet List */}
-              <div className="border border-stone-200 rounded-2xl overflow-hidden mb-4">
-                <div className="bg-stone-100 p-2 text-[11px] font-mono font-bold text-stone-700 flex items-center justify-between">
+              <div className="border border-[#E5E5E5] rounded-2xl overflow-hidden mb-4">
+                <div className="bg-[#F4F4F5] p-2 text-[11px] font-mono font-bold text-[#555555] flex items-center justify-between">
                   <span>PANE 1: PACKET LIST ({filteredPackets.length} matching frames)</span>
-                  <span className="text-stone-500 text-[10px]">Click a row to inspect layers</span>
+                  <span className="text-[#6B6B6B] text-[10px]">Click a row to inspect layers</span>
                 </div>
                 <div className="overflow-x-auto max-h-56">
                   <table className="w-full text-xs text-left font-mono text-[11px]">
-                    <thead className="bg-stone-50 text-stone-600 border-b border-stone-200">
+                    <thead className="bg-[#FAFAFA] text-[#555555] border-b border-[#E5E5E5]">
                       <tr>
                         <th className="p-2">No.</th>
                         <th className="p-2">Time</th>
@@ -791,13 +791,13 @@ return (
                         <th className="p-2">Info</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200">
+                    <tbody className="divide-y divide-[#E5E5E5]">
                       {filteredPackets.map((pkt) => {
                         const isSelected = pkt.no === selectedPacketNo;
-                        let rowBg = isSelected ? "bg-orange-50 font-bold" : "hover:bg-stone-50";
+                        let rowBg = isSelected ? "bg-orange-50 font-bold" : "hover:bg-[#FAFAFA]";
                         if (pkt.flags.retransmission) rowBg += " text-rose-700";
                         if (pkt.flags.rst) rowBg += " text-rose-800";
-                        if (pkt.proto === "DNS") rowBg += " text-blue-800";
+                        if (pkt.proto === "DNS") rowBg += " text-[#111111]";
 
                         return (
                           <tr
@@ -823,37 +823,37 @@ return (
               {/* PANE 2 & 3: Details & Bytes */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 {/* Details Pane */}
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs font-mono space-y-2">
-                  <div className="font-bold text-stone-900 text-xs border-b border-stone-200 pb-1 mb-2">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs font-mono space-y-2">
+                  <div className="font-bold text-[#111111] text-xs border-b border-[#E5E5E5] pb-1 mb-2">
                     PANE 2: PACKET DETAILS (Frame #{activePacket.no})
                   </div>
-                  <div className="p-2 rounded-lg bg-white border border-stone-200">
-                    <span className="text-stone-500 block text-[10px]">LAYER 2: DATA LINK</span>
-                    <span className="text-stone-800">{activePacket.details.ethernet}</span>
+                  <div className="p-2 rounded-lg bg-white border border-[#E5E5E5]">
+                    <span className="text-[#6B6B6B] block text-[10px]">LAYER 2: DATA LINK</span>
+                    <span className="text-[#111111]">{activePacket.details.ethernet}</span>
                   </div>
-                  <div className="p-2 rounded-lg bg-white border border-stone-200">
-                    <span className="text-stone-500 block text-[10px]">LAYER 3: NETWORK</span>
-                    <span className="text-stone-800">{activePacket.details.ip}</span>
+                  <div className="p-2 rounded-lg bg-white border border-[#E5E5E5]">
+                    <span className="text-[#6B6B6B] block text-[10px]">LAYER 3: NETWORK</span>
+                    <span className="text-[#111111]">{activePacket.details.ip}</span>
                   </div>
-                  <div className="p-2 rounded-lg bg-white border border-stone-200">
-                    <span className="text-stone-500 block text-[10px]">LAYER 4: TRANSPORT</span>
-                    <span className="text-stone-800">{activePacket.details.transport}</span>
+                  <div className="p-2 rounded-lg bg-white border border-[#E5E5E5]">
+                    <span className="text-[#6B6B6B] block text-[10px]">LAYER 4: TRANSPORT</span>
+                    <span className="text-[#111111]">{activePacket.details.transport}</span>
                   </div>
-                  <div className="p-2 rounded-lg bg-white border border-stone-200 text-emerald-800">
-                    <span className="text-stone-500 block text-[10px]">APPLICATION PAYLOAD / METADATA</span>
+                  <div className="p-2 rounded-lg bg-white border border-[#E5E5E5] text-emerald-800">
+                    <span className="text-[#6B6B6B] block text-[10px]">APPLICATION PAYLOAD / METADATA</span>
                     <span>{activePacket.details.payload}</span>
                   </div>
                 </div>
 
                 {/* Hex Bytes Pane */}
-                <div className="p-4 rounded-2xl bg-stone-900 text-stone-300 text-xs font-mono">
-                  <div className="font-bold text-orange-400 text-xs border-b border-stone-700 pb-1 mb-2">
+                <div className="p-4 rounded-2xl bg-[#111111] text-neutral-300 text-xs font-mono">
+                  <div className="font-bold text-orange-400 text-xs border-b border-[#3F3F46] pb-1 mb-2">
                     PANE 3: PACKET BYTES (Hex &amp; ASCII)
                   </div>
-                  <div className="p-3 rounded-xl bg-stone-950 border border-stone-800 text-[11px] leading-relaxed break-all">
+                  <div className="p-3 rounded-xl bg-[#111111] border border-[#111111] text-[11px] leading-relaxed break-all">
                     {activePacket.hex}
                   </div>
-                  <div className="text-[10px] text-stone-500 mt-2">
+                  <div className="text-[10px] text-[#6B6B6B] mt-2">
                     Raw decoded wire payload matching Wireshark byte dissection view.
                   </div>
                 </div>
@@ -861,17 +861,17 @@ return (
             </div>
 
             {/* SIMULATOR 2: Interactive TCP Stream Reconstructor */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-semibold mb-2">
                     <Activity size={14} />
                     <span>SIMULATOR 2</span>
                   </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-stone-900">
+                  <h3 className="text-lg sm:text-xl font-bold text-[#111111]">
                     TCP Stream Reconstructor &amp; Ladder Sequence Analyzer
                   </h3>
-                  <p className="text-stone-600 text-xs sm:text-sm">
+                  <p className="text-[#555555] text-xs sm:text-sm">
                     Reconstruct the ordered byte-stream of a TCP connection and observe how handshakes, resets, and retransmissions appear.
                   </p>
                 </div>
@@ -879,7 +879,7 @@ return (
                   <select
                     value={tcpAnomalyType}
                     onChange={(e) => setTcpAnomalyType(e.target.value)}
-                    className="p-1.5 rounded-xl border border-stone-300 text-xs font-mono bg-stone-50"
+                    className="p-1.5 rounded-xl border border-[#D4D4D8] text-xs font-mono bg-[#FAFAFA]"
                   >
                     <option value="normal">Normal Connection &amp; Closure</option>
                     <option value="rst">Abrupt TCP Reset (RST)</option>
@@ -889,37 +889,37 @@ return (
               </div>
 
               {/* Ladder Sequence Diagram */}
-              <div className="p-5 rounded-2xl bg-stone-900 text-white font-mono text-xs mb-4">
-                <div className="grid grid-cols-2 text-center font-bold pb-2 border-b border-stone-700 mb-4 text-orange-400">
+              <div className="p-5 rounded-2xl bg-[#111111] text-white font-mono text-xs mb-4">
+                <div className="grid grid-cols-2 text-center font-bold pb-2 border-b border-[#3F3F46] mb-4 text-orange-400">
                   <span>CLIENT (192.168.1.45:54210)</span>
                   <span>SERVER (93.184.216.34:443)</span>
                 </div>
 
                 <div className="space-y-3">
                   {/* Step 1: SYN */}
-                  <div className="flex items-center justify-between py-1 border-b border-stone-800">
+                  <div className="flex items-center justify-between py-1 border-b border-[#111111]">
                     <span className="text-emerald-400">[1] SYN Seq=0 Win=64240</span>
-                    <span className="text-stone-500">------------ SYN -----------&gt;</span>
-                    <span className="text-stone-400">Server receives SYN</span>
+                    <span className="text-[#6B6B6B]">------------ SYN -----------&gt;</span>
+                    <span className="text-neutral-400">Server receives SYN</span>
                   </div>
 
                   {/* Step 2: SYN-ACK */}
-                  <div className="flex items-center justify-between py-1 border-b border-stone-800">
-                    <span className="text-stone-400">Client receives SYN/ACK</span>
+                  <div className="flex items-center justify-between py-1 border-b border-[#111111]">
+                    <span className="text-neutral-400">Client receives SYN/ACK</span>
                     <span className="text-emerald-400">&lt;--------- SYN, ACK --------</span>
                     <span className="text-emerald-400">[2] Seq=0 Ack=1 Win=65535</span>
                   </div>
 
                   {/* Step 3: ACK */}
-                  <div className="flex items-center justify-between py-1 border-b border-stone-800">
+                  <div className="flex items-center justify-between py-1 border-b border-[#111111]">
                     <span className="text-emerald-400">[3] ACK Seq=1 Ack=1</span>
-                    <span className="text-stone-500">------------ ACK -----------&gt;</span>
-                    <span className="text-stone-300 font-bold">STATE: ESTABLISHED</span>
+                    <span className="text-[#6B6B6B]">------------ ACK -----------&gt;</span>
+                    <span className="text-neutral-300 font-bold">STATE: ESTABLISHED</span>
                   </div>
 
                   {/* Anomaly / Follow-up */}
                   {tcpAnomalyType === "normal" && (
-                    <div className="flex items-center justify-between py-1 text-blue-400">
+                    <div className="flex items-center justify-between py-1 text-neutral-300">
                       <span>[4] TLS ClientHello (420 Bytes)</span>
                       <span>--------- Application Data -------&gt;</span>
                       <span>[5] Server EncryptedExtensions (1400B)</span>
@@ -946,16 +946,16 @@ return (
             </div>
 
             {/* SIMULATOR 3: BPF Capture Filter vs Display Filter Tester */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
               <div className="mb-4">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-semibold mb-2">
                   <Terminal size={14} />
                   <span>SIMULATOR 3</span>
                 </div>
-                <h3 className="text-lg sm:text-xl font-bold text-stone-900">
+                <h3 className="text-lg sm:text-xl font-bold text-[#111111]">
                   BPF Capture Filters (tcpdump) vs Display Filters (Wireshark)
                 </h3>
-                <p className="text-stone-600 text-xs sm:text-sm">
+                <p className="text-[#555555] text-xs sm:text-sm">
                   Understand kernel-level BPF pre-capture filtering versus post-capture analytical display filtering.
                 </p>
               </div>
@@ -966,41 +966,41 @@ return (
                   <button
                     key={i}
                     onClick={() => setBpfFilterQuery(ex.bpf)}
-                    className="p-3 rounded-xl border border-stone-200 bg-stone-50 text-left hover:border-orange-300 transition cursor-pointer text-xs"
+                    className="p-3 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] text-left hover:border-orange-300 transition cursor-pointer text-xs"
                   >
-                    <div className="font-bold text-stone-900 mb-1">{ex.label}</div>
-                    <div className="font-mono text-[10px] text-[#ea580c] truncate">{ex.bpf}</div>
-                    <div className="text-[10px] text-stone-500 mt-1">{ex.desc}</div>
+                    <div className="font-bold text-[#111111] mb-1">{ex.label}</div>
+                    <div className="font-mono text-[10px] text-[#C2410C] truncate">{ex.bpf}</div>
+                    <div className="text-[10px] text-[#6B6B6B] mt-1">{ex.desc}</div>
                   </button>
                 ))}
               </div>
 
               {/* Side-by-side comparison */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
-                <div className="p-4 rounded-2xl bg-stone-900 text-stone-200">
+                <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200">
                   <div className="text-orange-400 font-bold mb-2 flex items-center justify-between">
                     <span>KERNEL BPF CAPTURE FILTER (tcpdump)</span>
-                    <span className="text-[10px] bg-stone-800 px-2 py-0.5 rounded">Pre-Capture</span>
+                    <span className="text-[10px] bg-[#262626] px-2 py-0.5 rounded">Pre-Capture</span>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-stone-950 text-emerald-400 mb-3">
+                  <div className="p-2.5 rounded-xl bg-[#111111] text-emerald-400 mb-3">
                     tcpdump -i eth0 &apos;{bpfFilterQuery}&apos;
                   </div>
-                  <ul className="text-stone-400 space-y-1 text-[11px] list-disc list-inside">
+                  <ul className="text-neutral-400 space-y-1 text-[11px] list-disc list-inside">
                     <li>Evaluated inside kernel before copying packet to user space.</li>
                     <li>Saves disk space and prevents buffer drops on high-throughput links.</li>
                     <li>Discarded packets are permanently unrecoverable.</li>
                   </ul>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-900 text-stone-200">
-                  <div className="text-blue-400 font-bold mb-2 flex items-center justify-between">
+                <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200">
+                  <div className="text-neutral-300 font-bold mb-2 flex items-center justify-between">
                     <span>WIRESHARK DISPLAY FILTER</span>
-                    <span className="text-[10px] bg-stone-800 px-2 py-0.5 rounded">Post-Capture</span>
+                    <span className="text-[10px] bg-[#262626] px-2 py-0.5 rounded">Post-Capture</span>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-stone-950 text-blue-300 mb-3">
+                  <div className="p-2.5 rounded-xl bg-[#111111] text-neutral-300 mb-3">
                     {bpfFilterQuery.includes("443") ? "tcp.port == 443" : "ip.addr == 192.168.1.45"}
                   </div>
-                  <ul className="text-stone-400 space-y-1 text-[11px] list-disc list-inside">
+                  <ul className="text-neutral-400 space-y-1 text-[11px] list-disc list-inside">
                     <li>Applied dynamically to loaded PCAP frames in memory.</li>
                     <li>Hides non-matching packets without deleting them.</li>
                     <li>Supports protocol-dissected fields (e.g. <code>dns.flags.rcode != 0</code>).</li>
@@ -1010,28 +1010,28 @@ return (
             </div>
 
             {/* SIMULATOR 4: Nmap Port State Inference Engine */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
               <div className="mb-4">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-semibold mb-2">
                   <Radio size={14} />
                   <span>SIMULATOR 4</span>
                 </div>
-                <h3 className="text-lg sm:text-xl font-bold text-stone-900">
+                <h3 className="text-lg sm:text-xl font-bold text-[#111111]">
                   Nmap Port State Inference Engine (SYN vs Connect vs UDP)
                 </h3>
-                <p className="text-stone-600 text-xs sm:text-sm">
+                <p className="text-[#555555] text-xs sm:text-sm">
                   Simulate port scanner probes and discover how open, closed, and filtered states are inferred from packet responses.
                 </p>
               </div>
 
               {/* Controls */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-stone-50 border border-stone-200 mb-6 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] mb-6 text-xs">
                 <div>
-                  <label className="block text-stone-700 font-bold mb-1">Scanning Technique</label>
+                  <label className="block text-[#555555] font-bold mb-1">Scanning Technique</label>
                   <select
                     value={nmapScanType}
                     onChange={(e) => setNmapScanType(e.target.value)}
-                    className="w-full p-2 rounded-xl border border-stone-300 bg-white font-mono"
+                    className="w-full p-2 rounded-xl border border-[#D4D4D8] bg-white font-mono"
                   >
                     <option value="syn">TCP SYN Stealth Scan (-sS)</option>
                     <option value="connect">TCP Full Connect Scan (-sT)</option>
@@ -1040,11 +1040,11 @@ return (
                 </div>
 
                 <div>
-                  <label className="block text-stone-700 font-bold mb-1">Remote Port Condition</label>
+                  <label className="block text-[#555555] font-bold mb-1">Remote Port Condition</label>
                   <select
                     value={targetPortState}
                     onChange={(e) => setTargetPortState(e.target.value)}
-                    className="w-full p-2 rounded-xl border border-stone-300 bg-white font-mono"
+                    className="w-full p-2 rounded-xl border border-[#D4D4D8] bg-white font-mono"
                   >
                     <option value="open">Service Listening (Port Open)</option>
                     <option value="closed">No Service Bound (Port Closed)</option>
@@ -1063,7 +1063,7 @@ return (
                     : "bg-amber-50/60 border-amber-300 text-amber-950"
                 }`}
               >
-                <div className="flex items-center justify-between pb-2 border-b border-stone-200">
+                <div className="flex items-center justify-between pb-2 border-b border-[#E5E5E5]">
                   <span className="font-bold text-sm">INFERRED PORT STATE:</span>
                   <span
                     className={`px-3 py-1 rounded-full text-xs font-bold ${
@@ -1078,37 +1078,37 @@ return (
                   </span>
                 </div>
 
-                <div className="p-2.5 rounded-xl bg-white border border-stone-200">
-                  <span className="text-stone-500 block text-[10px]">PROBE TRANSMITTED:</span>
-                  <span className="text-stone-800">{nmapScanResult.probesSent}</span>
+                <div className="p-2.5 rounded-xl bg-white border border-[#E5E5E5]">
+                  <span className="text-[#6B6B6B] block text-[10px]">PROBE TRANSMITTED:</span>
+                  <span className="text-[#111111]">{nmapScanResult.probesSent}</span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-white border border-stone-200">
-                  <span className="text-stone-500 block text-[10px]">RESPONSE RECEIVED:</span>
-                  <span className="text-stone-800">{nmapScanResult.responseReceived}</span>
+                <div className="p-2.5 rounded-xl bg-white border border-[#E5E5E5]">
+                  <span className="text-[#6B6B6B] block text-[10px]">RESPONSE RECEIVED:</span>
+                  <span className="text-[#111111]">{nmapScanResult.responseReceived}</span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-white border border-stone-200">
-                  <span className="text-stone-500 block text-[10px]">SCANNER REACTION:</span>
-                  <span className="text-stone-800">{nmapScanResult.scannerReaction}</span>
+                <div className="p-2.5 rounded-xl bg-white border border-[#E5E5E5]">
+                  <span className="text-[#6B6B6B] block text-[10px]">SCANNER REACTION:</span>
+                  <span className="text-[#111111]">{nmapScanResult.scannerReaction}</span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-white border border-stone-200">
-                  <span className="text-stone-500 block text-[10px]">PROTOCOL INFERENCE RATIONALE:</span>
-                  <span className="text-stone-800">{nmapScanResult.explanation}</span>
+                <div className="p-2.5 rounded-xl bg-white border border-[#E5E5E5]">
+                  <span className="text-[#6B6B6B] block text-[10px]">PROTOCOL INFERENCE RATIONALE:</span>
+                  <span className="text-[#111111]">{nmapScanResult.explanation}</span>
                 </div>
               </div>
             </div>
 
             {/* SIMULATOR 5: Flow Log Baseline vs Anomaly Detector */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-semibold mb-2">
                     <Activity size={14} />
                     <span>SIMULATOR 5</span>
                   </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-stone-900">
+                  <h3 className="text-lg sm:text-xl font-bold text-[#111111]">
                     VPC Flow Log Baseline vs. Anomaly Detection Sandbox
                   </h3>
-                  <p className="text-stone-600 text-xs sm:text-sm">
+                  <p className="text-[#555555] text-xs sm:text-sm">
                     Contrast normal operational flow baselines with C2 beacons, horizontal port scans, and data exfiltration spikes.
                   </p>
                 </div>
@@ -1116,7 +1116,7 @@ return (
                   <button
                     onClick={() => setAnomalyMode("all")}
                     className={`px-3 py-1.5 rounded-xl font-bold transition cursor-pointer ${
-                      anomalyMode === "all" ? "bg-stone-900 text-white" : "bg-stone-100 text-stone-700"
+                      anomalyMode === "all" ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555]"
                     }`}
                   >
                     All Flows
@@ -1124,7 +1124,7 @@ return (
                   <button
                     onClick={() => setAnomalyMode("baseline")}
                     className={`px-3 py-1.5 rounded-xl font-bold transition cursor-pointer ${
-                      anomalyMode === "baseline" ? "bg-stone-900 text-white" : "bg-stone-100 text-stone-700"
+                      anomalyMode === "baseline" ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555]"
                     }`}
                   >
                     Baseline Only
@@ -1132,7 +1132,7 @@ return (
                   <button
                     onClick={() => setAnomalyMode("anomalies")}
                     className={`px-3 py-1.5 rounded-xl font-bold transition cursor-pointer ${
-                      anomalyMode === "anomalies" ? "bg-rose-600 text-white" : "bg-stone-100 text-stone-700"
+                      anomalyMode === "anomalies" ? "bg-rose-600 text-white" : "bg-[#F4F4F5] text-[#555555]"
                     }`}
                   >
                     Anomalies Only
@@ -1141,9 +1141,9 @@ return (
               </div>
 
               {/* Flow Logs Table */}
-              <div className="overflow-x-auto border border-stone-200 rounded-2xl mb-4">
+              <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl mb-4">
                 <table className="w-full text-xs text-left font-mono text-[11px]">
-                  <thead className="bg-stone-100 text-stone-700 border-b border-stone-200">
+                  <thead className="bg-[#F4F4F5] text-[#555555] border-b border-[#E5E5E5]">
                     <tr>
                       <th className="p-2.5">Flow ID</th>
                       <th className="p-2.5">Time</th>
@@ -1155,11 +1155,11 @@ return (
                       <th className="p-2.5">Flow Description &amp; Triage</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-200">
+                  <tbody className="divide-y divide-[#E5E5E5]">
                     {displayedFlows.map((fl) => (
                       <tr
                         key={fl.id}
-                        className={fl.isAnomaly ? "bg-rose-50/70 text-rose-950 font-semibold" : "hover:bg-stone-50"}
+                        className={fl.isAnomaly ? "bg-rose-50/70 text-rose-950 font-semibold" : "hover:bg-[#FAFAFA]"}
                       >
                         <td className="p-2.5 font-bold">{fl.id}</td>
                         <td className="p-2.5">{fl.time}</td>
@@ -1198,61 +1198,61 @@ return (
         {/* ========================================================= */}
         {activeTab === "lab" && (
           <div className="space-y-8">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-semibold mb-2">
                     <Terminal size={14} />
                     <span>LAB 18.1</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                     Network Assessment &amp; Packet Investigation Lab
                   </h2>
                 </div>
-                <div className="text-xs font-mono bg-stone-100 px-3 py-1.5 rounded-xl border border-stone-200">
+                <div className="text-xs font-mono bg-[#F4F4F5] px-3 py-1.5 rounded-xl border border-[#E5E5E5]">
                   TOOLS: WIRESHARK + TCPDUMP
                 </div>
               </div>
 
-              <p className="text-stone-700 text-sm sm:text-base leading-relaxed mb-6">
+              <p className="text-[#555555] text-sm sm:text-base leading-relaxed mb-6">
                 Investigate a provided packet capture file (<code>perimeter-eth0-mirror.pcap</code>) to reconstruct key conversations, identify active services, distinguish legitimate traffic from anomalous port scans, and document findings with full chain-of-custody integrity.
               </p>
 
               {/* Step-by-step investigation cards */}
               <div className="space-y-4 mb-6">
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs">
-                  <span className="font-bold text-stone-900 block mb-1">Step 1 — Scope &amp; Evidence Integrity</span>
-                  <p className="text-stone-600 leading-relaxed mb-2">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                  <span className="font-bold text-[#111111] block mb-1">Step 1 — Scope &amp; Evidence Integrity</span>
+                  <p className="text-[#555555] leading-relaxed mb-2">
                     Calculate the SHA-256 hash of the PCAP file immediately upon collection. Never perform analysis directly on the original master evidence copy.
                   </p>
-                  <code className="p-2 bg-stone-900 text-orange-300 rounded-lg block font-mono">
+                  <code className="p-2 bg-[#111111] text-orange-300 rounded-lg block font-mono">
                     sha256sum perimeter-eth0-mirror.pcap &gt; evidence-integrity.sha256
                   </code>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs">
-                  <span className="font-bold text-stone-900 block mb-1">Step 2 — Traffic Overview &amp; Hierarchy</span>
-                  <p className="text-stone-600 leading-relaxed">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                  <span className="font-bold text-[#111111] block mb-1">Step 2 — Traffic Overview &amp; Hierarchy</span>
+                  <p className="text-[#555555] leading-relaxed">
                     In Wireshark, navigate to <strong>Statistics &rarr; Protocol Hierarchy</strong> and <strong>Statistics &rarr; Conversations</strong>. Record the primary protocols, volume breakdown, and top communicating endpoints.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs">
-                  <span className="font-bold text-stone-900 block mb-1">Step 3 — Follow TCP Streams</span>
-                  <p className="text-stone-600 leading-relaxed">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                  <span className="font-bold text-[#111111] block mb-1">Step 3 — Follow TCP Streams</span>
+                  <p className="text-[#555555] leading-relaxed">
                     Filter by <code>tcp.port == 443</code>. Right-click packet #1 and select <strong>Follow &rarr; TCP Stream</strong>. Note connection setup, payload exchanges, and verify whether retransmissions or resets occurred.
                   </p>
                 </div>
               </div>
 
               {/* 8-point checklist */}
-              <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200">
+              <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-bold text-stone-900 text-sm flex items-center gap-2">
-                    <CheckCircle2 size={16} className="text-[#ea580c]" />
+                  <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
+                    <CheckCircle2 size={16} className="text-[#C2410C]" />
                     <span>Lab Completion Checklist ({Object.values(checkedItems).filter(Boolean).length}/8)</span>
                   </h3>
-                  <span className="text-xs font-mono text-stone-700">TRACK PROGRESS</span>
+                  <span className="text-xs font-mono text-[#555555]">TRACK PROGRESS</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -1268,7 +1268,7 @@ return (
                   ].map((task, idx) => (
                     <label
                       key={idx}
-                      className="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-stone-200 cursor-pointer hover:border-orange-300 transition"
+                      className="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-[#E5E5E5] cursor-pointer hover:border-orange-300 transition"
                     >
                       <input
                         type="checkbox"
@@ -1276,7 +1276,7 @@ return (
                         onChange={() => toggleCheck(idx)}
                         className="mt-0.5 rounded text-orange-600 focus:ring-orange-500"
                       />
-                      <span className={checkedItems[idx] ? "line-through text-stone-700" : "text-stone-700"}>
+                      <span className={checkedItems[idx] ? "line-through text-[#555555]" : "text-[#555555]"}>
                         {task}
                       </span>
                     </label>
@@ -1292,14 +1292,14 @@ return (
         {/* ========================================================= */}
         {activeTab === "quiz" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-semibold mb-2">
                     <HelpCircle size={14} />
                     <span>ASSESSMENT</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                     Module 18 Knowledge Check: Packet Analysis &amp; Reconnaissance
                   </h2>
                 </div>
@@ -1310,7 +1310,7 @@ return (
                     </span>
                     <button
                       onClick={resetQuiz}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-xs font-bold text-stone-700 transition cursor-pointer"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F4F4F5] hover:bg-[#E5E5E5] text-xs font-bold text-[#555555] transition cursor-pointer"
                     >
                       <RefreshCw size={14} />
                       <span>Retake Quiz</span>
@@ -1326,9 +1326,9 @@ return (
                   const isCorrect = selected === q.correct;
 
                   return (
-                    <div key={q.id} className="p-5 rounded-2xl bg-stone-50 border border-stone-200">
+                    <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
                       <div className="flex items-start justify-between gap-2 mb-3">
-                        <span className="font-bold text-stone-900 text-sm">
+                        <span className="font-bold text-[#111111] text-sm">
                           {qIdx + 1}. {q.question}
                         </span>
                         {quizSubmitted && (
@@ -1345,7 +1345,7 @@ return (
                       <div className="space-y-2 mb-3">
                         {q.options.map((opt, optIdx) => {
                           const isOptionSelected = selected === optIdx;
-                          let btnStyle = "bg-white border-stone-200 text-stone-700 hover:bg-stone-100";
+                          let btnStyle = "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]";
 
                           if (quizSubmitted) {
                             if (optIdx === q.correct) {
@@ -1353,10 +1353,10 @@ return (
                             } else if (isOptionSelected) {
                               btnStyle = "bg-rose-100 border-rose-400 text-rose-900";
                             } else {
-                              btnStyle = "bg-white border-stone-200 text-stone-700 opacity-60";
+                              btnStyle = "bg-white border-[#E5E5E5] text-[#555555] opacity-60";
                             }
                           } else if (isOptionSelected) {
-                            btnStyle = "bg-stone-900 text-white font-semibold border-stone-900";
+                            btnStyle = "bg-[#111111] text-white font-semibold border-[#111111]";
                           }
 
                           return (
@@ -1377,7 +1377,7 @@ return (
                       </div>
 
                       {quizSubmitted && (
-                        <div className="p-3 rounded-xl bg-orange-50/70 border border-orange-200 text-xs text-stone-800 leading-relaxed font-sans">
+                        <div className="p-3 rounded-xl bg-orange-50/70 border border-orange-200 text-xs text-[#111111] leading-relaxed font-sans">
                           <strong>Rationale:</strong> {q.explanation}
                         </div>
                       )}
@@ -1391,7 +1391,7 @@ return (
                   <button
                     onClick={() => setQuizSubmitted(true)}
                     disabled={Object.keys(quizAnswers).length === 0}
-                    className="px-6 py-2.5 rounded-xl bg-[#ea580c] text-white font-bold text-sm hover:bg-orange-700 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
+                    className="px-6 py-2.5 rounded-xl bg-[#C2410C] text-white font-bold text-sm hover:bg-orange-700 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
                   >
                     Submit All 10 Answers
                   </button>
@@ -1406,31 +1406,31 @@ return (
         {/* ========================================================= */}
         {activeTab === "audit" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-semibold mb-2">
                     <Shield size={14} />
                     <span>SRE PRODUCTION DELIVERABLE</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                     Network Assessment &amp; Packet Investigation Report
                   </h2>
                 </div>
                 <button
                   onClick={() => handleCopy(packetAssessmentTemplate, "pcap-report")}
-                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-stone-900 text-white text-xs font-bold hover:bg-[#ea580c] transition cursor-pointer"
+                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer"
                 >
                   {copiedKey === "pcap-report" ? <Check size={14} /> : <Copy size={14} />}
                   <span>{copiedKey === "pcap-report" ? "Copied Markdown!" : "Copy Investigation Plan"}</span>
                 </button>
               </div>
 
-              <p className="text-stone-600 text-xs sm:text-sm leading-relaxed mb-6">
+              <p className="text-[#555555] text-xs sm:text-sm leading-relaxed mb-6">
                 Deliverable template for security operations, incident response, network troubleshooting, and SOC audits.
               </p>
 
-              <div className="bg-stone-950 rounded-2xl p-5 border border-stone-800 font-mono text-[11px] text-stone-300 max-h-96 overflow-y-auto leading-relaxed whitespace-pre-wrap">
+              <div className="bg-[#111111] rounded-2xl p-5 border border-[#111111] font-mono text-[11px] text-neutral-300 max-h-96 overflow-y-auto leading-relaxed whitespace-pre-wrap">
                 {packetAssessmentTemplate}
               </div>
             </div>
@@ -1438,13 +1438,13 @@ return (
         )}
 
         {/* Footer Navigation Bar */}
-        <div className="module-footer-nav mt-10 pt-6 border-t border-[#e7e3da] flex flex-wrap items-center justify-between gap-4">
+        <div className="module-footer-nav mt-10 pt-6 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
           <button
             onClick={() => {
               navigate("/learning/networks/threat-modeling");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#e7e3da] bg-white text-xs font-bold text-stone-700 hover:border-orange-300 hover:text-[#ea580c] transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#C2410C] transition cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 17 — Security &amp; Threat Modeling</span>
@@ -1455,7 +1455,7 @@ return (
               navigate("/learning/networks/attacks-defenses");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-stone-900 text-xs font-bold text-white hover:bg-orange-600 transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-xs font-bold text-white hover:bg-orange-600 transition cursor-pointer"
           >
             <span>Next: Module 19 — Common Attacks &amp; Countermeasures</span>
             <ArrowRight size={16} />

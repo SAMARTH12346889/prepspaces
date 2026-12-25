@@ -77,7 +77,7 @@ export default function SectionQuestionAnalysis({
     <section
       id="section-02-questions"
       aria-labelledby="heading-section-02"
-      className="bg-white rounded-2xl border border-[#e7e3da] shadow-sm p-5 sm:p-7 space-y-6"
+      className="bg-white rounded-xl border border-[#E5E5E5] shadow-[0_1px_2px_rgba(17,17,17,0.03)] p-5 sm:p-7 space-y-6"
     >
       <div id="heading-section-02">
         <SectionHeader
@@ -89,14 +89,14 @@ export default function SectionQuestionAnalysis({
               <button
                 type="button"
                 onClick={expandAll}
-                className="px-3 min-h-[36px] rounded-lg border border-[#e7e3da] bg-[#faf8f4] hover:bg-zinc-100 text-xs font-medium text-zinc-700 cursor-pointer transition-colors"
+                className="px-3 min-h-[36px] rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5] text-xs font-medium text-[#555555] cursor-pointer transition-colors"
               >
                 Expand All
               </button>
               <button
                 type="button"
                 onClick={collapseAll}
-                className="px-3 min-h-[36px] rounded-lg border border-[#e7e3da] bg-[#faf8f4] hover:bg-zinc-100 text-xs font-medium text-zinc-700 cursor-pointer transition-colors"
+                className="px-3 min-h-[36px] rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5] text-xs font-medium text-[#555555] cursor-pointer transition-colors"
               >
                 Collapse All
               </button>
@@ -117,8 +117,8 @@ export default function SectionQuestionAnalysis({
               onClick={() => setFilter(opt.id)}
               className={`px-3.5 min-h-[38px] rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                 active
-                  ? "bg-zinc-900 text-white border-zinc-900"
-                  : "bg-[#faf8f4] text-zinc-700 border-[#e7e3da] hover:border-zinc-400"
+                  ? "bg-[#111111] text-white border-[#111111]"
+                  : "bg-[#FAFAFA] text-[#555555] border-[#E5E5E5] hover:border-[#111111]"
               }`}
             >
               {opt.label}
@@ -129,7 +129,7 @@ export default function SectionQuestionAnalysis({
 
       {/* Questions List */}
       {filteredQuestions.length === 0 ? (
-        <div className="rounded-xl bg-[#faf8f4] border border-[#e7e3da] p-6 text-center text-sm text-zinc-600">
+        <div className="rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] p-6 text-center text-sm text-[#555555]">
           {questions.length === 0
             ? "No question evaluations were captured for this interview."
             : "No questions match the selected filter."}
@@ -154,8 +154,8 @@ export default function SectionQuestionAnalysis({
               <article
                 key={qId}
                 id={`question-card-${qId}`}
-                className={`rounded-2xl border transition-colors ${
-                  isOpen ? "border-zinc-300 bg-white shadow-sm" : "border-[#e7e3da] bg-[#faf8f4]/70 hover:bg-[#faf8f4]"
+                className={`rounded-xl border transition-colors ${
+                  isOpen ? "border-[#D4D4D8] bg-white shadow-[0_1px_2px_rgba(17,17,17,0.03)]" : "border-[#E5E5E5] bg-[#FAFAFA]/70 hover:bg-[#FAFAFA]"
                 }`}
               >
                 {/* Accordion Trigger wrapped properly inside heading */}
@@ -165,27 +165,27 @@ export default function SectionQuestionAnalysis({
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => toggleCard(qId)}
-                    className="w-full text-left p-4 sm:p-5 flex items-start justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f97316] rounded-2xl"
+                    className="w-full text-left p-4 sm:p-5 flex items-start justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B2C] rounded-xl"
                   >
                     <div className="flex items-start gap-3.5 min-w-0 flex-1">
-                      <span className="w-9 h-9 rounded-xl bg-zinc-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="w-9 h-9 rounded-xl bg-[#111111] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                         Q{qNum}
                       </span>
                       <div className="min-w-0 flex-1 space-y-1.5">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-xs font-semibold text-[#ea580c]">
+                          <span className="text-xs font-semibold text-[#C2410C]">
                             {q.topic || q.moduleTitle || "Core Topic"}
                           </span>
                           <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold border ${statusMeta.badgeClass}`}>
                             {statusMeta.label}
                           </span>
                           {q.follow_ups?.length > 0 && (
-                            <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-zinc-100 text-zinc-700 border border-zinc-200">
+                            <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
                               +{q.follow_ups.length} follow-up{q.follow_ups.length > 1 ? "s" : ""}
                             </span>
                           )}
                         </div>
-                        <p className="text-sm sm:text-base font-bold text-zinc-900 leading-snug">
+                        <p className="text-sm sm:text-base font-bold text-[#111111] leading-snug">
                           {q.question || q.questionText}
                         </p>
                       </div>
@@ -194,7 +194,7 @@ export default function SectionQuestionAnalysis({
                     <div className="flex items-center gap-3 shrink-0">
                       <div className="text-right">
                         {techFailure || score100 === null || score100 === undefined ? (
-                          <span className="inline-block px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-800">
+                          <span className="inline-block px-2.5 py-1 rounded-lg bg-[#FFF4EE] border border-[#FFD4C0] text-xs font-semibold text-[#9A3412]">
                             Excluded
                           </span>
                         ) : (
@@ -202,16 +202,16 @@ export default function SectionQuestionAnalysis({
                             <span className={`text-base sm:text-lg font-extrabold tabular-nums ${tone.text}`}>
                               {score100}
                             </span>
-                            <span className="text-xs text-zinc-500">/100</span>
-                            <div className="text-[11px] font-medium text-zinc-500">
+                            <span className="text-xs text-[#6B6B6B]">/100</span>
+                            <div className="text-[11px] font-medium text-[#6B6B6B]">
                               {rating04}/4 · {q.rating_label?.split(" ")[0] || "Rated"}
                             </div>
                           </div>
                         )}
                       </div>
                       <ChevronDown
-                        className={`w-5 h-5 text-zinc-500 transition-transform duration-200 ${
-                          isOpen ? "rotate-180 text-zinc-900" : ""
+                        className={`w-5 h-5 text-[#6B6B6B] transition-transform duration-200 ${
+                          isOpen ? "rotate-180 text-[#111111]" : ""
                         }`}
                         aria-hidden="true"
                       />
@@ -224,22 +224,22 @@ export default function SectionQuestionAnalysis({
                   id={panelId}
                   isOpen={isOpen}
                   onMatch={() => toggleCard(qId)}
-                  className="px-4 sm:px-6 pb-6 pt-2 border-t border-[#e7e3da] space-y-5"
+                  className="px-4 sm:px-6 pb-6 pt-2 border-t border-[#E5E5E5] space-y-5"
                 >
                     {/* 1 & 2. Candidate's Actual Answer */}
-                    <div className="rounded-xl bg-[#faf8f4] border border-[#e7e3da] p-4 space-y-2.5">
+                    <div className="rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] p-4 space-y-2.5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-xs font-bold uppercase tracking-wider text-zinc-600 flex items-center gap-1.5">
-                          <MessageSquare className="w-3.5 h-3.5 text-[#f97316]" aria-hidden="true" />
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#555555] flex items-center gap-1.5">
+                          <MessageSquare className="w-3.5 h-3.5 text-[#FF6B2C]" aria-hidden="true" />
                           Your Submitted Answer ({q.input_mode || q.inputMode || "voice"})
                         </span>
-                        <span className="text-xs text-zinc-500">
+                        <span className="text-xs text-[#6B6B6B]">
                           Duration: {formatDuration((q.duration_ms || q.durationMs || 0) / 1000)}
                         </span>
                       </div>
 
                       {techFailure ? (
-                        <div className="rounded-lg bg-amber-50 border border-amber-200 p-3 text-xs sm:text-sm text-amber-900">
+                        <div className="rounded-lg bg-[#FFF4EE] border border-[#FFD4C0] p-3 text-xs sm:text-sm text-[#111111]">
                           <strong>Capture / System Issue:</strong>{" "}
                           {q.technical_failure_reason ||
                             "Audio recording, transcription, or provider evaluation encountered a technical issue. This question is excluded from penalizing your score."}
@@ -258,9 +258,9 @@ export default function SectionQuestionAnalysis({
 
                     {/* 3 & 4. Score Breakdown + Evaluation Reasoning & Evidence */}
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                      <div className="lg:col-span-7 rounded-xl bg-white border border-[#e7e3da] p-4 space-y-3">
+                      <div className="lg:col-span-7 rounded-xl bg-white border border-[#E5E5E5] p-4 space-y-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-600">
+                          <h4 className="text-xs font-bold uppercase tracking-wider text-[#555555]">
                             Evaluation Reasoning
                           </h4>
                           {!techFailure && score100 !== null && score100 !== undefined && (
@@ -269,18 +269,18 @@ export default function SectionQuestionAnalysis({
                             </span>
                           )}
                         </div>
-                        <p className="text-sm text-zinc-800 leading-relaxed">
+                        <p className="text-sm text-[#111111] leading-relaxed">
                           {q.reasoning || q.feedback || "Evaluation completed against the active question rubric."}
                         </p>
 
                         {Array.isArray(q.evidence) && q.evidence.length > 0 && (
-                          <div className="pt-2 border-t border-[#e7e3da]">
-                            <p className="text-xs font-semibold text-zinc-500 mb-1.5">
+                          <div className="pt-2 border-t border-[#E5E5E5]">
+                            <p className="text-xs font-semibold text-[#6B6B6B] mb-1.5">
                               Evidence from your response:
                             </p>
-                            <ul className="space-y-1 text-xs text-zinc-700">
+                            <ul className="space-y-1 text-xs text-[#555555]">
                               {q.evidence.map((ev, eIdx) => (
-                                <li key={eIdx} className="bg-[#faf8f4] border border-[#e7e3da] rounded-lg px-2.5 py-1.5 italic">
+                                <li key={eIdx} className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-lg px-2.5 py-1.5 italic">
                                   &ldquo;{ev}&rdquo;
                                 </li>
                               ))}
@@ -290,8 +290,8 @@ export default function SectionQuestionAnalysis({
                       </div>
 
                       {/* Criterion Dimension Bars */}
-                      <div className="lg:col-span-5 rounded-xl bg-[#faf8f4] border border-[#e7e3da] p-4 space-y-2.5">
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-600">
+                      <div className="lg:col-span-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] p-4 space-y-2.5">
+                        <h4 className="text-xs font-bold uppercase tracking-wider text-[#555555]">
                           Rubric Criteria Breakdown
                         </h4>
                         {Array.isArray(q.dimension_breakdown) && q.dimension_breakdown.length > 0 ? (
@@ -302,12 +302,12 @@ export default function SectionQuestionAnalysis({
                               return (
                                 <div key={dim.key} className="space-y-1">
                                   <div className="flex items-center justify-between text-xs">
-                                    <span className="font-medium text-zinc-800">{dim.label}</span>
+                                    <span className="font-medium text-[#111111]">{dim.label}</span>
                                     <span className={`font-bold tabular-nums ${dTone.text}`}>
                                       {techFailure ? "—" : `${dim.score100}/100`}
                                     </span>
                                   </div>
-                                  <div className="h-1.5 rounded-full bg-[#e7e3da] overflow-hidden">
+                                  <div className="h-1.5 rounded-full bg-[#E5E5E5] overflow-hidden">
                                     <div
                                       className={`h-full rounded-full ${dTone.bar}`}
                                       style={{ width: techFailure ? "0%" : `${dPct}%` }}
@@ -318,7 +318,7 @@ export default function SectionQuestionAnalysis({
                             })}
                           </div>
                         ) : (
-                          <p className="text-xs text-zinc-500">Per-criterion breakdown unavailable.</p>
+                          <p className="text-xs text-[#6B6B6B]">Per-criterion breakdown unavailable.</p>
                         )}
                       </div>
                     </div>
@@ -331,7 +331,7 @@ export default function SectionQuestionAnalysis({
                           What You Did Well
                         </h4>
                         {q.strengths?.length > 0 ? (
-                          <ul className="space-y-1.5 text-xs sm:text-sm text-zinc-800">
+                          <ul className="space-y-1.5 text-xs sm:text-sm text-[#111111]">
                             {q.strengths.map((s, sIdx) => (
                               <li key={sIdx} className="flex items-start gap-2">
                                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0 mt-1.5" aria-hidden="true" />
@@ -340,71 +340,71 @@ export default function SectionQuestionAnalysis({
                             ))}
                           </ul>
                         ) : (
-                          <p className="text-xs text-zinc-500">No substantial strengths captured in this answer.</p>
+                          <p className="text-xs text-[#6B6B6B]">No substantial strengths captured in this answer.</p>
                         )}
                       </div>
 
-                      <div className="rounded-xl bg-rose-50/40 border border-rose-200/80 p-4">
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-rose-800 flex items-center gap-1.5 mb-2">
+                      <div className="rounded-xl bg-red-50/50 border border-red-200 p-4">
+                        <h4 className="text-xs font-bold uppercase tracking-wider text-red-800 flex items-center gap-1.5 mb-2">
                           <AlertCircle className="w-3.5 h-3.5" aria-hidden="true" />
                           Missing Concepts
                         </h4>
                         {q.missing_concepts?.length > 0 ? (
-                          <ul className="space-y-1.5 text-xs sm:text-sm text-zinc-800">
+                          <ul className="space-y-1.5 text-xs sm:text-sm text-[#111111]">
                             {q.missing_concepts.map((m, mIdx) => (
                               <li key={mIdx} className="flex items-start gap-2">
-                                <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0 mt-1.5" aria-hidden="true" />
+                                <span className="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0 mt-1.5" aria-hidden="true" />
                                 <span>{m}</span>
                               </li>
                             ))}
                           </ul>
                         ) : (
-                          <p className="text-xs text-zinc-500">Core expected concepts were addressed.</p>
+                          <p className="text-xs text-[#6B6B6B]">Core expected concepts were addressed.</p>
                         )}
                       </div>
 
-                      <div className="rounded-xl bg-orange-50/60 border border-orange-200/80 p-4">
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-[#ea580c] flex items-center gap-1.5 mb-2">
+                      <div className="rounded-xl bg-[#FFF4EE] border border-[#FFD4C0] p-4">
+                        <h4 className="text-xs font-bold uppercase tracking-wider text-[#C2410C] flex items-center gap-1.5 mb-2">
                           <Lightbulb className="w-3.5 h-3.5" aria-hidden="true" />
                           What Could Be Improved
                         </h4>
                         {q.improvements?.length > 0 ? (
-                          <ul className="space-y-1.5 text-xs sm:text-sm text-zinc-800">
+                          <ul className="space-y-1.5 text-xs sm:text-sm text-[#111111]">
                             {q.improvements.map((imp, iIdx) => (
                               <li key={iIdx} className="flex items-start gap-2">
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#f97316] shrink-0 mt-1.5" aria-hidden="true" />
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] shrink-0 mt-1.5" aria-hidden="true" />
                                 <span>{imp}</span>
                               </li>
                             ))}
                           </ul>
                         ) : (
-                          <p className="text-xs text-zinc-500">Maintain concrete examples and concise trade-offs.</p>
+                          <p className="text-xs text-[#6B6B6B]">Maintain concrete examples and concise trade-offs.</p>
                         )}
                       </div>
                     </div>
 
                     {/* Follow-ups linked to parent question (if any) */}
                     {Array.isArray(q.follow_ups) && q.follow_ups.length > 0 && (
-                      <div className="rounded-xl bg-[#faf8f4] border border-[#e7e3da] p-4 space-y-3">
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-700">
+                      <div className="rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] p-4 space-y-3">
+                        <h4 className="text-xs font-bold uppercase tracking-wider text-[#555555]">
                           Linked Follow-Up Questions (Aggregated into Q{qNum})
                         </h4>
                         <div className="space-y-3">
                           {q.follow_ups.map((fu, fIdx) => (
-                            <div key={fIdx} className="rounded-lg bg-white border border-[#e7e3da] p-3.5 space-y-2">
+                            <div key={fIdx} className="rounded-lg bg-white border border-[#E5E5E5] p-3.5 space-y-2">
                               <div className="flex flex-wrap items-center justify-between gap-2">
-                                <p className="text-xs font-bold text-zinc-900">
+                                <p className="text-xs font-bold text-[#111111]">
                                   Follow-up #{fIdx + 1}: {fu.questionText}
                                 </p>
-                                <span className="text-xs font-bold text-[#ea580c]">
+                                <span className="text-xs font-bold text-[#C2410C]">
                                   {fu.score_100 ?? 0}/100
                                 </span>
                               </div>
-                              <p className="text-xs text-zinc-700 whitespace-pre-wrap">
+                              <p className="text-xs text-[#555555] whitespace-pre-wrap">
                                 <strong>Answer:</strong> {fu.transcript || "No follow-up answer recorded."}
                               </p>
                               {fu.reasoning && (
-                                <p className="text-xs text-zinc-600">{fu.reasoning}</p>
+                                <p className="text-xs text-[#555555]">{fu.reasoning}</p>
                               )}
                             </div>
                           ))}
@@ -413,25 +413,25 @@ export default function SectionQuestionAnalysis({
                     )}
 
                     {/* 8 & 9. Ideal / Reference Answer + Why Stronger */}
-                    <div className="rounded-2xl bg-orange-50/40 border-2 border-orange-200 p-4 sm:p-5 space-y-3">
+                    <div className="rounded-xl bg-[#FFF4EE] border border-[#FFD4C0] p-4 sm:p-5 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-[#ea580c] flex items-center gap-1.5">
+                        <h4 className="text-xs font-bold uppercase tracking-wider text-[#C2410C] flex items-center gap-1.5">
                           <BookOpen className="w-4 h-4" aria-hidden="true" />
                           Reference Benchmark Answer (Ideal Example — Not Candidate Transcript)
                         </h4>
-                        <span className="px-2.5 py-0.5 rounded-full bg-white border border-orange-200 text-[11px] font-semibold text-zinc-700">
+                        <span className="px-2.5 py-0.5 rounded-full bg-white border border-[#FFD4C0] text-[11px] font-semibold text-[#555555]">
                           4/4 Standard
                         </span>
                       </div>
 
                       <FormattedAnswer text={referenceAnswer} emptyFallback="Reference benchmark unavailable." />
 
-                      <div className="pt-3 border-t border-orange-200/70">
-                        <h5 className="text-xs font-bold text-zinc-900 flex items-center gap-1.5 mb-1">
-                          <Sparkles className="w-3.5 h-3.5 text-[#f97316]" aria-hidden="true" />
+                      <div className="pt-3 border-t border-[#FFD4C0]">
+                        <h5 className="text-xs font-bold text-[#111111] flex items-center gap-1.5 mb-1">
+                          <Sparkles className="w-3.5 h-3.5 text-[#FF6B2C]" aria-hidden="true" />
                           Why the Reference Answer is Stronger
                         </h5>
-                        <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed">
+                        <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">
                           {q.why_reference_is_stronger ||
                             "Connects exact foundational terminology with edge cases, constraints, and real-world trade-offs."}
                         </p>
@@ -444,7 +444,7 @@ export default function SectionQuestionAnalysis({
                         <button
                           type="button"
                           onClick={() => onSelectForStudio(qId)}
-                          className="inline-flex items-center gap-2 px-4 min-h-[42px] rounded-xl bg-zinc-900 hover:bg-[#f97316] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-2 px-4 min-h-[42px] rounded-xl bg-[#111111] hover:bg-[#FF6B2C] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
                         >
                           <Wrench className="w-4 h-4" aria-hidden="true" />
                           Practice & Rewrite Q{qNum} in Studio

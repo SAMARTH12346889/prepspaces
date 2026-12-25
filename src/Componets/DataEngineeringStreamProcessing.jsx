@@ -493,20 +493,20 @@ export default function DataEngineeringStreamProcessing() {
   }, [quizQuestions, userAnswers]);
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-stone-900 font-sans pb-24 selection:bg-orange-200">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] font-sans pb-24 selection:bg-orange-200">
       {/* Top Universal Navigation */}
-      <div className="border-b border-[#e7e3da] bg-white/80 backdrop-blur sticky top-0 z-40">
+      <div className="border-b border-[#E5E5E5] bg-white/80  sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
           <button
             onClick={() => goBack()}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-600 hover:text-stone-900 transition-colors bg-stone-100 hover:bg-stone-200/80 px-3 py-1.5 rounded-lg border border-stone-200"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#555555] hover:text-[#111111] transition-colors bg-[#F4F4F5] hover:bg-[#E5E5E5]/80 px-3 py-1.5 rounded-lg border border-[#E5E5E5]"
           >
             <ArrowLeft size={14} />
             <span>Back</span>
           </button>
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-orange-500 animate-pulse" />
-            <span className="text-xs font-bold text-stone-700 tracking-wide uppercase font-mono">Module 17 · Stream Processing</span>
+            <span className="text-xs font-bold text-[#555555] tracking-wide uppercase font-mono">Module 17 · Stream Processing</span>
           </div>
         </div>
       </div>
@@ -515,12 +515,12 @@ export default function DataEngineeringStreamProcessing() {
         <ModuleNav />
 
         {/* Hero Header */}
-        <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 mt-6 shadow-sm">
+        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 mt-6 shadow-sm">
           <div className="flex flex-wrap items-center gap-2 mb-3">
             <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
               Module 17
             </span>
-            <span className="px-3 py-1 rounded-full bg-stone-100 text-stone-700 text-xs font-semibold">
+            <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-semibold">
               Stream Processing &amp; Real-Time Analytics
             </span>
             <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold flex items-center gap-1">
@@ -528,21 +528,21 @@ export default function DataEngineeringStreamProcessing() {
               Apache Flink &amp; Spark Structured Streaming
             </span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight mb-3">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#111111] tracking-tight mb-3">
             Stream Processing &amp; Real-Time Analytics
           </h1>
-          <p className="text-stone-600 text-sm sm:text-base leading-relaxed max-w-4xl">
+          <p className="text-[#555555] text-sm sm:text-base leading-relaxed max-w-4xl">
             Master distributed streaming engines: unbounded event computation, event time vs processing time, windowing (tumbling, sliding, session), watermarks and out-of-order latency, allowed lateness, stateful processing with RocksDB State TTL, stream-stream joins, checkpoint barriers and recovery, Apache Flink architecture, Spark Structured Streaming (micro-batch vs Real-time mode), and real-time analytics dashboard design.
           </p>
 
           {/* Primary View Switcher */}
-          <div className="mt-6 flex flex-wrap gap-2 border-t border-stone-200 pt-4">
+          <div className="mt-6 flex flex-wrap gap-2 border-t border-[#E5E5E5] pt-4">
             <button
               onClick={() => setActiveTab("curriculum")}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all ${
                 activeTab === "curriculum"
-                  ? "bg-stone-900 text-white shadow-sm"
-                  : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                  ? "bg-[#111111] text-white shadow-sm"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <BookOpen size={16} />
@@ -552,7 +552,7 @@ export default function DataEngineeringStreamProcessing() {
               onClick={() => setActiveTab("workbench")}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all ${
                 activeTab === "workbench"
-                  ? "bg-[#f97316] text-white shadow-sm"
+                  ? "bg-[#FF6B2C] text-white shadow-sm"
                   : "bg-orange-50 text-orange-800 hover:bg-orange-100 border border-orange-200"
               }`}
             >
@@ -566,12 +566,12 @@ export default function DataEngineeringStreamProcessing() {
         {activeTab === "curriculum" && (
           <div className="mt-8 space-y-6">
             {/* Quick Section Navigator Bar */}
-            <div className="bg-white rounded-xl border border-[#e7e3da] p-4 shadow-sm">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-4 shadow-sm">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold text-stone-600 uppercase tracking-wider font-mono">
+                <span className="text-xs font-bold text-[#555555] uppercase tracking-wider font-mono">
                   Quick Jump · 32 Core Curriculum Sections
                 </span>
-                <span className="text-xs text-stone-500 font-mono">100% Textbook Depth</span>
+                <span className="text-xs text-[#6B6B6B] font-mono">100% Textbook Depth</span>
               </div>
               <div className="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto p-1 [scrollbar-width:thin]">
                 {[
@@ -612,7 +612,7 @@ export default function DataEngineeringStreamProcessing() {
                   <a
                     key={item.num}
                     href={item.num === 0 ? "#overview" : `#section-${item.num}`}
-                    className="px-2.5 py-1 text-xs rounded-lg bg-stone-100 hover:bg-orange-100 hover:text-orange-900 text-stone-700 font-medium transition-colors border border-stone-200"
+                    className="px-2.5 py-1 text-xs rounded-lg bg-[#F4F4F5] hover:bg-orange-100 hover:text-orange-900 text-[#555555] font-medium transition-colors border border-[#E5E5E5]"
                   >
                     {item.label}
                   </a>
@@ -629,7 +629,7 @@ export default function DataEngineeringStreamProcessing() {
         {activeTab === "workbench" && (
           <div className="mt-8 space-y-6">
             {/* Workbench Selector Tabs */}
-            <div className="bg-white rounded-2xl border border-[#e7e3da] p-3 shadow-sm flex flex-wrap gap-2">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-3 shadow-sm flex flex-wrap gap-2">
               {[
                 { id: "event_processing_time", label: "1. Event vs Processing Time", icon: Clock },
                 { id: "windowing_lab", label: "2. Windowing Lab (Tumble, Slide, Session)", icon: Split },
@@ -646,8 +646,8 @@ export default function DataEngineeringStreamProcessing() {
                     onClick={() => setActiveWorkbench(wb.id)}
                     className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all ${
                       isActive
-                        ? "bg-[#f97316] text-white shadow-sm"
-                        : "bg-stone-50 text-stone-700 hover:bg-stone-100 border border-stone-200"
+                        ? "bg-[#FF6B2C] text-white shadow-sm"
+                        : "bg-[#FAFAFA] text-[#555555] hover:bg-[#F4F4F5] border border-[#E5E5E5]"
                     }`}
                   >
                     <Icon size={14} />
@@ -659,14 +659,14 @@ export default function DataEngineeringStreamProcessing() {
 
             {/* WORKBENCH 1: EVENT TIME VS PROCESSING TIME */}
             {activeWorkbench === "event_processing_time" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-4">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-4">
                   <div>
-                    <h2 className="text-xl sm:text-2xl font-bold text-stone-900 flex items-center gap-2">
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#111111] flex items-center gap-2">
                       <Clock className="text-orange-500" />
                       <span>Event Time vs Processing Time Simulator</span>
                     </h2>
-                    <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                    <p className="text-xs sm:text-sm text-[#555555] mt-1">
                       Simulate network delays and mobile offline buffering. Observe how processing-time grouping corrupts analytical windows while event-time grouping preserves correctness.
                     </p>
                   </div>
@@ -674,8 +674,8 @@ export default function DataEngineeringStreamProcessing() {
 
                 {/* Delay Slider and Mode Controls */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
-                    <div className="flex items-center justify-between text-xs font-bold text-stone-800">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <div className="flex items-center justify-between text-xs font-bold text-[#111111]">
                       <span>Network / Offline Transmission Delay:</span>
                       <span className="font-mono text-orange-600">{mobileNetworkDelayMinutes} Minutes</span>
                     </div>
@@ -688,22 +688,22 @@ export default function DataEngineeringStreamProcessing() {
                       onChange={e => setMobileNetworkDelayMinutes(Number(e.target.value))}
                       className="w-full accent-orange-600"
                     />
-                    <div className="flex justify-between text-[10px] text-stone-500 font-mono">
+                    <div className="flex justify-between text-[10px] text-[#6B6B6B] font-mono">
                       <span>0m (Instant)</span>
                       <span>15m (Cellular Outage)</span>
                       <span>45m (Extended Offline)</span>
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="block text-xs font-bold text-stone-700 mb-2">Window Grouping Mode:</span>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="block text-xs font-bold text-[#555555] mb-2">Window Grouping Mode:</span>
                     <div className="grid grid-cols-2 gap-2">
                       <button
                         onClick={() => setWindowingModeW1("event_time")}
                         className={`p-2.5 rounded-lg text-xs font-bold border transition-colors ${
                           windowingModeW1 === "event_time"
                             ? "bg-orange-500 text-white border-orange-600 shadow-sm"
-                            : "bg-white text-stone-700 border-stone-300 hover:bg-stone-100"
+                            : "bg-white text-[#555555] border-[#D4D4D8] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         Event-Time Windowing (Accurate)
@@ -712,8 +712,8 @@ export default function DataEngineeringStreamProcessing() {
                         onClick={() => setWindowingModeW1("processing_time")}
                         className={`p-2.5 rounded-lg text-xs font-bold border transition-colors ${
                           windowingModeW1 === "processing_time"
-                            ? "bg-stone-900 text-white border-stone-900 shadow-sm"
-                            : "bg-white text-stone-700 border-stone-300 hover:bg-stone-100"
+                            ? "bg-[#111111] text-white border-[#111111] shadow-sm"
+                            : "bg-white text-[#555555] border-[#D4D4D8] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         Processing-Time Windowing (Flawed)
@@ -724,25 +724,25 @@ export default function DataEngineeringStreamProcessing() {
 
                 {/* Visual Pipeline Progression */}
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
-                  <div className="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs font-mono">
-                    <div className="text-[10px] uppercase font-bold text-blue-700">1. Mobile Client</div>
-                    <div className="text-stone-900 font-bold mt-1">Delivery Completed</div>
-                    <div className="text-blue-900 mt-2">Timestamp: <span className="font-bold">{w1EventScenario.eventTimeStr}</span></div>
-                    <div className="text-[10px] text-blue-600 mt-0.5">Event Time (Fact)</div>
+                  <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs font-mono">
+                    <div className="text-[10px] uppercase font-bold text-[#111111]">1. Mobile Client</div>
+                    <div className="text-[#111111] font-bold mt-1">Delivery Completed</div>
+                    <div className="text-[#111111] mt-2">Timestamp: <span className="font-bold">{w1EventScenario.eventTimeStr}</span></div>
+                    <div className="text-[10px] text-[#111111] mt-0.5">Event Time (Fact)</div>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-stone-100 border border-stone-300 text-xs font-mono">
-                    <div className="text-[10px] uppercase font-bold text-stone-600">2. Cellular Delay</div>
-                    <div className="text-stone-900 font-bold mt-1">Offline Buffer</div>
-                    <div className="text-stone-700 mt-2">Latency: <span className="font-bold">{mobileNetworkDelayMinutes} min</span></div>
-                    <div className="text-[10px] text-stone-500 mt-0.5">Network disconnected</div>
+                  <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#D4D4D8] text-xs font-mono">
+                    <div className="text-[10px] uppercase font-bold text-[#555555]">2. Cellular Delay</div>
+                    <div className="text-[#111111] font-bold mt-1">Offline Buffer</div>
+                    <div className="text-[#555555] mt-2">Latency: <span className="font-bold">{mobileNetworkDelayMinutes} min</span></div>
+                    <div className="text-[10px] text-[#6B6B6B] mt-0.5">Network disconnected</div>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-purple-50 border border-purple-200 text-xs font-mono">
-                    <div className="text-[10px] uppercase font-bold text-purple-700">3. Flink Operator</div>
-                    <div className="text-stone-900 font-bold mt-1">Execution Clock</div>
-                    <div className="text-purple-900 mt-2">Timestamp: <span className="font-bold">{w1EventScenario.processingTimeStr}</span></div>
-                    <div className="text-[10px] text-purple-600 mt-0.5">Processing Time (Arrival)</div>
+                  <div className="p-3.5 rounded-xl bg-[#FFF4EE] border border-[#FFD4C0] text-xs font-mono">
+                    <div className="text-[10px] uppercase font-bold text-[#C2410C]">3. Flink Operator</div>
+                    <div className="text-[#111111] font-bold mt-1">Execution Clock</div>
+                    <div className="text-[#9A3412] mt-2">Timestamp: <span className="font-bold">{w1EventScenario.processingTimeStr}</span></div>
+                    <div className="text-[10px] text-[#C2410C] mt-0.5">Processing Time (Arrival)</div>
                   </div>
 
                   <div className={`p-3.5 rounded-xl border text-xs font-mono ${
@@ -753,7 +753,7 @@ export default function DataEngineeringStreamProcessing() {
                     }`}>
                       4. Assigned Window
                     </div>
-                    <div className="text-stone-900 font-bold mt-1">{w1EventScenario.assignedWindow}</div>
+                    <div className="text-[#111111] font-bold mt-1">{w1EventScenario.assignedWindow}</div>
                     <div className={`mt-2 font-bold text-[11px] ${
                       w1EventScenario.isAccurate ? "text-emerald-800" : "text-red-800"
                     }`}>
@@ -762,7 +762,7 @@ export default function DataEngineeringStreamProcessing() {
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 text-xs text-stone-700 leading-relaxed">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555] leading-relaxed">
                   <span className="font-bold">Architectural Takeaway:</span> In a distributed pipeline, network latency, device disconnections, and worker retries cause records to arrive with unpredictable delays. Processing time places the record into whenever the server executed it ({w1EventScenario.processingTimeStr}), falsifying hourly sales analytics. Event time uses the physical event origin timestamp ({w1EventScenario.eventTimeStr}), placing the transaction into its genuine historical window (10:00–10:05).
                 </div>
               </div>
@@ -770,14 +770,14 @@ export default function DataEngineeringStreamProcessing() {
 
             {/* WORKBENCH 2: WINDOWING LAB */}
             {activeWorkbench === "windowing_lab" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-4">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-4">
                   <div>
-                    <h2 className="text-xl sm:text-2xl font-bold text-stone-900 flex items-center gap-2">
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#111111] flex items-center gap-2">
                       <Split className="text-orange-500" />
                       <span>Interactive Windowing Laboratory</span>
                     </h2>
-                    <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                    <p className="text-xs sm:text-sm text-[#555555] mt-1">
                       Compare Tumbling (fixed non-overlapping), Sliding (overlapping rolling intervals), and Session (activity-driven gap) windows.
                     </p>
                   </div>
@@ -790,7 +790,7 @@ export default function DataEngineeringStreamProcessing() {
                     </button>
                     <button
                       onClick={handleResetW2Events}
-                      className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-200 flex items-center gap-1"
+                      className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555] border border-[#E5E5E5] flex items-center gap-1"
                     >
                       <RotateCcw size={12} />
                       <span>Reset</span>
@@ -810,8 +810,8 @@ export default function DataEngineeringStreamProcessing() {
                       onClick={() => setSelectedWindowType(w.id)}
                       className={`px-4 py-2.5 rounded-xl text-left border transition-all ${
                         selectedWindowType === w.id
-                          ? "bg-stone-900 text-white border-stone-900 shadow-sm"
-                          : "bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100"
+                          ? "bg-[#111111] text-white border-[#111111] shadow-sm"
+                          : "bg-[#FAFAFA] text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                       }`}
                     >
                       <div className="text-xs font-bold">{w.label}</div>
@@ -822,15 +822,15 @@ export default function DataEngineeringStreamProcessing() {
 
                 {/* Stream Timeline Representation */}
                 <div className="space-y-2">
-                  <div className="text-xs font-bold text-stone-800 uppercase tracking-wider font-mono">
+                  <div className="text-xs font-bold text-[#111111] uppercase tracking-wider font-mono">
                     Incoming Order Event Stream (user: u-101)
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-7 gap-2">
                     {w2Events.map(evt => (
-                      <div key={evt.id} className="p-2.5 rounded-lg bg-stone-50 border border-stone-200 text-center font-mono text-xs">
+                      <div key={evt.id} className="p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] text-center font-mono text-xs">
                         <span className="font-bold text-orange-600 block">{evt.id}</span>
-                        <span className="text-stone-900 text-[11px] block">{evt.time}</span>
-                        <span className="text-stone-500 text-[10px]">₹{evt.amount}</span>
+                        <span className="text-[#111111] text-[11px] block">{evt.time}</span>
+                        <span className="text-[#6B6B6B] text-[10px]">₹{evt.amount}</span>
                       </div>
                     ))}
                   </div>
@@ -838,7 +838,7 @@ export default function DataEngineeringStreamProcessing() {
 
                 {/* Window Partition Results */}
                 <div className="space-y-3">
-                  <div className="text-xs font-bold text-stone-800 uppercase tracking-wider font-mono">
+                  <div className="text-xs font-bold text-[#111111] uppercase tracking-wider font-mono">
                     Calculated Window Partitions &amp; Aggregates
                   </div>
 
@@ -846,26 +846,26 @@ export default function DataEngineeringStreamProcessing() {
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       <div className="p-4 rounded-xl bg-orange-50/60 border border-orange-200">
                         <div className="text-xs font-bold text-orange-950 font-mono">Window 1: 10:00 – 10:05</div>
-                        <div className="text-xs text-stone-600 mt-2 space-y-1 font-mono">
+                        <div className="text-xs text-[#555555] mt-2 space-y-1 font-mono">
                           <div>Events: E1, E2, E3, E4 {w2Events.some(e => e.id === "E_INTERVENE") ? "" : ""}</div>
                           <div>Total Orders: 4</div>
-                          <div className="font-bold text-stone-900 text-sm">Revenue: ₹7,600</div>
+                          <div className="font-bold text-[#111111] text-sm">Revenue: ₹7,600</div>
                         </div>
                       </div>
                       <div className="p-4 rounded-xl bg-orange-50/60 border border-orange-200">
                         <div className="text-xs font-bold text-orange-950 font-mono">Window 2: 10:05 – 10:10</div>
-                        <div className="text-xs text-stone-600 mt-2 space-y-1 font-mono">
+                        <div className="text-xs text-[#555555] mt-2 space-y-1 font-mono">
                           <div>Events: {w2Events.some(e => e.id === "E_INTERVENE") ? "E_INTERVENE (10:07)" : "None (Empty Window)"}</div>
                           <div>Total Orders: {w2Events.some(e => e.id === "E_INTERVENE") ? 1 : 0}</div>
-                          <div className="font-bold text-stone-900 text-sm">Revenue: ₹{w2Events.some(e => e.id === "E_INTERVENE") ? "1,200" : "0"}</div>
+                          <div className="font-bold text-[#111111] text-sm">Revenue: ₹{w2Events.some(e => e.id === "E_INTERVENE") ? "1,200" : "0"}</div>
                         </div>
                       </div>
                       <div className="p-4 rounded-xl bg-orange-50/60 border border-orange-200">
                         <div className="text-xs font-bold text-orange-950 font-mono">Window 3: 10:10 – 10:20</div>
-                        <div className="text-xs text-stone-600 mt-2 space-y-1 font-mono">
+                        <div className="text-xs text-[#555555] mt-2 space-y-1 font-mono">
                           <div>Events: E5, E6</div>
                           <div>Total Orders: 2</div>
-                          <div className="font-bold text-stone-900 text-sm">Revenue: ₹6,400</div>
+                          <div className="font-bold text-[#111111] text-sm">Revenue: ₹6,400</div>
                         </div>
                       </div>
                     </div>
@@ -874,29 +874,29 @@ export default function DataEngineeringStreamProcessing() {
                   {selectedWindowType === "sliding" && (
                     <div className="space-y-3">
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div className="p-4 rounded-xl bg-purple-50/70 border border-purple-200">
-                          <div className="text-xs font-bold text-purple-950 font-mono">Win A: 10:00 – 10:10</div>
-                          <div className="text-xs text-stone-700 mt-2 space-y-1 font-mono">
+                        <div className="p-4 rounded-xl bg-[#FFF4EE]/70 border border-[#FFD4C0]">
+                          <div className="text-xs font-bold text-[#9A3412] font-mono">Win A: 10:00 – 10:10</div>
+                          <div className="text-xs text-[#555555] mt-2 space-y-1 font-mono">
                             <div>Events: E1, E2, E3, E4 {w2Events.some(e => e.id === "E_INTERVENE") ? "+ E_INTERVENE" : ""}</div>
-                            <div className="font-bold text-stone-900">Revenue: ₹{w2Events.some(e => e.id === "E_INTERVENE") ? "8,800" : "7,600"}</div>
+                            <div className="font-bold text-[#111111]">Revenue: ₹{w2Events.some(e => e.id === "E_INTERVENE") ? "8,800" : "7,600"}</div>
                           </div>
                         </div>
-                        <div className="p-4 rounded-xl bg-purple-50/70 border border-purple-200">
-                          <div className="text-xs font-bold text-purple-950 font-mono">Win B: 10:05 – 10:15</div>
-                          <div className="text-xs text-stone-700 mt-2 space-y-1 font-mono">
+                        <div className="p-4 rounded-xl bg-[#FFF4EE]/70 border border-[#FFD4C0]">
+                          <div className="text-xs font-bold text-[#9A3412] font-mono">Win B: 10:05 – 10:15</div>
+                          <div className="text-xs text-[#555555] mt-2 space-y-1 font-mono">
                             <div>Events: {w2Events.some(e => e.id === "E_INTERVENE") ? "E_INTERVENE, E5" : "E5"}</div>
-                            <div className="font-bold text-stone-900">Revenue: ₹{w2Events.some(e => e.id === "E_INTERVENE") ? "3,100" : "1,900"}</div>
+                            <div className="font-bold text-[#111111]">Revenue: ₹{w2Events.some(e => e.id === "E_INTERVENE") ? "3,100" : "1,900"}</div>
                           </div>
                         </div>
-                        <div className="p-4 rounded-xl bg-purple-50/70 border border-purple-200">
-                          <div className="text-xs font-bold text-purple-950 font-mono">Win C: 10:10 – 10:20</div>
-                          <div className="text-xs text-stone-700 mt-2 space-y-1 font-mono">
+                        <div className="p-4 rounded-xl bg-[#FFF4EE]/70 border border-[#FFD4C0]">
+                          <div className="text-xs font-bold text-[#9A3412] font-mono">Win C: 10:10 – 10:20</div>
+                          <div className="text-xs text-[#555555] mt-2 space-y-1 font-mono">
                             <div>Events: E5, E6</div>
-                            <div className="font-bold text-stone-900">Revenue: ₹6,400</div>
+                            <div className="font-bold text-[#111111]">Revenue: ₹6,400</div>
                           </div>
                         </div>
                       </div>
-                      <div className="text-xs text-purple-900 font-semibold bg-purple-100/60 p-3 rounded-lg border border-purple-200">
+                      <div className="text-xs text-[#9A3412] font-semibold bg-[#FFF4EE]/60 p-3 rounded-lg border border-[#FFD4C0]">
                         Notice: Event E5 (10:14:10) is duplicated across both Win B (10:05–10:15) and Win C (10:10–10:20). Sliding windows increase state memory requirements because records belong to multiple concurrent intervals!
                       </div>
                     </div>
@@ -914,25 +914,25 @@ export default function DataEngineeringStreamProcessing() {
                             <div>Events: E1, E2, E3, E4, E_INTERVENE, E5, E6 (All 7 events merged)</div>
                             <div>Inactivity gap between E4 (10:02:40) and E_INTERVENE (10:07:00) is 4m 20s (&lt; 10m).</div>
                             <div>Inactivity gap between E_INTERVENE (10:07:00) and E5 (10:14:10) is 7m 10s (&lt; 10m).</div>
-                            <div className="font-bold text-stone-900 text-sm mt-2">Combined Session Revenue: ₹15,200</div>
+                            <div className="font-bold text-[#111111] text-sm mt-2">Combined Session Revenue: ₹15,200</div>
                           </div>
                         </div>
                       ) : (
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                          <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                            <div className="text-xs font-bold text-stone-900 font-mono">Session 1: 10:00:05 – 10:12:40</div>
-                            <div className="text-xs text-stone-600 mt-2 space-y-1 font-mono">
+                          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                            <div className="text-xs font-bold text-[#111111] font-mono">Session 1: 10:00:05 – 10:12:40</div>
+                            <div className="text-xs text-[#555555] mt-2 space-y-1 font-mono">
                               <div>Events: E1, E2, E3, E4 (Active browsing)</div>
                               <div>Duration: 2m 35s (+10m inactivity timeout)</div>
-                              <div className="font-bold text-stone-900">Revenue: ₹7,600</div>
+                              <div className="font-bold text-[#111111]">Revenue: ₹7,600</div>
                             </div>
                           </div>
-                          <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                            <div className="text-xs font-bold text-stone-900 font-mono">Session 2: 10:14:10 – 10:26:00</div>
-                            <div className="text-xs text-stone-600 mt-2 space-y-1 font-mono">
+                          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                            <div className="text-xs font-bold text-[#111111] font-mono">Session 2: 10:14:10 – 10:26:00</div>
+                            <div className="text-xs text-[#555555] mt-2 space-y-1 font-mono">
                               <div>Events: E5, E6 (Return visit)</div>
                               <div>Gap from Session 1: 11m 30s (&gt; 10m inactivity gap)</div>
-                              <div className="font-bold text-stone-900">Revenue: ₹6,400</div>
+                              <div className="font-bold text-[#111111]">Revenue: ₹6,400</div>
                             </div>
                           </div>
                         </div>
@@ -945,29 +945,29 @@ export default function DataEngineeringStreamProcessing() {
 
             {/* WORKBENCH 3: WATERMARKS & ALLOWED LATENESS */}
             {activeWorkbench === "watermark_lateness" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-4">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-4">
                   <div>
-                    <h2 className="text-xl sm:text-2xl font-bold text-stone-900 flex items-center gap-2">
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#111111] flex items-center gap-2">
                       <Activity className="text-orange-500" />
                       <span>Watermark Progression &amp; Late-Data Sieve</span>
                     </h2>
-                    <p className="text-xs sm:text-sm text-stone-600 mt-1">
-                      Event time progresses via <code className="bg-stone-100 px-1 py-0.5 rounded font-mono text-xs">Watermark = max(EventTime) - AllowedDelay</code>. Test allowed lateness and side outputs.
+                    <p className="text-xs sm:text-sm text-[#555555] mt-1">
+                      Event time progresses via <code className="bg-[#F4F4F5] px-1 py-0.5 rounded font-mono text-xs">Watermark = max(EventTime) - AllowedDelay</code>. Test allowed lateness and side outputs.
                     </p>
                   </div>
                 </div>
 
                 {/* Watermark Calculation Metrics */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-semibold text-stone-500 uppercase tracking-wider block mb-1">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-semibold text-[#6B6B6B] uppercase tracking-wider block mb-1">
                       Max Observed Event Time
                     </span>
-                    <div className="text-2xl font-extrabold font-mono text-stone-900">
+                    <div className="text-2xl font-extrabold font-mono text-[#111111]">
                       10:{Math.floor(maxEventTimeMin).toString().padStart(2, "0")}:{Math.round((maxEventTimeMin % 1) * 60).toString().padStart(2, "0")}
                     </div>
-                    <span className="text-[11px] text-stone-500">Highest timestamp seen</span>
+                    <span className="text-[11px] text-[#6B6B6B]">Highest timestamp seen</span>
                   </div>
 
                   <div className="p-4 rounded-xl bg-orange-50/70 border border-orange-200">
@@ -980,20 +980,20 @@ export default function DataEngineeringStreamProcessing() {
                     <span className="text-[11px] text-orange-800">Allowed out-of-order delay</span>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-blue-50/70 border border-blue-200">
-                    <span className="text-xs font-semibold text-blue-800 uppercase tracking-wider block mb-1">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA]/70 border border-[#E5E5E5]">
+                    <span className="text-xs font-semibold text-[#111111] uppercase tracking-wider block mb-1">
                       Current Watermark Progress
                     </span>
-                    <div className="text-2xl font-extrabold font-mono text-blue-950">
+                    <div className="text-2xl font-extrabold font-mono text-[#111111]">
                       10:{Math.floor(currentWatermarkMin).toString().padStart(2, "0")}:{Math.round((currentWatermarkMin % 1) * 60).toString().padStart(2, "0")}
                     </div>
-                    <span className="text-[11px] text-blue-800">Finalized boundary</span>
+                    <span className="text-[11px] text-[#111111]">Finalized boundary</span>
                   </div>
                 </div>
 
                 {/* Inject Late Data Controls */}
-                <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 flex flex-wrap items-center justify-between gap-3">
-                  <span className="text-xs font-bold text-stone-800">Inject Test Events:</span>
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-3">
+                  <span className="text-xs font-bold text-[#111111]">Inject Test Events:</span>
                   <div className="flex gap-2">
                     <button
                       onClick={() => handleInjectLateEvent("mild_late")}
@@ -1011,9 +1011,9 @@ export default function DataEngineeringStreamProcessing() {
                 </div>
 
                 {/* Stream Events Table & Late Sieve Verdict */}
-                <div className="overflow-x-auto rounded-xl border border-stone-200 bg-white">
+                <div className="overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
                   <table className="w-full text-left text-xs sm:text-sm">
-                    <thead className="bg-stone-50 border-b border-stone-200 font-semibold text-stone-800">
+                    <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] font-semibold text-[#111111]">
                       <tr>
                         <th className="px-4 py-2.5">Event ID</th>
                         <th className="px-4 py-2.5">Event Timestamp</th>
@@ -1022,7 +1022,7 @@ export default function DataEngineeringStreamProcessing() {
                         <th className="px-4 py-2.5 text-right">Engine Classification</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200 font-mono text-xs">
+                    <tbody className="divide-y divide-[#E5E5E5] font-mono text-xs">
                       {w3StreamEvents.map(evt => {
                         const isBeforeWatermark = evt.timeMin < currentWatermarkMin;
                         const isSeverelyLate = evt.timeMin < (currentWatermarkMin - allowedLatenessMinutes);
@@ -1036,10 +1036,10 @@ export default function DataEngineeringStreamProcessing() {
 
                         return (
                           <tr key={evt.id}>
-                            <td className="px-4 py-2 text-stone-900 font-bold">{evt.id}</td>
-                            <td className="px-4 py-2 text-stone-700">{evt.time}</td>
-                            <td className="px-4 py-2 text-stone-500">{evt.arrival}</td>
-                            <td className="px-4 py-2 text-stone-600">
+                            <td className="px-4 py-2 text-[#111111] font-bold">{evt.id}</td>
+                            <td className="px-4 py-2 text-[#555555]">{evt.time}</td>
+                            <td className="px-4 py-2 text-[#6B6B6B]">{evt.arrival}</td>
+                            <td className="px-4 py-2 text-[#555555]">
                               {evt.timeMin < currentWatermarkMin ? "Behind Watermark (Late)" : "Ahead of Watermark"}
                             </td>
                             <td className="px-4 py-2 text-right">{badge}</td>
@@ -1054,15 +1054,15 @@ export default function DataEngineeringStreamProcessing() {
 
             {/* WORKBENCH 4: STATEFUL STREAMS & ROCKSDB TTL */}
             {activeWorkbench === "stateful_ttl" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-4">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-4">
                   <div>
-                    <h2 className="text-xl sm:text-2xl font-bold text-stone-900 flex items-center gap-2">
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#111111] flex items-center gap-2">
                       <Database className="text-orange-500" />
                       <span>Stateful Stream Processing &amp; RocksDB State TTL</span>
                     </h2>
-                    <p className="text-xs sm:text-sm text-stone-600 mt-1">
-                      Observe how keyed state (<code className="bg-stone-100 px-1 py-0.5 rounded font-mono text-xs">keyBy(customerId)</code>) tracks customer metrics, and how State TTL evicts inactive keys to prevent unbounded memory growth.
+                    <p className="text-xs sm:text-sm text-[#555555] mt-1">
+                      Observe how keyed state (<code className="bg-[#F4F4F5] px-1 py-0.5 rounded font-mono text-xs">keyBy(customerId)</code>) tracks customer metrics, and how State TTL evicts inactive keys to prevent unbounded memory growth.
                     </p>
                   </div>
                   <div className="flex gap-2">
@@ -1075,7 +1075,7 @@ export default function DataEngineeringStreamProcessing() {
                     </button>
                     <button
                       onClick={handleResetStateStore}
-                      className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-200 flex items-center gap-1"
+                      className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555] border border-[#E5E5E5] flex items-center gap-1"
                     >
                       <RotateCcw size={12} />
                       <span>Reset</span>
@@ -1085,39 +1085,39 @@ export default function DataEngineeringStreamProcessing() {
 
                 {/* State Engine Status */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-semibold text-stone-500 uppercase tracking-wider block mb-1">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-semibold text-[#6B6B6B] uppercase tracking-wider block mb-1">
                       Engine Logical Clock
                     </span>
-                    <div className="text-2xl font-extrabold font-mono text-stone-900">{simulatedEngineClockMin} min</div>
-                    <span className="text-[11px] text-stone-500">Internal coordinator timestamp</span>
+                    <div className="text-2xl font-extrabold font-mono text-[#111111]">{simulatedEngineClockMin} min</div>
+                    <span className="text-[11px] text-[#6B6B6B]">Internal coordinator timestamp</span>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-semibold text-stone-500 uppercase tracking-wider block mb-1">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-semibold text-[#6B6B6B] uppercase tracking-wider block mb-1">
                       Configured State TTL
                     </span>
                     <div className="text-2xl font-extrabold font-mono text-orange-600">{ttlWindowMinutes} min</div>
-                    <span className="text-[11px] text-stone-500">Inactivity expiration threshold</span>
+                    <span className="text-[11px] text-[#6B6B6B]">Inactivity expiration threshold</span>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-semibold text-stone-500 uppercase tracking-wider block mb-1">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-semibold text-[#6B6B6B] uppercase tracking-wider block mb-1">
                       Backend State Store
                     </span>
-                    <div className="text-base font-extrabold font-mono text-stone-900 mt-1">RocksDB (LSM-Tree)</div>
+                    <div className="text-base font-extrabold font-mono text-[#111111] mt-1">RocksDB (LSM-Tree)</div>
                     <span className="text-[11px] text-emerald-700 font-semibold">Incremental Checkpointing Active</span>
                   </div>
                 </div>
 
                 {/* Keyed State Table */}
                 <div className="space-y-3">
-                  <div className="text-xs font-bold text-stone-800 uppercase tracking-wider font-mono">
+                  <div className="text-xs font-bold text-[#111111] uppercase tracking-wider font-mono">
                     RocksDB Keyed State Table (Keyed by <code className="text-orange-600">customer_id</code>)
                   </div>
-                  <div className="overflow-x-auto rounded-xl border border-stone-200 bg-white">
+                  <div className="overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
                     <table className="w-full text-left text-xs sm:text-sm">
-                      <thead className="bg-stone-50 border-b border-stone-200 font-semibold text-stone-800">
+                      <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] font-semibold text-[#111111]">
                         <tr>
                           <th className="px-4 py-2.5">Key (Customer ID)</th>
                           <th className="px-4 py-2.5">Transaction Count</th>
@@ -1127,15 +1127,15 @@ export default function DataEngineeringStreamProcessing() {
                           <th className="px-4 py-2.5 text-right">Send Event</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-200 font-mono text-xs">
+                      <tbody className="divide-y divide-[#E5E5E5] font-mono text-xs">
                         {Object.entries(customerStateStore).map(([custId, data]) => {
                           const isEvicted = data.status === "EVICTED_TTL";
                           return (
-                            <tr key={custId} className={isEvicted ? "bg-stone-50 opacity-50" : ""}>
-                              <td className="px-4 py-2 text-stone-900 font-bold">{custId}</td>
-                              <td className="px-4 py-2 text-stone-700">{data.count} txns</td>
-                              <td className="px-4 py-2 text-stone-900 font-semibold">₹{data.total}</td>
-                              <td className="px-4 py-2 text-stone-500">{data.lastUpdatedMin} min</td>
+                            <tr key={custId} className={isEvicted ? "bg-[#FAFAFA] opacity-50" : ""}>
+                              <td className="px-4 py-2 text-[#111111] font-bold">{custId}</td>
+                              <td className="px-4 py-2 text-[#555555]">{data.count} txns</td>
+                              <td className="px-4 py-2 text-[#111111] font-semibold">₹{data.total}</td>
+                              <td className="px-4 py-2 text-[#6B6B6B]">{data.lastUpdatedMin} min</td>
                               <td className="px-4 py-2">
                                 <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                                   isEvicted ? "bg-red-100 text-red-800" : "bg-emerald-100 text-emerald-800"
@@ -1146,7 +1146,7 @@ export default function DataEngineeringStreamProcessing() {
                               <td className="px-4 py-2 text-right">
                                 <button
                                   onClick={() => handleCustomerTransaction(custId, 1000)}
-                                  className="px-2.5 py-1 rounded bg-stone-100 hover:bg-orange-100 hover:text-orange-800 text-stone-800 text-[11px] font-semibold border border-stone-300"
+                                  className="px-2.5 py-1 rounded bg-[#F4F4F5] hover:bg-orange-100 hover:text-orange-800 text-[#111111] text-[11px] font-semibold border border-[#D4D4D8]"
                                 >
                                   + ₹1,000 Txn
                                 </button>
@@ -1163,15 +1163,15 @@ export default function DataEngineeringStreamProcessing() {
 
             {/* WORKBENCH 5: STREAM-STREAM JOIN ENGINE */}
             {activeWorkbench === "stream_joins" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-4">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-4">
                   <div>
-                    <h2 className="text-xl sm:text-2xl font-bold text-stone-900 flex items-center gap-2">
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#111111] flex items-center gap-2">
                       <Merge className="text-orange-500" />
                       <span>Stream-Stream Join &amp; State Buffering Engine</span>
                     </h2>
-                    <p className="text-xs sm:text-sm text-stone-600 mt-1">
-                      Join unbounded <code className="bg-stone-100 px-1 py-0.5 rounded font-mono text-xs">orders</code> and <code className="bg-stone-100 px-1 py-0.5 rounded font-mono text-xs">payments</code> streams within a 30-minute interval window.
+                    <p className="text-xs sm:text-sm text-[#555555] mt-1">
+                      Join unbounded <code className="bg-[#F4F4F5] px-1 py-0.5 rounded font-mono text-xs">orders</code> and <code className="bg-[#F4F4F5] px-1 py-0.5 rounded font-mono text-xs">payments</code> streams within a 30-minute interval window.
                     </p>
                   </div>
                 </div>
@@ -1179,17 +1179,17 @@ export default function DataEngineeringStreamProcessing() {
                 {/* Left Stream vs Right Stream */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {/* Orders Stream Buffer */}
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-stone-800 font-mono">Stream A: orders Topic</span>
-                      <span className="text-[10px] text-stone-500 font-mono">State Retention: 30m</span>
+                      <span className="text-xs font-bold text-[#111111] font-mono">Stream A: orders Topic</span>
+                      <span className="text-[10px] text-[#6B6B6B] font-mono">State Retention: 30m</span>
                     </div>
                     <div className="space-y-1.5 max-h-40 overflow-y-auto [scrollbar-width:thin]">
                       {orderStream.map(ord => (
-                        <div key={ord.order_id} className="p-2.5 rounded-lg bg-white border border-stone-200 text-xs font-mono flex items-center justify-between">
+                        <div key={ord.order_id} className="p-2.5 rounded-lg bg-white border border-[#E5E5E5] text-xs font-mono flex items-center justify-between">
                           <div>
-                            <span className="font-bold text-stone-900">Order {ord.order_id}</span>
-                            <span className="text-stone-500 text-[11px] block">{ord.time} · ₹{ord.amount}</span>
+                            <span className="font-bold text-[#111111]">Order {ord.order_id}</span>
+                            <span className="text-[#6B6B6B] text-[11px] block">{ord.time} · ₹{ord.amount}</span>
                           </div>
                           <div>
                             {ord.matched ? (
@@ -1209,19 +1209,19 @@ export default function DataEngineeringStreamProcessing() {
                   </div>
 
                   {/* Payments Stream Buffer */}
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-stone-800 font-mono">Stream B: payments Topic</span>
-                      <span className="text-[10px] text-stone-500 font-mono">Keyed by order_id</span>
+                      <span className="text-xs font-bold text-[#111111] font-mono">Stream B: payments Topic</span>
+                      <span className="text-[10px] text-[#6B6B6B] font-mono">Keyed by order_id</span>
                     </div>
                     <div className="space-y-1.5 max-h-40 overflow-y-auto [scrollbar-width:thin]">
                       {paymentStream.map(pay => (
-                        <div key={pay.payment_id} className="p-2.5 rounded-lg bg-white border border-stone-200 text-xs font-mono flex items-center justify-between">
+                        <div key={pay.payment_id} className="p-2.5 rounded-lg bg-white border border-[#E5E5E5] text-xs font-mono flex items-center justify-between">
                           <div>
-                            <span className="font-bold text-purple-900">Payment {pay.payment_id}</span>
-                            <span className="text-stone-500 text-[11px] block">For Order: {pay.order_id} · {pay.time}</span>
+                            <span className="font-bold text-[#9A3412]">Payment {pay.payment_id}</span>
+                            <span className="text-[#6B6B6B] text-[11px] block">For Order: {pay.order_id} · {pay.time}</span>
                           </div>
-                          <span className="px-2 py-0.5 rounded bg-purple-100 text-purple-800 text-[10px] font-bold">RECEIVED</span>
+                          <span className="px-2 py-0.5 rounded bg-[#FFF4EE] text-[#C2410C] text-[10px] font-bold">RECEIVED</span>
                         </div>
                       ))}
                     </div>
@@ -1230,7 +1230,7 @@ export default function DataEngineeringStreamProcessing() {
 
                 {/* Joined Stream Output Feed */}
                 <div className="space-y-2">
-                  <div className="text-xs font-bold text-stone-800 uppercase tracking-wider font-mono">
+                  <div className="text-xs font-bold text-[#111111] uppercase tracking-wider font-mono">
                     Materialized Stream-Stream Join Output Feed
                   </div>
                   <div className="space-y-1.5 max-h-48 overflow-y-auto [scrollbar-width:thin]">
@@ -1238,11 +1238,11 @@ export default function DataEngineeringStreamProcessing() {
                       <div key={idx} className="p-3 rounded-xl bg-emerald-50/70 border border-emerald-300 text-xs font-mono flex items-center justify-between">
                         <div>
                           <span className="font-bold text-emerald-950">Matched Order {item.order_id} with Payment {item.payment_id}</span>
-                          <span className="text-stone-600 text-[11px] block">Customer: {item.customer_id} · Amount: ₹{item.amount}</span>
+                          <span className="text-[#555555] text-[11px] block">Customer: {item.customer_id} · Amount: ₹{item.amount}</span>
                         </div>
                         <div className="text-right">
                           <span className="text-[10px] text-emerald-800 font-semibold block">Join Latency: {item.join_latency}</span>
-                          <span className="text-[10px] text-stone-400">{item.payment_time}</span>
+                          <span className="text-[10px] text-neutral-400">{item.payment_time}</span>
                         </div>
                       </div>
                     ))}
@@ -1255,21 +1255,21 @@ export default function DataEngineeringStreamProcessing() {
             {activeWorkbench === "dashboard_quiz" && (
               <div className="space-y-8">
                 {/* PART A: REAL-TIME ANALYTICS DASHBOARD */}
-                <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-4">
+                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-4">
                     <div>
-                      <h2 className="text-xl sm:text-2xl font-bold text-stone-900 flex items-center gap-2">
+                      <h2 className="text-xl sm:text-2xl font-bold text-[#111111] flex items-center gap-2">
                         <BarChart3 className="text-orange-500" />
                         <span>Real-Time E-Commerce Analytics Dashboard</span>
                       </h2>
-                      <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                      <p className="text-xs sm:text-sm text-[#555555] mt-1">
                         Display continuous metrics updated via stream window aggregations. Test Spark output modes.
                       </p>
                     </div>
                     <div className="flex items-center gap-2">
                       <button
                         onClick={handleSimulateBatchTick}
-                        className="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#f97316] text-white hover:bg-orange-600 flex items-center gap-1.5 shadow-sm"
+                        className="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#FF6B2C] text-white hover:bg-orange-600 flex items-center gap-1.5 shadow-sm"
                       >
                         <Zap size={13} />
                         <span>Simulate Micro-Batch (+Tick)</span>
@@ -1278,8 +1278,8 @@ export default function DataEngineeringStreamProcessing() {
                   </div>
 
                   {/* Output Mode Switcher */}
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 flex flex-wrap items-center justify-between gap-3">
-                    <span className="text-xs font-bold text-stone-700">Spark Output Mode:</span>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-3">
+                    <span className="text-xs font-bold text-[#555555]">Spark Output Mode:</span>
                     <div className="grid grid-cols-3 gap-2">
                       {["update", "append", "complete"].map(mode => (
                         <button
@@ -1287,8 +1287,8 @@ export default function DataEngineeringStreamProcessing() {
                           onClick={() => setSparkOutputMode(mode)}
                           className={`px-3 py-1 text-xs font-bold font-mono rounded-lg border transition-colors ${
                             sparkOutputMode === mode
-                              ? "bg-stone-900 text-white border-stone-900"
-                              : "bg-white text-stone-700 border-stone-300 hover:bg-stone-100"
+                              ? "bg-[#111111] text-white border-[#111111]"
+                              : "bg-white text-[#555555] border-[#D4D4D8] hover:bg-[#F4F4F5]"
                           }`}
                         >
                           {mode}
@@ -1299,32 +1299,32 @@ export default function DataEngineeringStreamProcessing() {
 
                   {/* Dashboard Metrics Grid */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                      <span className="text-[11px] font-semibold text-stone-500 uppercase tracking-wider block">Total Orders</span>
-                      <div className="text-2xl font-extrabold font-mono text-stone-900 mt-1">{liveMetrics.totalOrders.toLocaleString()}</div>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <span className="text-[11px] font-semibold text-[#6B6B6B] uppercase tracking-wider block">Total Orders</span>
+                      <div className="text-2xl font-extrabold font-mono text-[#111111] mt-1">{liveMetrics.totalOrders.toLocaleString()}</div>
                       <span className="text-[10px] text-emerald-600 font-semibold">+18% vs yesterday</span>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                      <span className="text-[11px] font-semibold text-stone-500 uppercase tracking-wider block">Live Revenue</span>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <span className="text-[11px] font-semibold text-[#6B6B6B] uppercase tracking-wider block">Live Revenue</span>
                       <div className="text-2xl font-extrabold font-mono text-orange-600 mt-1">₹{(liveMetrics.totalRevenue / 100000).toFixed(1)}L</div>
-                      <span className="text-[10px] text-stone-500 font-mono">₹{liveMetrics.totalRevenue.toLocaleString()}</span>
+                      <span className="text-[10px] text-[#6B6B6B] font-mono">₹{liveMetrics.totalRevenue.toLocaleString()}</span>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                      <span className="text-[11px] font-semibold text-stone-500 uppercase tracking-wider block">Throughput</span>
-                      <div className="text-2xl font-extrabold font-mono text-stone-900 mt-1">{liveMetrics.ordersPerMin} / min</div>
-                      <span className="text-[10px] text-stone-500">1-min rolling tumble</span>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <span className="text-[11px] font-semibold text-[#6B6B6B] uppercase tracking-wider block">Throughput</span>
+                      <div className="text-2xl font-extrabold font-mono text-[#111111] mt-1">{liveMetrics.ordersPerMin} / min</div>
+                      <span className="text-[10px] text-[#6B6B6B]">1-min rolling tumble</span>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                      <span className="text-[11px] font-semibold text-stone-500 uppercase tracking-wider block">Active Users</span>
-                      <div className="text-2xl font-extrabold font-mono text-stone-900 mt-1">{liveMetrics.activeCustomers}</div>
-                      <span className="text-[10px] text-purple-600 font-semibold">10-min session gap</span>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <span className="text-[11px] font-semibold text-[#6B6B6B] uppercase tracking-wider block">Active Users</span>
+                      <div className="text-2xl font-extrabold font-mono text-[#111111] mt-1">{liveMetrics.activeCustomers}</div>
+                      <span className="text-[10px] text-[#C2410C] font-semibold">10-min session gap</span>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                      <span className="text-[11px] font-semibold text-stone-500 uppercase tracking-wider block">Consumer Lag</span>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <span className="text-[11px] font-semibold text-[#6B6B6B] uppercase tracking-wider block">Consumer Lag</span>
                       <div className="text-2xl font-extrabold font-mono text-emerald-700 mt-1">{liveMetrics.consumerLag} msgs</div>
                       <span className="text-[10px] text-emerald-600 font-semibold">Healthy &lt; 50</span>
                     </div>
@@ -1332,14 +1332,14 @@ export default function DataEngineeringStreamProcessing() {
                 </div>
 
                 {/* PART B: 15-QUESTION COMPREHENSIVE CURRICULUM QUIZ */}
-                <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-4">
+                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-4">
                     <div>
-                      <h2 className="text-xl sm:text-2xl font-bold text-stone-900 flex items-center gap-2">
+                      <h2 className="text-xl sm:text-2xl font-bold text-[#111111] flex items-center gap-2">
                         <HelpCircle className="text-orange-500" />
                         <span>Module 17 Mastery Examination (15 Questions)</span>
                       </h2>
-                      <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                      <p className="text-xs sm:text-sm text-[#555555] mt-1">
                         Comprehensive assessment covering event time, watermarks, sliding/session window math, stateful RocksDB TTL, Flink task slots, checkpoint barriers, and Spark output modes.
                       </p>
                     </div>
@@ -1357,12 +1357,12 @@ export default function DataEngineeringStreamProcessing() {
                       const isCorrect = selected === q.correct;
 
                       return (
-                        <div key={q.id} className="p-4 sm:p-5 rounded-xl bg-stone-50 border border-stone-200 space-y-3">
+                        <div key={q.id} className="p-4 sm:p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                           <div className="flex items-start gap-2.5">
-                            <span className="w-6 h-6 rounded-full bg-stone-900 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                            <span className="w-6 h-6 rounded-full bg-[#111111] text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
                               {q.id}
                             </span>
-                            <span className="text-sm sm:text-base font-semibold text-stone-900 leading-snug">
+                            <span className="text-sm sm:text-base font-semibold text-[#111111] leading-snug">
                               {q.q}
                             </span>
                           </div>
@@ -1370,7 +1370,7 @@ export default function DataEngineeringStreamProcessing() {
                           <div className="grid grid-cols-1 gap-2 pt-1">
                             {q.options.map((opt, optIdx) => {
                               const isThisSelected = selected === optIdx;
-                              let btnClass = "bg-white hover:bg-stone-100 text-stone-800 border-stone-200";
+                              let btnClass = "bg-white hover:bg-[#F4F4F5] text-[#111111] border-[#E5E5E5]";
 
                               if (showScore) {
                                 if (optIdx === q.correct) {
@@ -1410,14 +1410,14 @@ export default function DataEngineeringStreamProcessing() {
                     })}
                   </div>
 
-                  <div className="pt-4 border-t border-stone-200 flex flex-wrap items-center justify-between gap-3">
+                  <div className="pt-4 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-3">
                     <button
                       onClick={() => setShowScore(prev => !prev)}
-                      className="px-6 py-2.5 rounded-xl bg-stone-900 hover:bg-black text-white text-xs sm:text-sm font-bold transition-all shadow-sm"
+                      className="px-6 py-2.5 rounded-xl bg-[#111111] hover:bg-black text-white text-xs sm:text-sm font-bold transition-all shadow-sm"
                     >
                       {showScore ? "Hide Answers & Review" : "Submit Examination & Grade"}
                     </button>
-                    <span className="text-xs text-stone-500 font-mono">
+                    <span className="text-xs text-[#6B6B6B] font-mono">
                       Answered: {Object.keys(userAnswers).length} / {quizQuestions.length}
                     </span>
                   </div>

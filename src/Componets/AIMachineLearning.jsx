@@ -823,19 +823,19 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
   }, [activeInterviewCategory]);
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col antialiased selection:bg-[#f97316] selection:text-white pb-24">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col antialiased selection:bg-[#FF6B2C] selection:text-white pb-24">
       {/* Module Navigation Header */}
       <ModuleNav track="ai" currentModuleId="machine-learning" />
 
       {/* Hero Banner */}
-      <div className="relative border-b border-[#e7e3da] bg-[#f5f2eb]/70 pt-8 pb-10 px-4 sm:px-6 lg:px-8">
+      <div className="relative border-b border-[#E5E5E5] bg-[#f5f2eb]/70 pt-8 pb-10 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-wrap items-center gap-2 mb-3">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-orange-100/80 text-orange-800 border border-orange-200">
               <Brain size={13} className="text-orange-600" />
               AI Engineering Track &bull; Module 03
             </span>
-            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-mono font-medium bg-stone-100 text-stone-700 border border-stone-200">
+            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
               <Clock size={12} />
               32&ndash;38 Guided Hours + 15&ndash;20h Labs
             </span>
@@ -844,51 +844,51 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black tracking-tight text-stone-900 mt-2 break-words">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black tracking-tight text-[#111111] mt-2 break-words">
             Machine Learning Fundamentals
           </h1>
-          <p className="mt-3 text-base sm:text-lg text-stone-600 max-w-4xl leading-relaxed">
+          <p className="mt-3 text-base sm:text-lg text-[#555555] max-w-4xl leading-relaxed">
             Transition from mathematical foundations to engineering production ML systems. Master regression algorithms, probabilistic classification, unsupervised geometric clustering, feature engineering pipelines, cross-validation, and rigorous model evaluation.
           </p>
 
           {/* Quick Stats Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
-            <div className="bg-white p-3.5 rounded-xl border border-[#e7e3da] shadow-2xs">
-              <span className="text-[11px] font-mono font-bold uppercase text-stone-500 block">Curriculum</span>
-              <span className="text-xl sm:text-2xl font-black text-stone-900 font-mono">33 Units</span>
-              <span className="text-[10px] text-stone-500 block mt-0.5">Part I to Part VI in-depth</span>
+            <div className="bg-white p-3.5 rounded-xl border border-[#E5E5E5] shadow-2xs">
+              <span className="text-[11px] font-mono font-bold uppercase text-[#6B6B6B] block">Curriculum</span>
+              <span className="text-xl sm:text-2xl font-black text-[#111111] font-mono">33 Units</span>
+              <span className="text-[10px] text-[#6B6B6B] block mt-0.5">Part I to Part VI in-depth</span>
             </div>
-            <div className="bg-white p-3.5 rounded-xl border border-[#e7e3da] shadow-2xs">
-              <span className="text-[11px] font-mono font-bold uppercase text-stone-500 block">Simulators</span>
+            <div className="bg-white p-3.5 rounded-xl border border-[#E5E5E5] shadow-2xs">
+              <span className="text-[11px] font-mono font-bold uppercase text-[#6B6B6B] block">Simulators</span>
               <span className="text-xl sm:text-2xl font-black text-orange-600 font-mono">5 Interactive</span>
-              <span className="text-[10px] text-stone-500 block mt-0.5">Overfit, Sigmoid, Matrix, K-Means, PCA</span>
+              <span className="text-[10px] text-[#6B6B6B] block mt-0.5">Overfit, Sigmoid, Matrix, K-Means, PCA</span>
             </div>
-            <div className="bg-white p-3.5 rounded-xl border border-[#e7e3da] shadow-2xs">
-              <span className="text-[11px] font-mono font-bold uppercase text-stone-500 block">Practical Labs</span>
-              <span className="text-xl sm:text-2xl font-black text-stone-900 font-mono">10 Labs</span>
-              <span className="text-[10px] text-stone-500 block mt-0.5">Scikit-learn runnable code</span>
+            <div className="bg-white p-3.5 rounded-xl border border-[#E5E5E5] shadow-2xs">
+              <span className="text-[11px] font-mono font-bold uppercase text-[#6B6B6B] block">Practical Labs</span>
+              <span className="text-xl sm:text-2xl font-black text-[#111111] font-mono">10 Labs</span>
+              <span className="text-[10px] text-[#6B6B6B] block mt-0.5">Scikit-learn runnable code</span>
             </div>
-            <div className="bg-white p-3.5 rounded-xl border border-[#e7e3da] shadow-2xs">
-              <span className="text-[11px] font-mono font-bold uppercase text-stone-500 block">Capstone Project</span>
+            <div className="bg-white p-3.5 rounded-xl border border-[#E5E5E5] shadow-2xs">
+              <span className="text-[11px] font-mono font-bold uppercase text-[#6B6B6B] block">Capstone Project</span>
               <span className="text-xl sm:text-2xl font-black text-emerald-700 font-mono">10-Step</span>
-              <span className="text-[10px] text-stone-500 block mt-0.5">Student Analytics System</span>
+              <span className="text-[10px] text-[#6B6B6B] block mt-0.5">Student Analytics System</span>
             </div>
           </div>
         </div>
       </div>
 
       {/* Navigation Tabs Bar */}
-      <div className="sticky top-0 z-30 bg-[#faf8f4]/95 backdrop-blur-md border-b border-[#e7e3da] px-4 sm:px-6 lg:px-8">
+      <div className="sticky top-0 z-30 bg-[#faf8f4]/95  border-b border-[#E5E5E5] px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto flex items-center gap-1 sm:gap-2 overflow-x-auto py-2.5 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden touch-pan-x min-w-0">
           <button
             onClick={() => setActiveTab("curriculum")}
             className={`shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap transition-all ${
               activeTab === "curriculum"
-                ? "bg-[#f97316] text-white shadow-xs font-bold"
-                : "text-stone-600 hover:text-stone-900 hover:bg-[#eae6df]"
+                ? "bg-[#FF6B2C] text-white shadow-xs font-bold"
+                : "text-[#555555] hover:text-[#111111] hover:bg-[#eae6df]"
             }`}
           >
-            <BookOpen size={16} className={activeTab === "curriculum" ? "text-white" : "text-stone-400"} />
+            <BookOpen size={16} className={activeTab === "curriculum" ? "text-white" : "text-neutral-400"} />
             Curriculum (33 Units)
           </button>
 
@@ -896,11 +896,11 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
             onClick={() => setActiveTab("interactive-tools")}
             className={`shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap transition-all ${
               activeTab === "interactive-tools"
-                ? "bg-[#f97316] text-white shadow-xs font-bold"
-                : "text-stone-600 hover:text-stone-900 hover:bg-[#eae6df]"
+                ? "bg-[#FF6B2C] text-white shadow-xs font-bold"
+                : "text-[#555555] hover:text-[#111111] hover:bg-[#eae6df]"
             }`}
           >
-            <Sliders size={16} className={activeTab === "interactive-tools" ? "text-white" : "text-stone-400"} />
+            <Sliders size={16} className={activeTab === "interactive-tools" ? "text-white" : "text-neutral-400"} />
             Interactive Simulators (5)
           </button>
 
@@ -908,11 +908,11 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
             onClick={() => setActiveTab("labs")}
             className={`shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap transition-all ${
               activeTab === "labs"
-                ? "bg-[#f97316] text-white shadow-xs font-bold"
-                : "text-stone-600 hover:text-stone-900 hover:bg-[#eae6df]"
+                ? "bg-[#FF6B2C] text-white shadow-xs font-bold"
+                : "text-[#555555] hover:text-[#111111] hover:bg-[#eae6df]"
             }`}
           >
-            <Terminal size={16} className={activeTab === "labs" ? "text-white" : "text-stone-400"} />
+            <Terminal size={16} className={activeTab === "labs" ? "text-white" : "text-neutral-400"} />
             Practical Labs (10)
           </button>
 
@@ -920,11 +920,11 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
             onClick={() => setActiveTab("project")}
             className={`shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap transition-all ${
               activeTab === "project"
-                ? "bg-[#f97316] text-white shadow-xs font-bold"
-                : "text-stone-600 hover:text-stone-900 hover:bg-[#eae6df]"
+                ? "bg-[#FF6B2C] text-white shadow-xs font-bold"
+                : "text-[#555555] hover:text-[#111111] hover:bg-[#eae6df]"
             }`}
           >
-            <ShieldCheck size={16} className={activeTab === "project" ? "text-white" : "text-stone-400"} />
+            <ShieldCheck size={16} className={activeTab === "project" ? "text-white" : "text-neutral-400"} />
             Capstone Project
           </button>
 
@@ -932,11 +932,11 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
             onClick={() => setActiveTab("interview")}
             className={`shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap transition-all ${
               activeTab === "interview"
-                ? "bg-[#f97316] text-white shadow-xs font-bold"
-                : "text-stone-600 hover:text-stone-900 hover:bg-[#eae6df]"
+                ? "bg-[#FF6B2C] text-white shadow-xs font-bold"
+                : "text-[#555555] hover:text-[#111111] hover:bg-[#eae6df]"
             }`}
           >
-            <Sparkles size={16} className={activeTab === "interview" ? "text-white" : "text-stone-400"} />
+            <Sparkles size={16} className={activeTab === "interview" ? "text-white" : "text-neutral-400"} />
             Interview Prep (40+)
           </button>
 
@@ -944,11 +944,11 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
             onClick={() => setActiveTab("quiz")}
             className={`shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap transition-all ${
               activeTab === "quiz"
-                ? "bg-[#f97316] text-white shadow-xs font-bold"
-                : "text-stone-600 hover:text-stone-900 hover:bg-[#eae6df]"
+                ? "bg-[#FF6B2C] text-white shadow-xs font-bold"
+                : "text-[#555555] hover:text-[#111111] hover:bg-[#eae6df]"
             }`}
           >
-            <Award size={16} className={activeTab === "quiz" ? "text-white" : "text-stone-400"} />
+            <Award size={16} className={activeTab === "quiz" ? "text-white" : "text-neutral-400"} />
             Assessment Quiz
           </button>
 
@@ -956,11 +956,11 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
             onClick={() => setActiveTab("resources")}
             className={`shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap transition-all ${
               activeTab === "resources"
-                ? "bg-[#f97316] text-white shadow-xs font-bold"
-                : "text-stone-600 hover:text-stone-900 hover:bg-[#eae6df]"
+                ? "bg-[#FF6B2C] text-white shadow-xs font-bold"
+                : "text-[#555555] hover:text-[#111111] hover:bg-[#eae6df]"
             }`}
           >
-            <ExternalLink size={16} className={activeTab === "resources" ? "text-white" : "text-stone-400"} />
+            <ExternalLink size={16} className={activeTab === "resources" ? "text-white" : "text-neutral-400"} />
             University Resources
           </button>
         </div>
@@ -974,12 +974,12 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
         {activeTab === "curriculum" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Sidebar Section List */}
-            <div className="lg:col-span-4 bg-white rounded-2xl border border-[#e7e3da] p-4 shadow-xs relative lg:sticky lg:top-20 max-h-72 sm:max-h-96 lg:max-h-[82vh] flex flex-col">
+            <div className="lg:col-span-4 bg-white rounded-2xl border border-[#E5E5E5] p-4 shadow-xs relative lg:sticky lg:top-20 max-h-72 sm:max-h-96 lg:max-h-[82vh] flex flex-col">
               <div className="mb-3">
-                <span className="text-[10px] font-mono uppercase font-bold text-stone-500 tracking-wider block">
+                <span className="text-[10px] font-mono uppercase font-bold text-[#6B6B6B] tracking-wider block">
                   Curriculum Navigator
                 </span>
-                <h3 className="text-sm font-bold text-stone-900">33 Fundamental Units</h3>
+                <h3 className="text-sm font-bold text-[#111111]">33 Fundamental Units</h3>
               </div>
 
               {/* Part Filter Selector */}
@@ -987,7 +987,7 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
                 <select
                   value={selectedPartFilter}
                   onChange={(e) => setSelectedPartFilter(e.target.value)}
-                  className="w-full text-xs font-mono font-medium bg-[#f5f2eb] border border-[#e7e3da] rounded-xl px-2.5 py-2 text-stone-800 focus:outline-none focus:ring-1 focus:ring-orange-500 cursor-pointer"
+                  className="w-full text-xs font-mono font-medium bg-[#f5f2eb] border border-[#E5E5E5] rounded-xl px-2.5 py-2 text-[#111111] focus:outline-none focus:ring-1 focus:ring-orange-500 cursor-pointer"
                 >
                   <option value="all">All Parts (33 Units)</option>
                   <option value="1">Part I: ML Foundations (Sec 1-7)</option>
@@ -1014,21 +1014,21 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
                       className={`w-full text-left p-2.5 rounded-xl transition-all flex items-start gap-2.5 ${
                         isSelected
                           ? "bg-orange-50 border border-orange-200 text-orange-950 font-bold shadow-2xs"
-                          : "hover:bg-[#f5f2eb] text-stone-700 border border-transparent font-medium"
+                          : "hover:bg-[#f5f2eb] text-[#555555] border border-transparent font-medium"
                       }`}
                     >
                       <span
                         className={`text-[10px] font-mono px-1.5 py-0.5 rounded-md shrink-0 mt-0.5 ${
                           isSelected
                             ? "bg-orange-600 text-white font-bold"
-                            : "bg-[#eae6df] text-stone-600"
+                            : "bg-[#eae6df] text-[#555555]"
                         }`}
                       >
                         {sec.sectionNum.toString().padStart(2, "0")}
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="text-xs leading-snug line-clamp-1">{sec.title}</div>
-                        <div className="text-[10px] text-stone-500 font-mono mt-0.5 flex items-center justify-between">
+                        <div className="text-[10px] text-[#6B6B6B] font-mono mt-0.5 flex items-center justify-between">
                           <span>{sec.tag}</span>
                           <span>{sec.duration}</span>
                         </div>
@@ -1042,17 +1042,17 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
             {/* Section Detailed View */}
             <div className="lg:col-span-8 space-y-6">
               {/* Header Box */}
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-xs">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e7e3da] pb-3 mb-4">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3 mb-4">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 border border-orange-200">
                       Section {activeSection.sectionNum.toString().padStart(2, "0")}
                     </span>
-                    <span className="text-xs font-mono text-stone-500">
+                    <span className="text-xs font-mono text-[#6B6B6B]">
                       {activeSection.partName}
                     </span>
                   </div>
-                  <div className="flex items-center gap-3 text-xs font-mono text-stone-500">
+                  <div className="flex items-center gap-3 text-xs font-mono text-[#6B6B6B]">
                     <span className="flex items-center gap-1">
                       <Clock size={13} /> {activeSection.duration}
                     </span>
@@ -1061,7 +1061,7 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
                   </div>
                 </div>
 
-                <h2 className="text-2xl sm:text-3xl font-black text-stone-900 tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
                   {activeSection.title}
                 </h2>
 
@@ -1073,12 +1073,12 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
                       className={`rounded-xl p-5 border transition-all ${
                         sub.isExercise
                           ? "bg-orange-50/40 border-orange-200/80"
-                          : "bg-[#faf8f4] border-[#e7e3da]"
+                          : "bg-[#faf8f4] border-[#E5E5E5]"
                       }`}
                     >
                       <h4
                         className={`text-base font-bold mb-3 flex items-center gap-2 ${
-                          sub.isExercise ? "text-orange-950" : "text-stone-900"
+                          sub.isExercise ? "text-orange-950" : "text-[#111111]"
                         }`}
                       >
                         {sub.isExercise && <Sparkles size={16} className="text-orange-600 shrink-0" />}
@@ -1087,7 +1087,7 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
 
                       {/* Paragraphs */}
                       {sub.paragraphs.length > 0 && (
-                        <div className="space-y-2 text-stone-700 text-sm leading-relaxed mb-3">
+                        <div className="space-y-2 text-[#555555] text-sm leading-relaxed mb-3">
                           {sub.paragraphs.map((p, pIdx) => (
                             <p key={pIdx}>{p}</p>
                           ))}
@@ -1099,12 +1099,12 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
                         <div className="my-3 space-y-2">
                           {sub.codeBlocks.map((c, cIdx) => (
                             <div key={cIdx} className="relative group">
-                              <pre className="p-3.5 bg-stone-900 text-stone-100 rounded-xl text-xs font-mono overflow-x-auto leading-relaxed border border-stone-800">
+                              <pre className="p-3.5 bg-[#111111] text-neutral-100 rounded-xl text-xs font-mono overflow-x-auto leading-relaxed border border-[#111111]">
                                 <code>{c}</code>
                               </pre>
                               <button
                                 onClick={() => handleCopyCode(c, `${sIdx}-${cIdx}`)}
-                                className="absolute top-2 right-2 p-1.5 rounded-lg bg-stone-800 text-stone-300 hover:text-white border border-stone-700 opacity-0 group-hover:opacity-100 transition-opacity text-[11px] flex items-center gap-1 font-mono"
+                                className="absolute top-2 right-2 p-1.5 rounded-lg bg-[#262626] text-neutral-300 hover:text-white border border-[#3F3F46] opacity-0 group-hover:opacity-100 transition-opacity text-[11px] flex items-center gap-1 font-mono"
                               >
                                 {copiedCodeIdx === `${sIdx}-${cIdx}` ? (
                                   <>
@@ -1123,7 +1123,7 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
 
                       {/* Bullet points */}
                       {sub.bullets.length > 0 && (
-                        <ul className="mt-2 space-y-1.5 text-xs text-stone-600 list-disc list-inside">
+                        <ul className="mt-2 space-y-1.5 text-xs text-[#555555] list-disc list-inside">
                           {sub.bullets.map((b, bIdx) => (
                             <li key={bIdx} className="leading-relaxed">
                               {b}
@@ -1136,23 +1136,23 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
                 </div>
 
                 {/* Next / Previous Navigator */}
-                <div className="flex items-center justify-between pt-6 mt-8 border-t border-[#e7e3da]">
+                <div className="flex items-center justify-between pt-6 mt-8 border-t border-[#E5E5E5]">
                   <button
                     onClick={handlePrevSection}
                     disabled={selectedSectionIdx === 0}
-                    className="px-4 py-2 rounded-xl border border-[#e7e3da] bg-[#f5f2eb] hover:bg-white disabled:opacity-40 text-xs font-mono font-bold text-stone-700 flex items-center gap-2 transition-all cursor-pointer"
+                    className="px-4 py-2 rounded-xl border border-[#E5E5E5] bg-[#f5f2eb] hover:bg-white disabled:opacity-40 text-xs font-mono font-bold text-[#555555] flex items-center gap-2 transition-all cursor-pointer"
                   >
                     <ArrowLeft size={14} /> Previous Section
                   </button>
 
-                  <span className="text-xs font-mono text-stone-500">
+                  <span className="text-xs font-mono text-[#6B6B6B]">
                     {selectedSectionIdx + 1} of {AI_ML_CURRICULUM_SECTIONS.length}
                   </span>
 
                   <button
                     onClick={handleNextSection}
                     disabled={selectedSectionIdx === AI_ML_CURRICULUM_SECTIONS.length - 1}
-                    className="px-4 py-2 rounded-xl bg-stone-900 text-white hover:bg-black disabled:opacity-40 text-xs font-mono font-bold flex items-center gap-2 transition-all shadow-xs cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-[#111111] text-white hover:bg-black disabled:opacity-40 text-xs font-mono font-bold flex items-center gap-2 transition-all shadow-xs cursor-pointer"
                   >
                     Next Section <ArrowRight size={14} />
                   </button>
@@ -1167,14 +1167,14 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
         {/* ================================================================= */}
         {activeTab === "interactive-tools" && (
           <div className="space-y-8">
-            <div className="border-b border-[#e7e3da] pb-4">
+            <div className="border-b border-[#E5E5E5] pb-4">
               <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block">
                 Visual Intuition Laboratories
               </span>
-              <h2 className="text-2xl font-black text-stone-900 mt-1">
+              <h2 className="text-2xl font-black text-[#111111] mt-1">
                 Interactive Machine Learning Visualizers
               </h2>
-              <p className="text-sm text-stone-600 mt-1">
+              <p className="text-sm text-[#555555] mt-1">
                 Manipulate mathematical hypotheses, decision thresholds, centroid shifts, and dimensionality projection in real time.
               </p>
             </div>
@@ -1202,12 +1202,12 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
         {activeTab === "labs" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Lab Selector Sidebar */}
-            <div className="lg:col-span-4 bg-white rounded-2xl border border-[#e7e3da] p-4 shadow-xs relative lg:sticky lg:top-20 max-h-72 sm:max-h-96 lg:max-h-[80vh] flex flex-col">
+            <div className="lg:col-span-4 bg-white rounded-2xl border border-[#E5E5E5] p-4 shadow-xs relative lg:sticky lg:top-20 max-h-72 sm:max-h-96 lg:max-h-[80vh] flex flex-col">
               <div className="mb-3">
-                <span className="text-[10px] font-mono uppercase font-bold text-stone-500 tracking-wider block">
+                <span className="text-[10px] font-mono uppercase font-bold text-[#6B6B6B] tracking-wider block">
                   Laboratory Syllabus
                 </span>
-                <h3 className="text-sm font-bold text-stone-900">10 Hands-on Laboratories</h3>
+                <h3 className="text-sm font-bold text-[#111111]">10 Hands-on Laboratories</h3>
               </div>
 
               <div className="overflow-y-auto space-y-1.5 pr-1 flex-1">
@@ -1220,21 +1220,21 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
                       className={`w-full text-left p-2.5 rounded-xl transition-all flex items-start gap-2.5 ${
                         isSelected
                           ? "bg-orange-50 border border-orange-200 text-orange-950 font-bold shadow-2xs"
-                          : "hover:bg-[#f5f2eb] text-stone-700 border border-transparent font-medium"
+                          : "hover:bg-[#f5f2eb] text-[#555555] border border-transparent font-medium"
                       }`}
                     >
                       <span
                         className={`text-[10px] font-mono px-1.5 py-0.5 rounded-md shrink-0 mt-0.5 ${
                           isSelected
                             ? "bg-orange-600 text-white font-bold"
-                            : "bg-[#eae6df] text-stone-600"
+                            : "bg-[#eae6df] text-[#555555]"
                         }`}
                       >
                         LAB {lab.number}
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="text-xs leading-snug line-clamp-1">{lab.title}</div>
-                        <div className="text-[10px] text-stone-500 font-mono mt-0.5 flex items-center justify-between">
+                        <div className="text-[10px] text-[#6B6B6B] font-mono mt-0.5 flex items-center justify-between">
                           <span>{lab.domain}</span>
                           <span>{lab.duration}</span>
                         </div>
@@ -1247,32 +1247,32 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
 
             {/* Active Lab Details */}
             <div className="lg:col-span-8 space-y-6">
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-xs">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e7e3da] pb-3 mb-4">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3 mb-4">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 border border-orange-200">
                       LAB {activeLab.number}
                     </span>
-                    <span className="text-xs font-mono text-stone-500">{activeLab.domain}</span>
+                    <span className="text-xs font-mono text-[#6B6B6B]">{activeLab.domain}</span>
                   </div>
-                  <span className="text-xs font-mono text-stone-500 flex items-center gap-1">
+                  <span className="text-xs font-mono text-[#6B6B6B] flex items-center gap-1">
                     <Clock size={13} /> {activeLab.duration}
                   </span>
                 </div>
 
-                <h2 className="text-2xl font-black text-stone-900 tracking-tight">
+                <h2 className="text-2xl font-black text-[#111111] tracking-tight">
                   {activeLab.title}
                 </h2>
-                <p className="mt-2 text-sm text-stone-600 leading-relaxed">
+                <p className="mt-2 text-sm text-[#555555] leading-relaxed">
                   {activeLab.objective}
                 </p>
 
                 {/* Tasks List */}
-                <div className="mt-5 bg-[#faf8f4] p-4 rounded-xl border border-[#e7e3da]">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-stone-600 font-mono mb-2">
+                <div className="mt-5 bg-[#faf8f4] p-4 rounded-xl border border-[#E5E5E5]">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#555555] font-mono mb-2">
                     Key Laboratory Tasks:
                   </h4>
-                  <ul className="space-y-1.5 text-xs text-stone-700">
+                  <ul className="space-y-1.5 text-xs text-[#555555]">
                     {activeLab.tasks.map((task, tIdx) => (
                       <li key={tIdx} className="flex items-start gap-2">
                         <Check size={13} className="text-emerald-600 mt-0.5 shrink-0" />
@@ -1285,13 +1285,13 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
                 {/* Runnable Python Code */}
                 <div className="mt-6">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-mono font-bold text-stone-700 flex items-center gap-1.5">
+                    <span className="text-xs font-mono font-bold text-[#555555] flex items-center gap-1.5">
                       <FileCode size={14} className="text-orange-600" />
                       Executable Scikit-learn Solution
                     </span>
                     <button
                       onClick={handleCopyLabCode}
-                      className="px-3 py-1 rounded-lg bg-[#f5f2eb] hover:bg-stone-200 text-stone-800 text-xs font-mono font-bold flex items-center gap-1.5 border border-[#e7e3da] transition-all cursor-pointer"
+                      className="px-3 py-1 rounded-lg bg-[#f5f2eb] hover:bg-[#E5E5E5] text-[#111111] text-xs font-mono font-bold flex items-center gap-1.5 border border-[#E5E5E5] transition-all cursor-pointer"
                     >
                       {copiedLabCode ? (
                         <>
@@ -1305,7 +1305,7 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
                     </button>
                   </div>
 
-                  <pre className="p-4 bg-stone-900 text-stone-100 rounded-xl text-xs font-mono overflow-x-auto leading-relaxed border border-stone-800">
+                  <pre className="p-4 bg-[#111111] text-neutral-100 rounded-xl text-xs font-mono overflow-x-auto leading-relaxed border border-[#111111]">
                     <code>{activeLab.code}</code>
                   </pre>
                 </div>
@@ -1319,13 +1319,13 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
         {/* ================================================================= */}
         {activeTab === "project" && (
           <div className="space-y-8">
-            <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e7e3da] pb-4 mb-5">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-4 mb-5">
                 <div>
                   <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block">
                     Section 35 &bull; Mandatory Integrated Capstone
                   </span>
-                  <h2 className="text-2xl sm:text-3xl font-black text-stone-900 tracking-tight mt-1">
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#111111] tracking-tight mt-1">
                     Student Performance Prediction &amp; Learning Behaviour Segmentation
                   </h2>
                 </div>
@@ -1334,47 +1334,47 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
                 </span>
               </div>
 
-              <p className="text-sm sm:text-base text-stone-600 leading-relaxed max-w-4xl">
+              <p className="text-sm sm:text-base text-[#555555] leading-relaxed max-w-4xl">
                 Synthesize all regression, classification, unsupervised clustering, feature pipelines, and model persistence skills into a complete end-to-end analytical system. Build an automated ML engine for the PrepSpaces platform to estimate examination scores, flag struggling learners for early academic intervention, and discover learner archetypes.
               </p>
 
               {/* Architecture Flow Diagram */}
-              <div className="my-6 p-4 rounded-xl bg-[#faf8f4] border border-[#e7e3da]">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-stone-600 font-mono mb-3">
+              <div className="my-6 p-4 rounded-xl bg-[#faf8f4] border border-[#E5E5E5]">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[#555555] font-mono mb-3">
                   Capstone System Architecture
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-5 gap-3 text-center text-xs font-mono">
-                  <div className="bg-white p-3 rounded-lg border border-[#e7e3da]">
+                  <div className="bg-white p-3 rounded-lg border border-[#E5E5E5]">
                     <Database size={18} className="mx-auto text-orange-600 mb-1" />
-                    <span className="font-bold block text-stone-900">1. Data Ingestion</span>
-                    <span className="text-[10px] text-stone-500">1,200 records + missing values</span>
+                    <span className="font-bold block text-[#111111]">1. Data Ingestion</span>
+                    <span className="text-[10px] text-[#6B6B6B]">1,200 records + missing values</span>
                   </div>
-                  <div className="bg-white p-3 rounded-lg border border-[#e7e3da]">
-                    <Layers size={18} className="mx-auto text-blue-600 mb-1" />
-                    <span className="font-bold block text-stone-900">2. ColumnTransformer</span>
-                    <span className="text-[10px] text-stone-500">Impute + Scale + OneHot</span>
+                  <div className="bg-white p-3 rounded-lg border border-[#E5E5E5]">
+                    <Layers size={18} className="mx-auto text-[#111111] mb-1" />
+                    <span className="font-bold block text-[#111111]">2. ColumnTransformer</span>
+                    <span className="text-[10px] text-[#6B6B6B]">Impute + Scale + OneHot</span>
                   </div>
-                  <div className="bg-white p-3 rounded-lg border border-[#e7e3da]">
-                    <Activity size={18} className="mx-auto text-purple-600 mb-1" />
-                    <span className="font-bold block text-stone-900">3. Dual Supervised</span>
-                    <span className="text-[10px] text-stone-500">Regression + Classification</span>
+                  <div className="bg-white p-3 rounded-lg border border-[#E5E5E5]">
+                    <Activity size={18} className="mx-auto text-[#C2410C] mb-1" />
+                    <span className="font-bold block text-[#111111]">3. Dual Supervised</span>
+                    <span className="text-[10px] text-[#6B6B6B]">Regression + Classification</span>
                   </div>
-                  <div className="bg-white p-3 rounded-lg border border-[#e7e3da]">
+                  <div className="bg-white p-3 rounded-lg border border-[#E5E5E5]">
                     <Target size={18} className="mx-auto text-emerald-600 mb-1" />
-                    <span className="font-bold block text-stone-900">4. K-Means Segment</span>
-                    <span className="text-[10px] text-stone-500">Silhouette-scored clustering</span>
+                    <span className="font-bold block text-[#111111]">4. K-Means Segment</span>
+                    <span className="text-[10px] text-[#6B6B6B]">Silhouette-scored clustering</span>
                   </div>
-                  <div className="bg-white p-3 rounded-lg border border-[#e7e3da]">
-                    <Cpu size={18} className="mx-auto text-stone-800 mb-1" />
-                    <span className="font-bold block text-stone-900">5. Joblib Deploy</span>
-                    <span className="text-[10px] text-stone-500">Persist &amp; Live Inference</span>
+                  <div className="bg-white p-3 rounded-lg border border-[#E5E5E5]">
+                    <Cpu size={18} className="mx-auto text-[#111111] mb-1" />
+                    <span className="font-bold block text-[#111111]">5. Joblib Deploy</span>
+                    <span className="text-[10px] text-[#6B6B6B]">Persist &amp; Live Inference</span>
                   </div>
                 </div>
               </div>
 
               {/* 10-Step Implementation Checklist */}
               <div className="mt-6">
-                <h3 className="text-base font-bold text-stone-900 mb-3 flex items-center gap-2">
+                <h3 className="text-base font-bold text-[#111111] mb-3 flex items-center gap-2">
                   <ListOrdered size={18} className="text-orange-600" />
                   10-Step Implementation Checklist
                 </h3>
@@ -1397,7 +1397,7 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
                       className={`flex items-center gap-3 p-3 rounded-xl border text-xs font-mono transition-all cursor-pointer ${
                         projectChecklist[item.key]
                           ? "bg-emerald-50 border-emerald-200 text-emerald-900"
-                          : "bg-[#faf8f4] border-[#e7e3da] text-stone-700 hover:bg-[#f5f2eb]"
+                          : "bg-[#faf8f4] border-[#E5E5E5] text-[#555555] hover:bg-[#f5f2eb]"
                       }`}
                     >
                       <input
@@ -1415,7 +1415,7 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
               {/* Complete Capstone Code Block */}
               <div className="mt-8">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-mono font-bold text-stone-700 flex items-center gap-1.5">
+                  <span className="text-xs font-mono font-bold text-[#555555] flex items-center gap-1.5">
                     <FileCode size={14} className="text-orange-600" />
                     student_ml_project.py (Complete Reference Script)
                   </span>
@@ -1425,7 +1425,7 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
                       setCopiedProjectCode(true);
                       setTimeout(() => setCopiedProjectCode(false), 2000);
                     }}
-                    className="px-3 py-1 rounded-lg bg-[#f5f2eb] hover:bg-stone-200 text-stone-800 text-xs font-mono font-bold flex items-center gap-1.5 border border-[#e7e3da] transition-all cursor-pointer"
+                    className="px-3 py-1 rounded-lg bg-[#f5f2eb] hover:bg-[#E5E5E5] text-[#111111] text-xs font-mono font-bold flex items-center gap-1.5 border border-[#E5E5E5] transition-all cursor-pointer"
                   >
                     {copiedProjectCode ? (
                       <>
@@ -1439,58 +1439,58 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
                   </button>
                 </div>
 
-                <pre className="p-4 bg-stone-900 text-stone-100 rounded-xl text-xs font-mono overflow-x-auto leading-relaxed border border-stone-800 max-h-[500px]">
+                <pre className="p-4 bg-[#111111] text-neutral-100 rounded-xl text-xs font-mono overflow-x-auto leading-relaxed border border-[#111111] max-h-[500px]">
                   <code>{projectCodeFull}</code>
                 </pre>
               </div>
 
               {/* Evaluation Rubric */}
-              <div className="mt-8 border-t border-[#e7e3da] pt-6">
-                <h3 className="text-base font-bold text-stone-900 mb-3">
+              <div className="mt-8 border-t border-[#E5E5E5] pt-6">
+                <h3 className="text-base font-bold text-[#111111] mb-3">
                   Capstone Evaluation Rubric (100 Points Total)
                 </h3>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs font-mono border-collapse">
                     <thead>
-                      <tr className="bg-[#f5f2eb] border-b border-[#e7e3da] text-stone-700 font-bold">
+                      <tr className="bg-[#f5f2eb] border-b border-[#E5E5E5] text-[#555555] font-bold">
                         <th className="p-2.5">Criteria</th>
                         <th className="p-2.5">Weight</th>
                         <th className="p-2.5">Passing Requirement</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#e7e3da] text-stone-600">
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                       <tr>
-                        <td className="p-2.5 font-bold text-stone-900">Problem Formulation &amp; Data Scoping</td>
+                        <td className="p-2.5 font-bold text-[#111111]">Problem Formulation &amp; Data Scoping</td>
                         <td className="p-2.5 text-orange-600 font-bold">10 Marks</td>
                         <td className="p-2.5">Clear target definition, unit identification, and synthetic data generation.</td>
                       </tr>
                       <tr>
-                        <td className="p-2.5 font-bold text-stone-900">Data Preprocessing &amp; Pipeline</td>
+                        <td className="p-2.5 font-bold text-[#111111]">Data Preprocessing &amp; Pipeline</td>
                         <td className="p-2.5 text-orange-600 font-bold">15 Marks</td>
                         <td className="p-2.5">ColumnTransformer with median imputation, scaling, and OHE without data leakage.</td>
                       </tr>
                       <tr>
-                        <td className="p-2.5 font-bold text-stone-900">Regression Implementation</td>
+                        <td className="p-2.5 font-bold text-[#111111]">Regression Implementation</td>
                         <td className="p-2.5 text-orange-600 font-bold">15 Marks</td>
                         <td className="p-2.5">Linear and non-linear models with MAE, RMSE, and R2 calculation.</td>
                       </tr>
                       <tr>
-                        <td className="p-2.5 font-bold text-stone-900">Classification Implementation</td>
+                        <td className="p-2.5 font-bold text-[#111111]">Classification Implementation</td>
                         <td className="p-2.5 text-orange-600 font-bold">15 Marks</td>
                         <td className="p-2.5">Logistic regression &amp; Random Forest with confusion matrix, Precision, and Recall.</td>
                       </tr>
                       <tr>
-                        <td className="p-2.5 font-bold text-stone-900">Clustering Implementation</td>
+                        <td className="p-2.5 font-bold text-[#111111]">Clustering Implementation</td>
                         <td className="p-2.5 text-orange-600 font-bold">15 Marks</td>
                         <td className="p-2.5">K-Means clustering with silhouette score evaluation and segment analysis.</td>
                       </tr>
                       <tr>
-                        <td className="p-2.5 font-bold text-stone-900">Evaluation &amp; Interpretability</td>
+                        <td className="p-2.5 font-bold text-[#111111]">Evaluation &amp; Interpretability</td>
                         <td className="p-2.5 text-orange-600 font-bold">15 Marks</td>
                         <td className="p-2.5">Comparative performance analysis and error trade-off explanations.</td>
                       </tr>
                       <tr>
-                        <td className="p-2.5 font-bold text-stone-900">Code Quality &amp; Documentation</td>
+                        <td className="p-2.5 font-bold text-[#111111]">Code Quality &amp; Documentation</td>
                         <td className="p-2.5 text-orange-600 font-bold">15 Marks</td>
                         <td className="p-2.5">Modular organization, joblib persistence, README, and reproducible scripts.</td>
                       </tr>
@@ -1507,13 +1507,13 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
         {/* ================================================================= */}
         {activeTab === "interview" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e7e3da] pb-3 mb-4">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3 mb-4">
                 <div>
                   <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block">
                     Section 36.3 &bull; Career Accelerator
                   </span>
-                  <h2 className="text-2xl font-black text-stone-900 mt-1">
+                  <h2 className="text-2xl font-black text-[#111111] mt-1">
                     Technical Machine Learning Interview Questions
                   </h2>
                 </div>
@@ -1524,8 +1524,8 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
                       onClick={() => setActiveInterviewCategory(cat)}
                       className={`px-3 py-1 rounded-lg text-xs font-mono font-bold border transition-all ${
                         activeInterviewCategory === cat
-                          ? "bg-stone-900 text-white border-stone-900"
-                          : "bg-[#f5f2eb] text-stone-700 border-[#e7e3da] hover:bg-white"
+                          ? "bg-[#111111] text-white border-[#111111]"
+                          : "bg-[#f5f2eb] text-[#555555] border-[#E5E5E5] hover:bg-white"
                       }`}
                     >
                       {cat === "all" ? "All Topics" : cat}
@@ -1538,20 +1538,20 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
                 {filteredInterviewQAs.map((item, idx) => (
                   <div
                     key={idx}
-                    className="p-4 rounded-xl bg-[#faf8f4] border border-[#e7e3da] space-y-2 hover:border-orange-300 transition-all"
+                    className="p-4 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] space-y-2 hover:border-orange-300 transition-all"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-mono font-bold text-orange-600 uppercase">
                         {item.category}
                       </span>
-                      <span className="text-[10px] font-mono text-stone-400">
+                      <span className="text-[10px] font-mono text-neutral-400">
                         Q{idx + 1}
                       </span>
                     </div>
-                    <h4 className="text-sm font-bold text-stone-900">
+                    <h4 className="text-sm font-bold text-[#111111]">
                       {item.question}
                     </h4>
-                    <p className="text-xs text-stone-700 leading-relaxed pt-1 border-t border-[#e7e3da]/60">
+                    <p className="text-xs text-[#555555] leading-relaxed pt-1 border-t border-[#E5E5E5]/60">
                       {item.answer}
                     </p>
                   </div>
@@ -1565,18 +1565,18 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
         {/* TAB 6: KNOWLEDGE ASSESSMENT QUIZ (15 MCQs)                        */}
         {/* ================================================================= */}
         {activeTab === "quiz" && (
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs max-w-4xl mx-auto space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e7e3da] pb-4">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs max-w-4xl mx-auto space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-4">
               <div>
                 <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block">
                   Section 36.1 &bull; Knowledge Verification
                 </span>
-                <h2 className="text-2xl font-black text-stone-900 mt-1">
+                <h2 className="text-2xl font-black text-[#111111] mt-1">
                   Machine Learning Fundamentals Assessment
                 </h2>
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-xs font-mono bg-stone-100 text-stone-700 px-3 py-1 rounded-full border border-stone-200 font-bold">
+                <span className="text-xs font-mono bg-[#F4F4F5] text-[#555555] px-3 py-1 rounded-full border border-[#E5E5E5] font-bold">
                   Answered: {Object.keys(selectedAnswers).length} / 15
                 </span>
                 {showQuizResults && (
@@ -1606,11 +1606,11 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
                         ? isCorrect
                           ? "bg-emerald-50/50 border-emerald-200"
                           : "bg-rose-50/50 border-rose-200"
-                        : "bg-[#faf8f4] border-[#e7e3da]"
+                        : "bg-[#faf8f4] border-[#E5E5E5]"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="text-xs font-mono font-bold text-stone-500">
+                      <span className="text-xs font-mono font-bold text-[#6B6B6B]">
                         Question {qIdx + 1} of 15
                       </span>
                       {showQuizResults && (
@@ -1624,12 +1624,12 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
                       )}
                     </div>
 
-                    <h4 className="text-sm font-bold text-stone-900 mb-3">{q.question}</h4>
+                    <h4 className="text-sm font-bold text-[#111111] mb-3">{q.question}</h4>
 
                     <div className="space-y-2">
                       {q.options.map((opt, oIdx) => {
                         const isSelected = userChoice === oIdx;
-                        let optionStyle = "bg-white border-[#e7e3da] text-stone-700 hover:bg-[#f5f2eb]";
+                        let optionStyle = "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#f5f2eb]";
 
                         if (showQuizResults) {
                           if (oIdx === q.answer) {
@@ -1637,7 +1637,7 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
                           } else if (isSelected && !isCorrect) {
                             optionStyle = "bg-rose-100 border-rose-400 text-rose-950 line-through";
                           } else {
-                            optionStyle = "bg-white/60 border-stone-200 text-stone-400";
+                            optionStyle = "bg-white/60 border-[#E5E5E5] text-neutral-400";
                           }
                         } else if (isSelected) {
                           optionStyle = "bg-orange-50 border-orange-400 text-orange-950 font-bold";
@@ -1653,7 +1653,7 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
                             <span>{opt}</span>
                             <span
                               className={`w-4 h-4 rounded-full border flex items-center justify-center text-[10px] shrink-0 ml-2 ${
-                                isSelected ? "border-orange-600 bg-orange-600 text-white" : "border-stone-300"
+                                isSelected ? "border-orange-600 bg-orange-600 text-white" : "border-[#D4D4D8]"
                               }`}
                             >
                               {isSelected ? "●" : ""}
@@ -1664,8 +1664,8 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
                     </div>
 
                     {showQuizResults && (
-                      <div className="mt-3 text-xs text-stone-600 bg-white p-3 rounded-lg border border-[#e7e3da]/80 leading-relaxed">
-                        <strong className="text-stone-900">Explanation: </strong>
+                      <div className="mt-3 text-xs text-[#555555] bg-white p-3 rounded-lg border border-[#E5E5E5]/80 leading-relaxed">
+                        <strong className="text-[#111111]">Explanation: </strong>
                         {q.explanation}
                       </div>
                     )}
@@ -1675,10 +1675,10 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
             </div>
 
             {/* Quiz Actions */}
-            <div className="flex items-center justify-between pt-4 border-t border-[#e7e3da]">
+            <div className="flex items-center justify-between pt-4 border-t border-[#E5E5E5]">
               <button
                 onClick={handleResetQuiz}
-                className="px-4 py-2 rounded-xl border border-[#e7e3da] bg-[#f5f2eb] hover:bg-white text-xs font-mono font-bold text-stone-700 flex items-center gap-1.5 transition-all cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-[#E5E5E5] bg-[#f5f2eb] hover:bg-white text-xs font-mono font-bold text-[#555555] flex items-center gap-1.5 transition-all cursor-pointer"
               >
                 <RotateCcw size={14} /> Reset Quiz
               </button>
@@ -1692,7 +1692,7 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
                   <Check size={14} /> Submit &amp; Evaluate
                 </button>
               ) : (
-                <div className="text-xs font-mono text-stone-600 font-bold">
+                <div className="text-xs font-mono text-[#555555] font-bold">
                   Assessment Completed!
                 </div>
               )}
@@ -1705,15 +1705,15 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
         {/* ================================================================= */}
         {activeTab === "resources" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-xs">
-              <div className="border-b border-[#e7e3da] pb-3 mb-5">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-xs">
+              <div className="border-b border-[#E5E5E5] pb-3 mb-5">
                 <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block">
                   Part X &bull; Academic &amp; Industry Alignment
                 </span>
-                <h2 className="text-2xl font-black text-stone-900 mt-1">
+                <h2 className="text-2xl font-black text-[#111111] mt-1">
                   University-Level Machine Learning Resources
                 </h2>
-                <p className="text-sm text-stone-600 mt-1">
+                <p className="text-sm text-[#555555] mt-1">
                   Curated academic syllabi, official open documentation, and public repositories that inspired and complement this curriculum.
                 </p>
               </div>
@@ -1723,76 +1723,76 @@ print(f"\nInference on new student: Estimated Exam Score = {pred_score[0]:.2f}/1
                   href="https://cs229.stanford.edu/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-xl bg-[#faf8f4] border border-[#e7e3da] hover:border-orange-300 transition-all group flex flex-col justify-between"
+                  className="p-4 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] hover:border-orange-300 transition-all group flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between text-xs font-mono text-orange-600 font-bold mb-1">
                       <span>Stanford University CS229</span>
                       <ExternalLink size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </div>
-                    <h4 className="text-base font-bold text-stone-900">Machine Learning Master Course</h4>
-                    <p className="text-xs text-stone-600 mt-1 leading-relaxed">
+                    <h4 className="text-base font-bold text-[#111111]">Machine Learning Master Course</h4>
+                    <p className="text-xs text-[#555555] mt-1 leading-relaxed">
                       World-renowned course covering supervised learning, SVM duals, kernel methods, clustering, EM algorithm, PCA, and learning theory.
                     </p>
                   </div>
-                  <span className="text-[11px] font-mono text-stone-500 mt-3 block">cs229.stanford.edu</span>
+                  <span className="text-[11px] font-mono text-[#6B6B6B] mt-3 block">cs229.stanford.edu</span>
                 </a>
 
                 <a
                   href="https://developers.google.com/machine-learning/crash-course/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-xl bg-[#faf8f4] border border-[#e7e3da] hover:border-orange-300 transition-all group flex flex-col justify-between"
+                  className="p-4 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] hover:border-orange-300 transition-all group flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between text-xs font-mono text-orange-600 font-bold mb-1">
                       <span>Google Developers</span>
                       <ExternalLink size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </div>
-                    <h4 className="text-base font-bold text-stone-900">Machine Learning Crash Course (MLCC)</h4>
-                    <p className="text-xs text-stone-600 mt-1 leading-relaxed">
+                    <h4 className="text-base font-bold text-[#111111]">Machine Learning Crash Course (MLCC)</h4>
+                    <p className="text-xs text-[#555555] mt-1 leading-relaxed">
                       Practical, fast-paced introduction with interactive visualizations covering regression, classification, feature engineering, and evaluation.
                     </p>
                   </div>
-                  <span className="text-[11px] font-mono text-stone-500 mt-3 block">developers.google.com/machine-learning</span>
+                  <span className="text-[11px] font-mono text-[#6B6B6B] mt-3 block">developers.google.com/machine-learning</span>
                 </a>
 
                 <a
                   href="https://scikit-learn.org/stable/user_guide.html"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-xl bg-[#faf8f4] border border-[#e7e3da] hover:border-orange-300 transition-all group flex flex-col justify-between"
+                  className="p-4 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] hover:border-orange-300 transition-all group flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between text-xs font-mono text-orange-600 font-bold mb-1">
                       <span>Scikit-learn Documentation</span>
                       <ExternalLink size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </div>
-                    <h4 className="text-base font-bold text-stone-900">User Guide &amp; API Reference</h4>
-                    <p className="text-xs text-stone-600 mt-1 leading-relaxed">
+                    <h4 className="text-base font-bold text-[#111111]">User Guide &amp; API Reference</h4>
+                    <p className="text-xs text-[#555555] mt-1 leading-relaxed">
                       Gold-standard documentation for production machine learning in Python: estimators, transformers, cross-validation metrics, and pipelines.
                     </p>
                   </div>
-                  <span className="text-[11px] font-mono text-stone-500 mt-3 block">scikit-learn.org</span>
+                  <span className="text-[11px] font-mono text-[#6B6B6B] mt-3 block">scikit-learn.org</span>
                 </a>
 
                 <a
                   href="https://archive.ics.uci.edu/datasets"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-xl bg-[#faf8f4] border border-[#e7e3da] hover:border-orange-300 transition-all group flex flex-col justify-between"
+                  className="p-4 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] hover:border-orange-300 transition-all group flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between text-xs font-mono text-orange-600 font-bold mb-1">
                       <span>UCI Machine Learning Repository</span>
                       <ExternalLink size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </div>
-                    <h4 className="text-base font-bold text-stone-900">Benchmark Datasets</h4>
-                    <p className="text-xs text-stone-600 mt-1 leading-relaxed">
+                    <h4 className="text-base font-bold text-[#111111]">Benchmark Datasets</h4>
+                    <p className="text-xs text-[#555555] mt-1 leading-relaxed">
                       Authoritative archive of empirical datasets for classification, regression, and clustering, including the famous Student Performance dataset.
                     </p>
                   </div>
-                  <span className="text-[11px] font-mono text-stone-500 mt-3 block">archive.ics.uci.edu</span>
+                  <span className="text-[11px] font-mono text-[#6B6B6B] mt-3 block">archive.ics.uci.edu</span>
                 </a>
               </div>
             </div>

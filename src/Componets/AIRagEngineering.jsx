@@ -82,53 +82,53 @@ export default function AIRagEngineering() {
   const activeUnit = RAG_CURRICULUM_UNITS[selectedUnitIdx];
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] antialiased selection:bg-[#f97316] selection:text-white pb-24">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white pb-24">
       <ModuleNav track="ai" currentModuleId="rag-architecture" />
 
       {/* Hero Header */}
-      <header className="border-b border-stone-200 bg-white pt-8 pb-10 px-4 sm:px-6 lg:px-8">
+      <header className="border-b border-[#E5E5E5] bg-white pt-8 pb-10 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-wrap items-center gap-2 mb-3">
             <span className="rounded-full bg-orange-100 border border-orange-200 px-3 py-0.5 text-xs font-semibold text-orange-800">
               Module {RAG_MODULE_OVERVIEW.moduleNumber}
             </span>
-            <span className="rounded-full bg-stone-100 border border-stone-200 px-3 py-0.5 text-xs font-medium text-stone-700">
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-0.5 text-xs font-medium text-[#555555]">
               {RAG_MODULE_OVERVIEW.difficulty} Level
             </span>
-            <span className="rounded-full bg-stone-100 border border-stone-200 px-3 py-0.5 text-xs font-medium text-stone-700">
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-0.5 text-xs font-medium text-[#555555]">
               {RAG_MODULE_OVERVIEW.recommendedDuration}
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#111111]">
             {RAG_MODULE_OVERVIEW.title}
           </h1>
 
-          <p className="mt-3 text-sm sm:text-base text-stone-600 max-w-4xl leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-[#555555] max-w-4xl leading-relaxed">
             {RAG_MODULE_OVERVIEW.centralLearningObjective}
           </p>
 
           <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-            <div className="rounded-xl border border-stone-200 bg-stone-50 p-3">
-              <span className="text-stone-600 block">Core Libraries:</span>
-              <span className="font-semibold text-stone-900 mt-0.5 block">{RAG_MODULE_OVERVIEW.mainLibraries}</span>
+            <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-3">
+              <span className="text-[#555555] block">Core Libraries:</span>
+              <span className="font-semibold text-[#111111] mt-0.5 block">{RAG_MODULE_OVERVIEW.mainLibraries}</span>
             </div>
-            <div className="rounded-xl border border-stone-200 bg-stone-50 p-3">
-              <span className="text-stone-600 block">Supporting Tools:</span>
-              <span className="font-semibold text-stone-900 mt-0.5 block">{RAG_MODULE_OVERVIEW.supportingTools}</span>
+            <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-3">
+              <span className="text-[#555555] block">Supporting Tools:</span>
+              <span className="font-semibold text-[#111111] mt-0.5 block">{RAG_MODULE_OVERVIEW.supportingTools}</span>
             </div>
-            <div className="rounded-xl border border-stone-200 bg-stone-50 p-3">
-              <span className="text-stone-600 block">Prerequisites:</span>
-              <span className="font-semibold text-stone-900 mt-0.5 block">{RAG_MODULE_OVERVIEW.prerequisites}</span>
+            <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-3">
+              <span className="text-[#555555] block">Prerequisites:</span>
+              <span className="font-semibold text-[#111111] mt-0.5 block">{RAG_MODULE_OVERVIEW.prerequisites}</span>
             </div>
-            <div className="rounded-xl border border-stone-200 bg-stone-50 p-3">
-              <span className="text-stone-600 block">Capstone Outcome:</span>
+            <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-3">
+              <span className="text-[#555555] block">Capstone Outcome:</span>
               <span className="font-semibold text-orange-700 mt-0.5 block">{RAG_MODULE_OVERVIEW.finalOutcome}</span>
             </div>
           </div>
 
           {/* Navigation Tabs */}
-          <nav aria-label="Module Navigation Tabs" className="mt-8 flex flex-wrap gap-2 border-b border-stone-200 pb-px">
+          <nav aria-label="Module Navigation Tabs" className="mt-8 flex flex-wrap gap-2 border-b border-[#E5E5E5] pb-px">
             {[
               { id: "curriculum", label: "Curriculum Units", icon: BookOpen },
               { id: "interactive-tools", label: "Interactive Tools", icon: Workflow },
@@ -146,8 +146,8 @@ export default function AIRagEngineering() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`shrink-0 flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-t-lg transition cursor-pointer ${
                     activeTab === tab.id
-                      ? "bg-[#f97316] text-white shadow-xs font-bold"
-                      : "bg-white/80 text-stone-700 hover:border-orange-300 hover:text-[#f97316] border border-[#e7e3da]"
+                      ? "bg-[#FF6B2C] text-white shadow-xs font-bold"
+                      : "bg-white/80 text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] border border-[#E5E5E5]"
                   } whitespace-nowrap`}
                 >
                   <Icon size={16} />
@@ -165,8 +165,8 @@ export default function AIRagEngineering() {
         {activeTab === "curriculum" && (
           <div className="grid lg:grid-cols-12 gap-8 items-start">
             {/* Sidebar Unit Selector */}
-            <aside className="lg:col-span-4 rounded-2xl border border-stone-200 bg-white p-4 shadow-xs">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-stone-600 px-2 mb-3">
+            <aside className="lg:col-span-4 rounded-2xl border border-[#E5E5E5] bg-white p-4 shadow-xs">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#555555] px-2 mb-3">
                 Curriculum Units (1–{RAG_CURRICULUM_UNITS.length})
               </h3>
               <div className="space-y-1.5 max-h-[720px] overflow-y-auto pr-1">
@@ -177,10 +177,10 @@ export default function AIRagEngineering() {
                     className={`w-full text-left p-3 rounded-xl border text-xs transition cursor-pointer ${
                       selectedUnitIdx === idx
                         ? "border-orange-500 bg-orange-50/60 shadow-xs ring-1 ring-orange-400"
-                        : "border-stone-200 bg-stone-50 hover:bg-stone-100"
+                        : "border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5]"
                     }`}
                   >
-                    <div className="flex items-center justify-between text-stone-500 mb-1">
+                    <div className="flex items-center justify-between text-[#6B6B6B] mb-1">
                       <span className="font-mono text-[11px] font-bold text-orange-700">
                         Unit {unit.unitNumber}
                       </span>
@@ -188,20 +188,20 @@ export default function AIRagEngineering() {
                         <Clock size={11} /> {unit.readTime}
                       </span>
                     </div>
-                    <div className="font-bold text-stone-900 leading-snug">{unit.title}</div>
+                    <div className="font-bold text-[#111111] leading-snug">{unit.title}</div>
                   </button>
                 ))}
               </div>
             </aside>
 
             {/* Selected Unit Content */}
-            <article className="lg:col-span-8 rounded-2xl border border-stone-200 bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center justify-between gap-3 border-b border-stone-200/80 pb-4 mb-6">
+            <article className="lg:col-span-8 rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-6">
                 <div>
                   <span className="rounded-full bg-orange-100 border border-orange-200 px-3 py-0.5 text-xs font-mono font-bold text-orange-800">
                     Unit {activeUnit.unitNumber}
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-2">
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-2">
                     {activeUnit.title}
                   </h2>
                   <p className="text-xs sm:text-sm text-orange-700 font-semibold mt-1">
@@ -215,7 +215,7 @@ export default function AIRagEngineering() {
                 {activeUnit.keyConcepts.map((kc, i) => (
                   <span
                     key={i}
-                    className="rounded-md bg-stone-100 border border-stone-200 px-2.5 py-1 text-[11px] font-medium text-stone-700"
+                    className="rounded-md bg-[#F4F4F5] border border-[#E5E5E5] px-2.5 py-1 text-[11px] font-medium text-[#555555]"
                   >
                     #{kc}
                   </span>
@@ -223,16 +223,16 @@ export default function AIRagEngineering() {
               </div>
 
               {/* Content Sections */}
-              <div className="space-y-6 text-sm text-stone-700 leading-relaxed">
+              <div className="space-y-6 text-sm text-[#555555] leading-relaxed">
                 {activeUnit.content.map((sec, idx) => (
                   <section key={idx} className="space-y-3">
-                    <h3 className="text-base sm:text-lg font-bold text-stone-900 border-b border-stone-100 pb-1">
+                    <h3 className="text-base sm:text-lg font-bold text-[#111111] border-b border-[#E5E5E5] pb-1">
                       {sec.heading}
                     </h3>
                     <p>{sec.text}</p>
 
                     {sec.bullets && (
-                      <ul className="space-y-1.5 pl-4 list-disc text-stone-600 text-xs sm:text-sm">
+                      <ul className="space-y-1.5 pl-4 list-disc text-[#555555] text-xs sm:text-sm">
                         {sec.bullets.map((b, bIdx) => (
                           <li key={bIdx}>{b}</li>
                         ))}
@@ -240,7 +240,7 @@ export default function AIRagEngineering() {
                     )}
 
                     {sec.formula && (
-                      <div className="rounded-xl border border-stone-200 bg-stone-50 p-4 font-mono text-center text-stone-900 font-bold my-3 text-xs sm:text-sm overflow-x-auto">
+                      <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 font-mono text-center text-[#111111] font-bold my-3 text-xs sm:text-sm overflow-x-auto">
                         {sec.formula}
                       </div>
                     )}
@@ -249,8 +249,8 @@ export default function AIRagEngineering() {
 
                 {/* Code Snippet Box */}
                 {activeUnit.codeSnippet && (
-                  <div className="mt-6 rounded-xl border border-stone-800 bg-stone-900 overflow-hidden shadow-md">
-                    <div className="flex items-center justify-between bg-stone-950 px-4 py-2 text-xs font-mono text-stone-400 border-b border-stone-800">
+                  <div className="mt-6 rounded-xl border border-[#111111] bg-[#111111] overflow-hidden shadow-md">
+                    <div className="flex items-center justify-between bg-[#111111] px-4 py-2 text-xs font-mono text-neutral-400 border-b border-[#111111]">
                       <div className="flex items-center gap-2">
                         <FileCode size={14} className="text-orange-400" />
                         <span>{activeUnit.codeSnippet.filename}</span>
@@ -259,7 +259,7 @@ export default function AIRagEngineering() {
                         onClick={() =>
                           handleCopyCode(activeUnit.codeSnippet.code, `code-${selectedUnitIdx}`)
                         }
-                        className="flex items-center gap-1 text-stone-400 hover:text-white transition cursor-pointer"
+                        className="flex items-center gap-1 text-neutral-400 hover:text-white transition cursor-pointer"
                       >
                         {copiedCodeIdx === `code-${selectedUnitIdx}` ? (
                           <>
@@ -274,7 +274,7 @@ export default function AIRagEngineering() {
                         )}
                       </button>
                     </div>
-                    <pre className="p-4 text-xs font-mono text-stone-200 overflow-x-auto leading-relaxed">
+                    <pre className="p-4 text-xs font-mono text-neutral-200 overflow-x-auto leading-relaxed">
                       <code>{activeUnit.codeSnippet.code}</code>
                     </pre>
                   </div>
@@ -282,15 +282,15 @@ export default function AIRagEngineering() {
               </div>
 
               {/* Bottom Pagination */}
-              <div className="flex items-center justify-between border-t border-stone-200/80 pt-6 mt-8">
+              <div className="flex items-center justify-between border-t border-[#E5E5E5]/80 pt-6 mt-8">
                 <button
                   disabled={selectedUnitIdx === 0}
                   onClick={() => setSelectedUnitIdx((prev) => Math.max(0, prev - 1))}
-                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-stone-300 bg-white text-stone-700 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-stone-50 cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-[#D4D4D8] bg-white text-[#555555] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#FAFAFA] cursor-pointer"
                 >
                   <ArrowLeft size={14} /> Previous Unit
                 </button>
-                <span className="text-xs font-mono text-stone-500 font-medium">
+                <span className="text-xs font-mono text-[#6B6B6B] font-medium">
                   {selectedUnitIdx + 1} of {RAG_CURRICULUM_UNITS.length}
                 </span>
                 <button
@@ -319,50 +319,50 @@ export default function AIRagEngineering() {
         {/* TAB 3: HANDS-ON LABS */}
         {activeTab === "labs" && (
           <div className="space-y-8">
-            <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs">
-              <h2 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+              <h2 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                 <Terminal className="text-orange-600" size={22} />
                 5 Practical RAG Engineering Laboratories
               </h2>
-              <p className="text-xs sm:text-sm text-stone-600 mt-1">
+              <p className="text-xs sm:text-sm text-[#555555] mt-1">
                 Step-by-step production implementations covering multi-format ingestion, chunking benchmarks, hybrid search with RRF, full two-stage RAG pipelines, and automated Ragas evaluation.
               </p>
             </div>
 
             {RAG_PRACTICAL_LABS.map((lab) => (
-              <div key={lab.id} className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8 shadow-xs">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4 mb-4">
+              <div key={lab.id} className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4 mb-4">
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="rounded-full bg-orange-100 text-orange-800 text-xs font-mono font-bold px-3 py-0.5">
                         {lab.labNumber}
                       </span>
-                      <span className="rounded-full bg-stone-100 text-stone-700 text-xs font-medium px-2.5 py-0.5">
+                      <span className="rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-medium px-2.5 py-0.5">
                         {lab.difficulty}
                       </span>
-                      <span className="text-xs text-stone-500 flex items-center gap-1">
+                      <span className="text-xs text-[#6B6B6B] flex items-center gap-1">
                         <Clock size={12} /> {lab.duration}
                       </span>
                     </div>
-                    <h3 className="text-lg sm:text-xl font-bold text-stone-900 mt-2">{lab.title}</h3>
+                    <h3 className="text-lg sm:text-xl font-bold text-[#111111] mt-2">{lab.title}</h3>
                   </div>
                 </div>
 
                 <div className="mb-4">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-stone-600 mb-2">Learning Objectives:</h4>
-                  <ul className="list-disc pl-5 text-xs sm:text-sm text-stone-700 space-y-1">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#555555] mb-2">Learning Objectives:</h4>
+                  <ul className="list-disc pl-5 text-xs sm:text-sm text-[#555555] space-y-1">
                     {lab.objectives.map((obj, i) => (
                       <li key={i}>{obj}</li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="rounded-xl border border-stone-800 bg-stone-900 overflow-hidden shadow-md">
-                  <div className="flex items-center justify-between bg-stone-950 px-4 py-2 text-xs font-mono text-stone-400 border-b border-stone-800">
+                <div className="rounded-xl border border-[#111111] bg-[#111111] overflow-hidden shadow-md">
+                  <div className="flex items-center justify-between bg-[#111111] px-4 py-2 text-xs font-mono text-neutral-400 border-b border-[#111111]">
                     <span className="text-orange-400 font-semibold">{lab.id}.py</span>
                     <button
                       onClick={() => handleCopyCode(lab.starterCode, lab.id)}
-                      className="flex items-center gap-1 text-stone-400 hover:text-white transition cursor-pointer"
+                      className="flex items-center gap-1 text-neutral-400 hover:text-white transition cursor-pointer"
                     >
                       {copiedCodeIdx === lab.id ? (
                         <>
@@ -377,13 +377,13 @@ export default function AIRagEngineering() {
                       )}
                     </button>
                   </div>
-                  <pre className="p-4 text-xs font-mono text-stone-200 overflow-x-auto leading-relaxed max-h-96">
+                  <pre className="p-4 text-xs font-mono text-neutral-200 overflow-x-auto leading-relaxed max-h-96">
                     <code>{lab.starterCode}</code>
                   </pre>
                 </div>
 
-                <div className="mt-4 p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs text-stone-700">
-                  <span className="font-bold text-stone-900">Expected Outcome: </span>
+                <div className="mt-4 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555]">
+                  <span className="font-bold text-[#111111]">Expected Outcome: </span>
                   {lab.expectedOutput}
                 </div>
               </div>
@@ -394,25 +394,25 @@ export default function AIRagEngineering() {
         {/* TAB 4: CAPSTONE PROJECT */}
         {activeTab === "project" && (
           <div className="space-y-8">
-            <div className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8 shadow-xs">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 mb-2">
                 <span className="rounded-full bg-orange-100 text-orange-800 text-xs font-mono font-bold px-3 py-0.5">
                   Major Production Project
                 </span>
               </div>
-              <h2 className="text-2xl font-extrabold text-stone-900">{RAG_CAPSTONE_PROJECT.title}</h2>
-              <p className="text-sm text-stone-700 leading-relaxed mt-2">{RAG_CAPSTONE_PROJECT.overview}</p>
+              <h2 className="text-2xl font-extrabold text-[#111111]">{RAG_CAPSTONE_PROJECT.title}</h2>
+              <p className="text-sm text-[#555555] leading-relaxed mt-2">{RAG_CAPSTONE_PROJECT.overview}</p>
             </div>
 
             {/* Architecture Layers */}
-            <div className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8 shadow-xs">
-              <h3 className="text-base font-bold text-stone-900 mb-4 flex items-center gap-2">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <h3 className="text-base font-bold text-[#111111] mb-4 flex items-center gap-2">
                 <Workflow className="text-orange-600" size={18} />
                 7-Layer Enterprise Architecture Breakdown
               </h3>
               <div className="space-y-3">
                 {RAG_CAPSTONE_PROJECT.architectureLayers.map((layer, idx) => (
-                  <div key={idx} className="p-3.5 rounded-xl border border-stone-200 bg-stone-50 text-xs font-mono text-stone-800 flex items-start gap-3">
+                  <div key={idx} className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] text-xs font-mono text-[#111111] flex items-start gap-3">
                     <span className="w-5 h-5 rounded-full bg-orange-600 text-white font-bold text-center leading-5 shrink-0 text-[11px]">
                       {idx + 1}
                     </span>
@@ -423,25 +423,25 @@ export default function AIRagEngineering() {
             </div>
 
             {/* Rubric */}
-            <div className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8 shadow-xs">
-              <h3 className="text-base font-bold text-stone-900 mb-4 flex items-center gap-2">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <h3 className="text-base font-bold text-[#111111] mb-4 flex items-center gap-2">
                 <ShieldCheck className="text-orange-600" size={18} />
                 Grading Rubric & Deliverables (100 Marks Total)
               </h3>
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs border border-stone-200 rounded-lg overflow-hidden">
-                  <thead className="bg-stone-100 text-stone-700 font-semibold uppercase text-[10px] tracking-wider">
+                <table className="w-full text-left text-xs border border-[#E5E5E5] rounded-lg overflow-hidden">
+                  <thead className="bg-[#F4F4F5] text-[#555555] font-semibold uppercase text-[10px] tracking-wider">
                     <tr>
                       <th className="py-2.5 px-3">Evaluation Component</th>
                       <th className="py-2.5 px-3">Technical Criteria</th>
                       <th className="py-2.5 px-3 text-right">Marks</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-200 bg-white">
+                  <tbody className="divide-y divide-[#E5E5E5] bg-white">
                     {RAG_CAPSTONE_PROJECT.rubric.map((r, i) => (
-                      <tr key={i} className="hover:bg-stone-50">
-                        <td className="py-2.5 px-3 font-semibold text-stone-900">{r.component}</td>
-                        <td className="py-2.5 px-3 text-stone-600">{r.criteria}</td>
+                      <tr key={i} className="hover:bg-[#FAFAFA]">
+                        <td className="py-2.5 px-3 font-semibold text-[#111111]">{r.component}</td>
+                        <td className="py-2.5 px-3 text-[#555555]">{r.criteria}</td>
                         <td className="py-2.5 px-3 text-right font-mono font-bold text-orange-700">{r.marks} pts</td>
                       </tr>
                     ))}
@@ -456,14 +456,14 @@ export default function AIRagEngineering() {
         {activeTab === "exercises" && (
           <div className="space-y-8">
             {/* Coding Challenges */}
-            <div className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8 shadow-xs">
-              <h3 className="text-lg font-bold text-stone-900 mb-4 flex items-center gap-2">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <h3 className="text-lg font-bold text-[#111111] mb-4 flex items-center gap-2">
                 <Code2 className="text-orange-600" size={20} />
                 15 Practical Programming Assignments
               </h3>
               <div className="grid sm:grid-cols-2 gap-3">
                 {RAG_ASSIGNMENTS.codingAssignments.map((assign, idx) => (
-                  <div key={idx} className="p-3.5 rounded-xl border border-stone-200 bg-stone-50 text-xs text-stone-800">
+                  <div key={idx} className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] text-xs text-[#111111]">
                     <span className="font-bold text-orange-800 block mb-1">Assignment #{idx + 1}:</span>
                     <p>{assign}</p>
                   </div>
@@ -472,14 +472,14 @@ export default function AIRagEngineering() {
             </div>
 
             {/* Theory Questions */}
-            <div className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8 shadow-xs">
-              <h3 className="text-lg font-bold text-stone-900 mb-4 flex items-center gap-2">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <h3 className="text-lg font-bold text-[#111111] mb-4 flex items-center gap-2">
                 <BookOpen className="text-orange-600" size={20} />
                 30 University Theory Questions
               </h3>
               <div className="space-y-2">
                 {RAG_ASSIGNMENTS.theoryQuestions.map((q, idx) => (
-                  <div key={idx} className="p-3 rounded-lg border border-stone-200 bg-stone-50 text-xs text-stone-800 flex items-start gap-2">
+                  <div key={idx} className="p-3 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-xs text-[#111111] flex items-start gap-2">
                     <span className="font-mono font-bold text-orange-700 shrink-0">Q{idx + 1}.</span>
                     <span>{q}</span>
                   </div>
@@ -491,25 +491,25 @@ export default function AIRagEngineering() {
 
         {/* TAB 6: QUIZ */}
         {activeTab === "quiz" && (
-          <div className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8 shadow-xs space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200 pb-4">
+          <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4">
               <div>
-                <h2 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+                <h2 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                   <HelpCircle className="text-orange-600" size={22} />
                   Module 11 Examination & Knowledge Check
                 </h2>
-                <p className="text-xs text-stone-600 mt-0.5">
+                <p className="text-xs text-[#555555] mt-0.5">
                   Answer 10 rigorous technical questions assessing document ingestion, hybrid search, reranking, and Ragas evaluation.
                 </p>
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-xs font-mono font-bold text-stone-700">
+                <span className="text-xs font-mono font-bold text-[#555555]">
                   {Object.keys(userAnswers).length} / {RAG_EXAMINATION_QUESTIONS.length} Answered
                 </span>
                 {showQuizResults && (
                   <button
                     onClick={handleRetakeQuiz}
-                    className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-stone-300 bg-white text-stone-700 hover:bg-stone-50"
+                    className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-[#D4D4D8] bg-white text-[#555555] hover:bg-[#FAFAFA]"
                   >
                     <RotateCcw size={13} /> Retake
                   </button>
@@ -522,15 +522,15 @@ export default function AIRagEngineering() {
               {RAG_EXAMINATION_QUESTIONS.map((q, qIdx) => {
                 const isCorrect = userAnswers[q.id] === q.correctAnswer;
                 return (
-                  <div key={q.id} className="p-4 sm:p-5 rounded-xl border border-stone-200 bg-stone-50">
-                    <div className="flex items-start gap-2 text-sm font-bold text-stone-900 mb-3">
+                  <div key={q.id} className="p-4 sm:p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                    <div className="flex items-start gap-2 text-sm font-bold text-[#111111] mb-3">
                       <span className="font-mono text-orange-700">Q{qIdx + 1}.</span>
                       <span>{q.question}</span>
                     </div>
 
                     <div className="space-y-2">
                       {q.options.map((opt, optIdx) => {
-                        let btnStyle = "border-stone-200 bg-white text-stone-700 hover:bg-stone-100";
+                        let btnStyle = "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#F4F4F5]";
                         if (userAnswers[q.id] === optIdx) {
                           btnStyle = "border-orange-500 bg-orange-50 text-orange-950 font-semibold ring-1 ring-orange-400";
                         }
@@ -572,7 +572,7 @@ export default function AIRagEngineering() {
 
             {/* Submit Bar */}
             {!showQuizResults ? (
-              <div className="flex justify-end pt-4 border-t border-stone-200">
+              <div className="flex justify-end pt-4 border-t border-[#E5E5E5]">
                 <button
                   disabled={Object.keys(userAnswers).length < RAG_EXAMINATION_QUESTIONS.length}
                   onClick={() => setShowQuizResults(true)}
@@ -603,25 +603,25 @@ export default function AIRagEngineering() {
 
         {/* TAB 7: COMPETENCIES TRACKER */}
         {activeTab === "tracker" && (
-          <div className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8 shadow-xs space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-4">
+          <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
               <div>
-                <h2 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+                <h2 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                   <Target className="text-orange-600" size={22} />
                   Module 11 Competency & Mastery Tracker
                 </h2>
-                <p className="text-xs text-stone-600 mt-0.5">
+                <p className="text-xs text-[#555555] mt-0.5">
                   Track your mastery across the 20 fundamental learning outcomes of RAG systems engineering.
                 </p>
               </div>
               <div className="text-right">
                 <div className="text-xl font-extrabold font-mono text-orange-700">{competencyPct}%</div>
-                <div className="text-[11px] text-stone-500">{completedCompetenciesCount} of {RAG_COMPETENCY_CHECKLIST.length} Mastered</div>
+                <div className="text-[11px] text-[#6B6B6B]">{completedCompetenciesCount} of {RAG_COMPETENCY_CHECKLIST.length} Mastered</div>
               </div>
             </div>
 
             {/* Progress Bar */}
-            <div className="h-2 w-full rounded-full bg-stone-100 overflow-hidden">
+            <div className="h-2 w-full rounded-full bg-[#F4F4F5] overflow-hidden">
               <div
                 className="h-full bg-orange-600 transition-all duration-300 rounded-full"
                 style={{ width: `${competencyPct}%` }}
@@ -638,11 +638,11 @@ export default function AIRagEngineering() {
                     className={`p-3 rounded-xl border text-left text-xs transition cursor-pointer flex items-start gap-3 ${
                       isChecked
                         ? "border-emerald-300 bg-emerald-50/50 text-emerald-950 font-medium"
-                        : "border-stone-200 bg-stone-50 text-stone-700 hover:bg-stone-100"
+                        : "border-[#E5E5E5] bg-[#FAFAFA] text-[#555555] hover:bg-[#F4F4F5]"
                     }`}
                   >
                     <span className={`w-4 h-4 rounded mt-0.5 flex items-center justify-center border shrink-0 ${
-                      isChecked ? "bg-emerald-600 border-emerald-600 text-white" : "border-stone-300 bg-white"
+                      isChecked ? "bg-emerald-600 border-emerald-600 text-white" : "border-[#D4D4D8] bg-white"
                     }`}>
                       {isChecked && <Check size={12} />}
                     </span>
@@ -656,13 +656,13 @@ export default function AIRagEngineering() {
 
         {/* TAB 8: RESOURCES */}
         {activeTab === "resources" && (
-          <div className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8 shadow-xs space-y-6">
-            <div className="border-b border-stone-200 pb-4">
-              <h2 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+          <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+            <div className="border-b border-[#E5E5E5] pb-4">
+              <h2 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                 <ExternalLink className="text-orange-600" size={22} />
                 Official Documentation & Academic Research Papers
               </h2>
-              <p className="text-xs text-stone-600 mt-0.5">
+              <p className="text-xs text-[#555555] mt-0.5">
                 Primary sources, framework references, and foundational papers for production RAG architectures.
               </p>
             </div>
@@ -674,16 +674,16 @@ export default function AIRagEngineering() {
                   href={res.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-xl border border-stone-200 bg-stone-50 hover:bg-orange-50/40 hover:border-orange-300 transition block group"
+                  className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-orange-50/40 hover:border-orange-300 transition block group"
                 >
                   <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 bg-orange-100 px-2 py-0.5 rounded">
                     {res.category}
                   </span>
-                  <h4 className="text-sm font-bold text-stone-900 mt-2 group-hover:text-orange-700 transition flex items-center justify-between">
+                  <h4 className="text-sm font-bold text-[#111111] mt-2 group-hover:text-orange-700 transition flex items-center justify-between">
                     <span>{res.title}</span>
-                    <ExternalLink size={13} className="text-stone-400 group-hover:text-orange-600" />
+                    <ExternalLink size={13} className="text-neutral-400 group-hover:text-orange-600" />
                   </h4>
-                  <p className="text-xs text-stone-600 mt-1 leading-relaxed">{res.description}</p>
+                  <p className="text-xs text-[#555555] mt-1 leading-relaxed">{res.description}</p>
                 </a>
               ))}
             </div>

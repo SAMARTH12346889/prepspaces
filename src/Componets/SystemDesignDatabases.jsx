@@ -83,7 +83,7 @@ export default function SystemDesignDatabases() {
         name: "Graph Database (Neo4j / Amazon Neptune)",
         rationale: "Deep multi-hop relationship traversals (e.g. skill prerequisite trees, social graphs) are executed via index-free adjacency without expensive recursive SQL joins.",
         badge: "Graph Traversal",
-        color: "border-stone-600 bg-stone-100 text-stone-900",
+        color: "border-[#3F3F46] bg-[#F4F4F5] text-[#111111]",
       };
     }
     if (workloadPrefs.writeVolume === "massive_distributed" && workloadPrefs.acidImportance === "eventual") {
@@ -302,7 +302,7 @@ export default function SystemDesignDatabases() {
         "A Database Management System (DBMS) stores, retrieves, and manages data with explicit mechanisms for querying, integrity, concurrency, and recovery. Explore how storage fits into modern system topology.",
       diagram: "polyglot-storage",
       content: (
-        <div className="space-y-4 text-xs sm:text-sm text-stone-700 leading-relaxed">
+        <div className="space-y-4 text-xs sm:text-sm text-[#555555] leading-relaxed">
           <p>
             A <strong>Database Management System (DBMS)</strong> is the software responsible for managing structured persistent data,
             enforcing ACID guarantees, executing query optimization, managing concurrency control, and ensuring durability across server crashes.
@@ -310,15 +310,15 @@ export default function SystemDesignDatabases() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="p-3 rounded-xl bg-orange-50 border border-orange-200">
               <strong className="text-orange-950 block mb-1">PostgreSQL & MySQL</strong>
-              <span className="text-xs text-stone-600">Relational DBMS with strong SQL, strict schema enforcement, ACID transactions, and extensible index engines.</span>
+              <span className="text-xs text-[#555555]">Relational DBMS with strong SQL, strict schema enforcement, ACID transactions, and extensible index engines.</span>
             </div>
             <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
               <strong className="text-emerald-950 block mb-1">MongoDB & DynamoDB</strong>
-              <span className="text-xs text-stone-600">Document stores utilizing JSON/BSON structures, optimized for hierarchical aggregates and flexible schemas.</span>
+              <span className="text-xs text-[#555555]">Document stores utilizing JSON/BSON structures, optimized for hierarchical aggregates and flexible schemas.</span>
             </div>
             <div className="p-3 rounded-xl bg-rose-50 border border-rose-200">
               <strong className="text-rose-950 block mb-1">Redis & Dragonfly</strong>
-              <span className="text-xs text-stone-600">In-memory key-value data structure servers providing sub-millisecond lookups, caching, rate limiting, and pub/sub.</span>
+              <span className="text-xs text-[#555555]">In-memory key-value data structure servers providing sub-millisecond lookups, caching, rate limiting, and pub/sub.</span>
             </div>
           </div>
           <p>
@@ -337,7 +337,7 @@ export default function SystemDesignDatabases() {
         "Relations, rows, columns, and why single-table designs suffer from update, insertion, and deletion anomalies. Primary keys, foreign keys, 1:1, 1:N, and N:M relationships.",
       diagram: "relational-erd",
       content: (
-        <div className="space-y-4 text-xs sm:text-sm text-stone-700 leading-relaxed">
+        <div className="space-y-4 text-xs sm:text-sm text-[#555555] leading-relaxed">
           <p>
             A <strong>relational database</strong> organizes data into mathematical relations (tables).
             If an application puts students, courses, lessons, and grades into a single flat table, it immediately creates three classic anomalies:
@@ -362,13 +362,13 @@ export default function SystemDesignDatabases() {
         "Mastering SQL from an architectural perspective: CRUD, filtering, LIMIT & OFFSET pitfalls, JOIN execution mechanisms, GROUP BY aggregation, and parameterized query safety.",
       diagram: "relational-erd",
       content: (
-        <div className="space-y-4 text-xs sm:text-sm text-stone-700 leading-relaxed">
+        <div className="space-y-4 text-xs sm:text-sm text-[#555555] leading-relaxed">
           <p>
             Architects must understand how SQL statements translate into computational work inside the database query engine.
           </p>
-          <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-4">
-            <h5 className="font-bold text-stone-900 text-sm mb-2">Architectural SQL: Active Enrollments with Grouping</h5>
-            <div className="rounded-lg bg-stone-900 p-3 text-[11px] font-mono text-emerald-400 overflow-x-auto">
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
+            <h5 className="font-bold text-[#111111] text-sm mb-2">Architectural SQL: Active Enrollments with Grouping</h5>
+            <div className="rounded-lg bg-[#111111] p-3 text-[11px] font-mono text-emerald-400 overflow-x-auto">
 {`-- Active enrollments per published course with LEFT JOIN
 SELECT 
   c.id AS course_id, 
@@ -382,7 +382,7 @@ GROUP BY c.id, c.title
 ORDER BY active_students DESC
 LIMIT 20;`}
             </div>
-            <p className="text-xs text-stone-500 mt-2">
+            <p className="text-xs text-[#6B6B6B] mt-2">
               Note: Always use parameterized queries (e.g. `$1, $2` in Postgres or `?` in MySQL) to completely prevent SQL injection vulnerabilities.
             </p>
           </div>
@@ -398,25 +398,25 @@ LIMIT 20;`}
         "First Normal Form (1NF), Second Normal Form (2NF), Third Normal Form (3NF), BCNF, and knowing when intentional denormalization is justified by measured workload evidence.",
       diagram: "relational-erd",
       content: (
-        <div className="space-y-4 text-xs sm:text-sm text-stone-700 leading-relaxed">
+        <div className="space-y-4 text-xs sm:text-sm text-[#555555] leading-relaxed">
           <p>
             Normalization is the formal process of decomposing tables to eliminate functional dependency redundancy:
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            <div className="p-3 rounded-lg bg-white border border-stone-200">
-              <strong className="text-stone-900 block mb-1">1NF (Atomic Attributes)</strong>
+            <div className="p-3 rounded-lg bg-white border border-[#E5E5E5]">
+              <strong className="text-[#111111] block mb-1">1NF (Atomic Attributes)</strong>
               <span>No repeating groups or comma-separated arrays stored in columns. Each column holds atomic scalar values.</span>
             </div>
-            <div className="p-3 rounded-lg bg-white border border-stone-200">
-              <strong className="text-stone-900 block mb-1">2NF (No Partial Dependencies)</strong>
+            <div className="p-3 rounded-lg bg-white border border-[#E5E5E5]">
+              <strong className="text-[#111111] block mb-1">2NF (No Partial Dependencies)</strong>
               <span>Applies to composite keys. Every non-key column must depend on the whole composite key, not just a subset.</span>
             </div>
-            <div className="p-3 rounded-lg bg-white border border-stone-200">
-              <strong className="text-stone-900 block mb-1">3NF (No Transitive Dependencies)</strong>
+            <div className="p-3 rounded-lg bg-white border border-[#E5E5E5]">
+              <strong className="text-[#111111] block mb-1">3NF (No Transitive Dependencies)</strong>
               <span>Non-key columns must not depend on other non-key columns (e.g. instructor email belongs with instructor, not course).</span>
             </div>
           </div>
-          <div className="rounded-xl border border-orange-200 bg-orange-50/50 p-3.5 text-xs text-stone-700">
+          <div className="rounded-xl border border-orange-200 bg-orange-50/50 p-3.5 text-xs text-[#555555]">
             <strong>Rule of Thumb:</strong> Normalize your transactional core to 3NF first for bulletproof integrity.
             Only denormalize (e.g. maintaining a precomputed `total_completed_lessons` column) when profiling confirms an aggregation bottleneck.
           </div>
@@ -432,26 +432,26 @@ LIMIT 20;`}
         "ACID guarantees, concurrency phenomena (dirty reads, non-repeatable reads, phantom reads), PostgreSQL isolation levels (Read Committed, Repeatable Read, Serializable), and the Outbox pattern.",
       diagram: "relational-erd",
       content: (
-        <div className="space-y-4 text-xs sm:text-sm text-stone-700 leading-relaxed">
+        <div className="space-y-4 text-xs sm:text-sm text-[#555555] leading-relaxed">
           <p>
             A <strong>transaction</strong> groups multiple SQL statements into an atomic execution unit.
             In PostgreSQL, transactions preserve ACID guarantees:
           </p>
           <div className="grid grid-cols-2 gap-3 text-xs">
-            <div className="p-2.5 rounded-lg bg-white border border-stone-200">
-              <strong className="text-stone-900 block">Atomicity:</strong> All modifications succeed or all rollback (`ROLLBACK`).
+            <div className="p-2.5 rounded-lg bg-white border border-[#E5E5E5]">
+              <strong className="text-[#111111] block">Atomicity:</strong> All modifications succeed or all rollback (`ROLLBACK`).
             </div>
-            <div className="p-2.5 rounded-lg bg-white border border-stone-200">
-              <strong className="text-stone-900 block">Consistency:</strong> Database invariants and CHECK constraints are preserved.
+            <div className="p-2.5 rounded-lg bg-white border border-[#E5E5E5]">
+              <strong className="text-[#111111] block">Consistency:</strong> Database invariants and CHECK constraints are preserved.
             </div>
-            <div className="p-2.5 rounded-lg bg-white border border-stone-200">
-              <strong className="text-stone-900 block">Isolation:</strong> Concurrent transactions execute without mutual state corruption.
+            <div className="p-2.5 rounded-lg bg-white border border-[#E5E5E5]">
+              <strong className="text-[#111111] block">Isolation:</strong> Concurrent transactions execute without mutual state corruption.
             </div>
-            <div className="p-2.5 rounded-lg bg-white border border-stone-200">
-              <strong className="text-stone-900 block">Durability:</strong> Committed data survives power failure via Write-Ahead Logging (WAL).
+            <div className="p-2.5 rounded-lg bg-white border border-[#E5E5E5]">
+              <strong className="text-[#111111] block">Durability:</strong> Committed data survives power failure via Write-Ahead Logging (WAL).
             </div>
           </div>
-          <div className="rounded-xl border border-stone-200 bg-stone-900 p-3 font-mono text-[11px] text-amber-300">
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#111111] p-3 font-mono text-[11px] text-amber-300">
 {`-- Atomic Enrollment Transaction in PostgreSQL
 BEGIN;
   INSERT INTO enrollments (user_id, course_id, status) VALUES (42, 101, 'active');
@@ -470,25 +470,25 @@ COMMIT;`}
         "Deconstructing NoSQL: Key-Value, Document, Wide-Column, Graph, Time-Series, and Vector databases. CMU 15-445 foundations for comparing data abstractions.",
       diagram: "polyglot-storage",
       content: (
-        <div className="space-y-4 text-xs sm:text-sm text-stone-700 leading-relaxed">
+        <div className="space-y-4 text-xs sm:text-sm text-[#555555] leading-relaxed">
           <p>
             <strong>NoSQL</strong> encompasses non-relational data abstractions designed around specific workload trade-offs:
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div className="p-3 rounded-xl border border-stone-200 bg-white">
-              <strong className="text-stone-900 block mb-1">Key-Value (Redis / DynamoDB)</strong>
+            <div className="p-3 rounded-xl border border-[#E5E5E5] bg-white">
+              <strong className="text-[#111111] block mb-1">Key-Value (Redis / DynamoDB)</strong>
               <span>O(1) lookups by known key. Ideal for session tokens, caching, rate limiting, and ephemeral coordination.</span>
             </div>
-            <div className="p-3 rounded-xl border border-stone-200 bg-white">
-              <strong className="text-stone-900 block mb-1">Document (MongoDB / Couchbase)</strong>
+            <div className="p-3 rounded-xl border border-[#E5E5E5] bg-white">
+              <strong className="text-[#111111] block mb-1">Document (MongoDB / Couchbase)</strong>
               <span>Hierarchical JSON/BSON structures. Excellent when child items are bounded and read in a single query.</span>
             </div>
-            <div className="p-3 rounded-xl border border-stone-200 bg-white">
-              <strong className="text-stone-900 block mb-1">Wide-Column (Cassandra / ScyllaDB)</strong>
+            <div className="p-3 rounded-xl border border-[#E5E5E5] bg-white">
+              <strong className="text-[#111111] block mb-1">Wide-Column (Cassandra / ScyllaDB)</strong>
               <span>Distributed rows organized by partition key and clustering column. Optimized for high-throughput append writes.</span>
             </div>
-            <div className="p-3 rounded-xl border border-stone-200 bg-white">
-              <strong className="text-stone-900 block mb-1">Graph (Neo4j / Amazon Neptune)</strong>
+            <div className="p-3 rounded-xl border border-[#E5E5E5] bg-white">
+              <strong className="text-[#111111] block mb-1">Graph (Neo4j / Amazon Neptune)</strong>
               <span>Nodes and edges with index-free adjacency. Optimized for deep relationship and path traversal.</span>
             </div>
           </div>
@@ -504,14 +504,14 @@ COMMIT;`}
         "Evidence-based database selection: evaluating data semantics, query requirements, transactional guarantees, and why PostgreSQL is the ideal baseline for PrepSpaces.",
       diagram: "polyglot-storage",
       content: (
-        <div className="space-y-4 text-xs sm:text-sm text-stone-700 leading-relaxed">
+        <div className="space-y-4 text-xs sm:text-sm text-[#555555] leading-relaxed">
           <p>
             Database selection is never about choosing what is &quot;modern&quot; vs &quot;legacy&quot;.
             It is a technical trade-off matching data invariants to storage engine capabilities:
           </p>
-          <div className="rounded-xl border border-stone-200 bg-white p-4 text-xs">
-            <h5 className="font-bold text-stone-900 mb-2">Why PostgreSQL is the Right Default for PrepSpaces Core:</h5>
-            <ul className="list-disc list-inside space-y-1.5 text-stone-600">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-4 text-xs">
+            <h5 className="font-bold text-[#111111] mb-2">Why PostgreSQL is the Right Default for PrepSpaces Core:</h5>
+            <ul className="list-disc list-inside space-y-1.5 text-[#555555]">
               <li><strong>Relational Invariants:</strong> Courses have lessons, students have enrollments, enrollments track submissions. Foreign keys prevent orphan records.</li>
               <li><strong>ACID Guarantees:</strong> Prevents race conditions during course enrollment and assignment submission.</li>
               <li><strong>Polyglot Capabilities:</strong> PostgreSQL natively supports JSONB (document storage), full-text search (GIN indexes), and vector search via `pgvector`.</li>
@@ -529,11 +529,11 @@ COMMIT;`}
         "Building the complete PrepSpaces production schema in PostgreSQL: users, courses, lessons, enrollments, lesson_progress, assignments, and submissions with primary, foreign, and CHECK constraints.",
       diagram: "relational-erd",
       content: (
-        <div className="space-y-4 text-xs sm:text-sm text-stone-700 leading-relaxed">
+        <div className="space-y-4 text-xs sm:text-sm text-[#555555] leading-relaxed">
           <p>
             Here is the production-ready schema for PrepSpaces designed according to CMU 15-445 relational standards:
           </p>
-          <div className="rounded-xl border border-stone-200 bg-stone-900 p-4 font-mono text-[11px] text-amber-300 overflow-x-auto">
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#111111] p-4 font-mono text-[11px] text-amber-300 overflow-x-auto">
 {`CREATE TABLE users (
   id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   email TEXT NOT NULL UNIQUE,
@@ -571,22 +571,22 @@ CREATE TABLE enrollments (
         "B-tree index internals, page layout, fanout factor, sequential scan vs index scan, and specialized index types (Hash, GIN, GiST, BRIN).",
       diagram: "btree-traversal",
       content: (
-        <div className="space-y-4 text-xs sm:text-sm text-stone-700 leading-relaxed">
+        <div className="space-y-4 text-xs sm:text-sm text-[#555555] leading-relaxed">
           <p>
             An <strong>index</strong> is an auxiliary data structure maintained by the database to accelerate lookups and ordering.
             PostgreSQL supports multiple index access methods:
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-            <div className="p-2.5 rounded-lg bg-white border border-stone-200">
+            <div className="p-2.5 rounded-lg bg-white border border-[#E5E5E5]">
               <strong className="text-orange-700 block">B-Tree (Default):</strong> Supports equality, range (&lt;, &gt;=), and ORDER BY. Self-balancing tree with high fanout factor.
             </div>
-            <div className="p-2.5 rounded-lg bg-white border border-stone-200">
+            <div className="p-2.5 rounded-lg bg-white border border-[#E5E5E5]">
               <strong className="text-orange-700 block">GIN (Generalized Inverted):</strong> Inverted index for arrays, JSONB keys, and full-text search tokens.
             </div>
-            <div className="p-2.5 rounded-lg bg-white border border-stone-200">
+            <div className="p-2.5 rounded-lg bg-white border border-[#E5E5E5]">
               <strong className="text-orange-700 block">BRIN (Block Range Index):</strong> Tiny index for huge append-only tables where data correlates with disk order (e.g. timestamps).
             </div>
-            <div className="p-2.5 rounded-lg bg-white border border-stone-200">
+            <div className="p-2.5 rounded-lg bg-white border border-[#E5E5E5]">
               <strong className="text-orange-700 block">Hash:</strong> O(1) equality lookups for scalar values; does not support ranges or sorting.
             </div>
           </div>
@@ -602,24 +602,24 @@ CREATE TABLE enrollments (
         "Advanced indexing patterns: column ordering in multicolumn indexes, partial indexes with WHERE predicates, expression indexes with lower(), and covering indexes with INCLUDE.",
       diagram: "btree-traversal",
       content: (
-        <div className="space-y-4 text-xs sm:text-sm text-stone-700 leading-relaxed">
+        <div className="space-y-4 text-xs sm:text-sm text-[#555555] leading-relaxed">
           <p>
             Writing high-performance indexes requires aligning the index definition with specific application query patterns:
           </p>
-          <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-4 space-y-3 text-xs">
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 space-y-3 text-xs">
             <div>
-              <strong className="text-stone-900 block font-mono">1. Partial Index (WHERE clause):</strong>
-              <div className="bg-stone-900 text-emerald-400 p-2 rounded font-mono text-[11px] mt-1">
+              <strong className="text-[#111111] block font-mono">1. Partial Index (WHERE clause):</strong>
+              <div className="bg-[#111111] text-emerald-400 p-2 rounded font-mono text-[11px] mt-1">
                 CREATE INDEX courses_published_idx ON courses (updated_at DESC) WHERE status = &apos;published&apos;;
               </div>
-              <span className="text-stone-500 text-[11px]">Indexes only published courses, saving 70% of disk space and memory compared to indexing all drafts.</span>
+              <span className="text-[#6B6B6B] text-[11px]">Indexes only published courses, saving 70% of disk space and memory compared to indexing all drafts.</span>
             </div>
             <div>
-              <strong className="text-stone-900 block font-mono">2. Covering Index (INCLUDE clause):</strong>
-              <div className="bg-stone-900 text-emerald-400 p-2 rounded font-mono text-[11px] mt-1">
+              <strong className="text-[#111111] block font-mono">2. Covering Index (INCLUDE clause):</strong>
+              <div className="bg-[#111111] text-emerald-400 p-2 rounded font-mono text-[11px] mt-1">
                 CREATE INDEX enrollments_user_cover_idx ON enrollments (user_id, status) INCLUDE (course_id, enrolled_at);
               </div>
-              <span className="text-stone-500 text-[11px]">Enables Index-Only Scans: the query retrieves all required columns directly from the index without reading table heap blocks.</span>
+              <span className="text-[#6B6B6B] text-[11px]">Enables Index-Only Scans: the query retrieves all required columns directly from the index without reading table heap blocks.</span>
             </div>
           </div>
         </div>
@@ -634,11 +634,11 @@ CREATE TABLE enrollments (
         "Using EXPLAIN and EXPLAIN ANALYZE (BUFFERS) in PostgreSQL, diagnosing estimated vs actual rows, why sequential scans can be optimal, and 4 common slow-query pitfalls.",
       diagram: "btree-traversal",
       content: (
-        <div className="space-y-4 text-xs sm:text-sm text-stone-700 leading-relaxed">
+        <div className="space-y-4 text-xs sm:text-sm text-[#555555] leading-relaxed">
           <p>
             Never guess what the database is doing. Use <strong>EXPLAIN ANALYZE</strong> to observe actual execution metrics:
           </p>
-          <div className="rounded-xl border border-stone-200 bg-stone-900 p-3 font-mono text-[11px] text-amber-300 overflow-x-auto">
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#111111] p-3 font-mono text-[11px] text-amber-300 overflow-x-auto">
 {`EXPLAIN (ANALYZE, BUFFERS) 
 SELECT id, title FROM courses WHERE status = 'published';
 
@@ -649,7 +649,7 @@ SELECT id, title FROM courses WHERE status = 'published';
 -- Planning Time: 0.082 ms
 -- Execution Time: 0.035 ms`}
           </div>
-          <p className="text-xs text-stone-600">
+          <p className="text-xs text-[#555555]">
             <strong>Key Insight:</strong> If a table has only 20 rows, a Sequential Scan is faster than an Index Scan because the database can read the single table page in one I/O operation instead of reading both index pages and table pages.
           </p>
         </div>
@@ -664,18 +664,18 @@ SELECT id, title FROM courses WHERE status = 'published';
         "Step-by-step index engineering for 5 core PrepSpaces queries: lessons ordering, student recent submissions, active enrollments, course counting, and text search.",
       diagram: "btree-traversal",
       content: (
-        <div className="space-y-4 text-xs sm:text-sm text-stone-700 leading-relaxed">
+        <div className="space-y-4 text-xs sm:text-sm text-[#555555] leading-relaxed">
           <p>
             Tailoring indexes to specific PrepSpaces access patterns:
           </p>
           <div className="space-y-2 text-xs">
-            <div className="p-3 rounded-lg border border-stone-200 bg-white">
-              <strong className="text-stone-900 block font-mono">Query A: Lessons in Course Order</strong>
+            <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+              <strong className="text-[#111111] block font-mono">Query A: Lessons in Course Order</strong>
               <span className="font-mono text-orange-700 block text-[11px]">SELECT * FROM lessons WHERE course_id = 101 ORDER BY position;</span>
-              <span className="text-stone-500 mt-1 block">Supported by existing `UNIQUE(course_id, position)` constraint. No new index needed!</span>
+              <span className="text-[#6B6B6B] mt-1 block">Supported by existing `UNIQUE(course_id, position)` constraint. No new index needed!</span>
             </div>
-            <div className="p-3 rounded-lg border border-stone-200 bg-white">
-              <strong className="text-stone-900 block font-mono">Query B: Student Recent Submissions</strong>
+            <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+              <strong className="text-[#111111] block font-mono">Query B: Student Recent Submissions</strong>
               <span className="font-mono text-orange-700 block text-[11px]">SELECT * FROM submissions WHERE user_id = 42 ORDER BY submitted_at DESC LIMIT 20;</span>
               <span className="text-emerald-700 font-bold mt-1 block">CREATE INDEX submissions_user_recent_idx ON submissions (user_id, submitted_at DESC);</span>
             </div>
@@ -692,14 +692,14 @@ SELECT id, title FROM courses WHERE status = 'published';
         "Query-first vs domain-first design, MongoDB embedding rules, intentional denormalization strategies, and maintaining read model consistency.",
       diagram: "document-embed-reference",
       content: (
-        <div className="space-y-4 text-xs sm:text-sm text-stone-700 leading-relaxed">
+        <div className="space-y-4 text-xs sm:text-sm text-[#555555] leading-relaxed">
           <p>
             Distributed NoSQL systems (Cassandra, DynamoDB) require <strong>query-first data modeling</strong>:
             tables are created specifically to satisfy predefined access patterns rather than normalized entities.
           </p>
-          <div className="rounded-xl border border-stone-200 bg-white p-4 text-xs">
-            <h5 className="font-bold text-stone-900 mb-2">Three Practical Denormalization Strategies:</h5>
-            <ol className="list-decimal list-inside space-y-1 text-stone-600">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-4 text-xs">
+            <h5 className="font-bold text-[#111111] mb-2">Three Practical Denormalization Strategies:</h5>
+            <ol className="list-decimal list-inside space-y-1 text-[#555555]">
               <li><strong>Embed Bounded Children:</strong> Embed the 10 modules inside the course document.</li>
               <li><strong>Duplicate Frequently Read Fields:</strong> Copy `course_title` into the `enrollments` read view to eliminate a JOIN on user homepages.</li>
               <li><strong>Precompute Heavy Aggregates:</strong> Maintain a `student_completion_summary` table updated via database triggers or domain events.</li>
@@ -717,7 +717,7 @@ SELECT id, title FROM courses WHERE status = 'published';
         "Scaling past single-node limits: PostgreSQL declarative table partitioning, horizontal database sharding, shard keys, replication vs sharding, and when to shard.",
       diagram: "partitioning-vs-sharding",
       content: (
-        <div className="space-y-4 text-xs sm:text-sm text-stone-700 leading-relaxed">
+        <div className="space-y-4 text-xs sm:text-sm text-[#555555] leading-relaxed">
           <p>
             When datasets grow beyond 100 million rows, table partitioning and sharding become relevant:
           </p>
@@ -726,12 +726,12 @@ SELECT id, title FROM courses WHERE status = 'published';
               <strong className="text-orange-950 block mb-1">Declarative Partitioning (1 Server):</strong>
               <span>Splits a single table into physical partitions by date range or list. Query planner executes partition pruning, reading only relevant months.</span>
             </div>
-            <div className="p-3 rounded-lg border border-stone-200 bg-stone-50">
-              <strong className="text-stone-900 block mb-1">Horizontal Sharding (N Servers):</strong>
+            <div className="p-3 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA]">
+              <strong className="text-[#111111] block mb-1">Horizontal Sharding (N Servers):</strong>
               <span>Distributes rows across distinct physical database clusters using a Shard Key (e.g. `hash(user_id)`). Required for extreme write scaling.</span>
             </div>
           </div>
-          <div className="rounded-xl border border-stone-200 bg-white p-3 text-xs text-stone-600">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-3 text-xs text-[#555555]">
             <strong>Golden Production Rule:</strong> Never shard prematurely. A single tuned PostgreSQL instance with 64GB RAM and NVMe SSDs handles 25,000+ queries per second with sub-5ms latency.
           </div>
         </div>
@@ -749,7 +749,7 @@ SELECT id, title FROM courses WHERE status = 'published';
     return <ModuleErrorState track="system-design" currentModuleId="databases" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] px-4 py-8 sm:px-8 md:px-12 antialiased selection:bg-[#f97316] selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] px-4 py-8 sm:px-8 md:px-12 antialiased selection:bg-[#FF6B2C] selection:text-white">
       {/* Background ambient lighting */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute top-10 left-1/4 w-96 h-96 bg-orange-500/[0.04] rounded-full blur-[140px]" />
@@ -764,45 +764,45 @@ return (
         />
 
         {/* Hero Section */}
-        <div className="mb-8 rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs backdrop-blur-md">
+        <div className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs ">
           <div className="flex flex-wrap items-center gap-2 mb-3">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-0.5 text-[11px] font-mono font-bold uppercase tracking-wider text-orange-700">
-              <Database size={12} className="text-[#f97316]" />
+              <Database size={12} className="text-[#FF6B2C]" />
               System Design Masterclass · Module 5
             </span>
-            <span className="rounded-full border border-stone-200 bg-stone-50 px-2.5 py-0.5 text-[11px] font-mono text-stone-600">
+            <span className="rounded-full border border-[#E5E5E5] bg-[#FAFAFA] px-2.5 py-0.5 text-[11px] font-mono text-[#555555]">
               Carnegie Mellon University 15-445 Foundations + Production Engineering
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-stone-900 leading-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#111111] leading-tight">
             Relational Databases, NoSQL, Data Modeling, and Indexing
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-stone-600 max-w-3xl leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-[#555555] max-w-3xl leading-relaxed">
             Master relational tables, normal forms (1NF–3NF), ACID transactions, NoSQL models (Document, Key-Value, Wide-Column, Graph),
             B-tree index internals, EXPLAIN ANALYZE query planning, and workload-driven schema optimization.
           </p>
 
           {/* Metadata Grid */}
-          <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 border-t border-[#e7e3da] pt-5">
-            <div className="rounded-xl bg-[#faf8f4] p-3 border border-[#e7e3da]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">Duration</span>
-              <span className="text-xs sm:text-sm font-bold text-stone-900">3 weeks</span>
-              <span className="text-[10px] text-stone-500 block">40–50 study hours</span>
+          <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 border-t border-[#E5E5E5] pt-5">
+            <div className="rounded-xl bg-[#faf8f4] p-3 border border-[#E5E5E5]">
+              <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">Duration</span>
+              <span className="text-xs sm:text-sm font-bold text-[#111111]">3 weeks</span>
+              <span className="text-[10px] text-[#6B6B6B] block">40–50 study hours</span>
             </div>
-            <div className="rounded-xl bg-[#faf8f4] p-3 border border-[#e7e3da]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">Prerequisites</span>
-              <span className="text-xs sm:text-sm font-bold text-stone-900">Modules 1–4</span>
-              <span className="text-[10px] text-stone-500 block">Architecture & APIs</span>
+            <div className="rounded-xl bg-[#faf8f4] p-3 border border-[#E5E5E5]">
+              <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">Prerequisites</span>
+              <span className="text-xs sm:text-sm font-bold text-[#111111]">Modules 1–4</span>
+              <span className="text-[10px] text-[#6B6B6B] block">Architecture & APIs</span>
             </div>
-            <div className="rounded-xl bg-[#faf8f4] p-3 border border-[#e7e3da]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">Core Engines</span>
-              <span className="text-xs sm:text-sm font-bold text-stone-900">SQL + NoSQL</span>
-              <span className="text-[10px] text-stone-500 block">PostgreSQL, Mongo, Redis</span>
+            <div className="rounded-xl bg-[#faf8f4] p-3 border border-[#E5E5E5]">
+              <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">Core Engines</span>
+              <span className="text-xs sm:text-sm font-bold text-[#111111]">SQL + NoSQL</span>
+              <span className="text-[10px] text-[#6B6B6B] block">PostgreSQL, Mongo, Redis</span>
             </div>
-            <div className="rounded-xl bg-[#faf8f4] p-3 border border-[#e7e3da]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">Final Project</span>
-              <span className="text-xs sm:text-sm font-bold text-stone-900">Database Design</span>
+            <div className="rounded-xl bg-[#faf8f4] p-3 border border-[#E5E5E5]">
+              <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">Final Project</span>
+              <span className="text-xs sm:text-sm font-bold text-[#111111]">Database Design</span>
               <span className="text-[10px] text-orange-600 font-bold block">Schema, Indexes & Benchmarks</span>
             </div>
           </div>
@@ -826,8 +826,8 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer ${
                   isActive
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white/80 text-stone-600 hover:text-stone-900 hover:bg-white border border-[#e7e3da]"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white/80 text-[#555555] hover:text-[#111111] hover:bg-white border border-[#E5E5E5]"
                 }`}
               >
                 <Icon size={14} />
@@ -844,8 +844,8 @@ return (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Left Lesson Navigation Column */}
             <div className="lg:col-span-4 space-y-2">
-              <div className="rounded-2xl border border-[#e7e3da] bg-white p-3 shadow-xs">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-stone-400 px-2 py-1 block">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-white p-3 shadow-xs">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400 px-2 py-1 block">
                   Module 5 Roadmap
                 </span>
                 <div className="space-y-1 mt-1 max-h-[600px] overflow-y-auto pr-1">
@@ -858,10 +858,10 @@ return (
                         className={`w-full text-left p-2.5 rounded-xl transition text-xs font-medium cursor-pointer ${
                           isSelected
                             ? "bg-orange-50 text-orange-950 font-bold border border-orange-200"
-                            : "text-stone-600 hover:bg-stone-50 hover:text-stone-900"
+                            : "text-[#555555] hover:bg-[#FAFAFA] hover:text-[#111111]"
                         }`}
                       >
-                        <div className="flex items-center justify-between text-[10px] font-mono text-stone-400 mb-0.5">
+                        <div className="flex items-center justify-between text-[10px] font-mono text-neutral-400 mb-0.5">
                           <span>{lesson.week}</span>
                           <span>{lesson.duration}</span>
                         </div>
@@ -875,22 +875,22 @@ return (
 
             {/* Right Detailed Lesson Card */}
             <div className="lg:col-span-8 space-y-6">
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 shadow-xs">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e7e3da] pb-3 mb-4">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3 mb-4">
                   <div>
                     <span className="text-[10px] font-mono uppercase text-orange-600 font-bold block">
                       {currentLessonData.week} · {currentLessonData.duration}
                     </span>
-                    <h2 className="text-lg sm:text-xl font-bold text-stone-900 mt-0.5">
+                    <h2 className="text-lg sm:text-xl font-bold text-[#111111] mt-0.5">
                       {currentLessonData.title}
                     </h2>
                   </div>
-                  <span className="rounded-full bg-stone-100 text-stone-600 text-xs px-2.5 py-1 font-mono">
+                  <span className="rounded-full bg-[#F4F4F5] text-[#555555] text-xs px-2.5 py-1 font-mono">
                     Lesson {currentLessonData.id} of 14
                   </span>
                 </div>
 
-                <p className="text-xs sm:text-sm text-stone-500 italic mb-6">
+                <p className="text-xs sm:text-sm text-[#6B6B6B] italic mb-6">
                   {currentLessonData.summary}
                 </p>
 
@@ -898,7 +898,7 @@ return (
                 <div className="mb-6">{currentLessonData.content}</div>
 
                 {/* Interactive Architectural Diagram for this Lesson */}
-                <div className="mt-8 pt-6 border-t border-[#e7e3da]">
+                <div className="mt-8 pt-6 border-t border-[#E5E5E5]">
                   <VisualDiagramComponentModule5 diagramType={currentLessonData.diagram} />
                 </div>
               </div>
@@ -912,26 +912,26 @@ return (
         {activeTab === "calculators" && (
           <div className="space-y-8">
             {/* Tool 1: Database Paradigm Decision Matrix */}
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 shadow-xs">
-              <div className="border-b border-[#e7e3da] pb-3 mb-4">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+              <div className="border-b border-[#E5E5E5] pb-3 mb-4">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
                   Interactive Database Tool 1
                 </span>
-                <h3 className="text-lg font-bold text-stone-900">
+                <h3 className="text-lg font-bold text-[#111111]">
                   Workload-Driven Database Paradigm Selector
                 </h3>
-                <p className="text-xs text-stone-500 mt-0.5">
+                <p className="text-xs text-[#6B6B6B] mt-0.5">
                   Input your application access patterns and consistency requirements to determine the optimal database paradigm.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
-                <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-3 text-xs">
-                  <span className="font-bold text-stone-800 block mb-1">Complex SQL Joins</span>
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3 text-xs">
+                  <span className="font-bold text-[#111111] block mb-1">Complex SQL Joins</span>
                   <select
                     value={workloadPrefs.complexJoins}
                     onChange={(e) => setWorkloadPrefs({ ...workloadPrefs, complexJoins: e.target.value })}
-                    className="w-full p-1.5 rounded-lg border border-stone-300 bg-white font-mono text-xs cursor-pointer"
+                    className="w-full p-1.5 rounded-lg border border-[#D4D4D8] bg-white font-mono text-xs cursor-pointer"
                   >
                     <option value="high">High (Many-to-many relationships)</option>
                     <option value="medium">Medium (Occasional joins)</option>
@@ -939,60 +939,60 @@ return (
                   </select>
                 </div>
 
-                <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-3 text-xs">
-                  <span className="font-bold text-stone-800 block mb-1">ACID & Data Correctness</span>
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3 text-xs">
+                  <span className="font-bold text-[#111111] block mb-1">ACID & Data Correctness</span>
                   <select
                     value={workloadPrefs.acidImportance}
                     onChange={(e) => setWorkloadPrefs({ ...workloadPrefs, acidImportance: e.target.value })}
-                    className="w-full p-1.5 rounded-lg border border-stone-300 bg-white font-mono text-xs cursor-pointer"
+                    className="w-full p-1.5 rounded-lg border border-[#D4D4D8] bg-white font-mono text-xs cursor-pointer"
                   >
                     <option value="critical">Critical (Immediate consistency, ACID)</option>
                     <option value="eventual">Eventual (Tolerate slight replication lag)</option>
                   </select>
                 </div>
 
-                <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-3 text-xs">
-                  <span className="font-bold text-stone-800 block mb-1">Latency Requirement</span>
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3 text-xs">
+                  <span className="font-bold text-[#111111] block mb-1">Latency Requirement</span>
                   <select
                     value={workloadPrefs.readLatencyReq}
                     onChange={(e) => setWorkloadPrefs({ ...workloadPrefs, readLatencyReq: e.target.value })}
-                    className="w-full p-1.5 rounded-lg border border-stone-300 bg-white font-mono text-xs cursor-pointer"
+                    className="w-full p-1.5 rounded-lg border border-[#D4D4D8] bg-white font-mono text-xs cursor-pointer"
                   >
                     <option value="standard">Standard (5–20 ms via SSD/Index)</option>
                     <option value="submillisecond">Sub-millisecond (&lt; 1 ms in RAM)</option>
                   </select>
                 </div>
 
-                <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-3 text-xs">
-                  <span className="font-bold text-stone-800 block mb-1">Schema Evolution</span>
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3 text-xs">
+                  <span className="font-bold text-[#111111] block mb-1">Schema Evolution</span>
                   <select
                     value={workloadPrefs.schemaFlexibility}
                     onChange={(e) => setWorkloadPrefs({ ...workloadPrefs, schemaFlexibility: e.target.value })}
-                    className="w-full p-1.5 rounded-lg border border-stone-300 bg-white font-mono text-xs cursor-pointer"
+                    className="w-full p-1.5 rounded-lg border border-[#D4D4D8] bg-white font-mono text-xs cursor-pointer"
                   >
                     <option value="rigid">Rigid Schema (Strict types & constraints)</option>
                     <option value="polymorphic">Polymorphic (Dynamic nested JSON)</option>
                   </select>
                 </div>
 
-                <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-3 text-xs">
-                  <span className="font-bold text-stone-800 block mb-1">Relationship Traversal</span>
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3 text-xs">
+                  <span className="font-bold text-[#111111] block mb-1">Relationship Traversal</span>
                   <select
                     value={workloadPrefs.relationshipDepth}
                     onChange={(e) => setWorkloadPrefs({ ...workloadPrefs, relationshipDepth: e.target.value })}
-                    className="w-full p-1.5 rounded-lg border border-stone-300 bg-white font-mono text-xs cursor-pointer"
+                    className="w-full p-1.5 rounded-lg border border-[#D4D4D8] bg-white font-mono text-xs cursor-pointer"
                   >
                     <option value="low">Standard Relational (1–3 table joins)</option>
                     <option value="deep">Deep Graph (Prerequisite / Social trees)</option>
                   </select>
                 </div>
 
-                <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-3 text-xs">
-                  <span className="font-bold text-stone-800 block mb-1">Write Scale Profile</span>
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3 text-xs">
+                  <span className="font-bold text-[#111111] block mb-1">Write Scale Profile</span>
                   <select
                     value={workloadPrefs.writeVolume}
                     onChange={(e) => setWorkloadPrefs({ ...workloadPrefs, writeVolume: e.target.value })}
-                    className="w-full p-1.5 rounded-lg border border-stone-300 bg-white font-mono text-xs cursor-pointer"
+                    className="w-full p-1.5 rounded-lg border border-[#D4D4D8] bg-white font-mono text-xs cursor-pointer"
                   >
                     <option value="moderate">Moderate (&lt; 10,000 writes/sec)</option>
                     <option value="massive_distributed">Massive Distributed (&gt; 100k writes/sec)</option>
@@ -1006,7 +1006,7 @@ return (
                   <span className="font-bold text-xs font-mono uppercase tracking-wider">
                     Recommended Primary Storage Engine:
                   </span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-white border border-stone-200">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-white border border-[#E5E5E5]">
                     {recommendedDb.badge}
                   </span>
                 </div>
@@ -1016,21 +1016,21 @@ return (
             </div>
 
             {/* Tool 2: B-Tree vs Sequential Scan Query Cost Estimator */}
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 shadow-xs">
-              <div className="border-b border-[#e7e3da] pb-3 mb-4">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+              <div className="border-b border-[#E5E5E5] pb-3 mb-4">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
                   Interactive Database Tool 2
                 </span>
-                <h3 className="text-lg font-bold text-stone-900">
+                <h3 className="text-lg font-bold text-[#111111]">
                   B-Tree vs Sequential Scan Query Cost & I/O Estimator
                 </h3>
-                <p className="text-xs text-stone-500 mt-0.5">
+                <p className="text-xs text-[#6B6B6B] mt-0.5">
                   Simulate the optimizer&apos;s cost-based crossover point where a Sequential Scan becomes cheaper than an Index Scan.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-3">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3">
                   <div className="flex justify-between text-xs font-bold mb-1">
                     <span>Total Table Rows</span>
                     <span className="text-orange-600 font-mono">{tableRows.toLocaleString()} rows</span>
@@ -1044,10 +1044,10 @@ return (
                     onChange={(e) => setTableRows(Number(e.target.value))}
                     className="w-full accent-orange-600 cursor-pointer"
                   />
-                  <span className="text-[10px] text-stone-400">Disk pages: ~{queryCostResults.totalPages.toLocaleString()} blocks</span>
+                  <span className="text-[10px] text-neutral-400">Disk pages: ~{queryCostResults.totalPages.toLocaleString()} blocks</span>
                 </div>
 
-                <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-3">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3">
                   <div className="flex justify-between text-xs font-bold mb-1">
                     <span>Filter Selectivity (%)</span>
                     <span className="text-orange-600 font-mono">{selectivityPct}%</span>
@@ -1061,10 +1061,10 @@ return (
                     onChange={(e) => setSelectivityPct(Number(e.target.value))}
                     className="w-full accent-orange-600 cursor-pointer"
                   />
-                  <span className="text-[10px] text-stone-400">Matching rows: ~{queryCostResults.matchingRows.toLocaleString()}</span>
+                  <span className="text-[10px] text-neutral-400">Matching rows: ~{queryCostResults.matchingRows.toLocaleString()}</span>
                 </div>
 
-                <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-3">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3">
                   <div className="flex justify-between text-xs font-bold mb-1">
                     <span>Buffer Cache Hit Ratio</span>
                     <span className="text-orange-600 font-mono">{cacheHitRatio}%</span>
@@ -1077,7 +1077,7 @@ return (
                     onChange={(e) => setCacheHitRatio(Number(e.target.value))}
                     className="w-full accent-orange-600 cursor-pointer"
                   />
-                  <span className="text-[10px] text-stone-400">Pages already cached in shared_buffers RAM</span>
+                  <span className="text-[10px] text-neutral-400">Pages already cached in shared_buffers RAM</span>
                 </div>
               </div>
 
@@ -1093,22 +1093,22 @@ return (
                   <div className="text-2xl font-bold font-mono text-emerald-800 my-1">
                     {queryCostResults.indexScanTimeMs} ms
                   </div>
-                  <p className="text-stone-600">
+                  <p className="text-[#555555]">
                     Traverses {queryCostResults.btreeDepth} B-tree levels, then reads leaf TIDs directly. {queryCostResults.speedupFactor}x faster than full scan.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 text-xs">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] text-xs">
                   <div className="flex justify-between items-center mb-1">
-                    <span className="font-bold text-stone-800 text-sm">Sequential Table Scan</span>
-                    <span className="font-mono text-[10px] bg-stone-200 text-stone-700 px-2 py-0.5 rounded">
+                    <span className="font-bold text-[#111111] text-sm">Sequential Table Scan</span>
+                    <span className="font-mono text-[10px] bg-[#E5E5E5] text-[#555555] px-2 py-0.5 rounded">
                       Scans {queryCostResults.totalPages.toLocaleString()} Pages
                     </span>
                   </div>
-                  <div className="text-2xl font-bold font-mono text-stone-700 my-1">
+                  <div className="text-2xl font-bold font-mono text-[#555555] my-1">
                     {queryCostResults.seqScanTimeMs} ms
                   </div>
-                  <p className="text-stone-500">
+                  <p className="text-[#6B6B6B]">
                     Reads every 8KB disk page in the relation heap. Optimal only when selectivity &gt; 15% or table is tiny.
                   </p>
                 </div>
@@ -1116,26 +1116,26 @@ return (
             </div>
 
             {/* Tool 3: PostgreSQL Composite Index Column Matcher */}
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 shadow-xs">
-              <div className="border-b border-[#e7e3da] pb-3 mb-4">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+              <div className="border-b border-[#E5E5E5] pb-3 mb-4">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
                   Interactive Database Tool 3
                 </span>
-                <h3 className="text-lg font-bold text-stone-900">
+                <h3 className="text-lg font-bold text-[#111111]">
                   PostgreSQL Composite Index Column Matcher
                 </h3>
-                <p className="text-xs text-stone-500 mt-0.5">
+                <p className="text-xs text-[#6B6B6B] mt-0.5">
                   Test arbitrary WHERE and ORDER BY clauses against index `(user_id, status, enrolled_at DESC)` to visualize B-tree prefix behavior.
                 </p>
               </div>
 
               <div className="space-y-4">
-                <div className="p-3 rounded-xl bg-stone-900 font-mono text-xs text-amber-300">
+                <div className="p-3 rounded-xl bg-[#111111] font-mono text-xs text-amber-300">
                   Target Index: CREATE INDEX enrollments_composite_idx ON enrollments (user_id, status, enrolled_at DESC);
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                  <label className="flex items-center gap-2 p-2.5 rounded-lg border border-stone-200 bg-[#faf8f4] cursor-pointer">
+                  <label className="flex items-center gap-2 p-2.5 rounded-lg border border-[#E5E5E5] bg-[#faf8f4] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={queryFilters.hasUserId}
@@ -1145,7 +1145,7 @@ return (
                     <span className="font-mono font-bold">WHERE user_id = $1</span>
                   </label>
 
-                  <label className="flex items-center gap-2 p-2.5 rounded-lg border border-stone-200 bg-[#faf8f4] cursor-pointer">
+                  <label className="flex items-center gap-2 p-2.5 rounded-lg border border-[#E5E5E5] bg-[#faf8f4] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={queryFilters.hasStatus}
@@ -1155,7 +1155,7 @@ return (
                     <span className="font-mono font-bold">AND status = $2</span>
                   </label>
 
-                  <label className="flex items-center gap-2 p-2.5 rounded-lg border border-stone-200 bg-[#faf8f4] cursor-pointer">
+                  <label className="flex items-center gap-2 p-2.5 rounded-lg border border-[#E5E5E5] bg-[#faf8f4] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={queryFilters.hasEnrolledAt}
@@ -1165,7 +1165,7 @@ return (
                     <span className="font-mono font-bold">AND enrolled_at &gt; $3</span>
                   </label>
 
-                  <label className="flex items-center gap-2 p-2.5 rounded-lg border border-stone-200 bg-[#faf8f4] cursor-pointer">
+                  <label className="flex items-center gap-2 p-2.5 rounded-lg border border-[#E5E5E5] bg-[#faf8f4] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={queryFilters.orderEnrolledAt}
@@ -1196,14 +1196,14 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "qa" && (
           <div className="space-y-4">
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 shadow-xs mb-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs mb-6">
               <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block mb-1">
                 Senior & Staff Level Systems Engineering
               </span>
-              <h2 className="text-xl font-bold text-stone-900">
+              <h2 className="text-xl font-bold text-[#111111]">
                 Production Database Architecture Scenarios & Defense
               </h2>
-              <p className="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#555555] mt-1 leading-relaxed">
                 Critical database design dilemmas asked in Staff Systems Engineer interviews and encountered in high-scale production systems.
               </p>
             </div>
@@ -1213,7 +1213,7 @@ return (
               return (
                 <div
                   key={item.id}
-                  className="rounded-2xl border border-[#e7e3da] bg-white p-5 shadow-xs transition hover:border-orange-200"
+                  className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs transition hover:border-orange-200"
                 >
                   <button
                     onClick={() => setExpandedQa({ ...expandedQa, [item.id]: !isOpen })}
@@ -1223,19 +1223,19 @@ return (
                       <span className="text-[10px] font-mono uppercase text-orange-600 font-bold block">
                         Scenario
                       </span>
-                      <h4 className="font-bold text-stone-900 text-sm sm:text-base mt-0.5">
+                      <h4 className="font-bold text-[#111111] text-sm sm:text-base mt-0.5">
                         {item.title}
                       </h4>
-                      <p className="text-xs text-stone-500 mt-1">{item.context}</p>
+                      <p className="text-xs text-[#6B6B6B] mt-1">{item.context}</p>
                     </div>
-                    <div className="shrink-0 p-1 rounded-lg bg-stone-100 text-stone-500">
+                    <div className="shrink-0 p-1 rounded-lg bg-[#F4F4F5] text-[#6B6B6B]">
                       {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                     </div>
                   </button>
 
                   <AccordionPanel isOpen={Boolean(isOpen)}>
-                    <div className="mt-4 pt-4 border-t border-stone-100 text-xs sm:text-sm text-stone-700 leading-relaxed bg-[#faf8f4] p-4 rounded-xl border border-stone-200">
-                      <span className="font-bold text-stone-900 block mb-1">Architectural Defense & Resolution:</span>
+                    <div className="mt-4 pt-4 border-t border-[#E5E5E5] text-xs sm:text-sm text-[#555555] leading-relaxed bg-[#faf8f4] p-4 rounded-xl border border-[#E5E5E5]">
+                      <span className="font-bold text-[#111111] block mb-1">Architectural Defense & Resolution:</span>
                       {item.answer}
                     </div>
                   </AccordionPanel>
@@ -1250,13 +1250,13 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "project" && (
           <div className="space-y-6">
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e7e3da] pb-3 mb-4">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3 mb-4">
                 <div>
                   <span className="text-[10px] font-mono uppercase text-orange-600 font-bold block">
                     Module 5 Capstone Assignment
                   </span>
-                  <h2 className="text-xl font-bold text-stone-900">
+                  <h2 className="text-xl font-bold text-[#111111]">
                     Build a Production Database for PrepSpaces
                   </h2>
                 </div>
@@ -1267,62 +1267,62 @@ return (
                 </div>
               </div>
 
-              <p className="text-xs sm:text-sm text-stone-700 leading-relaxed mb-6">
+              <p className="text-xs sm:text-sm text-[#555555] leading-relaxed mb-6">
                 <strong>Project Objective:</strong> Combine relational data modeling, NoSQL evaluation, index engineering,
                 and query plan performance analysis on a dataset of 100,000 synthetic students, courses, enrollments, and submissions.
               </p>
 
               {/* 6 Phases Accordion / Steps */}
               <div className="space-y-3 mb-6">
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
                   <span className="text-xs font-mono font-bold text-orange-600 block">Phase 1</span>
-                  <h4 className="font-bold text-stone-900 text-sm mt-0.5">Requirements & Entity Modeling</h4>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <h4 className="font-bold text-[#111111] text-sm mt-0.5">Requirements & Entity Modeling</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Define the entity model for courses, lessons, enrollments, progress, assignments, and submissions.
                     Specify primary keys, foreign keys, unique constraints, and lifecycle retention policies.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
                   <span className="text-xs font-mono font-bold text-orange-600 block">Phase 2</span>
-                  <h4 className="font-bold text-stone-900 text-sm mt-0.5">Implement Relational Schema in PostgreSQL</h4>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <h4 className="font-bold text-[#111111] text-sm mt-0.5">Implement Relational Schema in PostgreSQL</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Execute the DDL, generate realistic synthetic data, and author 7 production SQL queries:
                     active courses, lesson order, progress saves, recent submissions, enrollment counts, missing submissions, and completion rates.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
                   <span className="text-xs font-mono font-bold text-orange-600 block">Phase 3</span>
-                  <h4 className="font-bold text-stone-900 text-sm mt-0.5">Normalize & Explain Design Decisions</h4>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <h4 className="font-bold text-[#111111] text-sm mt-0.5">Normalize & Explain Design Decisions</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Document 1NF–3NF normalization steps. Identify insertion, update, and deletion anomalies of flat schemas.
                     Design 1 intentional denormalized read model to support high-frequency dashboard queries.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
                   <span className="text-xs font-mono font-bold text-orange-600 block">Phase 4</span>
-                  <h4 className="font-bold text-stone-900 text-sm mt-0.5">Add & Measure Indexes with EXPLAIN ANALYZE</h4>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <h4 className="font-bold text-[#111111] text-sm mt-0.5">Add & Measure Indexes with EXPLAIN ANALYZE</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Record execution plans for at least 5 queries before adding indexes. Design composite, partial, and covering indexes.
                     Measure actual execution duration, buffer reads, and write overhead.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
                   <span className="text-xs font-mono font-bold text-orange-600 block">Phase 5</span>
-                  <h4 className="font-bold text-stone-900 text-sm mt-0.5">Compare a NoSQL Model</h4>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <h4 className="font-bold text-[#111111] text-sm mt-0.5">Compare a NoSQL Model</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Design a document model in MongoDB for course summaries and recent activity feeds.
                     Evaluate embedding vs referencing trade-offs, and compare with Cassandra wide-column access patterns.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
                   <span className="text-xs font-mono font-bold text-orange-600 block">Phase 6</span>
-                  <h4 className="font-bold text-stone-900 text-sm mt-0.5">Write the Architecture Decision Record (ADR)</h4>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <h4 className="font-bold text-[#111111] text-sm mt-0.5">Write the Architecture Decision Record (ADR)</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Author an ADR documenting why the core uses PostgreSQL, which read models are cached in Redis,
                     and the quantitative workload triggers that would warrant future database sharding.
                   </p>
@@ -1330,12 +1330,12 @@ return (
               </div>
 
               {/* Deliverables Checklist with Interactive Toggles */}
-              <div className="mt-6 pt-5 border-t border-stone-200">
+              <div className="mt-6 pt-5 border-t border-[#E5E5E5]">
                 <div className="flex justify-between items-center mb-3">
-                  <h5 className="font-bold text-xs uppercase tracking-wider text-stone-900">
+                  <h5 className="font-bold text-xs uppercase tracking-wider text-[#111111]">
                     Project Acceptance Criteria Checklist ({completedChecklistCount}/9):
                   </h5>
-                  <span className="text-xs text-stone-500">Click items to mark progress</span>
+                  <span className="text-xs text-[#6B6B6B]">Click items to mark progress</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -1358,12 +1358,12 @@ return (
                         className={`flex items-center gap-2.5 p-3 rounded-xl border text-left transition cursor-pointer ${
                           isChecked
                             ? "border-emerald-300 bg-emerald-50/70 text-emerald-950 font-bold"
-                            : "border-stone-200 bg-white text-stone-700 hover:bg-stone-50"
+                            : "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
                         }`}
                       >
                         <CheckCircle2
                           size={16}
-                          className={isChecked ? "text-emerald-600" : "text-stone-300"}
+                          className={isChecked ? "text-emerald-600" : "text-neutral-300"}
                         />
                         <span>{item.label}</span>
                       </button>
@@ -1380,27 +1380,27 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "assessment" && (
           <div className="space-y-6">
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e7e3da] pb-4 mb-4">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4 mb-4">
                 <div>
                   <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
                     Module 5 Assessment
                   </span>
-                  <h3 className="text-lg font-bold text-stone-900">
+                  <h3 className="text-lg font-bold text-[#111111]">
                     Knowledge Check: Relational Modeling, NoSQL & Indexing
                   </h3>
-                  <p className="text-xs text-stone-500 mt-0.5">
+                  <p className="text-xs text-[#6B6B6B] mt-0.5">
                     9 questions evaluating relational normalization, foreign keys, document embedding, B-trees, EXPLAIN ANALYZE, and sharding.
                   </p>
                 </div>
                 {quizSubmitted && (
                   <div className="flex items-center gap-3">
-                    <div className="text-sm font-bold text-stone-900 bg-orange-50 border border-orange-200 px-3 py-1.5 rounded-xl">
+                    <div className="text-sm font-bold text-[#111111] bg-orange-50 border border-orange-200 px-3 py-1.5 rounded-xl">
                       Score: <span className="text-orange-600 font-mono font-bold">{calculateScore()} / 9</span>
                     </div>
                     <button
                       onClick={resetQuiz}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 text-xs font-bold hover:bg-stone-50 cursor-pointer"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E5E5E5] text-xs font-bold hover:bg-[#FAFAFA] cursor-pointer"
                     >
                       <RotateCcw size={13} />
                       <span>Retake Quiz</span>
@@ -1417,14 +1417,14 @@ return (
                   return (
                     <div
                       key={q.id}
-                      className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-4 sm:p-5"
+                      className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-4 sm:p-5"
                     >
-                      <h4 className="font-bold text-stone-900 text-sm mb-3">{q.question}</h4>
+                      <h4 className="font-bold text-[#111111] text-sm mb-3">{q.question}</h4>
 
                       <div className="space-y-2">
                         {q.options.map((opt, idx) => {
                           const isOptionSelected = selected === idx;
-                          let btnStyle = "bg-white border-stone-200 text-stone-700 hover:bg-stone-50";
+                          let btnStyle = "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]";
 
                           if (quizSubmitted) {
                             if (idx === q.correct) {
@@ -1432,7 +1432,7 @@ return (
                             } else if (isOptionSelected && !isCorrect) {
                               btnStyle = "bg-rose-50 border-rose-400 text-rose-950 line-through";
                             } else {
-                              btnStyle = "bg-white border-stone-200 text-stone-400 opacity-60";
+                              btnStyle = "bg-white border-[#E5E5E5] text-neutral-400 opacity-60";
                             }
                           } else if (isOptionSelected) {
                             btnStyle = "bg-orange-50 border-orange-500 text-orange-950 font-bold shadow-xs";
@@ -1480,20 +1480,20 @@ return (
                   <button
                     onClick={() => setQuizSubmitted(true)}
                     disabled={Object.keys(selectedAnswers).length < quizQuestions.length}
-                    className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#f97316] text-white font-bold text-xs shadow-xs hover:bg-[#ea580c] transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                    className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#FF6B2C] text-white font-bold text-xs shadow-xs hover:bg-[#C2410C] transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <span>Submit Assessment</span>
                     <ArrowRight size={14} />
                   </button>
                 </div>
               ) : (
-                <div className="mt-6 flex justify-between items-center flex-wrap gap-4 pt-4 border-t border-stone-200">
-                  <div className="text-xs text-stone-600">
+                <div className="mt-6 flex justify-between items-center flex-wrap gap-4 pt-4 border-t border-[#E5E5E5]">
+                  <div className="text-xs text-[#555555]">
                     Completed 9 of 9 questions. Ready to explore university research and primary documentation.
                   </div>
                   <button
                     onClick={() => setActiveTab("reading")}
-                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-stone-900 text-white font-bold text-xs hover:bg-stone-800 transition cursor-pointer"
+                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-white font-bold text-xs hover:bg-[#262626] transition cursor-pointer"
                   >
                     <span>Explore Research & Reading List</span>
                     <ArrowRight size={14} />
@@ -1509,14 +1509,14 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "reading" && (
           <div className="space-y-6">
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
               <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block mb-1">
                 University Rigor & Primary Documentation
               </span>
-              <h2 className="text-xl font-bold text-stone-900">
+              <h2 className="text-xl font-bold text-[#111111]">
                 University and Industry Reading List
               </h2>
-              <p className="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#555555] mt-1 leading-relaxed">
                 Primary documentation and academic literature from Carnegie Mellon University, PostgreSQL, MongoDB, Cassandra, and Redis.
               </p>
 
@@ -1608,18 +1608,18 @@ return (
                     href={item.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-5 rounded-2xl border border-stone-200 bg-[#faf8f4] hover:border-orange-300 hover:bg-orange-50/20 transition-all flex flex-col justify-between group"
+                    className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] hover:border-orange-300 hover:bg-orange-50/20 transition-all flex flex-col justify-between group"
                   >
                     <div>
                       <span className="text-[10px] font-mono font-bold text-orange-600 block mb-1">
                         {item.code}
                       </span>
-                      <h4 className="font-bold text-stone-900 text-sm group-hover:text-orange-600 transition">
+                      <h4 className="font-bold text-[#111111] text-sm group-hover:text-orange-600 transition">
                         {item.title}
                       </h4>
-                      <p className="text-xs text-stone-600 mt-2 leading-relaxed">{item.focus}</p>
+                      <p className="text-xs text-[#555555] mt-2 leading-relaxed">{item.focus}</p>
                     </div>
-                    <div className="mt-4 pt-3 border-t border-stone-200/60 flex items-center justify-between text-xs font-bold text-orange-600">
+                    <div className="mt-4 pt-3 border-t border-[#E5E5E5]/60 flex items-center justify-between text-xs font-bold text-orange-600">
                       <span>{item.linkText}</span>
                       <ExternalLink size={13} />
                     </div>
@@ -1633,10 +1633,10 @@ return (
                   <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 block">
                     What You Mastered Before Module 6
                   </span>
-                  <span className="text-sm font-bold text-stone-900 block mt-0.5">
+                  <span className="text-sm font-bold text-[#111111] block mt-0.5">
                     Module 6: Distributed Caching, Cache Invalidation & High-Throughput Buffers
                   </span>
-                  <span className="text-xs text-stone-600 block mt-0.5">
+                  <span className="text-xs text-[#555555] block mt-0.5">
                     You can now model relational and NoSQL schemas, enforce integrity with database constraints, optimize B-tree indexes, and benchmark query plans.
                   </span>
                 </div>
@@ -1651,7 +1651,7 @@ return (
                   <button
                     type="button"
                     onClick={() => navigate("/learning/system-design/caching")}
-                    className="flex items-center gap-1.5 rounded-xl bg-[#f97316] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#ea580c] transition cursor-pointer"
+                    className="flex items-center gap-1.5 rounded-xl bg-[#FF6B2C] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#C2410C] transition cursor-pointer"
                   >
                     <span>Start Module 6 (Caching)</span>
                     <ArrowRight size={14} />

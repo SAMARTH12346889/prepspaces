@@ -71,14 +71,14 @@ export function VerticalSliceLifecycleDiagram() {
   ];
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-1">
             <Layers className="w-3.5 h-3.5 text-emerald-600" />
             Vertical Slice Execution Path
           </div>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             PrepSpaces End-to-End Request &amp; Durable Data Flow
           </h4>
         </div>
@@ -88,7 +88,7 @@ export function VerticalSliceLifecycleDiagram() {
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
               aiFailureSimulated
                 ? "bg-rose-600 text-white shadow-sm"
-                : "bg-white border border-stone-300 text-stone-700 hover:bg-stone-50"
+                : "bg-white border border-[#D4D4D8] text-[#555555] hover:bg-[#FAFAFA]"
             }`}
           >
             {aiFailureSimulated ? "Simulating AI Timeout (504)" : "Simulate AI Timeout"}
@@ -104,30 +104,30 @@ export function VerticalSliceLifecycleDiagram() {
             className={`p-3 rounded-xl border text-left transition-all ${
               activeStep === s.step
                 ? "bg-white border-orange-500 shadow-xs"
-                : "bg-stone-50 border-stone-200 hover:bg-white"
+                : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-white"
             }`}
           >
-            <div className="text-[11px] font-bold text-stone-700">{s.title}</div>
-            <div className="text-xs font-semibold text-stone-900 mt-1 truncate">{s.endpoint.split(" ")[0]}</div>
-            <div className="text-[10px] font-mono text-stone-700 mt-0.5 truncate">{s.state}</div>
+            <div className="text-[11px] font-bold text-[#555555]">{s.title}</div>
+            <div className="text-xs font-semibold text-[#111111] mt-1 truncate">{s.endpoint.split(" ")[0]}</div>
+            <div className="text-[10px] font-mono text-[#555555] mt-0.5 truncate">{s.state}</div>
           </button>
         ))}
       </div>
 
-      <div className="p-4 rounded-xl bg-white border border-stone-200">
+      <div className="p-4 rounded-xl bg-white border border-[#E5E5E5]">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
           <div className="text-xs font-bold text-orange-600 uppercase tracking-wider">
             Step {activeStep}: {steps[activeStep - 1].title}
           </div>
-          <div className="text-xs font-mono bg-stone-100 px-2 py-0.5 rounded text-stone-700">
+          <div className="text-xs font-mono bg-[#F4F4F5] px-2 py-0.5 rounded text-[#555555]">
             {steps[activeStep - 1].endpoint}
           </div>
         </div>
-        <p className="text-xs text-stone-700 leading-relaxed">
+        <p className="text-xs text-[#555555] leading-relaxed">
           {steps[activeStep - 1].detail}
         </p>
 
-        <div className="mt-3 pt-3 border-t border-stone-100 flex items-center justify-between text-xs text-stone-700">
+        <div className="mt-3 pt-3 border-t border-[#E5E5E5] flex items-center justify-between text-xs text-[#555555]">
           <span>Active State Machine Status:</span>
           <span
             className={`font-mono font-bold px-2 py-0.5 rounded ${
@@ -198,18 +198,18 @@ export function LoadBenchmarkSimulatorDiagram() {
   const errorPassesSLO = errorRatePct < 0.5;
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 mb-1">
-            <Activity className="w-3.5 h-3.5 text-blue-600" />
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#111111] mb-1">
+            <Activity className="w-3.5 h-3.5 text-[#111111]" />
             Grafana k6 Benchmark Simulator
           </div>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             Automated Load Testing &amp; SLO Threshold Verification
           </h4>
         </div>
-        <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-stone-200 text-xs">
+        <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-[#E5E5E5] text-xs">
           {["smoke", "baseline", "load", "stress", "spike", "soak"].map((s) => (
             <button
               key={s}
@@ -224,8 +224,8 @@ export function LoadBenchmarkSimulatorDiagram() {
               }}
               className={`px-2.5 py-1 rounded-lg font-semibold uppercase text-[10px] transition-all ${
                 testStage === s
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "text-stone-600 hover:text-stone-900"
+                  ? "bg-[#262626] text-white shadow-sm"
+                  : "text-[#555555] hover:text-[#111111]"
               }`}
             >
               {s}
@@ -235,10 +235,10 @@ export function LoadBenchmarkSimulatorDiagram() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-        <div className="p-4 rounded-xl bg-white border border-stone-200">
-          <div className="flex justify-between text-xs text-stone-700 font-medium mb-1.5">
+        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="flex justify-between text-xs text-[#555555] font-medium mb-1.5">
             <span>Virtual Users (VUs):</span>
-            <span className="font-mono font-bold text-blue-600">{vus} VUs</span>
+            <span className="font-mono font-bold text-[#111111]">{vus} VUs</span>
           </div>
           <input
             type="range"
@@ -247,39 +247,39 @@ export function LoadBenchmarkSimulatorDiagram() {
             step="5"
             value={vus}
             onChange={(e) => setVus(Number(e.target.value))}
-            className="w-full accent-blue-600 cursor-pointer"
+            className="w-full accent-[#111111] cursor-pointer"
           />
-          <div className="flex justify-between text-[10px] text-stone-700 font-mono mt-1">
+          <div className="flex justify-between text-[10px] text-[#555555] font-mono mt-1">
             <span>2 VUs</span>
             <span>125 VUs</span>
             <span>250 VUs</span>
           </div>
 
-          <div className="mt-4 pt-3 border-t border-stone-100 text-xs text-stone-700 space-y-1">
+          <div className="mt-4 pt-3 border-t border-[#E5E5E5] text-xs text-[#555555] space-y-1">
             <div className="flex justify-between">
               <span>Throughput:</span>
-              <span className="font-bold text-stone-900 font-mono">{requestsPerSec} req/sec</span>
+              <span className="font-bold text-[#111111] font-mono">{requestsPerSec} req/sec</span>
             </div>
             <div className="flex justify-between">
               <span>Test Stage:</span>
-              <span className="font-bold uppercase text-blue-600">{testStage} test</span>
+              <span className="font-bold uppercase text-[#111111]">{testStage} test</span>
             </div>
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-white border border-stone-200 md:col-span-2">
-          <div className="text-xs font-semibold text-stone-900 mb-2">Measured Latency Distribution vs SLOs</div>
+        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] md:col-span-2">
+          <div className="text-xs font-semibold text-[#111111] mb-2">Measured Latency Distribution vs SLOs</div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-            <div className="p-2.5 rounded-lg bg-stone-50 border border-stone-200">
-              <div className="text-stone-700 text-[11px]">p50 Latency</div>
-              <div className="text-sm font-bold text-stone-900 mt-0.5">{p50LatencyMs} ms</div>
+            <div className="p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
+              <div className="text-[#555555] text-[11px]">p50 Latency</div>
+              <div className="text-sm font-bold text-[#111111] mt-0.5">{p50LatencyMs} ms</div>
             </div>
             <div
               className={`p-2.5 rounded-lg border ${
                 p95PassesSLO ? "bg-emerald-50 border-emerald-300" : "bg-rose-50 border-rose-300"
               }`}
             >
-              <div className="text-stone-700 text-[11px]">p95 Latency (SLO &lt;300ms)</div>
+              <div className="text-[#555555] text-[11px]">p95 Latency (SLO &lt;300ms)</div>
               <div
                 className={`text-sm font-bold mt-0.5 ${
                   p95PassesSLO ? "text-emerald-800" : "text-rose-800"
@@ -288,16 +288,16 @@ export function LoadBenchmarkSimulatorDiagram() {
                 {p95LatencyMs} ms {p95PassesSLO ? "✓" : "✗"}
               </div>
             </div>
-            <div className="p-2.5 rounded-lg bg-stone-50 border border-stone-200">
-              <div className="text-stone-700 text-[11px]">p99 Latency (Tail)</div>
-              <div className="text-sm font-bold text-stone-900 mt-0.5">{p99LatencyMs} ms</div>
+            <div className="p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
+              <div className="text-[#555555] text-[11px]">p99 Latency (Tail)</div>
+              <div className="text-sm font-bold text-[#111111] mt-0.5">{p99LatencyMs} ms</div>
             </div>
             <div
               className={`p-2.5 rounded-lg border ${
                 errorPassesSLO ? "bg-emerald-50 border-emerald-300" : "bg-rose-50 border-rose-300"
               }`}
             >
-              <div className="text-stone-700 text-[11px]">Error Rate (SLO &lt;0.5%)</div>
+              <div className="text-[#555555] text-[11px]">Error Rate (SLO &lt;0.5%)</div>
               <div
                 className={`text-sm font-bold mt-0.5 ${
                   errorPassesSLO ? "text-emerald-800" : "text-rose-800"
@@ -308,7 +308,7 @@ export function LoadBenchmarkSimulatorDiagram() {
             </div>
           </div>
 
-          <div className="mt-3 p-2.5 rounded-lg bg-stone-50 border border-stone-200 text-xs text-stone-700">
+          <div className="mt-3 p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555]">
             <strong>k6 Threshold Assertion:</strong>{" "}
             {p95PassesSLO && errorPassesSLO ? (
               <span className="text-emerald-700 font-semibold">
@@ -382,14 +382,14 @@ export function ChaosExperimentSimulatorDiagram() {
   };
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800 mb-1">
             <Flame className="w-3.5 h-3.5 text-rose-600" />
             Chaos &amp; Resilience Lab
           </div>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             Controlled Fault Injection &amp; Recovery Drill Simulator
           </h4>
         </div>
@@ -397,13 +397,13 @@ export function ChaosExperimentSimulatorDiagram() {
           <button
             onClick={handleRunDrill}
             disabled={drillState === "INJECTED"}
-            className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-900 text-white hover:bg-stone-800 shadow-sm disabled:opacity-50"
+            className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111111] text-white hover:bg-[#262626] shadow-sm disabled:opacity-50"
           >
             {drillState === "INJECTED" ? "Injecting Fault..." : "Execute Chaos Drill"}
           </button>
           <button
             onClick={() => setDrillState("IDLE")}
-            className="p-1.5 rounded-lg text-stone-600 hover:text-stone-900 border border-stone-200 bg-white"
+            className="p-1.5 rounded-lg text-[#555555] hover:text-[#111111] border border-[#E5E5E5] bg-white"
             title="Reset Drill"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -421,8 +421,8 @@ export function ChaosExperimentSimulatorDiagram() {
             }}
             className={`p-2.5 rounded-xl border text-left text-xs transition-all ${
               selectedExperiment === key
-                ? "bg-white border-rose-500 shadow-xs font-bold text-stone-900"
-                : "bg-stone-50 border-stone-200 text-stone-700 hover:bg-white"
+                ? "bg-white border-rose-500 shadow-xs font-bold text-[#111111]"
+                : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-white"
             }`}
           >
             {exp.name.split(":")[0]}
@@ -431,24 +431,24 @@ export function ChaosExperimentSimulatorDiagram() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="p-4 rounded-xl bg-white border border-stone-200 text-xs">
-          <div className="font-bold text-stone-900 mb-1">{currentExp.name}</div>
-          <div className="text-stone-700 mb-2">Target Component: <span className="font-mono text-rose-600">{currentExp.target}</span></div>
-          <div className="p-2.5 rounded-lg bg-stone-50 border border-stone-200 text-stone-700 mb-3">
+        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] text-xs">
+          <div className="font-bold text-[#111111] mb-1">{currentExp.name}</div>
+          <div className="text-[#555555] mb-2">Target Component: <span className="font-mono text-rose-600">{currentExp.target}</span></div>
+          <div className="p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] text-[#555555] mb-3">
             <strong>Fault Injection: </strong> {currentExp.injection}
           </div>
-          <div className="text-stone-700 leading-relaxed">
+          <div className="text-[#555555] leading-relaxed">
             <strong>Expected Resilience: </strong> {currentExp.expectedResult}
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-white border border-stone-200 text-xs flex flex-col justify-between">
+        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] text-xs flex flex-col justify-between">
           <div>
-            <div className="font-bold text-stone-900 mb-2">Live Chaos Drill State</div>
+            <div className="font-bold text-[#111111] mb-2">Live Chaos Drill State</div>
             <div
               className={`p-3 rounded-xl border text-xs font-mono ${
                 drillState === "IDLE"
-                  ? "bg-stone-50 border-stone-200 text-stone-700"
+                  ? "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555]"
                   : drillState === "INJECTED"
                   ? "bg-rose-50 border-rose-300 text-rose-900 animate-pulse"
                   : "bg-emerald-50 border-emerald-300 text-emerald-900"
@@ -460,8 +460,8 @@ export function ChaosExperimentSimulatorDiagram() {
             </div>
           </div>
 
-          <div className="mt-3 pt-3 border-t border-stone-100">
-            <div className="text-[11px] text-stone-700 font-bold mb-1">Architectural Invariant Guarantee:</div>
+          <div className="mt-3 pt-3 border-t border-[#E5E5E5]">
+            <div className="text-[11px] text-[#555555] font-bold mb-1">Architectural Invariant Guarantee:</div>
             <div className="text-xs font-semibold text-emerald-700">
               {currentExp.invariantsPreserved}
             </div>

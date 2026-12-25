@@ -144,14 +144,14 @@ ws.onmessage = (event) => {
   const curr = transports[selectedTransport];
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-100 text-orange-800 mb-1">
             <Radio className="w-3.5 h-3.5 text-orange-600" />
             Interactive Protocol Architect
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             Real-Time Transport Decision Matrix & Protocol Evaluator
           </h4>
         </div>
@@ -162,8 +162,8 @@ ws.onmessage = (event) => {
               onClick={() => setSelectedTransport(key)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 selectedTransport === key
-                  ? "bg-stone-900 text-white shadow-sm"
-                  : "bg-white border border-stone-200 text-stone-600 hover:bg-stone-100"
+                  ? "bg-[#111111] text-white shadow-sm"
+                  : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
               }`}
             >
               {t.name.split(" ")[0]}
@@ -213,65 +213,65 @@ ws.onmessage = (event) => {
 
       {/* Selected Protocol Specs Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="text-xs text-stone-700 font-medium">Communication Model</div>
-          <div className="text-sm font-bold text-stone-900 mt-0.5">{curr.duplex}</div>
-          <div className="text-xs text-stone-700 mt-1 font-mono">{curr.protocol}</div>
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="text-xs text-[#555555] font-medium">Communication Model</div>
+          <div className="text-sm font-bold text-[#111111] mt-0.5">{curr.duplex}</div>
+          <div className="text-xs text-[#555555] mt-1 font-mono">{curr.protocol}</div>
         </div>
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="text-xs text-stone-700 font-medium">Framing Overhead</div>
-          <div className="text-sm font-bold text-stone-900 mt-0.5">{curr.headerOverhead}</div>
-          <div className="text-xs text-stone-700 mt-1">{curr.connectionModel}</div>
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="text-xs text-[#555555] font-medium">Framing Overhead</div>
+          <div className="text-sm font-bold text-[#111111] mt-0.5">{curr.headerOverhead}</div>
+          <div className="text-xs text-[#555555] mt-1">{curr.connectionModel}</div>
         </div>
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="text-xs text-stone-700 font-medium">Latency & Server Push</div>
-          <div className="text-sm font-bold text-stone-900 mt-0.5">{curr.latency}</div>
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="text-xs text-[#555555] font-medium">Latency & Server Push</div>
+          <div className="text-sm font-bold text-[#111111] mt-0.5">{curr.latency}</div>
           <div className="text-xs text-emerald-800 font-medium mt-1">Push: {curr.serverPush}</div>
         </div>
       </div>
 
       {/* Deep-Dive Tradeoffs & Code Snippet */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="p-4 rounded-xl bg-white border border-stone-200 flex flex-col justify-between">
+        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] flex flex-col justify-between">
           <div>
-            <h5 className="text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+            <h5 className="text-xs font-bold uppercase tracking-wider text-[#555555] mb-2">
               Architecture Analysis & Tradeoffs
             </h5>
             <div className="space-y-2 text-xs">
               <div className="flex items-start gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
-                <span className="text-stone-700">
-                  <strong className="text-stone-900">Optimal Use Cases:</strong> {curr.bestFor}
+                <span className="text-[#555555]">
+                  <strong className="text-[#111111]">Optimal Use Cases:</strong> {curr.bestFor}
                 </span>
               </div>
               <div className="flex items-start gap-2">
                 <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
-                <span className="text-stone-700">
-                  <strong className="text-stone-900">Engineering Pitfalls:</strong> {curr.drawbacks}
+                <span className="text-[#555555]">
+                  <strong className="text-[#111111]">Engineering Pitfalls:</strong> {curr.drawbacks}
                 </span>
               </div>
               <div className="flex items-start gap-2">
-                <Shield className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
-                <span className="text-stone-700">
-                  <strong className="text-stone-900">Firewall / Proxy Behavior:</strong>{" "}
+                <Shield className="w-4 h-4 text-[#111111] shrink-0 mt-0.5" />
+                <span className="text-[#555555]">
+                  <strong className="text-[#111111]">Firewall / Proxy Behavior:</strong>{" "}
                   {curr.firewallTraversability}
                 </span>
               </div>
             </div>
           </div>
-          <div className="mt-3 pt-3 border-t border-stone-100 text-xs text-stone-700">
+          <div className="mt-3 pt-3 border-t border-[#E5E5E5] text-xs text-[#555555]">
             Rule of Thumb: If unidirectional server push, pick <strong>SSE</strong>. If bidirectional
             sub-second interactions, pick <strong>WebSockets</strong>. Never default to short polling
             for high-frequency events.
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-stone-900 text-stone-100 font-mono text-xs overflow-x-auto">
-          <div className="flex items-center justify-between pb-2 mb-2 border-b border-stone-800 text-stone-400 text-[11px]">
+        <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
+          <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#111111] text-neutral-400 text-[11px]">
             <span>Implementation Pattern: {curr.name}</span>
             <span>Client Runtime</span>
           </div>
-          <pre className="text-stone-200 leading-relaxed font-mono whitespace-pre-wrap">
+          <pre className="text-neutral-200 leading-relaxed font-mono whitespace-pre-wrap">
             {curr.codeSnippet}
           </pre>
         </div>
@@ -374,14 +374,14 @@ export function PresenceLeaseDiagram() {
   const isOffline = leaseTtl === 0 || activeTabCount === 0;
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-1">
             <Activity className="w-3.5 h-3.5 text-emerald-600" />
             Distributed Presence Runner
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             Heartbeat Leasing, Expiration TTL & Multi-Tab Aggregation
           </h4>
         </div>
@@ -405,7 +405,7 @@ export function PresenceLeaseDiagram() {
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
               networkDown
                 ? "bg-rose-600 text-white"
-                : "bg-white border border-stone-300 text-stone-700 hover:bg-stone-100"
+                : "bg-white border border-[#D4D4D8] text-[#555555] hover:bg-[#F4F4F5]"
             }`}
           >
             {networkDown ? <WifiOff className="w-3.5 h-3.5" /> : <Wifi className="w-3.5 h-3.5" />}
@@ -416,9 +416,9 @@ export function PresenceLeaseDiagram() {
 
       {/* Visual State & Status Indicator */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-4">
-        <div className="p-3 rounded-xl bg-white border border-stone-200 flex items-center justify-between">
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5] flex items-center justify-between">
           <div>
-            <div className="text-xs text-stone-700 font-medium">Aggregated State</div>
+            <div className="text-xs text-[#555555] font-medium">Aggregated State</div>
             <div className="text-base font-bold flex items-center gap-1.5 mt-0.5">
               {isOnline ? (
                 <>
@@ -432,28 +432,28 @@ export function PresenceLeaseDiagram() {
                 </>
               ) : (
                 <>
-                  <span className="w-2.5 h-2.5 rounded-full bg-stone-400" />
-                  <span className="text-stone-700">OFFLINE</span>
+                  <span className="w-2.5 h-2.5 rounded-full bg-neutral-400" />
+                  <span className="text-[#555555]">OFFLINE</span>
                 </>
               )}
             </div>
           </div>
-          <Monitor className="w-6 h-6 text-stone-400" />
+          <Monitor className="w-6 h-6 text-neutral-400" />
         </div>
 
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="text-xs text-stone-700 font-medium">Redis Lease TTL</div>
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="text-xs text-[#555555] font-medium">Redis Lease TTL</div>
           <div className="flex items-baseline gap-1 mt-0.5">
             <span
               className={`text-xl font-bold font-mono ${
-                leaseTtl < 15 ? "text-rose-600" : "text-stone-900"
+                leaseTtl < 15 ? "text-rose-600" : "text-[#111111]"
               }`}
             >
               {leaseTtl}s
             </span>
-            <span className="text-xs text-stone-700">/ 60s max</span>
+            <span className="text-xs text-[#555555]">/ 60s max</span>
           </div>
-          <div className="w-full bg-stone-100 rounded-full h-1.5 mt-1.5 overflow-hidden">
+          <div className="w-full bg-[#F4F4F5] rounded-full h-1.5 mt-1.5 overflow-hidden">
             <div
               className={`h-full transition-all duration-1000 ${
                 leaseTtl < 15 ? "bg-rose-500" : "bg-emerald-500"
@@ -463,33 +463,33 @@ export function PresenceLeaseDiagram() {
           </div>
         </div>
 
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="text-xs text-stone-700 font-medium">Next Auto-Heartbeat</div>
-          <div className="text-xl font-bold font-mono text-stone-900 mt-0.5">
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="text-xs text-[#555555] font-medium">Next Auto-Heartbeat</div>
+          <div className="text-xl font-bold font-mono text-[#111111] mt-0.5">
             {networkDown ? "PAUSED" : `${timeUntilNextHeartbeat}s`}
           </div>
-          <div className="text-xs text-stone-700 mt-0.5">Client interval: 20s</div>
+          <div className="text-xs text-[#555555] mt-0.5">Client interval: 20s</div>
         </div>
 
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="text-xs text-stone-700 font-medium">Active Sockets (Tabs)</div>
-          <div className="text-xl font-bold font-mono text-stone-900 mt-0.5">
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="text-xs text-[#555555] font-medium">Active Sockets (Tabs)</div>
+          <div className="text-xl font-bold font-mono text-[#111111] mt-0.5">
             {activeTabCount} of {tabs.length}
           </div>
-          <div className="text-xs text-stone-700 mt-0.5">Redis SCARD count</div>
+          <div className="text-xs text-[#555555] mt-0.5">Redis SCARD count</div>
         </div>
       </div>
 
       {/* Interactive Tabs / Multi-device Manager */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
-        <div className="p-4 rounded-xl bg-white border border-stone-200">
+        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5]">
           <div className="flex items-center justify-between mb-3">
-            <div className="text-xs font-bold uppercase tracking-wider text-stone-700">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#555555]">
               Multi-Device / Multi-Tab Connection Set
             </div>
             <button
               onClick={addNewTab}
-              className="text-xs font-semibold px-2.5 py-1 rounded bg-stone-100 hover:bg-stone-200 text-stone-700 transition-colors"
+              className="text-xs font-semibold px-2.5 py-1 rounded bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555] transition-colors"
             >
               + Add Tab/Device
             </button>
@@ -498,17 +498,17 @@ export function PresenceLeaseDiagram() {
             {tabs.map((tab) => (
               <div
                 key={tab.id}
-                className="flex items-center justify-between p-2.5 rounded-lg border border-stone-200 bg-stone-50/50"
+                className="flex items-center justify-between p-2.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA]/50"
               >
                 <div className="flex items-center gap-2">
                   {tab.device.includes("Mobile") ? (
-                    <Smartphone className="w-4 h-4 text-stone-500" />
+                    <Smartphone className="w-4 h-4 text-[#6B6B6B]" />
                   ) : (
-                    <Monitor className="w-4 h-4 text-stone-500" />
+                    <Monitor className="w-4 h-4 text-[#6B6B6B]" />
                   )}
                   <div>
-                    <div className="text-xs font-semibold text-stone-900">{tab.device}</div>
-                    <div className="text-[11px] text-stone-700 font-mono">
+                    <div className="text-xs font-semibold text-[#111111]">{tab.device}</div>
+                    <div className="text-[11px] text-[#555555] font-mono">
                       Socket ID: {tab.id} {tab.active ? "(Connected)" : "(Closed)"}
                     </div>
                   </div>
@@ -526,7 +526,7 @@ export function PresenceLeaseDiagram() {
               </div>
             ))}
           </div>
-          <p className="text-[11px] text-stone-700 mt-3">
+          <p className="text-[11px] text-[#555555] mt-3">
             <strong>Architecture Rule:</strong> A user is only declared <em>Offline</em> when the
             Redis Set cardinality drops to 0 (all tabs closed) OR when the lease TTL expires without
             heartbeat renewal.
@@ -534,9 +534,9 @@ export function PresenceLeaseDiagram() {
         </div>
 
         {/* Live Redis Command Log */}
-        <div className="p-4 rounded-xl bg-stone-900 text-stone-100 font-mono text-xs flex flex-col justify-between">
+        <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between pb-2 mb-2 border-b border-stone-800 text-stone-400 text-[11px]">
+            <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#111111] text-neutral-400 text-[11px]">
               <span>Redis Cluster Presence Audit Log</span>
               <span className="flex items-center gap-1 text-emerald-400">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -545,14 +545,14 @@ export function PresenceLeaseDiagram() {
             </div>
             <div className="space-y-1.5">
               {logs.map((log, idx) => (
-                <div key={idx} className="text-[11px] text-stone-300 leading-tight">
-                  <span className="text-stone-500 mr-2">&gt;</span>
+                <div key={idx} className="text-[11px] text-neutral-300 leading-tight">
+                  <span className="text-[#6B6B6B] mr-2">&gt;</span>
                   {log}
                 </div>
               ))}
             </div>
           </div>
-          <div className="mt-3 pt-2 border-t border-stone-800 text-[10px] text-stone-400">
+          <div className="mt-3 pt-2 border-t border-[#111111] text-[10px] text-neutral-400">
             Key: <code className="text-orange-300">presence:user:1001</code> | TTL:{" "}
             <code className="text-orange-300">{leaseTtl}s</code> | Set:{" "}
             <code className="text-orange-300">user:1001:sockets</code>
@@ -611,21 +611,21 @@ export function MultiNodeWebSocketDiagram() {
   };
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 mb-1">
-            <Layers className="w-3.5 h-3.5 text-blue-600" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#111111] mb-1">
+            <Layers className="w-3.5 h-3.5 text-[#111111]" />
             Multi-Node Fan-Out Visualizer
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             Horizontal WebSocket Scaling with Redis Pub/Sub Backplane
           </h4>
         </div>
         <div className="flex items-center gap-2">
           <button
             onClick={() => simulateCandidateAction("code_edit")}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-900 hover:bg-stone-800 text-white shadow-sm transition-all"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111111] hover:bg-[#262626] text-white shadow-sm transition-all"
           >
             <Send className="w-3.5 h-3.5 text-orange-400" />
             Candidate Types Code (Node A)
@@ -641,10 +641,10 @@ export function MultiNodeWebSocketDiagram() {
       </div>
 
       {/* Visual Topology Diagram */}
-      <div className="relative p-6 rounded-xl bg-white border border-stone-200 mb-4 overflow-hidden">
+      <div className="relative p-6 rounded-xl bg-white border border-[#E5E5E5] mb-4 overflow-hidden">
         {/* Load Balancer Header */}
         <div className="flex justify-center mb-6">
-          <div className="px-4 py-2 rounded-xl bg-stone-800 text-white text-xs font-mono flex items-center gap-2 shadow-sm">
+          <div className="px-4 py-2 rounded-xl bg-[#262626] text-white text-xs font-mono flex items-center gap-2 shadow-sm">
             <Radio className="w-4 h-4 text-orange-400" />
             <span>Layer 7 Load Balancer (NGINX / AWS ALB) - wss://api.prepspaces.com</span>
           </div>
@@ -653,17 +653,17 @@ export function MultiNodeWebSocketDiagram() {
         {/* 3 Columns: Client A -> Node A | Redis PubSub | Node B -> Client B */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
           {/* Column 1: Candidate on Server A */}
-          <div className="p-4 rounded-xl border-2 border-stone-200 bg-stone-50 text-center relative">
+          <div className="p-4 rounded-xl border-2 border-[#E5E5E5] bg-[#FAFAFA] text-center relative">
             <div className="inline-flex p-2 rounded-full bg-emerald-100 text-emerald-700 mb-2">
               <Monitor className="w-5 h-5" />
             </div>
-            <div className="text-xs font-bold text-stone-900">Candidate: Alice</div>
-            <div className="text-[11px] text-stone-700 font-mono">Connected to Server A</div>
-            <div className="mt-3 p-2 rounded bg-white border border-stone-200 text-xs font-mono text-left">
-              <div className="text-stone-700 font-semibold mb-1">WS Node A (Pod #1)</div>
+            <div className="text-xs font-bold text-[#111111]">Candidate: Alice</div>
+            <div className="text-[11px] text-[#555555] font-mono">Connected to Server A</div>
+            <div className="mt-3 p-2 rounded bg-white border border-[#E5E5E5] text-xs font-mono text-left">
+              <div className="text-[#555555] font-semibold mb-1">WS Node A (Pod #1)</div>
               <div className="text-[11px] text-emerald-800 flex items-center gap-1">
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                Socket ID: <code className="text-stone-700">ws_c_892</code>
+                Socket ID: <code className="text-[#555555]">ws_c_892</code>
               </div>
             </div>
             {activeMessage && (
@@ -680,15 +680,15 @@ export function MultiNodeWebSocketDiagram() {
             </div>
             <div className="text-xs font-bold text-red-950">Redis Pub/Sub Adapter</div>
             <div className="text-[11px] text-red-900 font-mono mt-0.5">Channel: interview:room:5001</div>
-            <div className="mt-3 text-[11px] text-stone-700 bg-white p-2 rounded-lg border border-red-200 w-full text-left">
-              <div className="font-semibold text-stone-900">Message Distribution:</div>
-              <div className="text-stone-700 mt-0.5">
+            <div className="mt-3 text-[11px] text-[#555555] bg-white p-2 rounded-lg border border-red-200 w-full text-left">
+              <div className="font-semibold text-[#111111]">Message Distribution:</div>
+              <div className="text-[#555555] mt-0.5">
                 {redisPacket ? (
                   <span className="text-red-900 font-mono font-medium">
                     BROADCAST: {redisPacket.payloadBytes} bytes to all subscribed nodes
                   </span>
                 ) : (
-                  <span className="text-stone-700 italic">Listening for cluster events...</span>
+                  <span className="text-[#555555] italic">Listening for cluster events...</span>
                 )}
               </div>
             </div>
@@ -699,19 +699,19 @@ export function MultiNodeWebSocketDiagram() {
             className={`p-4 rounded-xl border-2 transition-all text-center relative ${
               serverBReceived
                 ? "border-emerald-500 bg-emerald-50/50 shadow-md"
-                : "border-stone-200 bg-stone-50"
+                : "border-[#E5E5E5] bg-[#FAFAFA]"
             }`}
           >
-            <div className="inline-flex p-2 rounded-full bg-blue-100 text-blue-700 mb-2">
+            <div className="inline-flex p-2 rounded-full bg-[#F4F4F5] text-[#111111] mb-2">
               <Monitor className="w-5 h-5" />
             </div>
-            <div className="text-xs font-bold text-stone-900">Recruiter: Sarah</div>
-            <div className="text-[11px] text-stone-700 font-mono">Connected to Server B</div>
-            <div className="mt-3 p-2 rounded bg-white border border-stone-200 text-xs font-mono text-left">
-              <div className="text-stone-700 font-semibold mb-1">WS Node B (Pod #2)</div>
-              <div className="text-[11px] text-blue-800 flex items-center gap-1">
-                <span className="w-2 h-2 rounded-full bg-blue-500" />
-                Socket ID: <code className="text-stone-700">ws_r_104</code>
+            <div className="text-xs font-bold text-[#111111]">Recruiter: Sarah</div>
+            <div className="text-[11px] text-[#555555] font-mono">Connected to Server B</div>
+            <div className="mt-3 p-2 rounded bg-white border border-[#E5E5E5] text-xs font-mono text-left">
+              <div className="text-[#555555] font-semibold mb-1">WS Node B (Pod #2)</div>
+              <div className="text-[11px] text-[#111111] flex items-center gap-1">
+                <span className="w-2 h-2 rounded-full bg-[#3F3F46]" />
+                Socket ID: <code className="text-[#555555]">ws_r_104</code>
               </div>
             </div>
             {serverBReceived && (
@@ -726,17 +726,17 @@ export function MultiNodeWebSocketDiagram() {
 
       {/* Wire Event Inspector */}
       {activeMessage ? (
-        <div className="p-4 rounded-xl bg-stone-900 text-stone-100 font-mono text-xs">
-          <div className="flex items-center justify-between pb-2 mb-2 border-b border-stone-800 text-stone-400 text-[11px]">
+        <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs">
+          <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#111111] text-neutral-400 text-[11px]">
             <span>Wire Envelope Protocol: RFC 6455 Frame</span>
             <span className="text-orange-400 font-semibold">Event ID: {activeMessage.eventId}</span>
           </div>
-          <pre className="text-stone-200 leading-relaxed font-mono whitespace-pre-wrap">
+          <pre className="text-neutral-200 leading-relaxed font-mono whitespace-pre-wrap">
             {JSON.stringify(activeMessage, null, 2)}
           </pre>
         </div>
       ) : (
-        <div className="p-3 rounded-xl bg-stone-100 border border-stone-200 text-center text-xs text-stone-700">
+        <div className="p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-center text-xs text-[#555555]">
           Click either button above to trigger an end-to-end WebSocket fan-out event across nodes.
         </div>
       )}

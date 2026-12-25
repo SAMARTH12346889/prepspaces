@@ -230,7 +230,7 @@ export default function DevOpsIaC() {
     return <ModuleErrorState track="devops" currentModuleId="iac" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] antialiased selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-orange-500 selection:text-white">
       {/* Background ambient lighting */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute top-10 left-1/4 w-96 h-96 bg-orange-500/[0.04] rounded-full blur-[130px]" />
@@ -245,27 +245,27 @@ return (
         />
 
         {/* HERO SECTION */}
-        <div className="rounded-3xl border border-stone-200/80 bg-white/90 backdrop-blur-md p-6 sm:p-10 shadow-sm mb-10">
+        <div className="rounded-xl border border-[#E5E5E5]/80 bg-white/90  p-6 sm:p-10 shadow-sm mb-10">
           <div className="max-w-4xl">
             <div className="inline-flex items-center gap-2 rounded-lg bg-orange-500/10 border border-orange-500/20 px-3 py-1 text-xs font-bold text-orange-700 mb-3">
               <Cloud size={14} />
               <span>Multi-Cloud Infrastructure Automation & State Engineering</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-stone-900 leading-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#111111] leading-tight">
               Module 5 — Infrastructure as Code (IaC)
             </h1>
-            <p className="mt-4 text-base sm:text-lg text-stone-600 leading-relaxed font-sans">
-              Treat infrastructure changes like software releases: <strong className="text-stone-900 font-semibold">version them</strong>,{" "}
-              <strong className="text-stone-900 font-semibold">preview them</strong>,{" "}
-              <strong className="text-stone-900 font-semibold">review them</strong>, and{" "}
-              <strong className="text-stone-900 font-semibold">detect drift</strong>. Grounded in systems foundations from{" "}
-              <span className="font-semibold text-stone-900">MIT</span>, <span className="font-semibold text-stone-900">Stanford</span>,{" "}
-              <span className="font-semibold text-stone-900">NUS</span>, and official AWS, Azure, and Google Cloud Terraform documentation.
+            <p className="mt-4 text-base sm:text-lg text-[#555555] leading-relaxed font-sans">
+              Treat infrastructure changes like software releases: <strong className="text-[#111111] font-semibold">version them</strong>,{" "}
+              <strong className="text-[#111111] font-semibold">preview them</strong>,{" "}
+              <strong className="text-[#111111] font-semibold">review them</strong>, and{" "}
+              <strong className="text-[#111111] font-semibold">detect drift</strong>. Grounded in systems foundations from{" "}
+              <span className="font-semibold text-[#111111]">MIT</span>, <span className="font-semibold text-[#111111]">Stanford</span>,{" "}
+              <span className="font-semibold text-[#111111]">NUS</span>, and official AWS, Azure, and Google Cloud Terraform documentation.
             </p>
           </div>
 
           {/* TAB BAR NAVIGATION */}
-          <div className="mt-8 flex flex-wrap gap-2 border-b border-stone-200 pb-3">
+          <div className="mt-8 flex flex-wrap gap-2 border-b border-[#E5E5E5] pb-3">
             {[
               { id: "theory", label: "Curriculum & Theory (10 Topics)", icon: BookOpen },
               { id: "plan-lab", label: "Lab 1: Plan & Dependency Graph", icon: Activity },
@@ -282,7 +282,7 @@ return (
                   className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition-all shadow-sm ${
                     isActive
                       ? "bg-orange-500 text-white shadow-orange-500/20 shadow-md"
-                      : "bg-stone-100 text-stone-700 hover:bg-stone-200/80 border border-stone-200"
+                      : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]/80 border border-[#E5E5E5]"
                   }`}
                 >
                   <Icon size={16} />
@@ -300,7 +300,7 @@ return (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-16">
             {/* LEFT TOPIC SELECTOR */}
             <div className="lg:col-span-4 space-y-2.5">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-stone-500 px-2 block">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#6B6B6B] px-2 block">
                 Syllabus Topics
               </span>
               {topics.map((t, idx) => {
@@ -311,14 +311,14 @@ return (
                     onClick={() => setSelectedTopic(idx)}
                     className={`w-full text-left p-4 rounded-2xl transition-all border ${
                       isSelected
-                        ? "bg-[#18181b] text-white border-[#27272a] shadow-lg shadow-stone-900/10"
-                        : "bg-white/80 text-stone-800 border-stone-200/80 hover:bg-white hover:border-orange-200"
+                        ? "bg-[#111111] text-white border-[#27272a] shadow-lg shadow-stone-900/10"
+                        : "bg-white/80 text-[#111111] border-[#E5E5E5]/80 hover:bg-white hover:border-orange-200"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-1.5">
                       <span
                         className={`font-mono text-xs font-bold ${
-                          isSelected ? "text-orange-400" : "text-stone-600"
+                          isSelected ? "text-orange-400" : "text-[#555555]"
                         }`}
                       >
                         Topic {t.number}
@@ -326,8 +326,8 @@ return (
                       <span
                         className={`text-[10px] font-mono px-2 py-0.5 rounded-full ${
                           isSelected
-                            ? "bg-white/10 text-stone-300"
-                            : "bg-stone-100 text-stone-600 border border-stone-200"
+                            ? "bg-white/10 text-neutral-300"
+                            : "bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]"
                         }`}
                       >
                         {t.badge}
@@ -341,13 +341,13 @@ return (
 
             {/* RIGHT DETAIL VIEW */}
             <div className="lg:col-span-8 space-y-6">
-              <div className="rounded-3xl border border-stone-200/80 bg-white p-6 sm:p-8 shadow-sm">
-                <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-stone-100">
+              <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-8 shadow-sm">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#E5E5E5]">
                   <div>
                     <span className="font-mono text-xs font-bold uppercase text-orange-600 tracking-wider">
                       Topic {currentTopic?.number}
                     </span>
-                    <h2 className="text-2xl sm:text-3xl font-black text-stone-900 mt-1">
+                    <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
                       {currentTopic?.title}
                     </h2>
                   </div>
@@ -356,7 +356,7 @@ return (
                   </span>
                 </div>
 
-                <p className="mt-5 text-sm sm:text-base text-stone-700 leading-relaxed font-sans bg-stone-50 p-4 rounded-xl border border-stone-200">
+                <p className="mt-5 text-sm sm:text-base text-[#555555] leading-relaxed font-sans bg-[#FAFAFA] p-4 rounded-xl border border-[#E5E5E5]">
                   {currentTopic?.summary}
                 </p>
 
@@ -364,8 +364,8 @@ return (
                 <div className="mt-8 space-y-6">
                   {currentTopic?.details?.map((detail, dIdx) => (
                     <div key={dIdx} className="border-l-2 border-orange-500 pl-4 py-1">
-                      <h3 className="text-base font-bold text-stone-900">{detail.heading}</h3>
-                      <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed whitespace-pre-line font-sans">
+                      <h3 className="text-base font-bold text-[#111111]">{detail.heading}</h3>
+                      <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed whitespace-pre-line font-sans">
                         {detail.body}
                       </p>
                     </div>
@@ -374,14 +374,14 @@ return (
 
                 {/* CODE DEMONSTRATION SNIPPET */}
                 <div className="mt-8">
-                  <div className="flex items-center justify-between bg-[#18181b] text-stone-300 px-4 py-2 rounded-t-xl text-xs font-mono">
+                  <div className="flex items-center justify-between bg-[#111111] text-neutral-300 px-4 py-2 rounded-t-xl text-xs font-mono">
                     <span className="flex items-center gap-2">
                       <Terminal size={14} className="text-orange-400" />
                       Production Terraform HCL Reference
                     </span>
-                    <span className="text-[10px] text-stone-400">hashicorp / hcl</span>
+                    <span className="text-[10px] text-neutral-400">hashicorp / hcl</span>
                   </div>
-                  <pre className="p-4 bg-[#18181b] text-stone-100 text-xs font-mono rounded-b-xl overflow-x-auto border-t border-stone-800 leading-relaxed">
+                  <pre className="p-4 bg-[#111111] text-neutral-100 text-xs font-mono rounded-b-xl overflow-x-auto border-t border-[#111111] leading-relaxed">
                     <code>{currentTopic?.codeSnippet}</code>
                   </pre>
                 </div>
@@ -392,7 +392,7 @@ return (
                 <button
                   disabled={selectedTopic === 0}
                   onClick={() => setSelectedTopic(selectedTopic - 1)}
-                  className="inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-xs font-bold text-stone-700 hover:bg-stone-50 disabled:opacity-40 transition"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#D4D4D8] bg-white px-4 py-2 text-xs font-bold text-[#555555] hover:bg-[#FAFAFA] disabled:opacity-40 transition"
                 >
                   <ArrowLeft size={14} /> Previous Topic
                 </button>
@@ -412,17 +412,17 @@ return (
         {/* TAB 2: LAB 1 - PLAN & DEPENDENCY GRAPH VISUALIZER                   */}
         {/* =================================================================== */}
         {activeTab === "plan-lab" && (
-          <div className="rounded-3xl border border-stone-200/80 bg-white p-6 sm:p-10 shadow-sm mb-16 space-y-8">
+          <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-10 shadow-sm mb-16 space-y-8">
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 rounded-lg bg-orange-500/10 border border-orange-500/20 px-3 py-1 text-xs font-bold text-orange-700 mb-2">
                 <Activity size={14} />
                 <span>Lab 1: The Dependency Directed Acyclic Graph (DAG)</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-stone-900">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111]">
                 Interactive Plan & Dependency Graph Visualizer
               </h2>
-              <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
-                As taught in <strong className="text-stone-900 font-semibold">MIT Systems Engineering</strong>, Terraform
+              <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
+                As taught in <strong className="text-[#111111] font-semibold">MIT Systems Engineering</strong>, Terraform
                 constructs a mathematical DAG of resource dependencies to optimize parallel provisioning. Simulate
                 code changes and observe the resulting execution plan symbols:{" "}
                 <span className="font-mono text-emerald-600 font-bold">+ create</span>,{" "}
@@ -432,8 +432,8 @@ return (
             </div>
 
             {/* CONTROLS TOOLBAR */}
-            <div className="bg-stone-50 border border-stone-200 rounded-2xl p-5 space-y-4">
-              <span className="text-xs font-mono font-bold text-stone-700 block">
+            <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-2xl p-5 space-y-4">
+              <span className="text-xs font-mono font-bold text-[#555555] block">
                 Simulate HCL Code Modification:
               </span>
               <div className="flex flex-wrap gap-2">
@@ -442,7 +442,7 @@ return (
                   className={`px-3.5 py-2 rounded-xl text-xs font-bold transition ${
                     simulatedChange === "tag_update"
                       ? "bg-amber-600 text-white shadow-sm"
-                      : "bg-white text-stone-700 border border-stone-300 hover:bg-stone-100"
+                      : "bg-white text-[#555555] border border-[#D4D4D8] hover:bg-[#F4F4F5]"
                   }`}
                 >
                   ~ In-Place Update (Add Tags to VPC)
@@ -452,7 +452,7 @@ return (
                   className={`px-3.5 py-2 rounded-xl text-xs font-bold transition ${
                     simulatedChange === "cidr_replacement"
                       ? "bg-rose-600 text-white shadow-sm"
-                      : "bg-white text-stone-700 border border-stone-300 hover:bg-stone-100"
+                      : "bg-white text-[#555555] border border-[#D4D4D8] hover:bg-[#F4F4F5]"
                   }`}
                 >
                   -/+ Destructive Replacement (Change Subnet CIDR)
@@ -462,7 +462,7 @@ return (
                   className={`px-3.5 py-2 rounded-xl text-xs font-bold transition ${
                     simulatedChange === "add_security_rule"
                       ? "bg-emerald-600 text-white shadow-sm"
-                      : "bg-white text-stone-700 border border-stone-300 hover:bg-stone-100"
+                      : "bg-white text-[#555555] border border-[#D4D4D8] hover:bg-[#F4F4F5]"
                   }`}
                 >
                   + Resource Creation (Add Security Group Rule)
@@ -473,43 +473,43 @@ return (
             {/* DEPENDENCY GRAPH TOPOLOGY & TERMINAL OUTPUT */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               {/* DAG Nodes */}
-              <div className="lg:col-span-5 rounded-2xl border border-stone-200 bg-white p-5 space-y-3">
-                <span className="font-bold text-xs text-stone-900 block border-b border-stone-100 pb-2">
+              <div className="lg:col-span-5 rounded-2xl border border-[#E5E5E5] bg-white p-5 space-y-3">
+                <span className="font-bold text-xs text-[#111111] block border-b border-[#E5E5E5] pb-2">
                   Topological Resource Graph:
                 </span>
                 <div className="space-y-2 text-xs font-mono">
-                  <div className="p-3 rounded-xl bg-stone-100 text-stone-800 border border-stone-300 flex items-center justify-between">
+                  <div className="p-3 rounded-xl bg-[#F4F4F5] text-[#111111] border border-[#D4D4D8] flex items-center justify-between">
                     <span>1. provider.aws (Root Provider)</span>
-                    <span className="text-[10px] text-stone-500">v6.0</span>
+                    <span className="text-[10px] text-[#6B6B6B]">v6.0</span>
                   </div>
-                  <div className="text-center text-stone-400 font-bold select-none">↓</div>
+                  <div className="text-center text-neutral-400 font-bold select-none">↓</div>
                   <div
                     className={`p-3 rounded-xl border flex items-center justify-between transition ${
                       simulatedChange === "tag_update"
                         ? "bg-amber-50 border-amber-400 text-amber-950 font-bold"
-                        : "bg-stone-50 border-stone-200 text-stone-700"
+                        : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555]"
                     }`}
                   >
                     <span>2. aws_vpc.main</span>
                     <span>{simulatedChange === "tag_update" ? "~ in-place" : "no-op"}</span>
                   </div>
-                  <div className="text-center text-stone-400 font-bold select-none">↓</div>
+                  <div className="text-center text-neutral-400 font-bold select-none">↓</div>
                   <div
                     className={`p-3 rounded-xl border flex items-center justify-between transition ${
                       simulatedChange === "cidr_replacement"
                         ? "bg-rose-50 border-rose-400 text-rose-950 font-bold"
-                        : "bg-stone-50 border-stone-200 text-stone-700"
+                        : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555]"
                     }`}
                   >
                     <span>3. aws_subnet.app</span>
                     <span>{simulatedChange === "cidr_replacement" ? "-/+ REPLACE" : "no-op"}</span>
                   </div>
-                  <div className="text-center text-stone-400 font-bold select-none">↓</div>
+                  <div className="text-center text-neutral-400 font-bold select-none">↓</div>
                   <div
                     className={`p-3 rounded-xl border flex items-center justify-between transition ${
                       simulatedChange === "add_security_rule"
                         ? "bg-emerald-50 border-emerald-400 text-emerald-950 font-bold"
-                        : "bg-stone-50 border-stone-200 text-stone-700"
+                        : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555]"
                     }`}
                   >
                     <span>4. aws_security_group_rule.allow_tls</span>
@@ -519,18 +519,18 @@ return (
               </div>
 
               {/* Speculative Plan Output */}
-              <div className="lg:col-span-7 rounded-2xl border border-[#27272a] bg-[#18181b] p-5 text-white font-mono text-xs space-y-2">
-                <div className="flex items-center justify-between border-b border-stone-800 pb-2 text-stone-400 text-[11px]">
+              <div className="lg:col-span-7 rounded-2xl border border-[#27272a] bg-[#111111] p-5 text-white font-mono text-xs space-y-2">
+                <div className="flex items-center justify-between border-b border-[#111111] pb-2 text-neutral-400 text-[11px]">
                   <span>$ terraform plan execution preview</span>
                   <span className="text-orange-400 font-bold">HCL Execution Plan</span>
                 </div>
                 <div className="space-y-1 pt-1 max-h-80 overflow-y-auto leading-relaxed">
                   {planOutput.map((line, pIdx) => {
-                    let colorClass = "text-stone-300";
+                    let colorClass = "text-neutral-300";
                     if (line.startsWith("  +")) colorClass = "text-emerald-400 font-bold";
                     if (line.startsWith("  ~")) colorClass = "text-amber-400 font-bold";
                     if (line.startsWith("-/+")) colorClass = "text-rose-400 font-bold";
-                    if (line.startsWith("Plan:")) colorClass = "text-white font-black bg-stone-800 p-1 rounded inline-block mt-2";
+                    if (line.startsWith("Plan:")) colorClass = "text-white font-black bg-[#262626] p-1 rounded inline-block mt-2";
 
                     return (
                       <div key={pIdx} className={colorClass}>
@@ -548,20 +548,20 @@ return (
         {/* TAB 3: LAB 2 - STATE DRIFT DETECTION & RECONCILIATION SANDBOX       */}
         {/* =================================================================== */}
         {activeTab === "drift-lab" && (
-          <div className="rounded-3xl border border-stone-200/80 bg-white p-6 sm:p-10 shadow-sm mb-16 space-y-8">
+          <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-10 shadow-sm mb-16 space-y-8">
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 rounded-lg bg-orange-500/10 border border-orange-500/20 px-3 py-1 text-xs font-bold text-orange-700 mb-2">
                 <RefreshCw size={14} />
                 <span>Lab 2: Detecting & Reconciling Out-of-Band Changes</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-stone-900">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111]">
                 State Drift Detection & Reconciliation Sandbox
               </h2>
-              <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
+              <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                 When an engineer bypasses Terraform to manually change firewall rules in the cloud web console, drift
-                occurs. Compare how <code className="bg-stone-100 px-1 py-0.5 rounded font-mono">terraform plan</code>{" "}
+                occurs. Compare how <code className="bg-[#F4F4F5] px-1 py-0.5 rounded font-mono">terraform plan</code>{" "}
                 restores declared code vs. how{" "}
-                <code className="bg-stone-100 px-1 py-0.5 rounded font-mono">terraform apply -refresh-only</code>{" "}
+                <code className="bg-[#F4F4F5] px-1 py-0.5 rounded font-mono">terraform apply -refresh-only</code>{" "}
                 accepts external changes into state.
               </p>
             </div>
@@ -582,7 +582,7 @@ return (
             <div className="flex flex-wrap items-center gap-3">
               <button
                 onClick={handlePlanDrift}
-                className="px-4 py-2.5 rounded-xl bg-stone-900 text-white text-xs font-mono font-bold hover:bg-stone-800 transition shadow-sm flex items-center gap-1.5"
+                className="px-4 py-2.5 rounded-xl bg-[#111111] text-white text-xs font-mono font-bold hover:bg-[#262626] transition shadow-sm flex items-center gap-1.5"
               >
                 <Terminal size={14} className="text-orange-400" />
                 <span>1. Run terraform plan (Detect Drift)</span>
@@ -596,16 +596,16 @@ return (
               </button>
               <button
                 onClick={handleRefreshOnlyApply}
-                className="px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-stone-800 text-xs font-mono font-bold hover:bg-stone-100 transition shadow-sm flex items-center gap-1.5"
+                className="px-4 py-2.5 rounded-xl border border-[#D4D4D8] bg-white text-[#111111] text-xs font-mono font-bold hover:bg-[#F4F4F5] transition shadow-sm flex items-center gap-1.5"
               >
-                <RefreshCw size={14} className="text-stone-600" />
+                <RefreshCw size={14} className="text-[#555555]" />
                 <span>3. Run terraform apply -refresh-only (Accept Drift)</span>
               </button>
             </div>
 
             {/* TERMINAL LOG */}
-            <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-5 text-white font-mono text-xs space-y-2">
-              <div className="flex items-center justify-between border-b border-stone-800 pb-2 text-stone-400 text-[11px]">
+            <div className="rounded-2xl border border-[#27272a] bg-[#111111] p-5 text-white font-mono text-xs space-y-2">
+              <div className="flex items-center justify-between border-b border-[#111111] pb-2 text-neutral-400 text-[11px]">
                 <span>SRE Drift Resolution Terminal</span>
                 <span className="text-emerald-400 font-bold">
                   Status: {driftStatus === "drift_detected" ? "DRIFT ACTIVE" : driftStatus === "reconciled" ? "RECONCILED TO CODE" : "REFRESH APPLIED"}
@@ -613,7 +613,7 @@ return (
               </div>
               <div className="space-y-1 pt-1 max-h-72 overflow-y-auto leading-relaxed">
                 {driftTerminalLog.map((line, lIdx) => {
-                  let colorClass = "text-stone-300";
+                  let colorClass = "text-neutral-300";
                   if (line.startsWith("$")) colorClass = "text-orange-400 font-bold";
                   if (line.includes("[SUCCESS]")) colorClass = "text-emerald-400 font-bold";
                   if (line.includes("[WARNING]")) colorClass = "text-amber-400 font-bold";
@@ -635,16 +635,16 @@ return (
         {/* TAB 4: LAB 3 - SRE IAC SECURITY & PRODUCTION GAMEDAY                */}
         {/* =================================================================== */}
         {activeTab === "sre-gameday" && (
-          <div className="rounded-3xl border border-stone-200/80 bg-white p-6 sm:p-10 shadow-sm mb-16 space-y-8">
+          <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-10 shadow-sm mb-16 space-y-8">
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 rounded-lg bg-orange-500/10 border border-orange-500/20 px-3 py-1 text-xs font-bold text-orange-700 mb-2">
                 <ShieldCheck size={14} />
                 <span>Lab 3: SRE IaC Security & Production Triage</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-stone-900">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111]">
                 SRE IaC Security & Production Triage GameDay
               </h2>
-              <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
+              <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                 Evaluate 5 high-stakes production scenarios: plaintext secrets in committed state, state locking
                 race conditions, destructive RDS database replacements, backend bootstrapping paradoxes, and
                 cross-platform lock file checksum failures.
@@ -662,12 +662,12 @@ return (
                     onClick={() => setSelectedIncidentIndex(sIdx)}
                     className={`p-3.5 rounded-2xl border text-left transition-all ${
                       isSelected
-                        ? "bg-[#18181b] text-white border-stone-800 shadow-md"
-                        : "bg-stone-50 border-stone-200 text-stone-800 hover:bg-stone-100"
+                        ? "bg-[#111111] text-white border-[#111111] shadow-md"
+                        : "bg-[#FAFAFA] border-[#E5E5E5] text-[#111111] hover:bg-[#F4F4F5]"
                     }`}
                   >
                     <div className="flex items-center justify-between text-xs font-mono mb-1">
-                      <span className={isSelected ? "text-orange-400 font-bold" : "text-stone-500 font-bold"}>
+                      <span className={isSelected ? "text-orange-400 font-bold" : "text-[#6B6B6B] font-bold"}>
                         Case #{sIdx + 1}
                       </span>
                       {isAnswered && (
@@ -688,32 +688,32 @@ return (
               const answer = incidentAnswers[currentInc.id];
 
               return (
-                <div className="rounded-2xl border border-stone-200 bg-stone-50/50 p-6 sm:p-8 space-y-6">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 p-6 sm:p-8 space-y-6">
                   {/* Header */}
-                  <div className="pb-4 border-b border-stone-200 space-y-1">
+                  <div className="pb-4 border-b border-[#E5E5E5] space-y-1">
                     <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
                       IaC Production Incident
                     </span>
-                    <h3 className="text-xl font-bold text-stone-900">{currentInc.title}</h3>
-                    <p className="text-xs sm:text-sm text-stone-600 pt-1">
-                      <strong className="text-stone-800">Symptom: </strong>
+                    <h3 className="text-xl font-bold text-[#111111]">{currentInc.title}</h3>
+                    <p className="text-xs sm:text-sm text-[#555555] pt-1">
+                      <strong className="text-[#111111]">Symptom: </strong>
                       {currentInc.symptom}
                     </p>
                   </div>
 
                   {/* Code Snippet */}
                   <div>
-                    <span className="text-xs font-mono font-bold uppercase text-stone-500 block mb-2">
+                    <span className="text-xs font-mono font-bold uppercase text-[#6B6B6B] block mb-2">
                       Code / Log Inspection:
                     </span>
-                    <pre className="p-4 rounded-xl bg-[#18181b] text-xs font-mono overflow-x-auto text-stone-200 border border-stone-800 leading-relaxed">
+                    <pre className="p-4 rounded-xl bg-[#111111] text-xs font-mono overflow-x-auto text-neutral-200 border border-[#111111] leading-relaxed">
                       <code>{currentInc.codeSnippet}</code>
                     </pre>
                   </div>
 
                   {/* Question & Options */}
                   <div className="space-y-4 pt-2">
-                    <span className="text-sm font-bold text-stone-900 block">{currentInc.question}</span>
+                    <span className="text-sm font-bold text-[#111111] block">{currentInc.question}</span>
 
                     <div className="space-y-2.5">
                       {currentInc.options.map((opt) => {
@@ -727,7 +727,7 @@ return (
                                 ? opt.correct
                                   ? "bg-emerald-50 border-emerald-300 text-emerald-900 shadow-sm"
                                   : "bg-rose-50 border-rose-300 text-rose-900 shadow-sm"
-                                : "bg-white border-stone-200 text-stone-800 hover:bg-stone-100"
+                                : "bg-white border-[#E5E5E5] text-[#111111] hover:bg-[#F4F4F5]"
                             }`}
                           >
                             <div className="flex items-start gap-3">
@@ -737,7 +737,7 @@ return (
                                     ? opt.correct
                                       ? "bg-emerald-600 text-white border-emerald-600"
                                       : "bg-rose-600 text-white border-rose-600"
-                                    : "border-stone-300 text-stone-500 bg-stone-50"
+                                    : "border-[#D4D4D8] text-[#6B6B6B] bg-[#FAFAFA]"
                                 }`}
                               >
                                 {opt.id.slice(-1).toUpperCase()}
@@ -775,16 +775,16 @@ return (
         {/* TAB 5: MASTERY ASSESSMENT (15 QUESTIONS)                            */}
         {/* =================================================================== */}
         {activeTab === "mastery" && (
-          <div className="rounded-3xl border border-stone-200/80 bg-white p-6 sm:p-10 shadow-sm mb-16 space-y-8">
+          <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-10 shadow-sm mb-16 space-y-8">
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 rounded-lg bg-orange-500/10 border border-orange-500/20 px-3 py-1 text-xs font-bold text-orange-700 mb-2">
                 <CheckCircle2 size={14} />
                 <span>Final Mastery Assessment</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-stone-900">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111]">
                 15-Question Comprehensive Infrastructure as Code Assessment
               </h2>
-              <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
+              <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                 Before advancing to CI/CD automation pipelines, demonstrate complete mastery over Terraform internals,
                 state management, multi-cloud networking, drift detection, and production review controls.
               </p>
@@ -796,11 +796,11 @@ return (
                 return (
                   <div
                     key={idx}
-                    className="rounded-2xl border border-stone-200 bg-stone-50/40 overflow-hidden transition"
+                    className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/40 overflow-hidden transition"
                   >
                     <button
                       onClick={() => setOpenMasteryIndex(isOpen ? null : idx)}
-                      className="w-full text-left p-4 sm:p-5 flex items-center justify-between text-xs sm:text-sm font-bold text-stone-800 hover:text-orange-600"
+                      className="w-full text-left p-4 sm:p-5 flex items-center justify-between text-xs sm:text-sm font-bold text-[#111111] hover:text-orange-600"
                     >
                       <span className="flex items-center gap-3">
                         <span className="font-mono text-xs text-orange-600 font-bold">Q{idx + 1}.</span>
@@ -809,9 +809,9 @@ return (
                       {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                     </button>
                     <AccordionPanel isOpen={Boolean(isOpen)}>
-                      <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-stone-600 leading-relaxed border-t border-stone-200/60 bg-white space-y-3">
+                      <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#555555] leading-relaxed border-t border-[#E5E5E5]/60 bg-white space-y-3">
                         <div className="space-y-1.5 pt-2">
-                          <span className="font-mono text-[10px] font-bold uppercase text-stone-400 block">
+                          <span className="font-mono text-[10px] font-bold uppercase text-neutral-400 block">
                             Key Options & Evaluation:
                           </span>
                           {mq.options.map((opt, oIdx) => (
@@ -820,7 +820,7 @@ return (
                               className={`p-2.5 rounded-lg text-xs font-mono flex items-start gap-2 ${
                                 oIdx === mq.correctIndex
                                   ? "bg-emerald-50 text-emerald-900 border border-emerald-200 font-semibold"
-                                  : "text-stone-500"
+                                  : "text-[#6B6B6B]"
                               }`}
                             >
                               <span>{oIdx === mq.correctIndex ? "✓" : "•"}</span>
@@ -829,11 +829,11 @@ return (
                           ))}
                         </div>
 
-                        <div className="pt-2 border-t border-stone-100">
+                        <div className="pt-2 border-t border-[#E5E5E5]">
                           <span className="font-mono text-[10px] font-bold uppercase text-orange-600 block mb-1">
                             Authoritative Infrastructure Engineering Answer:
                           </span>
-                          <p className="text-stone-700 font-sans">{mq.a}</p>
+                          <p className="text-[#555555] font-sans">{mq.a}</p>
                         </div>
                       </div>
                     </AccordionPanel>
@@ -845,7 +845,7 @@ return (
         )}
 
         {/* BOTTOM CURRICULUM FOOTER */}
-        <div className="rounded-3xl border border-[#27272a] bg-[#18181b] p-8 md:p-12 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 mb-16">
+        <div className="rounded-xl border border-[#27272a] bg-[#111111] p-8 md:p-12 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 mb-16">
           <div>
             <span className="font-mono text-xs font-bold text-orange-400 uppercase tracking-wider">
               DevOps & SRE Track • Module 5 Complete
@@ -853,7 +853,7 @@ return (
             <h3 className="text-2xl font-black text-white mt-1">
               Infrastructure as Code (IaC) Completed
             </h3>
-            <p className="text-xs md:text-sm text-stone-300 mt-2 max-w-2xl leading-relaxed">
+            <p className="text-xs md:text-sm text-neutral-300 mt-2 max-w-2xl leading-relaxed">
               You understand declarative HCL, resource dependency graphs, remote state locking, multi-cloud
               VPC/VNet provisioning across AWS, Azure, and GCP, drift detection, and secure review pipelines.
             </p>
@@ -861,7 +861,7 @@ return (
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <button
               onClick={() => navigate("/learning/devops/k8s")}
-              className="rounded-xl border border-stone-700 bg-stone-800 px-4 py-2.5 text-xs font-bold text-stone-200 hover:bg-stone-700 transition"
+              className="rounded-xl border border-[#3F3F46] bg-[#262626] px-4 py-2.5 text-xs font-bold text-neutral-200 hover:bg-[#3F3F46] transition"
             >
               ← Module 4: Kubernetes
             </button>
@@ -873,7 +873,7 @@ return (
             </button>
             <button
               onClick={() => navigate("/learning")}
-              className="rounded-xl border border-stone-700 bg-stone-800 px-4 py-2.5 text-xs font-bold text-stone-200 hover:bg-stone-700 transition"
+              className="rounded-xl border border-[#3F3F46] bg-[#262626] px-4 py-2.5 text-xs font-bold text-neutral-200 hover:bg-[#3F3F46] transition"
             >
               Dashboard
             </button>

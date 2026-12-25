@@ -95,23 +95,23 @@ export function HybridSearchRrfFusionSandbox() {
   rrfScores.sort((a, b) => b.totalRrf - a.totalRrf);
 
   return (
-    <div className="bg-stone-900 border border-stone-800 rounded-xl p-5 text-stone-200">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-800 gap-3">
+    <div className="bg-[#111111] border border-[#111111] rounded-xl p-5 text-neutral-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#111111] gap-3">
         <div>
           <h3 className="text-lg font-semibold text-white flex items-center gap-2">
             <Sliders className="w-5 h-5 text-amber-400" />
             Hybrid Search & Reciprocal Rank Fusion (RRF) Sandbox
           </h3>
-          <p className="text-xs text-stone-400 mt-1">
+          <p className="text-xs text-neutral-400 mt-1">
             Simulate combining Dense Vector Semantics with Sparse Lexical Inverted Indexes (BM25).
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-xs text-stone-400 font-mono">Test Query:</span>
+          <span className="text-xs text-neutral-400 font-mono">Test Query:</span>
           <select
             value={selectedQueryIndex}
             onChange={(e) => setSelectedQueryIndex(Number(e.target.value))}
-            className="bg-stone-800 text-stone-200 text-xs px-2.5 py-1.5 rounded border border-stone-700"
+            className="bg-[#262626] text-neutral-200 text-xs px-2.5 py-1.5 rounded border border-[#3F3F46]"
           >
             <option value={0}>Query 1: Java Deadlock & Context Switch</option>
             <option value={1}>Query 2: CVE-2024-38077 Exact Keyword</option>
@@ -120,10 +120,10 @@ export function HybridSearchRrfFusionSandbox() {
       </div>
 
       {/* Controls */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-4 p-3.5 bg-stone-950/60 rounded-lg border border-stone-800/80">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-4 p-3.5 bg-[#111111]/60 rounded-lg border border-[#111111]/80">
         <div>
           <div className="flex justify-between text-xs mb-1">
-            <span className="text-stone-300 font-medium">Smoothing Constant k</span>
+            <span className="text-neutral-300 font-medium">Smoothing Constant k</span>
             <span className="font-mono text-amber-400 font-bold">{kConstant}</span>
           </div>
           <input
@@ -135,7 +135,7 @@ export function HybridSearchRrfFusionSandbox() {
             onChange={(e) => setKConstant(Number(e.target.value))}
             className="w-full accent-amber-500"
           />
-          <div className="flex justify-between text-[10px] text-stone-500 font-mono mt-0.5">
+          <div className="flex justify-between text-[10px] text-[#6B6B6B] font-mono mt-0.5">
             <span>k=10 (Favors #1)</span>
             <span>k=60 (Standard)</span>
             <span>k=120 (Smooth)</span>
@@ -144,7 +144,7 @@ export function HybridSearchRrfFusionSandbox() {
 
         <div>
           <div className="flex justify-between text-xs mb-1">
-            <span className="text-stone-300 font-medium">Dense Weight (w_dense)</span>
+            <span className="text-neutral-300 font-medium">Dense Weight (w_dense)</span>
             <span className="font-mono text-emerald-400 font-bold">{denseWeight.toFixed(1)}</span>
           </div>
           <input
@@ -156,13 +156,13 @@ export function HybridSearchRrfFusionSandbox() {
             onChange={(e) => setDenseWeight(Number(e.target.value))}
             className="w-full accent-emerald-500"
           />
-          <div className="text-[10px] text-stone-500 font-mono mt-0.5">Semantic embeddings weight</div>
+          <div className="text-[10px] text-[#6B6B6B] font-mono mt-0.5">Semantic embeddings weight</div>
         </div>
 
         <div>
           <div className="flex justify-between text-xs mb-1">
-            <span className="text-stone-300 font-medium">BM25 Weight (w_bm25)</span>
-            <span className="font-mono text-sky-400 font-bold">{bm25Weight.toFixed(1)}</span>
+            <span className="text-neutral-300 font-medium">BM25 Weight (w_bm25)</span>
+            <span className="font-mono text-neutral-300 font-bold">{bm25Weight.toFixed(1)}</span>
           </div>
           <input
             type="range"
@@ -171,75 +171,75 @@ export function HybridSearchRrfFusionSandbox() {
             step={0.1}
             value={bm25Weight}
             onChange={(e) => setBm25Weight(Number(e.target.value))}
-            className="w-full accent-sky-500"
+            className="w-full accent-[#555555]"
           />
-          <div className="text-[10px] text-stone-500 font-mono mt-0.5">Exact keyword index weight</div>
+          <div className="text-[10px] text-[#6B6B6B] font-mono mt-0.5">Exact keyword index weight</div>
         </div>
       </div>
 
       {/* Query Banner */}
-      <div className="p-2.5 bg-stone-800/60 rounded border border-stone-700/60 text-xs mb-4 flex items-center gap-2">
+      <div className="p-2.5 bg-[#262626]/60 rounded border border-[#3F3F46]/60 text-xs mb-4 flex items-center gap-2">
         <Search className="w-4 h-4 text-amber-400 shrink-0" />
-        <span className="text-stone-400 font-mono">Inquiry:</span>
-        <span className="text-stone-100 font-semibold italic">"{currentScenario.query}"</span>
+        <span className="text-neutral-400 font-mono">Inquiry:</span>
+        <span className="text-neutral-100 font-semibold italic">"{currentScenario.query}"</span>
       </div>
 
       {/* 3-Column Rank Comparison */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Dense Rankings */}
-        <div className="bg-stone-950 p-3 rounded-lg border border-stone-800">
-          <div className="flex items-center justify-between pb-2 mb-2 border-b border-stone-800">
+        <div className="bg-[#111111] p-3 rounded-lg border border-[#111111]">
+          <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#111111]">
             <span className="text-xs font-semibold text-emerald-400 flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
               Dense Vector (Top-k)
             </span>
-            <span className="text-[10px] font-mono text-stone-500">Cosine Sim</span>
+            <span className="text-[10px] font-mono text-[#6B6B6B]">Cosine Sim</span>
           </div>
           <div className="space-y-2">
             {currentScenario.denseRankings.map((doc, idx) => (
-              <div key={doc.id} className="p-2 bg-stone-900 rounded border border-stone-800/80 text-xs">
+              <div key={doc.id} className="p-2 bg-[#111111] rounded border border-[#111111]/80 text-xs">
                 <div className="flex items-center justify-between font-mono mb-1">
                   <span className="text-emerald-400 font-bold">#{idx + 1}</span>
-                  <span className="text-[11px] text-stone-400">{doc.score.toFixed(2)}</span>
+                  <span className="text-[11px] text-neutral-400">{doc.score.toFixed(2)}</span>
                 </div>
-                <div className="text-stone-200 line-clamp-1 text-[11px]">{doc.title}</div>
-                <div className="text-[10px] text-stone-500 font-mono mt-0.5">{doc.id}</div>
+                <div className="text-neutral-200 line-clamp-1 text-[11px]">{doc.title}</div>
+                <div className="text-[10px] text-[#6B6B6B] font-mono mt-0.5">{doc.id}</div>
               </div>
             ))}
           </div>
         </div>
 
         {/* BM25 Rankings */}
-        <div className="bg-stone-950 p-3 rounded-lg border border-stone-800">
-          <div className="flex items-center justify-between pb-2 mb-2 border-b border-stone-800">
-            <span className="text-xs font-semibold text-sky-400 flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-sky-400 inline-block"></span>
+        <div className="bg-[#111111] p-3 rounded-lg border border-[#111111]">
+          <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#111111]">
+            <span className="text-xs font-semibold text-neutral-300 flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-[#3F3F46] inline-block"></span>
               Sparse BM25 (Top-k)
             </span>
-            <span className="text-[10px] font-mono text-stone-500">BM25 Score</span>
+            <span className="text-[10px] font-mono text-[#6B6B6B]">BM25 Score</span>
           </div>
           <div className="space-y-2">
             {currentScenario.bm25Rankings.map((doc, idx) => (
-              <div key={doc.id} className="p-2 bg-stone-900 rounded border border-stone-800/80 text-xs">
+              <div key={doc.id} className="p-2 bg-[#111111] rounded border border-[#111111]/80 text-xs">
                 <div className="flex items-center justify-between font-mono mb-1">
-                  <span className="text-sky-400 font-bold">#{idx + 1}</span>
-                  <span className="text-[11px] text-stone-400">{doc.score.toFixed(1)}</span>
+                  <span className="text-neutral-300 font-bold">#{idx + 1}</span>
+                  <span className="text-[11px] text-neutral-400">{doc.score.toFixed(1)}</span>
                 </div>
-                <div className="text-stone-200 line-clamp-1 text-[11px]">{doc.title}</div>
-                <div className="text-[10px] text-stone-500 font-mono mt-0.5">{doc.id}</div>
+                <div className="text-neutral-200 line-clamp-1 text-[11px]">{doc.title}</div>
+                <div className="text-[10px] text-[#6B6B6B] font-mono mt-0.5">{doc.id}</div>
               </div>
             ))}
           </div>
         </div>
 
         {/* Fused RRF Rankings */}
-        <div className="bg-stone-950 p-3 rounded-lg border border-amber-800/50">
-          <div className="flex items-center justify-between pb-2 mb-2 border-b border-stone-800">
+        <div className="bg-[#111111] p-3 rounded-lg border border-amber-800/50">
+          <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#111111]">
             <span className="text-xs font-semibold text-amber-400 flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
               Fused RRF Ranking
             </span>
-            <span className="text-[10px] font-mono text-stone-400">Score Σ w/(k+r)</span>
+            <span className="text-[10px] font-mono text-neutral-400">Score Σ w/(k+r)</span>
           </div>
           <div className="space-y-2">
             {rrfScores.map((item, idx) => (
@@ -248,19 +248,19 @@ export function HybridSearchRrfFusionSandbox() {
                 className={`p-2 rounded border text-xs ${
                   idx === 0
                     ? "bg-amber-950/30 border-amber-600/70 shadow-sm"
-                    : "bg-stone-900 border-stone-800/80"
+                    : "bg-[#111111] border-[#111111]/80"
                 }`}
               >
                 <div className="flex items-center justify-between font-mono mb-1">
-                  <span className={`font-bold ${idx === 0 ? "text-amber-300" : "text-stone-300"}`}>
+                  <span className={`font-bold ${idx === 0 ? "text-amber-300" : "text-neutral-300"}`}>
                     #{idx + 1} Winner
                   </span>
                   <span className="text-[11px] font-bold text-amber-400">
                     {item.totalRrf.toFixed(4)}
                   </span>
                 </div>
-                <div className="text-stone-100 font-medium line-clamp-1 text-[11px]">{item.title}</div>
-                <div className="flex items-center gap-2 text-[10px] text-stone-400 font-mono mt-1">
+                <div className="text-neutral-100 font-medium line-clamp-1 text-[11px]">{item.title}</div>
+                <div className="flex items-center gap-2 text-[10px] text-neutral-400 font-mono mt-1">
                   <span>Dense: {item.denseRank ? `#${item.denseRank}` : "N/A"}</span>
                   <span>•</span>
                   <span>BM25: {item.bm25Rank ? `#${item.bm25Rank}` : "N/A"}</span>
@@ -271,10 +271,10 @@ export function HybridSearchRrfFusionSandbox() {
         </div>
       </div>
 
-      <div className="mt-4 p-3 bg-stone-950/40 rounded border border-stone-800/60 text-xs text-stone-400 flex items-start gap-2">
+      <div className="mt-4 p-3 bg-[#111111]/40 rounded border border-[#111111]/60 text-xs text-neutral-400 flex items-start gap-2">
         <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
         <div>
-          <strong className="text-stone-200">Key Takeaway:</strong> In Query 2, exact token{" "}
+          <strong className="text-neutral-200">Key Takeaway:</strong> In Query 2, exact token{" "}
           <code className="text-amber-300 font-mono">CVE-2024-38077</code> was ranked #3 in dense
           vector space due to lack of lexical exact-match emphasis, but scored #1 in BM25. RRF
           seamlessly propelled the exact vulnerability report to the overall #1 spot without needing
@@ -365,23 +365,23 @@ export function KnowledgeGraphVisualizer() {
   const currentNode = nodes[selectedNode] || nodes.Java_Lock;
 
   return (
-    <div className="bg-stone-900 border border-stone-800 rounded-xl p-5 text-stone-200">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-800 gap-3">
+    <div className="bg-[#111111] border border-[#111111] rounded-xl p-5 text-neutral-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#111111] gap-3">
         <div>
           <h3 className="text-lg font-semibold text-white flex items-center gap-2">
             <Database className="w-5 h-5 text-emerald-400" />
             Interactive Knowledge Graph & Cypher Visualizer
           </h3>
-          <p className="text-xs text-stone-400 mt-1">
+          <p className="text-xs text-neutral-400 mt-1">
             Explore property graph nodes, relationships, and declarative Cypher path pattern matching.
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-xs text-stone-400 font-mono">Cypher Preset:</span>
+          <span className="text-xs text-neutral-400 font-mono">Cypher Preset:</span>
           <select
             value={activeCypherPreset}
             onChange={(e) => setActiveCypherPreset(e.target.value)}
-            className="bg-stone-800 text-stone-200 text-xs px-2.5 py-1.5 rounded border border-stone-700"
+            className="bg-[#262626] text-neutral-200 text-xs px-2.5 py-1.5 rounded border border-[#3F3F46]"
           >
             <option value="all_relations">Full Graph Topology</option>
             <option value="path_to_symptom">Causal Path to Hardware Symptom</option>
@@ -391,10 +391,10 @@ export function KnowledgeGraphVisualizer() {
       </div>
 
       {/* Cypher Code Box */}
-      <div className="my-4 bg-stone-950 p-3 rounded-lg border border-stone-800 font-mono text-xs">
-        <div className="flex items-center justify-between text-stone-500 pb-1 mb-1 border-b border-stone-800/80">
+      <div className="my-4 bg-[#111111] p-3 rounded-lg border border-[#111111] font-mono text-xs">
+        <div className="flex items-center justify-between text-[#6B6B6B] pb-1 mb-1 border-b border-[#111111]/80">
           <span className="text-emerald-400 font-semibold">// Cypher Execution Engine</span>
-          <span className="text-[10px] text-stone-400">{cypherPresets[activeCypherPreset].description}</span>
+          <span className="text-[10px] text-neutral-400">{cypherPresets[activeCypherPreset].description}</span>
         </div>
         <pre className="text-amber-300 overflow-x-auto whitespace-pre-wrap">
           {cypherPresets[activeCypherPreset].query}
@@ -404,8 +404,8 @@ export function KnowledgeGraphVisualizer() {
       {/* Visual Canvas & Inspector */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Graph Node Cloud */}
-        <div className="lg:col-span-2 bg-stone-950 p-4 rounded-lg border border-stone-800 min-h-[300px] flex flex-col justify-between">
-          <div className="text-[11px] font-mono text-stone-500 mb-2">
+        <div className="lg:col-span-2 bg-[#111111] p-4 rounded-lg border border-[#111111] min-h-[300px] flex flex-col justify-between">
+          <div className="text-[11px] font-mono text-[#6B6B6B] mb-2">
             Click any node below to inspect property attributes & 1-hop neighborhood:
           </div>
 
@@ -419,17 +419,17 @@ export function KnowledgeGraphVisualizer() {
                   className={`p-3 rounded-lg border text-left transition-all ${
                     isSelected
                       ? "bg-emerald-950/60 border-emerald-500 shadow-md shadow-emerald-950/50"
-                      : "bg-stone-900 border-stone-800 hover:border-stone-700 hover:bg-stone-850"
+                      : "bg-[#111111] border-[#111111] hover:border-[#3F3F46] hover:bg-[#1C1C1C]"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-stone-800 text-stone-400 uppercase">
+                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#262626] text-neutral-400 uppercase">
                       {node.label}
                     </span>
                     {isSelected && <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>}
                   </div>
                   <div className="font-semibold text-xs text-white line-clamp-1">{node.name}</div>
-                  <div className="text-[10px] text-stone-500 font-mono mt-1">
+                  <div className="text-[10px] text-[#6B6B6B] font-mono mt-1">
                     {node.edges.length} outgoing link{node.edges.length !== 1 ? "s" : ""}
                   </div>
                 </button>
@@ -438,7 +438,7 @@ export function KnowledgeGraphVisualizer() {
           </div>
 
           {/* Connected path summary */}
-          <div className="mt-4 pt-3 border-t border-stone-800/80 text-xs text-stone-400 flex items-center gap-2">
+          <div className="mt-4 pt-3 border-t border-[#111111]/80 text-xs text-neutral-400 flex items-center gap-2">
             <span className="font-mono text-emerald-400 font-bold">1-Hop Path:</span>
             <span>
               ({currentNode.name})
@@ -449,15 +449,15 @@ export function KnowledgeGraphVisualizer() {
                   </span>
                 ))
               ) : (
-                <span className="text-stone-500 italic ml-1">Terminal leaf node (0 outgoing edges)</span>
+                <span className="text-[#6B6B6B] italic ml-1">Terminal leaf node (0 outgoing edges)</span>
               )}
             </span>
           </div>
         </div>
 
         {/* Node Property Inspector */}
-        <div className="bg-stone-950 p-4 rounded-lg border border-stone-800">
-          <div className="flex items-center justify-between pb-2 mb-3 border-b border-stone-800">
+        <div className="bg-[#111111] p-4 rounded-lg border border-[#111111]">
+          <div className="flex items-center justify-between pb-2 mb-3 border-b border-[#111111]">
             <span className="text-xs font-semibold text-white">Entity Inspector</span>
             <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-900/60 text-emerald-300 border border-emerald-700/50">
               {currentNode.label}
@@ -466,19 +466,19 @@ export function KnowledgeGraphVisualizer() {
 
           <div className="space-y-3 text-xs">
             <div>
-              <div className="text-[10px] font-mono text-stone-500 uppercase">Canonical Name</div>
-              <div className="text-stone-100 font-bold text-sm mt-0.5">{currentNode.name}</div>
+              <div className="text-[10px] font-mono text-[#6B6B6B] uppercase">Canonical Name</div>
+              <div className="text-neutral-100 font-bold text-sm mt-0.5">{currentNode.name}</div>
             </div>
 
             <div>
-              <div className="text-[10px] font-mono text-stone-500 uppercase">Entity Definition</div>
-              <div className="text-stone-300 text-xs mt-0.5 leading-relaxed bg-stone-900 p-2 rounded border border-stone-800">
+              <div className="text-[10px] font-mono text-[#6B6B6B] uppercase">Entity Definition</div>
+              <div className="text-neutral-300 text-xs mt-0.5 leading-relaxed bg-[#111111] p-2 rounded border border-[#111111]">
                 {currentNode.desc}
               </div>
             </div>
 
             <div>
-              <div className="text-[10px] font-mono text-stone-500 uppercase mb-1">
+              <div className="text-[10px] font-mono text-[#6B6B6B] uppercase mb-1">
                 Outgoing Directed Relationships
               </div>
               {currentNode.edges.length > 0 ? (
@@ -486,16 +486,16 @@ export function KnowledgeGraphVisualizer() {
                   {currentNode.edges.map((e, idx) => (
                     <div
                       key={idx}
-                      className="p-2 rounded bg-stone-900 border border-stone-800 text-[11px] font-mono"
+                      className="p-2 rounded bg-[#111111] border border-[#111111] text-[11px] font-mono"
                     >
                       <div className="text-amber-400 font-semibold">-[:{e.rel}]-&gt;</div>
-                      <div className="text-stone-200 mt-0.5">{nodes[e.target]?.name}</div>
-                      <div className="text-[9px] text-stone-500 mt-0.5">Confidence: {e.weight}</div>
+                      <div className="text-neutral-200 mt-0.5">{nodes[e.target]?.name}</div>
+                      <div className="text-[9px] text-[#6B6B6B] mt-0.5">Confidence: {e.weight}</div>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="text-[11px] text-stone-500 italic p-2 bg-stone-900 rounded border border-stone-800">
+                <div className="text-[11px] text-[#6B6B6B] italic p-2 bg-[#111111] rounded border border-[#111111]">
                   No outgoing edges.
                 </div>
               )}
@@ -565,14 +565,14 @@ export function GraphRagMultiHopReasoner() {
   const current = hops[activeHop];
 
   return (
-    <div className="bg-stone-900 border border-stone-800 rounded-xl p-5 text-stone-200">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-800 gap-3">
+    <div className="bg-[#111111] border border-[#111111] rounded-xl p-5 text-neutral-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#111111] gap-3">
         <div>
           <h3 className="text-lg font-semibold text-white flex items-center gap-2">
-            <Compass className="w-5 h-5 text-sky-400" />
+            <Compass className="w-5 h-5 text-neutral-300" />
             Graph RAG Multi-Hop Reasoner: Causal Chain Discovery
           </h3>
-          <p className="text-xs text-stone-400 mt-1">
+          <p className="text-xs text-neutral-400 mt-1">
             Step through a multi-hop traversal demonstrating why Knowledge Graphs solve the multi-hop inference gap.
           </p>
         </div>
@@ -580,7 +580,7 @@ export function GraphRagMultiHopReasoner() {
           <button
             onClick={() => setActiveHop(Math.max(0, activeHop - 1))}
             disabled={activeHop === 0}
-            className="px-2.5 py-1 text-xs rounded bg-stone-800 border border-stone-700 disabled:opacity-40"
+            className="px-2.5 py-1 text-xs rounded bg-[#262626] border border-[#3F3F46] disabled:opacity-40"
           >
             Previous
           </button>
@@ -590,7 +590,7 @@ export function GraphRagMultiHopReasoner() {
           <button
             onClick={() => setActiveHop(Math.min(4, activeHop + 1))}
             disabled={activeHop === 4}
-            className="px-2.5 py-1 text-xs rounded bg-stone-800 border border-stone-700 disabled:opacity-40"
+            className="px-2.5 py-1 text-xs rounded bg-[#262626] border border-[#3F3F46] disabled:opacity-40"
           >
             Next
           </button>
@@ -610,15 +610,15 @@ export function GraphRagMultiHopReasoner() {
             <div
               className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-mono font-bold ${
                 i === activeHop
-                  ? "bg-amber-500 text-stone-950 ring-2 ring-amber-400"
+                  ? "bg-amber-500 text-[#111111] ring-2 ring-amber-400"
                   : i < activeHop
                   ? "bg-emerald-600 text-white"
-                  : "bg-stone-800 text-stone-400"
+                  : "bg-[#262626] text-neutral-400"
               }`}
             >
               {i}
             </div>
-            <span className="hidden sm:inline text-[10px] font-mono text-stone-400">
+            <span className="hidden sm:inline text-[10px] font-mono text-neutral-400">
               {i === 0 ? "Query" : `Hop ${i}`}
             </span>
           </button>
@@ -626,10 +626,10 @@ export function GraphRagMultiHopReasoner() {
       </div>
 
       {/* Hop Detail Card */}
-      <div className="p-4 bg-stone-950 rounded-lg border border-stone-800">
-        <div className="flex items-center justify-between pb-2 mb-3 border-b border-stone-800/80">
+      <div className="p-4 bg-[#111111] rounded-lg border border-[#111111]">
+        <div className="flex items-center justify-between pb-2 mb-3 border-b border-[#111111]/80">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-400 border border-sky-800">
+            <span className="text-xs font-mono px-2 py-0.5 rounded bg-[#111111] text-neutral-300 border border-[#3F3F46]">
               {current.type}
             </span>
             <span className="text-sm font-bold text-white">{current.title}</span>
@@ -637,7 +637,7 @@ export function GraphRagMultiHopReasoner() {
           <span className="text-xs font-mono text-amber-400 font-bold">Node: {current.entity}</span>
         </div>
 
-        <p className="text-xs text-stone-300 leading-relaxed mb-4">{current.description}</p>
+        <p className="text-xs text-neutral-300 leading-relaxed mb-4">{current.description}</p>
 
         {/* Head-to-Head Comparison */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
@@ -645,14 +645,14 @@ export function GraphRagMultiHopReasoner() {
             <div className="font-semibold text-red-400 flex items-center gap-1.5 mb-1.5">
               <span>✕</span> Naive Vector RAG (Isolated Chunks)
             </div>
-            <p className="text-stone-400 leading-relaxed text-[11px]">{current.naiveRAG}</p>
+            <p className="text-neutral-400 leading-relaxed text-[11px]">{current.naiveRAG}</p>
           </div>
 
           <div className="p-3 rounded bg-emerald-950/20 border border-emerald-800/40 text-xs">
             <div className="font-semibold text-emerald-400 flex items-center gap-1.5 mb-1.5">
               <CheckCircle2 className="w-3.5 h-3.5" /> Graph RAG (Multi-Hop Traversal)
             </div>
-            <p className="text-stone-300 leading-relaxed text-[11px]">{current.graphRAG}</p>
+            <p className="text-neutral-300 leading-relaxed text-[11px]">{current.graphRAG}</p>
           </div>
         </div>
       </div>
@@ -713,14 +713,14 @@ export function QueryTransformationWorkbench() {
   const curr = strategies[activeStrategy];
 
   return (
-    <div className="bg-stone-900 border border-stone-800 rounded-xl p-5 text-stone-200">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-800 gap-3">
+    <div className="bg-[#111111] border border-[#111111] rounded-xl p-5 text-neutral-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#111111] gap-3">
         <div>
           <h3 className="text-lg font-semibold text-white flex items-center gap-2">
             <Layers className="w-5 h-5 text-amber-400" />
             Query Transformation Workbench
           </h3>
-          <p className="text-xs text-stone-400 mt-1">
+          <p className="text-xs text-neutral-400 mt-1">
             Pre-retrieval query rewriting, sub-question decomposition, HyDE, and step-back transformations.
           </p>
         </div>
@@ -731,8 +731,8 @@ export function QueryTransformationWorkbench() {
               onClick={() => setActiveStrategy(k)}
               className={`px-2.5 py-1 text-xs rounded font-medium transition-all ${
                 activeStrategy === k
-                  ? "bg-amber-500 text-stone-950 font-semibold"
-                  : "bg-stone-800 text-stone-400 hover:text-white"
+                  ? "bg-amber-500 text-[#111111] font-semibold"
+                  : "bg-[#262626] text-neutral-400 hover:text-white"
               }`}
             >
               {v.name.split(" ")[0]}
@@ -741,22 +741,22 @@ export function QueryTransformationWorkbench() {
         </div>
       </div>
 
-      <div className="mt-4 p-4 bg-stone-950 rounded-lg border border-stone-800">
-        <div className="flex items-center justify-between pb-2 mb-3 border-b border-stone-800/80">
+      <div className="mt-4 p-4 bg-[#111111] rounded-lg border border-[#111111]">
+        <div className="flex items-center justify-between pb-2 mb-3 border-b border-[#111111]/80">
           <span className="text-sm font-bold text-white">{curr.name}</span>
           <span className="text-[10px] text-amber-400 font-mono">Strategy: {activeStrategy.toUpperCase()}</span>
         </div>
-        <p className="text-xs text-stone-400 mb-4">{curr.tagline}</p>
+        <p className="text-xs text-neutral-400 mb-4">{curr.tagline}</p>
 
         {/* Input representation */}
-        <div className="mb-3 p-3 bg-stone-900 rounded border border-stone-800 text-xs">
-          <div className="text-[10px] font-mono text-stone-500 uppercase mb-1">Raw User Input</div>
+        <div className="mb-3 p-3 bg-[#111111] rounded border border-[#111111] text-xs">
+          <div className="text-[10px] font-mono text-[#6B6B6B] uppercase mb-1">Raw User Input</div>
           {curr.sampleInput.history && (
-            <div className="text-stone-400 mb-2 pl-2 border-l border-stone-700 italic text-[11px]">
+            <div className="text-neutral-400 mb-2 pl-2 border-l border-[#3F3F46] italic text-[11px]">
               Turn 1: "{curr.sampleInput.history[0].text}"
             </div>
           )}
-          <div className="text-stone-200 font-semibold">
+          <div className="text-neutral-200 font-semibold">
             "{curr.sampleInput.currentQuery}"
           </div>
         </div>
@@ -768,15 +768,15 @@ export function QueryTransformationWorkbench() {
             Transformed Retrieval Query Payload
           </div>
           {curr.outputList ? (
-            <ul className="space-y-1.5 mt-2 text-stone-200 list-disc list-inside">
+            <ul className="space-y-1.5 mt-2 text-neutral-200 list-disc list-inside">
               {curr.outputList.map((item, idx) => (
-                <li key={idx} className="text-stone-200">
+                <li key={idx} className="text-neutral-200">
                   {item}
                 </li>
               ))}
             </ul>
           ) : (
-            <div className="text-stone-200 whitespace-pre-wrap mt-1 leading-relaxed">
+            <div className="text-neutral-200 whitespace-pre-wrap mt-1 leading-relaxed">
               {curr.output}
             </div>
           )}
@@ -817,20 +817,20 @@ export function CommunityDetectionHierarchyExplorer() {
       : communityHierarchy.level2;
 
   return (
-    <div className="bg-stone-900 border border-stone-800 rounded-xl p-5 text-stone-200">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-800 gap-3">
+    <div className="bg-[#111111] border border-[#111111] rounded-xl p-5 text-neutral-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#111111] gap-3">
         <div>
           <h3 className="text-lg font-semibold text-white flex items-center gap-2">
             <Share2 className="w-5 h-5 text-emerald-400" />
             Microsoft GraphRAG: Leiden Community Hierarchy & Search Modes
           </h3>
-          <p className="text-xs text-stone-400 mt-1">
+          <p className="text-xs text-neutral-400 mt-1">
             Hierarchical community summarization enabling Global corpus-wide thematic synthesis.
           </p>
         </div>
 
         {/* Search Mode Toggles */}
-        <div className="flex bg-stone-950 p-1 rounded-lg border border-stone-800">
+        <div className="flex bg-[#111111] p-1 rounded-lg border border-[#111111]">
           {["local", "global", "drift"].map((mode) => (
             <button
               key={mode}
@@ -838,7 +838,7 @@ export function CommunityDetectionHierarchyExplorer() {
               className={`px-3 py-1 text-xs rounded font-medium transition-all uppercase ${
                 searchMode === mode
                   ? "bg-emerald-600 text-white font-bold"
-                  : "text-stone-400 hover:text-white"
+                  : "text-neutral-400 hover:text-white"
               }`}
             >
               {mode} Search
@@ -848,14 +848,14 @@ export function CommunityDetectionHierarchyExplorer() {
       </div>
 
       {/* Mode Explanation Banner */}
-      <div className="my-4 p-3 bg-stone-950 rounded-lg border border-stone-800 text-xs">
-        <div className="flex items-center justify-between pb-1 mb-1 border-b border-stone-800/80">
+      <div className="my-4 p-3 bg-[#111111] rounded-lg border border-[#111111] text-xs">
+        <div className="flex items-center justify-between pb-1 mb-1 border-b border-[#111111]/80">
           <span className="font-semibold text-emerald-400 uppercase font-mono">
             {searchMode} Search Architecture
           </span>
-          <span className="text-[10px] text-stone-500 font-mono">GraphRAG Spec</span>
+          <span className="text-[10px] text-[#6B6B6B] font-mono">GraphRAG Spec</span>
         </div>
-        <p className="text-stone-300 leading-relaxed text-xs">
+        <p className="text-neutral-300 leading-relaxed text-xs">
           {searchMode === "local" &&
             "Local Search begins with seed entities identified in the query, traverses adjacent 1-hop and 2-hop edges, and retrieves raw text chunks. Perfect for specific factual questions about named components."}
           {searchMode === "global" &&
@@ -867,7 +867,7 @@ export function CommunityDetectionHierarchyExplorer() {
 
       {/* Level Selector */}
       <div className="flex items-center justify-between mb-3 text-xs">
-        <span className="text-stone-400 font-mono">Leiden Hierarchy Clustering Level:</span>
+        <span className="text-neutral-400 font-mono">Leiden Hierarchy Clustering Level:</span>
         <div className="flex gap-2">
           {[0, 1, 2].map((lvl) => (
             <button
@@ -875,8 +875,8 @@ export function CommunityDetectionHierarchyExplorer() {
               onClick={() => setActiveCommunityLevel(lvl)}
               className={`px-2.5 py-1 rounded text-xs font-mono font-bold ${
                 activeCommunityLevel === lvl
-                  ? "bg-amber-500 text-stone-950"
-                  : "bg-stone-800 text-stone-400 hover:text-white"
+                  ? "bg-amber-500 text-[#111111]"
+                  : "bg-[#262626] text-neutral-400 hover:text-white"
               }`}
             >
               Level {lvl} {lvl === 0 ? "(Micro)" : lvl === 1 ? "(Meso)" : "(Macro)"}
@@ -888,17 +888,17 @@ export function CommunityDetectionHierarchyExplorer() {
       {/* Community Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
         {currentCommunities.map((c) => (
-          <div key={c.id} className="p-3.5 bg-stone-950 rounded-lg border border-stone-800 text-xs">
-            <div className="flex items-center justify-between pb-1.5 mb-2 border-b border-stone-800/80">
+          <div key={c.id} className="p-3.5 bg-[#111111] rounded-lg border border-[#111111] text-xs">
+            <div className="flex items-center justify-between pb-1.5 mb-2 border-b border-[#111111]/80">
               <span className="font-bold text-white text-xs">{c.name}</span>
               <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/60 px-1.5 py-0.5 rounded border border-emerald-800/50">
                 {c.id}
               </span>
             </div>
-            <div className="text-[11px] text-stone-400 font-mono mb-2">
-              Entity Cluster Size: <span className="text-stone-200 font-bold">{c.size} nodes</span>
+            <div className="text-[11px] text-neutral-400 font-mono mb-2">
+              Entity Cluster Size: <span className="text-neutral-200 font-bold">{c.size} nodes</span>
             </div>
-            <div className="text-[11px] text-stone-300 leading-relaxed bg-stone-900 p-2.5 rounded border border-stone-800">
+            <div className="text-[11px] text-neutral-300 leading-relaxed bg-[#111111] p-2.5 rounded border border-[#111111]">
               <span className="text-amber-400 font-mono text-[10px] block mb-1 uppercase font-bold">
                 Precomputed LLM Summary Report:
               </span>

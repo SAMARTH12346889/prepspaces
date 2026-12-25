@@ -166,7 +166,7 @@ export default function CybersecurityWebSecurity() {
     return <ModuleErrorState track="cybersecurity" currentModuleId="web-security" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] relative overflow-hidden selection:bg-[#ea580c] selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] relative overflow-hidden selection:bg-[#C2410C] selection:text-white">
       {/* Ambient background glows */}
       <div className="pointer-events-none absolute -top-40 right-0 h-96 w-96 rounded-full bg-orange-100/60 blur-3xl" />
       <div className="pointer-events-none absolute top-1/3 -left-32 h-80 w-80 rounded-full bg-amber-100/50 blur-3xl" />
@@ -176,16 +176,16 @@ return (
         <ModuleNav track="cybersecurity" currentModuleId="web-security" />
 
         {/* Hero Banner Card */}
-        <header className="mb-8 rounded-3xl border border-[#e7e3da] bg-white/85 p-6 sm:p-8 backdrop-blur-xl shadow-xs">
+        <header className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/85 p-6 sm:p-8  shadow-xs">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#ea580c]">
-              <Shield size={12} className="text-[#ea580c]" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#C2410C]">
+              <Shield size={12} className="text-[#C2410C]" />
               PrepSpaces Cybersecurity Masterclass
             </span>
-            <span className="rounded-full bg-stone-100 border border-stone-200 px-3 py-1 text-[11px] font-mono font-medium text-stone-600">
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono font-medium text-[#555555]">
               Module 13 of 24
             </span>
-            <span className="rounded-full bg-stone-100 border border-stone-200 px-3 py-1 text-[11px] font-mono font-medium text-stone-600">
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono font-medium text-[#555555]">
               Academic Lineage · IETF RFC 9110 / RFC 6265, OWASP & MDN Web Docs
             </span>
             <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-mono font-bold text-emerald-700">
@@ -193,35 +193,35 @@ return (
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#18181b]">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#111111]">
             Web Application Architecture, HTTP Sessions, Cookies & Browser Security
           </h1>
-          <p className="mt-2 text-sm md:text-base text-stone-600 max-w-4xl leading-relaxed">
+          <p className="mt-2 text-sm md:text-base text-[#555555] max-w-4xl leading-relaxed">
             Understand how modern web applications communicate over HTTP, manage authenticated session states across trust boundaries, enforce cookie protection flags, and leverage browser security controls like the Same-Origin Policy (SOP), CORS, and Content Security Policy (CSP) to defend against XSS, CSRF, and clickjacking.
           </p>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-stone-200/80">
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Duration</span>
-              <span className="text-sm font-bold text-stone-900">12–16 Hours</span>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-[#E5E5E5]/80">
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Duration</span>
+              <span className="text-sm font-bold text-[#111111]">12–16 Hours</span>
             </div>
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Track</span>
-              <span className="text-sm font-bold text-stone-900">Web Security & HTTP</span>
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Track</span>
+              <span className="text-sm font-bold text-[#111111]">Web Security & HTTP</span>
             </div>
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Standards</span>
-              <span className="text-sm font-bold text-stone-900">IETF, OWASP & MDN</span>
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Standards</span>
+              <span className="text-sm font-bold text-[#111111]">IETF, OWASP & MDN</span>
             </div>
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Practical Labs</span>
-              <span className="text-sm font-bold text-stone-900">6 Interactive Sandboxes</span>
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Practical Labs</span>
+              <span className="text-sm font-bold text-[#111111]">6 Interactive Sandboxes</span>
             </div>
           </div>
         </header>
 
         {/* Workspace Mode Tabs */}
-        <div className="mb-8 flex flex-wrap items-center gap-2 border-b border-stone-200 pb-3">
+        <div className="mb-8 flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-3">
           {[
             { id: "theory", label: "Curriculum & Lessons", icon: BookOpen },
             { id: "labs", label: "Practical Labs Suite (1–6)", icon: Terminal },
@@ -237,11 +237,11 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold transition shadow-xs cursor-pointer ${
                   isActive
-                    ? "bg-[#18181b] text-white shadow-stone-900/10"
-                    : "bg-white text-stone-700 hover:bg-stone-100/80 border border-stone-200/70"
+                    ? "bg-[#111111] text-white shadow-stone-900/10"
+                    : "bg-white text-[#555555] hover:bg-[#F4F4F5]/80 border border-[#E5E5E5]/70"
                 }`}
               >
-                <Icon className={`w-4 h-4 ${isActive ? "text-[#f97316]" : "text-stone-400"}`} />
+                <Icon className={`w-4 h-4 ${isActive ? "text-[#FF6B2C]" : "text-neutral-400"}`} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -254,8 +254,8 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-8">
             {/* Quick jump pills */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-stone-200">
-              <span className="text-xs font-mono text-stone-400 uppercase tracking-wider font-bold">
+            <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-[#E5E5E5]">
+              <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider font-bold">
                 Jump To:
               </span>
               {[
@@ -271,7 +271,7 @@ return (
                   onClick={() => {
                     document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth" });
                   }}
-                  className="rounded-xl border border-stone-200 bg-white/80 px-3 py-1.5 text-xs font-medium text-stone-700 hover:border-orange-300 hover:text-[#f97316] whitespace-nowrap transition cursor-pointer"
+                  className="rounded-xl border border-[#E5E5E5] bg-white/80 px-3 py-1.5 text-xs font-medium text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] whitespace-nowrap transition cursor-pointer"
                 >
                   {item.label}
                 </button>
@@ -279,23 +279,23 @@ return (
             </div>
 
             {/* LESSON 1 */}
-            <section id="lesson-1" className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section id="lesson-1" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 mb-2">
                 <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
                   Lesson 1
                 </span>
-                <span className="text-xs font-mono text-stone-400">Architecture & Protocols</span>
+                <span className="text-xs font-mono text-neutral-400">Architecture & Protocols</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 Web Application Architecture and Request Lifecycle
               </h2>
 
-              <div className="space-y-4 text-sm sm:text-base text-stone-700 leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base text-[#555555] leading-relaxed">
                 <p>
                   A modern web application is an orchestrated ecosystem consisting of client browsers, frontend JavaScript runtimes, reverse proxies or API gateways, backend services, relational or NoSQL databases, identity providers (IdPs), and third-party SaaS integrations.
                 </p>
 
-                <div className="p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs my-4 space-y-2">
+                <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs my-4 space-y-2">
                   <div className="text-orange-400 font-bold">THE WEB APPLICATION TRUST BOUNDARY ARCHITECTURE:</div>
                   <pre className="overflow-x-auto leading-relaxed">
 {`[ USER BROWSER ] ◄── Uncontrolled Environment (DOM, LocalStorage, DevTools)
@@ -315,15 +315,15 @@ return (
                 </div>
 
                 <div className="grid sm:grid-cols-2 gap-4 my-4">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <h4 className="font-bold text-stone-900 text-sm mb-1">Safe Methods (RFC 9110)</h4>
-                    <p className="text-xs text-stone-600">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <h4 className="font-bold text-[#111111] text-sm mb-1">Safe Methods (RFC 9110)</h4>
+                    <p className="text-xs text-[#555555]">
                       <code className="text-orange-600 font-bold">GET</code> and <code className="text-orange-600 font-bold">HEAD</code> are defined as safe and idempotent. They must <strong>never</strong> trigger state changes, database writes, or financial transactions.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <h4 className="font-bold text-stone-900 text-sm mb-1">Unsafe / State-Changing Methods</h4>
-                    <p className="text-xs text-stone-600">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <h4 className="font-bold text-[#111111] text-sm mb-1">Unsafe / State-Changing Methods</h4>
+                    <p className="text-xs text-[#555555]">
                       <code className="text-orange-600 font-bold">POST</code>, <code className="text-orange-600 font-bold">PUT</code>, <code className="text-orange-600 font-bold">PATCH</code>, and <code className="text-orange-600 font-bold">DELETE</code> require explicit authentication, object-level authorization, input validation, and anti-CSRF protections.
                     </p>
                   </div>
@@ -332,18 +332,18 @@ return (
             </section>
 
             {/* LESSON 2 */}
-            <section id="lesson-2" className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section id="lesson-2" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 mb-2">
                 <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
                   Lesson 2
                 </span>
-                <span className="text-xs font-mono text-stone-400">Session Security</span>
+                <span className="text-xs font-mono text-neutral-400">Session Security</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 HTTP Sessions, Session Fixation, and Lifecycle Management
               </h2>
 
-              <div className="space-y-4 text-sm sm:text-base text-stone-700 leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base text-[#555555] leading-relaxed">
                 <p>
                   Because HTTP is inherently stateless, applications construct stateful interactions using session identifiers. A session ID is a high-entropy bearer token that references a record stored in a secure server-side session cache (e.g., Redis).
                 </p>
@@ -379,18 +379,18 @@ return (
             </section>
 
             {/* LESSON 3 */}
-            <section id="lesson-3" className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section id="lesson-3" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 mb-2">
                 <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
                   Lesson 3
                 </span>
-                <span className="text-xs font-mono text-stone-400">Browser Storage</span>
+                <span className="text-xs font-mono text-neutral-400">Browser Storage</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 Cookies, Cookie Security Flags, and Client-Side Storage
               </h2>
 
-              <div className="space-y-4 text-sm sm:text-base text-stone-700 leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base text-[#555555] leading-relaxed">
                 <p>
                   Cookies (RFC 6265) are automatically attached by browsers to matching requests. To prevent exploitation, developers must configure specific security flags.
                 </p>
@@ -398,13 +398,13 @@ return (
                 <div className="overflow-x-auto my-4">
                   <table className="w-full text-left text-xs sm:text-sm border-collapse">
                     <thead>
-                      <tr className="border-b border-stone-200 text-stone-500 font-mono">
+                      <tr className="border-b border-[#E5E5E5] text-[#6B6B6B] font-mono">
                         <th className="p-2">Flag / Attribute</th>
                         <th className="p-2">Security Enforcement</th>
                         <th className="p-2">Risk if Omitted</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-100 text-stone-700">
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                       <tr>
                         <td className="p-2 font-mono font-bold text-orange-600">Secure</td>
                         <td className="p-2">Browser only transmits cookie over encrypted HTTPS channels</td>
@@ -412,7 +412,7 @@ return (
                       </tr>
                       <tr>
                         <td className="p-2 font-mono font-bold text-orange-600">HttpOnly</td>
-                        <td className="p-2">Blocks client JavaScript APIs (<code className="text-stone-800">document.cookie</code>) from accessing the cookie</td>
+                        <td className="p-2">Blocks client JavaScript APIs (<code className="text-[#111111]">document.cookie</code>) from accessing the cookie</td>
                         <td className="p-2 text-red-600">Direct cookie theft if any Cross-Site Scripting (XSS) occurs</td>
                       </tr>
                       <tr>
@@ -429,12 +429,12 @@ return (
                   </table>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs">
-                  <div className="font-bold text-stone-900 mb-2">Cookies vs LocalStorage for Session Tokens:</div>
-                  <p className="text-stone-600 mb-2">
-                    Storing JWTs or API keys in <code className="bg-stone-200 px-1 py-0.5 rounded text-stone-900">localStorage</code> is accessible to <strong>ANY JavaScript</strong> running on that origin. If an XSS vulnerability occurs (or a compromised npm dependency runs), the token is immediately exfiltrated.
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                  <div className="font-bold text-[#111111] mb-2">Cookies vs LocalStorage for Session Tokens:</div>
+                  <p className="text-[#555555] mb-2">
+                    Storing JWTs or API keys in <code className="bg-[#E5E5E5] px-1 py-0.5 rounded text-[#111111]">localStorage</code> is accessible to <strong>ANY JavaScript</strong> running on that origin. If an XSS vulnerability occurs (or a compromised npm dependency runs), the token is immediately exfiltrated.
                   </p>
-                  <p className="text-stone-700 font-semibold">
+                  <p className="text-[#555555] font-semibold">
                     Best Practice: Use <code className="text-orange-600 font-bold">HttpOnly, Secure, SameSite=Lax</code> session cookies with a Backend-for-Frontend (BFF) proxy to keep sensitive tokens entirely out of browser JavaScript memory.
                   </p>
                 </div>
@@ -442,25 +442,25 @@ return (
             </section>
 
             {/* LESSON 4 */}
-            <section id="lesson-4" className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section id="lesson-4" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 mb-2">
                 <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
                   Lesson 4
                 </span>
-                <span className="text-xs font-mono text-stone-400">Origin Isolation</span>
+                <span className="text-xs font-mono text-neutral-400">Origin Isolation</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 Same-Origin Policy (SOP), CORS, and Content Security Policy (CSP)
               </h2>
 
-              <div className="space-y-4 text-sm sm:text-base text-stone-700 leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base text-[#555555] leading-relaxed">
                 <p>
                   An <strong>Origin</strong> is strictly defined as the combination of <strong>Scheme + Host + Port</strong>. If any of the three differs, it is considered a different origin by the browser.
                 </p>
 
-                <div className="p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs my-4 space-y-2">
+                <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs my-4 space-y-2">
                   <div className="text-emerald-400 font-bold">ORIGIN COMPARISON RULES:</div>
-                  <div className="text-stone-300">Target Origin: <code className="text-orange-400">https://app.prepspaces.com:443</code></div>
+                  <div className="text-neutral-300">Target Origin: <code className="text-orange-400">https://app.prepspaces.com:443</code></div>
                   <div className="space-y-1 pt-1 text-[11px]">
                     <div>• <code className="text-white">https://app.prepspaces.com/dashboard</code> ➜ <span className="text-emerald-400 font-bold">SAME ORIGIN</span> (Identical scheme, host, port)</div>
                     <div>• <code className="text-white">http://app.prepspaces.com</code> ➜ <span className="text-red-400 font-bold">CROSS-ORIGIN</span> (Scheme differs: http vs https)</div>
@@ -469,47 +469,47 @@ return (
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-stone-200 bg-stone-50 p-4 text-xs space-y-2">
-                  <h4 className="font-bold text-stone-900 text-sm">Dangerous CORS Misconfigurations:</h4>
-                  <p className="text-stone-600">
-                    <strong>1. Wildcard with Credentials:</strong> Modern browsers forbid <code className="bg-stone-200 px-1 py-0.5 rounded">Access-Control-Allow-Origin: *</code> combined with <code className="bg-stone-200 px-1 py-0.5 rounded">Access-Control-Allow-Credentials: true</code>.
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-xs space-y-2">
+                  <h4 className="font-bold text-[#111111] text-sm">Dangerous CORS Misconfigurations:</h4>
+                  <p className="text-[#555555]">
+                    <strong>1. Wildcard with Credentials:</strong> Modern browsers forbid <code className="bg-[#E5E5E5] px-1 py-0.5 rounded">Access-Control-Allow-Origin: *</code> combined with <code className="bg-[#E5E5E5] px-1 py-0.5 rounded">Access-Control-Allow-Credentials: true</code>.
                   </p>
-                  <p className="text-stone-600">
-                    <strong>2. Blind Origin Reflection:</strong> Naive servers take the incoming <code className="bg-stone-200 px-1 py-0.5 rounded">Origin</code> header from the request and dynamically echo it back in <code className="bg-stone-200 px-1 py-0.5 rounded">Access-Control-Allow-Origin</code>. This effectively grants arbitrary external attacker websites complete access to authenticated API data!
+                  <p className="text-[#555555]">
+                    <strong>2. Blind Origin Reflection:</strong> Naive servers take the incoming <code className="bg-[#E5E5E5] px-1 py-0.5 rounded">Origin</code> header from the request and dynamically echo it back in <code className="bg-[#E5E5E5] px-1 py-0.5 rounded">Access-Control-Allow-Origin</code>. This effectively grants arbitrary external attacker websites complete access to authenticated API data!
                   </p>
                 </div>
               </div>
             </section>
 
             {/* LESSON 5 */}
-            <section id="lesson-5" className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section id="lesson-5" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 mb-2">
                 <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
                   Lesson 5
                 </span>
-                <span className="text-xs font-mono text-stone-400">Web Vulnerabilities</span>
+                <span className="text-xs font-mono text-neutral-400">Web Vulnerabilities</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 Major Web Vulnerabilities: XSS, CSRF, and Clickjacking
               </h2>
 
-              <div className="space-y-4 text-sm sm:text-base text-stone-700 leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base text-[#555555] leading-relaxed">
                 <div className="grid sm:grid-cols-3 gap-3 my-4">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <div className="font-mono text-xs font-bold text-red-600 mb-1">Cross-Site Scripting (XSS)</div>
-                    <div className="text-xs text-stone-600">
+                    <div className="text-xs text-[#555555]">
                       Injected malicious JavaScript executes in the victim's browser context. Can perform actions as the user, manipulate the DOM, or steal credentials.
                     </div>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <div className="font-mono text-xs font-bold text-orange-600 mb-1">Cross-Site Request Forgery (CSRF)</div>
-                    <div className="text-xs text-stone-600">
+                    <div className="text-xs text-[#555555]">
                       Trick an authenticated browser into submitting unwanted requests by taking advantage of automatic cookie inclusion across sites.
                     </div>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <div className="font-mono text-xs font-bold text-purple-600 mb-1">Clickjacking (UI Redress)</div>
-                    <div className="text-xs text-stone-600">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="font-mono text-xs font-bold text-[#C2410C] mb-1">Clickjacking (UI Redress)</div>
+                    <div className="text-xs text-[#555555]">
                       Deceive a user into clicking transparent iframe elements to trigger unintended actions (e.g., "Transfer Funds" hidden beneath a game button).
                     </div>
                   </div>
@@ -518,25 +518,25 @@ return (
             </section>
 
             {/* LESSON 6 */}
-            <section id="lesson-6" className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section id="lesson-6" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 mb-2">
                 <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
                   Lesson 6
                 </span>
-                <span className="text-xs font-mono text-stone-400">Headers & Caching</span>
+                <span className="text-xs font-mono text-neutral-400">Headers & Caching</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 Browser Security Headers, HTTP Caching, and Defense in Depth
               </h2>
 
-              <div className="space-y-4 text-sm sm:text-base text-stone-700 leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base text-[#555555] leading-relaxed">
                 <p>
                   HTTP security response headers communicate platform boundaries to the browser.
                 </p>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 font-mono text-xs space-y-2">
-                  <div className="font-bold text-stone-900">THE CANONICAL SECURITY HEADERS SUITE:</div>
-                  <div className="space-y-1 text-stone-700">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs space-y-2">
+                  <div className="font-bold text-[#111111]">THE CANONICAL SECURITY HEADERS SUITE:</div>
+                  <div className="space-y-1 text-[#555555]">
                     <div><span className="text-orange-600 font-bold">Content-Security-Policy:</span> default-src 'self'; object-src 'none'; frame-ancestors 'none';</div>
                     <div><span className="text-orange-600 font-bold">Strict-Transport-Security:</span> max-age=31536000; includeSubDomains; preload</div>
                     <div><span className="text-orange-600 font-bold">X-Content-Type-Options:</span> nosniff</div>
@@ -546,8 +546,8 @@ return (
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-stone-200 bg-stone-100/70 p-4 text-xs text-stone-700 leading-relaxed">
-                  <strong>The Caching Hazard:</strong> If an authenticated API endpoint returns personal records without <code className="bg-white px-1 py-0.5 rounded font-bold text-stone-900">Cache-Control: no-store</code>, a shared CDN proxy or public computer browser cache may cache the sensitive HTML/JSON and serve it to subsequent unrelated users!
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#F4F4F5]/70 p-4 text-xs text-[#555555] leading-relaxed">
+                  <strong>The Caching Hazard:</strong> If an authenticated API endpoint returns personal records without <code className="bg-white px-1 py-0.5 rounded font-bold text-[#111111]">Cache-Control: no-store</code>, a shared CDN proxy or public computer browser cache may cache the sensitive HTML/JSON and serve it to subsequent unrelated users!
                 </div>
               </div>
             </section>
@@ -560,7 +560,7 @@ return (
         {activeTab === "labs" && (
           <div className="space-y-8">
             {/* Lab Sub-tabs */}
-            <div className="flex flex-wrap items-center gap-2 border-b border-stone-200 pb-3">
+            <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-3">
               {[
                 { id: "lab1-http", label: "Lab 1: HTTP Inspector", icon: Globe },
                 { id: "lab2-cookie", label: "Lab 2: Cookie Auditor", icon: Lock },
@@ -577,8 +577,8 @@ return (
                     onClick={() => setActiveLabTab(lab.id)}
                     className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
                       isActive
-                        ? "bg-[#ea580c] text-white shadow-xs"
-                        : "bg-white text-stone-700 hover:bg-stone-100 border border-stone-200"
+                        ? "bg-[#C2410C] text-white shadow-xs"
+                        : "bg-white text-[#555555] hover:bg-[#F4F4F5] border border-[#E5E5E5]"
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5" />
@@ -590,16 +590,16 @@ return (
 
             {/* LAB 1: HTTP INSPECTOR */}
             {activeLabTab === "lab1-http" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase mb-1">
                     <Globe className="w-4 h-4" />
                     Interactive Lab 1 · HTTP Request and Response Inspector
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     Browser DevTools Network Protocol Analyzer
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Examine methods, headers, status codes, and authorization boundaries across different web endpoints.
                   </p>
                 </div>
@@ -616,8 +616,8 @@ return (
                       onClick={() => setHttpEndpoint(ep.id)}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer whitespace-nowrap ${
                         httpEndpoint === ep.id
-                          ? "bg-stone-900 text-white"
-                          : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                          ? "bg-[#111111] text-white"
+                          : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
                       {ep.label}
@@ -627,12 +627,12 @@ return (
 
                 <div className="grid md:grid-cols-2 gap-4">
                   {/* Request Frame */}
-                  <div className="p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs space-y-2">
-                    <div className="text-orange-400 font-bold border-b border-stone-800 pb-1">
+                  <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-2">
+                    <div className="text-orange-400 font-bold border-b border-[#111111] pb-1">
                       CLIENT REQUEST HEADERS:
                     </div>
                     {httpEndpoint === "profile" && (
-                      <pre className="text-stone-300 leading-relaxed overflow-x-auto">
+                      <pre className="text-neutral-300 leading-relaxed overflow-x-auto">
 {`GET /api/v1/profile HTTP/1.1
 Host: app.prepspaces.com
 User-Agent: Mozilla/5.0 (Macintosh; Intel...)
@@ -643,7 +643,7 @@ Sec-Fetch-Mode: cors`}
                       </pre>
                     )}
                     {httpEndpoint === "enroll" && (
-                      <pre className="text-stone-300 leading-relaxed overflow-x-auto">
+                      <pre className="text-neutral-300 leading-relaxed overflow-x-auto">
 {`POST /api/v1/courses/enroll HTTP/1.1
 Host: app.prepspaces.com
 Content-Type: application/json
@@ -654,14 +654,14 @@ Cookie: __Host-SessionID=s%3A89f012ba4...
                       </pre>
                     )}
                     {httpEndpoint === "admin" && (
-                      <pre className="text-stone-300 leading-relaxed overflow-x-auto">
+                      <pre className="text-neutral-300 leading-relaxed overflow-x-auto">
 {`GET /api/v1/admin/logs HTTP/1.1
 Host: app.prepspaces.com
 Cookie: __Host-SessionID=s%3A89f012ba4... (Learner Role)`}
                       </pre>
                     )}
                     {httpEndpoint === "login" && (
-                      <pre className="text-stone-300 leading-relaxed overflow-x-auto">
+                      <pre className="text-neutral-300 leading-relaxed overflow-x-auto">
 {`POST /api/v1/login HTTP/1.1
 Host: app.prepspaces.com
 Content-Type: application/x-www-form-urlencoded
@@ -672,12 +672,12 @@ username=samarth&password=••••••••••••`}
                   </div>
 
                   {/* Response Frame */}
-                  <div className="p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs space-y-2">
-                    <div className="text-emerald-400 font-bold border-b border-stone-800 pb-1">
+                  <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-2">
+                    <div className="text-emerald-400 font-bold border-b border-[#111111] pb-1">
                       SERVER RESPONSE:
                     </div>
                     {httpEndpoint === "profile" && (
-                      <pre className="text-stone-300 leading-relaxed overflow-x-auto">
+                      <pre className="text-neutral-300 leading-relaxed overflow-x-auto">
 {`HTTP/1.1 200 OK
 Content-Type: application/json; charset=utf-8
 Cache-Control: no-store, max-age=0
@@ -688,7 +688,7 @@ Content-Security-Policy: default-src 'self'
                       </pre>
                     )}
                     {httpEndpoint === "enroll" && (
-                      <pre className="text-stone-300 leading-relaxed overflow-x-auto">
+                      <pre className="text-neutral-300 leading-relaxed overflow-x-auto">
 {`HTTP/1.1 201 Created
 Content-Type: application/json
 Location: /courses/cyber-101
@@ -705,7 +705,7 @@ Content-Type: application/json
                       </pre>
                     )}
                     {httpEndpoint === "login" && (
-                      <pre className="text-blue-300 leading-relaxed overflow-x-auto">
+                      <pre className="text-neutral-300 leading-relaxed overflow-x-auto">
 {`HTTP/1.1 302 Found
 Location: /dashboard
 Set-Cookie: __Host-SessionID=s%3A99b82c7104f...; Path=/; Secure; HttpOnly; SameSite=Lax`}
@@ -718,24 +718,24 @@ Set-Cookie: __Host-SessionID=s%3A99b82c7104f...; Path=/; Secure; HttpOnly; SameS
 
             {/* LAB 2: COOKIE AUDITOR */}
             {activeLabTab === "lab2-cookie" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase mb-1">
                     <Lock className="w-4 h-4" />
                     Interactive Lab 2 · Session Cookie Security & Scope Auditor
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     Cookie Attribute & Prefix Compliance Evaluator
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Configure cookie flags and observe automated security compliance warnings in real time.
                   </p>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-6">
                   {/* Configuration Controls */}
-                  <div className="space-y-4 p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <h4 className="font-bold text-stone-800 text-xs uppercase font-mono">Cookie Attribute Settings:</h4>
+                  <div className="space-y-4 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <h4 className="font-bold text-[#111111] text-xs uppercase font-mono">Cookie Attribute Settings:</h4>
 
                     <div className="space-y-2">
                       <label className="flex items-center gap-2 text-xs font-medium cursor-pointer">
@@ -745,7 +745,7 @@ Set-Cookie: __Host-SessionID=s%3A99b82c7104f...; Path=/; Secure; HttpOnly; SameS
                           onChange={(e) => setCookieSecure(e.target.checked)}
                           className="rounded text-orange-600 focus:ring-orange-500"
                         />
-                        <span><strong className="text-stone-900">Secure Flag</strong> (Restrict to HTTPS only)</span>
+                        <span><strong className="text-[#111111]">Secure Flag</strong> (Restrict to HTTPS only)</span>
                       </label>
 
                       <label className="flex items-center gap-2 text-xs font-medium cursor-pointer">
@@ -755,7 +755,7 @@ Set-Cookie: __Host-SessionID=s%3A99b82c7104f...; Path=/; Secure; HttpOnly; SameS
                           onChange={(e) => setCookieHttpOnly(e.target.checked)}
                           className="rounded text-orange-600 focus:ring-orange-500"
                         />
-                        <span><strong className="text-stone-900">HttpOnly Flag</strong> (Block JavaScript access)</span>
+                        <span><strong className="text-[#111111]">HttpOnly Flag</strong> (Block JavaScript access)</span>
                       </label>
 
                       <label className="flex items-center gap-2 text-xs font-medium cursor-pointer">
@@ -765,12 +765,12 @@ Set-Cookie: __Host-SessionID=s%3A99b82c7104f...; Path=/; Secure; HttpOnly; SameS
                           onChange={(e) => setCookieHostPrefix(e.target.checked)}
                           className="rounded text-orange-600 focus:ring-orange-500"
                         />
-                        <span><strong className="text-stone-900">__Host- Prefix</strong> (Host-only cookie constraint)</span>
+                        <span><strong className="text-[#111111]">__Host- Prefix</strong> (Host-only cookie constraint)</span>
                       </label>
                     </div>
 
                     <div className="space-y-1">
-                      <label className="text-xs font-bold text-stone-800">SameSite Policy:</label>
+                      <label className="text-xs font-bold text-[#111111]">SameSite Policy:</label>
                       <div className="grid grid-cols-3 gap-2">
                         {["Strict", "Lax", "None"].map((val) => (
                           <button
@@ -778,8 +778,8 @@ Set-Cookie: __Host-SessionID=s%3A99b82c7104f...; Path=/; Secure; HttpOnly; SameS
                             onClick={() => setCookieSameSite(val)}
                             className={`p-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
                               cookieSameSite === val
-                                ? "bg-stone-900 text-white border-stone-900"
-                                : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                                ? "bg-[#111111] text-white border-[#111111]"
+                                : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                             }`}
                           >
                             SameSite={val}
@@ -789,14 +789,14 @@ Set-Cookie: __Host-SessionID=s%3A99b82c7104f...; Path=/; Secure; HttpOnly; SameS
                     </div>
 
                     <div className="space-y-1">
-                      <label className="text-xs font-bold text-stone-800">Domain Scope:</label>
+                      <label className="text-xs font-bold text-[#111111]">Domain Scope:</label>
                       <div className="grid grid-cols-2 gap-2">
                         <button
                           onClick={() => setCookieDomain("host-only")}
                           className={`p-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
                             cookieDomain === "host-only"
-                              ? "bg-stone-900 text-white border-stone-900"
-                              : "bg-white text-stone-700 border-stone-200"
+                              ? "bg-[#111111] text-white border-[#111111]"
+                              : "bg-white text-[#555555] border-[#E5E5E5]"
                           }`}
                         >
                           Host-Only (No Domain attr)
@@ -805,8 +805,8 @@ Set-Cookie: __Host-SessionID=s%3A99b82c7104f...; Path=/; Secure; HttpOnly; SameS
                           onClick={() => setCookieDomain("wildcard")}
                           className={`p-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
                             cookieDomain === "wildcard"
-                              ? "bg-stone-900 text-white border-stone-900"
-                              : "bg-white text-stone-700 border-stone-200"
+                              ? "bg-[#111111] text-white border-[#111111]"
+                              : "bg-white text-[#555555] border-[#E5E5E5]"
                           }`}
                         >
                           Domain=.prepspaces.com
@@ -817,8 +817,8 @@ Set-Cookie: __Host-SessionID=s%3A99b82c7104f...; Path=/; Secure; HttpOnly; SameS
 
                   {/* Header Output & Security Evaluation */}
                   <div className="space-y-3">
-                    <div className="p-3.5 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs">
-                      <div className="text-stone-400 mb-1 text-[11px]">GENERATED SET-COOKIE HEADER:</div>
+                    <div className="p-3.5 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs">
+                      <div className="text-neutral-400 mb-1 text-[11px]">GENERATED SET-COOKIE HEADER:</div>
                       <div className="text-emerald-400 break-all leading-relaxed">
                         Set-Cookie: {cookieHostPrefix ? "__Host-" : ""}SessionID=s%3A7f9a1b2c; Path=/;{" "}
                         {cookieSecure && "Secure; "}
@@ -868,33 +868,33 @@ Set-Cookie: __Host-SessionID=s%3A99b82c7104f...; Path=/; Secure; HttpOnly; SameS
 
             {/* LAB 3: SESSION LIFECYCLE */}
             {activeLabTab === "lab3-session" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase mb-1">
                     <Clock className="w-4 h-4" />
                     Interactive Lab 3 · Session Lifecycle & Fixation Defense
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     Authentication State & Invalidation Simulator
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Simulate login credential renewal, idle timeouts, and verify server-side session invalidation upon logout.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-3">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-3">
                     <div className="font-mono text-xs">
                       Current Stage: <span className="font-bold text-orange-600 uppercase">{sessionStage}</span>
                     </div>
                     <div className="font-mono text-xs">
-                      Active Session ID: <code className="bg-stone-900 text-emerald-400 px-2 py-1 rounded">{currentSessionId}</code>
+                      Active Session ID: <code className="bg-[#111111] text-emerald-400 px-2 py-1 rounded">{currentSessionId}</code>
                     </div>
                   </div>
 
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <label className="text-xs font-bold text-stone-800">Security Policies:</label>
+                      <label className="text-xs font-bold text-[#111111]">Security Policies:</label>
                       <label className="flex items-center gap-2 text-xs cursor-pointer">
                         <input
                           type="checkbox"
@@ -918,7 +918,7 @@ Set-Cookie: __Host-SessionID=s%3A99b82c7104f...; Path=/; Secure; HttpOnly; SameS
                     <div className="flex flex-wrap items-center gap-2">
                       <button
                         onClick={handleLoginSimulation}
-                        className="px-4 py-2 rounded-xl bg-stone-900 text-white text-xs font-bold hover:bg-stone-800 transition cursor-pointer"
+                        className="px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#262626] transition cursor-pointer"
                       >
                         Simulate User Login
                       </button>
@@ -933,7 +933,7 @@ Set-Cookie: __Host-SessionID=s%3A99b82c7104f...; Path=/; Secure; HttpOnly; SameS
                           setSessionStage("anonymous");
                           setCurrentSessionId("anon_7f9a1b2c4d8e");
                         }}
-                        className="px-4 py-2 rounded-xl border border-stone-300 text-stone-700 text-xs font-bold hover:bg-stone-100 transition cursor-pointer"
+                        className="px-4 py-2 rounded-xl border border-[#D4D4D8] text-[#555555] text-xs font-bold hover:bg-[#F4F4F5] transition cursor-pointer"
                       >
                         Reset to Anonymous
                       </button>
@@ -957,32 +957,32 @@ Set-Cookie: __Host-SessionID=s%3A99b82c7104f...; Path=/; Secure; HttpOnly; SameS
 
             {/* LAB 4: SOP & CORS */}
             {activeLabTab === "lab4-cors" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase mb-1">
                     <Compass className="w-4 h-4" />
                     Interactive Lab 4 · Same-Origin Policy & CORS Analyzer
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     Cross-Origin Isolation & Preflight Protocol Explorer
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Simulate fetch requests between distinct origins and observe preflight OPTIONS behaviors.
                   </p>
                 </div>
 
                 <div className="space-y-4">
                   <div className="grid sm:grid-cols-2 gap-4 font-mono text-xs">
-                    <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                      <span className="text-stone-500 block text-[11px]">Requesting Client Origin:</span>
-                      <span className="font-bold text-stone-900">{originA}</span>
+                    <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <span className="text-[#6B6B6B] block text-[11px]">Requesting Client Origin:</span>
+                      <span className="font-bold text-[#111111]">{originA}</span>
                     </div>
-                    <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                      <span className="text-stone-500 block text-[11px]">Destination API Server:</span>
+                    <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <span className="text-[#6B6B6B] block text-[11px]">Destination API Server:</span>
                       <select
                         value={targetOrigin}
                         onChange={(e) => setTargetOrigin(e.target.value)}
-                        className="font-bold text-stone-900 bg-transparent focus:outline-none w-full"
+                        className="font-bold text-[#111111] bg-transparent focus:outline-none w-full"
                       >
                         <option value="https://api.prepspaces.com:443">https://api.prepspaces.com:443 (Cross-Origin)</option>
                         <option value="https://app.prepspaces.com:443">https://app.prepspaces.com:443 (Same-Origin)</option>
@@ -991,11 +991,11 @@ Set-Cookie: __Host-SessionID=s%3A99b82c7104f...; Path=/; Secure; HttpOnly; SameS
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs space-y-2">
-                    <div className="text-orange-400 font-bold border-b border-stone-800 pb-1">
+                  <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-2">
+                    <div className="text-orange-400 font-bold border-b border-[#111111] pb-1">
                       CORS PREFLIGHT (OPTIONS) EXCHANGE:
                     </div>
-                    <pre className="text-stone-300 overflow-x-auto leading-relaxed">
+                    <pre className="text-neutral-300 overflow-x-auto leading-relaxed">
 {`OPTIONS /api/v1/data HTTP/1.1
 Origin: ${originA}
 Access-Control-Request-Method: PUT
@@ -1009,7 +1009,7 @@ Access-Control-Allow-Credentials: true`}
                     </pre>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-stone-100 border border-stone-200 text-xs text-stone-700">
+                  <div className="p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs text-[#555555]">
                     <strong>Key Architectural Principle:</strong> CORS does NOT prevent the server from receiving and processing cross-origin requests. It merely instructs the browser whether the JavaScript runtime is permitted to read the response. Always enforce server-side authentication and CSRF protections!
                   </div>
                 </div>
@@ -1018,24 +1018,24 @@ Access-Control-Allow-Credentials: true`}
 
             {/* LAB 5: SECURITY HEADERS & CSP */}
             {activeLabTab === "lab5-headers" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase mb-1">
                     <ShieldCheck className="w-4 h-4" />
                     Interactive Lab 5 · Security Headers & Attack Defense Testing
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     Content Security Policy (CSP) & Defense-in-Depth Auditor
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Toggle HTTP security response headers and test if your web application repels simulated attacks.
                   </p>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-6">
                   {/* Header Toggles */}
-                  <div className="space-y-3 p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <h4 className="font-bold text-stone-800 text-xs uppercase font-mono">Active Response Headers:</h4>
+                  <div className="space-y-3 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <h4 className="font-bold text-[#111111] text-xs uppercase font-mono">Active Response Headers:</h4>
 
                     <label className="flex items-center gap-2 text-xs cursor-pointer">
                       <input
@@ -1080,12 +1080,12 @@ Access-Control-Allow-Credentials: true`}
 
                   {/* Simulated Attack Tests */}
                   <div className="space-y-3">
-                    <h4 className="font-bold text-stone-800 text-xs uppercase font-mono">Execute Attack Scenarios:</h4>
+                    <h4 className="font-bold text-[#111111] text-xs uppercase font-mono">Execute Attack Scenarios:</h4>
                     <div className="grid grid-cols-3 gap-2">
                       <button
                         onClick={() => setActiveTestAttack("xss")}
                         className={`p-2.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                          activeTestAttack === "xss" ? "bg-stone-900 text-white" : "bg-white text-stone-700 border-stone-200"
+                          activeTestAttack === "xss" ? "bg-[#111111] text-white" : "bg-white text-[#555555] border-[#E5E5E5]"
                         }`}
                       >
                         1. Inject Inline Script
@@ -1093,7 +1093,7 @@ Access-Control-Allow-Credentials: true`}
                       <button
                         onClick={() => setActiveTestAttack("clickjack")}
                         className={`p-2.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                          activeTestAttack === "clickjack" ? "bg-stone-900 text-white" : "bg-white text-stone-700 border-stone-200"
+                          activeTestAttack === "clickjack" ? "bg-[#111111] text-white" : "bg-white text-[#555555] border-[#E5E5E5]"
                         }`}
                       >
                         2. Iframe Embed Attack
@@ -1101,7 +1101,7 @@ Access-Control-Allow-Credentials: true`}
                       <button
                         onClick={() => setActiveTestAttack("cache_leak")}
                         className={`p-2.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                          activeTestAttack === "cache_leak" ? "bg-stone-900 text-white" : "bg-white text-stone-700 border-stone-200"
+                          activeTestAttack === "cache_leak" ? "bg-[#111111] text-white" : "bg-white text-[#555555] border-[#E5E5E5]"
                         }`}
                       >
                         3. Proxy Cache Leak
@@ -1139,16 +1139,16 @@ Access-Control-Allow-Credentials: true`}
 
             {/* LAB 6: VULNERABILITY MATRIX */}
             {activeLabTab === "lab6-vulns" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase mb-1">
                     <AlertTriangle className="w-4 h-4" />
                     Interactive Lab 6 · Web Application Security Review & Remediation
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     Vulnerability Matrix & Remediation Blueprint
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Review synthetic vulnerability scenarios and inspect industry-standard remediation implementations.
                   </p>
                 </div>
@@ -1163,7 +1163,7 @@ Access-Control-Allow-Credentials: true`}
                       key={vuln.id}
                       onClick={() => setActiveVulnId(vuln.id)}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer whitespace-nowrap ${
-                        activeVulnId === vuln.id ? "bg-stone-900 text-white" : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                        activeVulnId === vuln.id ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
                       {vuln.label}
@@ -1171,16 +1171,16 @@ Access-Control-Allow-Credentials: true`}
                   ))}
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-3 font-mono text-xs">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3 font-mono text-xs">
                   {activeVulnId === "xss" && (
                     <div className="space-y-2">
                       <div className="text-red-600 font-bold">VULNERABLE CODE PATTERN:</div>
-                      <pre className="bg-stone-900 text-stone-200 p-3 rounded-xl overflow-x-auto">
+                      <pre className="bg-[#111111] text-neutral-200 p-3 rounded-xl overflow-x-auto">
 {`// Insecure React dangerouslySetInnerHTML
 <div dangerouslySetInnerHTML={{ __html: userProfile.biography }} />`}
                       </pre>
                       <div className="text-emerald-700 font-bold">SECURE REMEDIATION:</div>
-                      <pre className="bg-stone-900 text-emerald-400 p-3 rounded-xl overflow-x-auto">
+                      <pre className="bg-[#111111] text-emerald-400 p-3 rounded-xl overflow-x-auto">
 {`// 1. Default safe JSX text escaping
 <div>{userProfile.biography}</div>
 
@@ -1194,14 +1194,14 @@ import DOMPurify from 'dompurify';
                   {activeVulnId === "csrf" && (
                     <div className="space-y-2">
                       <div className="text-red-600 font-bold">VULNERABLE CODE PATTERN:</div>
-                      <pre className="bg-stone-900 text-stone-200 p-3 rounded-xl overflow-x-auto">
+                      <pre className="bg-[#111111] text-neutral-200 p-3 rounded-xl overflow-x-auto">
 {`// Express endpoint without CSRF protection
 app.post('/api/change-password', authenticateUser, (req, res) => {
   updatePassword(req.user.id, req.body.newPassword);
 });`}
                       </pre>
                       <div className="text-emerald-700 font-bold">SECURE REMEDIATION:</div>
-                      <pre className="bg-stone-900 text-emerald-400 p-3 rounded-xl overflow-x-auto">
+                      <pre className="bg-[#111111] text-emerald-400 p-3 rounded-xl overflow-x-auto">
 {`// Enforce Double-Submit Cookie or Synchronizer CSRF Token + SameSite=Strict
 app.post('/api/change-password', authenticateUser, verifyCsrfToken, (req, res) => {
   // Requires matching X-CSRF-Token header
@@ -1214,13 +1214,13 @@ app.post('/api/change-password', authenticateUser, verifyCsrfToken, (req, res) =
                   {activeVulnId === "open_redirect" && (
                     <div className="space-y-2">
                       <div className="text-red-600 font-bold">VULNERABLE CODE PATTERN:</div>
-                      <pre className="bg-stone-900 text-stone-200 p-3 rounded-xl overflow-x-auto">
+                      <pre className="bg-[#111111] text-neutral-200 p-3 rounded-xl overflow-x-auto">
 {`// Blind redirection to client-supplied parameter
 const nextUrl = req.query.next;
 res.redirect(nextUrl); // Attacker supplies: ?next=https://phishing-prepspaces.com`}
                       </pre>
                       <div className="text-emerald-700 font-bold">SECURE REMEDIATION:</div>
-                      <pre className="bg-stone-900 text-emerald-400 p-3 rounded-xl overflow-x-auto">
+                      <pre className="bg-[#111111] text-emerald-400 p-3 rounded-xl overflow-x-auto">
 {`// Strict path validation & domain allowlisting
 const nextUrl = req.query.next;
 if (nextUrl.startsWith('/') && !nextUrl.startsWith('//')) {
@@ -1236,21 +1236,21 @@ if (nextUrl.startsWith('/') && !nextUrl.startsWith('//')) {
             )}
 
             {/* LAB SUBMISSION CHECKLIST */}
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-4 mb-4 pb-4 border-b border-stone-200">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-4 mb-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <h4 className="text-base sm:text-lg font-bold text-stone-900">
+                  <h4 className="text-base sm:text-lg font-bold text-[#111111]">
                     Lab Practical Submission Checklist
                   </h4>
-                  <p className="text-xs text-stone-500">
+                  <p className="text-xs text-[#6B6B6B]">
                     Verify all web architecture and browser defense deliverables prior to capstone submission.
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-bold text-stone-600">
+                  <span className="font-mono text-xs font-bold text-[#555555]">
                     {completedChecklistCount} / 8 Completed
                   </span>
-                  <div className="w-24 h-2 bg-stone-200 rounded-full overflow-hidden">
+                  <div className="w-24 h-2 bg-[#E5E5E5] rounded-full overflow-hidden">
                     <div
                       className="h-full bg-emerald-500 transition-all duration-300"
                       style={{ width: `${(completedChecklistCount / 8) * 100}%` }}
@@ -1276,14 +1276,14 @@ if (nextUrl.startsWith('/') && !nextUrl.startsWith('//')) {
                     className={`flex items-start gap-2.5 p-3 rounded-xl border text-left transition cursor-pointer ${
                       checklist[item.key]
                         ? "bg-emerald-50/70 border-emerald-300 text-emerald-950 font-medium"
-                        : "bg-stone-50 border-stone-200 text-stone-700 hover:bg-stone-100"
+                        : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                     }`}
                   >
                     <div
                       className={`w-4 h-4 rounded-md border flex items-center justify-center shrink-0 mt-0.5 ${
                         checklist[item.key]
                           ? "bg-emerald-600 border-emerald-600 text-white"
-                          : "border-stone-300 bg-white"
+                          : "border-[#D4D4D8] bg-white"
                       }`}
                     >
                       {checklist[item.key] && <Check size={12} strokeWidth={3} />}
@@ -1300,32 +1300,32 @@ if (nextUrl.startsWith('/') && !nextUrl.startsWith('//')) {
         {/* TAB 3: APPLIED CASE STUDY (PrepSpaces Platform)                           */}
         {/* ========================================================================= */}
         {activeTab === "case-study" && (
-          <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
             <div>
               <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
                 Applied Case Study
               </span>
-              <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-2">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-2">
                 PrepSpaces Platform: Web Application Architecture Blueprint
               </h2>
-              <p className="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#555555] mt-1 leading-relaxed">
                 Review how the PrepSpaces platform isolates user dashboards, interview report generators, and administrative tools behind hardened session boundaries and browser security controls.
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs space-y-3">
+            <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-3">
               <div className="text-orange-400 font-bold">PREPSPACES DEFENSE MATRIX:</div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-[11px]">
                   <thead>
-                    <tr className="border-b border-stone-800 text-stone-400">
+                    <tr className="border-b border-[#111111] text-neutral-400">
                       <th className="p-2">Component</th>
                       <th className="p-2">Defense Mechanism</th>
                       <th className="p-2">Policy Configuration</th>
                       <th className="p-2">Enforcement Point</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-800 text-stone-300">
+                  <tbody className="divide-y divide-[#111111] text-neutral-300">
                     <tr>
                       <td className="p-2 font-bold text-white">Session Management</td>
                       <td className="p-2">__Host- Cookie + Redis Cache</td>
@@ -1361,22 +1361,22 @@ if (nextUrl.startsWith('/') && !nextUrl.startsWith('//')) {
         {/* TAB 4: KNOWLEDGE ASSESSMENT QUIZ                                          */}
         {/* ========================================================================= */}
         {activeTab === "quiz" && (
-          <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-stone-200">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
                 <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
                   Assessment
                 </span>
-                <h3 className="text-xl font-bold text-stone-900 mt-1">
+                <h3 className="text-xl font-bold text-[#111111] mt-1">
                   Module 13 Knowledge Assessment
                 </h3>
-                <p className="text-xs text-stone-500">
+                <p className="text-xs text-[#6B6B6B]">
                   6 questions testing HTTP sessions, cookies, SOP, CORS, and web application defenses.
                 </p>
               </div>
               {quizSubmitted && (
-                <div className="p-3 rounded-2xl bg-stone-100 border border-stone-200 text-center font-mono">
-                  <span className="text-xs text-stone-500 block">Score</span>
+                <div className="p-3 rounded-2xl bg-[#F4F4F5] border border-[#E5E5E5] text-center font-mono">
+                  <span className="text-xs text-[#6B6B6B] block">Score</span>
                   <span className="text-lg font-black text-orange-600">
                     {calculateScore()} / {quizQuestions.length} ({Math.round((calculateScore() / quizQuestions.length) * 100)}%)
                   </span>
@@ -1389,27 +1389,27 @@ if (nextUrl.startsWith('/') && !nextUrl.startsWith('//')) {
                 const selected = quizAnswers[q.id];
                 const isCorrect = selected === q.correctAnswer;
                 return (
-                  <div key={q.id} className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
-                    <div className="text-xs font-mono font-bold text-stone-400 uppercase">
+                  <div key={q.id} className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                    <div className="text-xs font-mono font-bold text-neutral-400 uppercase">
                       Question {idx + 1} of {quizQuestions.length}
                     </div>
-                    <h4 className="text-sm font-bold text-stone-900 leading-snug">
+                    <h4 className="text-sm font-bold text-[#111111] leading-snug">
                       {q.question}
                     </h4>
 
                     <div className="space-y-2">
                       {q.options.map((opt, optIdx) => {
-                        let btnStyle = "bg-white text-stone-700 border-stone-200 hover:bg-stone-100/70";
+                        let btnStyle = "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]/70";
                         if (quizSubmitted) {
                           if (optIdx === q.correctAnswer) {
                             btnStyle = "bg-emerald-100/80 border-emerald-400 text-emerald-900 font-bold";
                           } else if (selected === optIdx) {
                             btnStyle = "bg-red-100/80 border-red-300 text-red-900";
                           } else {
-                            btnStyle = "opacity-50 border-stone-200";
+                            btnStyle = "opacity-50 border-[#E5E5E5]";
                           }
                         } else if (selected === optIdx) {
-                          btnStyle = "bg-stone-900 text-white border-stone-900 font-medium";
+                          btnStyle = "bg-[#111111] text-white border-[#111111] font-medium";
                         }
 
                         return (
@@ -1438,12 +1438,12 @@ if (nextUrl.startsWith('/') && !nextUrl.startsWith('//')) {
               })}
             </div>
 
-            <div className="flex items-center gap-3 pt-4 border-t border-stone-200">
+            <div className="flex items-center gap-3 pt-4 border-t border-[#E5E5E5]">
               {!quizSubmitted ? (
                 <button
                   onClick={() => setQuizSubmitted(true)}
                   disabled={Object.keys(quizAnswers).length < quizQuestions.length}
-                  className="px-6 py-2.5 rounded-2xl bg-[#ea580c] text-white text-xs font-bold hover:bg-orange-600 transition disabled:opacity-50 cursor-pointer"
+                  className="px-6 py-2.5 rounded-2xl bg-[#C2410C] text-white text-xs font-bold hover:bg-orange-600 transition disabled:opacity-50 cursor-pointer"
                 >
                   Submit Assessment
                 </button>
@@ -1453,7 +1453,7 @@ if (nextUrl.startsWith('/') && !nextUrl.startsWith('//')) {
                     setQuizAnswers({});
                     setQuizSubmitted(false);
                   }}
-                  className="flex items-center gap-1.5 px-5 py-2 rounded-xl border border-stone-300 bg-white text-xs font-bold text-stone-700 hover:bg-stone-50 cursor-pointer"
+                  className="flex items-center gap-1.5 px-5 py-2 rounded-xl border border-[#D4D4D8] bg-white text-xs font-bold text-[#555555] hover:bg-[#FAFAFA] cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Retake Assessment</span>
@@ -1467,112 +1467,112 @@ if (nextUrl.startsWith('/') && !nextUrl.startsWith('//')) {
         {/* TAB 5: CAPSTONE & RUBRIC                                                  */}
         {/* ========================================================================= */}
         {activeTab === "capstone" && (
-          <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
             <div>
               <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
                 Portfolio Capstone
               </span>
-              <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-2">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-2">
                 Capstone Project: Design and Validate a Secure Web Application Architecture
               </h2>
-              <p className="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#555555] mt-1 leading-relaxed">
                 Design a secure web application architecture for PrepSpaces with protected sessions, hardened cookie configurations, restricted cross-origin access, and browser security defenses across Parts A through G.
               </p>
             </div>
 
             <div className="space-y-4">
-              <h3 className="font-bold text-stone-900 text-sm">Required Capstone Deliverables (Parts A through G):</h3>
+              <h3 className="font-bold text-[#111111] text-sm">Required Capstone Deliverables (Parts A through G):</h3>
               <div className="grid sm:grid-cols-2 gap-3 text-xs">
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                  <div className="font-bold text-stone-900 mb-1">Part A: Architecture & Trust Boundaries</div>
-                  <p className="text-stone-600">Component mapping (Browser, API Gateway, Backend, DB, IdP) with explicit trust assignments.</p>
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="font-bold text-[#111111] mb-1">Part A: Architecture & Trust Boundaries</div>
+                  <p className="text-[#555555]">Component mapping (Browser, API Gateway, Backend, DB, IdP) with explicit trust assignments.</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                  <div className="font-bold text-stone-900 mb-1">Part B: HTTP & Session Lifecycle Design</div>
-                  <p className="text-stone-600">Session ID entropy, post-login regeneration, absolute/idle timeouts, and atomic server invalidation.</p>
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="font-bold text-[#111111] mb-1">Part B: HTTP & Session Lifecycle Design</div>
+                  <p className="text-[#555555]">Session ID entropy, post-login regeneration, absolute/idle timeouts, and atomic server invalidation.</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                  <div className="font-bold text-stone-900 mb-1">Part C: Cookie & Storage Policy</div>
-                  <p className="text-stone-600">__Host- prefix, HttpOnly, Secure, SameSite, and justification for excluding tokens from localStorage.</p>
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="font-bold text-[#111111] mb-1">Part C: Cookie & Storage Policy</div>
+                  <p className="text-[#555555]">__Host- prefix, HttpOnly, Secure, SameSite, and justification for excluding tokens from localStorage.</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                  <div className="font-bold text-stone-900 mb-1">Part D: Browser-Origin & Request Protections</div>
-                  <p className="text-stone-600">CORS policy allowlist, anti-CSRF synchronizer tokens, and defense against clickjacking.</p>
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="font-bold text-[#111111] mb-1">Part D: Browser-Origin & Request Protections</div>
+                  <p className="text-[#555555]">CORS policy allowlist, anti-CSRF synchronizer tokens, and defense against clickjacking.</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                  <div className="font-bold text-stone-900 mb-1">Part E: Security Headers & Caching</div>
-                  <p className="text-stone-600">Strict CSP, HSTS with preloading, and Cache-Control: no-store for all authenticated endpoints.</p>
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="font-bold text-[#111111] mb-1">Part E: Security Headers & Caching</div>
+                  <p className="text-[#555555]">Strict CSP, HSTS with preloading, and Cache-Control: no-store for all authenticated endpoints.</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                  <div className="font-bold text-stone-900 mb-1">Part F: Validation & Test Cases</div>
-                  <p className="text-stone-600">8 documented empirical test cases with expected vs observed outcomes and remediation fixes.</p>
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="font-bold text-[#111111] mb-1">Part F: Validation & Test Cases</div>
+                  <p className="text-[#555555]">8 documented empirical test cases with expected vs observed outcomes and remediation fixes.</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200 sm:col-span-2">
-                  <div className="font-bold text-stone-900 mb-1">Part G: Final Security Assessment Report</div>
-                  <p className="text-stone-600">Executive summary, vulnerability severity ratings, remediation roadmap, and residual risk sign-off.</p>
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] sm:col-span-2">
+                  <div className="font-bold text-[#111111] mb-1">Part G: Final Security Assessment Report</div>
+                  <p className="text-[#555555]">Executive summary, vulnerability severity ratings, remediation roadmap, and residual risk sign-off.</p>
                 </div>
               </div>
             </div>
 
             {/* Rubric Table */}
             <div className="space-y-3">
-              <h3 className="font-bold text-stone-900 text-sm">Capstone Evaluation Rubric (100% Total):</h3>
+              <h3 className="font-bold text-[#111111] text-sm">Capstone Evaluation Rubric (100% Total):</h3>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-stone-200 text-stone-500 font-mono">
+                    <tr className="border-b border-[#E5E5E5] text-[#6B6B6B] font-mono">
                       <th className="p-2">Assessment Area</th>
                       <th className="p-2">Weight</th>
                       <th className="p-2">Passing Criteria</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-100 text-stone-700">
+                  <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                     <tr>
-                      <td className="p-2 font-bold text-stone-900">Architecture & Trust Boundaries</td>
+                      <td className="p-2 font-bold text-[#111111]">Architecture & Trust Boundaries</td>
                       <td className="p-2 font-mono font-bold text-orange-600">15%</td>
                       <td className="p-2">Clear trust boundary diagrams and component responsibility assignments.</td>
                     </tr>
                     <tr>
-                      <td className="p-2 font-bold text-stone-900">HTTP & Session Lifecycle Design</td>
+                      <td className="p-2 font-bold text-[#111111]">HTTP & Session Lifecycle Design</td>
                       <td className="p-2 font-mono font-bold text-orange-600">20%</td>
                       <td className="p-2">Sound session generation, post-auth regeneration, idle timeouts, and server invalidation.</td>
                     </tr>
                     <tr>
-                      <td className="p-2 font-bold text-stone-900">Cookie Security & Browser Storage</td>
+                      <td className="p-2 font-bold text-[#111111]">Cookie Security & Browser Storage</td>
                       <td className="p-2 font-mono font-bold text-orange-600">15%</td>
                       <td className="p-2">Correct use of __Host- prefix, HttpOnly, Secure, SameSite, and token storage rationale.</td>
                     </tr>
                     <tr>
-                      <td className="p-2 font-bold text-stone-900">CORS, CSRF, XSS & Authorization</td>
+                      <td className="p-2 font-bold text-[#111111]">CORS, CSRF, XSS & Authorization</td>
                       <td className="p-2 font-mono font-bold text-orange-600">20%</td>
                       <td className="p-2">Defensible CORS policy, anti-CSRF tokens, output encoding, and server-side RBAC.</td>
                     </tr>
                     <tr>
-                      <td className="p-2 font-bold text-stone-900">Browser Security Headers & Caching</td>
+                      <td className="p-2 font-bold text-[#111111]">Browser Security Headers & Caching</td>
                       <td className="p-2 font-mono font-bold text-orange-600">10%</td>
                       <td className="p-2">Hardened CSP, HSTS, frame-ancestors, and Cache-Control: no-store for private data.</td>
                     </tr>
                     <tr>
-                      <td className="p-2 font-bold text-stone-900">Testing & Verification Evidence</td>
+                      <td className="p-2 font-bold text-[#111111]">Testing & Verification Evidence</td>
                       <td className="p-2 font-mono font-bold text-orange-600">15%</td>
                       <td className="p-2">At least 8 empirical test cases with clear screenshots or log verification.</td>
                     </tr>
                     <tr>
-                      <td className="p-2 font-bold text-stone-900">Reporting & Professional Judgment</td>
+                      <td className="p-2 font-bold text-[#111111]">Reporting & Professional Judgment</td>
                       <td className="p-2 font-mono font-bold text-orange-600">5%</td>
                       <td className="p-2">Actionable remediation roadmap distinguishing verified fixes from proposed controls.</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-              <div className="p-3 rounded-xl bg-stone-100 text-stone-700 text-xs">
+              <div className="p-3 rounded-xl bg-[#F4F4F5] text-[#555555] text-xs">
                 <strong>Passing Threshold:</strong> 70% or higher, with correct session management concepts, defensible authorization model, and validated cookie configurations.
               </div>
             </div>
 
             {/* Official References */}
-            <div className="space-y-3 pt-4 border-t border-stone-200">
-              <h3 className="font-bold text-stone-900 text-sm">Official Standards & References:</h3>
+            <div className="space-y-3 pt-4 border-t border-[#E5E5E5]">
+              <h3 className="font-bold text-[#111111] text-sm">Official Standards & References:</h3>
               <div className="grid sm:grid-cols-2 gap-2 text-xs">
                 {[
                   { title: "IETF RFC 9110 — HTTP Semantics", link: "https://www.rfc-editor.org/rfc/rfc9110.html" },
@@ -1589,10 +1589,10 @@ if (nextUrl.startsWith('/') && !nextUrl.startsWith('//')) {
                     href={ref.link}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center justify-between p-2.5 rounded-xl border border-stone-200 bg-stone-50 hover:bg-white hover:border-orange-300 transition text-stone-800"
+                    className="flex items-center justify-between p-2.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-white hover:border-orange-300 transition text-[#111111]"
                   >
                     <span className="truncate">{ref.title}</span>
-                    <ExternalLink className="w-3.5 h-3.5 text-stone-400 shrink-0 ml-2" />
+                    <ExternalLink className="w-3.5 h-3.5 text-neutral-400 shrink-0 ml-2" />
                   </a>
                 ))}
               </div>
@@ -1603,10 +1603,10 @@ if (nextUrl.startsWith('/') && !nextUrl.startsWith('//')) {
         {/* ========================================================================= */}
         {/* FOOTER NAVIGATION (PREVIOUS & NEXT MODULE)                                */}
         {/* ========================================================================= */}
-        <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#e7e3da] pt-6">
+        <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">
           <button
             onClick={() => navigate("/learning/cybersecurity/cryptography")}
-            className="flex items-center gap-2 rounded-2xl border border-stone-200 bg-white px-5 py-3 text-xs font-bold text-stone-700 hover:border-orange-300 hover:text-[#f97316] transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-2xl border border-[#E5E5E5] bg-white px-5 py-3 text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] transition shadow-xs cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Previous: Module 12 (Cryptography, PKI & TLS)</span>
@@ -1614,7 +1614,7 @@ if (nextUrl.startsWith('/') && !nextUrl.startsWith('//')) {
 
           <button
             onClick={() => navigate("/learning/cybersecurity/owasp-top-10")}
-            className="flex items-center gap-2 rounded-2xl bg-[#ea580c] px-5 py-3 text-xs font-bold text-white hover:bg-orange-600 transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-2xl bg-[#C2410C] px-5 py-3 text-xs font-bold text-white hover:bg-orange-600 transition shadow-xs cursor-pointer"
           >
             <span>Next: Module 14 (OWASP Top 10 & Injection Prevention)</span>
             <ArrowRight className="w-3.5 h-3.5" />

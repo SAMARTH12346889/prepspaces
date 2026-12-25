@@ -638,7 +638,7 @@ export default function DataEngineeringPython() {
   }, [interviewFilter]);
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-stone-900 flex flex-col font-sans selection:bg-orange-500/20 selection:text-orange-900">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-orange-500/20 selection:text-orange-900">
       {/* Top Universal Module Navigation Bar */}
       <ModuleNav
         currentModuleId="python"
@@ -651,17 +651,17 @@ export default function DataEngineeringPython() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow">
         {/* Header Breadcrumb & Switcher */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-          <div className="flex items-center gap-2 text-xs sm:text-sm text-stone-500 font-medium">
+          <div className="flex items-center gap-2 text-xs sm:text-sm text-[#6B6B6B] font-medium">
             <span
               onClick={() => navigate("/learning")}
-              className="cursor-pointer hover:text-stone-900 transition-colors"
+              className="cursor-pointer hover:text-[#111111] transition-colors"
             >
               Curriculum
             </span>
             <span>/</span>
             <span
               onClick={() => navigate("/courses/data-engineering")}
-              className="cursor-pointer hover:text-stone-900 transition-colors"
+              className="cursor-pointer hover:text-[#111111] transition-colors"
             >
               Data Engineering
             </span>
@@ -670,13 +670,13 @@ export default function DataEngineeringPython() {
           </div>
 
           {/* Mode Pill Switcher */}
-          <div className="flex items-center bg-stone-200/70 p-1 rounded-2xl self-start md:self-auto border border-stone-300/60 shadow-inner">
+          <div className="flex items-center bg-[#E5E5E5]/70 p-1 rounded-2xl self-start md:self-auto border border-[#D4D4D8]/60 shadow-inner">
             <button
               onClick={() => setActiveTab("curriculum")}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
                 activeTab === "curriculum"
-                  ? "bg-white text-stone-900 shadow-sm"
-                  : "text-stone-600 hover:text-stone-900"
+                  ? "bg-white text-[#111111] shadow-sm"
+                  : "text-[#555555] hover:text-[#111111]"
               }`}
             >
               Specification & Blueprints
@@ -686,7 +686,7 @@ export default function DataEngineeringPython() {
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 ${
                 activeTab === "workbench"
                   ? "bg-white text-orange-600 shadow-sm"
-                  : "text-stone-600 hover:text-stone-900"
+                  : "text-[#555555] hover:text-[#111111]"
               }`}
             >
               <Terminal className="w-3.5 h-3.5" />
@@ -696,14 +696,14 @@ export default function DataEngineeringPython() {
         </div>
 
         {/* HERO BANNER */}
-        <div className="bg-white rounded-3xl p-6 sm:p-10 border border-stone-200/90 shadow-sm mb-8 relative overflow-hidden">
+        <div className="bg-white rounded-xl p-6 sm:p-10 border border-[#E5E5E5]/90 shadow-sm mb-8 relative overflow-hidden">
           <div className="absolute -right-12 -top-12 w-64 h-64 bg-orange-500/5 rounded-full blur-3xl pointer-events-none" />
           
           <div className="flex flex-wrap items-center gap-2 mb-3">
             <span className="px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-orange-100 text-orange-800 border border-orange-200">
               DATA ENGINEERING MASTER COURSE · MODULE 2
             </span>
-            <span className="px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-stone-100 text-stone-700 border border-stone-200">
+            <span className="px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
               PROGRAMMING FOUNDATIONS · INTERMEDIATE TO ADVANCED
             </span>
             <span className="px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
@@ -711,30 +711,30 @@ export default function DataEngineeringPython() {
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-stone-900 mb-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#111111] mb-4">
             Module 2 — Python Programming for Data Engineering
           </h1>
 
-          <p className="text-stone-600 text-base sm:text-lg max-w-4xl leading-relaxed mb-6">
+          <p className="text-[#555555] text-base sm:text-lg max-w-4xl leading-relaxed mb-6">
             Master the core programming language of modern data platforms. From CPython internals, generators, and OOP architectures to streaming large files, regex parsing, REST API ingestion, database connectivity (SQLite & SQLAlchemy), high-performance DataFrames (Pandas vs Polars), Pytest automation, and a production-ready e-commerce ETL pipeline.
           </p>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-stone-100 text-xs sm:text-sm">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-[#E5E5E5] text-xs sm:text-sm">
             <div>
-              <span className="text-stone-600 block">Core Languages</span>
-              <span className="font-bold text-stone-900">Python 3.12+ (CPython)</span>
+              <span className="text-[#555555] block">Core Languages</span>
+              <span className="font-bold text-[#111111]">Python 3.12+ (CPython)</span>
             </div>
             <div>
-              <span className="text-stone-600 block">Data Engines</span>
-              <span className="font-bold text-stone-900">Pandas, Polars, PyArrow</span>
+              <span className="text-[#555555] block">Data Engines</span>
+              <span className="font-bold text-[#111111]">Pandas, Polars, PyArrow</span>
             </div>
             <div>
-              <span className="text-stone-600 block">Testing & DB</span>
-              <span className="font-bold text-stone-900">Pytest, SQLite, SQLAlchemy</span>
+              <span className="text-[#555555] block">Testing & DB</span>
+              <span className="font-bold text-[#111111]">Pytest, SQLite, SQLAlchemy</span>
             </div>
             <div>
-              <span className="text-stone-600 block">Delivery Format</span>
-              <span className="font-bold text-stone-900">Modular ETL Pipeline</span>
+              <span className="text-[#555555] block">Delivery Format</span>
+              <span className="font-bold text-[#111111]">Modular ETL Pipeline</span>
             </div>
           </div>
         </div>
@@ -758,7 +758,7 @@ export default function DataEngineeringPython() {
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                   activeWorkbench === "pipeline"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white text-stone-600 border border-stone-200 hover:text-stone-900"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
                 }`}
               >
                 <Activity className="w-3.5 h-3.5" /> 1. ETL Pipeline Simulator
@@ -769,7 +769,7 @@ export default function DataEngineeringPython() {
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                   activeWorkbench === "regex"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white text-stone-600 border border-stone-200 hover:text-stone-900"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
                 }`}
               >
                 <Filter className="w-3.5 h-3.5" /> 2. Regex & Log Extractor
@@ -780,7 +780,7 @@ export default function DataEngineeringPython() {
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                   activeWorkbench === "pandas_polars"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white text-stone-600 border border-stone-200 hover:text-stone-900"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
                 }`}
               >
                 <Cpu className="w-3.5 h-3.5" /> 3. Pandas vs Polars Engine
@@ -791,7 +791,7 @@ export default function DataEngineeringPython() {
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                   activeWorkbench === "quiz"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white text-stone-600 border border-stone-200 hover:text-stone-900"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
                 }`}
               >
                 <HelpCircle className="w-3.5 h-3.5" /> 4. Knowledge Quiz (15 Qs)
@@ -802,7 +802,7 @@ export default function DataEngineeringPython() {
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                   activeWorkbench === "assignments"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white text-stone-600 border border-stone-200 hover:text-stone-900"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
                 }`}
               >
                 <CheckSquare className="w-3.5 h-3.5" /> 5. Assignments (7)
@@ -813,7 +813,7 @@ export default function DataEngineeringPython() {
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                   activeWorkbench === "interview"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white text-stone-600 border border-stone-200 hover:text-stone-900"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
                 }`}
               >
                 <ShieldCheck className="w-3.5 h-3.5" /> 6. Interview Vault (35+)
@@ -822,20 +822,20 @@ export default function DataEngineeringPython() {
 
             {/* WORKBENCH 1: INTERACTIVE ETL PIPELINE SIMULATOR */}
             {activeWorkbench === "pipeline" && (
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-100">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                   <div>
-                    <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+                    <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                       <Terminal className="w-5 h-5 text-orange-600" />
                       Interactive Python ETL Pipeline Simulator
                     </h3>
-                    <p className="text-xs text-stone-600 mt-1">
+                    <p className="text-xs text-[#555555] mt-1">
                       Simulate the Section 20 e-commerce data pipeline: extract CSV records, validate business rules, route corrupt records, calculate revenue, and batch-upsert into SQLite.
                     </p>
                   </div>
                   <button
                     onClick={resetPipeline}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 text-xs font-semibold text-stone-700 hover:bg-stone-50 self-start sm:self-auto"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E5E5E5] text-xs font-semibold text-[#555555] hover:bg-[#FAFAFA] self-start sm:self-auto"
                   >
                     <RefreshCw className="w-3.5 h-3.5" /> Reset Dataset
                   </button>
@@ -848,12 +848,12 @@ export default function DataEngineeringPython() {
                     className={`p-3 rounded-2xl border text-left transition-all ${
                       pipelineStage === "extracted"
                         ? "bg-orange-50 border-orange-300 ring-2 ring-orange-500/20"
-                        : "bg-stone-50 border-stone-200 hover:bg-stone-100"
+                        : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                     }`}
                   >
-                    <span className="text-[10px] font-bold uppercase text-stone-600 block">Step 1</span>
-                    <span className="font-bold text-xs text-stone-900">Extract (CSV)</span>
-                    <span className="text-[11px] text-stone-600 block mt-0.5">{pipelineResults.extracted} Rows</span>
+                    <span className="text-[10px] font-bold uppercase text-[#555555] block">Step 1</span>
+                    <span className="font-bold text-xs text-[#111111]">Extract (CSV)</span>
+                    <span className="text-[11px] text-[#555555] block mt-0.5">{pipelineResults.extracted} Rows</span>
                   </button>
 
                   <button
@@ -861,11 +861,11 @@ export default function DataEngineeringPython() {
                     className={`p-3 rounded-2xl border text-left transition-all ${
                       pipelineStage === "validated"
                         ? "bg-orange-50 border-orange-300 ring-2 ring-orange-500/20"
-                        : "bg-stone-50 border-stone-200 hover:bg-stone-100"
+                        : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                     }`}
                   >
-                    <span className="text-[10px] font-bold uppercase text-stone-600 block">Step 2</span>
-                    <span className="font-bold text-xs text-stone-900">Validate Rules</span>
+                    <span className="text-[10px] font-bold uppercase text-[#555555] block">Step 2</span>
+                    <span className="font-bold text-xs text-[#111111]">Validate Rules</span>
                     <span className="text-[11px] text-emerald-600 block mt-0.5">{pipelineResults.valid.length} Valid / {pipelineResults.rejected.length} Rejected</span>
                   </button>
 
@@ -874,12 +874,12 @@ export default function DataEngineeringPython() {
                     className={`p-3 rounded-2xl border text-left transition-all ${
                       pipelineStage === "transformed"
                         ? "bg-orange-50 border-orange-300 ring-2 ring-orange-500/20"
-                        : "bg-stone-50 border-stone-200 hover:bg-stone-100"
+                        : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                     }`}
                   >
-                    <span className="text-[10px] font-bold uppercase text-stone-600 block">Step 3</span>
-                    <span className="font-bold text-xs text-stone-900">Transform</span>
-                    <span className="text-[11px] text-stone-600 block mt-0.5">{pipelineResults.transformed.length} Success Orders</span>
+                    <span className="text-[10px] font-bold uppercase text-[#555555] block">Step 3</span>
+                    <span className="font-bold text-xs text-[#111111]">Transform</span>
+                    <span className="text-[11px] text-[#555555] block mt-0.5">{pipelineResults.transformed.length} Success Orders</span>
                   </button>
 
                   <button
@@ -887,77 +887,77 @@ export default function DataEngineeringPython() {
                     className={`p-3 rounded-2xl border text-left transition-all ${
                       pipelineStage === "loaded"
                         ? "bg-orange-50 border-orange-300 ring-2 ring-orange-500/20"
-                        : "bg-stone-50 border-stone-200 hover:bg-stone-100"
+                        : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                     }`}
                   >
-                    <span className="text-[10px] font-bold uppercase text-stone-600 block">Step 4</span>
-                    <span className="font-bold text-xs text-stone-900">Load to SQLite</span>
+                    <span className="text-[10px] font-bold uppercase text-[#555555] block">Step 4</span>
+                    <span className="font-bold text-xs text-[#111111]">Load to SQLite</span>
                     <span className="text-[11px] text-orange-600 font-bold block mt-0.5">₹{pipelineResults.totalRevenue.toLocaleString()}</span>
                   </button>
                 </div>
 
                 {/* Real-time metrics bar */}
-                <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 p-4 bg-stone-50 rounded-2xl border border-stone-200 text-xs">
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] text-xs">
                   <div>
-                    <span className="text-stone-600 block">Raw Extracted</span>
-                    <span className="font-extrabold text-stone-900 text-sm">{pipelineResults.extracted}</span>
+                    <span className="text-[#555555] block">Raw Extracted</span>
+                    <span className="font-extrabold text-[#111111] text-sm">{pipelineResults.extracted}</span>
                   </div>
                   <div>
-                    <span className="text-stone-600 block">Passed Validation</span>
+                    <span className="text-[#555555] block">Passed Validation</span>
                     <span className="font-extrabold text-emerald-600 text-sm">{pipelineResults.valid.length}</span>
                   </div>
                   <div>
-                    <span className="text-stone-600 block">Quarantined</span>
+                    <span className="text-[#555555] block">Quarantined</span>
                     <span className="font-extrabold text-rose-600 text-sm">{pipelineResults.rejected.length}</span>
                   </div>
                   <div>
-                    <span className="text-stone-600 block">Loaded Orders</span>
-                    <span className="font-extrabold text-stone-900 text-sm">{pipelineResults.transformed.length}</span>
+                    <span className="text-[#555555] block">Loaded Orders</span>
+                    <span className="font-extrabold text-[#111111] text-sm">{pipelineResults.transformed.length}</span>
                   </div>
                   <div>
-                    <span className="text-stone-600 block">Calculated Revenue</span>
+                    <span className="text-[#555555] block">Calculated Revenue</span>
                     <span className="font-extrabold text-orange-600 text-sm">₹{pipelineResults.totalRevenue.toLocaleString()}</span>
                   </div>
                 </div>
 
                 {/* Add Custom Record Bar to Test Validation & Upserts */}
-                <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200">
-                  <h4 className="text-xs font-bold text-stone-800 mb-2">Inject Custom Record to Test Rules (Duplicates, Bad Prices, Failed Statuses):</h4>
+                <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                  <h4 className="text-xs font-bold text-[#111111] mb-2">Inject Custom Record to Test Rules (Duplicates, Bad Prices, Failed Statuses):</h4>
                   <div className="grid grid-cols-2 sm:grid-cols-6 gap-2 text-xs">
                     <input
                       type="number"
                       placeholder="Order ID"
                       value={customOrderId}
                       onChange={e => setCustomOrderId(e.target.value)}
-                      className="p-2 border border-stone-300 rounded-xl bg-white"
+                      className="p-2 border border-[#D4D4D8] rounded-xl bg-white"
                     />
                     <input
                       type="number"
                       placeholder="Cust ID"
                       value={customCustomerId}
                       onChange={e => setCustomCustomerId(e.target.value)}
-                      className="p-2 border border-stone-300 rounded-xl bg-white"
+                      className="p-2 border border-[#D4D4D8] rounded-xl bg-white"
                     />
                     <input
                       type="text"
                       placeholder="Product"
                       value={customProduct}
                       onChange={e => setCustomProduct(e.target.value)}
-                      className="p-2 border border-stone-300 rounded-xl bg-white"
+                      className="p-2 border border-[#D4D4D8] rounded-xl bg-white"
                     />
                     <input
                       type="number"
                       placeholder="Qty"
                       value={customQuantity}
                       onChange={e => setCustomQuantity(e.target.value)}
-                      className="p-2 border border-stone-300 rounded-xl bg-white"
+                      className="p-2 border border-[#D4D4D8] rounded-xl bg-white"
                     />
                     <input
                       type="number"
                       placeholder="Price"
                       value={customPrice}
                       onChange={e => setCustomPrice(e.target.value)}
-                      className="p-2 border border-stone-300 rounded-xl bg-white"
+                      className="p-2 border border-[#D4D4D8] rounded-xl bg-white"
                     />
                     <button
                       onClick={addCustomOrder}
@@ -970,13 +970,13 @@ export default function DataEngineeringPython() {
 
                 {/* Display Current Stage Data */}
                 <div className="space-y-4">
-                  <h4 className="text-xs font-bold uppercase text-stone-700 tracking-wider">
+                  <h4 className="text-xs font-bold uppercase text-[#555555] tracking-wider">
                     Current Active State: {pipelineStage.toUpperCase()}
                   </h4>
                   
-                  <div className="overflow-x-auto [scrollbar-width:thin] border border-stone-200 rounded-2xl">
+                  <div className="overflow-x-auto [scrollbar-width:thin] border border-[#E5E5E5] rounded-2xl">
                     <table className="w-full text-xs text-left border-collapse">
-                      <thead className="bg-stone-100 text-stone-800 font-bold border-b border-stone-200">
+                      <thead className="bg-[#F4F4F5] text-[#111111] font-bold border-b border-[#E5E5E5]">
                         <tr>
                           <th className="p-3">order_id</th>
                           <th className="p-3">customer_id</th>
@@ -989,15 +989,15 @@ export default function DataEngineeringPython() {
                           ) : null}
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-100">
+                      <tbody className="divide-y divide-[#E5E5E5]">
                         {(pipelineStage === "transformed" || pipelineStage === "loaded"
                           ? pipelineResults.transformed
                           : pipelineOrders
                         ).map((row, idx) => (
-                          <tr key={idx} className="hover:bg-stone-50">
-                            <td className="p-3 font-mono font-bold text-stone-900">{row.order_id}</td>
-                            <td className="p-3 font-mono text-stone-600">{row.customer_id}</td>
-                            <td className="p-3 text-stone-800 font-medium">{row.product}</td>
+                          <tr key={idx} className="hover:bg-[#FAFAFA]">
+                            <td className="p-3 font-mono font-bold text-[#111111]">{row.order_id}</td>
+                            <td className="p-3 font-mono text-[#555555]">{row.customer_id}</td>
+                            <td className="p-3 text-[#111111] font-medium">{row.product}</td>
                             <td className="p-3 font-mono">{row.quantity}</td>
                             <td className="p-3 font-mono">₹{row.price.toLocaleString()}</td>
                             <td className="p-3">
@@ -1042,11 +1042,11 @@ export default function DataEngineeringPython() {
 
                   {/* Terminal Execution Logs */}
                   <div>
-                    <h5 className="text-xs font-bold uppercase text-stone-700 tracking-wider mb-2 flex items-center gap-1.5">
-                      <Terminal className="w-3.5 h-3.5 text-stone-600" />
+                    <h5 className="text-xs font-bold uppercase text-[#555555] tracking-wider mb-2 flex items-center gap-1.5">
+                      <Terminal className="w-3.5 h-3.5 text-[#555555]" />
                       Execution Audit Logs (`logs/pipeline.log`)
                     </h5>
-                    <pre className="bg-stone-900 text-stone-200 p-4 rounded-2xl font-mono text-xs overflow-x-auto [scrollbar-width:thin] max-h-48">
+                    <pre className="bg-[#111111] text-neutral-200 p-4 rounded-2xl font-mono text-xs overflow-x-auto [scrollbar-width:thin] max-h-48">
                       {pipelineLogs.map((log, i) => (
                         <div key={i} className="leading-relaxed">{log}</div>
                       ))}
@@ -1058,13 +1058,13 @@ export default function DataEngineeringPython() {
 
             {/* WORKBENCH 2: REGEX TESTER */}
             {activeWorkbench === "regex" && (
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-6">
-                <div className="pb-4 border-b border-stone-100">
-                  <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="pb-4 border-b border-[#E5E5E5]">
+                  <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                     <Filter className="w-5 h-5 text-orange-600" />
                     Interactive Regular Expression (Regex) Workbench
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Test regular expressions on real-world log strings, transactional IDs, and dirty contact data in real-time.
                   </p>
                 </div>
@@ -1073,7 +1073,7 @@ export default function DataEngineeringPython() {
                   <button
                     onClick={() => handleRegexPreset("email")}
                     className={`px-3 py-1.5 rounded-xl font-bold transition-all ${
-                      regexMode === "email" ? "bg-orange-600 text-white" : "bg-stone-100 text-stone-700"
+                      regexMode === "email" ? "bg-orange-600 text-white" : "bg-[#F4F4F5] text-[#555555]"
                     }`}
                   >
                     Email Extractor
@@ -1081,7 +1081,7 @@ export default function DataEngineeringPython() {
                   <button
                     onClick={() => handleRegexPreset("transaction")}
                     className={`px-3 py-1.5 rounded-xl font-bold transition-all ${
-                      regexMode === "transaction" ? "bg-orange-600 text-white" : "bg-stone-100 text-stone-700"
+                      regexMode === "transaction" ? "bg-orange-600 text-white" : "bg-[#F4F4F5] text-[#555555]"
                     }`}
                   >
                     TXN Log Parser
@@ -1089,7 +1089,7 @@ export default function DataEngineeringPython() {
                   <button
                     onClick={() => handleRegexPreset("phone")}
                     className={`px-3 py-1.5 rounded-xl font-bold transition-all ${
-                      regexMode === "phone" ? "bg-orange-600 text-white" : "bg-stone-100 text-stone-700"
+                      regexMode === "phone" ? "bg-orange-600 text-white" : "bg-[#F4F4F5] text-[#555555]"
                     }`}
                   >
                     Non-Digit Stripper (\D)
@@ -1097,41 +1097,41 @@ export default function DataEngineeringPython() {
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold text-stone-700 block mb-1">Regex Pattern:</label>
+                  <label className="text-xs font-bold text-[#555555] block mb-1">Regex Pattern:</label>
                   <input
                     type="text"
                     value={regexPattern}
                     onChange={e => setRegexPattern(e.target.value)}
-                    className="w-full p-3 font-mono text-xs border border-stone-300 rounded-xl bg-stone-50"
+                    className="w-full p-3 font-mono text-xs border border-[#D4D4D8] rounded-xl bg-[#FAFAFA]"
                   />
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold text-stone-700 block mb-1">Target Raw Text / Log Payload:</label>
+                  <label className="text-xs font-bold text-[#555555] block mb-1">Target Raw Text / Log Payload:</label>
                   <textarea
                     rows={4}
                     value={regexSampleText}
                     onChange={e => setRegexSampleText(e.target.value)}
-                    className="w-full p-3 font-mono text-xs border border-stone-300 rounded-xl bg-stone-50"
+                    className="w-full p-3 font-mono text-xs border border-[#D4D4D8] rounded-xl bg-[#FAFAFA]"
                   />
                 </div>
 
-                <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200">
-                  <h4 className="text-xs font-bold text-stone-800 mb-2">Extraction Results:</h4>
+                <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                  <h4 className="text-xs font-bold text-[#111111] mb-2">Extraction Results:</h4>
                   {regexMode === "phone" ? (
-                    <div className="text-xs font-mono text-stone-700">
+                    <div className="text-xs font-mono text-[#555555]">
                       Cleaned Digits: <strong className="text-emerald-600">{regexMatches[0]?.cleaned}</strong>
                     </div>
                   ) : (
                     <div className="flex flex-wrap gap-2">
                       {regexMatches.length > 0 ? (
                         regexMatches.map((m, i) => (
-                          <span key={i} className="px-2.5 py-1 bg-white border border-stone-300 text-stone-800 font-mono text-xs rounded-lg shadow-sm">
+                          <span key={i} className="px-2.5 py-1 bg-white border border-[#D4D4D8] text-[#111111] font-mono text-xs rounded-lg shadow-sm">
                             {m}
                           </span>
                         ))
                       ) : (
-                        <span className="text-stone-600 text-xs italic">No matching pattern found.</span>
+                        <span className="text-[#555555] text-xs italic">No matching pattern found.</span>
                       )}
                     </div>
                   )}
@@ -1141,23 +1141,23 @@ export default function DataEngineeringPython() {
 
             {/* WORKBENCH 3: PANDAS VS POLARS ENGINE */}
             {activeWorkbench === "pandas_polars" && (
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-6">
-                <div className="pb-4 border-b border-stone-100">
-                  <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="pb-4 border-b border-[#E5E5E5]">
+                  <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                     <Cpu className="w-5 h-5 text-orange-600" />
                     Pandas vs Polars Architecture & Query Planner
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Compare eager step-by-step memory allocation against Polars compiled Rust query graphs with lazy pushdown.
                   </p>
                 </div>
 
                 <div className="flex items-center gap-4 text-xs">
-                  <span className="font-bold text-stone-700">Engine:</span>
+                  <span className="font-bold text-[#555555]">Engine:</span>
                   <button
                     onClick={() => setDataframeEngine("pandas")}
                     className={`px-3 py-1.5 rounded-xl font-bold ${
-                      dataframeEngine === "pandas" ? "bg-stone-900 text-white" : "bg-stone-100 text-stone-700"
+                      dataframeEngine === "pandas" ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555]"
                     }`}
                   >
                     Pandas (Python + C)
@@ -1165,7 +1165,7 @@ export default function DataEngineeringPython() {
                   <button
                     onClick={() => setDataframeEngine("polars")}
                     className={`px-3 py-1.5 rounded-xl font-bold ${
-                      dataframeEngine === "polars" ? "bg-orange-600 text-white" : "bg-stone-100 text-stone-700"
+                      dataframeEngine === "polars" ? "bg-orange-600 text-white" : "bg-[#F4F4F5] text-[#555555]"
                     }`}
                   >
                     Polars (Rust Engine)
@@ -1173,9 +1173,9 @@ export default function DataEngineeringPython() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                  <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200">
-                    <h4 className="font-bold text-stone-900 mb-2">Code Implementation</h4>
-                    <pre className="bg-stone-900 text-stone-100 p-3 rounded-xl font-mono overflow-x-auto [scrollbar-width:thin]">
+                  <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                    <h4 className="font-bold text-[#111111] mb-2">Code Implementation</h4>
+                    <pre className="bg-[#111111] text-neutral-100 p-3 rounded-xl font-mono overflow-x-auto [scrollbar-width:thin]">
 {dataframeEngine === "pandas" ? `import pandas as pd
 
 # Pandas Eager Execution
@@ -1198,16 +1198,16 @@ result = (
                     </pre>
                   </div>
 
-                  <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200">
-                    <h4 className="font-bold text-stone-900 mb-2">Query Execution Plan</h4>
-                    <div className="p-3 bg-white rounded-xl border border-stone-200 space-y-2 text-stone-700 font-mono text-[11px]">
+                  <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                    <h4 className="font-bold text-[#111111] mb-2">Query Execution Plan</h4>
+                    <div className="p-3 bg-white rounded-xl border border-[#E5E5E5] space-y-2 text-[#555555] font-mono text-[11px]">
                       {dataframeEngine === "pandas" ? (
                         <>
                           <div className="text-amber-800">1. [EAGER] Load all columns of large_orders.csv into RAM</div>
                           <div className="text-amber-800">2. [EAGER] Allocate boolean mask vector for status == SUCCESS</div>
                           <div className="text-amber-800">3. [EAGER] Slice rows into a 2nd complete DataFrame copy</div>
                           <div className="text-amber-800">4. [EAGER] Single-threaded groupby hash aggregation</div>
-                          <div className="text-stone-600 font-sans italic text-xs mt-2">Peak memory: ~3x raw dataset size.</div>
+                          <div className="text-[#555555] font-sans italic text-xs mt-2">Peak memory: ~3x raw dataset size.</div>
                         </>
                       ) : (
                         <>
@@ -1215,7 +1215,7 @@ result = (
                           <div className="text-emerald-700">2. [OPTIMIZE] Predicate Pushdown: filter status earlier</div>
                           <div className="text-emerald-700">3. [OPTIMIZE] Projection Pushdown: read only customer_id, amount, status</div>
                           <div className="text-emerald-700">4. [EXECUTE] Multi-core SIMD parallel Rust scan</div>
-                          <div className="text-stone-600 font-sans italic text-xs mt-2">Peak memory: ~0.3x raw dataset size (up to 10x memory reduction).</div>
+                          <div className="text-[#555555] font-sans italic text-xs mt-2">Peak memory: ~0.3x raw dataset size (up to 10x memory reduction).</div>
                         </>
                       )}
                     </div>
@@ -1226,19 +1226,19 @@ result = (
 
             {/* WORKBENCH 4: KNOWLEDGE ASSESSMENT QUIZ (15 Questions) */}
             {activeWorkbench === "quiz" && (
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-100">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                   <div>
-                    <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+                    <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                       <HelpCircle className="w-5 h-5 text-orange-600" />
                       Module 2 Knowledge Assessment (15 Questions)
                     </h3>
-                    <p className="text-xs text-stone-600 mt-1">
+                    <p className="text-xs text-[#555555] mt-1">
                       Validate your comprehension of Python foundations, iterators, OOP, database connectivity, and testing.
                     </p>
                   </div>
                   <div className="flex items-center gap-2 self-start sm:self-auto">
-                    <span className="text-xs font-bold text-stone-600">
+                    <span className="text-xs font-bold text-[#555555]">
                       {Object.keys(userAnswers).length} / {quizQuestions.length} Answered
                     </span>
                     {showResults && (
@@ -1261,18 +1261,18 @@ result = (
                             ? isCorrect
                               ? "bg-emerald-50/50 border-emerald-200"
                               : "bg-rose-50/50 border-rose-200"
-                            : "bg-stone-50 border-stone-200"
+                            : "bg-[#FAFAFA] border-[#E5E5E5]"
                         }`}
                       >
-                        <h4 className="font-bold text-stone-900 text-sm mb-3">
+                        <h4 className="font-bold text-[#111111] text-sm mb-3">
                           {q.id}. {q.question}
                         </h4>
                         
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                           {q.options.map((opt, optIdx) => {
-                            let btnStyle = "bg-white border-stone-200 text-stone-700 hover:bg-stone-100";
+                            let btnStyle = "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]";
                             if (selected === optIdx) {
-                              btnStyle = "bg-stone-900 text-white font-bold border-stone-900";
+                              btnStyle = "bg-[#111111] text-white font-bold border-[#111111]";
                             }
                             if (showResults) {
                               if (optIdx === q.correctIndex) {
@@ -1295,7 +1295,7 @@ result = (
                         </div>
 
                         {showResults && (
-                          <div className="mt-3 pt-3 border-t border-stone-200/60 text-xs text-stone-600">
+                          <div className="mt-3 pt-3 border-t border-[#E5E5E5]/60 text-xs text-[#555555]">
                             <strong>Explanation:</strong> {q.explanation}
                           </div>
                         )}
@@ -1304,13 +1304,13 @@ result = (
                   })}
                 </div>
 
-                <div className="flex items-center justify-between pt-4 border-t border-stone-100">
+                <div className="flex items-center justify-between pt-4 border-t border-[#E5E5E5]">
                   <button
                     onClick={() => {
                       setUserAnswers({});
                       setShowResults(false);
                     }}
-                    className="px-4 py-2 rounded-xl border border-stone-200 text-xs font-bold text-stone-700 hover:bg-stone-50"
+                    className="px-4 py-2 rounded-xl border border-[#E5E5E5] text-xs font-bold text-[#555555] hover:bg-[#FAFAFA]"
                   >
                     Reset Answers
                   </button>
@@ -1326,13 +1326,13 @@ result = (
 
             {/* WORKBENCH 5: PRACTICAL ASSIGNMENTS (7) */}
             {activeWorkbench === "assignments" && (
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-6">
-                <div className="pb-4 border-b border-stone-100">
-                  <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="pb-4 border-b border-[#E5E5E5]">
+                  <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                     <CheckSquare className="w-5 h-5 text-orange-600" />
                     Practical Assignments Tracker (7 Hands-On Tasks)
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Complete these industry-style independent exercises to reinforce your production Python engineering capabilities.
                   </p>
                 </div>
@@ -1381,19 +1381,19 @@ result = (
                       className={`p-4 rounded-2xl border cursor-pointer transition-all flex items-start gap-3 ${
                         completedAssignments[a.id]
                           ? "bg-emerald-50/50 border-emerald-200"
-                          : "bg-stone-50 border-stone-200 hover:bg-stone-100/70"
+                          : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-[#F4F4F5]/70"
                       }`}
                     >
                       <button className="mt-0.5">
                         {completedAssignments[a.id] ? (
                           <CheckCircle2 className="w-5 h-5 text-emerald-600" />
                         ) : (
-                          <Square className="w-5 h-5 text-stone-400" />
+                          <Square className="w-5 h-5 text-neutral-400" />
                         )}
                       </button>
                       <div className="flex-grow">
-                        <h4 className="font-bold text-xs sm:text-sm text-stone-900">{a.title}</h4>
-                        <p className="text-xs text-stone-600 mt-1 leading-relaxed">{a.desc}</p>
+                        <h4 className="font-bold text-xs sm:text-sm text-[#111111]">{a.title}</h4>
+                        <p className="text-xs text-[#555555] mt-1 leading-relaxed">{a.desc}</p>
                       </div>
                     </div>
                   ))}
@@ -1403,14 +1403,14 @@ result = (
 
             {/* WORKBENCH 6: INTERVIEW QUESTIONS VAULT */}
             {activeWorkbench === "interview" && (
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-100">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                   <div>
-                    <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+                    <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                       <ShieldCheck className="w-5 h-5 text-orange-600" />
                       Data Engineering Technical Interview Vault (35+ Q&As)
                     </h3>
-                    <p className="text-xs text-stone-600 mt-1">
+                    <p className="text-xs text-[#555555] mt-1">
                       Curated questions covering Python fundamentals, iterators, databases, Polars, and production architecture.
                     </p>
                   </div>
@@ -1422,7 +1422,7 @@ result = (
                         className={`px-2.5 py-1 rounded-lg font-bold capitalize transition-all ${
                           interviewFilter === cat
                             ? "bg-orange-600 text-white"
-                            : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                            : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                         }`}
                       >
                         {cat === "api_db" ? "APIs & DB" : cat === "pandas_testing" ? "Pandas & Testing" : cat}
@@ -1437,24 +1437,24 @@ result = (
                     return (
                       <div
                         key={q.id}
-                        className="rounded-2xl border border-stone-200 overflow-hidden bg-stone-50"
+                        className="rounded-2xl border border-[#E5E5E5] overflow-hidden bg-[#FAFAFA]"
                       >
                         <button
                           onClick={() => setExpandedInterviewQuestion(isExpanded ? null : q.id)}
-                          className="w-full p-4 text-left flex items-center justify-between gap-4 hover:bg-stone-100/70 transition-colors"
+                          className="w-full p-4 text-left flex items-center justify-between gap-4 hover:bg-[#F4F4F5]/70 transition-colors"
                         >
-                          <span className="font-bold text-xs sm:text-sm text-stone-900">
+                          <span className="font-bold text-xs sm:text-sm text-[#111111]">
                             {q.id}. {q.question}
                           </span>
                           {isExpanded ? (
-                            <ChevronUp className="w-4 h-4 text-stone-600 flex-shrink-0" />
+                            <ChevronUp className="w-4 h-4 text-[#555555] flex-shrink-0" />
                           ) : (
-                            <ChevronDown className="w-4 h-4 text-stone-600 flex-shrink-0" />
+                            <ChevronDown className="w-4 h-4 text-[#555555] flex-shrink-0" />
                           )}
                         </button>
 
                         <AccordionPanel isOpen={Boolean(isExpanded)}>
-                          <div className="p-4 pt-0 text-xs sm:text-sm text-stone-700 leading-relaxed border-t border-stone-100 bg-white">
+                          <div className="p-4 pt-0 text-xs sm:text-sm text-[#555555] leading-relaxed border-t border-[#E5E5E5] bg-white">
                             <p className="mt-2">{q.answer}</p>
                           </div>
                         </AccordionPanel>

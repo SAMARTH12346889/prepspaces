@@ -367,14 +367,11 @@ export default function ModuleNav({
   currentModuleId: propCurrentModuleId,
   activeModuleId,
 }) {
-  const navigate = useNavigate();
   const location = useLocation();
-  const { isAuthenticated, user, logout } = useAuth();
-  const scrollRef = useRef(null);
+  const [syllabusOpen, setSyllabusOpen] = useState(false);
 
   const rawTrack = propTrack || trackId || currentTrack || course || courseId;
 
-  // Auto-detect track if omitted, defaulted to "cloud", or passed as trackId/course
   const track = useMemo(() => {
     if (rawTrack && rawTrack !== "cloud") {
       if (rawTrack === "ai-engineering" || rawTrack === "ai") return "ai";
@@ -393,21 +390,21 @@ export default function ModuleNav({
       return rawTrack;
     }
     const path = (location?.pathname || "").toLowerCase();
-    if (path.includes("/learning/data-science") || path.includes("/courses/data-science") || path.includes("/learn/data-science")) return "data-science";
-    if (path.includes("/learning/data-analytics") || path.includes("/courses/data-analytics") || path.includes("/learn/data-analytics")) return "data-analytics";
-    if (path.includes("/learning/frontend-engineering") || path.includes("/learning/frontend") || path.includes("/courses/frontend-engineering") || path.includes("/courses/frontend") || path.includes("/learn/frontend-engineering")) return "frontend-engineering";
-    if (path.includes("/learning/backend-engineering") || path.includes("/learning/backend") || path.includes("/courses/backend-engineering") || path.includes("/courses/backend") || path.includes("/learn/backend-engineering")) return "backend-engineering";
-    if (path.includes("/learning/machine-learning") || path.includes("/learning/ml") || path.includes("/courses/machine-learning") || path.includes("/courses/ml") || path.includes("/learn/machine-learning")) return "machine-learning";
-    if (path.includes("/learning/data-engineering") || path.includes("/learn/data-engineering") || path.includes("/courses/data-engineering")) return "data-engineering";
-    if (path.includes("/learning/ai") || path.includes("/learn/ai") || path.includes("/courses/artificial-intelligence") || path.includes("/courses/generative-ai")) return "ai";
-    if (path.includes("/learning/operating-systems") || path.includes("/learning/os") || path.includes("/learn/os") || path.includes("/courses/operating-systems") || path.includes("/courses/os")) return "os";
-    if (path.includes("/learning/computer-networks") || path.includes("/learning/networks") || path.includes("/learn/networks") || path.includes("/courses/computer-networks") || path.includes("/courses/networks")) return "networks";
-    if (path.includes("/learning/cybersecurity") || path.includes("/learn/cybersecurity") || path.includes("/courses/cybersecurity")) return "cybersecurity";
-    if (path.includes("/learning/system-design") || path.includes("/learn/system-design") || path.includes("/courses/system-design")) return "system-design";
-    if (path.includes("/learning/devops") || path.includes("/learn/devops") || path.includes("/courses/devops")) return "devops";
-    if (path.includes("/learning/blockchain") || path.includes("/learn/blockchain") || path.includes("/courses/blockchain")) return "blockchain";
-    if (path.includes("/learning/cloud") || path.includes("/learn/cloud") || path.includes("/courses/cloud")) return "cloud";
-    return rawTrack || "machine-learning";
+    if (path.includes("/learning/data-science") || path.includes("/courses/data-science")) return "data-science";
+    if (path.includes("/learning/data-analytics") || path.includes("/courses/data-analytics")) return "data-analytics";
+    if (path.includes("/learning/frontend-engineering") || path.includes("/courses/frontend-engineering")) return "frontend-engineering";
+    if (path.includes("/learning/backend-engineering") || path.includes("/courses/backend-engineering")) return "backend-engineering";
+    if (path.includes("/learning/machine-learning") || path.includes("/courses/machine-learning")) return "machine-learning";
+    if (path.includes("/learning/data-engineering") || path.includes("/courses/data-engineering")) return "data-engineering";
+    if (path.includes("/learning/ai") || path.includes("/courses/artificial-intelligence") || path.includes("/courses/generative-ai")) return "ai";
+    if (path.includes("/learning/operating-systems") || path.includes("/learning/os")) return "os";
+    if (path.includes("/learning/computer-networks") || path.includes("/learning/networks")) return "networks";
+    if (path.includes("/learning/cybersecurity")) return "cybersecurity";
+    if (path.includes("/learning/system-design")) return "system-design";
+    if (path.includes("/learning/devops")) return "devops";
+    if (path.includes("/learning/blockchain") || path.includes("/courses/blockchain")) return "blockchain";
+    if (path.includes("/learning/cloud")) return "cloud";
+    return rawTrack || "ai";
   }, [rawTrack, location?.pathname]);
 
   const courseIdMap = {
@@ -436,51 +433,35 @@ export default function ModuleNav({
 
   const getModulesForTrack = useCallback((t) => {
     switch (t) {
-      case "devops":
-        return DEVOPS_MODULES;
-      case "system-design":
-        return SYSTEM_DESIGN_MODULES;
-      case "os":
-        return OS_MODULES;
-      case "networks":
-        return NETWORKS_MODULES;
-      case "cybersecurity":
-        return CYBERSECURITY_MODULES;
+      case "devops": return DEVOPS_MODULES;
+      case "system-design": return SYSTEM_DESIGN_MODULES;
+      case "os": return OS_MODULES;
+      case "networks": return NETWORKS_MODULES;
+      case "cybersecurity": return CYBERSECURITY_MODULES;
       case "ai":
-      case "ai-engineering":
-        return AI_MODULES;
-      case "blockchain":
-        return BLOCKCHAIN_MODULES;
-      case "data-engineering":
-        return DATA_ENGINEERING_MODULES;
+      case "ai-engineering": return AI_MODULES;
+      case "blockchain": return BLOCKCHAIN_MODULES;
+      case "data-engineering": return DATA_ENGINEERING_MODULES;
       case "machine-learning":
-      case "ml":
-        return MACHINE_LEARNING_MODULES;
+      case "ml": return MACHINE_LEARNING_MODULES;
       case "backend-engineering":
-      case "backend":
-        return BACKEND_ENGINEERING_MODULES;
+      case "backend": return BACKEND_ENGINEERING_MODULES;
       case "frontend-engineering":
-      case "frontend":
-        return FRONTEND_ENGINEERING_MODULES;
+      case "frontend": return FRONTEND_ENGINEERING_MODULES;
       case "data-analytics":
-      case "da":
-        return DATA_ANALYTICS_MODULES;
+      case "da": return DATA_ANALYTICS_MODULES;
       case "data-science":
-      case "ds":
-        return DATA_SCIENCE_MODULES;
-      case "cloud":
-        return CLOUD_MODULES;
-      default:
-        return MACHINE_LEARNING_MODULES;
+      case "ds": return DATA_SCIENCE_MODULES;
+      case "cloud": return CLOUD_MODULES;
+      default: return AI_MODULES;
     }
   }, []);
 
   const [modules, setModules] = useState(() => {
     const cached = getSynchronousCachedCourseModules(resolvedCourseId);
-    return (Array.isArray(cached) && cached.length > 0) ? cached : getModulesForTrack(track);
+    return Array.isArray(cached) && cached.length > 0 ? cached : getModulesForTrack(track);
   });
 
-  // Keep modules synchronized with track changes
   useEffect(() => {
     const cached = getSynchronousCachedCourseModules(resolvedCourseId);
     if (Array.isArray(cached) && cached.length > 0) {
@@ -490,6 +471,17 @@ export default function ModuleNav({
     }
   }, [track, resolvedCourseId, getModulesForTrack]);
 
+  useEffect(() => {
+    if (modules && modules.length > 0) return;
+    let isMounted = true;
+    getCourseModules(resolvedCourseId).then((data) => {
+      if (isMounted && Array.isArray(data) && data.length > 0) {
+        setModules(data);
+      }
+    });
+    return () => { isMounted = false; };
+  }, [resolvedCourseId, modules]);
+
   const explicitModuleId = propCurrentModuleId || activeModuleId;
   const currentModuleId = useMemo(() => {
     if (explicitModuleId) return explicitModuleId;
@@ -498,85 +490,33 @@ export default function ModuleNav({
       const routePath = (m.route || "").toLowerCase().replace(/\/+$/, "");
       return routePath === currentPath || currentPath.endsWith("/" + m.id);
     });
-    return found ? found.id : (modules[0]?.id || "intro");
+    return found ? found.id : modules[0]?.id || "intro";
   }, [explicitModuleId, location?.pathname, modules]);
 
-  const conceptCategoryMap = {
-    os: "os",
-    networks: "networks",
-    cybersecurity: "cybersecurity",
-    "system-design": "system-design",
-    cloud: "cloud",
-    devops: "devops",
-    ai: "ai",
-    "ai-engineering": "ai",
-    blockchain: "blockchain",
-    "data-engineering": "data-engineering",
-    "machine-learning": "machine-learning",
-    ml: "machine-learning",
-    "backend-engineering": "backend",
-    backend: "backend",
-    "frontend-engineering": "frontend",
-    frontend: "frontend",
-  };
-  const conceptCategoryId = conceptCategoryMap[track];
-
-  const relatedConceptLinks = useMemo(() => {
-    if (!conceptCategoryId) return [];
-    const currentPath = (location?.pathname || "").replace(/\/+$/, "").toLowerCase();
-    const directMatches = ALL_CONCEPTS.filter((c) =>
-      (c.relatedModules || []).some((m) => {
-        const modRoute = (m.route || "").replace(/\/+$/, "").toLowerCase();
-        return (
-          modRoute &&
-          currentPath &&
-          (currentPath === modRoute ||
-            (currentPath.endsWith(`/${currentModuleId}`.toLowerCase()) &&
-              modRoute.endsWith(`/${currentModuleId}`.toLowerCase())))
-        );
-      })
-    );
-    if (directMatches.length > 0) {
-      return directMatches.slice(0, 4);
-    }
-    return ALL_CONCEPTS.filter((c) => c.category === conceptCategoryId).slice(0, 4);
-  }, [conceptCategoryId, location?.pathname, currentModuleId]);
-
-  const [accessState, setAccessState] = useState(() => getCachedCourseAccess(resolvedCourseId));
   const [completedModuleIds, setCompletedModuleIds] = useState(() => {
     const cached = getCachedCourseAccess(resolvedCourseId);
-    return cached?.completedModuleIds || [];
+    return Array.isArray(cached?.completedModuleIds) ? cached.completedModuleIds : [];
   });
-  const [advancing, setAdvancing] = useState(false);
-  const [showAuthModal, setShowAuthModal] = useState(false);
+  const [marking, setMarking] = useState(false);
 
-  // Load authoritative access from backend
   const loadAccess = useCallback(async () => {
     const data = await getCourseAccess(resolvedCourseId);
-    if (data) {
-      setAccessState(data);
-      if (Array.isArray(data.completedModuleIds)) {
-        setCompletedModuleIds(data.completedModuleIds);
-      }
+    if (data && Array.isArray(data.completedModuleIds)) {
+      setCompletedModuleIds(data.completedModuleIds);
     }
   }, [resolvedCourseId]);
 
   useEffect(() => {
     loadAccess();
-
     const handleUnlock = (e) => {
       if (!e.detail?.courseId || e.detail.courseId === resolvedCourseId) {
-        if (e.detail?.data) {
-          setAccessState(e.detail.data);
-          if (Array.isArray(e.detail.data.completedModuleIds)) {
-            setCompletedModuleIds(e.detail.data.completedModuleIds);
-          }
+        if (Array.isArray(e.detail?.data?.completedModuleIds)) {
+          setCompletedModuleIds(e.detail.data.completedModuleIds);
         } else {
           loadAccess();
         }
       }
     };
-
     window.addEventListener(UNLOCK_UPDATED_EVENT, handleUnlock);
     window.addEventListener(PROGRESS_UPDATED_EVENT, loadAccess);
     return () => {
@@ -585,97 +525,12 @@ export default function ModuleNav({
     };
   }, [resolvedCourseId, loadAccess]);
 
-  useEffect(() => {
-    // Only fetch remote modules if synchronous fallback was empty
-    if (modules && modules.length > 0) return;
-
-    let isMounted = true;
-    const cached = getSynchronousCachedCourseModules(resolvedCourseId);
-    if (cached && cached.length > 0) {
-      setModules(cached);
-    } else {
-      getCourseModules(resolvedCourseId).then((data) => {
-        if (isMounted && data && Array.isArray(data) && data.length > 0) {
-          setModules(data);
-        }
-      });
-    }
-    return () => {
-      isMounted = false;
-    };
-  }, [resolvedCourseId, modules]);
-
-  useEffect(() => {
-    const container = scrollRef.current;
-    if (!container) return;
-
-    const rafId = requestAnimationFrame(() => {
-      const activeBtn = container.querySelector("[data-active='true']");
-      if (!activeBtn) return;
-
-      const containerRect = container.getBoundingClientRect();
-      const btnRect = activeBtn.getBoundingClientRect();
-      const btnLeftInContent = container.scrollLeft + (btnRect.left - containerRect.left);
-      const maxScroll = Math.max(0, container.scrollWidth - container.clientWidth);
-
-      let targetLeft;
-      if (btnRect.width >= container.clientWidth - 16) {
-        // Long title: align start of active tab cleanly so the beginning is never clipped
-        targetLeft = Math.max(0, btnLeftInContent - 8);
-      } else {
-        const centered = btnLeftInContent - (container.clientWidth - btnRect.width) / 2;
-        targetLeft = Math.min(maxScroll, Math.max(0, centered));
-        // Ensure active tab's left edge is never clipped on the left
-        if (btnLeftInContent - targetLeft < 8) {
-          targetLeft = Math.max(0, btnLeftInContent - 8);
-        }
-      }
-
-      const isTouch = typeof window !== "undefined" && window.matchMedia("(hover: none) and (pointer: coarse)").matches;
-      if (typeof container.scrollTo === "function") {
-        container.scrollTo({ left: targetLeft, behavior: isTouch ? "auto" : "smooth" });
-      } else {
-        container.scrollLeft = targetLeft;
-      }
-    });
-
-    return () => cancelAnimationFrame(rafId);
-  }, [currentModuleId, modules]);
-
-  // Automatic engagement completion:
-  // When an authenticated student (or guest on free modules) visits an unlocked module,
-  // quietly record completion after 3 seconds of study so the next module opens.
-  useEffect(() => {
-    if (!currentModuleId || !resolvedCourseId) return;
-
-    // Skip if already recorded as completed
-    if (completedModuleIds.includes(currentModuleId)) return;
-
-    // Only auto-complete if current module is unlocked
-    const modIndex = modules.findIndex((m) => m.id === currentModuleId);
-    const isUnlockedNow =
-      modIndex < 6 ||
-      (isAuthenticated &&
-        (modIndex === 6 || (modIndex > 0 && completedModuleIds.includes(modules[modIndex - 1]?.id))));
-    if (!isUnlockedNow) return;
-
-    let completed = false;
-    const triggerComplete = () => {
-      if (completed) return;
-      completed = true;
-      autoCompleteModule(resolvedCourseId, currentModuleId);
-    };
-
-    const timer = setTimeout(triggerComplete, 3000);
-    return () => clearTimeout(timer);
-  }, [currentModuleId, resolvedCourseId, modules, isAuthenticated, completedModuleIds]);
-
   const activeModuleObj = useMemo(
     () => modules.find((m) => m.id === currentModuleId) || modules[0] || null,
     [modules, currentModuleId]
   );
 
-  // Immediately record last opened module on mount / switch so Course page highlights it even on quick Back
+  // Record last opened module for "Continue where you left off" (does NOT mark complete!)
   useEffect(() => {
     if (!resolvedCourseId || !currentModuleId) return;
     recordLastOpenedModule(resolvedCourseId, {
@@ -690,357 +545,157 @@ export default function ModuleNav({
     [location?.pathname, activeModuleObj?.route]
   );
 
-  const canonicalCourseUrl = "/learning";
-  const canonicalTrackEntryUrl = trackContext?.canonicalTrackRoute || modules?.[0]?.route || "/learning";
   const courseDisplayLabel =
-    track === "machine-learning" || track === "ml"
-      ? "Machine Learning"
-      : track === "data-engineering"
-      ? "Data Engineering"
-      : track === "ai" || track === "ai-engineering"
-      ? "AI Engineering"
-      : track === "devops"
-      ? "DevOps & SRE"
-      : track === "system-design"
-      ? "System Design"
-      : track === "os"
-      ? "Operating Systems"
-      : track === "networks"
-      ? "Computer Networks"
-      : track === "cybersecurity"
-      ? "Cybersecurity"
-      : track === "blockchain"
-      ? "Blockchain"
-      : track === "backend-engineering" || track === "backend"
-      ? "Backend Engineering"
-      : track === "frontend-engineering" || track === "frontend"
-      ? "Frontend Engineering"
-      : track === "data-analytics" || track === "da"
-      ? "Data Analytics"
-      : track === "data-science" || track === "ds"
-      ? "Data Science"
-      : track === "cloud"
-      ? "Cloud Computing"
-      : trackContext?.track?.title || "Course";
+    track === "machine-learning" || track === "ml" ? "Machine Learning"
+    : track === "data-engineering" ? "Data Engineering"
+    : track === "ai" || track === "ai-engineering" ? "AI Engineering"
+    : track === "devops" ? "DevOps & SRE"
+    : track === "system-design" ? "System Design"
+    : track === "os" ? "Operating Systems"
+    : track === "networks" ? "Computer Networks"
+    : track === "cybersecurity" ? "Cybersecurity"
+    : track === "blockchain" ? "Blockchain"
+    : track === "backend-engineering" || track === "backend" ? "Backend Engineering"
+    : track === "frontend-engineering" || track === "frontend" ? "Frontend Engineering"
+    : track === "data-analytics" || track === "da" ? "Data Analytics & BI"
+    : track === "data-science" || track === "ds" ? "Data Science"
+    : track === "cloud" ? "Cloud Computing"
+    : trackContext?.track?.title || "Track";
 
-  const scroll = (direction) => {
-    if (scrollRef.current) {
-      const scrollStep = Math.max(scrollRef.current.clientWidth * 0.75, 300);
-      const offset = direction === "left" ? -scrollStep : scrollStep;
-      scrollRef.current.scrollBy({ left: offset, behavior: "smooth" });
-    }
-  };
+  const trackOverviewUrl =
+    track === "devops" ? "/learning/devops" : trackContext?.canonicalTrackRoute || modules[0]?.route || "/learning";
 
-  // 1. Authoritative access check for current module
-  const currentIdx = modules.findIndex((m) => m.id === currentModuleId);
-  const isCurrentFirstSix = currentIdx >= 0 && currentIdx < 6;
-  const isCurrentModuleSeven = currentIdx === 6;
-  const currentPrevModId = currentIdx > 0 ? modules[currentIdx - 1]?.id : null;
-  const currentPrevCompleted = currentPrevModId ? completedModuleIds.includes(currentPrevModId) : false;
-
-  const currentModAccess = accessState?.modules?.find((m) => m.id === currentModuleId);
-  const isCurrentUnlocked = currentModAccess
-    ? currentModAccess.isUnlocked
-    : (isCurrentFirstSix || (isAuthenticated && (isCurrentModuleSeven || currentPrevCompleted)));
-  const isCurrentAuthRequired = currentModAccess
-    ? Boolean(currentModAccess?.requiresAuth)
-    : (!isCurrentFirstSix && !isAuthenticated);
+  const currentIdx = Math.max(0, modules.findIndex((m) => m.id === currentModuleId));
+  const currentOrder = currentIdx + 1;
   const currentIsCompleted = completedModuleIds.includes(currentModuleId);
+  const completedCount = modules.filter((m) => completedModuleIds.includes(m.id)).length;
+  const prevMod = currentIdx > 0 ? modules[currentIdx - 1] : null;
+  const nextMod = currentIdx + 1 < modules.length ? modules[currentIdx + 1] : null;
 
-  // Find next module in sequence
-  const nextMod = currentIdx >= 0 && currentIdx + 1 < modules.length ? modules[currentIdx + 1] : null;
-  const currentOrder = currentIdx >= 0 ? currentIdx + 1 : 1;
-
-  // Handler to complete current module and advance
-  const handleAdvance = async () => {
-    if (advancing) return;
-    setAdvancing(true);
-
+  const handleMarkComplete = async () => {
+    if (marking || currentIsCompleted) return;
+    setMarking(true);
     try {
-      const res = await completeModule(resolvedCourseId, currentModuleId);
-
-      if (res.promptAuthNow || res.requiresAuth) {
-        setShowAuthModal(true);
-      } else if (res.nextUnlockedModule) {
-        const targetMod = modules.find((m) => m.id === res.nextUnlockedModule);
-        if (targetMod && targetMod.route) {
-          navigate(targetMod.route, { replace: true });
-        } else if (nextMod && nextMod.route) {
-          navigate(nextMod.route, { replace: true });
-        }
-      } else if (nextMod && nextMod.route) {
-        navigate(nextMod.route, { replace: true });
-      }
+      await completeModule(resolvedCourseId, currentModuleId);
+      setCompletedModuleIds((prev) => (prev.includes(currentModuleId) ? prev : [...prev, currentModuleId]));
     } finally {
-      setAdvancing(false);
+      setMarking(false);
     }
   };
 
-  // =========================================================================
-  // NORMAL RENDER (ALL MODULES ARE UNRESTRICTED & ACCESSIBLE)
-  // =========================================================================
   return (
-    <div className="w-full max-w-6xl mx-auto mb-4 sm:mb-8 flex flex-col gap-2 sm:gap-3 px-3 sm:px-6 lg:px-8 pt-2 sm:pt-6">
-      {/* Top Breadcrumb, Back to Course & User Actions */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 border-b border-[#e7e3da] pb-3 sm:pb-4">
-        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 min-w-0">
-          <Link
-            to={canonicalCourseUrl}
-            state={{ restoreCourseScroll: true }}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#e7e3da] bg-white/90 px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs font-bold text-stone-700 hover:border-orange-300 hover:text-[#f97316] transition shadow-xs backdrop-blur-md shrink-0 touch-manipulation select-none"
-            title="Back to course"
-          >
-            <ArrowLeft size={15} />
-            <span>Back to course</span>
+    <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-3 space-y-3">
+      {/* Single unified lesson chrome bar: Breadcrumb + Syllabus toggle + Mark complete */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[14px] text-[#555555] min-w-0">
+          <Link to="/learning" state={{ restoreCourseScroll: true }} className="font-semibold text-[#C2410C] hover:underline">
+            Tracks
           </Link>
+          <ChevronRight size={14} aria-hidden="true" className="shrink-0" />
+          <Link to={trackOverviewUrl} className="font-semibold text-[#C2410C] hover:underline truncate max-w-[180px] sm:max-w-[260px]">
+            {courseDisplayLabel}
+          </Link>
+          <ChevronRight size={14} aria-hidden="true" className="shrink-0" />
+          <span aria-current="page" className="font-semibold text-[#111111]">
+            Module {currentOrder} of {modules.length}
+          </span>
+        </nav>
 
-          <nav
-            aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-1.5 text-xs text-stone-500 min-w-0"
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => setSyllabusOpen((prev) => !prev)}
+            aria-expanded={syllabusOpen}
+            aria-controls="lesson-syllabus-panel"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#D4D4D8] bg-white hover:border-[#C2410C] px-3 py-1.5 text-[13px] font-semibold text-[#111111] transition-colors cursor-pointer"
           >
-            <Link to="/" className="font-semibold text-stone-600 hover:text-[#f97316] transition">
-              Home
-            </Link>
-            <ChevronRight size={12} className="text-stone-400 shrink-0" aria-hidden="true" />
-            <Link
-              to={canonicalCourseUrl}
-              state={{ restoreCourseScroll: true }}
-              className="font-semibold text-stone-600 hover:text-[#f97316] transition"
-            >
-              Course
-            </Link>
-            <ChevronRight size={12} className="text-stone-400 shrink-0" aria-hidden="true" />
-            <Link
-              to={canonicalTrackEntryUrl}
-              replace
-              className="font-semibold text-[#ea580c] hover:underline truncate max-w-[150px] sm:max-w-[200px]"
-            >
-              {courseDisplayLabel}
-            </Link>
-            <ChevronRight size={12} className="text-stone-400 shrink-0" aria-hidden="true" />
-            <span
-              aria-current="page"
-              className="font-bold text-stone-900 truncate max-w-[180px] sm:max-w-[260px]"
-              title={activeModuleObj?.name || currentModuleId}
-            >
-              {activeModuleObj?.name || currentModuleId}
-            </span>
-          </nav>
-        </div>
+            <BookOpen size={14} className="text-[#C2410C]" aria-hidden="true" />
+            <span>Syllabus ({completedCount}/{modules.length})</span>
+          </button>
 
-        {/* Right Header Status / Brand or User Actions */}
-        <div className="flex items-center gap-2 sm:gap-2.5">
-          {isAuthenticated ? (
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              <Link
-                to="/dashboard"
-                className="flex items-center gap-1.5 rounded-xl border border-[#e7e3da] bg-white/90 px-2.5 py-1.5 sm:py-2 text-xs font-bold text-stone-700 hover:border-orange-300 hover:text-[#f97316] transition shadow-2xs backdrop-blur-md cursor-pointer"
-                title="Go to Dashboard"
-              >
-                {user?.picture ? (
-                  <img
-                    src={user.picture}
-                    alt=""
-                    className="w-4 h-4 sm:w-5 sm:h-5 rounded-full object-cover border border-orange-400"
-                    referrerPolicy="no-referrer"
-                  />
-                ) : (
-                  <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#f97316] text-white flex items-center justify-center text-[10px] font-bold">
-                    {user?.name?.charAt(0)?.toUpperCase() || "S"}
-                  </div>
-                )}
-                <span className="hidden sm:inline font-bold">{user?.name?.split(" ")[0] || "Dashboard"}</span>
-              </Link>
-
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  logout();
-                }}
-                title="Log Out"
-                aria-label="Log Out"
-                className="flex items-center gap-1 rounded-xl border border-[#e7e3da] bg-white/90 px-2.5 py-1.5 sm:py-2 text-xs font-semibold text-stone-600 hover:text-red-600 hover:border-red-200 transition shadow-2xs backdrop-blur-md cursor-pointer active:scale-95"
-              >
-                <LogOut size={13} />
-                <span className="hidden md:inline">Log Out</span>
-              </button>
-            </div>
-          ) : (
-            <Link
-              to="/login"
-              state={{ from: location.pathname }}
-              className="flex items-center gap-1.5 rounded-xl border border-[#e7e3da] bg-white/90 px-3 py-1.5 sm:py-2 text-xs font-bold text-stone-700 hover:border-orange-300 hover:text-[#f97316] transition shadow-2xs backdrop-blur-md cursor-pointer active:scale-95"
-            >
-              Sign In
-            </Link>
-          )}
-
-          <Logo
-            size="xs"
-            suffix={
-              track === "machine-learning" || track === "ml"
-                ? "Machine Learning"
-                : track === "data-engineering"
-                ? "Data Engineering"
-                : track === "ai" || track === "ai-engineering"
-                ? "AI Engineering"
-                : track === "devops"
-                ? "DevOps"
-                : track === "system-design"
-                ? "System Design"
-                : track === "os"
-                ? "Operating Systems"
-                : track === "networks"
-                ? "Computer Networks"
-                : track === "cybersecurity"
-                ? "Cybersecurity"
-                : track === "blockchain"
-                ? "Blockchain"
-                : track === "backend-engineering" || track === "backend"
-                  ? "Backend Engineering"
-                  : track === "frontend-engineering" || track === "frontend"
-                  ? "Frontend Engineering"
-                  : track === "data-analytics" || track === "da"
-                  ? "Data Analytics & BI"
-                  : track === "data-science" || track === "ds"
-                  ? "Data Science & Statistical Computing"
-                  : ""
-              }
-            />
+          <button
+            type="button"
+            onClick={handleMarkComplete}
+            disabled={marking || currentIsCompleted}
+            className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-[13px] font-semibold transition-colors ${
+              currentIsCompleted
+                ? "border border-emerald-300 bg-emerald-50 text-emerald-900 cursor-default"
+                : "border border-[#D4D4D8] bg-white hover:border-[#111111] text-[#111111] cursor-pointer"
+            }`}
+          >
+            <CheckCircle2 size={14} className={currentIsCompleted ? "text-emerald-700" : "text-[#555555]"} aria-hidden="true" />
+            <span>{currentIsCompleted ? "Completed" : marking ? "Saving..." : "Mark complete"}</span>
+          </button>
         </div>
       </div>
 
-      {/* Track & Module Primary CTA Bar (Visible Above the Fold on 375px + Desktop) */}
-      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#e7e3da] bg-white/95 px-3 py-2 shadow-2xs">
-        <div className="flex flex-wrap items-center gap-2">
-          <TrackedLink
-            ctaId="module_nav_mock_cta"
-            ctaTopic={currentModuleId || track}
-            ctaRole={track}
-            to={buildInterviewUrl({ target: "/interview", topic: currentModuleId || track, role: track })}
-            className="inline-flex min-h-[40px] sm:min-h-[44px] items-center gap-1.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-3.5 py-1.5 text-xs font-bold text-white shadow-2xs transition"
-          >
-            <Mic size={13} />
-            <span>Start Mock Interview</span>
-            <ArrowRight size={13} />
-          </TrackedLink>
-
-          {modules?.[0]?.route && modules[0].id !== currentModuleId && (
-            <Link
-              to={modules[0].route}
-              replace
-              className="inline-flex min-h-[40px] sm:min-h-[44px] items-center gap-1.5 rounded-xl border border-[#e7e3da] bg-[#faf8f4] hover:border-orange-300 hover:text-[#ea580c] px-3 py-1.5 text-xs font-bold text-stone-800 transition"
+      {/* Collapsible Syllabus Panel (replaces cut-off horizontal carousel & top concept chips) */}
+      {syllabusOpen && (
+        <aside
+          id="lesson-syllabus-panel"
+          aria-label="Track syllabus"
+          className="rounded-2xl border border-[#E5E5E5] bg-white p-4 shadow-sm"
+        >
+          <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[#E5E5E5]">
+            <p className="text-[14px] font-bold text-[#111111]">
+              {courseDisplayLabel} syllabus — {completedCount} of {modules.length} completed
+            </p>
+            <button
+              type="button"
+              onClick={() => setSyllabusOpen(false)}
+              aria-label="Close syllabus"
+              className="rounded-lg p-1 text-[#555555] hover:bg-[#F4F4F5] hover:text-[#111111] cursor-pointer"
             >
-              <span>Start module 1</span>
-            </Link>
-          )}
-
-          <Link
-            to="/learning"
-            state={{ restoreCourseScroll: true }}
-            className="inline-flex min-h-[40px] sm:min-h-[44px] items-center gap-1.5 rounded-xl border border-stone-200 bg-white hover:border-orange-300 hover:text-[#ea580c] px-3 py-1.5 text-xs font-semibold text-stone-700 transition"
-          >
-            <BookOpen size={13} className="text-[#f97316]" />
-            <span>Browse courses</span>
-          </Link>
-        </div>
-
-        <span className="hidden lg:inline text-[11px] font-medium text-stone-500">
-          Voice or text Q1 preview
-        </span>
-      </div>
-
-      {/* Module Tabs Bar with Real Links & Completed Badges */}
-      <div className="relative flex items-center w-full min-w-0 gap-1">
-        <button
-          type="button"
-          onClick={() => scroll("left")}
-          aria-label="Scroll modules left"
-          className="flex shrink-0 h-8 w-8 sm:h-8 sm:w-8 items-center justify-center rounded-lg border border-[#e7e3da] bg-white/90 text-stone-500 hover:text-stone-900 hover:border-orange-300 transition mr-1 sm:mr-1.5 shadow-2xs cursor-pointer touch-manipulation select-none"
-        >
-          <ChevronLeft size={16} />
-        </button>
-
-        <div
-          ref={scrollRef}
-          className="relative no-scrollbar flex-1 min-w-0 flex items-center gap-1.5 overflow-x-auto rounded-xl sm:rounded-2xl border border-[#e7e3da] bg-white/90 p-1 sm:p-1.5 shadow-2xs backdrop-blur-md scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden touch-pan-x"
-          style={{ WebkitOverflowScrolling: "touch" }}
-        >
-          {modules.map((mod) => {
-            const isActive = mod.id === currentModuleId;
-            const isCompleted = completedModuleIds.includes(mod.id);
-
-            return (
-              <Link
-                key={mod.id}
-                to={mod.route}
-                replace
-                data-active={isActive ? "true" : undefined}
-                aria-current={isActive ? "page" : undefined}
-                title={mod.name}
-                className={`shrink-0 whitespace-nowrap rounded-lg sm:rounded-xl px-2.5 py-1.5 sm:px-3.5 sm:py-2 text-xs font-bold transition-all duration-200 cursor-pointer min-h-[34px] sm:min-h-[38px] inline-flex items-center gap-1.5 touch-manipulation select-none ${
-                  isActive
-                    ? "bg-[#f97316] text-white shadow-sm shadow-orange-500/25"
-                    : "text-stone-600 hover:bg-stone-100/80 hover:text-stone-900"
-                }`}
-              >
-                <span className="whitespace-nowrap shrink-0">{mod.name}</span>
-                {isCompleted && (
-                  <span
-                    className={`inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-[9px] font-bold shrink-0 ${
+              <X size={16} />
+            </button>
+          </div>
+          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5 max-h-72 overflow-y-auto pr-1">
+            {modules.map((mod, idx) => {
+              const isActive = mod.id === currentModuleId;
+              const isDone = completedModuleIds.includes(mod.id);
+              return (
+                <li key={mod.id}>
+                  <Link
+                    to={mod.route}
+                    replace
+                    onClick={() => setSyllabusOpen(false)}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`flex items-center gap-2 rounded-xl px-3 py-2 text-[13px] transition-colors ${
                       isActive
-                        ? "bg-white/20 text-white"
-                        : "bg-emerald-100 text-emerald-800 border border-emerald-200/80"
+                        ? "bg-[#FAFAFA] border border-[#C2410C] font-bold text-[#111111]"
+                        : "hover:bg-[#FAFAFA] text-[#555555] hover:text-[#111111]"
                     }`}
                   >
-                    <CheckCircle2 size={10} className={isActive ? "text-white" : "text-emerald-600"} />
-                    <span>Done</span>
-                  </span>
-                )}
-              </Link>
-            );
-          })}
-        </div>
-
-        <button
-          type="button"
-          onClick={() => scroll("right")}
-          aria-label="Scroll modules right"
-          className="flex shrink-0 h-8 w-8 sm:h-8 sm:w-8 items-center justify-center rounded-lg border border-[#e7e3da] bg-white/90 text-stone-500 hover:text-stone-900 hover:border-orange-300 transition ml-1 sm:ml-1.5 shadow-2xs cursor-pointer touch-manipulation select-none"
-        >
-          <ChevronRight size={16} />
-        </button>
-      </div>
-
-      {relatedConceptLinks.length > 0 && (
-        <div className="mt-2 flex flex-wrap items-center gap-1.5 px-1 text-[11px] text-stone-600">
-          <span className="inline-flex items-center gap-1 font-semibold uppercase tracking-wider text-stone-500 mr-1">
-            <BookOpen size={12} className="text-[#f97316]" />
-            <span>Concept Deep Dives:</span>
-          </span>
-          {relatedConceptLinks.map((concept) => (
-            <Link
-              key={concept.route}
-              to={concept.route}
-              className="inline-flex items-center rounded-lg border border-[#e7e3da] bg-white/90 px-2.5 py-1 font-medium text-stone-700 hover:border-orange-300 hover:text-[#f97316] transition"
-            >
-              {concept.title}
-            </Link>
-          ))}
-          {conceptCategoryId && (
-            <Link
-              to={`/concepts/${conceptCategoryId}`}
-              className="inline-flex items-center gap-0.5 rounded-lg px-2 py-1 font-semibold text-[#f97316] hover:underline"
-            >
-              <span>All {conceptCategoryId.replace("-", " ")} concepts</span>
-              <ArrowRight size={11} />
-            </Link>
+                    <span className="font-mono text-[13px] font-bold text-[#C2410C] shrink-0">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span className="truncate flex-1">{mod.name.replace(/^\d+\.\s*/, "")}</span>
+                    {isDone && (
+                      <CheckCircle2 size={14} className="text-emerald-700 shrink-0" aria-label="Completed" />
+                    )}
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+          {(prevMod || nextMod) && (
+            <div className="mt-3 pt-3 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-[13px]">
+              {prevMod ? (
+                <Link to={prevMod.route} replace onClick={() => setSyllabusOpen(false)} className="inline-flex items-center gap-1 font-semibold text-[#555555] hover:text-[#C2410C]">
+                  <ChevronLeft size={14} />
+                  <span>Previous module</span>
+                </Link>
+              ) : <span />}
+              {nextMod && (
+                <Link to={nextMod.route} replace onClick={() => setSyllabusOpen(false)} className="inline-flex items-center gap-1 font-bold text-[#C2410C] hover:underline">
+                  <span>Next module</span>
+                  <ChevronRight size={14} />
+                </Link>
+              )}
+            </div>
           )}
-        </div>
+        </aside>
       )}
-
-      </div>
+    </div>
   );
 }

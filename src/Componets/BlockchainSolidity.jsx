@@ -497,13 +497,13 @@ export default function BlockchainSolidity() {
 
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] antialiased selection:bg-[#f97316] selection:text-white pb-28 sm:pb-36 overflow-x-hidden">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white pb-28 sm:pb-36 overflow-x-hidden">
       {/* Top Contextual Navigation Bar */}
       <ModuleNav track="blockchain" currentModuleId="solidity" />
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 sm:mt-6">
         {/* Module Header Banner */}
-        <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm mb-6">
+        <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm mb-6">
           <div className="flex flex-wrap items-center gap-2 mb-3">
             <span className="px-2.5 py-1 bg-orange-50 border border-orange-200 text-orange-800 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
               <FileCode size={13} /> Module 7 • Smart Contract Development
@@ -545,7 +545,7 @@ export default function BlockchainSolidity() {
         </div>
 
         {/* 5-Tab Navigation Controls */}
-        <div className="bg-white border border-[#e7e3da] rounded-2xl p-2 shadow-sm mb-8 flex flex-wrap gap-2">
+        <div className="bg-white border border-[#E5E5E5] rounded-2xl p-2 shadow-sm mb-8 flex flex-wrap gap-2">
           {[
             { id: "theory", label: "1. Core Theory (7.1–7.21)", icon: BookOpen },
             { id: "interactive-tools", label: "2. Interactive Lab (4 Simulators)", icon: Cpu },
@@ -579,7 +579,7 @@ export default function BlockchainSolidity() {
         {activeTab === "theory" && (
           <div className="space-y-12">
             {/* 7.1 What is Solidity? */}
-            <section className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Section 7.1 • Fundamentals &amp; Execution Environment
@@ -607,56 +607,56 @@ export default function BlockchainSolidity() {
                 <div>
                   <h3 className="text-base font-bold text-neutral-900 mb-2">7.1.3 Solidity vs Conventional Programming Languages</h3>
                   <div className="overflow-x-auto">
-                    <table className="w-full text-xs text-left border-collapse border border-[#e7e3da]">
-                      <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#e7e3da]">
+                    <table className="w-full text-xs text-left border-collapse border border-[#E5E5E5]">
+                      <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#E5E5E5]">
                         <tr>
-                          <th className="p-3 border-r border-[#e7e3da]">Feature</th>
-                          <th className="p-3 border-r border-[#e7e3da] text-orange-600">Solidity</th>
-                          <th className="p-3 border-r border-[#e7e3da]">JavaScript</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">Feature</th>
+                          <th className="p-3 border-r border-[#E5E5E5] text-orange-600">Solidity</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">JavaScript</th>
                           <th className="p-3">Java</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#ece8de]">
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">Primary purpose</td>
-                          <td className="p-3 border-r border-[#e7e3da]">Smart contracts &amp; value exchange</td>
-                          <td className="p-3 border-r border-[#e7e3da]">Web and client-side applications</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">Primary purpose</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">Smart contracts &amp; value exchange</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">Web and client-side applications</td>
                           <td className="p-3">Enterprise &amp; general backend apps</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">Execution Runtime</td>
-                          <td className="p-3 border-r border-[#e7e3da] font-mono text-orange-700">EVM (256-bit stack)</td>
-                          <td className="p-3 border-r border-[#e7e3da]">V8 / Node.js runtime</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">Execution Runtime</td>
+                          <td className="p-3 border-r border-[#E5E5E5] font-mono text-orange-700">EVM (256-bit stack)</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">V8 / Node.js runtime</td>
                           <td className="p-3">JVM (Java Virtual Machine)</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">Typing Discipline</td>
-                          <td className="p-3 border-r border-[#e7e3da]">Static, nominal, strictly enforced</td>
-                          <td className="p-3 border-r border-[#e7e3da]">Dynamic, duck typing</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">Typing Discipline</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">Static, nominal, strictly enforced</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">Dynamic, duck typing</td>
                           <td className="p-3">Static, object-oriented</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">State Management</td>
-                          <td className="p-3 border-r border-[#e7e3da]">Global, immutable Merkle Patricia Trie</td>
-                          <td className="p-3 border-r border-[#e7e3da]">Heap memory &amp; external DB</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">State Management</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">Global, immutable Merkle Patricia Trie</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">Heap memory &amp; external DB</td>
                           <td className="p-3">Heap memory &amp; external DB</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">Execution Cost</td>
-                          <td className="p-3 border-r border-[#e7e3da] font-bold text-rose-600">Gas paid in native ETH</td>
-                          <td className="p-3 border-r border-[#e7e3da]">Server hardware / CPU cycles</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">Execution Cost</td>
+                          <td className="p-3 border-r border-[#E5E5E5] font-bold text-rose-600">Gas paid in native ETH</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">Server hardware / CPU cycles</td>
                           <td className="p-3">Server hardware / CPU cycles</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">Deployment Target</td>
-                          <td className="p-3 border-r border-[#e7e3da]">Decentralized peer-to-peer ledger</td>
-                          <td className="p-3 border-r border-[#e7e3da]">Web browsers, cloud VMs, edge</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">Deployment Target</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">Decentralized peer-to-peer ledger</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">Web browsers, cloud VMs, edge</td>
                           <td className="p-3">Cloud containers, physical hosts</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">Storage Persistence</td>
-                          <td className="p-3 border-r border-[#e7e3da]">Persistent contract storage slots</td>
-                          <td className="p-3 border-r border-[#e7e3da]">Ephemeral process life, DB writes</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">Storage Persistence</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">Persistent contract storage slots</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">Ephemeral process life, DB writes</td>
                           <td className="p-3">Ephemeral process life, DB writes</td>
                         </tr>
                       </tbody>
@@ -683,7 +683,7 @@ export default function BlockchainSolidity() {
 
                 <div>
                   <h3 className="text-base font-bold text-neutral-900 mb-1">7.1.6 First Solidity Program</h3>
-                  <div className="bg-stone-900 text-stone-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed">
+                  <div className="bg-[#111111] text-neutral-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed">
                     <pre className="overflow-x-auto [scrollbar-width:thin]"><code>{`// SPDX-License-Identifier: MIT
 pragma solidity 0.8.38;
 
@@ -700,7 +700,7 @@ contract HelloWorld {
             </section>
 
             {/* 7.2 Solidity Compiler Architecture */}
-            <section className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Section 7.2 • solc &amp; Bytecode Compilation
@@ -734,7 +734,7 @@ contract HelloWorld {
 
                 <div>
                   <h3 className="text-base font-bold text-neutral-900 mb-1">7.2.4 Compile a Solidity Contract</h3>
-                  <div className="bg-stone-900 text-stone-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed">
+                  <div className="bg-[#111111] text-neutral-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed">
                     <pre className="overflow-x-auto [scrollbar-width:thin]"><code>{`# Direct solc CLI compilation
 solc --bin --abi --optimize --optimize-runs 200 src/HelloWorld.sol -o out/
 
@@ -753,7 +753,7 @@ forge build`}</code></pre>
             </section>
 
             {/* 7.3 Setting Up Solidity Development Tools */}
-            <section className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Section 7.3 • Modern Tooling &amp; Environment Setup
@@ -778,7 +778,7 @@ forge build`}</code></pre>
 
                 <div>
                   <h3 className="text-base font-bold text-neutral-900 mb-1">7.3.3 Installing Foundry &amp; Initializing Project</h3>
-                  <div className="bg-stone-900 text-stone-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed">
+                  <div className="bg-[#111111] text-neutral-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed">
                     <pre className="overflow-x-auto [scrollbar-width:thin]"><code>{`# 1. Install Foundryup (Linux/macOS/WSL)
 curl -L https://foundry.paradigm.xyz | bash
 foundryup
@@ -803,7 +803,7 @@ EOF`}</code></pre>
 
                 <div>
                   <h3 className="text-base font-bold text-neutral-900 mb-1">7.3.8 Starting Anvil Local Node &amp; Deploying</h3>
-                  <div className="bg-stone-900 text-stone-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed">
+                  <div className="bg-[#111111] text-neutral-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed">
                     <pre className="overflow-x-auto [scrollbar-width:thin]"><code>{`# Terminal 1: Spin up local node
 anvil
 
@@ -817,7 +817,7 @@ forge create src/StudentRegistry.sol:StudentRegistry \
             </section>
 
             {/* 7.4 Solidity Contract Structure */}
-            <section className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Section 7.4 • Contract Anatomy
@@ -848,7 +848,7 @@ forge create src/StudentRegistry.sol:StudentRegistry \
             </section>
 
             {/* 7.5 Variables and Data Type Fundamentals */}
-            <section className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Section 7.5 • Primitive &amp; Reference Types
@@ -866,56 +866,56 @@ forge create src/StudentRegistry.sol:StudentRegistry \
                   </p>
                   
                   <div className="overflow-x-auto mt-3">
-                    <table className="w-full text-xs text-left border-collapse border border-[#e7e3da]">
-                      <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#e7e3da]">
+                    <table className="w-full text-xs text-left border-collapse border border-[#E5E5E5]">
+                      <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#E5E5E5]">
                         <tr>
-                          <th className="p-3 border-r border-[#e7e3da]">Type</th>
-                          <th className="p-3 border-r border-[#e7e3da]">Bit Width</th>
-                          <th className="p-3 border-r border-[#e7e3da]">Minimum Value</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">Type</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">Bit Width</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">Minimum Value</th>
                           <th className="p-3">Maximum Value</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#ece8de] font-mono">
                         <tr>
-                          <td className="p-3 font-bold text-orange-600 border-r border-[#e7e3da]">uint8</td>
-                          <td className="p-3 border-r border-[#e7e3da]">8 bits (1 byte)</td>
-                          <td className="p-3 border-r border-[#e7e3da]">0</td>
+                          <td className="p-3 font-bold text-orange-600 border-r border-[#E5E5E5]">uint8</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">8 bits (1 byte)</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">0</td>
                           <td className="p-3">255</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600 border-r border-[#e7e3da]">uint16</td>
-                          <td className="p-3 border-r border-[#e7e3da]">16 bits (2 bytes)</td>
-                          <td className="p-3 border-r border-[#e7e3da]">0</td>
+                          <td className="p-3 font-bold text-orange-600 border-r border-[#E5E5E5]">uint16</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">16 bits (2 bytes)</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">0</td>
                           <td className="p-3">65,535</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600 border-r border-[#e7e3da]">uint32</td>
-                          <td className="p-3 border-r border-[#e7e3da]">32 bits (4 bytes)</td>
-                          <td className="p-3 border-r border-[#e7e3da]">0</td>
+                          <td className="p-3 font-bold text-orange-600 border-r border-[#E5E5E5]">uint32</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">32 bits (4 bytes)</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">0</td>
                           <td className="p-3">4,294,967,295</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600 border-r border-[#e7e3da]">uint64</td>
-                          <td className="p-3 border-r border-[#e7e3da]">64 bits (8 bytes)</td>
-                          <td className="p-3 border-r border-[#e7e3da]">0</td>
+                          <td className="p-3 font-bold text-orange-600 border-r border-[#E5E5E5]">uint64</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">64 bits (8 bytes)</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">0</td>
                           <td className="p-3">18,446,744,073,709,551,615 (2^64 - 1)</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600 border-r border-[#e7e3da]">uint256</td>
-                          <td className="p-3 border-r border-[#e7e3da]">256 bits (32 bytes)</td>
-                          <td className="p-3 border-r border-[#e7e3da]">0</td>
+                          <td className="p-3 font-bold text-orange-600 border-r border-[#E5E5E5]">uint256</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">256 bits (32 bytes)</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">0</td>
                           <td className="p-3">~1.1579 × 10^77 (2^256 - 1)</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-neutral-800 border-r border-[#e7e3da]">int8</td>
-                          <td className="p-3 border-r border-[#e7e3da]">8 bits (1 byte)</td>
-                          <td className="p-3 border-r border-[#e7e3da]">-128</td>
+                          <td className="p-3 font-bold text-neutral-800 border-r border-[#E5E5E5]">int8</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">8 bits (1 byte)</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">-128</td>
                           <td className="p-3">127</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-neutral-800 border-r border-[#e7e3da]">int256</td>
-                          <td className="p-3 border-r border-[#e7e3da]">256 bits (32 bytes)</td>
-                          <td className="p-3 border-r border-[#e7e3da]">-2^255</td>
+                          <td className="p-3 font-bold text-neutral-800 border-r border-[#E5E5E5]">int256</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">256 bits (32 bytes)</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">-2^255</td>
                           <td className="p-3">2^255 - 1</td>
                         </tr>
                       </tbody>
@@ -933,44 +933,44 @@ forge create src/StudentRegistry.sol:StudentRegistry \
                 <div>
                   <h3 className="text-base font-bold text-neutral-900 mb-2">7.5.10 Default Values in Solidity</h3>
                   <div className="overflow-x-auto">
-                    <table className="w-full text-xs text-left border-collapse border border-[#e7e3da]">
-                      <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#e7e3da]">
+                    <table className="w-full text-xs text-left border-collapse border border-[#E5E5E5]">
+                      <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#E5E5E5]">
                         <tr>
-                          <th className="p-3 border-r border-[#e7e3da]">Data Type</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">Data Type</th>
                           <th className="p-3">Default Value (Uninitialized State)</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#ece8de] font-mono">
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">uint256 / int256</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">uint256 / int256</td>
                           <td className="p-3">0</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">bool</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">bool</td>
                           <td className="p-3">false</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">address</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">address</td>
                           <td className="p-3">address(0) (0x0000000000000000000000000000000000000000)</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">string</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">string</td>
                           <td className="p-3">"" (Empty string, length 0)</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">bytes32</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">bytes32</td>
                           <td className="p-3">bytes32(0) (32 null bytes)</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">enum</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">enum</td>
                           <td className="p-3">First declared enum member (index 0)</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">mapping</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">mapping</td>
                           <td className="p-3">All keys map to the default value of the value type</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">dynamic array</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">dynamic array</td>
                           <td className="p-3">[] (Empty array, length 0)</td>
                         </tr>
                       </tbody>
@@ -981,7 +981,7 @@ forge create src/StudentRegistry.sol:StudentRegistry \
             </section>
 
             {/* 7.6 Understanding Value and Reference Semantics */}
-            <section className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Section 7.6 • Data Locations &amp; Memory Semantics
@@ -1007,33 +1007,33 @@ forge create src/StudentRegistry.sol:StudentRegistry \
                 <div>
                   <h3 className="text-base font-bold text-neutral-900 mb-2">7.6.6 Value Types vs Reference Types Comparison</h3>
                   <div className="overflow-x-auto">
-                    <table className="w-full text-xs text-left border-collapse border border-[#e7e3da]">
-                      <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#e7e3da]">
+                    <table className="w-full text-xs text-left border-collapse border border-[#E5E5E5]">
+                      <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#E5E5E5]">
                         <tr>
-                          <th className="p-3 border-r border-[#e7e3da]">Property</th>
-                          <th className="p-3 border-r border-[#e7e3da]">Value Types</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">Property</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">Value Types</th>
                           <th className="p-3">Reference Types</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#ece8de]">
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">Assignment behavior</td>
-                          <td className="p-3 border-r border-[#e7e3da]">Value is completely copied</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">Assignment behavior</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">Value is completely copied</td>
                           <td className="p-3">Depends on data location (pointer vs copy)</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">Data Types</td>
-                          <td className="p-3 border-r border-[#e7e3da] font-mono">uint, int, bool, address, bytes32</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">Data Types</td>
+                          <td className="p-3 border-r border-[#E5E5E5] font-mono">uint, int, bool, address, bytes32</td>
                           <td className="p-3 font-mono">arrays, structs, mapping, string, bytes</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">Location Keyword Required</td>
-                          <td className="p-3 border-r border-[#e7e3da]">No (Stored on stack / in-place)</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">Location Keyword Required</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">No (Stored on stack / in-place)</td>
                           <td className="p-3 font-bold text-orange-600">Yes (storage, memory, calldata)</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">Typical Pitfall</td>
-                          <td className="p-3 border-r border-[#e7e3da]">Arithmetic truncation on downcast</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">Typical Pitfall</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">Arithmetic truncation on downcast</td>
                           <td className="p-3 text-rose-600 font-semibold">Accidental in-place mutation of storage via pointers</td>
                         </tr>
                       </tbody>
@@ -1044,7 +1044,7 @@ forge create src/StudentRegistry.sol:StudentRegistry \
             </section>
 
             {/* 7.7 Variable Scope and Lifetime */}
-            <section className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Section 7.7 • Scope &amp; EVM Global Variables
@@ -1058,43 +1058,43 @@ forge create src/StudentRegistry.sol:StudentRegistry \
                 <div>
                   <h3 className="text-base font-bold text-neutral-900 mb-1">7.7.3 EVM Global Variables &amp; Execution Context</h3>
                   <div className="overflow-x-auto mt-2">
-                    <table className="w-full text-xs text-left border-collapse border border-[#e7e3da]">
-                      <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#e7e3da]">
+                    <table className="w-full text-xs text-left border-collapse border border-[#E5E5E5]">
+                      <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#E5E5E5]">
                         <tr>
-                          <th className="p-3 border-r border-[#e7e3da]">Global Variable</th>
-                          <th className="p-3 border-r border-[#e7e3da]">Type</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">Global Variable</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">Type</th>
                           <th className="p-3">Description &amp; Security Considerations</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#ece8de] font-mono">
                         <tr>
-                          <td className="p-3 font-bold text-orange-600 border-r border-[#e7e3da]">msg.sender</td>
-                          <td className="p-3 border-r border-[#e7e3da]">address</td>
+                          <td className="p-3 font-bold text-orange-600 border-r border-[#E5E5E5]">msg.sender</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">address</td>
                           <td className="p-3 font-sans">Immediate sender of the current call (contract or EOA). Standard for access control.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600 border-r border-[#e7e3da]">msg.value</td>
-                          <td className="p-3 border-r border-[#e7e3da]">uint256</td>
+                          <td className="p-3 font-bold text-orange-600 border-r border-[#E5E5E5]">msg.value</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">uint256</td>
                           <td className="p-3 font-sans">Amount of Wei sent with the call. Requires the function to be marked <code>payable</code>.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-rose-600 border-r border-[#e7e3da]">tx.origin</td>
-                          <td className="p-3 border-r border-[#e7e3da]">address</td>
+                          <td className="p-3 font-bold text-rose-600 border-r border-[#E5E5E5]">tx.origin</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">address</td>
                           <td className="p-3 font-sans"><strong className="text-rose-600">Caution:</strong> The EOA that originated the transaction. Never use for authorization (susceptible to phishing attacks).</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-neutral-800 border-r border-[#e7e3da]">block.timestamp</td>
-                          <td className="p-3 border-r border-[#e7e3da]">uint256</td>
+                          <td className="p-3 font-bold text-neutral-800 border-r border-[#E5E5E5]">block.timestamp</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">uint256</td>
                           <td className="p-3 font-sans">Current block timestamp (seconds since Unix epoch). Can be manipulated by validators within ~15s bounds.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-neutral-800 border-r border-[#e7e3da]">block.number</td>
-                          <td className="p-3 border-r border-[#e7e3da]">uint256</td>
+                          <td className="p-3 font-bold text-neutral-800 border-r border-[#E5E5E5]">block.number</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">uint256</td>
                           <td className="p-3 font-sans">Current block height in the blockchain ledger.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-neutral-800 border-r border-[#e7e3da]">gasleft()</td>
-                          <td className="p-3 border-r border-[#e7e3da]">returns (uint256)</td>
+                          <td className="p-3 font-bold text-neutral-800 border-r border-[#E5E5E5]">gasleft()</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">returns (uint256)</td>
                           <td className="p-3 font-sans">Remaining gas available for the current execution frame.</td>
                         </tr>
                       </tbody>
@@ -1105,7 +1105,7 @@ forge create src/StudentRegistry.sol:StudentRegistry \
             </section>
 
             {/* 7.8 Constants and Immutable Storage */}
-            <section className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Section 7.8 • Gas Optimization Patterns
@@ -1124,33 +1124,33 @@ forge create src/StudentRegistry.sol:StudentRegistry \
                 </div>
 
                 <div className="overflow-x-auto">
-                  <table className="w-full text-xs text-left border-collapse border border-[#e7e3da]">
-                    <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#e7e3da]">
+                  <table className="w-full text-xs text-left border-collapse border border-[#E5E5E5]">
+                    <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#E5E5E5]">
                       <tr>
-                        <th className="p-3 border-r border-[#e7e3da]">Feature</th>
-                        <th className="p-3 border-r border-[#e7e3da]">constant</th>
+                        <th className="p-3 border-r border-[#E5E5E5]">Feature</th>
+                        <th className="p-3 border-r border-[#E5E5E5]">constant</th>
                         <th className="p-3">immutable</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#ece8de]">
                       <tr>
-                        <td className="p-3 font-semibold border-r border-[#e7e3da]">Initialization Point</td>
-                        <td className="p-3 border-r border-[#e7e3da]">Inline at declaration (compile time)</td>
+                        <td className="p-3 font-semibold border-r border-[#E5E5E5]">Initialization Point</td>
+                        <td className="p-3 border-r border-[#E5E5E5]">Inline at declaration (compile time)</td>
                         <td className="p-3">Inside constructor at deployment time</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-semibold border-r border-[#e7e3da]">Modifiable Later?</td>
-                        <td className="p-3 border-r border-[#e7e3da]">Never</td>
+                        <td className="p-3 font-semibold border-r border-[#E5E5E5]">Modifiable Later?</td>
+                        <td className="p-3 border-r border-[#E5E5E5]">Never</td>
                         <td className="p-3">Never after constructor finishes</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-semibold border-r border-[#e7e3da]">Storage Slot Allocated?</td>
-                        <td className="p-3 border-r border-[#e7e3da] font-bold text-emerald-600">No (Replaced inline by compiler)</td>
+                        <td className="p-3 font-semibold border-r border-[#E5E5E5]">Storage Slot Allocated?</td>
+                        <td className="p-3 border-r border-[#E5E5E5] font-bold text-emerald-600">No (Replaced inline by compiler)</td>
                         <td className="p-3 font-bold text-emerald-600">No (Injected directly into runtime bytecode)</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-semibold border-r border-[#e7e3da]">Typical Use Case</td>
-                        <td className="p-3 border-r border-[#e7e3da]">Mathematical constants, max supply, decimals</td>
+                        <td className="p-3 font-semibold border-r border-[#E5E5E5]">Typical Use Case</td>
+                        <td className="p-3 border-r border-[#E5E5E5]">Mathematical constants, max supply, decimals</td>
                         <td className="p-3">Administrator address, oracle address, duration</td>
                       </tr>
                     </tbody>
@@ -1160,7 +1160,7 @@ forge create src/StudentRegistry.sol:StudentRegistry \
             </section>
 
             {/* 7.9 Solidity Functions */}
-            <section className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Section 7.9 • Function Architecture &amp; Visibility
@@ -1174,43 +1174,43 @@ forge create src/StudentRegistry.sol:StudentRegistry \
                 <div>
                   <h3 className="text-base font-bold text-neutral-900 mb-2">7.9.6 Function Visibility Comparison</h3>
                   <div className="overflow-x-auto">
-                    <table className="w-full text-xs text-left border-collapse border border-[#e7e3da]">
-                      <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#e7e3da]">
+                    <table className="w-full text-xs text-left border-collapse border border-[#E5E5E5]">
+                      <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#E5E5E5]">
                         <tr>
-                          <th className="p-3 border-r border-[#e7e3da]">Visibility</th>
-                          <th className="p-3 border-r border-[#e7e3da]">Inside Contract</th>
-                          <th className="p-3 border-r border-[#e7e3da]">Derived Contracts</th>
-                          <th className="p-3 border-r border-[#e7e3da]">External Callers</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">Visibility</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">Inside Contract</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">Derived Contracts</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">External Callers</th>
                           <th className="p-3">Calldata Handling</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#ece8de]">
                         <tr>
-                          <td className="p-3 font-bold text-orange-600 border-r border-[#e7e3da]">public</td>
-                          <td className="p-3 border-r border-[#e7e3da] text-emerald-600 font-bold">Yes</td>
-                          <td className="p-3 border-r border-[#e7e3da] text-emerald-600 font-bold">Yes</td>
-                          <td className="p-3 border-r border-[#e7e3da] text-emerald-600 font-bold">Yes</td>
+                          <td className="p-3 font-bold text-orange-600 border-r border-[#E5E5E5]">public</td>
+                          <td className="p-3 border-r border-[#E5E5E5] text-emerald-600 font-bold">Yes</td>
+                          <td className="p-3 border-r border-[#E5E5E5] text-emerald-600 font-bold">Yes</td>
+                          <td className="p-3 border-r border-[#E5E5E5] text-emerald-600 font-bold">Yes</td>
                           <td className="p-3">Parameters copied to memory for internal calls</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600 border-r border-[#e7e3da]">external</td>
-                          <td className="p-3 border-r border-[#e7e3da] text-stone-500">Only via this.f()</td>
-                          <td className="p-3 border-r border-[#e7e3da] text-stone-500">Only via this.f()</td>
-                          <td className="p-3 border-r border-[#e7e3da] text-emerald-600 font-bold">Yes</td>
+                          <td className="p-3 font-bold text-orange-600 border-r border-[#E5E5E5]">external</td>
+                          <td className="p-3 border-r border-[#E5E5E5] text-[#6B6B6B]">Only via this.f()</td>
+                          <td className="p-3 border-r border-[#E5E5E5] text-[#6B6B6B]">Only via this.f()</td>
+                          <td className="p-3 border-r border-[#E5E5E5] text-emerald-600 font-bold">Yes</td>
                           <td className="p-3 font-semibold text-emerald-700">Cheapest: reads directly from calldata</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-neutral-800 border-r border-[#e7e3da]">internal</td>
-                          <td className="p-3 border-r border-[#e7e3da] text-emerald-600 font-bold">Yes</td>
-                          <td className="p-3 border-r border-[#e7e3da] text-emerald-600 font-bold">Yes</td>
-                          <td className="p-3 border-r border-[#e7e3da] text-rose-600 font-bold">No</td>
+                          <td className="p-3 font-bold text-neutral-800 border-r border-[#E5E5E5]">internal</td>
+                          <td className="p-3 border-r border-[#E5E5E5] text-emerald-600 font-bold">Yes</td>
+                          <td className="p-3 border-r border-[#E5E5E5] text-emerald-600 font-bold">Yes</td>
+                          <td className="p-3 border-r border-[#E5E5E5] text-rose-600 font-bold">No</td>
                           <td className="p-3">JUMP label within bytecode; zero ABI overhead</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-neutral-800 border-r border-[#e7e3da]">private</td>
-                          <td className="p-3 border-r border-[#e7e3da] text-emerald-600 font-bold">Yes</td>
-                          <td className="p-3 border-r border-[#e7e3da] text-rose-600 font-bold">No</td>
-                          <td className="p-3 border-r border-[#e7e3da] text-rose-600 font-bold">No</td>
+                          <td className="p-3 font-bold text-neutral-800 border-r border-[#E5E5E5]">private</td>
+                          <td className="p-3 border-r border-[#E5E5E5] text-emerald-600 font-bold">Yes</td>
+                          <td className="p-3 border-r border-[#E5E5E5] text-rose-600 font-bold">No</td>
+                          <td className="p-3 border-r border-[#E5E5E5] text-rose-600 font-bold">No</td>
                           <td className="p-3">Restricted strictly to the declaring contract</td>
                         </tr>
                       </tbody>
@@ -1221,7 +1221,7 @@ forge create src/StudentRegistry.sol:StudentRegistry \
             </section>
 
             {/* 7.10 Function Mutability */}
-            <section className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Section 7.10 • State Mutability
@@ -1233,43 +1233,43 @@ forge create src/StudentRegistry.sol:StudentRegistry \
 
               <div className="space-y-4 text-sm text-neutral-700 leading-relaxed">
                 <div className="overflow-x-auto">
-                  <table className="w-full text-xs text-left border-collapse border border-[#e7e3da]">
-                    <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#e7e3da]">
+                  <table className="w-full text-xs text-left border-collapse border border-[#E5E5E5]">
+                    <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#E5E5E5]">
                       <tr>
-                        <th className="p-3 border-r border-[#e7e3da]">Mutability</th>
-                        <th className="p-3 border-r border-[#e7e3da]">Reads Blockchain State?</th>
-                        <th className="p-3 border-r border-[#e7e3da]">Modifies Blockchain State?</th>
-                        <th className="p-3 border-r border-[#e7e3da]">Accepts Ether (msg.value)?</th>
+                        <th className="p-3 border-r border-[#E5E5E5]">Mutability</th>
+                        <th className="p-3 border-r border-[#E5E5E5]">Reads Blockchain State?</th>
+                        <th className="p-3 border-r border-[#E5E5E5]">Modifies Blockchain State?</th>
+                        <th className="p-3 border-r border-[#E5E5E5]">Accepts Ether (msg.value)?</th>
                         <th className="p-3">Invocation Mechanism</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#ece8de]">
                       <tr>
-                        <td className="p-3 font-bold text-blue-600 border-r border-[#e7e3da]">view</td>
-                        <td className="p-3 border-r border-[#e7e3da] text-emerald-600 font-bold">Yes (SLOAD)</td>
-                        <td className="p-3 border-r border-[#e7e3da] text-rose-600 font-bold">No (STATICCALL)</td>
-                        <td className="p-3 border-r border-[#e7e3da] text-rose-600 font-bold">No</td>
+                        <td className="p-3 font-bold text-[#111111] border-r border-[#E5E5E5]">view</td>
+                        <td className="p-3 border-r border-[#E5E5E5] text-emerald-600 font-bold">Yes (SLOAD)</td>
+                        <td className="p-3 border-r border-[#E5E5E5] text-rose-600 font-bold">No (STATICCALL)</td>
+                        <td className="p-3 border-r border-[#E5E5E5] text-rose-600 font-bold">No</td>
                         <td className="p-3 font-mono">eth_call (Free, off-chain)</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-emerald-600 border-r border-[#e7e3da]">pure</td>
-                        <td className="p-3 border-r border-[#e7e3da] text-rose-600 font-bold">No</td>
-                        <td className="p-3 border-r border-[#e7e3da] text-rose-600 font-bold">No</td>
-                        <td className="p-3 border-r border-[#e7e3da] text-rose-600 font-bold">No</td>
+                        <td className="p-3 font-bold text-emerald-600 border-r border-[#E5E5E5]">pure</td>
+                        <td className="p-3 border-r border-[#E5E5E5] text-rose-600 font-bold">No</td>
+                        <td className="p-3 border-r border-[#E5E5E5] text-rose-600 font-bold">No</td>
+                        <td className="p-3 border-r border-[#E5E5E5] text-rose-600 font-bold">No</td>
                         <td className="p-3 font-mono">eth_call (Free, off-chain)</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-neutral-800 border-r border-[#e7e3da]">default (nonpayable)</td>
-                        <td className="p-3 border-r border-[#e7e3da] text-emerald-600 font-bold">Yes</td>
-                        <td className="p-3 border-r border-[#e7e3da] text-emerald-600 font-bold">Yes (SSTORE)</td>
-                        <td className="p-3 border-r border-[#e7e3da] text-rose-600 font-bold">No (Reverts if msg.value &gt; 0)</td>
+                        <td className="p-3 font-bold text-neutral-800 border-r border-[#E5E5E5]">default (nonpayable)</td>
+                        <td className="p-3 border-r border-[#E5E5E5] text-emerald-600 font-bold">Yes</td>
+                        <td className="p-3 border-r border-[#E5E5E5] text-emerald-600 font-bold">Yes (SSTORE)</td>
+                        <td className="p-3 border-r border-[#E5E5E5] text-rose-600 font-bold">No (Reverts if msg.value &gt; 0)</td>
                         <td className="p-3 font-mono">eth_sendRawTransaction</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-orange-600 border-r border-[#e7e3da]">payable</td>
-                        <td className="p-3 border-r border-[#e7e3da] text-emerald-600 font-bold">Yes</td>
-                        <td className="p-3 border-r border-[#e7e3da] text-emerald-600 font-bold">Yes</td>
-                        <td className="p-3 border-r border-[#e7e3da] text-emerald-600 font-bold">Yes (Deposits ETH)</td>
+                        <td className="p-3 font-bold text-orange-600 border-r border-[#E5E5E5]">payable</td>
+                        <td className="p-3 border-r border-[#E5E5E5] text-emerald-600 font-bold">Yes</td>
+                        <td className="p-3 border-r border-[#E5E5E5] text-emerald-600 font-bold">Yes</td>
+                        <td className="p-3 border-r border-[#E5E5E5] text-emerald-600 font-bold">Yes (Deposits ETH)</td>
                         <td className="p-3 font-mono">eth_sendRawTransaction</td>
                       </tr>
                     </tbody>
@@ -1279,7 +1279,7 @@ forge create src/StudentRegistry.sol:StudentRegistry \
             </section>
 
             {/* 7.11 & 7.12 Constructors and Modifiers */}
-            <section className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Sections 7.11 &amp; 7.12 • Lifecycle &amp; Modifiers
@@ -1302,7 +1302,7 @@ forge create src/StudentRegistry.sol:StudentRegistry \
                   <p>
                     Modifiers wrap function execution to enforce prerequisites declaratively. The merge symbol (<code>_;</code>) specifies where the modified function body is inserted:
                   </p>
-                  <div className="bg-stone-900 text-stone-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed mt-2">
+                  <div className="bg-[#111111] text-neutral-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed mt-2">
                     <pre className="overflow-x-auto [scrollbar-width:thin]"><code>{`modifier onlyAdministrator() {
     if (msg.sender != administrator) {
         revert Unauthorized(msg.sender);
@@ -1317,7 +1317,7 @@ forge create src/StudentRegistry.sol:StudentRegistry \
                   <p>
                     To defend against reentrancy attacks where a malicious recipient re-calls the withdrawing function before state balances update, use the Checks-Effects-Interactions pattern or a reentrancy mutex modifier:
                   </p>
-                  <div className="bg-stone-900 text-stone-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed mt-2">
+                  <div className="bg-[#111111] text-neutral-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed mt-2">
                     <pre className="overflow-x-auto [scrollbar-width:thin]"><code>{`uint256 private _status = 1; // 1 = NOT_ENTERED, 2 = ENTERED
 
 modifier nonReentrant() {
@@ -1332,7 +1332,7 @@ modifier nonReentrant() {
             </section>
 
             {/* 7.13, 7.14, 7.15 Control Structures, Arrays, Enums & Structs */}
-            <section className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Sections 7.13 – 7.15 • Collections &amp; Compound Types
@@ -1353,32 +1353,32 @@ modifier nonReentrant() {
                 <div>
                   <h3 className="text-base font-bold text-neutral-900 mb-2">7.14.9 Strings vs Bytes Comparison</h3>
                   <div className="overflow-x-auto">
-                    <table className="w-full text-xs text-left border-collapse border border-[#e7e3da]">
-                      <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#e7e3da]">
+                    <table className="w-full text-xs text-left border-collapse border border-[#E5E5E5]">
+                      <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#E5E5E5]">
                         <tr>
-                          <th className="p-3 border-r border-[#e7e3da]">Property</th>
-                          <th className="p-3 border-r border-[#e7e3da]">bytes32</th>
-                          <th className="p-3 border-r border-[#e7e3da]">bytes (Dynamic)</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">Property</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">bytes32</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">bytes (Dynamic)</th>
                           <th className="p-3">string</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#ece8de]">
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">Storage Size</td>
-                          <td className="p-3 border-r border-[#e7e3da] font-bold text-emerald-600">Exactly 1 slot (32 bytes)</td>
-                          <td className="p-3 border-r border-[#e7e3da]">Slot holds length + data in keccak slot</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">Storage Size</td>
+                          <td className="p-3 border-r border-[#E5E5E5] font-bold text-emerald-600">Exactly 1 slot (32 bytes)</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">Slot holds length + data in keccak slot</td>
                           <td className="p-3">Slot holds length + UTF-8 bytes</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">Gas Efficiency</td>
-                          <td className="p-3 border-r border-[#e7e3da] text-emerald-600 font-bold">Highest</td>
-                          <td className="p-3 border-r border-[#e7e3da]">Moderate</td>
-                          <td className="p-3 text-stone-500">Lower (No direct slice/index)</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">Gas Efficiency</td>
+                          <td className="p-3 border-r border-[#E5E5E5] text-emerald-600 font-bold">Highest</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">Moderate</td>
+                          <td className="p-3 text-[#6B6B6B]">Lower (No direct slice/index)</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">Index Access</td>
-                          <td className="p-3 border-r border-[#e7e3da]">b[i] supported</td>
-                          <td className="p-3 border-r border-[#e7e3da]">b[i] supported</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">Index Access</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">b[i] supported</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">b[i] supported</td>
                           <td className="p-3 text-rose-600 font-semibold">Requires bytes(s)[i] casting</td>
                         </tr>
                       </tbody>
@@ -1389,28 +1389,28 @@ modifier nonReentrant() {
                 <div>
                   <h3 className="text-base font-bold text-neutral-900 mb-2">7.15.8 Enum vs Struct Comparison</h3>
                   <div className="overflow-x-auto">
-                    <table className="w-full text-xs text-left border-collapse border border-[#e7e3da]">
-                      <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#e7e3da]">
+                    <table className="w-full text-xs text-left border-collapse border border-[#E5E5E5]">
+                      <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#E5E5E5]">
                         <tr>
-                          <th className="p-3 border-r border-[#e7e3da]">Property</th>
-                          <th className="p-3 border-r border-[#e7e3da]">enum</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">Property</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">enum</th>
                           <th className="p-3">struct</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#ece8de]">
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">Representation</td>
-                          <td className="p-3 border-r border-[#e7e3da]">Underlying integer (uint8)</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">Representation</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">Underlying integer (uint8)</td>
                           <td className="p-3">Collection of heterogeneous fields</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">Purpose</td>
-                          <td className="p-3 border-r border-[#e7e3da]">Finite state machine tracking</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">Purpose</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">Finite state machine tracking</td>
                           <td className="p-3">Complex domain object modeling</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">Storage Size</td>
-                          <td className="p-3 border-r border-[#e7e3da]">1 byte (packs with adjacent fields)</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">Storage Size</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">1 byte (packs with adjacent fields)</td>
                           <td className="p-3">Depends on field layout &amp; packing rules</td>
                         </tr>
                       </tbody>
@@ -1421,7 +1421,7 @@ modifier nonReentrant() {
             </section>
 
             {/* 7.16 Solidity Mapping Architecture */}
-            <section className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Section 7.16 • Storage Layout &amp; Hash Slots
@@ -1437,7 +1437,7 @@ modifier nonReentrant() {
                   <p>
                     A mapping does not store keys or keep track of length. Instead, any key's storage location is calculated mathematically using Keccak-256 hashing:
                   </p>
-                  <div className="bg-stone-900 text-stone-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed my-2">
+                  <div className="bg-[#111111] text-neutral-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed my-2">
                     <pre className="overflow-x-auto [scrollbar-width:thin]"><code>{`slot_address = keccak256(abi.encode(key, mapping_declaration_slot))`}</code></pre>
                   </div>
                   <p>
@@ -1448,7 +1448,7 @@ modifier nonReentrant() {
             </section>
 
             {/* 7.17 Solidity Events and Blockchain Logs */}
-            <section className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Section 7.17 • Event Logging &amp; Off-Chain Indexing
@@ -1474,28 +1474,28 @@ modifier nonReentrant() {
                 <div>
                   <h3 className="text-base font-bold text-neutral-900 mb-2">7.17.7 Events vs Storage Comparison</h3>
                   <div className="overflow-x-auto">
-                    <table className="w-full text-xs text-left border-collapse border border-[#e7e3da]">
-                      <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#e7e3da]">
+                    <table className="w-full text-xs text-left border-collapse border border-[#E5E5E5]">
+                      <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#E5E5E5]">
                         <tr>
-                          <th className="p-3 border-r border-[#e7e3da]">Feature</th>
-                          <th className="p-3 border-r border-[#e7e3da]">Event Logs</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">Feature</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">Event Logs</th>
                           <th className="p-3">Contract Storage</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#ece8de]">
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">Gas Cost</td>
-                          <td className="p-3 border-r border-[#e7e3da] font-bold text-emerald-600">~375 gas base + 8 gas/byte</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">Gas Cost</td>
+                          <td className="p-3 border-r border-[#E5E5E5] font-bold text-emerald-600">~375 gas base + 8 gas/byte</td>
                           <td className="p-3 font-bold text-rose-600">20,000 gas initial write (SSTORE)</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">Read Access from Solidity</td>
-                          <td className="p-3 border-r border-[#e7e3da] text-rose-600 font-semibold">No (Invisible to smart contracts)</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">Read Access from Solidity</td>
+                          <td className="p-3 border-r border-[#E5E5E5] text-rose-600 font-semibold">No (Invisible to smart contracts)</td>
                           <td className="p-3 text-emerald-600 font-bold">Yes (Any contract function can read)</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">Off-Chain Indexing</td>
-                          <td className="p-3 border-r border-[#e7e3da] text-emerald-600 font-bold">Optimal for Subgraphs &amp; frontends</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">Off-Chain Indexing</td>
+                          <td className="p-3 border-r border-[#E5E5E5] text-emerald-600 font-bold">Optimal for Subgraphs &amp; frontends</td>
                           <td className="p-3">Requires explicit getter calls</td>
                         </tr>
                       </tbody>
@@ -1506,7 +1506,7 @@ modifier nonReentrant() {
             </section>
 
             {/* 7.18 require, revert, assert and Custom Errors */}
-            <section className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Section 7.18 • Error Handling &amp; Gas Optimization
@@ -1520,33 +1520,33 @@ modifier nonReentrant() {
                 <div>
                   <h3 className="text-base font-bold text-neutral-900 mb-2">7.18.6 Error Mechanisms Comparison</h3>
                   <div className="overflow-x-auto">
-                    <table className="w-full text-xs text-left border-collapse border border-[#e7e3da]">
-                      <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#e7e3da]">
+                    <table className="w-full text-xs text-left border-collapse border border-[#E5E5E5]">
+                      <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#E5E5E5]">
                         <tr>
-                          <th className="p-3 border-r border-[#e7e3da]">Mechanism</th>
-                          <th className="p-3 border-r border-[#e7e3da]">EVM Opcode</th>
-                          <th className="p-3 border-r border-[#e7e3da]">Gas Refunded?</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">Mechanism</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">EVM Opcode</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">Gas Refunded?</th>
                           <th className="p-3">Recommended Use Case</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#ece8de]">
                         <tr>
-                          <td className="p-3 font-bold text-orange-600 border-r border-[#e7e3da]">Custom Error (revert Error())</td>
-                          <td className="p-3 border-r border-[#e7e3da] font-mono">REVERT (0xFD)</td>
-                          <td className="p-3 border-r border-[#e7e3da] text-emerald-600 font-bold">Yes (All unused gas)</td>
+                          <td className="p-3 font-bold text-orange-600 border-r border-[#E5E5E5]">Custom Error (revert Error())</td>
+                          <td className="p-3 border-r border-[#E5E5E5] font-mono">REVERT (0xFD)</td>
+                          <td className="p-3 border-r border-[#E5E5E5] text-emerald-600 font-bold">Yes (All unused gas)</td>
                           <td className="p-3 font-semibold text-emerald-700">Best Practice: Minimal bytecode + dynamic error params</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-neutral-800 border-r border-[#e7e3da]">require(cond, "string")</td>
-                          <td className="p-3 border-r border-[#e7e3da] font-mono">REVERT (0xFD)</td>
-                          <td className="p-3 border-r border-[#e7e3da] text-emerald-600 font-bold">Yes</td>
-                          <td className="p-3 text-stone-500">Legacy: String message stores costly bytes in runtime code</td>
+                          <td className="p-3 font-bold text-neutral-800 border-r border-[#E5E5E5]">require(cond, "string")</td>
+                          <td className="p-3 border-r border-[#E5E5E5] font-mono">REVERT (0xFD)</td>
+                          <td className="p-3 border-r border-[#E5E5E5] text-emerald-600 font-bold">Yes</td>
+                          <td className="p-3 text-[#6B6B6B]">Legacy: String message stores costly bytes in runtime code</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-rose-600 border-r border-[#e7e3da]">assert(cond)</td>
-                          <td className="p-3 border-r border-[#e7e3da] font-mono">INVALID / Panic(0x01)</td>
-                          <td className="p-3 border-r border-[#e7e3da] text-rose-600 font-bold">Consumes all gas (historically)</td>
-                          <td className="p-3 text-stone-700">Internal invariant testing; should never trigger in production</td>
+                          <td className="p-3 font-bold text-rose-600 border-r border-[#E5E5E5]">assert(cond)</td>
+                          <td className="p-3 border-r border-[#E5E5E5] font-mono">INVALID / Panic(0x01)</td>
+                          <td className="p-3 border-r border-[#E5E5E5] text-rose-600 font-bold">Consumes all gas (historically)</td>
+                          <td className="p-3 text-[#555555]">Internal invariant testing; should never trigger in production</td>
                         </tr>
                       </tbody>
                     </table>
@@ -1556,7 +1556,7 @@ modifier nonReentrant() {
             </section>
 
             {/* 7.19 & 7.20 ETH Payments and Fallback Architecture */}
-            <section className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Sections 7.19 &amp; 7.20 • Ether Transfers &amp; Fallback
@@ -1588,28 +1588,28 @@ modifier nonReentrant() {
                 <div>
                   <h3 className="text-base font-bold text-neutral-900 mb-2">7.20.5 receive() vs fallback() Comparison</h3>
                   <div className="overflow-x-auto">
-                    <table className="w-full text-xs text-left border-collapse border border-[#e7e3da]">
-                      <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#e7e3da]">
+                    <table className="w-full text-xs text-left border-collapse border border-[#E5E5E5]">
+                      <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#E5E5E5]">
                         <tr>
-                          <th className="p-3 border-r border-[#e7e3da]">Condition</th>
-                          <th className="p-3 border-r border-[#e7e3da]">Executed Function</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">Condition</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">Executed Function</th>
                           <th className="p-3">Calldata &amp; Payment Status</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#ece8de]">
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">msg.data is empty &amp; ETH sent</td>
-                          <td className="p-3 border-r border-[#e7e3da] font-mono text-orange-600 font-bold">receive() external payable</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">msg.data is empty &amp; ETH sent</td>
+                          <td className="p-3 border-r border-[#E5E5E5] font-mono text-orange-600 font-bold">receive() external payable</td>
                           <td className="p-3">Must exist; if missing, falls back to fallback()</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">msg.data is not empty &amp; selector unmatched</td>
-                          <td className="p-3 border-r border-[#e7e3da] font-mono text-blue-600 font-bold">fallback() external [payable]</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">msg.data is not empty &amp; selector unmatched</td>
+                          <td className="p-3 border-r border-[#E5E5E5] font-mono text-[#111111] font-bold">fallback() external [payable]</td>
                           <td className="p-3">Executed on proxy delegatecalls or unknown function calls</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">Neither function defined &amp; ETH sent</td>
-                          <td className="p-3 border-r border-[#e7e3da] font-bold text-rose-600">Transaction Reverts</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">Neither function defined &amp; ETH sent</td>
+                          <td className="p-3 border-r border-[#E5E5E5] font-bold text-rose-600">Transaction Reverts</td>
                           <td className="p-3">Contract rejects plain Ether transfers</td>
                         </tr>
                       </tbody>
@@ -1620,7 +1620,7 @@ modifier nonReentrant() {
             </section>
 
             {/* 7.21 Compiling, Testing and Deploying Solidity Contracts */}
-            <section className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Section 7.21 • Deployment &amp; RPC Interaction
@@ -1634,7 +1634,7 @@ modifier nonReentrant() {
                 <p>
                   Deploying smart contracts requires compile-time artifact generation followed by an on-chain transaction. Using Foundry's CLI suite:
                 </p>
-                <div className="bg-stone-900 text-stone-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed">
+                <div className="bg-[#111111] text-neutral-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed">
                   <pre className="overflow-x-auto [scrollbar-width:thin]"><code>{`# 1. Compile all contracts in project
 forge build
 
@@ -1665,7 +1665,7 @@ cast send <CONTRACT_ADDRESS> "registerStudent(bytes32,string)" \
         {activeTab === "interactive-tools" && (
           <div className="space-y-10">
             {/* Tool 1: Interactive Solidity Contract Simulator */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 shadow-sm">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#ece8de] gap-3">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600">
@@ -1876,7 +1876,7 @@ cast send <CONTRACT_ADDRESS> "registerStudent(bytes32,string)" \
             </div>
 
             {/* Tool 2: Solidity Data Type & Storage Packing Inspector */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 shadow-sm">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#ece8de] gap-3">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600">
@@ -1934,7 +1934,7 @@ cast send <CONTRACT_ADDRESS> "registerStudent(bytes32,string)" \
             </div>
 
             {/* Tool 3: ETH Denomination & Gas Converter */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 shadow-sm">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#ece8de] gap-3">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600">
@@ -1986,7 +1986,7 @@ cast send <CONTRACT_ADDRESS> "registerStudent(bytes32,string)" \
                 </div>
                 <div className="p-3 bg-neutral-950 text-neutral-200 rounded-xl border border-neutral-800">
                   <span className="text-neutral-500 block text-[10px]">IN GWEI (10^9)</span>
-                  <span className="text-blue-400 font-bold">{ethConversions.gwei} gwei</span>
+                  <span className="text-neutral-300 font-bold">{ethConversions.gwei} gwei</span>
                 </div>
                 <div className="p-3 bg-orange-50 border border-orange-200 rounded-xl text-orange-950">
                   <span className="text-orange-700 block text-[10px] font-sans font-semibold">TOTAL TRANSACTION GAS COST</span>
@@ -1996,7 +1996,7 @@ cast send <CONTRACT_ADDRESS> "registerStudent(bytes32,string)" \
             </div>
 
             {/* Tool 4: Event Log & Topic Inspector */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 shadow-sm">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#ece8de] gap-3">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600">
@@ -2043,7 +2043,7 @@ cast send <CONTRACT_ADDRESS> "registerStudent(bytes32,string)" \
                   ) : (
                     <div className="space-y-1">
                       {EVENT_PRESETS[selectedEventIndex].indexed.map((p, i) => (
-                        <div key={i} className="text-blue-400">Topic {i + 1}: {p}</div>
+                        <div key={i} className="text-neutral-300">Topic {i + 1}: {p}</div>
                       ))}
                     </div>
                   )}
@@ -2068,7 +2068,7 @@ cast send <CONTRACT_ADDRESS> "registerStudent(bytes32,string)" \
         {activeTab === "labs-code" && (
           <div className="space-y-12">
             {/* 7.22 Project 1: Student Registration Smart Contract */}
-            <section className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
@@ -2080,7 +2080,7 @@ cast send <CONTRACT_ADDRESS> "registerStudent(bytes32,string)" \
                 </div>
                 <button
                   onClick={() => copyCode("student-reg-sol", STUDENT_REGISTRY_SOL)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#e7e3da] bg-[#fbfaf7] text-xs font-bold text-neutral-700 hover:text-orange-600 transition cursor-pointer self-start sm:self-auto"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E5E5] bg-[#fbfaf7] text-xs font-bold text-neutral-700 hover:text-orange-600 transition cursor-pointer self-start sm:self-auto"
                 >
                   {copiedSnippet === "student-reg-sol" ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
                   <span>{copiedSnippet === "student-reg-sol" ? "Copied Contract" : "Copy StudentRegistry.sol"}</span>
@@ -2092,7 +2092,7 @@ cast send <CONTRACT_ADDRESS> "registerStudent(bytes32,string)" \
               </p>
 
               {/* Contract Code Block */}
-              <div className="bg-stone-900 text-stone-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed max-h-96">
+              <div className="bg-[#111111] text-neutral-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed max-h-96">
                 <pre className="overflow-x-auto [scrollbar-width:thin]"><code>{`// SPDX-License-Identifier: MIT
 pragma solidity 0.8.38;
 
@@ -2199,67 +2199,67 @@ contract StudentRegistry {
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1.5 font-mono">
                     <span className="font-bold text-orange-600 block font-sans">Step 1: Launch Local Anvil Blockchain Node</span>
                     <p className="font-sans text-neutral-600">Spin up an instant local EVM state machine on port 8545 with 10 pre-funded test accounts.</p>
-                    <code className="bg-stone-900 text-stone-100 p-2 rounded block">anvil</code>
+                    <code className="bg-[#111111] text-neutral-100 p-2 rounded block">anvil</code>
                   </div>
 
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1.5 font-mono">
                     <span className="font-bold text-orange-600 block font-sans">Step 2: Configure Environment Variables</span>
                     <p className="font-sans text-neutral-600">Export private keys for Admin (Account 0) and Alice (Account 1).</p>
-                    <code className="bg-stone-900 text-stone-100 p-2 rounded block">export ADMIN_KEY=0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
+                    <code className="bg-[#111111] text-neutral-100 p-2 rounded block">export ADMIN_KEY=0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
 export ALICE_KEY=0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d
 export RPC=http://127.0.0.1:8545</code>
                   </div>
 
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1.5 font-mono">
                     <span className="font-bold text-orange-600 block font-sans">Step 3: Deploy StudentRegistry with Forge</span>
-                    <code className="bg-stone-900 text-stone-100 p-2 rounded block">forge create src/StudentRegistry.sol:StudentRegistry --private-key $ADMIN_KEY --rpc-url $RPC
+                    <code className="bg-[#111111] text-neutral-100 p-2 rounded block">forge create src/StudentRegistry.sol:StudentRegistry --private-key $ADMIN_KEY --rpc-url $RPC
 # Export deployed address
 export REGISTRY_ADDR=&lt;DEPLOYED_CONTRACT_ADDRESS&gt;</code>
                   </div>
 
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1.5 font-mono">
                     <span className="font-bold text-orange-600 block font-sans">Step 4: Query Initial Registrations Count</span>
-                    <code className="bg-stone-900 text-stone-100 p-2 rounded block">cast call $REGISTRY_ADDR "totalRegistrations()(uint256)" --rpc-url $RPC
+                    <code className="bg-[#111111] text-neutral-100 p-2 rounded block">cast call $REGISTRY_ADDR "totalRegistrations()(uint256)" --rpc-url $RPC
 # Output: 0</code>
                   </div>
 
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1.5 font-mono">
                     <span className="font-bold text-orange-600 block font-sans">Step 5: Alice Registers As a Student</span>
-                    <code className="bg-stone-900 text-stone-100 p-2 rounded block">cast send $REGISTRY_ADDR "registerStudent(bytes32,string)" \
+                    <code className="bg-[#111111] text-neutral-100 p-2 rounded block">cast send $REGISTRY_ADDR "registerStudent(bytes32,string)" \
   "0x53545544454e5430303100000000000000000000000000000000000000000000" "Alice Smith" \
   --private-key $ALICE_KEY --rpc-url $RPC</code>
                   </div>
 
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1.5 font-mono">
                     <span className="font-bold text-orange-600 block font-sans">Step 6: Query Alice's Student Record</span>
-                    <code className="bg-stone-900 text-stone-100 p-2 rounded block">cast call $REGISTRY_ADDR "getStudent(address)((bytes32,string,uint64,uint8))" 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 --rpc-url $RPC
+                    <code className="bg-[#111111] text-neutral-100 p-2 rounded block">cast call $REGISTRY_ADDR "getStudent(address)((bytes32,string,uint64,uint8))" 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 --rpc-url $RPC
 # Output: (0x5354..., "Alice Smith", 1731..., 1 [Pending])</code>
                   </div>
 
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1.5 font-mono">
                     <span className="font-bold text-orange-600 block font-sans">Step 7: Admin Approves Alice's Enrollment</span>
-                    <code className="bg-stone-900 text-stone-100 p-2 rounded block">cast send $REGISTRY_ADDR "approveStudent(address)" 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 \
+                    <code className="bg-[#111111] text-neutral-100 p-2 rounded block">cast send $REGISTRY_ADDR "approveStudent(address)" 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 \
   --private-key $ADMIN_KEY --rpc-url $RPC</code>
                   </div>
 
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1.5 font-mono">
                     <span className="font-bold text-rose-600 block font-sans">Step 8: Verify Unauthorized Caller Rejection</span>
                     <p className="font-sans text-neutral-600">Attempt to call approveStudent from Alice's key. The EVM reverts with custom error Unauthorized(0x7099...).</p>
-                    <code className="bg-stone-900 text-stone-100 p-2 rounded block">cast send $REGISTRY_ADDR "approveStudent(address)" 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 \
+                    <code className="bg-[#111111] text-neutral-100 p-2 rounded block">cast send $REGISTRY_ADDR "approveStudent(address)" 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 \
   --private-key $ALICE_KEY --rpc-url $RPC
 # Transaction Reverted: Custom Error Unauthorized(0x7099...)</code>
                   </div>
 
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1.5 font-mono">
                     <span className="font-bold text-orange-600 block font-sans">Step 9: Inspect Emitted Event Logs in Receipt</span>
-                    <code className="bg-stone-900 text-stone-100 p-2 rounded block">cast receipt &lt;TX_HASH&gt; --rpc-url $RPC</code>
+                    <code className="bg-[#111111] text-neutral-100 p-2 rounded block">cast receipt &lt;TX_HASH&gt; --rpc-url $RPC</code>
                   </div>
                 </div>
               </div>
             </section>
 
             {/* 7.23 Project 2: Decentralized Voting System */}
-            <section className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
@@ -2271,7 +2271,7 @@ export REGISTRY_ADDR=&lt;DEPLOYED_CONTRACT_ADDRESS&gt;</code>
                 </div>
                 <button
                   onClick={() => copyCode("voting-sol", VOTING_SOL)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#e7e3da] bg-[#fbfaf7] text-xs font-bold text-neutral-700 hover:text-orange-600 transition cursor-pointer self-start sm:self-auto"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E5E5] bg-[#fbfaf7] text-xs font-bold text-neutral-700 hover:text-orange-600 transition cursor-pointer self-start sm:self-auto"
                 >
                   {copiedSnippet === "voting-sol" ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
                   <span>{copiedSnippet === "voting-sol" ? "Copied Contract" : "Copy Voting.sol"}</span>
@@ -2283,7 +2283,7 @@ export REGISTRY_ADDR=&lt;DEPLOYED_CONTRACT_ADDRESS&gt;</code>
               </p>
 
               {/* Voting Contract Code Block */}
-              <div className="bg-stone-900 text-stone-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed max-h-96">
+              <div className="bg-[#111111] text-neutral-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed max-h-96">
                 <pre className="overflow-x-auto [scrollbar-width:thin]"><code>{`// SPDX-License-Identifier: MIT
 pragma solidity 0.8.38;
 
@@ -2441,58 +2441,58 @@ contract Voting {
                 <div className="space-y-3 text-xs font-mono">
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1">
                     <span className="font-bold text-orange-600 block font-sans">1. Deploy Contract</span>
-                    <code className="bg-stone-900 text-stone-100 p-2 rounded block">forge create src/Voting.sol:Voting --private-key $ADMIN_KEY --rpc-url $RPC
+                    <code className="bg-[#111111] text-neutral-100 p-2 rounded block">forge create src/Voting.sol:Voting --private-key $ADMIN_KEY --rpc-url $RPC
 export VOTING_ADDR=&lt;DEPLOYED_ADDRESS&gt;</code>
                   </div>
 
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1">
                     <span className="font-bold text-orange-600 block font-sans">2. Register Candidates</span>
-                    <code className="bg-stone-900 text-stone-100 p-2 rounded block">cast send $VOTING_ADDR "addCandidate(string)" "Alice" --private-key $ADMIN_KEY --rpc-url $RPC
+                    <code className="bg-[#111111] text-neutral-100 p-2 rounded block">cast send $VOTING_ADDR "addCandidate(string)" "Alice" --private-key $ADMIN_KEY --rpc-url $RPC
 cast send $VOTING_ADDR "addCandidate(string)" "Bob" --private-key $ADMIN_KEY --rpc-url $RPC</code>
                   </div>
 
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1">
                     <span className="font-bold text-orange-600 block font-sans">3. Authorize Eligible Voters</span>
-                    <code className="bg-stone-900 text-stone-100 p-2 rounded block">cast send $VOTING_ADDR "authorizeVoter(address)" 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 --private-key $ADMIN_KEY --rpc-url $RPC
+                    <code className="bg-[#111111] text-neutral-100 p-2 rounded block">cast send $VOTING_ADDR "authorizeVoter(address)" 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 --private-key $ADMIN_KEY --rpc-url $RPC
 cast send $VOTING_ADDR "authorizeVoter(address)" 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC --private-key $ADMIN_KEY --rpc-url $RPC</code>
                   </div>
 
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1">
                     <span className="font-bold text-orange-600 block font-sans">4. Start 1-Day Election Window</span>
-                    <code className="bg-stone-900 text-stone-100 p-2 rounded block">cast send $VOTING_ADDR "startVoting(uint256)" 86400 --private-key $ADMIN_KEY --rpc-url $RPC</code>
+                    <code className="bg-[#111111] text-neutral-100 p-2 rounded block">cast send $VOTING_ADDR "startVoting(uint256)" 86400 --private-key $ADMIN_KEY --rpc-url $RPC</code>
                   </div>
 
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1">
                     <span className="font-bold text-orange-600 block font-sans">5. Voter Alice Casts Ballot for Candidate 1</span>
-                    <code className="bg-stone-900 text-stone-100 p-2 rounded block">cast send $VOTING_ADDR "vote(uint256)" 1 --private-key $ALICE_KEY --rpc-url $RPC</code>
+                    <code className="bg-[#111111] text-neutral-100 p-2 rounded block">cast send $VOTING_ADDR "vote(uint256)" 1 --private-key $ALICE_KEY --rpc-url $RPC</code>
                   </div>
 
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1">
                     <span className="font-bold text-rose-600 block font-sans">6. Verify Double-Voting Prevention</span>
-                    <code className="bg-stone-900 text-stone-100 p-2 rounded block">cast send $VOTING_ADDR "vote(uint256)" 2 --private-key $ALICE_KEY --rpc-url $RPC
+                    <code className="bg-[#111111] text-neutral-100 p-2 rounded block">cast send $VOTING_ADDR "vote(uint256)" 2 --private-key $ALICE_KEY --rpc-url $RPC
 # Reverted with Custom Error AlreadyVoted()</code>
                   </div>
 
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1">
                     <span className="font-bold text-orange-600 block font-sans">7. Voter Bob Casts Ballot for Candidate 1</span>
-                    <code className="bg-stone-900 text-stone-100 p-2 rounded block">cast send $VOTING_ADDR "vote(uint256)" 1 --private-key $BOB_KEY --rpc-url $RPC</code>
+                    <code className="bg-[#111111] text-neutral-100 p-2 rounded block">cast send $VOTING_ADDR "vote(uint256)" 1 --private-key $BOB_KEY --rpc-url $RPC</code>
                   </div>
 
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1">
                     <span className="font-bold text-orange-600 block font-sans">8. Warp EVM Timestamp Forward 24 Hours</span>
                     <p className="font-sans text-neutral-600">Simulate time passing on the Anvil local chain using RPC calls.</p>
-                    <code className="bg-stone-900 text-stone-100 p-2 rounded block">cast rpc evm_increaseTime 86400 --rpc-url $RPC
+                    <code className="bg-[#111111] text-neutral-100 p-2 rounded block">cast rpc evm_increaseTime 86400 --rpc-url $RPC
 cast rpc evm_mine --rpc-url $RPC</code>
                   </div>
 
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1">
                     <span className="font-bold text-orange-600 block font-sans">9. Finalize Election</span>
-                    <code className="bg-stone-900 text-stone-100 p-2 rounded block">cast send $VOTING_ADDR "endVoting()" --private-key $ADMIN_KEY --rpc-url $RPC</code>
+                    <code className="bg-[#111111] text-neutral-100 p-2 rounded block">cast send $VOTING_ADDR "endVoting()" --private-key $ADMIN_KEY --rpc-url $RPC</code>
                   </div>
 
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1">
                     <span className="font-bold text-emerald-600 block font-sans">10. Query Winning Candidate &amp; Tallies</span>
-                    <code className="bg-stone-900 text-stone-100 p-2 rounded block">cast call $VOTING_ADDR "getWinner()(uint256,string,uint256,bool)" --rpc-url $RPC
+                    <code className="bg-[#111111] text-neutral-100 p-2 rounded block">cast call $VOTING_ADDR "getWinner()(uint256,string,uint256,bool)" --rpc-url $RPC
 # Output: (1, "Alice", 2, false)</code>
                   </div>
                 </div>
@@ -2500,7 +2500,7 @@ cast rpc evm_mine --rpc-url $RPC</code>
             </section>
 
             {/* 7.24 Solidity Testing and Secure Development */}
-            <section className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Section 7.24 • Automated Testing &amp; Security Auditing
@@ -2529,7 +2529,7 @@ cast rpc evm_mine --rpc-url $RPC</code>
                       <Copy size={12} /> Copy Test
                     </button>
                   </div>
-                  <div className="bg-stone-900 text-stone-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed max-h-64">
+                  <div className="bg-[#111111] text-neutral-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed max-h-64">
                     <pre className="overflow-x-auto [scrollbar-width:thin]"><code>{`// SPDX-License-Identifier: MIT
 pragma solidity 0.8.38;
 
@@ -2584,53 +2584,53 @@ contract StudentRegistryTest is Test {
                 <div>
                   <h3 className="text-base font-bold text-neutral-900 mb-2">7.24.5 Important Test Categories</h3>
                   <div className="overflow-x-auto">
-                    <table className="w-full text-xs text-left border-collapse border border-[#e7e3da]">
-                      <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#e7e3da]">
+                    <table className="w-full text-xs text-left border-collapse border border-[#E5E5E5]">
+                      <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#E5E5E5]">
                         <tr>
-                          <th className="p-3 border-r border-[#e7e3da]">Category</th>
-                          <th className="p-3 border-r border-[#e7e3da]">Purpose</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">Category</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">Purpose</th>
                           <th className="p-3">Foundry Cheatcode / Assertion Pattern</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#ece8de]">
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">1. Unit Tests</td>
-                          <td className="p-3 border-r border-[#e7e3da]">Verify state updates and happy paths</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">1. Unit Tests</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">Verify state updates and happy paths</td>
                           <td className="p-3 font-mono">assertEq(actual, expected)</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">2. Edge Cases</td>
-                          <td className="p-3 border-r border-[#e7e3da]">Test 0 values, max bounds, ties</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">2. Edge Cases</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">Test 0 values, max bounds, ties</td>
                           <td className="p-3 font-mono">type(uint256).max, address(0)</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">3. Revert Validation</td>
-                          <td className="p-3 border-r border-[#e7e3da]">Confirm unauthorized actions revert</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">3. Revert Validation</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">Confirm unauthorized actions revert</td>
                           <td className="p-3 font-mono">vm.expectRevert(CustomError.selector)</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">4. Access Control</td>
-                          <td className="p-3 border-r border-[#e7e3da]">Impersonate unauthorized callers</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">4. Access Control</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">Impersonate unauthorized callers</td>
                           <td className="p-3 font-mono">vm.prank(unauthorizedUser)</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">5. Event Verification</td>
-                          <td className="p-3 border-r border-[#e7e3da]">Validate emitted log topics and data</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">5. Event Verification</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">Validate emitted log topics and data</td>
                           <td className="p-3 font-mono">vm.expectEmit(true, true, false, true)</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">6. Time Warping</td>
-                          <td className="p-3 border-r border-[#e7e3da]">Advance block timestamp past deadlines</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">6. Time Warping</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">Advance block timestamp past deadlines</td>
                           <td className="p-3 font-mono">vm.warp(block.timestamp + 1 days)</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">7. Gas Benchmarking</td>
-                          <td className="p-3 border-r border-[#e7e3da]">Track deployment and invocation costs</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">7. Gas Benchmarking</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">Track deployment and invocation costs</td>
                           <td className="p-3 font-mono">forge test --gas-report</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold border-r border-[#e7e3da]">8. Fuzz Testing</td>
-                          <td className="p-3 border-r border-[#e7e3da]">Execute with random inputs generated by Forge</td>
+                          <td className="p-3 font-semibold border-r border-[#E5E5E5]">8. Fuzz Testing</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">Execute with random inputs generated by Forge</td>
                           <td className="p-3 font-mono">function testFuzz(uint256 x) public</td>
                         </tr>
                       </tbody>
@@ -2696,7 +2696,7 @@ contract StudentRegistryTest is Test {
         {activeTab === "quiz" && (
           <div className="space-y-12">
             {/* Header */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm">
               <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                 Section 7.25 • Comprehensive Examination
               </span>
@@ -2724,7 +2724,7 @@ contract StudentRegistryTest is Test {
                   const isCorrect = selected === q.correct;
 
                   return (
-                    <div key={q.id} className="bg-white border border-[#e7e3da] rounded-xl p-5 shadow-2xs space-y-3">
+                    <div key={q.id} className="bg-white border border-[#E5E5E5] rounded-xl p-5 shadow-2xs space-y-3">
                       <div className="flex items-start justify-between gap-3">
                         <span className="text-xs font-bold text-orange-600 font-mono">Question {idx + 1}</span>
                         {hasAnswered && (
@@ -2742,7 +2742,7 @@ contract StudentRegistryTest is Test {
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                         {q.options.map((opt, optIdx) => {
-                          let btnStyle = "bg-[#fbfaf7] border-[#e7e3da] text-neutral-700 hover:bg-[#f0ede6]";
+                          let btnStyle = "bg-[#fbfaf7] border-[#E5E5E5] text-neutral-700 hover:bg-[#f0ede6]";
                           if (hasAnswered) {
                             if (optIdx === q.correct) {
                               btnStyle = "bg-emerald-50 border-emerald-300 text-emerald-900 font-bold";
@@ -2795,7 +2795,7 @@ contract StudentRegistryTest is Test {
                 {SHORT_QUESTIONS.map((sq, idx) => {
                   const isOpen = expandedShort[sq.id];
                   return (
-                    <div key={sq.id} className="bg-white border border-[#e7e3da] rounded-xl overflow-hidden shadow-2xs">
+                    <div key={sq.id} className="bg-white border border-[#E5E5E5] rounded-xl overflow-hidden shadow-2xs">
                       <button
                         onClick={() => toggleShortAnswer(sq.id)}
                         className="w-full p-4 text-left flex items-center justify-between gap-3 hover:bg-[#fbfaf7] transition cursor-pointer"
@@ -2830,13 +2830,13 @@ contract StudentRegistryTest is Test {
                 {TECHNICAL_QUESTIONS.map((tq, idx) => {
                   const isOpen = expandedTech[tq.id];
                   return (
-                    <div key={tq.id} className="bg-white border border-[#e7e3da] rounded-xl overflow-hidden shadow-2xs">
+                    <div key={tq.id} className="bg-white border border-[#E5E5E5] rounded-xl overflow-hidden shadow-2xs">
                       <button
                         onClick={() => toggleTechAnswer(tq.id)}
                         className="w-full p-4 text-left flex items-center justify-between gap-3 hover:bg-[#fbfaf7] transition cursor-pointer"
                       >
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold font-mono text-blue-600">Arch Q{idx + 1}</span>
+                          <span className="text-xs font-bold font-mono text-[#111111]">Arch Q{idx + 1}</span>
                           <span className="text-xs font-semibold text-neutral-900">{tq.question}</span>
                         </div>
                         {isOpen ? <ChevronUp size={16} className="text-neutral-500 shrink-0" /> : <ChevronDown size={16} className="text-neutral-500 shrink-0" />}
@@ -2855,7 +2855,7 @@ contract StudentRegistryTest is Test {
             </div>
 
             {/* PART D: 100-Mark University Grading Rubric */}
-            <section className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Part D • Examination Rubric
@@ -2866,21 +2866,21 @@ contract StudentRegistryTest is Test {
               </div>
 
               <div className="overflow-x-auto">
-                <table className="w-full text-xs text-left border-collapse border border-[#e7e3da]">
-                  <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#e7e3da]">
+                <table className="w-full text-xs text-left border-collapse border border-[#E5E5E5]">
+                  <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#E5E5E5]">
                     <tr>
-                      <th className="p-3 border-r border-[#e7e3da]">Assessment Criteria</th>
-                      <th className="p-3 border-r border-[#e7e3da]">Weight</th>
-                      <th className="p-3 border-r border-[#e7e3da]">Target Competencies &amp; Verification Methods</th>
+                      <th className="p-3 border-r border-[#E5E5E5]">Assessment Criteria</th>
+                      <th className="p-3 border-r border-[#E5E5E5]">Weight</th>
+                      <th className="p-3 border-r border-[#E5E5E5]">Target Competencies &amp; Verification Methods</th>
                       <th className="p-3">Grading Scale (Points)</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#ece8de]">
                     {RUBRIC_ROWS.map((row, idx) => (
                       <tr key={idx}>
-                        <td className="p-3 font-bold text-neutral-900 border-r border-[#e7e3da]">{row.criteria}</td>
-                        <td className="p-3 font-mono font-bold text-orange-600 border-r border-[#e7e3da]">{row.marks}</td>
-                        <td className="p-3 text-neutral-600 border-r border-[#e7e3da]">{row.description}</td>
+                        <td className="p-3 font-bold text-neutral-900 border-r border-[#E5E5E5]">{row.criteria}</td>
+                        <td className="p-3 font-mono font-bold text-orange-600 border-r border-[#E5E5E5]">{row.marks}</td>
+                        <td className="p-3 text-neutral-600 border-r border-[#E5E5E5]">{row.description}</td>
                         <td className="p-3 font-semibold text-neutral-800">{row.gradingScale}</td>
                       </tr>
                     ))}
@@ -2898,7 +2898,7 @@ contract StudentRegistryTest is Test {
         {activeTab === "capstone-checklist" && (
           <div className="space-y-12">
             {/* Recommended Learning Resources */}
-            <section className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Section 7.26 • Authoritative Literature &amp; Tooling
@@ -2913,7 +2913,7 @@ contract StudentRegistryTest is Test {
                   href="https://docs.soliditylang.org/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-xl border border-[#e7e3da] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block"
+                  className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-orange-600 font-mono">Documentation</span>
@@ -2929,7 +2929,7 @@ contract StudentRegistryTest is Test {
                   href="https://github.com/ethereum/solidity"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-xl border border-[#e7e3da] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block"
+                  className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-orange-600 font-mono">Compiler Repository</span>
@@ -2945,7 +2945,7 @@ contract StudentRegistryTest is Test {
                   href="https://book.getfoundry.sh/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-xl border border-[#e7e3da] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block"
+                  className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-orange-600 font-mono">Framework</span>
@@ -2961,7 +2961,7 @@ contract StudentRegistryTest is Test {
                   href="https://docs.openzeppelin.com/contracts/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-xl border border-[#e7e3da] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block"
+                  className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-orange-600 font-mono">Security Standards</span>
@@ -2977,7 +2977,7 @@ contract StudentRegistryTest is Test {
                   href="https://remix.ethereum.org/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-xl border border-[#e7e3da] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block"
+                  className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-orange-600 font-mono">In-Browser IDE</span>
@@ -2993,7 +2993,7 @@ contract StudentRegistryTest is Test {
                   href="https://github.com/ethereumbook/ethereumbook"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-xl border border-[#e7e3da] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block"
+                  className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-orange-600 font-mono">Reference Textbook</span>
@@ -3009,7 +3009,7 @@ contract StudentRegistryTest is Test {
                   href="https://consensys.github.io/smart-contract-best-practices/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-xl border border-[#e7e3da] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block md:col-span-2"
+                  className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block md:col-span-2"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-orange-600 font-mono">Security Guidelines</span>
@@ -3024,7 +3024,7 @@ contract StudentRegistryTest is Test {
             </section>
 
             {/* 26-Objective Student Mastery Checklist */}
-            <section className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#ece8de] pb-4">
                 <div>
                   <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
@@ -3056,20 +3056,20 @@ contract StudentRegistryTest is Test {
                       onClick={() => toggleChecklistItem(idx)}
                       className={`p-3.5 rounded-xl border text-left text-xs transition cursor-pointer flex items-center gap-3 ${
                         isChecked
-                          ? "bg-orange-50/70 border-orange-200 text-stone-900 font-medium"
-                          : "bg-[#fbfaf7] border-[#e7e3da] text-stone-600 hover:bg-[#f0ede6]"
+                          ? "bg-orange-50/70 border-orange-200 text-[#111111] font-medium"
+                          : "bg-[#fbfaf7] border-[#E5E5E5] text-[#555555] hover:bg-[#f0ede6]"
                       }`}
                     >
                       <div
                         className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
                           isChecked
-                            ? "bg-[#f97316] border-[#f97316] text-white"
-                            : "bg-white border-stone-300 text-transparent"
+                            ? "bg-[#FF6B2C] border-[#FF6B2C] text-white"
+                            : "bg-white border-[#D4D4D8] text-transparent"
                         }`}
                       >
                         <Check size={12} strokeWidth={3} />
                       </div>
-                      <span className={isChecked ? "line-through text-stone-500" : ""}>{item}</span>
+                      <span className={isChecked ? "line-through text-[#6B6B6B]" : ""}>{item}</span>
                     </button>
                   );
                 })}
@@ -3077,10 +3077,10 @@ contract StudentRegistryTest is Test {
             </section>
 
             {/* Bottom Track Progression Navigation */}
-            <div className="pt-6 border-t border-[#e7e3da] flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="pt-6 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-4">
               <button
                 onClick={() => navigate("/learning/blockchain/evm-internals")}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#e7e3da] bg-white text-xs font-bold text-neutral-800 hover:border-orange-300 hover:text-orange-600 transition cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-neutral-800 hover:border-orange-300 hover:text-orange-600 transition cursor-pointer"
               >
                 <ArrowLeft size={16} />
                 <span>Previous: 6. Ethereum Virtual Machine (EVM)</span>

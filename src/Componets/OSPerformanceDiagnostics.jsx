@@ -444,7 +444,7 @@ brw-rw---- 1 root disk 259, 0 Oct 15 10:00 /dev/nvme0n1`,
     return <ModuleErrorState track="os" currentModuleId="diagnostics" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans">
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Top Navigation & Track Bar */}
@@ -454,59 +454,59 @@ return (
       />
 
         {/* Breadcrumb Navigation */}
-        <div className="flex items-center gap-2 text-xs sm:text-sm text-stone-500 mb-6">
+        <div className="flex items-center gap-2 text-xs sm:text-sm text-[#6B6B6B] mb-6">
           <span
             onClick={() => navigate("/learning")}
-            className="cursor-pointer hover:text-stone-800 transition-colors"
+            className="cursor-pointer hover:text-[#111111] transition-colors"
           >
             Learning Center
           </span>
           <span>/</span>
           <span
             onClick={() => navigate("/learning/os")}
-            className="cursor-pointer hover:text-stone-800 transition-colors"
+            className="cursor-pointer hover:text-[#111111] transition-colors"
           >
             Operating Systems
           </span>
           <span>/</span>
-          <span className="text-stone-800 font-medium">Module 18: Linux Internals & Performance Diagnostics</span>
+          <span className="text-[#111111] font-medium">Module 18: Linux Internals & Performance Diagnostics</span>
         </div>
 
         {/* Module Header Hero */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-[#e7e3da] shadow-xs mb-8">
+        <div className="bg-white rounded-xl p-6 sm:p-8 lg:p-10 border border-[#E5E5E5] shadow-xs mb-8">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#ea580c]/10 text-[#ea580c] font-semibold text-xs tracking-wide uppercase mb-3">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#C2410C]/10 text-[#C2410C] font-semibold text-xs tracking-wide uppercase mb-3">
                 <Activity size={14} />
                 <span>Operating Systems Engineering · Module 18</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-stone-900 tracking-tight">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#111111] tracking-tight">
                 Linux Internals & Performance Diagnostics
               </h1>
-              <p className="mt-3 text-stone-600 text-sm sm:text-base leading-relaxed">
+              <p className="mt-3 text-[#555555] text-sm sm:text-base leading-relaxed">
                 Investigate Linux like a production systems engineer: measure first, form hypotheses, inspect kernel interfaces (/proc, /sys, /dev), profile system calls, interpret vmstat and iostat, distinguish CPU saturation from lock contention, and solve slow application bottlenecks with evidence.
               </p>
             </div>
 
             {/* Quick Metrics Badge Card */}
             <div className="flex flex-col sm:flex-row lg:flex-col gap-3 min-w-[240px]">
-              <div className="bg-stone-50 p-3.5 rounded-2xl border border-stone-200 flex items-center justify-between">
-                <span className="text-xs text-stone-500 font-medium">Core Principle:</span>
-                <span className="text-xs font-bold text-stone-800">Measure First, Never Guess</span>
+              <div className="bg-[#FAFAFA] p-3.5 rounded-2xl border border-[#E5E5E5] flex items-center justify-between">
+                <span className="text-xs text-[#6B6B6B] font-medium">Core Principle:</span>
+                <span className="text-xs font-bold text-[#111111]">Measure First, Never Guess</span>
               </div>
-              <div className="bg-stone-50 p-3.5 rounded-2xl border border-stone-200 flex items-center justify-between">
-                <span className="text-xs text-stone-500 font-medium">Diagnostic Suite:</span>
-                <span className="text-xs font-bold text-[#ea580c]">vmstat · iostat · perf · strace</span>
+              <div className="bg-[#FAFAFA] p-3.5 rounded-2xl border border-[#E5E5E5] flex items-center justify-between">
+                <span className="text-xs text-[#6B6B6B] font-medium">Diagnostic Suite:</span>
+                <span className="text-xs font-bold text-[#C2410C]">vmstat · iostat · perf · strace</span>
               </div>
-              <div className="bg-stone-50 p-3.5 rounded-2xl border border-stone-200 flex items-center justify-between">
-                <span className="text-xs text-stone-500 font-medium">Lab Project:</span>
-                <span className="text-xs font-bold text-stone-800">slow_app.py Triage</span>
+              <div className="bg-[#FAFAFA] p-3.5 rounded-2xl border border-[#E5E5E5] flex items-center justify-between">
+                <span className="text-xs text-[#6B6B6B] font-medium">Lab Project:</span>
+                <span className="text-xs font-bold text-[#111111]">slow_app.py Triage</span>
               </div>
             </div>
           </div>
 
           {/* Lesson Selector Tabs */}
-          <div className="mt-8 pt-6 border-t border-stone-100 flex flex-wrap gap-2">
+          <div className="mt-8 pt-6 border-t border-[#E5E5E5] flex flex-wrap gap-2">
             {[
               { id: "processes", label: "1. Processes & States", icon: Cpu },
               { id: "vfs", label: "2. /proc, /sys & /dev", icon: FolderTree },
@@ -525,8 +525,8 @@ return (
                   onClick={() => setActiveLesson(tab.id)}
                   className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${
                     isActive
-                      ? "bg-[#ea580c] text-white shadow-xs"
-                      : "bg-stone-100 hover:bg-stone-200/70 text-stone-700"
+                      ? "bg-[#C2410C] text-white shadow-xs"
+                      : "bg-[#F4F4F5] hover:bg-[#E5E5E5]/70 text-[#555555]"
                   }`}
                 >
                   <Icon size={15} />
@@ -542,22 +542,22 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "processes" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#ea580c]">
+                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
                   <Cpu size={22} />
                 </div>
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                     1. Linux Processes, Threads, and Execution States
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-500">
+                  <p className="text-xs sm:text-sm text-[#6B6B6B]">
                     Process vs Thread · clone() flags · Process state codes (R, S, D, T, Z) · CPU utilization caveats
                   </p>
                 </div>
               </div>
 
-              <div className="prose max-w-none text-stone-700 text-sm sm:text-base space-y-4 leading-relaxed">
+              <div className="prose max-w-none text-[#555555] text-sm sm:text-base space-y-4 leading-relaxed">
                 <p>
                   In Linux, both processes and threads are represented internally by identical kernel task structures (<code>task_struct</code>). The <code>clone()</code> syscall controls the degree of sharing between parent and child:
                 </p>
@@ -565,20 +565,20 @@ return (
                 <div className="overflow-x-auto not-prose my-4">
                   <table className="w-full text-left text-xs sm:text-sm border-collapse">
                     <thead>
-                      <tr className="border-b border-stone-200 bg-stone-50 text-stone-700">
+                      <tr className="border-b border-[#E5E5E5] bg-[#FAFAFA] text-[#555555]">
                         <th className="py-2.5 px-3 font-semibold">State Code</th>
                         <th className="py-2.5 px-3 font-semibold">Description</th>
                         <th className="py-2.5 px-3 font-semibold">Diagnostic Meaning</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-100 text-stone-600">
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                       <tr>
                         <td className="py-2.5 px-3 font-mono font-bold text-emerald-700">R</td>
                         <td className="py-2.5 px-3">Running or Runnable</td>
                         <td className="py-2.5 px-3">Executing on a CPU core or waiting in scheduler runqueue.</td>
                       </tr>
                       <tr>
-                        <td className="py-2.5 px-3 font-mono font-bold text-blue-700">S</td>
+                        <td className="py-2.5 px-3 font-mono font-bold text-[#111111]">S</td>
                         <td className="py-2.5 px-3">Interruptible Sleep</td>
                         <td className="py-2.5 px-3">Waiting on an event (timer, socket, pipe). Wakes on signals.</td>
                       </tr>
@@ -593,7 +593,7 @@ return (
                         <td className="py-2.5 px-3">Suspended by job control (SIGSTOP/Ctrl+Z) or debugger breakpoint.</td>
                       </tr>
                       <tr>
-                        <td className="py-2.5 px-3 font-mono font-bold text-purple-700">Z</td>
+                        <td className="py-2.5 px-3 font-mono font-bold text-[#C2410C]">Z</td>
                         <td className="py-2.5 px-3">Zombie (Defunct)</td>
                         <td className="py-2.5 px-3">Exited, but parent process has not collected status via waitpid().</td>
                       </tr>
@@ -620,45 +620,45 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "vfs" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#ea580c]">
+                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
                   <FolderTree size={22} />
                 </div>
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                     2. Kernel Interfaces: /proc, /sys, and /dev
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-500">
+                  <p className="text-xs sm:text-sm text-[#6B6B6B]">
                     Virtual filesystems · Process inspection · Device hierarchies · Load Average truth
                   </p>
                 </div>
               </div>
 
-              <div className="prose max-w-none text-stone-700 text-sm sm:text-base space-y-4 leading-relaxed">
+              <div className="prose max-w-none text-[#555555] text-sm sm:text-base space-y-4 leading-relaxed">
                 <p>
                   Linux implements the Unix philosophy <em>"everything is a file"</em> by exposing kernel runtime state through three distinct virtual filesystems:
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 not-prose my-4">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-bold text-[#ea580c] uppercase">Virtual FS 1</span>
-                    <h4 className="font-bold text-stone-900 text-sm mt-1">/proc (Process & OS Info)</h4>
-                    <p className="text-xs text-stone-600 mt-2">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-bold text-[#C2410C] uppercase">Virtual FS 1</span>
+                    <h4 className="font-bold text-[#111111] text-sm mt-1">/proc (Process & OS Info)</h4>
+                    <p className="text-xs text-[#555555] mt-2">
                       Dynamic window into kernel memory, process table, open file descriptors, memory mappings, and CPU stats.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-bold text-[#ea580c] uppercase">Virtual FS 2</span>
-                    <h4 className="font-bold text-stone-900 text-sm mt-1">/sys (Unified Device Model)</h4>
-                    <p className="text-xs text-stone-600 mt-2">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-bold text-[#C2410C] uppercase">Virtual FS 2</span>
+                    <h4 className="font-bold text-[#111111] text-sm mt-1">/sys (Unified Device Model)</h4>
+                    <p className="text-xs text-[#555555] mt-2">
                       Structured device hierarchy, block device queues, cgroups v2, and tunable kernel configuration parameters.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-bold text-[#ea580c] uppercase">Virtual FS 3</span>
-                    <h4 className="font-bold text-stone-900 text-sm mt-1">/dev (Device Portals)</h4>
-                    <p className="text-xs text-stone-600 mt-2">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-bold text-[#C2410C] uppercase">Virtual FS 3</span>
+                    <h4 className="font-bold text-[#111111] text-sm mt-1">/dev (Device Portals)</h4>
+                    <p className="text-xs text-[#555555] mt-2">
                       Character and block device nodes (e.g. <code>/dev/null</code>, <code>/dev/nvme0n1</code>) routing I/O directly to drivers.
                     </p>
                   </div>
@@ -667,12 +667,12 @@ return (
             </div>
 
             {/* SIMULATOR 2: Virtual Filesystem Explorer */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-xs">
-              <h3 className="text-lg font-bold text-stone-900 mb-2 flex items-center gap-2">
-                <Folder size={20} className="text-[#ea580c]" />
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+              <h3 className="text-lg font-bold text-[#111111] mb-2 flex items-center gap-2">
+                <Folder size={20} className="text-[#C2410C]" />
                 Interactive Kernel Virtual Filesystem Explorer
               </h3>
-              <p className="text-xs sm:text-sm text-stone-600 mb-6">
+              <p className="text-xs sm:text-sm text-[#555555] mb-6">
                 Inspect live mock outputs from `/proc/status`, `/proc/meminfo`, `/proc/pressure/memory`, and `/sys`.
               </p>
 
@@ -689,8 +689,8 @@ return (
                     onClick={() => setSelectedVfsTab(tab.id)}
                     className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
                       selectedVfsTab === tab.id
-                        ? "bg-[#ea580c] text-white shadow-xs"
-                        : "bg-stone-100 hover:bg-stone-200/70 text-stone-700"
+                        ? "bg-[#C2410C] text-white shadow-xs"
+                        : "bg-[#F4F4F5] hover:bg-[#E5E5E5]/70 text-[#555555]"
                     }`}
                   >
                     {tab.label}
@@ -702,19 +702,19 @@ return (
                 const cur = vfsData[selectedVfsTab];
                 return (
                   <div className="space-y-4">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-200 pb-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                       <div>
-                        <span className="text-xs text-stone-500 font-mono">{cur.type}</span>
-                        <h4 className="text-base font-bold text-stone-900">{cur.path}</h4>
+                        <span className="text-xs text-[#6B6B6B] font-mono">{cur.type}</span>
+                        <h4 className="text-base font-bold text-[#111111]">{cur.path}</h4>
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-stone-900 text-stone-100 font-mono text-xs overflow-x-auto">
+                    <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
                       <pre>{cur.content}</pre>
                     </div>
 
-                    <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs sm:text-sm text-stone-700 leading-relaxed">
-                      <strong className="text-stone-900">Engineering Interpretation: </strong>
+                    <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm text-[#555555] leading-relaxed">
+                      <strong className="text-[#111111]">Engineering Interpretation: </strong>
                       {cur.explanation}
                     </div>
                   </div>
@@ -729,38 +729,38 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "systemd" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#ea580c]">
+                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
                   <Terminal size={22} />
                 </div>
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                     3. systemd, journald, and Kernel Ring Buffer Diagnostics
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-500">
+                  <p className="text-xs sm:text-sm text-[#6B6B6B]">
                     systemctl status · journalctl filtering · systemd-analyze critical-chain · dmesg OOM triage
                   </p>
                 </div>
               </div>
 
-              <div className="prose max-w-none text-stone-700 text-sm sm:text-base space-y-4 leading-relaxed">
+              <div className="prose max-w-none text-[#555555] text-sm sm:text-base space-y-4 leading-relaxed">
                 <p>
                   When services fail or slow down, Linux engineers correlate user-space systemd service logs with kernel ring buffer messages:
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 not-prose my-4">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-mono font-bold text-[#ea580c]">dmesg --level=err,warn</span>
-                    <h4 className="font-semibold text-stone-900 text-sm mt-1">Kernel Ring Buffer</h4>
-                    <p className="text-xs text-stone-600 mt-1">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-mono font-bold text-[#C2410C]">dmesg --level=err,warn</span>
+                    <h4 className="font-semibold text-[#111111] text-sm mt-1">Kernel Ring Buffer</h4>
+                    <p className="text-xs text-[#555555] mt-1">
                       Catches Out-of-Memory (OOM) killer terminations, NVMe timeout resets, PCIe link errors, and filesystem write failures.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-mono font-bold text-[#ea580c]">journalctl -u app.service -b</span>
-                    <h4 className="font-semibold text-stone-900 text-sm mt-1">Systemd Service Journal</h4>
-                    <p className="text-xs text-stone-600 mt-1">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-mono font-bold text-[#C2410C]">journalctl -u app.service -b</span>
+                    <h4 className="font-semibold text-[#111111] text-sm mt-1">Systemd Service Journal</h4>
+                    <p className="text-xs text-[#555555] mt-1">
                       Filters log events strictly for a specific service unit since the current system boot, preserving stdout/stderr output.
                     </p>
                   </div>
@@ -775,22 +775,22 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "cpu_mem" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#ea580c]">
+                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
                   <BarChart2 size={22} />
                 </div>
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                     4. CPU Scheduling, Memory Observability & PSI
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-500">
+                  <p className="text-xs sm:text-sm text-[#6B6B6B]">
                     vmstat 1 breakdown · RSS vs VSZ · Pressure Stall Information (PSI)
                   </p>
                 </div>
               </div>
 
-              <div className="prose max-w-none text-stone-700 text-sm sm:text-base space-y-4 leading-relaxed">
+              <div className="prose max-w-none text-[#555555] text-sm sm:text-base space-y-4 leading-relaxed">
                 <p>
                   <code>vmstat 1</code> is the standard workhorse for real-time system performance triage:
                 </p>
@@ -798,30 +798,30 @@ return (
                 <div className="overflow-x-auto not-prose my-4">
                   <table className="w-full text-left text-xs sm:text-sm border-collapse">
                     <thead>
-                      <tr className="border-b border-stone-200 bg-stone-50 text-stone-700">
+                      <tr className="border-b border-[#E5E5E5] bg-[#FAFAFA] text-[#555555]">
                         <th className="py-2.5 px-3 font-semibold">Column</th>
                         <th className="py-2.5 px-3 font-semibold">Meaning</th>
                         <th className="py-2.5 px-3 font-semibold">Warning Threshold</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-100 text-stone-600">
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                       <tr>
-                        <td className="py-2.5 px-3 font-mono font-bold text-stone-900">r</td>
+                        <td className="py-2.5 px-3 font-mono font-bold text-[#111111]">r</td>
                         <td className="py-2.5 px-3">Runnable tasks awaiting CPU time</td>
                         <td className="py-2.5 px-3 text-red-700 font-semibold">&gt; Total Core Count</td>
                       </tr>
                       <tr>
-                        <td className="py-2.5 px-3 font-mono font-bold text-stone-900">b</td>
+                        <td className="py-2.5 px-3 font-mono font-bold text-[#111111]">b</td>
                         <td className="py-2.5 px-3">Tasks in uninterruptible sleep (D state)</td>
                         <td className="py-2.5 px-3 text-red-700 font-semibold">&gt; 0 persistently (I/O stall)</td>
                       </tr>
                       <tr>
-                        <td className="py-2.5 px-3 font-mono font-bold text-stone-900">wa</td>
+                        <td className="py-2.5 px-3 font-mono font-bold text-[#111111]">wa</td>
                         <td className="py-2.5 px-3">CPU % idle while waiting on outstanding I/O</td>
                         <td className="py-2.5 px-3 text-red-700 font-semibold">&gt; 20% (storage bottleneck)</td>
                       </tr>
                       <tr>
-                        <td className="py-2.5 px-3 font-mono font-bold text-stone-900">si / so</td>
+                        <td className="py-2.5 px-3 font-mono font-bold text-[#111111]">si / so</td>
                         <td className="py-2.5 px-3">Swap-in / Swap-out rate (KB/sec)</td>
                         <td className="py-2.5 px-3 text-red-700 font-semibold">&gt; 0 persistently (RAM thrashing)</td>
                       </tr>
@@ -838,38 +838,38 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "tools" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#ea580c]">
+                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
                   <Gauge size={22} />
                 </div>
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                     5. Linux Performance Tools: iostat, perf, and Latency
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-500">
+                  <p className="text-xs sm:text-sm text-[#6B6B6B]">
                     iostat -xz 1 metrics · perf stat & record · Mean vs p99 tail latency
                   </p>
                 </div>
               </div>
 
-              <div className="prose max-w-none text-stone-700 text-sm sm:text-base space-y-4 leading-relaxed">
+              <div className="prose max-w-none text-[#555555] text-sm sm:text-base space-y-4 leading-relaxed">
                 <p>
                   Diagnosing complex systems requires selecting the right instrument for each tier:
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 not-prose my-4">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-mono font-bold text-[#ea580c]">iostat -xz 1</span>
-                    <h4 className="font-semibold text-stone-900 text-sm mt-1">Block Device Latency & Util</h4>
-                    <p className="text-xs text-stone-600 mt-1">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-mono font-bold text-[#C2410C]">iostat -xz 1</span>
+                    <h4 className="font-semibold text-[#111111] text-sm mt-1">Block Device Latency & Util</h4>
+                    <p className="text-xs text-[#555555] mt-1">
                       Focus on <code>await</code> (average completion latency in ms) and <code>aqu-sz</code> (queue depth). High <code>%util</code> alone does not prove an NVMe is bottlenecked if <code>await</code> remains sub-millisecond!
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-mono font-bold text-[#ea580c]">perf record -g -- ./app</span>
-                    <h4 className="font-semibold text-stone-900 text-sm mt-1">CPU Hotspot Call Graphs</h4>
-                    <p className="text-xs text-stone-600 mt-1">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-mono font-bold text-[#C2410C]">perf record -g -- ./app</span>
+                    <h4 className="font-semibold text-[#111111] text-sm mt-1">CPU Hotspot Call Graphs</h4>
+                    <p className="text-xs text-[#555555] mt-1">
                       Samples instruction execution stacks at 99Hz to pinpoint exact hot functions in user code or the kernel.
                     </p>
                   </div>
@@ -878,12 +878,12 @@ return (
             </div>
 
             {/* SIMULATOR 3: Decision Tree */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-xs">
-              <h3 className="text-lg font-bold text-stone-900 mb-2 flex items-center gap-2">
-                <SlidersHorizontal size={20} className="text-[#ea580c]" />
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+              <h3 className="text-lg font-bold text-[#111111] mb-2 flex items-center gap-2">
+                <SlidersHorizontal size={20} className="text-[#C2410C]" />
                 Interactive Linux Diagnostic Decision Tree
               </h3>
-              <p className="text-xs sm:text-sm text-stone-600 mb-6">
+              <p className="text-xs sm:text-sm text-[#555555] mb-6">
                 Select a symptom to reveal the precise diagnostic recipe, command sequence, and common misdiagnosis traps.
               </p>
 
@@ -899,8 +899,8 @@ return (
                     onClick={() => setSelectedSymptom(item.id)}
                     className={`p-3 rounded-2xl text-left border transition-all ${
                       selectedSymptom === item.id
-                        ? "bg-[#ea580c] text-white border-[#ea580c] shadow-xs"
-                        : "bg-stone-50 hover:bg-stone-100 text-stone-800 border-stone-200"
+                        ? "bg-[#C2410C] text-white border-[#C2410C] shadow-xs"
+                        : "bg-[#FAFAFA] hover:bg-[#F4F4F5] text-[#111111] border-[#E5E5E5]"
                     }`}
                   >
                     <span className="text-xs font-bold block">{item.label}</span>
@@ -911,20 +911,20 @@ return (
               {(() => {
                 const cur = decisionTree[selectedSymptom];
                 return (
-                  <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-4">
-                    <div className="border-b border-stone-200 pb-3">
-                      <span className="text-xs text-stone-500 font-mono">OBSERVED PRODUCTION SYMPTOM</span>
-                      <h4 className="text-base font-bold text-stone-900 mt-0.5">{cur.symptom}</h4>
+                  <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+                    <div className="border-b border-[#E5E5E5] pb-3">
+                      <span className="text-xs text-[#6B6B6B] font-mono">OBSERVED PRODUCTION SYMPTOM</span>
+                      <h4 className="text-base font-bold text-[#111111] mt-0.5">{cur.symptom}</h4>
                     </div>
 
                     <div className="space-y-2">
-                      <span className="text-xs font-bold text-stone-800 uppercase tracking-wider block">
+                      <span className="text-xs font-bold text-[#111111] uppercase tracking-wider block">
                         Ordered Diagnostic Recipe:
                       </span>
                       {cur.recipe.map((step, idx) => (
-                        <div key={idx} className="p-3 rounded-xl bg-white border border-stone-200 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                          <span className="font-mono font-bold text-[#ea580c]">{step.cmd}</span>
-                          <span className="text-stone-700">{step.purpose}</span>
+                        <div key={idx} className="p-3 rounded-xl bg-white border border-[#E5E5E5] text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                          <span className="font-mono font-bold text-[#C2410C]">{step.cmd}</span>
+                          <span className="text-[#555555]">{step.purpose}</span>
                         </div>
                       ))}
                     </div>
@@ -944,27 +944,27 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "strace" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#ea580c]">
+                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
                   <FileText size={22} />
                 </div>
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                     6. System-Call Profiling and Bottleneck Diagnosis
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-500">
+                  <p className="text-xs sm:text-sm text-[#6B6B6B]">
                     strace -c vs -T · Measurement perturbation · Profiling waiting vs computation
                   </p>
                 </div>
               </div>
 
-              <div className="prose max-w-none text-stone-700 text-sm sm:text-base space-y-4 leading-relaxed">
+              <div className="prose max-w-none text-[#555555] text-sm sm:text-base space-y-4 leading-relaxed">
                 <p>
                   <code>strace</code> captures every syscall made by a process. Use <code>-c</code> for summary profiling and <code>-T</code> to measure syscall duration:
                 </p>
 
-                <div className="p-4 rounded-2xl bg-stone-900 text-stone-100 font-mono text-xs overflow-x-auto not-prose my-4">
+                <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto not-prose my-4">
                   <pre>{`$ strace -f -c ./app
 % time     seconds  usecs/call     calls    errors syscall
 ------ ----------- ----------- --------- --------- ----------------
@@ -994,22 +994,22 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "bottlenecks" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#ea580c]">
+                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
                   <Search size={22} />
                 </div>
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                     7. Distinguishing CPU vs Memory vs I/O vs Lock Contention
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-500">
+                  <p className="text-xs sm:text-sm text-[#6B6B6B]">
                     Resource matrix · slow_app.py capstone · Performance report structure
                   </p>
                 </div>
               </div>
 
-              <div className="prose max-w-none text-stone-700 text-sm sm:text-base space-y-4 leading-relaxed">
+              <div className="prose max-w-none text-[#555555] text-sm sm:text-base space-y-4 leading-relaxed">
                 <p>
                   The essence of performance engineering is connecting observed metrics to a single justified root cause:
                 </p>
@@ -1017,12 +1017,12 @@ return (
             </div>
 
             {/* SIMULATOR 1: System Bottleneck Diagnoser */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-xs">
-              <h3 className="text-lg font-bold text-stone-900 mb-2 flex items-center gap-2">
-                <Activity size={20} className="text-[#ea580c]" />
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+              <h3 className="text-lg font-bold text-[#111111] mb-2 flex items-center gap-2">
+                <Activity size={20} className="text-[#C2410C]" />
                 Interactive System Bottleneck & Resource Matrix Diagnoser
               </h3>
-              <p className="text-xs sm:text-sm text-stone-600 mb-6">
+              <p className="text-xs sm:text-sm text-[#555555] mb-6">
                 Switch between 4 production failure modes to observe how vmstat, top, iostat, strace, and perf correlate.
               </p>
 
@@ -1039,8 +1039,8 @@ return (
                     onClick={() => setSelectedBottleneck(s.id)}
                     className={`p-3 rounded-2xl text-xs font-bold text-left border transition-all ${
                       selectedBottleneck === s.id
-                        ? "bg-[#ea580c] text-white border-[#ea580c] shadow-xs"
-                        : "bg-stone-50 hover:bg-stone-100 text-stone-700 border-stone-200"
+                        ? "bg-[#C2410C] text-white border-[#C2410C] shadow-xs"
+                        : "bg-[#FAFAFA] hover:bg-[#F4F4F5] text-[#555555] border-[#E5E5E5]"
                     }`}
                   >
                     {s.label}
@@ -1052,30 +1052,30 @@ return (
                 const cur = bottleneckScenarios[selectedBottleneck];
                 return (
                   <div className="space-y-6">
-                    <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                      <h4 className="font-bold text-stone-900 text-base">{cur.title}</h4>
-                      <p className="text-xs text-stone-600 mt-1">{cur.summary}</p>
+                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <h4 className="font-bold text-[#111111] text-base">{cur.title}</h4>
+                      <p className="text-xs text-[#555555] mt-1">{cur.summary}</p>
                     </div>
 
                     {/* Gauges Grid */}
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                      <div className="p-3 bg-stone-50 rounded-xl border border-stone-200 text-center">
-                        <span className="text-[11px] text-stone-500 font-medium">CPU User (%usr)</span>
-                        <div className="text-2xl font-mono font-bold text-stone-900 mt-1">{cur.metrics.usr}%</div>
+                      <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] text-center">
+                        <span className="text-[11px] text-[#6B6B6B] font-medium">CPU User (%usr)</span>
+                        <div className="text-2xl font-mono font-bold text-[#111111] mt-1">{cur.metrics.usr}%</div>
                       </div>
-                      <div className="p-3 bg-stone-50 rounded-xl border border-stone-200 text-center">
-                        <span className="text-[11px] text-stone-500 font-medium">Kernel CPU (%sy)</span>
-                        <div className="text-2xl font-mono font-bold text-stone-900 mt-1">{cur.metrics.sy}%</div>
+                      <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] text-center">
+                        <span className="text-[11px] text-[#6B6B6B] font-medium">Kernel CPU (%sy)</span>
+                        <div className="text-2xl font-mono font-bold text-[#111111] mt-1">{cur.metrics.sy}%</div>
                       </div>
-                      <div className="p-3 bg-stone-50 rounded-xl border border-stone-200 text-center">
-                        <span className="text-[11px] text-stone-500 font-medium">I/O Wait (%wa)</span>
-                        <div className={`text-2xl font-mono font-bold mt-1 ${cur.metrics.wa > 30 ? "text-red-600" : "text-stone-900"}`}>
+                      <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] text-center">
+                        <span className="text-[11px] text-[#6B6B6B] font-medium">I/O Wait (%wa)</span>
+                        <div className={`text-2xl font-mono font-bold mt-1 ${cur.metrics.wa > 30 ? "text-red-600" : "text-[#111111]"}`}>
                           {cur.metrics.wa}%
                         </div>
                       </div>
-                      <div className="p-3 bg-stone-50 rounded-xl border border-stone-200 text-center">
-                        <span className="text-[11px] text-stone-500 font-medium">Runnable (r) vs Blocked (b)</span>
-                        <div className="text-2xl font-mono font-bold text-stone-900 mt-1">
+                      <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] text-center">
+                        <span className="text-[11px] text-[#6B6B6B] font-medium">Runnable (r) vs Blocked (b)</span>
+                        <div className="text-2xl font-mono font-bold text-[#111111] mt-1">
                           {cur.metrics.r} / {cur.metrics.b}
                         </div>
                       </div>
@@ -1084,26 +1084,26 @@ return (
                     {/* Tool Terminal Outputs */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <span className="text-xs font-mono font-bold text-stone-700 block mb-1">top -H -p &lt;PID&gt;</span>
-                        <div className="p-3 bg-stone-900 text-stone-200 font-mono text-[11px] rounded-xl overflow-x-auto">
+                        <span className="text-xs font-mono font-bold text-[#555555] block mb-1">top -H -p &lt;PID&gt;</span>
+                        <div className="p-3 bg-[#111111] text-neutral-200 font-mono text-[11px] rounded-xl overflow-x-auto">
                           <pre>{cur.topSnippet}</pre>
                         </div>
                       </div>
                       <div>
-                        <span className="text-xs font-mono font-bold text-stone-700 block mb-1">vmstat 1</span>
-                        <div className="p-3 bg-stone-900 text-stone-200 font-mono text-[11px] rounded-xl overflow-x-auto">
+                        <span className="text-xs font-mono font-bold text-[#555555] block mb-1">vmstat 1</span>
+                        <div className="p-3 bg-[#111111] text-neutral-200 font-mono text-[11px] rounded-xl overflow-x-auto">
                           <pre>{cur.vmstatSnippet}</pre>
                         </div>
                       </div>
                       <div>
-                        <span className="text-xs font-mono font-bold text-stone-700 block mb-1">iostat -xz 1</span>
-                        <div className="p-3 bg-stone-900 text-stone-200 font-mono text-[11px] rounded-xl overflow-x-auto">
+                        <span className="text-xs font-mono font-bold text-[#555555] block mb-1">iostat -xz 1</span>
+                        <div className="p-3 bg-[#111111] text-neutral-200 font-mono text-[11px] rounded-xl overflow-x-auto">
                           <pre>{cur.iostatSnippet}</pre>
                         </div>
                       </div>
                       <div>
-                        <span className="text-xs font-mono font-bold text-stone-700 block mb-1">perf report / strace</span>
-                        <div className="p-3 bg-stone-900 text-stone-200 font-mono text-[11px] rounded-xl overflow-x-auto">
+                        <span className="text-xs font-mono font-bold text-[#555555] block mb-1">perf report / strace</span>
+                        <div className="p-3 bg-[#111111] text-neutral-200 font-mono text-[11px] rounded-xl overflow-x-auto">
                           <pre>{cur.perfSnippet}</pre>
                         </div>
                       </div>
@@ -1118,16 +1118,16 @@ return (
             </div>
 
             {/* Capstone Lab Scripts */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-xs">
-              <h3 className="text-lg font-bold text-stone-900 mb-2 flex items-center gap-2">
-                <Code size={20} className="text-[#ea580c]" />
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+              <h3 className="text-lg font-bold text-[#111111] mb-2 flex items-center gap-2">
+                <Code size={20} className="text-[#C2410C]" />
                 Capstone Lab: slow_app.py and Performance Report
               </h3>
-              <p className="text-xs sm:text-sm text-stone-600 mb-6">
+              <p className="text-xs sm:text-sm text-[#555555] mb-6">
                 Use this Python workload script to generate realistic CPU, I/O, and lock bottlenecks on your test machine.
               </p>
 
-              <div className="p-4 rounded-2xl bg-stone-900 text-stone-100 font-mono text-xs overflow-x-auto relative mb-6">
+              <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto relative mb-6">
                 <button
                   onClick={() =>
                     copyToClipboard(
@@ -1192,7 +1192,7 @@ if __name__ == "__main__":
                       "slow_app_py"
                     )
                   }
-                  className="absolute top-3 right-3 p-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 transition-colors"
+                  className="absolute top-3 right-3 p-1.5 rounded-lg bg-[#262626] hover:bg-[#3F3F46] text-neutral-300 transition-colors"
                   title="Copy slow_app.py"
                 >
                   {copiedSnippet === "slow_app_py" ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
@@ -1233,9 +1233,9 @@ def lock_work(seconds):
               </div>
 
               {/* Report Template Card */}
-              <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
+              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
                 <div className="flex justify-between items-center mb-2">
-                  <span className="text-xs font-bold text-stone-800 uppercase tracking-wider">
+                  <span className="text-xs font-bold text-[#111111] uppercase tracking-wider">
                     Diagnostic Report Template
                   </span>
                   <button
@@ -1267,13 +1267,13 @@ def lock_work(seconds):
                         "report_template"
                       )
                     }
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-stone-300 text-stone-700 text-xs font-medium hover:bg-stone-50 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] text-[#555555] text-xs font-medium hover:bg-[#FAFAFA] transition-colors"
                   >
                     {copiedSnippet === "report_template" ? <Check size={12} className="text-emerald-500" /> : <Copy size={12} />}
                     <span>Copy Markdown Template</span>
                   </button>
                 </div>
-                <p className="text-xs text-stone-600">
+                <p className="text-xs text-[#555555]">
                   Connect observed metrics from <code>vmstat</code>, <code>top</code>, <code>iostat</code>, and <code>perf</code> directly to a justified conclusion.
                 </p>
               </div>
@@ -1286,17 +1286,17 @@ def lock_work(seconds):
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "quiz" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-2xl bg-orange-50 text-[#ea580c]">
+                  <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
                     <Award size={22} />
                   </div>
                   <div>
-                    <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                       Module 18 Knowledge Check
                     </h2>
-                    <p className="text-xs sm:text-sm text-stone-500">
+                    <p className="text-xs sm:text-sm text-[#6B6B6B]">
                       Verify your ability to interpret Linux performance metrics, virtual filesystems, and diagnostic tools
                     </p>
                   </div>
@@ -1304,7 +1304,7 @@ def lock_work(seconds):
 
                 <div className="flex items-center gap-3">
                   {isSubmitted && (
-                    <div className="px-4 py-2 rounded-2xl bg-orange-50 border border-orange-200 text-[#ea580c] font-bold text-sm">
+                    <div className="px-4 py-2 rounded-2xl bg-orange-50 border border-orange-200 text-[#C2410C] font-bold text-sm">
                       Score: {calculateScore()} / {quizQuestions.length} ({Math.round((calculateScore() / quizQuestions.length) * 100)}%)
                     </div>
                   )}
@@ -1317,7 +1317,7 @@ def lock_work(seconds):
                         setIsSubmitted(true);
                       }
                     }}
-                    className="px-5 py-2.5 rounded-2xl bg-[#ea580c] hover:bg-[#ea580c]/90 text-white font-medium text-xs sm:text-sm transition-colors shadow-xs"
+                    className="px-5 py-2.5 rounded-2xl bg-[#C2410C] hover:bg-[#C2410C]/90 text-white font-medium text-xs sm:text-sm transition-colors shadow-xs"
                   >
                     {isSubmitted ? "Retake Quiz" : "Submit Answers"}
                   </button>
@@ -1331,17 +1331,17 @@ def lock_work(seconds):
                   return (
                     <div
                       key={q.id}
-                      className="p-5 rounded-2xl bg-stone-50 border border-stone-200"
+                      className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]"
                     >
-                      <h3 className="font-semibold text-stone-900 text-sm sm:text-base mb-3">
+                      <h3 className="font-semibold text-[#111111] text-sm sm:text-base mb-3">
                         {idx + 1}. {q.question}
                       </h3>
 
                       <div className="space-y-2">
                         {q.options.map((opt, optIdx) => {
-                          let optionClass = "bg-white border-stone-200 text-stone-700 hover:bg-stone-100";
+                          let optionClass = "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]";
                           if (selectedIdx === optIdx) {
-                            optionClass = "bg-orange-50 border-[#ea580c] text-[#ea580c] font-semibold";
+                            optionClass = "bg-orange-50 border-[#C2410C] text-[#C2410C] font-semibold";
                           }
                           if (isSubmitted) {
                             if (optIdx === q.correctIndex) {
@@ -1349,7 +1349,7 @@ def lock_work(seconds):
                             } else if (selectedIdx === optIdx && selectedIdx !== q.correctIndex) {
                               optionClass = "bg-red-50 border-red-500 text-red-800";
                             } else {
-                              optionClass = "bg-white border-stone-200 text-stone-400 opacity-60";
+                              optionClass = "bg-white border-[#E5E5E5] text-neutral-400 opacity-60";
                             }
                           }
 
@@ -1369,8 +1369,8 @@ def lock_work(seconds):
                       </div>
 
                       {isSubmitted && (
-                        <div className="mt-4 p-3 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm text-stone-700 leading-relaxed">
-                          <strong className="text-stone-900">Explanation: </strong>
+                        <div className="mt-4 p-3 rounded-xl bg-white border border-[#E5E5E5] text-xs sm:text-sm text-[#555555] leading-relaxed">
+                          <strong className="text-[#111111]">Explanation: </strong>
                           {q.explanation}
                         </div>
                       )}
@@ -1381,25 +1381,25 @@ def lock_work(seconds):
             </div>
 
             {/* Mastery Checklist */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
                 <div>
-                  <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+                  <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
                     <CheckCircle2 size={20} className="text-emerald-600" />
                     Module 18 Mastery Checklist
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-500">
+                  <p className="text-xs sm:text-sm text-[#6B6B6B]">
                     Track your engineering competence across Linux diagnostics, kernel virtual filesystems, and bottleneck triage
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="w-24 bg-stone-200 h-2 rounded-full overflow-hidden">
+                  <div className="w-24 bg-[#E5E5E5] h-2 rounded-full overflow-hidden">
                     <div
                       className="bg-emerald-600 h-full transition-all duration-300"
                       style={{ width: `${checklistCompletion}%` }}
                     />
                   </div>
-                  <span className="text-xs font-mono font-bold text-stone-700">{checklistCompletion}%</span>
+                  <span className="text-xs font-mono font-bold text-[#555555]">{checklistCompletion}%</span>
                 </div>
               </div>
 
@@ -1417,15 +1417,15 @@ def lock_work(seconds):
                   <div
                     key={item.key}
                     onClick={() => toggleChecklistItem(item.key)}
-                    className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200 flex items-center gap-3 cursor-pointer hover:bg-stone-100 transition-colors"
+                    className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-center gap-3 cursor-pointer hover:bg-[#F4F4F5] transition-colors"
                   >
                     <input
                       type="checkbox"
                       checked={checklist[item.key]}
                       onChange={() => {}}
-                      className="w-4 h-4 text-[#ea580c] rounded-md focus:ring-orange-500 cursor-pointer"
+                      className="w-4 h-4 text-[#C2410C] rounded-md focus:ring-orange-500 cursor-pointer"
                     />
-                    <span className={`text-xs sm:text-sm ${checklist[item.key] ? "text-stone-900 font-medium" : "text-stone-500 line-through"}`}>
+                    <span className={`text-xs sm:text-sm ${checklist[item.key] ? "text-[#111111] font-medium" : "text-[#6B6B6B] line-through"}`}>
                       {item.label}
                     </span>
                   </div>
@@ -1436,10 +1436,10 @@ def lock_work(seconds):
         )}
 
         {/* Footer Navigation Bar */}
-        <div className="module-footer-nav mt-12 pt-6 border-t border-[#e7e3da] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="module-footer-nav mt-12 pt-6 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/os/kernel-architecture")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-stone-300 bg-white text-stone-700 hover:bg-stone-50 font-medium text-sm transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-[#D4D4D8] bg-white text-[#555555] hover:bg-[#FAFAFA] font-medium text-sm transition-colors"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 17 (Kernel Architecture & xv6)</span>
@@ -1447,7 +1447,7 @@ def lock_work(seconds):
 
           <button
             onClick={() => navigate("/learning/os/networking")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#ea580c] hover:bg-[#ea580c]/90 text-white font-medium text-sm transition-colors shadow-xs"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#C2410C] hover:bg-[#C2410C]/90 text-white font-medium text-sm transition-colors shadow-xs"
           >
             <span>Next: Module 19 (OS Networking & Network I/O)</span>
             <ArrowRight size={16} />

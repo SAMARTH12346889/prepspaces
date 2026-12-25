@@ -794,7 +794,7 @@ export default function BlockchainStorageIPFS() {
   }, [completedCount]);
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] pb-28 sm:pb-36 selection:bg-amber-100 selection:text-amber-900 overflow-x-hidden">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] pb-28 sm:pb-36 selection:bg-amber-100 selection:text-amber-900 overflow-x-hidden">
       <ModuleNav track="blockchain" currentModuleId="ipfs-storage" />
       {/* Main Tab Navigation Header */}
       <header className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-6">
@@ -805,11 +805,11 @@ export default function BlockchainStorageIPFS() {
             <span>•</span>
             <span>Distributed Systems Track</span>
             </div>
-            <div className="flex items-center gap-2 bg-white/80 border border-[#e7e3da] px-3 py-1 rounded-xl shadow-2xs">
+            <div className="flex items-center gap-2 bg-white/80 border border-[#E5E5E5] px-3 py-1 rounded-xl shadow-2xs">
               <span className="text-xs text-neutral-500 font-semibold">Mastery:</span>
               <div className="w-20 sm:w-28 bg-neutral-200 rounded-full h-2">
                 <div
-                  className="bg-[#f97316] h-2 rounded-full transition-all"
+                  className="bg-[#FF6B2C] h-2 rounded-full transition-all"
                   style={{ width: `${progressPercentage}%` }}
                 />
               </div>
@@ -826,7 +826,7 @@ export default function BlockchainStorageIPFS() {
         </div>
 
         {/* Tab Controls */}
-        <div className="mt-8 flex flex-wrap items-center gap-2 border-b border-[#e7e3da] pb-3 text-xs sm:text-sm">
+        <div className="mt-8 flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-3 text-xs sm:text-sm">
           {[
             { id: "theory", label: "1. Theory & Architecture" },
             { id: "interactive", label: "2. Live Simulators" },
@@ -840,7 +840,7 @@ export default function BlockchainStorageIPFS() {
               className={`px-4 py-2 rounded-xl font-semibold transition ${
                 activeTab === tab.id
                   ? "bg-neutral-900 text-white shadow-sm"
-                  : "bg-white text-neutral-600 hover:text-neutral-900 border border-[#e7e3da]"
+                  : "bg-white text-neutral-600 hover:text-neutral-900 border border-[#E5E5E5]"
               }`}
             >
               {tab.label}
@@ -858,7 +858,7 @@ export default function BlockchainStorageIPFS() {
       {activeTab === "theory" && (
         <section className="space-y-12">
           {/* Module Banner */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
               <span className="px-3 py-1 bg-amber-50 text-amber-700 text-xs font-semibold rounded-full border border-amber-200">
                 Core Curriculum • Module 15
@@ -899,8 +899,8 @@ export default function BlockchainStorageIPFS() {
           </div>
 
           {/* PART 1 */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="border-b border-[#e7e3da] pb-3">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Part 1</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
                 Decentralized Storage Fundamentals
@@ -1003,8 +1003,8 @@ Decentralized Storage Network
           </div>
 
           {/* PART 2 */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="border-b border-[#e7e3da] pb-3">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Part 2</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
                 Distributed Storage Architecture
@@ -1078,8 +1078,8 @@ Decentralized Storage Network
           </div>
 
           {/* PART 3 */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="border-b border-[#e7e3da] pb-3">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Part 3</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
                 IPFS Architecture & Node Internals
@@ -1171,8 +1171,8 @@ Decentralized Storage Network
           </div>
 
           {/* PART 4 */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="border-b border-[#e7e3da] pb-3">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Part 4</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
                 Content Addressing & CIDv1 Multiformats
@@ -1253,8 +1253,8 @@ Decentralized Storage Network
           </div>
 
           {/* PART 5 */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="border-b border-[#e7e3da] pb-3">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Part 5</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
                 Distributed Hash Tables (DHT) & Content Routing
@@ -1291,8 +1291,8 @@ Decentralized Storage Network
           </div>
 
           {/* PART 6 */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="border-b border-[#e7e3da] pb-3">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Part 6</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
                 IPFS Nodes & HTTP Gateway Architecture
@@ -1351,8 +1351,8 @@ Decentralized Storage Network
           </div>
 
           {/* PART 7 */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="border-b border-[#e7e3da] pb-3">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Part 7</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
                 File Uploading & Retrieval Lifecycle
@@ -1402,8 +1402,8 @@ Decentralized Storage Network
           </div>
 
           {/* PART 8 */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="border-b border-[#e7e3da] pb-3">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Part 8</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
                 Pinning Services & Persistence Guarantees
@@ -1448,8 +1448,8 @@ Decentralized Storage Network
           </div>
 
           {/* PART 9 */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="border-b border-[#e7e3da] pb-3">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Part 9</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
                 IPFS vs Traditional Cloud Storage (AWS S3)
@@ -1528,8 +1528,8 @@ Decentralized Storage Network
           </div>
 
           {/* PART 10 */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="border-b border-[#e7e3da] pb-3">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Part 10</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
                 NFT Metadata Storage & ERC-721 Standards
@@ -1578,8 +1578,8 @@ Decentralized Storage Network
           </div>
 
           {/* PART 11 */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="border-b border-[#e7e3da] pb-3">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Part 11</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
                 JSON Metadata Standards & Validation Scripts
@@ -1621,8 +1621,8 @@ export function validateNFTMetadata(filePath: string) {
           </div>
 
           {/* PART 12 */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="border-b border-[#e7e3da] pb-3">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Part 12</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
                 File Integrity Verification vs Authenticity
@@ -1659,8 +1659,8 @@ export function validateNFTMetadata(filePath: string) {
           </div>
 
           {/* PART 13 */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="border-b border-[#e7e3da] pb-3">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Part 13</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
                 Arweave Architecture & Permaweb Fundamentals
@@ -1728,8 +1728,8 @@ export function validateNFTMetadata(filePath: string) {
           </div>
 
           {/* PART 14 */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="border-b border-[#e7e3da] pb-3">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Part 14</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
                 Filecoin Fundamentals & Storage Marketplaces
@@ -1758,7 +1758,7 @@ export function validateNFTMetadata(filePath: string) {
               </div>
 
               <h4 className="text-base font-bold text-neutral-900 pt-3">14.3 Complementary Synergy: IPFS + Filecoin</h4>
-              <div className="p-3 bg-blue-50/70 border border-blue-200 rounded-lg text-xs text-blue-950">
+              <div className="p-3 bg-[#FAFAFA]/70 border border-[#E5E5E5] rounded-lg text-xs text-[#111111]">
                 <strong>The Perfect Pair:</strong> IPFS is the <em>addressing and retrieval engine</em> (hot storage),
                 while Filecoin is the <em>cryptographic persistence and economic insurance engine</em> (cold archival storage).
                 Services like Web3.Storage combine both: files are immediately available on IPFS gateways, while automated storage deals persist backup sectors on Filecoin.
@@ -1767,8 +1767,8 @@ export function validateNFTMetadata(filePath: string) {
           </div>
 
           {/* PART 15 */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="border-b border-[#e7e3da] pb-3">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Part 15</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
                 Decentralized Storage Limitations & Engineering Mitigations
@@ -1809,8 +1809,8 @@ export function validateNFTMetadata(filePath: string) {
           </div>
 
           {/* PART 16 */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="border-b border-[#e7e3da] pb-3">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Part 16</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
                 Data Privacy & Client-Side Encryption
@@ -1868,8 +1868,8 @@ export async function encryptFileForIPFS(file: File) {
           </div>
 
           {/* PART 17 */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="border-b border-[#e7e3da] pb-3">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Part 17</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
                 Decentralized Storage Economics & Cost Models
@@ -1926,8 +1926,8 @@ export async function encryptFileForIPFS(file: File) {
           </div>
 
           {/* PART 18 */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="border-b border-[#e7e3da] pb-3">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Part 18</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
                 Integrating IPFS with Solidity Smart Contracts
@@ -2026,7 +2026,7 @@ contract IPFSRegistry {
       {activeTab === "interactive" && (
         <section className="space-y-12">
           {/* Header */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
               <span className="px-3 py-1 bg-amber-50 text-amber-700 text-xs font-semibold rounded-full border border-amber-200">
                 Interactive Engineering Lab
@@ -2045,8 +2045,8 @@ contract IPFSRegistry {
           </div>
 
           {/* SIMULATOR 1: CIDv1 Multiformats Inspector & Avalanche Playground */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="flex items-center justify-between border-b border-[#e7e3da] pb-4">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-4">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Simulator 1</span>
                 <h3 className="text-xl font-bold text-neutral-900">CIDv1 Multiformats Inspector & Avalanche Effect</h3>
@@ -2145,12 +2145,12 @@ contract IPFSRegistry {
                 </div>
                 <div className="p-3 bg-neutral-800/80 rounded-lg border border-neutral-700">
                   <div className="text-neutral-400 uppercase font-semibold">2. CID Version</div>
-                  <div className="text-blue-300 font-bold text-sm mt-1">0x01</div>
+                  <div className="text-neutral-300 font-bold text-sm mt-1">0x01</div>
                   <div className="text-neutral-400 mt-0.5">CIDv1 Explicit</div>
                 </div>
                 <div className="p-3 bg-neutral-800/80 rounded-lg border border-neutral-700">
                   <div className="text-neutral-400 uppercase font-semibold">3. Multicodec</div>
-                  <div className="text-purple-300 font-bold text-sm mt-1">{calculatedCID.codecHex}</div>
+                  <div className="text-[#FFD4C0] font-bold text-sm mt-1">{calculatedCID.codecHex}</div>
                   <div className="text-neutral-400 mt-0.5">{cidCodec}</div>
                 </div>
                 <div className="p-3 bg-neutral-800/80 rounded-lg border border-neutral-700">
@@ -2194,8 +2194,8 @@ contract IPFSRegistry {
           </div>
 
           {/* SIMULATOR 2: IPFS Node, Bitswap & DHT Provider Routing Visualizer */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="flex items-center justify-between border-b border-[#e7e3da] pb-4">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-4">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Simulator 2</span>
                 <h3 className="text-xl font-bold text-neutral-900">IPFS Node Architecture, Bitswap & Garbage Collection</h3>
@@ -2232,7 +2232,7 @@ contract IPFSRegistry {
               </button>
               <button
                 onClick={handleSimulateDHTLookup}
-                className="px-3.5 py-2 text-xs font-semibold rounded-lg border border-blue-300 hover:bg-blue-50 text-blue-700 transition"
+                className="px-3.5 py-2 text-xs font-semibold rounded-lg border border-[#D4D4D8] hover:bg-[#FAFAFA] text-[#111111] transition"
               >
                 Simulate DHT Provider Lookup
               </button>
@@ -2304,7 +2304,7 @@ contract IPFSRegistry {
                       ))}
                     </ul>
                   </div>
-                  <div className="p-2.5 bg-blue-50/70 border border-blue-200 rounded-lg text-blue-900 text-[11px] leading-relaxed">
+                  <div className="p-2.5 bg-[#FAFAFA]/70 border border-[#E5E5E5] rounded-lg text-[#111111] text-[11px] leading-relaxed">
                     <strong>DHT Rule:</strong> The DHT only answers <em>"Which peers have block X?"</em> (Provider Records).
                     It does not store the file payload itself. Content transfer occurs peer-to-peer via <strong>Bitswap</strong>.
                   </div>
@@ -2321,7 +2321,7 @@ contract IPFSRegistry {
                   {bitswapLogs.map((log, i) => (
                     <div key={i} className="p-2 bg-white rounded border border-neutral-200 text-neutral-700 leading-tight">
                       <span className="text-neutral-400 mr-1">[{log.time}]</span>
-                      <span className={log.action.includes("GC") ? "text-red-600 font-bold" : log.action.includes("DHT") ? "text-blue-600 font-bold" : "text-emerald-700 font-bold"}>
+                      <span className={log.action.includes("GC") ? "text-red-600 font-bold" : log.action.includes("DHT") ? "text-[#111111] font-bold" : "text-emerald-700 font-bold"}>
                         {log.action}
                       </span>: {log.msg}
                     </div>
@@ -2332,8 +2332,8 @@ contract IPFSRegistry {
           </div>
 
           {/* SIMULATOR 3: ERC-721 NFT Metadata Generator & IPFS Pinner */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="flex items-center justify-between border-b border-[#e7e3da] pb-4">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-4">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Simulator 3</span>
                 <h3 className="text-xl font-bold text-neutral-900">ERC-721 NFT Metadata Generator & IPFS Pinning Pipeline</h3>
@@ -2453,8 +2453,8 @@ contract IPFSRegistry {
           </div>
 
           {/* SIMULATOR 4: Client-Side AES-GCM 256-bit Encryption Playground */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="flex items-center justify-between border-b border-[#e7e3da] pb-4">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-4">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Simulator 4</span>
                 <h3 className="text-xl font-bold text-neutral-900">Client-Side AES-GCM 256-bit Web Crypto Playground</h3>
@@ -2563,7 +2563,7 @@ contract IPFSRegistry {
       {activeTab === "lab" && (
         <section className="space-y-12">
           {/* Header */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
               <span className="px-3 py-1 bg-amber-50 text-amber-700 text-xs font-semibold rounded-full border border-amber-200">
                 Capstone Engineering Lab
@@ -2650,8 +2650,8 @@ contract IPFSRegistry {
           </div>
 
           {/* STEP 1: Project Setup */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-4">
-            <div className="flex items-center justify-between border-b border-[#e7e3da] pb-3">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Lab Step 1</span>
                 <h3 className="text-lg sm:text-xl font-bold text-neutral-900">Create Vite Project & Directory Layout</h3>
@@ -2696,8 +2696,8 @@ contract IPFSRegistry {
           </div>
 
           {/* STEP 2: Configure Backend */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-4">
-            <div className="flex items-center justify-between border-b border-[#e7e3da] pb-3">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Lab Step 2</span>
                 <h3 className="text-lg sm:text-xl font-bold text-neutral-900">Configure Node.js Backend & Environment Isolation</h3>
@@ -2728,8 +2728,8 @@ contract IPFSRegistry {
           </div>
 
           {/* STEP 3: Backend Upload API */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-4">
-            <div className="flex items-center justify-between border-b border-[#e7e3da] pb-3">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Lab Step 3</span>
                 <h3 className="text-lg sm:text-xl font-bold text-neutral-900">Implement File Upload Proxy (backend/server.js)</h3>
@@ -2813,8 +2813,8 @@ app.listen(PORT, () => {
           </div>
 
           {/* STEP 4: IPFS Upload Service */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-4">
-            <div className="flex items-center justify-between border-b border-[#e7e3da] pb-3">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Lab Step 4</span>
                 <h3 className="text-lg sm:text-xl font-bold text-neutral-900">Frontend IPFS Service (src/services/ipfsService.ts)</h3>
@@ -2859,8 +2859,8 @@ export function getIPFSUrl(cid: string): string {
           </div>
 
           {/* STEP 5: File Uploader Component */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-4">
-            <div className="flex items-center justify-between border-b border-[#e7e3da] pb-3">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Lab Step 5</span>
                 <h3 className="text-lg sm:text-xl font-bold text-neutral-900">File Uploader Component (src/components/FileUploader.tsx)</h3>
@@ -2936,8 +2936,8 @@ export default function FileUploader({ onUploaded }: FileUploaderProps) {
           </div>
 
           {/* STEP 6: File List Component */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-4">
-            <div className="flex items-center justify-between border-b border-[#e7e3da] pb-3">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Lab Step 6</span>
                 <h3 className="text-lg sm:text-xl font-bold text-neutral-900">File List Component (src/components/FileList.tsx)</h3>
@@ -3004,8 +3004,8 @@ export default function FileList({ files, onRegisterOnChain }: FileListProps) {
           </div>
 
           {/* STEP 7: Main App Assembly */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-4">
-            <div className="flex items-center justify-between border-b border-[#e7e3da] pb-3">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Lab Step 7</span>
                 <h3 className="text-lg sm:text-xl font-bold text-neutral-900">Main Application State (src/App.tsx)</h3>
@@ -3066,8 +3066,8 @@ export default function App() {
           </div>
 
           {/* STEP 8: Solidity Smart Contract Integration */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-4">
-            <div className="flex items-center justify-between border-b border-[#e7e3da] pb-3">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Lab Step 8</span>
                 <h3 className="text-lg sm:text-xl font-bold text-neutral-900">Viem Blockchain Service (src/services/blockchainService.ts)</h3>
@@ -3126,8 +3126,8 @@ export async function registerCIDOnSepolia(cid: string): Promise<string> {
           </div>
 
           {/* STEP 9: Testing & Validation Matrix */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-4">
-            <div className="flex items-center justify-between border-b border-[#e7e3da] pb-3">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Lab Step 9</span>
                 <h3 className="text-lg sm:text-xl font-bold text-neutral-900">Comprehensive Testing & Validation Matrix</h3>
@@ -3237,8 +3237,8 @@ export async function registerCIDOnSepolia(cid: string): Promise<string> {
           </div>
 
           {/* ADVANCED ASSIGNMENTS */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="border-b border-[#e7e3da] pb-3">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Advanced Tracks</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
                 Advanced Capstone Assignments (Tracks 1 to 4)
@@ -3248,7 +3248,7 @@ export async function registerCIDOnSepolia(cid: string): Promise<string> {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Assignment 1 */}
               <div className="p-5 bg-neutral-50 rounded-xl border border-neutral-200 space-y-3">
-                <span className="px-2.5 py-1 bg-purple-100 text-purple-800 text-[11px] font-bold rounded">
+                <span className="px-2.5 py-1 bg-[#FFF4EE] text-[#C2410C] text-[11px] font-bold rounded">
                   Assignment 1
                 </span>
                 <h4 className="text-base font-bold text-neutral-900">Decentralized NFT Metadata Storage Engine</h4>
@@ -3264,7 +3264,7 @@ export async function registerCIDOnSepolia(cid: string): Promise<string> {
 
               {/* Assignment 2 */}
               <div className="p-5 bg-neutral-50 rounded-xl border border-neutral-200 space-y-3">
-                <span className="px-2.5 py-1 bg-blue-100 text-blue-800 text-[11px] font-bold rounded">
+                <span className="px-2.5 py-1 bg-[#F4F4F5] text-[#111111] text-[11px] font-bold rounded">
                   Assignment 2
                 </span>
                 <h4 className="text-base font-bold text-neutral-900">Client-Side AES-GCM Encrypted File Sharing</h4>
@@ -3313,8 +3313,8 @@ export async function registerCIDOnSepolia(cid: string): Promise<string> {
           </div>
 
           {/* MODULE ASSESSMENT & 100-MARK RUBRIC */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="border-b border-[#e7e3da] pb-3">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Grading Rubric</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
                 Module Assessment & 100-Mark Academic Evaluation Rubric
@@ -3389,7 +3389,7 @@ export async function registerCIDOnSepolia(cid: string): Promise<string> {
       {activeTab === "assessment" && (
         <section className="space-y-12">
           {/* Header */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
               <span className="px-3 py-1 bg-amber-50 text-amber-700 text-xs font-semibold rounded-full border border-amber-200">
                 Knowledge & Career Readiness
@@ -3410,8 +3410,8 @@ export async function registerCIDOnSepolia(cid: string): Promise<string> {
           </div>
 
           {/* SECTION 1: 20 MULTIPLE CHOICE QUESTIONS */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e7e3da] pb-4">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Section 1</span>
                 <h3 className="text-xl font-bold text-neutral-900">Decentralized Storage Conceptual Quiz</h3>
@@ -3504,8 +3504,8 @@ export async function registerCIDOnSepolia(cid: string): Promise<string> {
           </div>
 
           {/* SECTION 2: 16 SENIOR ARCHITECT INTERVIEW SCENARIOS */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="flex items-center justify-between border-b border-[#e7e3da] pb-4">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-4">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Section 2</span>
                 <h3 className="text-xl font-bold text-neutral-900">
@@ -3588,7 +3588,7 @@ export async function registerCIDOnSepolia(cid: string): Promise<string> {
       {activeTab === "tracker" && (
         <section className="space-y-12">
           {/* Header */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
               <span className="px-3 py-1 bg-amber-50 text-amber-700 text-xs font-semibold rounded-full border border-amber-200">
                 Competency Matrix
@@ -3640,8 +3640,8 @@ export async function registerCIDOnSepolia(cid: string): Promise<string> {
           </div>
 
           {/* 26-OBJECTIVE CHECKLIST GRID */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-4">
-            <h3 className="text-lg font-bold text-neutral-900 border-b border-[#e7e3da] pb-3">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-4">
+            <h3 className="text-lg font-bold text-neutral-900 border-b border-[#E5E5E5] pb-3">
               Core Competencies Checklist (26 Items)
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
@@ -3671,7 +3671,7 @@ export async function registerCIDOnSepolia(cid: string): Promise<string> {
 
           {/* MODULE SUMMARY & LOOKING AHEAD */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-4">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-4">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Module Recap</span>
               <h3 className="text-xl font-bold text-neutral-900">Module 15 Architectural Summary</h3>
               <div className="text-xs sm:text-sm text-neutral-700 space-y-3 leading-relaxed">
@@ -3713,8 +3713,8 @@ export async function registerCIDOnSepolia(cid: string): Promise<string> {
           </div>
 
           {/* OFFICIAL LEARNING RESOURCES */}
-          <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="border-b border-[#e7e3da] pb-3">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Curated Technical Links</span>
               <h3 className="text-xl font-bold text-neutral-900 mt-1">Recommended Learning Resources</h3>
             </div>
@@ -3756,10 +3756,10 @@ export async function registerCIDOnSepolia(cid: string): Promise<string> {
 
 
         {/* Bottom Pagination & Module Navigation */}
-        <div className="pt-8 border-t border-[#e7e3da] flex flex-wrap items-center justify-between gap-4">
+        <div className="pt-8 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
           <Link
             to="/learning/blockchain/dapp-development"
-            className="p-4 rounded-xl border border-[#e7e3da] bg-white hover:border-amber-500 hover:bg-amber-50/20 transition group flex flex-col items-start"
+            className="p-4 rounded-xl border border-[#E5E5E5] bg-white hover:border-amber-500 hover:bg-amber-50/20 transition group flex flex-col items-start"
           >
             <span className="text-[11px] uppercase font-bold text-neutral-400 group-hover:text-amber-700">
               ← Previous Module
@@ -3771,7 +3771,7 @@ export async function registerCIDOnSepolia(cid: string): Promise<string> {
 
           <Link
             to="/learning/blockchain/defi-protocols"
-            className="p-4 rounded-xl border border-[#e7e3da] bg-white hover:border-amber-500 hover:bg-amber-50/20 transition group flex flex-col items-end text-right"
+            className="p-4 rounded-xl border border-[#E5E5E5] bg-white hover:border-amber-500 hover:bg-amber-50/20 transition group flex flex-col items-end text-right"
           >
             <span className="text-[11px] uppercase font-bold text-neutral-400 group-hover:text-amber-700">
               Next Module →

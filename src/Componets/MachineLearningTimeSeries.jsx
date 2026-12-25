@@ -182,9 +182,9 @@ export default function MachineLearningTimeSeries() {
     return {
       futureActual,
       models: [
-        { name: "Seasonal Naive (Baseline)", preds: seasonalNaive, ...calcMetrics(seasonalNaive), color: "text-stone-500" },
-        { name: "Holt-Winters Exp Smoothing", preds: holtWinters, ...calcMetrics(holtWinters), color: "text-blue-600" },
-        { name: "SARIMA(1,1,1)(1,1,1)₁₂", preds: sarima, ...calcMetrics(sarima), color: "text-purple-600" },
+        { name: "Seasonal Naive (Baseline)", preds: seasonalNaive, ...calcMetrics(seasonalNaive), color: "text-[#6B6B6B]" },
+        { name: "Holt-Winters Exp Smoothing", preds: holtWinters, ...calcMetrics(holtWinters), color: "text-[#111111]" },
+        { name: "SARIMA(1,1,1)(1,1,1)₁₂", preds: sarima, ...calcMetrics(sarima), color: "text-[#C2410C]" },
         { name: "Gradient Boosting (LightGBM)", preds: gradientBoosting, ...calcMetrics(gradientBoosting), color: "text-orange-600 font-bold" },
       ].sort((a, b) => a.wape - b.wape),
     };
@@ -330,7 +330,7 @@ export default function MachineLearningTimeSeries() {
   }, [quizQuestions, selectedAnswers]);
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col antialiased selection:bg-[#f97316] selection:text-white pb-24">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col antialiased selection:bg-[#FF6B2C] selection:text-white pb-24">
       {/* Top Navigation */}
       <ModuleNav
         currentModuleId="time-series-forecasting"
@@ -340,65 +340,65 @@ export default function MachineLearningTimeSeries() {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8 flex-1">
         {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="text-xs font-mono text-stone-500 flex items-center gap-2">
-          <button onClick={() => navigate("/")} className="hover:text-stone-900 transition-colors">
+        <nav aria-label="Breadcrumb" className="text-xs font-mono text-[#6B6B6B] flex items-center gap-2">
+          <button onClick={() => navigate("/")} className="hover:text-[#111111] transition-colors">
             Home
           </button>
           <span>/</span>
-          <button onClick={() => navigate("/learning")} className="hover:text-stone-900 transition-colors">
+          <button onClick={() => navigate("/learning")} className="hover:text-[#111111] transition-colors">
             Curriculum
           </button>
           <span>/</span>
-          <button onClick={() => navigate("/courses/machine-learning")} className="hover:text-stone-900 transition-colors">
+          <button onClick={() => navigate("/courses/machine-learning")} className="hover:text-[#111111] transition-colors">
             Machine Learning
           </button>
           <span>/</span>
-          <span className="text-stone-900 font-bold">Module 19</span>
+          <span className="text-[#111111] font-bold">Module 19</span>
         </nav>
 
         {/* Hero Card */}
-        <header className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <header className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
           <div className="relative z-10 space-y-4 max-w-4xl">
             <div className="flex flex-wrap items-center gap-3">
               <span className="px-3.5 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-800 border border-orange-200">
                 MODULE 19
               </span>
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-stone-100 text-stone-600">
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555]">
                 Advanced Machine Learning
               </span>
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-stone-100 text-stone-600">
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555]">
                 Temporal Forecasting
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-black text-stone-900 tracking-tight leading-tight">
+            <h1 className="text-3xl sm:text-5xl font-black text-[#111111] tracking-tight leading-tight">
               Time Series Analysis &amp; Forecasting
             </h1>
 
-            <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
+            <p className="text-[#555555] text-sm sm:text-base leading-relaxed">
               Master the statistical mechanics and machine learning algorithms for modeling chronological sequences: trend and seasonal decomposition (classical &amp; STL), unit-root stationarity testing (ADF &amp; KPSS), differencing, ACF/PACF diagnostics, exponential smoothing (SES, Holt, Holt-Winters), ARIMA &amp; SARIMA, regression forecasting with lag &amp; rolling features, gradient boosting (LightGBM/XGBoost) multi-step strategies, and retail demand metrics (MAE, RMSE, MAPE, WAPE, MASE).
             </p>
 
-            <div className="flex flex-wrap gap-2 pt-2 text-xs font-mono text-stone-500">
-              <span className="bg-stone-50 px-2.5 py-1 rounded-lg border border-stone-200">STL Decomposition</span>
-              <span className="bg-stone-50 px-2.5 py-1 rounded-lg border border-stone-200">ADF Stationarity</span>
-              <span className="bg-stone-50 px-2.5 py-1 rounded-lg border border-stone-200">ACF &amp; PACF</span>
-              <span className="bg-stone-50 px-2.5 py-1 rounded-lg border border-stone-200">SARIMA(p,d,q)(P,D,Q)</span>
-              <span className="bg-stone-50 px-2.5 py-1 rounded-lg border border-stone-200">LightGBM Forecasting</span>
-              <span className="bg-stone-50 px-2.5 py-1 rounded-lg border border-stone-200">WAPE &amp; MASE</span>
+            <div className="flex flex-wrap gap-2 pt-2 text-xs font-mono text-[#6B6B6B]">
+              <span className="bg-[#FAFAFA] px-2.5 py-1 rounded-lg border border-[#E5E5E5]">STL Decomposition</span>
+              <span className="bg-[#FAFAFA] px-2.5 py-1 rounded-lg border border-[#E5E5E5]">ADF Stationarity</span>
+              <span className="bg-[#FAFAFA] px-2.5 py-1 rounded-lg border border-[#E5E5E5]">ACF &amp; PACF</span>
+              <span className="bg-[#FAFAFA] px-2.5 py-1 rounded-lg border border-[#E5E5E5]">SARIMA(p,d,q)(P,D,Q)</span>
+              <span className="bg-[#FAFAFA] px-2.5 py-1 rounded-lg border border-[#E5E5E5]">LightGBM Forecasting</span>
+              <span className="bg-[#FAFAFA] px-2.5 py-1 rounded-lg border border-[#E5E5E5]">WAPE &amp; MASE</span>
             </div>
           </div>
         </header>
 
         {/* Primary View Toggle: Curriculum vs Interactive Workbench */}
-        <div className="flex items-center justify-between border-b border-[#e7e3da] pb-3">
-          <div className="flex items-center gap-2 p-1 bg-stone-200/60 rounded-2xl">
+        <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
+          <div className="flex items-center gap-2 p-1 bg-[#E5E5E5]/60 rounded-2xl">
             <button
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-white text-stone-900 shadow-xs border border-stone-200/80"
-                  : "text-stone-600 hover:text-stone-900"
+                  ? "bg-white text-[#111111] shadow-xs border border-[#E5E5E5]/80"
+                  : "text-[#555555] hover:text-[#111111]"
               }`}
             >
               <BookOpen size={16} />
@@ -408,8 +408,8 @@ export default function MachineLearningTimeSeries() {
               onClick={() => setActiveTab("workbench")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "workbench"
-                  ? "bg-white text-stone-900 shadow-xs border border-stone-200/80"
-                  : "text-stone-600 hover:text-stone-900"
+                  ? "bg-white text-[#111111] shadow-xs border border-[#E5E5E5]/80"
+                  : "text-[#555555] hover:text-[#111111]"
               }`}
             >
               <Terminal size={16} />
@@ -427,13 +427,13 @@ export default function MachineLearningTimeSeries() {
         {activeTab === "workbench" && (
           <div className="space-y-6">
             {/* Workbench Navigation Sub-Tabs */}
-            <div className="flex flex-wrap gap-2 p-1.5 bg-white rounded-2xl border border-[#e7e3da] shadow-xs">
+            <div className="flex flex-wrap gap-2 p-1.5 bg-white rounded-2xl border border-[#E5E5E5] shadow-xs">
               <button
                 onClick={() => setActiveWorkbenchTab("decomposition_sim")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "decomposition_sim"
                     ? "bg-orange-600 text-white shadow-xs"
-                    : "text-stone-600 hover:bg-stone-100"
+                    : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
                 <Layers size={15} />
@@ -444,7 +444,7 @@ export default function MachineLearningTimeSeries() {
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "stationarity_lab"
                     ? "bg-orange-600 text-white shadow-xs"
-                    : "text-stone-600 hover:bg-stone-100"
+                    : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
                 <Activity size={15} />
@@ -455,7 +455,7 @@ export default function MachineLearningTimeSeries() {
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "forecasting_comparison"
                     ? "bg-orange-600 text-white shadow-xs"
-                    : "text-stone-600 hover:bg-stone-100"
+                    : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
                 <LineChart size={15} />
@@ -466,7 +466,7 @@ export default function MachineLearningTimeSeries() {
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "quiz"
                     ? "bg-orange-600 text-white shadow-xs"
-                    : "text-stone-600 hover:bg-stone-100"
+                    : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
                 <HelpCircle size={15} />
@@ -476,33 +476,33 @@ export default function MachineLearningTimeSeries() {
 
             {/* LAB 1: TIME SERIES DECOMPOSITION & SEASONALITY */}
             {activeWorkbenchTab === "decomposition_sim" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
                 <div>
                   <span className="text-xs font-mono font-bold text-orange-600 uppercase">Interactive Lab 1</span>
-                  <h2 className="text-xl sm:text-2xl font-black text-stone-900 tracking-tight">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                     Time Series Decomposition &amp; Seasonality Simulator
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                  <p className="text-xs sm:text-sm text-[#555555] mt-1">
                     Isolate Trend, Seasonality, and Residuals. Switch between Additive (<em>Y = T + S + R</em>) and Multiplicative (<em>Y = T &times; S &times; R</em>) models, modify trend slopes and seasonal amplitudes, and observe the resulting decomposition components.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                   {/* Controls */}
-                  <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-4 text-xs">
-                    <span className="font-bold text-stone-800 uppercase tracking-wider block">
+                  <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4 text-xs">
+                    <span className="font-bold text-[#111111] uppercase tracking-wider block">
                       Decomposition Parameters
                     </span>
 
                     <div>
-                      <label className="font-bold text-stone-700 block mb-1">Decomposition Mode:</label>
+                      <label className="font-bold text-[#555555] block mb-1">Decomposition Mode:</label>
                       <div className="grid grid-cols-2 gap-2">
                         <button
                           onClick={() => setModelType("additive")}
                           className={`p-2 rounded-xl border font-bold text-xs cursor-pointer ${
                             modelType === "additive"
                               ? "bg-orange-600 text-white border-orange-600"
-                              : "bg-white border-stone-200 text-stone-700 hover:bg-stone-100"
+                              : "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                           }`}
                         >
                           Additive (T+S+R)
@@ -512,7 +512,7 @@ export default function MachineLearningTimeSeries() {
                           className={`p-2 rounded-xl border font-bold text-xs cursor-pointer ${
                             modelType === "multiplicative"
                               ? "bg-orange-600 text-white border-orange-600"
-                              : "bg-white border-stone-200 text-stone-700 hover:bg-stone-100"
+                              : "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                           }`}
                         >
                           Multiplicative (T&times;S&times;R)
@@ -553,11 +553,11 @@ export default function MachineLearningTimeSeries() {
                     </div>
 
                     <div>
-                      <label className="font-bold text-stone-700 block mb-1">Seasonal Period (m):</label>
+                      <label className="font-bold text-[#555555] block mb-1">Seasonal Period (m):</label>
                       <select
                         value={seasonalPeriod}
                         onChange={(e) => setSeasonalPeriod(parseInt(e.target.value))}
-                        className="w-full p-2 rounded-xl bg-white border border-stone-200 font-bold text-stone-800 cursor-pointer"
+                        className="w-full p-2 rounded-xl bg-white border border-[#E5E5E5] font-bold text-[#111111] cursor-pointer"
                       >
                         <option value={7}>m = 7 (Weekly Seasonality)</option>
                         <option value={12}>m = 12 (Yearly Monthly Seasonality)</option>
@@ -583,17 +583,17 @@ export default function MachineLearningTimeSeries() {
 
                   {/* Visual Plots */}
                   <div className="lg:col-span-2 space-y-3">
-                    <span className="text-xs font-bold text-stone-700 uppercase tracking-wider block">
+                    <span className="text-xs font-bold text-[#555555] uppercase tracking-wider block">
                       Signal Decomposition Visualizer (36 Time Steps)
                     </span>
 
                     {/* Subplot 1: Raw Observed */}
-                    <div className="p-3.5 bg-stone-50 border border-stone-200 rounded-2xl space-y-1">
-                      <div className="flex justify-between text-xs font-bold text-stone-800">
+                    <div className="p-3.5 bg-[#FAFAFA] border border-[#E5E5E5] rounded-2xl space-y-1">
+                      <div className="flex justify-between text-xs font-bold text-[#111111]">
                         <span>1. Observed Series (Y<sub>t</sub>)</span>
-                        <span className="font-mono text-stone-500">Raw Composite Signal</span>
+                        <span className="font-mono text-[#6B6B6B]">Raw Composite Signal</span>
                       </div>
-                      <div className="h-16 flex items-end gap-1 pt-2 border-b border-stone-200">
+                      <div className="h-16 flex items-end gap-1 pt-2 border-b border-[#E5E5E5]">
                         {decompositionData.map((d) => {
                           const heightPct = Math.min(100, Math.max(10, (d.observed / 240) * 100));
                           return (
@@ -609,18 +609,18 @@ export default function MachineLearningTimeSeries() {
                     </div>
 
                     {/* Subplot 2: Estimated Trend */}
-                    <div className="p-3.5 bg-stone-50 border border-stone-200 rounded-2xl space-y-1">
-                      <div className="flex justify-between text-xs font-bold text-stone-800">
+                    <div className="p-3.5 bg-[#FAFAFA] border border-[#E5E5E5] rounded-2xl space-y-1">
+                      <div className="flex justify-between text-xs font-bold text-[#111111]">
                         <span>2. Trend Component (T<sub>t</sub>)</span>
-                        <span className="font-mono text-blue-600">Slope: +{trendSlope.toFixed(1)}/step</span>
+                        <span className="font-mono text-[#111111]">Slope: +{trendSlope.toFixed(1)}/step</span>
                       </div>
-                      <div className="h-12 flex items-end gap-1 pt-2 border-b border-stone-200">
+                      <div className="h-12 flex items-end gap-1 pt-2 border-b border-[#E5E5E5]">
                         {decompositionData.map((d) => {
                           const heightPct = Math.min(100, Math.max(10, (d.trend / 240) * 100));
                           return (
                             <div
                               key={d.t}
-                              className="flex-1 bg-blue-500 rounded-t-xs"
+                              className="flex-1 bg-[#3F3F46] rounded-t-xs"
                               style={{ height: `${heightPct}%` }}
                             />
                           );
@@ -629,19 +629,19 @@ export default function MachineLearningTimeSeries() {
                     </div>
 
                     {/* Subplot 3: Seasonal Component */}
-                    <div className="p-3.5 bg-stone-50 border border-stone-200 rounded-2xl space-y-1">
-                      <div className="flex justify-between text-xs font-bold text-stone-800">
+                    <div className="p-3.5 bg-[#FAFAFA] border border-[#E5E5E5] rounded-2xl space-y-1">
+                      <div className="flex justify-between text-xs font-bold text-[#111111]">
                         <span>3. Seasonal Pattern (S<sub>t</sub>)</span>
-                        <span className="font-mono text-purple-600">Period m = {seasonalPeriod}</span>
+                        <span className="font-mono text-[#C2410C]">Period m = {seasonalPeriod}</span>
                       </div>
-                      <div className="h-12 flex items-center gap-1 border-b border-stone-200">
+                      <div className="h-12 flex items-center gap-1 border-b border-[#E5E5E5]">
                         {decompositionData.map((d) => {
                           const heightPx = Math.min(22, Math.abs(d.seasonal) * 0.7);
                           const isPositive = d.seasonal >= 0;
                           return (
                             <div key={d.t} className="flex-1 flex flex-col justify-center items-center h-full">
                               <div
-                                className={`w-full ${isPositive ? "bg-purple-500 rounded-t-xs self-end" : "bg-purple-300 rounded-b-xs self-start"}`}
+                                className={`w-full ${isPositive ? "bg-[#FF6B2C] rounded-t-xs self-end" : "bg-[#FFD4C0] rounded-b-xs self-start"}`}
                                 style={{ height: `${Math.max(2, heightPx)}px` }}
                               />
                             </div>
@@ -651,16 +651,16 @@ export default function MachineLearningTimeSeries() {
                     </div>
 
                     {/* Subplot 4: Residual Noise */}
-                    <div className="p-3.5 bg-stone-50 border border-stone-200 rounded-2xl space-y-1">
-                      <div className="flex justify-between text-xs font-bold text-stone-800">
+                    <div className="p-3.5 bg-[#FAFAFA] border border-[#E5E5E5] rounded-2xl space-y-1">
+                      <div className="flex justify-between text-xs font-bold text-[#111111]">
                         <span>4. Irregular Residuals (R<sub>t</sub>)</span>
-                        <span className="font-mono text-stone-500">&plusmn;{noiseLevel} White Noise</span>
+                        <span className="font-mono text-[#6B6B6B]">&plusmn;{noiseLevel} White Noise</span>
                       </div>
-                      <div className="h-10 flex items-center gap-1 border-b border-stone-200">
+                      <div className="h-10 flex items-center gap-1 border-b border-[#E5E5E5]">
                         {decompositionData.map((d) => (
                           <div key={d.t} className="flex-1 flex justify-center items-center h-full">
                             <div
-                              className="w-1 bg-stone-400 rounded-full"
+                              className="w-1 bg-neutral-400 rounded-full"
                               style={{ height: `${Math.max(2, Math.abs(d.noise) * 2)}px` }}
                             />
                           </div>
@@ -674,27 +674,27 @@ export default function MachineLearningTimeSeries() {
 
             {/* LAB 2: STATIONARITY & ACF/PACF VISUALIZER */}
             {activeWorkbenchTab === "stationarity_lab" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
                 <div>
                   <span className="text-xs font-mono font-bold text-orange-600 uppercase">Interactive Lab 2</span>
-                  <h2 className="text-xl sm:text-2xl font-black text-stone-900 tracking-tight">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                     Stationarity, Unit-Root Tests &amp; ACF/PACF Diagnostics
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                  <p className="text-xs sm:text-sm text-[#555555] mt-1">
                     Inspect how First-Order Differencing (<em>Y&prime;<sub>t</sub> = Y<sub>t</sub> &minus; Y<sub>t-1</sub></em>) stabilizes the mean, cures unit-root non-stationarity, and collapses slow ACF decay into stationary cutoff signatures.
                   </p>
                 </div>
 
                 {/* Toggle Controls */}
-                <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
                   <div className="flex items-center gap-3">
-                    <span className="font-bold text-stone-800">Transformation State:</span>
+                    <span className="font-bold text-[#111111]">Transformation State:</span>
                     <button
                       onClick={() => setIsDifferenced(false)}
                       className={`px-4 py-2 rounded-xl border font-bold cursor-pointer ${
                         !isDifferenced
                           ? "bg-orange-600 text-white border-orange-600 shadow-xs"
-                          : "bg-white border-stone-200 text-stone-700 hover:bg-stone-100"
+                          : "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                       }`}
                     >
                       Raw Series (Non-Stationary)
@@ -704,7 +704,7 @@ export default function MachineLearningTimeSeries() {
                       className={`px-4 py-2 rounded-xl border font-bold cursor-pointer ${
                         isDifferenced
                           ? "bg-orange-600 text-white border-orange-600 shadow-xs"
-                          : "bg-white border-stone-200 text-stone-700 hover:bg-stone-100"
+                          : "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                       }`}
                     >
                       First Difference Y&prime;<sub>t</sub> (Stationary)
@@ -733,15 +733,15 @@ export default function MachineLearningTimeSeries() {
                 {/* ACF & PACF Bar Plots */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {/* ACF Plot */}
-                  <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
+                  <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                     <div className="flex justify-between items-center">
-                      <span className="font-bold text-stone-900 text-sm">Autocorrelation Function (ACF)</span>
-                      <span className="text-[11px] font-mono text-stone-500">95% Conf: &plusmn;0.28</span>
+                      <span className="font-bold text-[#111111] text-sm">Autocorrelation Function (ACF)</span>
+                      <span className="text-[11px] font-mono text-[#6B6B6B]">95% Conf: &plusmn;0.28</span>
                     </div>
-                    <div className="h-44 border-b border-t border-stone-200 py-2 flex items-center justify-between gap-1 relative">
+                    <div className="h-44 border-b border-t border-[#E5E5E5] py-2 flex items-center justify-between gap-1 relative">
                       {/* Dashed Confidence Bands */}
-                      <div className="absolute top-[28%] left-0 right-0 border-b border-dashed border-blue-400 pointer-events-none" />
-                      <div className="absolute top-[72%] left-0 right-0 border-b border-dashed border-blue-400 pointer-events-none" />
+                      <div className="absolute top-[28%] left-0 right-0 border-b border-dashed border-[#71717A] pointer-events-none" />
+                      <div className="absolute top-[72%] left-0 right-0 border-b border-dashed border-[#71717A] pointer-events-none" />
 
                       {lagDiagnostics.acf.map((val, lag) => {
                         const isPositive = val >= 0;
@@ -752,7 +752,7 @@ export default function MachineLearningTimeSeries() {
                             <div className="h-[70px] flex items-end">
                               {isPositive && (
                                 <div
-                                  className={`w-3.5 rounded-t-xs ${isSignificant ? "bg-orange-600" : "bg-stone-300"}`}
+                                  className={`w-3.5 rounded-t-xs ${isSignificant ? "bg-orange-600" : "bg-[#D4D4D8]"}`}
                                   style={{ height: `${barHeight}px` }}
                                 />
                               )}
@@ -760,17 +760,17 @@ export default function MachineLearningTimeSeries() {
                             <div className="h-[70px] flex items-start">
                               {!isPositive && (
                                 <div
-                                  className={`w-3.5 rounded-b-xs ${isSignificant ? "bg-orange-600" : "bg-stone-300"}`}
+                                  className={`w-3.5 rounded-b-xs ${isSignificant ? "bg-orange-600" : "bg-[#D4D4D8]"}`}
                                   style={{ height: `${barHeight}px` }}
                                 />
                               )}
                             </div>
-                            <span className="text-[10px] font-mono text-stone-500 mt-1">{lag}</span>
+                            <span className="text-[10px] font-mono text-[#6B6B6B] mt-1">{lag}</span>
                           </div>
                         );
                       })}
                     </div>
-                    <p className="text-[11px] text-stone-600 leading-relaxed">
+                    <p className="text-[11px] text-[#555555] leading-relaxed">
                       {!isDifferenced
                         ? "Slow geometric decay across lags indicates strong persistence and non-stationarity requiring differencing."
                         : "ACF cuts off sharply after lag 1, confirming a stationary process with short-term memory (MA(1) candidate)."}
@@ -778,15 +778,15 @@ export default function MachineLearningTimeSeries() {
                   </div>
 
                   {/* PACF Plot */}
-                  <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
+                  <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                     <div className="flex justify-between items-center">
-                      <span className="font-bold text-stone-900 text-sm">Partial Autocorrelation Function (PACF)</span>
-                      <span className="text-[11px] font-mono text-stone-500">95% Conf: &plusmn;0.28</span>
+                      <span className="font-bold text-[#111111] text-sm">Partial Autocorrelation Function (PACF)</span>
+                      <span className="text-[11px] font-mono text-[#6B6B6B]">95% Conf: &plusmn;0.28</span>
                     </div>
-                    <div className="h-44 border-b border-t border-stone-200 py-2 flex items-center justify-between gap-1 relative">
+                    <div className="h-44 border-b border-t border-[#E5E5E5] py-2 flex items-center justify-between gap-1 relative">
                       {/* Dashed Confidence Bands */}
-                      <div className="absolute top-[28%] left-0 right-0 border-b border-dashed border-blue-400 pointer-events-none" />
-                      <div className="absolute top-[72%] left-0 right-0 border-b border-dashed border-blue-400 pointer-events-none" />
+                      <div className="absolute top-[28%] left-0 right-0 border-b border-dashed border-[#71717A] pointer-events-none" />
+                      <div className="absolute top-[72%] left-0 right-0 border-b border-dashed border-[#71717A] pointer-events-none" />
 
                       {lagDiagnostics.pacf.map((val, lag) => {
                         const isPositive = val >= 0;
@@ -797,7 +797,7 @@ export default function MachineLearningTimeSeries() {
                             <div className="h-[70px] flex items-end">
                               {isPositive && (
                                 <div
-                                  className={`w-3.5 rounded-t-xs ${isSignificant ? "bg-purple-600" : "bg-stone-300"}`}
+                                  className={`w-3.5 rounded-t-xs ${isSignificant ? "bg-[#C2410C]" : "bg-[#D4D4D8]"}`}
                                   style={{ height: `${barHeight}px` }}
                                 />
                               )}
@@ -805,17 +805,17 @@ export default function MachineLearningTimeSeries() {
                             <div className="h-[70px] flex items-start">
                               {!isPositive && (
                                 <div
-                                  className={`w-3.5 rounded-b-xs ${isSignificant ? "bg-purple-600" : "bg-stone-300"}`}
+                                  className={`w-3.5 rounded-b-xs ${isSignificant ? "bg-[#C2410C]" : "bg-[#D4D4D8]"}`}
                                   style={{ height: `${barHeight}px` }}
                                 />
                               )}
                             </div>
-                            <span className="text-[10px] font-mono text-stone-500 mt-1">{lag}</span>
+                            <span className="text-[10px] font-mono text-[#6B6B6B] mt-1">{lag}</span>
                           </div>
                         );
                       })}
                     </div>
-                    <p className="text-[11px] text-stone-600 leading-relaxed">
+                    <p className="text-[11px] text-[#555555] leading-relaxed">
                       {!isDifferenced
                         ? "Single massive spike at lag 1 with zero subsequent direct partial correlations (AR(1) signature on raw data)."
                         : "PACF cuts off cleanly after lag 1, providing guidance for an ARIMA(1, 1, 0) specification."}
@@ -827,20 +827,20 @@ export default function MachineLearningTimeSeries() {
 
             {/* LAB 3: FORECASTING MODELS COMPARISON LAB */}
             {activeWorkbenchTab === "forecasting_comparison" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
                     <span className="text-xs font-mono font-bold text-orange-600 uppercase">Interactive Lab 3</span>
-                    <h2 className="text-xl sm:text-2xl font-black text-stone-900 tracking-tight">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                       Forecasting Models Comparison &amp; WAPE Evaluation
                     </h2>
-                    <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                    <p className="text-xs sm:text-sm text-[#555555] mt-1">
                       Compare four production forecasting approaches on retail sales demand: Seasonal Naive baseline, Holt-Winters, SARIMA, and LightGBM with lag &amp; rolling features.
                     </p>
                   </div>
 
                   {/* Horizon Slider */}
-                  <div className="p-3 bg-stone-50 border border-stone-200 rounded-2xl text-xs space-y-1 min-w-[200px]">
+                  <div className="p-3 bg-[#FAFAFA] border border-[#E5E5E5] rounded-2xl text-xs space-y-1 min-w-[200px]">
                     <div className="flex justify-between font-mono">
                       <span>Forecast Horizon (h):</span>
                       <strong>{forecastHorizon} Months</strong>
@@ -857,9 +857,9 @@ export default function MachineLearningTimeSeries() {
                 </div>
 
                 {/* Model Scorecards & Comparison Table */}
-                <div className="overflow-x-auto rounded-2xl border border-stone-200">
+                <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
                   <table className="w-full text-xs text-left">
-                    <thead className="bg-stone-100 text-stone-800 font-bold uppercase tracking-wider">
+                    <thead className="bg-[#F4F4F5] text-[#111111] font-bold uppercase tracking-wider">
                       <tr>
                         <th className="p-3">Rank &amp; Forecasting Model</th>
                         <th className="p-3">MAE (Units)</th>
@@ -869,12 +869,12 @@ export default function MachineLearningTimeSeries() {
                         <th className="p-3">End-of-Horizon Pred (t+{forecastHorizon})</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200 text-stone-700">
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                       {modelForecasts.models.map((m, idx) => (
-                        <tr key={m.name} className={idx === 0 ? "bg-orange-50/70 font-semibold" : "hover:bg-stone-50"}>
+                        <tr key={m.name} className={idx === 0 ? "bg-orange-50/70 font-semibold" : "hover:bg-[#FAFAFA]"}>
                           <td className="p-3 flex items-center gap-2">
                             <span className={`w-5 h-5 rounded-full flex items-center justify-center font-bold text-[11px] ${
-                              idx === 0 ? "bg-orange-600 text-white" : "bg-stone-200 text-stone-700"
+                              idx === 0 ? "bg-orange-600 text-white" : "bg-[#E5E5E5] text-[#555555]"
                             }`}>
                               {idx + 1}
                             </span>
@@ -897,25 +897,25 @@ export default function MachineLearningTimeSeries() {
                 </div>
 
                 {/* Prediction Trajectory Comparison Visualizer */}
-                <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
+                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                   <div className="flex justify-between items-center text-xs">
-                    <span className="font-bold text-stone-900">
+                    <span className="font-bold text-[#111111]">
                       Prediction Trajectory across Forecast Horizon (Months 25 to {24 + forecastHorizon})
                     </span>
-                    <span className="font-mono text-stone-500">Actual vs Predicted Demand</span>
+                    <span className="font-mono text-[#6B6B6B]">Actual vs Predicted Demand</span>
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2 pt-2">
                     {modelForecasts.futureActual.map((act, idx) => (
-                      <div key={idx} className="p-3 rounded-xl bg-white border border-stone-200 space-y-1 text-xs">
-                        <div className="flex justify-between font-mono text-stone-400 text-[11px]">
+                      <div key={idx} className="p-3 rounded-xl bg-white border border-[#E5E5E5] space-y-1 text-xs">
+                        <div className="flex justify-between font-mono text-neutral-400 text-[11px]">
                           <span>Month {25 + idx}</span>
-                          <span className="text-stone-900 font-bold">Act: {act}</span>
+                          <span className="text-[#111111] font-bold">Act: {act}</span>
                         </div>
-                        <div className="pt-1 border-t border-stone-100 font-mono text-[11px] space-y-0.5">
+                        <div className="pt-1 border-t border-[#E5E5E5] font-mono text-[11px] space-y-0.5">
                           <div className="text-orange-600 font-semibold">GBM: {modelForecasts.models.find(m => m.name.includes("Gradient"))?.preds[idx]}</div>
-                          <div className="text-purple-600">SARIMA: {modelForecasts.models.find(m => m.name.includes("SARIMA"))?.preds[idx]}</div>
-                          <div className="text-stone-400">Naive: {modelForecasts.models.find(m => m.name.includes("Naive"))?.preds[idx]}</div>
+                          <div className="text-[#C2410C]">SARIMA: {modelForecasts.models.find(m => m.name.includes("SARIMA"))?.preds[idx]}</div>
+                          <div className="text-neutral-400">Naive: {modelForecasts.models.find(m => m.name.includes("Naive"))?.preds[idx]}</div>
                         </div>
                       </div>
                     ))}
@@ -926,20 +926,20 @@ export default function MachineLearningTimeSeries() {
 
             {/* LAB 4: CERTIFICATION ASSESSMENT */}
             {activeWorkbenchTab === "quiz" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
                 <div className="flex items-center justify-between">
                   <div>
                     <span className="text-xs font-mono font-bold text-orange-600 uppercase">Assessment Lab 4</span>
-                    <h2 className="text-xl sm:text-2xl font-black text-stone-900 tracking-tight">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                       Time Series &amp; Forecasting Mastery Certification
                     </h2>
-                    <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                    <p className="text-xs sm:text-sm text-[#555555] mt-1">
                       Validate your understanding of decomposition, stationarity tests, ACF/PACF, ARIMA/SARIMA, lag engineering, and forecast evaluation.
                     </p>
                   </div>
                   {showResults && (
                     <div className="text-right">
-                      <span className="text-xs font-mono text-stone-500 uppercase">Score</span>
+                      <span className="text-xs font-mono text-[#6B6B6B] uppercase">Score</span>
                       <div className="text-2xl font-black font-mono text-orange-600">
                         {quizScore} / {quizQuestions.length}
                       </div>
@@ -949,19 +949,19 @@ export default function MachineLearningTimeSeries() {
 
                 <div className="space-y-6">
                   {quizQuestions.map((q, idx) => (
-                    <div key={q.id} className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
+                    <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                       <div className="flex items-center gap-2">
                         <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-800 font-mono text-xs flex items-center justify-center font-bold">
                           {idx + 1}
                         </span>
-                        <h3 className="font-bold text-stone-900 text-sm leading-snug">{q.question}</h3>
+                        <h3 className="font-bold text-[#111111] text-sm leading-snug">{q.question}</h3>
                       </div>
 
                       <div className="space-y-2 pt-1">
                         {q.options.map((opt, optIdx) => {
                           const isSelected = selectedAnswers[q.id] === optIdx;
                           const isCorrect = optIdx === q.correctIndex;
-                          let btnStyle = "bg-white border-stone-200 hover:bg-stone-100 text-stone-800";
+                          let btnStyle = "bg-white border-[#E5E5E5] hover:bg-[#F4F4F5] text-[#111111]";
 
                           if (showResults) {
                             if (isCorrect) btnStyle = "bg-emerald-50 border-emerald-400 text-emerald-950 font-bold";
@@ -981,7 +981,7 @@ export default function MachineLearningTimeSeries() {
                               className={`w-full text-left p-3 rounded-xl border text-xs transition-all cursor-pointer ${btnStyle}`}
                             >
                               <div className="flex items-center gap-2.5">
-                                <span className="font-mono text-stone-400 font-bold">
+                                <span className="font-mono text-neutral-400 font-bold">
                                   {String.fromCharCode(65 + optIdx)}.
                                 </span>
                                 <span>{opt}</span>
@@ -992,8 +992,8 @@ export default function MachineLearningTimeSeries() {
                       </div>
 
                       {showResults && (
-                        <div className="p-3 bg-white rounded-xl border border-stone-200 text-xs text-stone-700 leading-relaxed space-y-1">
-                          <span className="font-bold text-stone-900 block">Explanation:</span>
+                        <div className="p-3 bg-white rounded-xl border border-[#E5E5E5] text-xs text-[#555555] leading-relaxed space-y-1">
+                          <span className="font-bold text-[#111111] block">Explanation:</span>
                           <p>{q.explanation}</p>
                         </div>
                       )}
@@ -1001,13 +1001,13 @@ export default function MachineLearningTimeSeries() {
                   ))}
                 </div>
 
-                <div className="flex justify-end gap-3 pt-4 border-t border-stone-200">
+                <div className="flex justify-end gap-3 pt-4 border-t border-[#E5E5E5]">
                   <button
                     onClick={() => {
                       setSelectedAnswers({});
                       setShowResults(false);
                     }}
-                    className="px-5 py-2.5 rounded-xl border border-stone-200 text-stone-600 hover:bg-stone-100 font-bold text-xs cursor-pointer"
+                    className="px-5 py-2.5 rounded-xl border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5] font-bold text-xs cursor-pointer"
                   >
                     Reset Answers
                   </button>
@@ -1024,10 +1024,10 @@ export default function MachineLearningTimeSeries() {
         )}
 
         {/* Bottom Navigation: Previous Module / Overview */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/machine-learning/recommendation-systems")}
-            className="flex items-center gap-2 text-stone-600 hover:text-stone-900 font-bold text-xs sm:text-sm cursor-pointer"
+            className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 18 &mdash; Recommendation Systems &amp; Personalization</span>

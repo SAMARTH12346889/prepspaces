@@ -460,7 +460,7 @@ export default function MachineLearningFinalCapstone() {
   }, [selectedAnswers]);
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col antialiased selection:bg-[#f97316] selection:text-white pb-24">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col antialiased selection:bg-[#FF6B2C] selection:text-white pb-24">
       {/* Track & Course Navigation Header */}
       <ModuleNav
         track="machine-learning"
@@ -472,7 +472,7 @@ export default function MachineLearningFinalCapstone() {
       {/* Main Container */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8 flex-1">
         {/* HERO CARD */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
           <div className="absolute top-0 right-0 w-96 h-96 bg-radial from-orange-100/60 to-transparent rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
 
           <div className="relative z-10 space-y-4">
@@ -481,7 +481,7 @@ export default function MachineLearningFinalCapstone() {
                 <Sparkles size={13} />
                 Module 24 &bull; The Grand Finale Capstone
               </span>
-              <span className="px-3 py-1 rounded-full text-xs font-semibold text-stone-600 bg-stone-100 border border-stone-200">
+              <span className="px-3 py-1 rounded-full text-xs font-semibold text-[#555555] bg-[#F4F4F5] border border-[#E5E5E5]">
                 Machine Learning Track Completion
               </span>
               <span className="px-3 py-1 rounded-full text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 flex items-center gap-1">
@@ -490,11 +490,11 @@ export default function MachineLearningFinalCapstone() {
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-stone-900 tracking-tight leading-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#111111] tracking-tight leading-tight">
               Final Machine Learning Capstone &amp; Interview Mastery
             </h1>
 
-            <p className="text-stone-600 text-sm sm:text-base max-w-4xl leading-relaxed">
+            <p className="text-[#555555] text-sm sm:text-base max-w-4xl leading-relaxed">
               Synthesize everything you have learned across the 24 modules: from data preprocessing, feature engineering, and ensemble boosting to time series, Bayesian inference, and explainable AI. Build a complete customer churn prediction platform, master technical interviews across coding, probability, and system design, and verify your graduation readiness.
             </p>
 
@@ -505,7 +505,7 @@ export default function MachineLearningFinalCapstone() {
                 className={`px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer flex items-center gap-2 ${
                   activeTab === "curriculum"
                     ? "bg-orange-600 text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-[#e7e3da] hover:bg-stone-50"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 <BookOpen size={16} />
@@ -517,7 +517,7 @@ export default function MachineLearningFinalCapstone() {
                 className={`px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer flex items-center gap-2 ${
                   activeTab === "workbench"
                     ? "bg-orange-600 text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-[#e7e3da] hover:bg-stone-50"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 <Terminal size={16} />
@@ -536,7 +536,7 @@ export default function MachineLearningFinalCapstone() {
         {activeTab === "workbench" && (
           <div className="space-y-6">
             {/* Workbench Navigation Bar */}
-            <div className="bg-white rounded-2xl border border-[#e7e3da] p-2 flex flex-wrap gap-2 shadow-xs">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-2 flex flex-wrap gap-2 shadow-xs">
               {[
                 { id: "simulator", label: "Lab 1: End-to-End Churn Simulator", icon: Play },
                 { id: "interview_drills", label: "Lab 2: Interview Question Bank", icon: Terminal },
@@ -551,7 +551,7 @@ export default function MachineLearningFinalCapstone() {
                     className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-colors cursor-pointer ${
                       activeWorkbenchTab === tab.id
                         ? "bg-orange-600 text-white shadow-xs"
-                        : "text-stone-600 hover:text-stone-900 hover:bg-stone-100"
+                        : "text-[#555555] hover:text-[#111111] hover:bg-[#F4F4F5]"
                     }`}
                   >
                     <Icon size={16} />
@@ -565,13 +565,13 @@ export default function MachineLearningFinalCapstone() {
             {/* LAB 1: CHURN SIMULATOR & PIPELINE */}
             {/* ============================================================= */}
             {activeWorkbenchTab === "simulator" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-4">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
                     <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
                       Live Pipeline &bull; HistGradientBoosting Model
                     </span>
-                    <h3 className="text-xl font-black text-stone-900">
+                    <h3 className="text-xl font-black text-[#111111]">
                       End-to-End Telecom Churn Prediction Engine
                     </h3>
                   </div>
@@ -590,7 +590,7 @@ export default function MachineLearningFinalCapstone() {
                       });
                       setThreshold(0.32);
                     }}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 text-xs text-stone-600 hover:bg-stone-50 font-bold cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E5E5E5] text-xs text-[#555555] hover:bg-[#FAFAFA] font-bold cursor-pointer"
                   >
                     <RotateCcw size={14} />
                     <span>Reset Parameters</span>
@@ -600,8 +600,8 @@ export default function MachineLearningFinalCapstone() {
                 {/* Input Controls Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   {/* Column 1: Customer Tenure & Financials */}
-                  <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#e7e3da] space-y-4">
-                    <h4 className="font-bold text-xs uppercase tracking-wider text-stone-800 flex items-center gap-2">
+                  <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-4">
+                    <h4 className="font-bold text-xs uppercase tracking-wider text-[#111111] flex items-center gap-2">
                       <Clock size={16} className="text-orange-600" />
                       Tenure &amp; Financials
                     </h4>
@@ -626,7 +626,7 @@ export default function MachineLearningFinalCapstone() {
                         }}
                         className="w-full accent-orange-600"
                       />
-                      <div className="flex justify-between text-[10px] text-stone-400">
+                      <div className="flex justify-between text-[10px] text-neutral-400">
                         <span>1 mo (High risk)</span>
                         <span>72 mo (Loyal)</span>
                       </div>
@@ -674,18 +674,18 @@ export default function MachineLearningFinalCapstone() {
                   </div>
 
                   {/* Column 2: Subscription & Contract */}
-                  <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#e7e3da] space-y-4">
-                    <h4 className="font-bold text-xs uppercase tracking-wider text-stone-800 flex items-center gap-2">
+                  <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-4">
+                    <h4 className="font-bold text-xs uppercase tracking-wider text-[#111111] flex items-center gap-2">
                       <FileText size={16} className="text-orange-600" />
                       Subscription Terms
                     </h4>
 
                     <div>
-                      <label className="text-xs font-bold text-stone-700 block mb-1">Contract Duration</label>
+                      <label className="text-xs font-bold text-[#555555] block mb-1">Contract Duration</label>
                       <select
                         value={customer.contract}
                         onChange={(e) => setCustomer((prev) => ({ ...prev, contract: e.target.value }))}
-                        className="w-full p-2 rounded-xl bg-white border border-[#e7e3da] text-xs font-semibold"
+                        className="w-full p-2 rounded-xl bg-white border border-[#E5E5E5] text-xs font-semibold"
                       >
                         <option value="Month-to-month">Month-to-month (High flexibility)</option>
                         <option value="One year">One year commitment</option>
@@ -694,11 +694,11 @@ export default function MachineLearningFinalCapstone() {
                     </div>
 
                     <div>
-                      <label className="text-xs font-bold text-stone-700 block mb-1">Payment Method</label>
+                      <label className="text-xs font-bold text-[#555555] block mb-1">Payment Method</label>
                       <select
                         value={customer.paymentMethod}
                         onChange={(e) => setCustomer((prev) => ({ ...prev, paymentMethod: e.target.value }))}
-                        className="w-full p-2 rounded-xl bg-white border border-[#e7e3da] text-xs font-semibold"
+                        className="w-full p-2 rounded-xl bg-white border border-[#E5E5E5] text-xs font-semibold"
                       >
                         <option value="Electronic check">Electronic check (Elevated churn)</option>
                         <option value="Credit card">Credit card (Auto-renew)</option>
@@ -707,12 +707,12 @@ export default function MachineLearningFinalCapstone() {
                     </div>
 
                     <div>
-                      <label className="text-xs font-bold text-stone-700 block mb-1">Internet &amp; Tech Support</label>
+                      <label className="text-xs font-bold text-[#555555] block mb-1">Internet &amp; Tech Support</label>
                       <div className="grid grid-cols-2 gap-2">
                         <select
                           value={customer.internetService}
                           onChange={(e) => setCustomer((prev) => ({ ...prev, internetService: e.target.value }))}
-                          className="p-2 rounded-xl bg-white border border-[#e7e3da] text-xs font-semibold"
+                          className="p-2 rounded-xl bg-white border border-[#E5E5E5] text-xs font-semibold"
                         >
                           <option value="Fiber optic">Fiber optic</option>
                           <option value="DSL">DSL</option>
@@ -722,7 +722,7 @@ export default function MachineLearningFinalCapstone() {
                         <select
                           value={customer.techSupport}
                           onChange={(e) => setCustomer((prev) => ({ ...prev, techSupport: e.target.value }))}
-                          className="p-2 rounded-xl bg-white border border-[#e7e3da] text-xs font-semibold"
+                          className="p-2 rounded-xl bg-white border border-[#E5E5E5] text-xs font-semibold"
                         >
                           <option value="Yes">Tech Support: Yes</option>
                           <option value="No">Tech Support: No</option>
@@ -732,28 +732,28 @@ export default function MachineLearningFinalCapstone() {
                   </div>
 
                   {/* Column 3: Pipeline Transformations & Ratios */}
-                  <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#e7e3da] space-y-3">
-                    <h4 className="font-bold text-xs uppercase tracking-wider text-stone-800 flex items-center gap-2">
+                  <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-3">
+                    <h4 className="font-bold text-xs uppercase tracking-wider text-[#111111] flex items-center gap-2">
                       <Cpu size={16} className="text-orange-600" />
                       Dynamic Pipeline Features
                     </h4>
 
                     <div className="space-y-2 text-xs">
-                      <div className="p-2 rounded-xl bg-white border border-[#e7e3da] flex justify-between">
-                        <span className="text-stone-600">Support Velocity:</span>
-                        <span className="font-mono font-bold text-stone-900">
+                      <div className="p-2 rounded-xl bg-white border border-[#E5E5E5] flex justify-between">
+                        <span className="text-[#555555]">Support Velocity:</span>
+                        <span className="font-mono font-bold text-[#111111]">
                           {simulationResults.supportRate.toFixed(2)} calls/mo
                         </span>
                       </div>
-                      <div className="p-2 rounded-xl bg-white border border-[#e7e3da] flex justify-between">
-                        <span className="text-stone-600">Average Spending:</span>
-                        <span className="font-mono font-bold text-stone-900">
+                      <div className="p-2 rounded-xl bg-white border border-[#E5E5E5] flex justify-between">
+                        <span className="text-[#555555]">Average Spending:</span>
+                        <span className="font-mono font-bold text-[#111111]">
                           ${simulationResults.avgSpending.toFixed(1)}/mo
                         </span>
                       </div>
-                      <div className="p-2 rounded-xl bg-white border border-[#e7e3da] flex justify-between">
-                        <span className="text-stone-600">Bill Shock Ratio:</span>
-                        <span className="font-mono font-bold text-stone-900">
+                      <div className="p-2 rounded-xl bg-white border border-[#E5E5E5] flex justify-between">
+                        <span className="text-[#555555]">Bill Shock Ratio:</span>
+                        <span className="font-mono font-bold text-[#111111]">
                           {simulationResults.spendingRatio.toFixed(2)}x
                         </span>
                       </div>
@@ -773,7 +773,7 @@ export default function MachineLearningFinalCapstone() {
                         onChange={(e) => setThreshold(parseFloat(e.target.value))}
                         className="w-full accent-orange-600"
                       />
-                      <p className="text-[10px] text-stone-500 mt-1">
+                      <p className="text-[10px] text-[#6B6B6B] mt-1">
                         Default: 50% &bull; Cost-Optimized: 32% (minimizes false negatives)
                       </p>
                     </div>
@@ -783,9 +783,9 @@ export default function MachineLearningFinalCapstone() {
                 {/* Inference Results Dashboard */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
                   {/* Probability Gauge & Classification */}
-                  <div className="p-5 rounded-2xl bg-stone-900 text-stone-100 space-y-4">
+                  <div className="p-5 rounded-2xl bg-[#111111] text-neutral-100 space-y-4">
                     <div className="flex justify-between items-center">
-                      <span className="text-xs font-mono uppercase tracking-wider text-stone-400">
+                      <span className="text-xs font-mono uppercase tracking-wider text-neutral-400">
                         Inference Output
                       </span>
                       <span
@@ -805,7 +805,7 @@ export default function MachineLearningFinalCapstone() {
                       <span className="text-4xl sm:text-5xl font-black font-mono">
                         {(simulationResults.prob * 100).toFixed(1)}%
                       </span>
-                      <span className="text-xs text-stone-400">
+                      <span className="text-xs text-neutral-400">
                         Predicted Probability of Churn within 30 Days
                       </span>
                     </div>
@@ -813,13 +813,13 @@ export default function MachineLearningFinalCapstone() {
                     {/* Threshold Comparison Bars */}
                     <div className="space-y-2 text-xs">
                       <div>
-                        <div className="flex justify-between mb-1 text-stone-300">
+                        <div className="flex justify-between mb-1 text-neutral-300">
                           <span>Standard 0.50 Threshold:</span>
                           <span className={simulationResults.isChurnDefault ? "text-red-400 font-bold" : "text-emerald-400 font-bold"}>
                             {simulationResults.isChurnDefault ? "CHURN (Flagged)" : "ACTIVE (Not Flagged)"}
                           </span>
                         </div>
-                        <div className="w-full h-2 rounded-full bg-stone-800 overflow-hidden">
+                        <div className="w-full h-2 rounded-full bg-[#262626] overflow-hidden">
                           <div
                             className={`h-full transition-all duration-300 ${
                               simulationResults.prob >= 0.5 ? "bg-red-500" : "bg-emerald-500"
@@ -830,13 +830,13 @@ export default function MachineLearningFinalCapstone() {
                       </div>
 
                       <div>
-                        <div className="flex justify-between mb-1 text-stone-300">
+                        <div className="flex justify-between mb-1 text-neutral-300">
                           <span>Cost-Optimized {(threshold * 100).toFixed(0)}% Threshold:</span>
                           <span className={simulationResults.isChurnOptimized ? "text-amber-400 font-bold" : "text-emerald-400 font-bold"}>
                             {simulationResults.isChurnOptimized ? "INTERVENE (Trigger Campaign)" : "ACTIVE"}
                           </span>
                         </div>
-                        <div className="w-full h-2 rounded-full bg-stone-800 overflow-hidden">
+                        <div className="w-full h-2 rounded-full bg-[#262626] overflow-hidden">
                           <div
                             className={`h-full transition-all duration-300 ${
                               simulationResults.isChurnOptimized ? "bg-amber-500" : "bg-emerald-500"
@@ -848,36 +848,36 @@ export default function MachineLearningFinalCapstone() {
                     </div>
 
                     {/* Prescriptive Action Box */}
-                    <div className="p-3.5 rounded-xl bg-stone-800/80 border border-stone-700 text-xs space-y-1">
+                    <div className="p-3.5 rounded-xl bg-[#262626]/80 border border-[#3F3F46] text-xs space-y-1">
                       <div className="text-orange-400 font-bold flex items-center gap-1.5">
                         <Zap size={14} />
                         Recommended Business Intervention:
                       </div>
-                      <p className="text-stone-300 leading-relaxed">{simulationResults.recommendation}</p>
-                      <div className="pt-1 text-[11px] text-stone-400">
+                      <p className="text-neutral-300 leading-relaxed">{simulationResults.recommendation}</p>
+                      <div className="pt-1 text-[11px] text-neutral-400">
                         Estimated Customer Value Protected: <strong className="text-white">{simulationResults.expectedSavings}</strong>
                       </div>
                     </div>
                   </div>
 
                   {/* SHAP Feature Waterfall Attribution */}
-                  <div className="p-5 rounded-2xl bg-[#fbf9f4] border border-[#e7e3da] space-y-3">
+                  <div className="p-5 rounded-2xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-3">
                     <div className="flex justify-between items-center">
-                      <h4 className="font-bold text-xs uppercase tracking-wider text-stone-800 flex items-center gap-2">
+                      <h4 className="font-bold text-xs uppercase tracking-wider text-[#111111] flex items-center gap-2">
                         <Brain size={16} className="text-orange-600" />
                         TreeSHAP Local Feature Attribution
                       </h4>
-                      <span className="text-[10px] text-stone-500 font-mono">Additive Shapley Values</span>
+                      <span className="text-[10px] text-[#6B6B6B] font-mono">Additive Shapley Values</span>
                     </div>
 
-                    <p className="text-xs text-stone-600">
+                    <p className="text-xs text-[#555555]">
                       Why did the model assign this score? Breakdown of individual drivers shifting risk relative to baseline:
                     </p>
 
                     <div className="space-y-2.5 pt-1">
                       {simulationResults.attributions.map((attr, idx) => (
-                        <div key={idx} className="p-2.5 rounded-xl bg-white border border-[#e7e3da] flex items-center justify-between text-xs">
-                          <span className="font-medium text-stone-800">{attr.feature}</span>
+                        <div key={idx} className="p-2.5 rounded-xl bg-white border border-[#E5E5E5] flex items-center justify-between text-xs">
+                          <span className="font-medium text-[#111111]">{attr.feature}</span>
                           <span
                             className={`font-mono font-bold px-2 py-0.5 rounded-md text-[11px] ${
                               attr.impact === "increase"
@@ -903,18 +903,18 @@ export default function MachineLearningFinalCapstone() {
             {/* LAB 2: INTERVIEW QUESTION BANK & DRILLS */}
             {/* ============================================================= */}
             {activeWorkbenchTab === "interview_drills" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
                     Live Technical Drills
                   </span>
-                  <h3 className="text-xl font-black text-stone-900">
+                  <h3 className="text-xl font-black text-[#111111]">
                     Machine Learning Technical Interview Simulator
                   </h3>
                 </div>
 
                 {/* Sub-Tabs for Interview Dimensions */}
-                <div className="flex flex-wrap gap-2 border-b border-stone-200 pb-3">
+                <div className="flex flex-wrap gap-2 border-b border-[#E5E5E5] pb-3">
                   {[
                     { id: "python", label: "1. Python Coding Drill" },
                     { id: "stats", label: "2. Bayes' Theorem Calculator" },
@@ -926,8 +926,8 @@ export default function MachineLearningFinalCapstone() {
                       onClick={() => setInterviewSubTab(sub.id)}
                       className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                         interviewSubTab === sub.id
-                          ? "bg-stone-900 text-white"
-                          : "text-stone-600 hover:bg-stone-100"
+                          ? "bg-[#111111] text-white"
+                          : "text-[#555555] hover:bg-[#F4F4F5]"
                       }`}
                     >
                       {sub.label}
@@ -938,12 +938,12 @@ export default function MachineLearningFinalCapstone() {
                 {/* SUB-DRILL 1: PYTHON CODING */}
                 {interviewSubTab === "python" && (
                   <div className="space-y-4">
-                    <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#e7e3da] space-y-3">
-                      <h4 className="font-bold text-sm text-stone-900 flex items-center gap-2">
+                    <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-3">
+                      <h4 className="font-bold text-sm text-[#111111] flex items-center gap-2">
                         <Code2 size={16} className="text-orange-600" />
                         Problem: Find Second-Largest Unique Number in O(n) Time &amp; O(1) Space
                       </h4>
-                      <p className="text-xs text-stone-600">
+                      <p className="text-xs text-[#555555]">
                         Interviewers test whether you can bypass naive <code>sorted(set(nums))</code> (which costs O(n log n) time and O(n) space) in favor of a clean single-pass two-pointer scan.
                       </p>
 
@@ -953,28 +953,28 @@ export default function MachineLearningFinalCapstone() {
                           value={testArrayInput}
                           onChange={(e) => setTestArrayInput(e.target.value)}
                           placeholder="e.g. 10, 20, 30, 20, 40"
-                          className="flex-1 p-2.5 rounded-xl bg-white border border-[#e7e3da] font-mono text-xs"
+                          className="flex-1 p-2.5 rounded-xl bg-white border border-[#E5E5E5] font-mono text-xs"
                         />
                         <button
                           onClick={() => setTestArrayInput("100, 45, 99, 100, 2, 78")}
-                          className="px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold cursor-pointer"
+                          className="px-3 py-2 rounded-xl bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555] text-xs font-bold cursor-pointer"
                         >
                           Preset 1
                         </button>
                         <button
                           onClick={() => setTestArrayInput("5, 5, 5, 5")}
-                          className="px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold cursor-pointer"
+                          className="px-3 py-2 rounded-xl bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555] text-xs font-bold cursor-pointer"
                         >
                           All Identical
                         </button>
                       </div>
 
-                      <div className="p-4 rounded-xl bg-stone-900 text-stone-200 font-mono text-xs space-y-2">
-                        <div className="text-stone-400">Parsed Input Array: [{parsedArray.join(", ")}]</div>
+                      <div className="p-4 rounded-xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-2">
+                        <div className="text-neutral-400">Parsed Input Array: [{parsedArray.join(", ")}]</div>
                         <div className="text-orange-400 font-bold text-sm">
                           Second Largest Unique: {secondLargestResult !== null ? secondLargestResult : "None (fewer than 2 unique values)"}
                         </div>
-                        <div className="text-[11px] text-stone-400 border-t border-stone-800 pt-1.5">
+                        <div className="text-[11px] text-neutral-400 border-t border-[#111111] pt-1.5">
                           Complexity: <strong>O(n) Time</strong> (single scan) &bull; <strong>O(1) Auxiliary Space</strong>
                         </div>
                       </div>
@@ -985,12 +985,12 @@ export default function MachineLearningFinalCapstone() {
                 {/* SUB-DRILL 2: STATS & PROBABILITY */}
                 {interviewSubTab === "stats" && (
                   <div className="space-y-4">
-                    <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#e7e3da] space-y-4">
-                      <h4 className="font-bold text-sm text-stone-900 flex items-center gap-2">
+                    <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-4">
+                      <h4 className="font-bold text-sm text-[#111111] flex items-center gap-2">
                         <Scale size={16} className="text-orange-600" />
                         Interactive Bayes&apos; Theorem Posterior Calculator
                       </h4>
-                      <p className="text-xs text-stone-600">
+                      <p className="text-xs text-[#555555]">
                         Suppose an unusual activity drop occurs (Event B). What is the updated probability that the customer will churn (Event A)?
                       </p>
 
@@ -1044,14 +1044,14 @@ export default function MachineLearningFinalCapstone() {
                         </div>
                       </div>
 
-                      <div className="p-4 rounded-xl bg-stone-900 text-stone-100 font-mono text-xs space-y-2">
-                        <div className="text-stone-400">
+                      <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-2">
+                        <div className="text-neutral-400">
                           P(A|B) = [ P(B|A) &times; P(A) ] / [ P(B|A)P(A) + P(B|&not;A)P(&not;A) ]
                         </div>
                         <div className="text-emerald-400 font-bold text-base">
                           Posterior Probability P(Churn | Activity Drop) = {(posteriorAgivenB * 100).toFixed(1)}%
                         </div>
-                        <div className="text-[11px] text-stone-400">
+                        <div className="text-[11px] text-neutral-400">
                           Prior Churn belief increased from <strong>{(priorA * 100).toFixed(0)}%</strong> to <strong>{(posteriorAgivenB * 100).toFixed(1)}%</strong> upon observing the drop.
                         </div>
                       </div>
@@ -1062,21 +1062,21 @@ export default function MachineLearningFinalCapstone() {
                 {/* SUB-DRILL 3: ALGORITHM DEEP-DIVES */}
                 {interviewSubTab === "algorithms" && (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#e7e3da] space-y-2">
+                    <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-2">
                       <h4 className="font-bold text-xs uppercase text-orange-700 tracking-wider">
                         Bagging vs. Boosting
                       </h4>
-                      <p className="text-xs text-stone-600 leading-relaxed">
+                      <p className="text-xs text-[#555555] leading-relaxed">
                         <strong>Bagging (Random Forest):</strong> Trains deep, low-bias trees in parallel on bootstrap samples. Reduces <em>variance</em> by averaging uncorrelated predictions.<br /><br />
                         <strong>Boosting (XGBoost/LightGBM):</strong> Trains shallow trees sequentially, where each tree fits to the negative gradient (residuals) of previous trees. Reduces <em>bias</em>.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#e7e3da] space-y-2">
+                    <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-2">
                       <h4 className="font-bold text-xs uppercase text-orange-700 tracking-wider">
                         Ridge (L2) vs. Lasso (L1)
                       </h4>
-                      <p className="text-xs text-stone-600 leading-relaxed">
+                      <p className="text-xs text-[#555555] leading-relaxed">
                         <strong>Ridge:</strong> Adds squared penalty &lambda;&Sigma;&beta;<sup>2</sup>. Shrinks coefficients asymptotically toward zero but never drives them exactly to zero.<br /><br />
                         <strong>Lasso:</strong> Adds absolute penalty &lambda;&Sigma;|&beta;|. Because the L1 diamond constraint has sharp corners on axes, it drives uninformative coefficients strictly to 0 for sparse feature selection.
                       </p>
@@ -1101,7 +1101,7 @@ export default function MachineLearningFinalCapstone() {
                           className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
                             selectedCaseStudy === c.id
                               ? "bg-orange-600 text-white"
-                              : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                              : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                           }`}
                         >
                           {c.label}
@@ -1109,11 +1109,11 @@ export default function MachineLearningFinalCapstone() {
                       ))}
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#e7e3da] space-y-2 text-xs">
+                    <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-2 text-xs">
                       {selectedCaseStudy === "churn" && (
                         <div>
-                          <strong className="text-stone-900 block mb-1">Telecom Churn Prediction Framework:</strong>
-                          <p className="text-stone-600 leading-relaxed">
+                          <strong className="text-[#111111] block mb-1">Telecom Churn Prediction Framework:</strong>
+                          <p className="text-[#555555] leading-relaxed">
                             <strong>1. Formulation:</strong> Predict cancellation in next 30 days. Binary classification.<br />
                             <strong>2. Leakage Audit:</strong> Exclude support tickets or complaints submitted after the cancellation timestamp.<br />
                             <strong>3. Metric:</strong> Recall@K and Cost-sensitive Expected Loss (FN penalty &gt;&gt; FP coupon cost).<br />
@@ -1123,8 +1123,8 @@ export default function MachineLearningFinalCapstone() {
                       )}
                       {selectedCaseStudy === "fraud" && (
                         <div>
-                          <strong className="text-stone-900 block mb-1">Financial Fraud Detection Framework:</strong>
-                          <p className="text-stone-600 leading-relaxed">
+                          <strong className="text-[#111111] block mb-1">Financial Fraud Detection Framework:</strong>
+                          <p className="text-[#555555] leading-relaxed">
                             <strong>1. Formulation:</strong> Extreme imbalance (0.1% positive). Anomaly scoring + LightGBM.<br />
                             <strong>2. Latency:</strong> Sub-50ms hard SLA during credit card authorization.<br />
                             <strong>3. Metric:</strong> Precision@Top 1% and Recall at fixed 0.05% False Positive Rate.<br />
@@ -1134,8 +1134,8 @@ export default function MachineLearningFinalCapstone() {
                       )}
                       {selectedCaseStudy === "recsys" && (
                         <div>
-                          <strong className="text-stone-900 block mb-1">Video Recommendation Architecture:</strong>
-                          <p className="text-stone-600 leading-relaxed">
+                          <strong className="text-[#111111] block mb-1">Video Recommendation Architecture:</strong>
+                          <p className="text-[#555555] leading-relaxed">
                             <strong>1. Architecture:</strong> Two-stage: Candidate Generation (Retrieval via Two-Tower Embeddings) &rarr; Heavy Ranking (LightGBM / DLRM).<br />
                             <strong>2. Cold Start:</strong> Fallback to trending popularity and content metadata for new accounts.<br />
                             <strong>3. Metric:</strong> NDCG@10 offline; Mean Watch Time and CTR in online A/B testing.
@@ -1144,8 +1144,8 @@ export default function MachineLearningFinalCapstone() {
                       )}
                       {selectedCaseStudy === "house" && (
                         <div>
-                          <strong className="text-stone-900 block mb-1">Real Estate Price Valuation:</strong>
-                          <p className="text-stone-600 leading-relaxed">
+                          <strong className="text-[#111111] block mb-1">Real Estate Price Valuation:</strong>
+                          <p className="text-[#555555] leading-relaxed">
                             <strong>1. Formulation:</strong> Continuous regression with Log-transformed sale price.<br />
                             <strong>2. Spatial Splits:</strong> GroupKFold by neighborhood/postal code to prevent spatial leakage.<br />
                             <strong>3. Metric:</strong> Root Mean Squared Logarithmic Error (RMSLE) and Median Absolute Error (MedAE).
@@ -1154,8 +1154,8 @@ export default function MachineLearningFinalCapstone() {
                       )}
                       {selectedCaseStudy === "segmentation" && (
                         <div>
-                          <strong className="text-stone-900 block mb-1">Customer Segmentation:</strong>
-                          <p className="text-stone-600 leading-relaxed">
+                          <strong className="text-[#111111] block mb-1">Customer Segmentation:</strong>
+                          <p className="text-[#555555] leading-relaxed">
                             <strong>1. Formulation:</strong> Unsupervised RFM (Recency, Frequency, Monetary) clustering.<br />
                             <strong>2. Algorithms:</strong> $k$-Means with Silhouette analysis + UMAP visualization.<br />
                             <strong>3. Practicality:</strong> Label clusters into actionable business cohorts (&ldquo;VIP Whales&rdquo;, &ldquo;At-Risk Churners&rdquo;, &ldquo;Bargain Hunters&rdquo;).
@@ -1172,13 +1172,13 @@ export default function MachineLearningFinalCapstone() {
             {/* LAB 3: SYSTEM DESIGN & DRIFT EXPLORER */}
             {/* ============================================================= */}
             {activeWorkbenchTab === "system_design" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-4">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
                     <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
                       Architecture &bull; Scale &amp; Reliability
                     </span>
-                    <h3 className="text-xl font-black text-stone-900">
+                    <h3 className="text-xl font-black text-[#111111]">
                       Machine Learning System Design &amp; Drift Simulator
                     </h3>
                   </div>
@@ -1189,7 +1189,7 @@ export default function MachineLearningFinalCapstone() {
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
                         inferenceMode === "batch"
                           ? "bg-orange-600 text-white"
-                          : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                          : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
                       Batch Inference
@@ -1199,7 +1199,7 @@ export default function MachineLearningFinalCapstone() {
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
                         inferenceMode === "realtime"
                           ? "bg-orange-600 text-white"
-                          : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                          : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
                       Real-Time Serving
@@ -1209,7 +1209,7 @@ export default function MachineLearningFinalCapstone() {
 
                 {/* System Knobs */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#e7e3da]">
+                  <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#E5E5E5]">
                     <div className="flex justify-between text-xs font-bold mb-1">
                       <span>Throughput Demand:</span>
                       <span className="font-mono text-orange-600">{qps} QPS</span>
@@ -1225,7 +1225,7 @@ export default function MachineLearningFinalCapstone() {
                     />
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#e7e3da]">
+                  <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#E5E5E5]">
                     <div className="flex justify-between text-xs font-bold mb-1">
                       <span>Cache Hit Ratio:</span>
                       <span className="font-mono text-orange-600">{(cacheHitRate * 100).toFixed(0)}%</span>
@@ -1241,12 +1241,12 @@ export default function MachineLearningFinalCapstone() {
                     />
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#e7e3da]">
-                    <span className="text-xs font-bold text-stone-700 block mb-1">Simulate Production Drift:</span>
+                  <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#E5E5E5]">
+                    <span className="text-xs font-bold text-[#555555] block mb-1">Simulate Production Drift:</span>
                     <select
                       value={simulatedDrift}
                       onChange={(e) => setSimulatedDrift(e.target.value)}
-                      className="w-full p-2 rounded-xl bg-white border border-[#e7e3da] text-xs font-semibold"
+                      className="w-full p-2 rounded-xl bg-white border border-[#E5E5E5] text-xs font-semibold"
                     >
                       <option value="none">Normal Operation (No Drift)</option>
                       <option value="data_drift">Covariate Data Drift (P(X) shifted)</option>
@@ -1257,26 +1257,26 @@ export default function MachineLearningFinalCapstone() {
 
                 {/* Architecture Metrics Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs text-stone-500 font-bold block mb-1">P99 Latency SLA</span>
-                    <span className="text-2xl font-black text-stone-900 font-mono">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs text-[#6B6B6B] font-bold block mb-1">P99 Latency SLA</span>
+                    <span className="text-2xl font-black text-[#111111] font-mono">
                       {systemMetrics.p99Latency} ms
                     </span>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs text-stone-500 font-bold block mb-1">Compute Replicas</span>
-                    <span className="text-2xl font-black text-stone-900 font-mono">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs text-[#6B6B6B] font-bold block mb-1">Compute Replicas</span>
+                    <span className="text-2xl font-black text-[#111111] font-mono">
                       {systemMetrics.computeReplicas} Pods
                     </span>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs text-stone-500 font-bold block mb-1">Estimated Cost</span>
-                    <span className="text-2xl font-black text-stone-900 font-mono">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs text-[#6B6B6B] font-bold block mb-1">Estimated Cost</span>
+                    <span className="text-2xl font-black text-[#111111] font-mono">
                       ${systemMetrics.monthlyCost}/mo
                     </span>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs text-stone-500 font-bold block mb-1">Stability Index (PSI)</span>
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs text-[#6B6B6B] font-bold block mb-1">Stability Index (PSI)</span>
                     <span className={`text-2xl font-black font-mono ${systemMetrics.psi > 0.2 ? "text-red-600" : "text-emerald-600"}`}>
                       {systemMetrics.psi.toFixed(2)}
                     </span>
@@ -1306,13 +1306,13 @@ export default function MachineLearningFinalCapstone() {
             {activeWorkbenchTab === "readiness_quiz" && (
               <div className="space-y-8">
                 {/* 24-SKILL READINESS TRACKER */}
-                <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-4">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                     <div>
                       <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
                         Course Graduation Checklist
                       </span>
-                      <h3 className="text-xl sm:text-2xl font-black text-stone-900">
+                      <h3 className="text-xl sm:text-2xl font-black text-[#111111]">
                         24-Skill Machine Learning Interview Readiness Tracker
                       </h3>
                     </div>
@@ -1323,7 +1323,7 @@ export default function MachineLearningFinalCapstone() {
                       </span>
                       <button
                         onClick={() => setCheckedSkills({})}
-                        className="px-3 py-1.5 rounded-xl border border-stone-200 text-xs font-bold text-stone-600 hover:bg-stone-50 cursor-pointer"
+                        className="px-3 py-1.5 rounded-xl border border-[#E5E5E5] text-xs font-bold text-[#555555] hover:bg-[#FAFAFA] cursor-pointer"
                       >
                         Reset Checklist
                       </button>
@@ -1331,7 +1331,7 @@ export default function MachineLearningFinalCapstone() {
                   </div>
 
                   {/* Progress Bar */}
-                  <div className="w-full h-3 rounded-full bg-stone-100 overflow-hidden border border-stone-200">
+                  <div className="w-full h-3 rounded-full bg-[#F4F4F5] overflow-hidden border border-[#E5E5E5]">
                     <div
                       className="h-full bg-gradient-to-r from-orange-500 to-amber-500 transition-all duration-300"
                       style={{ width: `${readinessPercent}%` }}
@@ -1341,8 +1341,8 @@ export default function MachineLearningFinalCapstone() {
                   {/* Skills Grid Grouped by Category */}
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                     {["End-to-End ML", "ML Engineering", "Technical Interviews", "Capstone"].map((category) => (
-                      <div key={category} className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#e7e3da] space-y-3">
-                        <h4 className="font-bold text-xs uppercase tracking-wider text-stone-800 border-b border-stone-200 pb-1.5">
+                      <div key={category} className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-3">
+                        <h4 className="font-bold text-xs uppercase tracking-wider text-[#111111] border-b border-[#E5E5E5] pb-1.5">
                           {category}
                         </h4>
                         <div className="space-y-2">
@@ -1354,7 +1354,7 @@ export default function MachineLearningFinalCapstone() {
                                 <label
                                   key={skill.id}
                                   onClick={() => toggleSkill(skill.id)}
-                                  className="flex items-start gap-2.5 text-xs text-stone-700 cursor-pointer hover:text-stone-900 select-none"
+                                  className="flex items-start gap-2.5 text-xs text-[#555555] cursor-pointer hover:text-[#111111] select-none"
                                 >
                                   <input
                                     type="checkbox"
@@ -1362,7 +1362,7 @@ export default function MachineLearningFinalCapstone() {
                                     onChange={() => {}}
                                     className="mt-0.5 accent-orange-600 rounded"
                                   />
-                                  <span className={isChecked ? "line-through text-stone-400" : ""}>
+                                  <span className={isChecked ? "line-through text-neutral-400" : ""}>
                                     {skill.name}
                                   </span>
                                 </label>
@@ -1375,13 +1375,13 @@ export default function MachineLearningFinalCapstone() {
                 </div>
 
                 {/* 12-QUESTION CERTIFICATION ASSESSMENT */}
-                <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-4">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                     <div>
                       <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
                         Final Track Assessment
                       </span>
-                      <h3 className="text-xl sm:text-2xl font-black text-stone-900">
+                      <h3 className="text-xl sm:text-2xl font-black text-[#111111]">
                         Capstone Mastery Quiz (12 Advanced Scenarios)
                       </h3>
                     </div>
@@ -1397,12 +1397,12 @@ export default function MachineLearningFinalCapstone() {
 
                   <div className="space-y-6">
                     {quizData.map((q, idx) => (
-                      <div key={q.id} className="p-5 rounded-2xl bg-[#fbf9f4] border border-[#e7e3da] space-y-3">
+                      <div key={q.id} className="p-5 rounded-2xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-3">
                         <div className="flex items-baseline gap-2">
-                          <span className="w-6 h-6 rounded-full bg-stone-200 text-stone-800 text-xs font-black flex items-center justify-center flex-shrink-0">
+                          <span className="w-6 h-6 rounded-full bg-[#E5E5E5] text-[#111111] text-xs font-black flex items-center justify-center flex-shrink-0">
                             {idx + 1}
                           </span>
-                          <h4 className="font-bold text-sm text-stone-900">{q.question}</h4>
+                          <h4 className="font-bold text-sm text-[#111111]">{q.question}</h4>
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
@@ -1410,7 +1410,7 @@ export default function MachineLearningFinalCapstone() {
                             const isSelected = selectedAnswers[q.id] === optIdx;
                             const isCorrect = q.correctIndex === optIdx;
 
-                            let btnStyle = "bg-white border-[#e7e3da] text-stone-700 hover:bg-stone-50";
+                            let btnStyle = "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]";
                             if (isSelected) {
                               btnStyle = "bg-orange-600 text-white border-orange-600";
                             }
@@ -1442,7 +1442,7 @@ export default function MachineLearningFinalCapstone() {
                         </div>
 
                         {showResults && (
-                          <div className="p-3.5 rounded-xl bg-white border border-[#e7e3da] text-xs text-stone-600 leading-relaxed">
+                          <div className="p-3.5 rounded-xl bg-white border border-[#E5E5E5] text-xs text-[#555555] leading-relaxed">
                             <strong>Explanation:</strong> {q.explanation}
                           </div>
                         )}
@@ -1450,13 +1450,13 @@ export default function MachineLearningFinalCapstone() {
                     ))}
                   </div>
 
-                  <div className="flex justify-end gap-3 pt-4 border-t border-stone-200">
+                  <div className="flex justify-end gap-3 pt-4 border-t border-[#E5E5E5]">
                     <button
                       onClick={() => {
                         setSelectedAnswers({});
                         setShowResults(false);
                       }}
-                      className="px-5 py-2.5 rounded-xl border border-stone-200 text-stone-600 hover:bg-stone-100 font-bold text-xs cursor-pointer"
+                      className="px-5 py-2.5 rounded-xl border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5] font-bold text-xs cursor-pointer"
                     >
                       Reset Answers
                     </button>
@@ -1474,10 +1474,10 @@ export default function MachineLearningFinalCapstone() {
         )}
 
         {/* Bottom Navigation: Previous Module & Track Completion */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/machine-learning/real-world-ml-case-studies")}
-            className="flex items-center gap-2 text-stone-600 hover:text-stone-900 font-bold text-xs sm:text-sm cursor-pointer"
+            className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 23 &mdash; Real-World ML Engineering &amp; Case Studies</span>

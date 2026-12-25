@@ -241,12 +241,12 @@ export default function DataAnalyticsPowerBiFundamentals() {
   const activePillar = PBI_PILLARS.find((s) => s.id === selectedPillar) || PBI_PILLARS[0];
 
   return (
-    <div className="min-h-screen bg-[#faf8f4] text-[#18181b] font-sans">
+    <div className="min-h-screen bg-[#faf8f4] text-[#111111] font-sans">
       <ModuleNav track="data-analytics" currentModuleId="power-bi-fundamentals-data-connectivity" />
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
         {/* Header */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 mb-4">
             <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-orange-700">
               DA M19 &middot; Data Analytics &amp; Business Intelligence
@@ -256,20 +256,20 @@ export default function DataAnalyticsPowerBiFundamentals() {
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#18181b] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#111111] tracking-tight">
             DA M19 &mdash; Power BI Fundamentals &amp; Data Connectivity
           </h1>
-          <p className="mt-3 text-sm sm:text-base md:text-lg leading-relaxed text-stone-600 max-w-4xl">
+          <p className="mt-3 text-sm sm:text-base md:text-lg leading-relaxed text-[#555555] max-w-4xl">
             Master Power BI Desktop (`.pbix`), Service, Mobile, and On-Premises Data Gateways; connect Excel, CSV, SQL, and web sources; choose between Import, DirectQuery, Dual, Composite, and Live Connection modes; configure refresh, credentials, and privacy levels; and build the 4-source Retail Sales Analytics dataset.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-stone-200 pt-6">
+          <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-[#E5E5E5] pt-6">
             <button
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-stone-900 text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#111111] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <BookOpen size={16} />
@@ -280,8 +280,8 @@ export default function DataAnalyticsPowerBiFundamentals() {
               onClick={() => setActiveTab("workbench")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "workbench"
-                  ? "bg-[#f97316] text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <Database size={16} />
@@ -294,13 +294,13 @@ export default function DataAnalyticsPowerBiFundamentals() {
           <DataAnalyticsPowerBiFundamentalsSections />
         ) : (
           <div className="space-y-8">
-            <div className="flex flex-wrap items-center gap-2 border-b border-stone-200 pb-4">
+            <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">
               <button
                 onClick={() => setActiveWorkbenchTab("pillars")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "pillars"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 1. Power BI &amp; Connectivity Pillars
@@ -309,8 +309,8 @@ export default function DataAnalyticsPowerBiFundamentals() {
                 onClick={() => setActiveWorkbenchTab("lab")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "lab"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 2. Retail_Sales_Analytics Lab ({completedLabTasks}/{LAB_TASKS.length})
@@ -319,8 +319,8 @@ export default function DataAnalyticsPowerBiFundamentals() {
                 onClick={() => setActiveWorkbenchTab("reference")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "reference"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 3. SQL Extension &amp; M Reference
@@ -329,8 +329,8 @@ export default function DataAnalyticsPowerBiFundamentals() {
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 4. Knowledge Assessment (12 Qs)
@@ -346,29 +346,29 @@ export default function DataAnalyticsPowerBiFundamentals() {
                       onClick={() => setSelectedPillar(pillar.id)}
                       className={`w-full text-left p-4 rounded-2xl border transition-all cursor-pointer ${
                         selectedPillar === pillar.id
-                          ? "bg-white border-[#f97316] shadow-xs ring-2 ring-orange-100"
-                          : "bg-white/60 border-stone-200 hover:bg-white"
+                          ? "bg-white border-[#FF6B2C] shadow-xs ring-2 ring-orange-100"
+                          : "bg-white/60 border-[#E5E5E5] hover:bg-white"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-bold text-sm text-stone-900">{pillar.title}</span>
-                        <Layers size={16} className="text-[#f97316] shrink-0" />
+                        <span className="font-bold text-sm text-[#111111]">{pillar.title}</span>
+                        <Layers size={16} className="text-[#FF6B2C] shrink-0" />
                       </div>
-                      <p className="mt-1 text-xs text-stone-600">{pillar.summary}</p>
+                      <p className="mt-1 text-xs text-[#555555]">{pillar.summary}</p>
                     </button>
                   ))}
                 </div>
 
-                <div className="lg:col-span-7 bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-4">
+                <div className="lg:col-span-7 bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-4">
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 text-orange-700 text-xs font-bold">
                     <Database size={14} />
                     <span>Core Pillar Breakdown</span>
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-stone-900">{activePillar.title}</h3>
-                  <p className="text-sm text-stone-600">{activePillar.summary}</p>
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#111111]">{activePillar.title}</h3>
+                  <p className="text-sm text-[#555555]">{activePillar.summary}</p>
                   <ul className="space-y-3 pt-2">
                     {activePillar.details.map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-3 text-sm text-stone-700 bg-stone-50 p-3 rounded-xl border border-stone-200/60">
+                      <li key={idx} className="flex items-start gap-3 text-sm text-[#555555] bg-[#FAFAFA] p-3 rounded-xl border border-[#E5E5E5]/60">
                         <CheckCircle2 size={18} className="text-emerald-600 shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </li>
@@ -379,14 +379,14 @@ export default function DataAnalyticsPowerBiFundamentals() {
             )}
 
             {activeWorkbenchTab === "lab" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <h3 className="text-xl font-extrabold text-stone-900 flex items-center gap-2">
-                      <ListChecks size={20} className="text-[#f97316]" />
+                    <h3 className="text-xl font-extrabold text-[#111111] flex items-center gap-2">
+                      <ListChecks size={20} className="text-[#FF6B2C]" />
                       <span>Retail_Sales_Analytics.pbix Lab Milestones</span>
                     </h3>
-                    <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                    <p className="text-xs sm:text-sm text-[#555555] mt-1">
                       Connect 4 business files, build 1:M relationships, and verify Total Sales = ₹1,54,000.
                     </p>
                   </div>
@@ -405,12 +405,12 @@ export default function DataAnalyticsPowerBiFundamentals() {
                         className={`w-full text-left p-4 rounded-2xl border transition-all flex items-start gap-3 cursor-pointer ${
                           checked
                             ? "bg-emerald-50/70 border-emerald-300 text-emerald-950"
-                            : "bg-stone-50 border-stone-200 hover:bg-white text-stone-800"
+                            : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-white text-[#111111]"
                         }`}
                       >
                         <CheckCircle2
                           size={18}
-                          className={`shrink-0 mt-0.5 ${checked ? "text-emerald-600" : "text-stone-400"}`}
+                          className={`shrink-0 mt-0.5 ${checked ? "text-emerald-600" : "text-neutral-400"}`}
                         />
                         <span className="text-xs sm:text-sm font-medium">{task.label}</span>
                       </button>
@@ -421,29 +421,29 @@ export default function DataAnalyticsPowerBiFundamentals() {
             )}
 
             {activeWorkbenchTab === "reference" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-4">
-                <div className="flex items-center gap-2 text-stone-900">
-                  <Code2 size={20} className="text-[#f97316]" />
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-4">
+                <div className="flex items-center gap-2 text-[#111111]">
+                  <Code2 size={20} className="text-[#FF6B2C]" />
                   <h3 className="text-xl font-extrabold">SQL Server Extension &amp; M SalesAmount Reference</h3>
                 </div>
-                <p className="text-xs sm:text-sm text-stone-600">
+                <p className="text-xs sm:text-sm text-[#555555]">
                   Enterprise SQL Inventory table setup plus the M custom column formula for `FactSales[SalesAmount]`.
                 </p>
-                <pre className="bg-stone-900 text-stone-100 p-4 sm:p-6 rounded-2xl overflow-x-auto text-xs sm:text-sm font-mono leading-relaxed">
+                <pre className="bg-[#111111] text-neutral-100 p-4 sm:p-6 rounded-2xl overflow-x-auto text-xs sm:text-sm font-mono leading-relaxed">
                   {CONNECTIVITY_REFERENCE_SNIPPET}
                 </pre>
               </div>
             )}
 
             {activeWorkbenchTab === "quiz" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
-                    <h3 className="text-xl font-extrabold text-stone-900 flex items-center gap-2">
-                      <HelpCircle size={20} className="text-[#f97316]" />
+                    <h3 className="text-xl font-extrabold text-[#111111] flex items-center gap-2">
+                      <HelpCircle size={20} className="text-[#FF6B2C]" />
                       <span>M19 Assessment</span>
                     </h3>
-                    <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                    <p className="text-xs sm:text-sm text-[#555555] mt-1">
                       12 questions covering Power Query, Import vs. DirectQuery, gateways, .pbix, Close &amp; Apply, Dual mode, credentials, semantic models, Viewer role, refresh, and query folding.
                     </p>
                   </div>
@@ -457,14 +457,14 @@ export default function DataAnalyticsPowerBiFundamentals() {
                     {!showResults ? (
                       <button
                         onClick={handleSubmitQuiz}
-                        className="px-5 py-2.5 rounded-xl bg-[#f97316] text-white text-xs sm:text-sm font-bold hover:bg-orange-600 transition-colors cursor-pointer"
+                        className="px-5 py-2.5 rounded-xl bg-[#FF6B2C] text-white text-xs sm:text-sm font-bold hover:bg-orange-600 transition-colors cursor-pointer"
                       >
                         Submit answers
                       </button>
                     ) : (
                       <button
                         onClick={handleResetQuiz}
-                        className="px-5 py-2.5 rounded-xl bg-stone-900 text-white text-xs sm:text-sm font-bold hover:bg-stone-800 transition-colors cursor-pointer"
+                        className="px-5 py-2.5 rounded-xl bg-[#111111] text-white text-xs sm:text-sm font-bold hover:bg-[#262626] transition-colors cursor-pointer"
                       >
                         Retry Quiz
                       </button>
@@ -478,15 +478,15 @@ export default function DataAnalyticsPowerBiFundamentals() {
                     const isCorrect = userChoice === q.correctIndex;
 
                     return (
-                      <div key={q.id} className="p-5 rounded-2xl bg-stone-50/70 border border-stone-200 space-y-3">
-                        <p className="font-bold text-sm sm:text-base text-stone-900">
+                      <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA]/70 border border-[#E5E5E5] space-y-3">
+                        <p className="font-bold text-sm sm:text-base text-[#111111]">
                           {qIdx + 1}. {q.question}
                         </p>
 
                         <div className="space-y-2">
                           {q.options.map((opt, optIdx) => {
                             const selected = userChoice === optIdx;
-                            let btnStyle = "border-stone-200 bg-white text-stone-700 hover:bg-stone-50";
+                            let btnStyle = "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]";
                             if (showResults) {
                               if (optIdx === q.correctIndex) {
                                 btnStyle = "border-emerald-400 bg-emerald-50 text-emerald-900 font-semibold";
@@ -494,7 +494,7 @@ export default function DataAnalyticsPowerBiFundamentals() {
                                 btnStyle = "border-rose-300 bg-rose-50 text-rose-900";
                               }
                             } else if (selected) {
-                              btnStyle = "border-[#f97316] bg-orange-50 text-stone-900 font-semibold";
+                              btnStyle = "border-[#FF6B2C] bg-orange-50 text-[#111111] font-semibold";
                             }
 
                             return (
@@ -520,7 +520,7 @@ export default function DataAnalyticsPowerBiFundamentals() {
                             className={`p-3 rounded-xl text-xs ${
                               isCorrect
                                 ? "bg-emerald-50 text-emerald-900 border border-emerald-200"
-                                : "bg-stone-100 text-stone-800 border border-stone-200"
+                                : "bg-[#F4F4F5] text-[#111111] border border-[#E5E5E5]"
                             }`}
                           >
                             <strong>Explanation:</strong> {q.explanation}
@@ -536,10 +536,10 @@ export default function DataAnalyticsPowerBiFundamentals() {
         )}
 
         {/* Footer Navigation */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-stone-200">
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-[#E5E5E5]">
           <button
             onClick={() => navigate("/learning/data-analytics/data-preparation-transformation-power-query")}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 text-xs sm:text-sm font-semibold cursor-pointer"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA] text-xs sm:text-sm font-semibold cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: DA M18 — Data Preparation &amp; Transformation with Power Query</span>
@@ -547,7 +547,7 @@ export default function DataAnalyticsPowerBiFundamentals() {
 
           <button
             onClick={() => navigate("/learning/data-analytics/power-bi-data-modeling-relationships")}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#f97316] text-white hover:bg-orange-600 text-xs sm:text-sm font-semibold cursor-pointer"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF6B2C] text-white hover:bg-orange-600 text-xs sm:text-sm font-semibold cursor-pointer"
           >
             <span>Next: DA M20 — Power BI Data Modeling &amp; Relationships</span>
             <ArrowRight size={16} />

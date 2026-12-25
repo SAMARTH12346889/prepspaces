@@ -105,10 +105,10 @@ export default function MachineLearningEda() {
     if (val === 1.0) return "bg-orange-600 text-white font-bold";
     if (val > 0.7) return "bg-orange-500 text-white font-bold";
     if (val > 0.4) return "bg-orange-200 text-orange-950 font-semibold";
-    if (val > 0) return "bg-stone-100 text-stone-700";
-    if (val > -0.3) return "bg-blue-50 text-blue-900";
-    if (val > -0.6) return "bg-blue-200 text-blue-950 font-semibold";
-    return "bg-blue-600 text-white font-bold";
+    if (val > 0) return "bg-[#F4F4F5] text-[#555555]";
+    if (val > -0.3) return "bg-[#FAFAFA] text-[#111111]";
+    if (val > -0.6) return "bg-[#D4D4D8] text-[#111111] font-semibold";
+    return "bg-[#111111] text-white font-bold";
   };
 
   // ---------------------------------------------------------------------------
@@ -282,7 +282,7 @@ df.loc[[17, 203], "Price"] += 90000000
 fig, axes = plt.subplots(2, 2, figsize=(14, 9), dpi=300)
 
 # (0, 0) Univariate: Price Distribution & KDE
-sns.histplot(df["Price"], kde=True, ax=axes[0, 0], color="#ea580c")
+sns.histplot(df["Price"], kde=True, ax=axes[0, 0], color="#C2410C")
 axes[0, 0].set_title("House Price Distribution (Skewed)")
 
 # (0, 1) Bivariate: Area vs Price Scatter with Regression
@@ -307,13 +307,13 @@ plt.show()`;
   };
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col antialiased selection:bg-[#f97316] selection:text-white pb-24">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col antialiased selection:bg-[#FF6B2C] selection:text-white pb-24">
       {/* Top Module Navigation */}
       <ModuleNav track="machine-learning" currentModuleId="eda" />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
         {/* Module Header Badge & Title */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 mb-4">
             <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider flex items-center gap-1.5">
               <Sparkles size={12} className="text-orange-600" />
@@ -324,21 +324,21 @@ plt.show()`;
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#18181b] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#111111] tracking-tight">
             Module 4 &mdash; Exploratory Data Analysis &amp; Visualization
           </h1>
-          <p className="mt-3 text-sm sm:text-base md:text-lg leading-relaxed text-stone-600 max-w-4xl">
+          <p className="mt-3 text-sm sm:text-base md:text-lg leading-relaxed text-[#555555] max-w-4xl">
             Master the scientific art of investigating datasets before modeling. Explore the 9-step EDA methodology, univariate distribution shapes, skewness and kurtosis, bivariate scatter regressions, Pearson vs Spearman correlation matrices, FacetGrids, Matplotlib object-oriented canvases, Seaborn statistical plots, IQR vs Z-score outlier detection, and leakage prevention.
           </p>
 
           {/* Mode Switcher Tabs */}
-          <div className="mt-8 flex items-center gap-3 border-t border-stone-200 pt-6">
+          <div className="mt-8 flex items-center gap-3 border-t border-[#E5E5E5] pt-6">
             <button
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-stone-900 text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#111111] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <BookOpen size={16} />
@@ -349,8 +349,8 @@ plt.show()`;
               onClick={() => setActiveTab("workbench")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "workbench"
-                  ? "bg-[#f97316] text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <Sparkles size={16} />
@@ -365,13 +365,13 @@ plt.show()`;
         ) : (
           <div className="space-y-8">
             {/* Workbench Subtabs */}
-            <div className="flex flex-wrap items-center gap-2 border-b border-stone-200 pb-4">
+            <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">
               <button
                 onClick={() => setActiveWorkbenchTab("distributions")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "distributions"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 1. Distribution &amp; Skewness
@@ -380,8 +380,8 @@ plt.show()`;
                 onClick={() => setActiveWorkbenchTab("correlation")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "correlation"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 2. Correlation Matrix Heatmap
@@ -390,8 +390,8 @@ plt.show()`;
                 onClick={() => setActiveWorkbenchTab("outliers")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "outliers"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 3. IQR vs Z-Score Outlier Detector
@@ -400,8 +400,8 @@ plt.show()`;
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 4. Knowledge Assessment (10 Qs)
@@ -410,13 +410,13 @@ plt.show()`;
 
             {/* TAB 1: DISTRIBUTION & SKEWNESS EXPLORER */}
             {activeWorkbenchTab === "distributions" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
-                  <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+                  <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
                     <BarChart2 size={20} className="text-orange-600" />
                     Live Distribution &amp; Skewness Simulator
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                  <p className="text-xs sm:text-sm text-[#555555] mt-1">
                     Select different distribution modes to observe how tail behavior shifts central tendency metrics (Mean vs Median vs Mode) and triggers mathematical transformations.
                   </p>
                 </div>
@@ -435,7 +435,7 @@ plt.show()`;
                       className={`p-3 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                         distType === mode.id
                           ? "bg-orange-600 text-white shadow-xs"
-                          : "bg-stone-50 border border-stone-200 text-stone-700 hover:bg-stone-100"
+                          : "bg-[#FAFAFA] border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                       }`}
                     >
                       {mode.label}
@@ -444,41 +444,41 @@ plt.show()`;
                 </div>
 
                 {/* Simulated Histogram Visualization */}
-                <div className="bg-stone-50 border border-stone-200 rounded-2xl p-6">
-                  <div className="flex items-end justify-between gap-2 h-44 border-b border-stone-300 pb-2">
+                <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-2xl p-6">
+                  <div className="flex items-end justify-between gap-2 h-44 border-b border-[#D4D4D8] pb-2">
                     {distStats.bins.map((val, idx) => (
                       <div key={idx} className="flex-1 flex flex-col items-center gap-2 h-full justify-end">
                         <div
                           className="w-full rounded-t-md transition-all duration-300 bg-orange-500 hover:bg-orange-600"
                           style={{ height: `${(val / 95) * 100}%` }}
                         />
-                        <span className="text-[10px] font-mono text-stone-500">B{idx + 1}</span>
+                        <span className="text-[10px] font-mono text-[#6B6B6B]">B{idx + 1}</span>
                       </div>
                     ))}
                   </div>
 
-                  <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-stone-600">
-                    <span className="font-semibold text-stone-900">{distStats.name}</span>
+                  <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-[#555555]">
+                    <span className="font-semibold text-[#111111]">{distStats.name}</span>
                     <span className="italic">{distStats.desc}</span>
                   </div>
                 </div>
 
                 {/* Live Metrics Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
-                  <div className="bg-white p-3 rounded-xl border border-stone-200">
-                    <span className="text-stone-500 block mb-1">Mean</span>
-                    <span className="font-bold text-stone-900 text-sm">{distStats.mean}</span>
+                  <div className="bg-white p-3 rounded-xl border border-[#E5E5E5]">
+                    <span className="text-[#6B6B6B] block mb-1">Mean</span>
+                    <span className="font-bold text-[#111111] text-sm">{distStats.mean}</span>
                   </div>
-                  <div className="bg-white p-3 rounded-xl border border-stone-200">
-                    <span className="text-stone-500 block mb-1">Median (50th %)</span>
-                    <span className="font-bold text-stone-900 text-sm">{distStats.median}</span>
+                  <div className="bg-white p-3 rounded-xl border border-[#E5E5E5]">
+                    <span className="text-[#6B6B6B] block mb-1">Median (50th %)</span>
+                    <span className="font-bold text-[#111111] text-sm">{distStats.median}</span>
                   </div>
-                  <div className="bg-white p-3 rounded-xl border border-stone-200">
-                    <span className="text-stone-500 block mb-1">Mode</span>
-                    <span className="font-bold text-stone-900 text-sm">{distStats.mode}</span>
+                  <div className="bg-white p-3 rounded-xl border border-[#E5E5E5]">
+                    <span className="text-[#6B6B6B] block mb-1">Mode</span>
+                    <span className="font-bold text-[#111111] text-sm">{distStats.mode}</span>
                   </div>
-                  <div className="bg-white p-3 rounded-xl border border-stone-200">
-                    <span className="text-stone-500 block mb-1">Skewness Metric</span>
+                  <div className="bg-white p-3 rounded-xl border border-[#E5E5E5]">
+                    <span className="text-[#6B6B6B] block mb-1">Skewness Metric</span>
                     <span className="font-bold text-orange-700 text-sm">{distStats.skew}</span>
                   </div>
                 </div>
@@ -487,32 +487,32 @@ plt.show()`;
 
             {/* TAB 2: CORRELATION MATRIX & HEATMAP */}
             {activeWorkbenchTab === "correlation" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
-                  <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+                  <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
                     <TrendingUp size={20} className="text-orange-600" />
                     Interactive Feature Correlation Heatmap (df.corr)
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                  <p className="text-xs sm:text-sm text-[#555555] mt-1">
                     Examine pairwise Pearson linear correlation coefficients. Highlighted high-correlation pairs (r &gt; 0.75) warn of multicollinearity.
                   </p>
                 </div>
 
                 {/* Interactive Matrix Grid */}
-                <div className="overflow-x-auto border border-stone-200 rounded-2xl p-4 bg-stone-50">
+                <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl p-4 bg-[#FAFAFA]">
                   <table className="w-full text-center text-xs font-mono">
                     <thead>
                       <tr>
-                        <th className="p-2 text-left font-bold text-stone-700">Features</th>
+                        <th className="p-2 text-left font-bold text-[#555555]">Features</th>
                         {corrData.features.map((f, i) => (
-                          <th key={i} className="p-2 font-bold text-stone-700">{f}</th>
+                          <th key={i} className="p-2 font-bold text-[#555555]">{f}</th>
                         ))}
                       </tr>
                     </thead>
                     <tbody>
                       {corrData.features.map((rowName, rowIdx) => (
                         <tr key={rowIdx}>
-                          <td className="p-2 text-left font-bold text-stone-900">{rowName}</td>
+                          <td className="p-2 text-left font-bold text-[#111111]">{rowName}</td>
                           {corrData.matrix[rowIdx].map((val, colIdx) => (
                             <td key={colIdx} className="p-1">
                               <div className={`p-2 rounded-lg text-xs transition-all ${getHeatmapColor(val)}`}>
@@ -546,13 +546,13 @@ plt.show()`;
 
             {/* TAB 3: DUAL OUTLIER DETECTOR */}
             {activeWorkbenchTab === "outliers" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
-                  <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+                  <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
                     <Activity size={20} className="text-orange-600" />
                     Outlier Detection Workbench: IQR vs Z-Score
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                  <p className="text-xs sm:text-sm text-[#555555] mt-1">
                     Compare non-parametric quartile fences against parametric standard deviation cutoffs across real-estate sales.
                   </p>
                 </div>
@@ -562,7 +562,7 @@ plt.show()`;
                   <button
                     onClick={() => setOutlierMethod("iqr")}
                     className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                      outlierMethod === "iqr" ? "bg-orange-600 text-white" : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                      outlierMethod === "iqr" ? "bg-orange-600 text-white" : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     1. IQR Method (Q3 + 1.5 * IQR)
@@ -570,7 +570,7 @@ plt.show()`;
                   <button
                     onClick={() => setOutlierMethod("zscore")}
                     className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                      outlierMethod === "zscore" ? "bg-orange-600 text-white" : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                      outlierMethod === "zscore" ? "bg-orange-600 text-white" : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     2. Z-Score Method (|z| &gt; 3.0)
@@ -578,28 +578,28 @@ plt.show()`;
                 </div>
 
                 {/* Boundaries Summary */}
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 font-mono text-xs flex flex-wrap items-center justify-between gap-4">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs flex flex-wrap items-center justify-between gap-4">
                   {outlierMethod === "iqr" ? (
                     <>
-                      <div><span className="text-stone-500">Q1:</span> ₹54.0 L</div>
-                      <div><span className="text-stone-500">Q3:</span> ₹110.0 L</div>
-                      <div><span className="text-stone-500">IQR:</span> ₹56.0 L</div>
+                      <div><span className="text-[#6B6B6B]">Q1:</span> ₹54.0 L</div>
+                      <div><span className="text-[#6B6B6B]">Q3:</span> ₹110.0 L</div>
+                      <div><span className="text-[#6B6B6B]">IQR:</span> ₹56.0 L</div>
                       <div className="text-rose-700 font-bold">Upper Fence: ₹1.94 Cr</div>
                     </>
                   ) : (
                     <>
-                      <div><span className="text-stone-500">Mean (μ):</span> ₹82.5 L</div>
-                      <div><span className="text-stone-500">Std (σ):</span> ₹18.5 L</div>
-                      <div><span className="text-stone-500">Threshold:</span> |z| &gt; 3.0</div>
+                      <div><span className="text-[#6B6B6B]">Mean (μ):</span> ₹82.5 L</div>
+                      <div><span className="text-[#6B6B6B]">Std (σ):</span> ₹18.5 L</div>
+                      <div><span className="text-[#6B6B6B]">Threshold:</span> |z| &gt; 3.0</div>
                       <div className="text-rose-700 font-bold">Flag Boundary: &gt; ₹1.38 Cr</div>
                     </>
                   )}
                 </div>
 
                 {/* Sample Table */}
-                <div className="overflow-x-auto border border-stone-200 rounded-2xl">
+                <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl">
                   <table className="w-full text-left text-xs font-mono">
-                    <thead className="bg-stone-100 text-stone-800 font-bold border-b border-stone-200">
+                    <thead className="bg-[#F4F4F5] text-[#111111] font-bold border-b border-[#E5E5E5]">
                       <tr>
                         <th className="p-3">Property ID</th>
                         <th className="p-3">Area (sq.ft)</th>
@@ -608,13 +608,13 @@ plt.show()`;
                         <th className="p-3">Diagnostic Classification</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200 text-stone-700">
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                       {sampleProperties.map((p, idx) => {
                         const isOutlier =
                           outlierMethod === "iqr" ? p.price > iqrUpper : Math.abs(p.z) > 3.0;
 
                         return (
-                          <tr key={idx} className={isOutlier ? "bg-rose-50" : "hover:bg-stone-50"}>
+                          <tr key={idx} className={isOutlier ? "bg-rose-50" : "hover:bg-[#FAFAFA]"}>
                             <td className="p-3 font-bold">{p.id}</td>
                             <td className="p-3">{p.area}</td>
                             <td className="p-3 font-bold">₹{p.price.toLocaleString()}</td>
@@ -639,19 +639,19 @@ plt.show()`;
 
             {/* TAB 4: QUIZ ASSESSMENT */}
             {activeWorkbenchTab === "quiz" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-8">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-5">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-8">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-5">
                   <div>
-                    <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+                    <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                       <HelpCircle size={20} className="text-orange-600" />
                       Module 4 Knowledge Assessment
                     </h3>
-                    <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                    <p className="text-xs sm:text-sm text-[#555555] mt-1">
                       Validate your understanding of EDA methodology, skewness, Pearson/Spearman correlation, and IQR outlier boundaries.
                     </p>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="text-xs font-mono text-stone-500">
+                    <span className="text-xs font-mono text-[#6B6B6B]">
                       Answered: {Object.keys(selectedAnswers).length} / {quizQuestions.length}
                     </span>
                     {showResults && (
@@ -668,12 +668,12 @@ plt.show()`;
                     const isCorrect = selectedAnswers[q.id] === q.correct;
 
                     return (
-                      <div key={q.id} className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
-                        <h4 className="text-sm font-bold text-stone-900">{q.question}</h4>
+                      <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                        <h4 className="text-sm font-bold text-[#111111]">{q.question}</h4>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                           {q.options.map((opt, optIdx) => {
                             const isSelected = selectedAnswers[q.id] === optIdx;
-                            let btnStyle = "bg-white border-stone-200 text-stone-700 hover:bg-stone-100";
+                            let btnStyle = "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]";
 
                             if (showResults) {
                               if (optIdx === q.correct) {
@@ -682,7 +682,7 @@ plt.show()`;
                                 btnStyle = "bg-rose-100 border-rose-400 text-rose-900";
                               }
                             } else if (isSelected) {
-                              btnStyle = "bg-stone-900 text-white border-stone-900";
+                              btnStyle = "bg-[#111111] text-white border-[#111111]";
                             }
 
                             return (
@@ -707,7 +707,7 @@ plt.show()`;
                   })}
                 </div>
 
-                <div className="flex items-center justify-between pt-4 border-t border-stone-200">
+                <div className="flex items-center justify-between pt-4 border-t border-[#E5E5E5]">
                   <button
                     onClick={() => setShowResults(!showResults)}
                     className="px-6 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm cursor-pointer shadow-xs"
@@ -719,7 +719,7 @@ plt.show()`;
                       setSelectedAnswers({});
                       setShowResults(false);
                     }}
-                    className="text-xs font-semibold text-stone-500 hover:text-stone-800 cursor-pointer"
+                    className="text-xs font-semibold text-[#6B6B6B] hover:text-[#111111] cursor-pointer"
                   >
                     Clear All
                   </button>
@@ -730,10 +730,10 @@ plt.show()`;
         )}
 
         {/* Bottom Nav: Previous Module / Next Step */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/machine-learning/pandas")}
-            className="flex items-center gap-2 text-stone-600 hover:text-stone-900 font-bold text-xs sm:text-sm cursor-pointer"
+            className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 3 &mdash; Data Analysis with Pandas</span>

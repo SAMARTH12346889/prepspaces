@@ -540,41 +540,41 @@ export default function BlockchainWallets() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] antialiased selection:bg-[#f97316] selection:text-white pb-28 sm:pb-36 overflow-x-hidden">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white pb-28 sm:pb-36 overflow-x-hidden">
       {/* Top Track Navigation */}
       <ModuleNav track="blockchain" currentModuleId="wallets-keys" />
 
       {/* Hero Header Card */}
       <header className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2">
-        <div className="flex flex-wrap items-center justify-between gap-4 bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-4 bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-xl bg-orange-50 border border-orange-200/80 px-3 py-1 text-xs font-bold text-[#ea580c] mb-2">
+            <div className="inline-flex items-center gap-2 rounded-xl bg-orange-50 border border-orange-200/80 px-3 py-1 text-xs font-bold text-[#C2410C] mb-2">
               <Wallet size={14} />
               <span>Blockchain Engineering Track &bull; Module 11</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#18181b] tracking-tight">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#111111] tracking-tight">
               Wallets, Keys &amp; Transaction Signing
             </h1>
-            <p className="mt-1 text-xs sm:text-sm text-stone-600 max-w-2xl leading-relaxed">
+            <p className="mt-1 text-xs sm:text-sm text-[#555555] max-w-2xl leading-relaxed">
               Cryptographic Keys, secp256k1 Math, BIP-39 Mnemonics, BIP-32/BIP-44 HD Trees, ECDSA Signatures, EIP-1193 Providers &amp; Nonce Mechanics.
             </p>
           </div>
 
           {/* Quick Metrics */}
           <div className="flex items-center gap-2 sm:gap-3">
-            <div className="px-4 py-2.5 rounded-2xl bg-stone-50 border border-stone-200 text-center">
-              <span className="text-[10px] font-mono uppercase text-stone-500 font-bold block">Progress</span>
+            <div className="px-4 py-2.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
+              <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold block">Progress</span>
               <span className="text-sm font-bold text-orange-600 font-mono">{progressPercent}%</span>
             </div>
-            <div className="px-4 py-2.5 rounded-2xl bg-stone-50 border border-stone-200 text-center">
-              <span className="text-[10px] font-mono uppercase text-stone-500 font-bold block">Parts</span>
-              <span className="text-sm font-bold text-stone-900 font-mono">20 / 20</span>
+            <div className="px-4 py-2.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
+              <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold block">Parts</span>
+              <span className="text-sm font-bold text-[#111111] font-mono">20 / 20</span>
             </div>
           </div>
         </div>
 
         {/* 5-Tab Navigation Controls */}
-        <div className="mt-4 flex items-center gap-1.5 overflow-x-auto p-1.5 rounded-2xl bg-white border border-[#e7e3da] shadow-2xs">
+        <div className="mt-4 flex items-center gap-1.5 overflow-x-auto p-1.5 rounded-2xl bg-white border border-[#E5E5E5] shadow-2xs">
           {[
             { id: "theory", label: "1. Wallet & Cryptography Theory (Parts 1–16)", icon: BookOpen },
             { id: "interactive", label: "2. Interactive Simulators (4 Tools)", icon: Cpu },
@@ -591,7 +591,7 @@ export default function BlockchainWallets() {
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${
                   isActive
                     ? "bg-orange-600 text-white shadow-xs"
-                    : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
+                    : "text-[#555555] hover:bg-[#F4F4F5] hover:text-[#111111]"
                 }`}
               >
                 <Icon size={14} />
@@ -608,74 +608,74 @@ export default function BlockchainWallets() {
         {activeTab === "theory" && (
           <div className="space-y-12">
             {/* Hero Overview Card */}
-            <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs relative overflow-hidden">
-              <div className="inline-flex items-center gap-2 rounded-xl bg-orange-50 border border-orange-200/80 px-3 py-1 text-xs font-bold text-[#ea580c] mb-4">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+              <div className="inline-flex items-center gap-2 rounded-xl bg-orange-50 border border-orange-200/80 px-3 py-1 text-xs font-bold text-[#C2410C] mb-4">
                 <Wallet size={14} />
                 <span>Advanced Core Module &bull; Cryptographic Identity &amp; Key Management</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#18181b] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
                 Module 11: Wallets, Keys &amp; Transaction Signing
               </h2>
-              <p className="mt-3 text-sm text-stone-600 leading-relaxed max-w-4xl">
+              <p className="mt-3 text-sm text-[#555555] leading-relaxed max-w-4xl">
                 Blockchain wallets are the fundamental identity and authorization layer of decentralized networks. Unlike conventional banking applications that store fiat currency inside centralized databases, blockchain wallets do not store cryptocurrency. Instead, they store, manage, and isolate cryptographic keys that exercise sovereign authority over blockchain accounts. This module covers the end-to-end cryptographic lifecycle: secp256k1 private keys, public key derivation, Keccak-256 address hashing, BIP-39 mnemonic phrases, BIP-32/BIP-44 hierarchical deterministic derivation, ECDSA digital signatures, EIP-1193 providers, MetaMask, WalletConnect, and transaction nonce mechanics.
               </p>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-6 border-t border-stone-200/60">
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200/80">
-                  <span className="text-xs font-semibold text-stone-500 uppercase tracking-wider block">Curriculum Level</span>
-                  <span className="text-sm font-bold text-stone-900 mt-0.5 block">Advanced Core</span>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-6 border-t border-[#E5E5E5]/60">
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                  <span className="text-xs font-semibold text-[#6B6B6B] uppercase tracking-wider block">Curriculum Level</span>
+                  <span className="text-sm font-bold text-[#111111] mt-0.5 block">Advanced Core</span>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200/80">
-                  <span className="text-xs font-semibold text-stone-500 uppercase tracking-wider block">Cryptography Standards</span>
-                  <span className="text-sm font-bold text-stone-900 mt-0.5 block">BIP-32 / 39 / 44 &bull; secp256k1</span>
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                  <span className="text-xs font-semibold text-[#6B6B6B] uppercase tracking-wider block">Cryptography Standards</span>
+                  <span className="text-sm font-bold text-[#111111] mt-0.5 block">BIP-32 / 39 / 44 &bull; secp256k1</span>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200/80">
-                  <span className="text-xs font-semibold text-stone-500 uppercase tracking-wider block">Provider Standards</span>
-                  <span className="text-sm font-bold text-stone-900 mt-0.5 block">EIP-1193 &bull; EIP-1559 &bull; EIP-55</span>
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                  <span className="text-xs font-semibold text-[#6B6B6B] uppercase tracking-wider block">Provider Standards</span>
+                  <span className="text-sm font-bold text-[#111111] mt-0.5 block">EIP-1193 &bull; EIP-1559 &bull; EIP-55</span>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200/80">
-                  <span className="text-xs font-semibold text-stone-500 uppercase tracking-wider block">Estimated Study Time</span>
-                  <span className="text-sm font-bold text-stone-900 mt-0.5 block font-mono">12–15 Hours</span>
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                  <span className="text-xs font-semibold text-[#6B6B6B] uppercase tracking-wider block">Estimated Study Time</span>
+                  <span className="text-sm font-bold text-[#111111] mt-0.5 block font-mono">12–15 Hours</span>
                 </div>
               </div>
             </div>
 
             {/* PART 1: BLOCKCHAIN WALLET FUNDAMENTALS */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-6">
-              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-200/70 pb-4">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
-                  <span className="px-3 py-1 rounded-full bg-stone-100 font-mono text-xs font-bold text-stone-700">Part 1</span>
-                  <h3 className="text-xl font-bold text-[#18181b]">Blockchain Wallet Fundamentals</h3>
+                  <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">Part 1</span>
+                  <h3 className="text-xl font-bold text-[#111111]">Blockchain Wallet Fundamentals</h3>
                 </div>
-                <span className="text-xs text-stone-500 font-mono">1.1 &ndash; 1.3 Architecture</span>
+                <span className="text-xs text-[#6B6B6B] font-mono">1.1 &ndash; 1.3 Architecture</span>
               </div>
 
-              <div className="space-y-4 text-sm text-stone-700 leading-relaxed">
-                <h4 className="text-base font-bold text-stone-900">1.1 What Is a Blockchain Wallet?</h4>
+              <div className="space-y-4 text-sm text-[#555555] leading-relaxed">
+                <h4 className="text-base font-bold text-[#111111]">1.1 What Is a Blockchain Wallet?</h4>
                 <p>
                   A blockchain wallet is a software application or specialized hardware device that manages cryptographic keys and enables users to interact with decentralized networks. A wallet allows a user to create accounts, generate and isolate private keys, derive public keys and addresses, receive cryptocurrency and tokens, sign transactions, interact with smart contracts, view account balances, connect to dApps, and restore access using a recovery phrase.
                 </p>
-                <p className="font-semibold text-stone-900">
+                <p className="font-semibold text-[#111111]">
                   A blockchain wallet is fundamentally a cryptographic identity-management system.
                 </p>
 
                 {/* Banking vs Wallet Table */}
-                <h5 className="font-bold text-stone-900 pt-2">Traditional Banking vs. Blockchain Wallet</h5>
-                <div className="overflow-x-auto rounded-2xl border border-stone-200">
-                  <table className="min-w-full text-xs text-left divide-y divide-stone-200">
-                    <thead className="bg-stone-50 font-bold text-stone-700">
+                <h5 className="font-bold text-[#111111] pt-2">Traditional Banking vs. Blockchain Wallet</h5>
+                <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+                  <table className="min-w-full text-xs text-left divide-y divide-[#E5E5E5]">
+                    <thead className="bg-[#FAFAFA] font-bold text-[#555555]">
                       <tr>
                         <th className="px-4 py-3">Traditional Banking</th>
                         <th className="px-4 py-3">Blockchain Wallet</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200 text-stone-600">
-                      <tr><td className="px-4 py-3 font-medium text-stone-900">Bank manages account infrastructure</td><td className="px-4 py-3">Blockchain network manages account state</td></tr>
-                      <tr><td className="px-4 py-3 font-medium text-stone-900">Bank verifies account access</td><td className="px-4 py-3">Cryptographic digital signatures verify authorization</td></tr>
-                      <tr><td className="px-4 py-3 font-medium text-stone-900">Bank can reset passwords and restore access</td><td className="px-4 py-3">Private-key recovery requires sovereign recovery mechanisms</td></tr>
-                      <tr><td className="px-4 py-3 font-medium text-stone-900">Bank can reverse or freeze certain transactions</td><td className="px-4 py-3">Confirmed blockchain transactions are irreversible</td></tr>
-                      <tr><td className="px-4 py-3 font-medium text-stone-900">Bank stores account balances in its private database</td><td className="px-4 py-3">Blockchain records balances and transaction state on a public ledger</td></tr>
-                      <tr><td className="px-4 py-3 font-medium text-stone-900">Account access is controlled by the institution</td><td className="px-4 py-3">Non-custodial account control depends entirely on the private key</td></tr>
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
+                      <tr><td className="px-4 py-3 font-medium text-[#111111]">Bank manages account infrastructure</td><td className="px-4 py-3">Blockchain network manages account state</td></tr>
+                      <tr><td className="px-4 py-3 font-medium text-[#111111]">Bank verifies account access</td><td className="px-4 py-3">Cryptographic digital signatures verify authorization</td></tr>
+                      <tr><td className="px-4 py-3 font-medium text-[#111111]">Bank can reset passwords and restore access</td><td className="px-4 py-3">Private-key recovery requires sovereign recovery mechanisms</td></tr>
+                      <tr><td className="px-4 py-3 font-medium text-[#111111]">Bank can reverse or freeze certain transactions</td><td className="px-4 py-3">Confirmed blockchain transactions are irreversible</td></tr>
+                      <tr><td className="px-4 py-3 font-medium text-[#111111]">Bank stores account balances in its private database</td><td className="px-4 py-3">Blockchain records balances and transaction state on a public ledger</td></tr>
+                      <tr><td className="px-4 py-3 font-medium text-[#111111]">Account access is controlled by the institution</td><td className="px-4 py-3">Non-custodial account control depends entirely on the private key</td></tr>
                     </tbody>
                   </table>
                 </div>
@@ -684,28 +684,28 @@ export default function BlockchainWallets() {
                   <strong>Vital Concept: A wallet does not literally contain ETH.</strong> The ETH balance exists as ledger state recorded across Ethereum consensus nodes. The wallet merely stores or accesses the cryptographic credentials required to authorize state mutations involving that account address. If a user loses their private key without a valid recovery phrase, their assets become permanently and irreversibly inaccessible.
                 </div>
 
-                <h4 className="text-base font-bold text-stone-900 pt-3">1.2 How a Blockchain Wallet Works: 9-Stage Lifecycle</h4>
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-3 font-mono text-xs">
-                  <div className="flex items-center gap-2 flex-wrap text-stone-800">
-                    <span className="px-2.5 py-1 rounded-md bg-stone-200 font-bold">1. Entropy</span>
+                <h4 className="text-base font-bold text-[#111111] pt-3">1.2 How a Blockchain Wallet Works: 9-Stage Lifecycle</h4>
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80 space-y-3 font-mono text-xs">
+                  <div className="flex items-center gap-2 flex-wrap text-[#111111]">
+                    <span className="px-2.5 py-1 rounded-md bg-[#E5E5E5] font-bold">1. Entropy</span>
                     <span>&rarr;</span>
-                    <span className="px-2.5 py-1 rounded-md bg-stone-200 font-bold">2. Mnemonic</span>
+                    <span className="px-2.5 py-1 rounded-md bg-[#E5E5E5] font-bold">2. Mnemonic</span>
                     <span>&rarr;</span>
-                    <span className="px-2.5 py-1 rounded-md bg-stone-200 font-bold">3. Seed</span>
+                    <span className="px-2.5 py-1 rounded-md bg-[#E5E5E5] font-bold">3. Seed</span>
                     <span>&rarr;</span>
-                    <span className="px-2.5 py-1 rounded-md bg-stone-200 font-bold">4. Master Key</span>
+                    <span className="px-2.5 py-1 rounded-md bg-[#E5E5E5] font-bold">4. Master Key</span>
                     <span>&rarr;</span>
-                    <span className="px-2.5 py-1 rounded-md bg-stone-200 font-bold">5. Private Key</span>
+                    <span className="px-2.5 py-1 rounded-md bg-[#E5E5E5] font-bold">5. Private Key</span>
                     <span>&rarr;</span>
-                    <span className="px-2.5 py-1 rounded-md bg-stone-200 font-bold">6. Public Key</span>
+                    <span className="px-2.5 py-1 rounded-md bg-[#E5E5E5] font-bold">6. Public Key</span>
                     <span>&rarr;</span>
-                    <span className="px-2.5 py-1 rounded-md bg-stone-200 font-bold">7. Address</span>
+                    <span className="px-2.5 py-1 rounded-md bg-[#E5E5E5] font-bold">7. Address</span>
                     <span>&rarr;</span>
-                    <span className="px-2.5 py-1 rounded-md bg-stone-200 font-bold">8. Sign Tx</span>
+                    <span className="px-2.5 py-1 rounded-md bg-[#E5E5E5] font-bold">8. Sign Tx</span>
                     <span>&rarr;</span>
                     <span className="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 font-bold">9. On-Chain State</span>
                   </div>
-                  <ol className="list-decimal pl-5 space-y-1 font-sans text-xs text-stone-600 pt-2">
+                  <ol className="list-decimal pl-5 space-y-1 font-sans text-xs text-[#555555] pt-2">
                     <li><strong>Generate Entropy:</strong> The wallet generates 128 to 256 bits of cryptographically secure random data.</li>
                     <li><strong>Generate Mnemonic:</strong> The random data is converted into a human-readable recovery phrase per BIP-39.</li>
                     <li><strong>Generate Seed:</strong> The mnemonic is transformed into a 512-bit binary seed via PBKDF2-HMAC-SHA512.</li>
@@ -718,24 +718,24 @@ export default function BlockchainWallets() {
                   </ol>
                 </div>
 
-                <h4 className="text-base font-bold text-stone-900 pt-3">1.3 Differences Between Wallet, Account, Address, and Key</h4>
-                <div className="overflow-x-auto rounded-2xl border border-stone-200">
-                  <table className="min-w-full text-xs text-left divide-y divide-stone-200">
-                    <thead className="bg-stone-50 font-bold text-stone-700">
+                <h4 className="text-base font-bold text-[#111111] pt-3">1.3 Differences Between Wallet, Account, Address, and Key</h4>
+                <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+                  <table className="min-w-full text-xs text-left divide-y divide-[#E5E5E5]">
+                    <thead className="bg-[#FAFAFA] font-bold text-[#555555]">
                       <tr>
                         <th className="px-4 py-3">Concept</th>
                         <th className="px-4 py-3">Precise Technical Meaning</th>
                         <th className="px-4 py-3">Example Representation</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200 text-stone-600">
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">Wallet</td><td className="px-4 py-3">The software application or hardware device managing keys and interactions</td><td className="px-4 py-3 font-mono">MetaMask, Ledger Nano X, Rabby</td></tr>
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">Account</td><td className="px-4 py-3">Blockchain identity that holds balance, nonce, code, and storage</td><td className="px-4 py-3 font-mono">EOA or Smart Contract Account</td></tr>
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">Address</td><td className="px-4 py-3">Public 20-byte identifier used to locate and receive funds</td><td className="px-4 py-3 font-mono">0xAb5801a7D398351b8bE11C439e05C5B3259aeC9B</td></tr>
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">Private Key</td><td className="px-4 py-3">Secret 256-bit scalar integer used to authorize transactions</td><td className="px-4 py-3 font-mono">0x4c0883a69102937d6231471b5dbb6204... (64 hex chars)</td></tr>
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">Public Key</td><td className="px-4 py-3">Point on secp256k1 elliptic curve (Q = dG) mathematically tied to private key</td><td className="px-4 py-3 font-mono">0x04 || X(32B) || Y(32B) (65 bytes)</td></tr>
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">Seed Phrase</td><td className="px-4 py-3">Human-readable sequence of 12 or 24 BIP-39 words encoding entropy</td><td className="px-4 py-3 font-mono">abandon amount liar amount expire adjust cage candy...</td></tr>
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">Seed</td><td className="px-4 py-3">512-bit binary output used as root input for HD key derivation</td><td className="px-4 py-3 font-mono">512-bit hex digest</td></tr>
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">Wallet</td><td className="px-4 py-3">The software application or hardware device managing keys and interactions</td><td className="px-4 py-3 font-mono">MetaMask, Ledger Nano X, Rabby</td></tr>
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">Account</td><td className="px-4 py-3">Blockchain identity that holds balance, nonce, code, and storage</td><td className="px-4 py-3 font-mono">EOA or Smart Contract Account</td></tr>
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">Address</td><td className="px-4 py-3">Public 20-byte identifier used to locate and receive funds</td><td className="px-4 py-3 font-mono">0xAb5801a7D398351b8bE11C439e05C5B3259aeC9B</td></tr>
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">Private Key</td><td className="px-4 py-3">Secret 256-bit scalar integer used to authorize transactions</td><td className="px-4 py-3 font-mono">0x4c0883a69102937d6231471b5dbb6204... (64 hex chars)</td></tr>
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">Public Key</td><td className="px-4 py-3">Point on secp256k1 elliptic curve (Q = dG) mathematically tied to private key</td><td className="px-4 py-3 font-mono">0x04 || X(32B) || Y(32B) (65 bytes)</td></tr>
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">Seed Phrase</td><td className="px-4 py-3">Human-readable sequence of 12 or 24 BIP-39 words encoding entropy</td><td className="px-4 py-3 font-mono">abandon amount liar amount expire adjust cage candy...</td></tr>
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">Seed</td><td className="px-4 py-3">512-bit binary output used as root input for HD key derivation</td><td className="px-4 py-3 font-mono">512-bit hex digest</td></tr>
                     </tbody>
                   </table>
                 </div>
@@ -743,95 +743,95 @@ export default function BlockchainWallets() {
             </section>
 
             {/* PART 2: CUSTODIAL VS NON-CUSTODIAL */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-6">
-              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-200/70 pb-4">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
-                  <span className="px-3 py-1 rounded-full bg-stone-100 font-mono text-xs font-bold text-stone-700">Part 2</span>
-                  <h3 className="text-xl font-bold text-[#18181b]">Custodial vs. Non-Custodial Wallets</h3>
+                  <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">Part 2</span>
+                  <h3 className="text-xl font-bold text-[#111111]">Custodial vs. Non-Custodial Wallets</h3>
                 </div>
-                <span className="text-xs text-stone-500 font-mono">Key Ownership Models</span>
+                <span className="text-xs text-[#6B6B6B] font-mono">Key Ownership Models</span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-stone-700">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-[#555555]">
                 {/* Custodial */}
-                <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-3">
+                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80 space-y-3">
                   <div className="flex items-center gap-2">
                     <Lock size={16} className="text-amber-600" />
-                    <h4 className="font-bold text-stone-900">2.1 Custodial Wallets</h4>
+                    <h4 className="font-bold text-[#111111]">2.1 Custodial Wallets</h4>
                   </div>
-                  <p className="text-xs text-stone-600 leading-relaxed">
+                  <p className="text-xs text-[#555555] leading-relaxed">
                     A custodial wallet is a service in which a third-party institutional organization (e.g. Binance, Coinbase, Kraken) holds and manages the private keys on behalf of the user. Users authenticate via standard Web2 credentials (email, password, 2FA/SMS).
                   </p>
-                  <div className="p-3 bg-white rounded-xl border border-stone-200 text-xs font-mono text-stone-700">
+                  <div className="p-3 bg-white rounded-xl border border-[#E5E5E5] text-xs font-mono text-[#555555]">
                     User &rarr; Exchange App &rarr; Exchange Backend &rarr; Custody HSM &rarr; Private Key &rarr; Blockchain
                   </div>
-                  <ul className="text-xs space-y-1 text-stone-600 list-disc pl-4">
+                  <ul className="text-xs space-y-1 text-[#555555] list-disc pl-4">
                     <li><strong>Advantages:</strong> Simplified user onboarding, password reset capabilities, insurance policies, zero private key handling responsibility for users.</li>
                     <li><strong>Disadvantages:</strong> Counterparty insolvency risk (&ldquo;Not your keys, not your crypto&rdquo;), regulatory asset freezes, withdrawal halts, vulnerability to exchange hacks.</li>
                   </ul>
                 </div>
 
                 {/* Non-Custodial */}
-                <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-3">
+                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80 space-y-3">
                   <div className="flex items-center gap-2">
                     <Unlock size={16} className="text-emerald-600" />
-                    <h4 className="font-bold text-stone-900">2.2 Non-Custodial Wallets</h4>
+                    <h4 className="font-bold text-[#111111]">2.2 Non-Custodial Wallets</h4>
                   </div>
-                  <p className="text-xs text-stone-600 leading-relaxed">
+                  <p className="text-xs text-[#555555] leading-relaxed">
                     A non-custodial (self-custodial) wallet grants the user absolute, exclusive control over the private keys. The wallet client stores keys locally on the device (or within an isolated hardware enclave). No central party can authorize transactions.
                   </p>
-                  <div className="p-3 bg-white rounded-xl border border-stone-200 text-xs font-mono text-stone-700">
+                  <div className="p-3 bg-white rounded-xl border border-[#E5E5E5] text-xs font-mono text-[#555555]">
                     User &rarr; Non-Custodial Wallet &rarr; Local Key Management &rarr; Sign Tx &rarr; Broadcast &rarr; Blockchain
                   </div>
-                  <ul className="text-xs space-y-1 text-stone-600 list-disc pl-4">
+                  <ul className="text-xs space-y-1 text-[#555555] list-disc pl-4">
                     <li><strong>Advantages:</strong> Absolute asset sovereignty, permissionless access to all DeFi protocols, immunity to custodian insolvency, complete censorship resistance.</li>
                     <li><strong>Disadvantages:</strong> Total user responsibility; loss of the recovery phrase causes permanent loss of capital; zero customer support or account resets.</li>
                   </ul>
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-stone-100 border border-stone-200 text-xs text-stone-700 leading-relaxed">
+              <div className="p-4 rounded-2xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs text-[#555555] leading-relaxed">
                 <strong>University Curriculum Insight:</strong> Non-custodial does not automatically mean more secure. A multi-billion-dollar enterprise custody system with air-gapped HSMs, M-of-N multi-sig signers, and physical security ceremonies is objectively more secure against physical and cyber theft than a personal laptop infected with malware storing an unencrypted seed phrase. Security depends on operational key hygiene.
               </div>
             </section>
 
             {/* PART 3: HOT WALLETS VS COLD WALLETS */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-6">
-              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-200/70 pb-4">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
-                  <span className="px-3 py-1 rounded-full bg-stone-100 font-mono text-xs font-bold text-stone-700">Part 3</span>
-                  <h3 className="text-xl font-bold text-[#18181b]">Hot Wallets and Cold Wallets</h3>
+                  <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">Part 3</span>
+                  <h3 className="text-xl font-bold text-[#111111]">Hot Wallets and Cold Wallets</h3>
                 </div>
-                <span className="text-xs text-stone-500 font-mono">Network Isolation Models</span>
+                <span className="text-xs text-[#6B6B6B] font-mono">Network Isolation Models</span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-stone-700">
-                <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-3">
-                  <h4 className="font-bold text-stone-900 flex items-center gap-2">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-[#555555]">
+                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80 space-y-3">
+                  <h4 className="font-bold text-[#111111] flex items-center gap-2">
                     <Flame size={16} className="text-orange-600" />
                     3.1 Hot Wallets (Online Key Storage)
                   </h4>
-                  <p className="text-xs text-stone-600 leading-relaxed">
+                  <p className="text-xs text-[#555555] leading-relaxed">
                     A hot wallet stores signing keys on an internet-connected host environment. Examples include browser extensions (MetaMask, Rabby), mobile apps (Rainbow, Trust Wallet), and exchange automated withdrawal hot wallets.
                   </p>
-                  <ul className="text-xs space-y-1 text-stone-600 list-disc pl-4">
+                  <ul className="text-xs space-y-1 text-[#555555] list-disc pl-4">
                     <li><strong>Characteristics:</strong> Instant transaction signing, high convenience for DeFi/NFT interactions, continuous internet connectivity.</li>
                     <li><strong>Threat Vectors:</strong> Malware, browser extension zero-days, clipboard hijacking, clipboard address replacement, phishing approvals.</li>
                   </ul>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-3">
-                  <h4 className="font-bold text-stone-900 flex items-center gap-2">
-                    <Snowflake size={16} className="text-blue-600" />
+                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80 space-y-3">
+                  <h4 className="font-bold text-[#111111] flex items-center gap-2">
+                    <Snowflake size={16} className="text-[#111111]" />
                     3.2 Cold Wallets (Air-Gapped Key Storage)
                   </h4>
-                  <p className="text-xs text-stone-600 leading-relaxed">
+                  <p className="text-xs text-[#555555] leading-relaxed">
                     A cold wallet isolates private keys from internet-connected computing environments at all times. Examples include dedicated hardware wallets (Ledger, Trezor, BitBox02) and air-gapped signing computers communicating via QR codes or SD cards.
                   </p>
-                  <div className="p-3 bg-white rounded-xl border border-stone-200 text-xs font-mono text-stone-700">
+                  <div className="p-3 bg-white rounded-xl border border-[#E5E5E5] text-xs font-mono text-[#555555]">
                     Online dApp &rarr; Unsigned Tx &rarr; USB/QR &rarr; Cold Hardware &rarr; User Physical Approval &rarr; Signed Tx &rarr; Broadcast
                   </div>
-                  <ul className="text-xs space-y-1 text-stone-600 list-disc pl-4">
+                  <ul className="text-xs space-y-1 text-[#555555] list-disc pl-4">
                     <li><strong>Characteristics:</strong> Cryptographic keys never leave the secure element; physical button confirmation is required for every signature.</li>
                     <li><strong>Threat Vectors:</strong> Physical theft, supply-chain interdiction, recovery phrase exposure, blind signing of malicious calldata.</li>
                   </ul>
@@ -840,49 +840,49 @@ export default function BlockchainWallets() {
             </section>
 
             {/* PART 4: INTERNAL WALLET ARCHITECTURE */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-6">
-              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-200/70 pb-4">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
-                  <span className="px-3 py-1 rounded-full bg-stone-100 font-mono text-xs font-bold text-stone-700">Part 4</span>
-                  <h3 className="text-xl font-bold text-[#18181b]">Wallet Architecture</h3>
+                  <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">Part 4</span>
+                  <h3 className="text-xl font-bold text-[#111111]">Wallet Architecture</h3>
                 </div>
-                <span className="text-xs text-stone-500 font-mono">Modular Subsystems &bull; Client vs. Server</span>
+                <span className="text-xs text-[#6B6B6B] font-mono">Modular Subsystems &bull; Client vs. Server</span>
               </div>
 
-              <div className="space-y-4 text-sm text-stone-700 leading-relaxed">
-                <h4 className="text-base font-bold text-stone-900">4.1 Modular Subsystems of an Ethereum Wallet</h4>
-                <div className="overflow-x-auto rounded-2xl border border-stone-200">
-                  <table className="min-w-full text-xs text-left divide-y divide-stone-200">
-                    <thead className="bg-stone-50 font-bold text-stone-700">
+              <div className="space-y-4 text-sm text-[#555555] leading-relaxed">
+                <h4 className="text-base font-bold text-[#111111]">4.1 Modular Subsystems of an Ethereum Wallet</h4>
+                <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+                  <table className="min-w-full text-xs text-left divide-y divide-[#E5E5E5]">
+                    <thead className="bg-[#FAFAFA] font-bold text-[#555555]">
                       <tr>
                         <th className="px-4 py-3">Component</th>
                         <th className="px-4 py-3">Architectural Responsibility</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200 text-stone-600">
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">Key Management System (KMS)</td><td className="px-4 py-3">Encrypts, stores, and protects private keys using AES-256-GCM / PBKDF2 vaults</td></tr>
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">Account Manager</td><td className="px-4 py-3">Manages BIP-44 account derivation trees, addresses, and multi-account switching</td></tr>
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">Transaction Builder</td><td className="px-4 py-3">Queries current account nonce, estimates gas limits, formats EIP-1559 envelopes</td></tr>
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">Signing Engine</td><td className="px-4 py-3">Executes secp256k1 ECDSA algorithms locally to generate (r, s, v) signatures</td></tr>
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">RPC Client</td><td className="px-4 py-3">Transmits JSON-RPC calls (`eth_sendRawTransaction`, `eth_call`) to Ethereum nodes</td></tr>
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">Network Manager</td><td className="px-4 py-3">Tracks chain IDs, RPC URLs, native currencies, and block explorer endpoints</td></tr>
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">dApp Connector</td><td className="px-4 py-3">Exposes EIP-1193 standard `window.ethereum` API and handles permission handshakes</td></tr>
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">User Interface</td><td className="px-4 py-3">Presents account balances, decoded transaction simulation, and confirmation prompts</td></tr>
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">Key Management System (KMS)</td><td className="px-4 py-3">Encrypts, stores, and protects private keys using AES-256-GCM / PBKDF2 vaults</td></tr>
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">Account Manager</td><td className="px-4 py-3">Manages BIP-44 account derivation trees, addresses, and multi-account switching</td></tr>
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">Transaction Builder</td><td className="px-4 py-3">Queries current account nonce, estimates gas limits, formats EIP-1559 envelopes</td></tr>
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">Signing Engine</td><td className="px-4 py-3">Executes secp256k1 ECDSA algorithms locally to generate (r, s, v) signatures</td></tr>
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">RPC Client</td><td className="px-4 py-3">Transmits JSON-RPC calls (`eth_sendRawTransaction`, `eth_call`) to Ethereum nodes</td></tr>
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">Network Manager</td><td className="px-4 py-3">Tracks chain IDs, RPC URLs, native currencies, and block explorer endpoints</td></tr>
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">dApp Connector</td><td className="px-4 py-3">Exposes EIP-1193 standard `window.ethereum` API and handles permission handshakes</td></tr>
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">User Interface</td><td className="px-4 py-3">Presents account balances, decoded transaction simulation, and confirmation prompts</td></tr>
                     </tbody>
                   </table>
                 </div>
 
-                <h4 className="text-base font-bold text-stone-900 pt-3">4.2 Client-Side vs. Server-Side Wallet Architecture</h4>
+                <h4 className="text-base font-bold text-[#111111] pt-3">4.2 Client-Side vs. Server-Side Wallet Architecture</h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200/80">
-                    <span className="font-bold text-stone-900 text-xs block mb-1">Client-Side Wallet (MetaMask, Rabby)</span>
-                    <p className="text-xs text-stone-600">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                    <span className="font-bold text-[#111111] text-xs block mb-1">Client-Side Wallet (MetaMask, Rabby)</span>
+                    <p className="text-xs text-[#555555]">
                       Private keys reside entirely inside client memory/storage. The application backend NEVER receives private keys. Signing is executed strictly on the client device before raw signed transactions are broadcast.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200/80">
-                    <span className="font-bold text-stone-900 text-xs block mb-1">Server-Side Signer (Custody, Relayers)</span>
-                    <p className="text-xs text-stone-600">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                    <span className="font-bold text-[#111111] text-xs block mb-1">Server-Side Signer (Custody, Relayers)</span>
+                    <p className="text-xs text-[#555555]">
                       Keys are held in cloud backend infrastructure (AWS KMS, Fireblocks, HashiCorp Vault). Used for relayer networks, exchanges, and gas sponsorship. Requires strict role-based access controls, rate limits, and multi-party quorum.
                     </p>
                   </div>
@@ -891,43 +891,43 @@ export default function BlockchainWallets() {
             </section>
 
             {/* PART 5: PRIVATE KEY MANAGEMENT & MATH */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-6">
-              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-200/70 pb-4">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
-                  <span className="px-3 py-1 rounded-full bg-stone-100 font-mono text-xs font-bold text-stone-700">Part 5</span>
-                  <h3 className="text-xl font-bold text-[#18181b]">Private Key Management &amp; Cryptography</h3>
+                  <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">Part 5</span>
+                  <h3 className="text-xl font-bold text-[#111111]">Private Key Management &amp; Cryptography</h3>
                 </div>
-                <span className="text-xs text-stone-500 font-mono">secp256k1 &bull; Keccak-256</span>
+                <span className="text-xs text-[#6B6B6B] font-mono">secp256k1 &bull; Keccak-256</span>
               </div>
 
-              <div className="space-y-4 text-sm text-stone-700 leading-relaxed">
-                <h4 className="text-base font-bold text-stone-900">5.1 What Is an Ethereum Private Key?</h4>
+              <div className="space-y-4 text-sm text-[#555555] leading-relaxed">
+                <h4 className="text-base font-bold text-[#111111]">5.1 What Is an Ethereum Private Key?</h4>
                 <p>
                   Ethereum uses the Koblitz elliptic curve <strong>secp256k1</strong> for its externally owned account cryptography. A private key is a secret 256-bit scalar integer selected uniformly at random within the valid range:
                 </p>
-                <div className="p-3 rounded-xl bg-stone-100 border border-stone-200 text-center font-mono text-xs text-stone-900">
+                <div className="p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-center font-mono text-xs text-[#111111]">
                   1 &le; d &lt; n &nbsp; (where n &asymp; 1.15792 &times; 10&#8311;&#8311;)
                 </div>
-                <p className="text-xs text-stone-600">
+                <p className="text-xs text-[#555555]">
                   A private key is commonly represented as a 64-character hexadecimal string prefixed with <code>0x</code> (e.g. <code>0x4c0883a69102937d6231471b5dbb6204...</code>). Anyone possessing the private key can sign valid transactions from that account. The signature is the sole authorization mechanism.
                 </p>
 
-                <h4 className="text-base font-bold text-stone-900 pt-3">5.2 Public Key Cryptography: Elliptic Curve Multiplication</h4>
+                <h4 className="text-base font-bold text-[#111111] pt-3">5.2 Public Key Cryptography: Elliptic Curve Multiplication</h4>
                 <p>
                   The public key is an elliptic curve point \(Q = (X, Y)\) derived by multiplying the generator base point \(G\) by the scalar private key \(d\):
                 </p>
-                <div className="p-3 rounded-xl bg-stone-100 border border-stone-200 text-center font-mono text-xs text-stone-900">
+                <div className="p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-center font-mono text-xs text-[#111111]">
                   Q = d &times; G
                 </div>
-                <p className="text-xs text-stone-600">
+                <p className="text-xs text-[#555555]">
                   An uncompressed secp256k1 public key consists of 65 bytes: a 1-byte prefix <code>0x04</code> + 32-byte X coordinate + 32-byte Y coordinate. Computing \(Q\) from \(d\) is trivial; calculating \(d\) from \(Q\) is the Elliptic Curve Discrete Logarithm Problem (ECDLP), which is computationally infeasible.
                 </p>
 
-                <h4 className="text-base font-bold text-stone-900 pt-3">5.3 Ethereum Address Generation Algorithm</h4>
+                <h4 className="text-base font-bold text-[#111111] pt-3">5.3 Ethereum Address Generation Algorithm</h4>
                 <p>
                   Ethereum addresses are computed from the public key coordinates using Keccak-256:
                 </p>
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200/80 font-mono text-xs text-stone-800 space-y-2">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80 font-mono text-xs text-[#111111] space-y-2">
                   <p>1. Uncompressed Public Key: 0x04 || X_coord (32B) || Y_coord (32B) &nbsp; [65 bytes]</p>
                   <p>2. Strip 0x04 prefix: X_coord || Y_coord &nbsp; [64 bytes]</p>
                   <p>3. Compute Hash: H = Keccak256(X_coord || Y_coord) &nbsp; [32 bytes]</p>
@@ -942,130 +942,130 @@ export default function BlockchainWallets() {
             </section>
 
             {/* PART 6: BIP-39 SEED PHRASES */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-6">
-              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-200/70 pb-4">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
-                  <span className="px-3 py-1 rounded-full bg-stone-100 font-mono text-xs font-bold text-stone-700">Part 6</span>
-                  <h3 className="text-xl font-bold text-[#18181b]">Seed Phrases &amp; BIP-39 Generation</h3>
+                  <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">Part 6</span>
+                  <h3 className="text-xl font-bold text-[#111111]">Seed Phrases &amp; BIP-39 Generation</h3>
                 </div>
-                <span className="text-xs text-stone-500 font-mono">Entropy to Mnemonic Standard</span>
+                <span className="text-xs text-[#6B6B6B] font-mono">Entropy to Mnemonic Standard</span>
               </div>
 
-              <div className="space-y-4 text-sm text-stone-700 leading-relaxed">
+              <div className="space-y-4 text-sm text-[#555555] leading-relaxed">
                 <p>
                   BIP-39 defines the industry standard for converting raw cryptographically secure entropy into human-readable mnemonic words and deriving a 512-bit binary seed via PBKDF2:
                 </p>
 
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-xs">
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200"><span className="font-bold block">128 bits</span>12 words (CS: 4 bits)</div>
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200"><span className="font-bold block">160 bits</span>15 words (CS: 5 bits)</div>
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200"><span className="font-bold block">192 bits</span>18 words (CS: 6 bits)</div>
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200"><span className="font-bold block">224 bits</span>21 words (CS: 7 bits)</div>
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200"><span className="font-bold block">256 bits</span>24 words (CS: 8 bits)</div>
+                  <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]"><span className="font-bold block">128 bits</span>12 words (CS: 4 bits)</div>
+                  <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]"><span className="font-bold block">160 bits</span>15 words (CS: 5 bits)</div>
+                  <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]"><span className="font-bold block">192 bits</span>18 words (CS: 6 bits)</div>
+                  <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]"><span className="font-bold block">224 bits</span>21 words (CS: 7 bits)</div>
+                  <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]"><span className="font-bold block">256 bits</span>24 words (CS: 8 bits)</div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-2 text-xs">
-                  <span className="font-bold text-stone-900 block">BIP-39 4-Stage Derivation Mathematics:</span>
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80 space-y-2 text-xs">
+                  <span className="font-bold text-[#111111] block">BIP-39 4-Stage Derivation Mathematics:</span>
                   <p>1. <strong>Entropy (ENT):</strong> Generated using a CSPRNG (e.g. 128 bits).</p>
                   <p>2. <strong>Checksum (CS):</strong> First <code>ENT / 32</code> bits of <code>SHA256(ENT)</code> (4 bits for 128 bits entropy). Appended to entropy: <code>128 + 4 = 132 bits</code>.</p>
                   <p>3. <strong>Word Mapping:</strong> The 132 bits are sliced into twelve 11-bit segments. Each 11-bit integer (\(0 \le i &lt; 2048\)) indexes one word from the standardized 2,048-word BIP-39 dictionary.</p>
                   <p>4. <strong>Seed Derivation:</strong> The mnemonic string is expanded via PBKDF2-HMAC-SHA512 using 2,048 iterations:
                     <br />
-                    <code className="font-mono bg-stone-200 px-1 py-0.5 rounded text-[11px] mt-1 inline-block">Seed = PBKDF2_HMAC-SHA512(Password = Mnemonic, Salt = &quot;mnemonic&quot; + Passphrase, 2048, 512)</code>
+                    <code className="font-mono bg-[#E5E5E5] px-1 py-0.5 rounded text-[11px] mt-1 inline-block">Seed = PBKDF2_HMAC-SHA512(Password = Mnemonic, Salt = &quot;mnemonic&quot; + Passphrase, 2048, 512)</code>
                   </p>
                 </div>
               </div>
             </section>
 
             {/* PART 7: HIERARCHICAL DETERMINISTIC (HD) WALLETS */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-6">
-              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-200/70 pb-4">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
-                  <span className="px-3 py-1 rounded-full bg-stone-100 font-mono text-xs font-bold text-stone-700">Part 7</span>
-                  <h3 className="text-xl font-bold text-[#18181b]">Hierarchical Deterministic (HD) Wallets</h3>
+                  <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">Part 7</span>
+                  <h3 className="text-xl font-bold text-[#111111]">Hierarchical Deterministic (HD) Wallets</h3>
                 </div>
-                <span className="text-xs text-stone-500 font-mono">BIP-32 &amp; BIP-44 Tree Derivations</span>
+                <span className="text-xs text-[#6B6B6B] font-mono">BIP-32 &amp; BIP-44 Tree Derivations</span>
               </div>
 
-              <div className="space-y-4 text-sm text-stone-700 leading-relaxed">
-                <h4 className="text-base font-bold text-stone-900">7.1 BIP-32 Master Key &amp; Chain Code Derivation</h4>
+              <div className="space-y-4 text-sm text-[#555555] leading-relaxed">
+                <h4 className="text-base font-bold text-[#111111]">7.1 BIP-32 Master Key &amp; Chain Code Derivation</h4>
                 <p>
                   BIP-32 allows generating a tree of child keypairs from a single 512-bit seed. A master HMAC-SHA512 calculation produces the master private key and master chain code:
                 </p>
-                <div className="p-3 rounded-xl bg-stone-100 border border-stone-200 text-center font-mono text-xs text-stone-900">
+                <div className="p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-center font-mono text-xs text-[#111111]">
                   I = HMAC-SHA512(Key = &quot;Bitcoin seed&quot;, Data = Seed) &rarr; I_L (Master Private Key) || I_R (Master Chain Code)
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200/80">
-                    <span className="font-bold text-stone-900 text-xs block mb-1">Non-Hardened Derivation (Index 0 to 2&#179;&#185; - 1)</span>
-                    <p className="text-xs text-stone-600">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                    <span className="font-bold text-[#111111] text-xs block mb-1">Non-Hardened Derivation (Index 0 to 2&#179;&#185; - 1)</span>
+                    <p className="text-xs text-[#555555]">
                       Child public keys can be derived directly from the parent extended public key (xpub). <em>Danger:</em> Leaking xpub and any single child private key allows mathematical calculation of the parent private key!
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200/80">
-                    <span className="font-bold text-stone-900 text-xs block mb-1">Hardened Derivation (Index 2&#179;&#185; to 2&#179;&#178; - 1, marked &apos;)</span>
-                    <p className="text-xs text-stone-600">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                    <span className="font-bold text-[#111111] text-xs block mb-1">Hardened Derivation (Index 2&#179;&#185; to 2&#179;&#178; - 1, marked &apos;)</span>
+                    <p className="text-xs text-[#555555]">
                       Requires parent private key material during child derivation. An xpub cannot derive child public keys, completely protecting parent keys from compromise.
                     </p>
                   </div>
                 </div>
 
-                <h4 className="text-base font-bold text-stone-900 pt-3">7.2 BIP-44 Derivation Path Structure</h4>
+                <h4 className="text-base font-bold text-[#111111] pt-3">7.2 BIP-44 Derivation Path Structure</h4>
                 <p>
                   BIP-44 standardizes the hierarchical tree paths for multi-currency wallets:
                 </p>
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200/80 font-mono text-xs text-stone-800 text-center">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80 font-mono text-xs text-[#111111] text-center">
                   m / purpose&apos; / coin_type&apos; / account&apos; / change / address_index
                 </div>
-                <div className="overflow-x-auto rounded-2xl border border-stone-200">
-                  <table className="min-w-full text-xs text-left divide-y divide-stone-200 font-mono">
-                    <thead className="bg-stone-50 font-bold text-stone-700 font-sans">
+                <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+                  <table className="min-w-full text-xs text-left divide-y divide-[#E5E5E5] font-mono">
+                    <thead className="bg-[#FAFAFA] font-bold text-[#555555] font-sans">
                       <tr>
                         <th className="px-4 py-3">Path Element</th>
                         <th className="px-4 py-3">Value for Ethereum</th>
                         <th className="px-4 py-3 font-sans">Architectural Role</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200 text-stone-600">
-                      <tr><td className="px-4 py-3 font-bold text-stone-900">m</td><td className="px-4 py-3">Master</td><td className="px-4 py-3 font-sans">Root key derived from BIP-39 seed</td></tr>
-                      <tr><td className="px-4 py-3 font-bold text-stone-900">purpose&apos;</td><td className="px-4 py-3">44&apos;</td><td className="px-4 py-3 font-sans">Hardened BIP-44 multi-account standard specification</td></tr>
-                      <tr><td className="px-4 py-3 font-bold text-stone-900">coin_type&apos;</td><td className="px-4 py-3">60&apos;</td><td className="px-4 py-3 font-sans">SLIP-0044 registered coin type for Ethereum</td></tr>
-                      <tr><td className="px-4 py-3 font-bold text-stone-900">account&apos;</td><td className="px-4 py-3">0&apos;, 1&apos;, 2&apos;</td><td className="px-4 py-3 font-sans">Hardened sub-account index</td></tr>
-                      <tr><td className="px-4 py-3 font-bold text-stone-900">change</td><td className="px-4 py-3">0</td><td className="px-4 py-3 font-sans">0 = external receiving address; 1 = internal change address</td></tr>
-                      <tr><td className="px-4 py-3 font-bold text-stone-900">address_index</td><td className="px-4 py-3">0, 1, 2...</td><td className="px-4 py-3 font-sans">Sequential address generator for that account</td></tr>
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
+                      <tr><td className="px-4 py-3 font-bold text-[#111111]">m</td><td className="px-4 py-3">Master</td><td className="px-4 py-3 font-sans">Root key derived from BIP-39 seed</td></tr>
+                      <tr><td className="px-4 py-3 font-bold text-[#111111]">purpose&apos;</td><td className="px-4 py-3">44&apos;</td><td className="px-4 py-3 font-sans">Hardened BIP-44 multi-account standard specification</td></tr>
+                      <tr><td className="px-4 py-3 font-bold text-[#111111]">coin_type&apos;</td><td className="px-4 py-3">60&apos;</td><td className="px-4 py-3 font-sans">SLIP-0044 registered coin type for Ethereum</td></tr>
+                      <tr><td className="px-4 py-3 font-bold text-[#111111]">account&apos;</td><td className="px-4 py-3">0&apos;, 1&apos;, 2&apos;</td><td className="px-4 py-3 font-sans">Hardened sub-account index</td></tr>
+                      <tr><td className="px-4 py-3 font-bold text-[#111111]">change</td><td className="px-4 py-3">0</td><td className="px-4 py-3 font-sans">0 = external receiving address; 1 = internal change address</td></tr>
+                      <tr><td className="px-4 py-3 font-bold text-[#111111]">address_index</td><td className="px-4 py-3">0, 1, 2...</td><td className="px-4 py-3 font-sans">Sequential address generator for that account</td></tr>
                     </tbody>
                   </table>
                 </div>
-                <p className="text-xs text-stone-600">
+                <p className="text-xs text-[#555555]">
                   Standard Ethereum account paths: <code>m/44&apos;/60&apos;/0&apos;/0/0</code> (Account 1), <code>m/44&apos;/60&apos;/0&apos;/0/1</code> (Account 2), <code>m/44&apos;/60&apos;/0&apos;/0/2</code> (Account 3).
                 </p>
               </div>
             </section>
 
             {/* PART 8: ETHEREUM ACCOUNT TYPES & EIP-55 */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-6">
-              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-200/70 pb-4">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
-                  <span className="px-3 py-1 rounded-full bg-stone-100 font-mono text-xs font-bold text-stone-700">Part 8</span>
-                  <h3 className="text-xl font-bold text-[#18181b]">Ethereum Account Types &amp; EIP-55 Checksums</h3>
+                  <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">Part 8</span>
+                  <h3 className="text-xl font-bold text-[#111111]">Ethereum Account Types &amp; EIP-55 Checksums</h3>
                 </div>
-                <span className="text-xs text-stone-500 font-mono">EOA vs. Smart Contracts</span>
+                <span className="text-xs text-[#6B6B6B] font-mono">EOA vs. Smart Contracts</span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-stone-700">
-                <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-2">
-                  <h4 className="font-bold text-stone-900">8.1 Externally Owned Accounts (EOA)</h4>
-                  <ul className="text-xs space-y-1 text-stone-600 list-disc pl-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-[#555555]">
+                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80 space-y-2">
+                  <h4 className="font-bold text-[#111111]">8.1 Externally Owned Accounts (EOA)</h4>
+                  <ul className="text-xs space-y-1 text-[#555555] list-disc pl-4">
                     <li>Controlled by an elliptic curve private key.</li>
                     <li>Can initiate transactions by signing raw payloads.</li>
                     <li>Maintains native ETH balance and transaction nonce.</li>
                     <li>Has zero contract bytecode and zero storage trie.</li>
                   </ul>
                 </div>
-                <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-2">
-                  <h4 className="font-bold text-stone-900">8.2 Smart Contract Accounts</h4>
-                  <ul className="text-xs space-y-1 text-stone-600 list-disc pl-4">
+                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80 space-y-2">
+                  <h4 className="font-bold text-[#111111]">8.2 Smart Contract Accounts</h4>
+                  <ul className="text-xs space-y-1 text-[#555555] list-disc pl-4">
                     <li>Controlled by immutable EVM bytecode.</li>
                     <li>Cannot initiate transactions independently; executes only when called by an EOA or another contract.</li>
                     <li>Has associated code hash and dedicated key-value storage trie.</li>
@@ -1074,67 +1074,67 @@ export default function BlockchainWallets() {
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-2 text-xs">
-                <span className="font-bold text-stone-900 block">EIP-55 Mixed-Capitalization Checksum Mechanics</span>
-                <p className="text-stone-600">
+              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80 space-y-2 text-xs">
+                <span className="font-bold text-[#111111] block">EIP-55 Mixed-Capitalization Checksum Mechanics</span>
+                <p className="text-[#555555]">
                   To prevent catastrophic loss of funds from mistyped hex characters, EIP-55 hashes the lowercase 40-character address with Keccak-256. For the \(i\)-th character in the address, if the \(i\)-th nibble of the hash is \(\ge 8\), the letter is capitalized; otherwise, it remains lowercase.
                   <br />
-                  <code className="font-mono bg-stone-200 px-1 py-0.5 rounded text-[11px] mt-1 inline-block">0x52908400098527886E0F7030069857D2E4169EE7</code>
+                  <code className="font-mono bg-[#E5E5E5] px-1 py-0.5 rounded text-[11px] mt-1 inline-block">0x52908400098527886E0F7030069857D2E4169EE7</code>
                 </p>
               </div>
             </section>
 
             {/* PART 9: TRANSACTION SIGNING & ECDSA */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-6">
-              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-200/70 pb-4">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
-                  <span className="px-3 py-1 rounded-full bg-stone-100 font-mono text-xs font-bold text-stone-700">Part 9</span>
-                  <h3 className="text-xl font-bold text-[#18181b]">Transaction Signing &amp; ECDSA Components</h3>
+                  <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">Part 9</span>
+                  <h3 className="text-xl font-bold text-[#111111]">Transaction Signing &amp; ECDSA Components</h3>
                 </div>
-                <span className="text-xs text-stone-500 font-mono">EIP-1559 Envelope &bull; r, s, v</span>
+                <span className="text-xs text-[#6B6B6B] font-mono">EIP-1559 Envelope &bull; r, s, v</span>
               </div>
 
-              <div className="space-y-4 text-sm text-stone-700 leading-relaxed">
-                <h4 className="text-base font-bold text-stone-900">9.1 EIP-1559 Type 2 Transaction Structure</h4>
-                <div className="overflow-x-auto rounded-2xl border border-stone-200">
-                  <table className="min-w-full text-xs text-left divide-y divide-stone-200 font-mono">
-                    <thead className="bg-stone-50 font-bold text-stone-700 font-sans">
+              <div className="space-y-4 text-sm text-[#555555] leading-relaxed">
+                <h4 className="text-base font-bold text-[#111111]">9.1 EIP-1559 Type 2 Transaction Structure</h4>
+                <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+                  <table className="min-w-full text-xs text-left divide-y divide-[#E5E5E5] font-mono">
+                    <thead className="bg-[#FAFAFA] font-bold text-[#555555] font-sans">
                       <tr>
                         <th className="px-4 py-3">Field</th>
                         <th className="px-4 py-3">Type</th>
                         <th className="px-4 py-3 font-sans">Operational Role</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200 text-stone-600">
-                      <tr><td className="px-4 py-3 font-bold text-stone-900">chainId</td><td className="px-4 py-3">uint256</td><td className="px-4 py-3 font-sans">EIP-155 replay protection (1 = Mainnet, 11155111 = Sepolia)</td></tr>
-                      <tr><td className="px-4 py-3 font-bold text-stone-900">nonce</td><td className="px-4 py-3">uint256</td><td className="px-4 py-3 font-sans">Sequential transaction counter of the sender EOA</td></tr>
-                      <tr><td className="px-4 py-3 font-bold text-stone-900">maxPriorityFeePerGas</td><td className="px-4 py-3">uint256</td><td className="px-4 py-3 font-sans">Direct tip paid to block validator/miner</td></tr>
-                      <tr><td className="px-4 py-3 font-bold text-stone-900">maxFeePerGas</td><td className="px-4 py-3">uint256</td><td className="px-4 py-3 font-sans">Absolute cap on baseFee + priorityFee willing to be paid</td></tr>
-                      <tr><td className="px-4 py-3 font-bold text-stone-900">gasLimit</td><td className="px-4 py-3">uint256</td><td className="px-4 py-3 font-sans">Maximum units of gas the transaction may consume (min 21,000)</td></tr>
-                      <tr><td className="px-4 py-3 font-bold text-stone-900">to</td><td className="px-4 py-3">address</td><td className="px-4 py-3 font-sans">Recipient EOA address or target contract address</td></tr>
-                      <tr><td className="px-4 py-3 font-bold text-stone-900">value</td><td className="px-4 py-3">uint256</td><td className="px-4 py-3 font-sans">Native Ether transferred in wei (1 ETH = 10^18 wei)</td></tr>
-                      <tr><td className="px-4 py-3 font-bold text-stone-900">data</td><td className="px-4 py-3">bytes</td><td className="px-4 py-3 font-sans">ABI-encoded calldata for contract calls, or empty for transfers</td></tr>
-                      <tr><td className="px-4 py-3 font-bold text-stone-900">accessList</td><td className="px-4 py-3">list</td><td className="px-4 py-3 font-sans">Pre-declared storage slots for EIP-2930 gas discounts</td></tr>
-                      <tr><td className="px-4 py-3 font-bold text-stone-900">yParity, r, s</td><td className="px-4 py-3">signature</td><td className="px-4 py-3 font-sans">Cryptographic ECDSA proof authorizing the transaction</td></tr>
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
+                      <tr><td className="px-4 py-3 font-bold text-[#111111]">chainId</td><td className="px-4 py-3">uint256</td><td className="px-4 py-3 font-sans">EIP-155 replay protection (1 = Mainnet, 11155111 = Sepolia)</td></tr>
+                      <tr><td className="px-4 py-3 font-bold text-[#111111]">nonce</td><td className="px-4 py-3">uint256</td><td className="px-4 py-3 font-sans">Sequential transaction counter of the sender EOA</td></tr>
+                      <tr><td className="px-4 py-3 font-bold text-[#111111]">maxPriorityFeePerGas</td><td className="px-4 py-3">uint256</td><td className="px-4 py-3 font-sans">Direct tip paid to block validator/miner</td></tr>
+                      <tr><td className="px-4 py-3 font-bold text-[#111111]">maxFeePerGas</td><td className="px-4 py-3">uint256</td><td className="px-4 py-3 font-sans">Absolute cap on baseFee + priorityFee willing to be paid</td></tr>
+                      <tr><td className="px-4 py-3 font-bold text-[#111111]">gasLimit</td><td className="px-4 py-3">uint256</td><td className="px-4 py-3 font-sans">Maximum units of gas the transaction may consume (min 21,000)</td></tr>
+                      <tr><td className="px-4 py-3 font-bold text-[#111111]">to</td><td className="px-4 py-3">address</td><td className="px-4 py-3 font-sans">Recipient EOA address or target contract address</td></tr>
+                      <tr><td className="px-4 py-3 font-bold text-[#111111]">value</td><td className="px-4 py-3">uint256</td><td className="px-4 py-3 font-sans">Native Ether transferred in wei (1 ETH = 10^18 wei)</td></tr>
+                      <tr><td className="px-4 py-3 font-bold text-[#111111]">data</td><td className="px-4 py-3">bytes</td><td className="px-4 py-3 font-sans">ABI-encoded calldata for contract calls, or empty for transfers</td></tr>
+                      <tr><td className="px-4 py-3 font-bold text-[#111111]">accessList</td><td className="px-4 py-3">list</td><td className="px-4 py-3 font-sans">Pre-declared storage slots for EIP-2930 gas discounts</td></tr>
+                      <tr><td className="px-4 py-3 font-bold text-[#111111]">yParity, r, s</td><td className="px-4 py-3">signature</td><td className="px-4 py-3 font-sans">Cryptographic ECDSA proof authorizing the transaction</td></tr>
                     </tbody>
                   </table>
                 </div>
 
-                <h4 className="text-base font-bold text-stone-900 pt-3">9.2 Signing a Message vs. Signing a Transaction</h4>
-                <div className="overflow-x-auto rounded-2xl border border-stone-200">
-                  <table className="min-w-full text-xs text-left divide-y divide-stone-200">
-                    <thead className="bg-stone-50 font-bold text-stone-700">
+                <h4 className="text-base font-bold text-[#111111] pt-3">9.2 Signing a Message vs. Signing a Transaction</h4>
+                <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+                  <table className="min-w-full text-xs text-left divide-y divide-[#E5E5E5]">
+                    <thead className="bg-[#FAFAFA] font-bold text-[#555555]">
                       <tr>
                         <th className="px-4 py-3">Property</th>
                         <th className="px-4 py-3">Message Signing (personal_sign / EIP-712)</th>
                         <th className="px-4 py-3">Transaction Signing (eth_sendTransaction)</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200 text-stone-600">
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">Execution Purpose</td><td className="px-4 py-3">Proves identity, auth sessions, off-chain permit approvals</td><td className="px-4 py-3">Authorizes EVM state changes and token transfers</td></tr>
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">Ledger State Change</td><td className="px-4 py-3 font-bold text-emerald-700">None (Purely off-chain)</td><td className="px-4 py-3 font-bold text-orange-700">Mutates global state trie</td></tr>
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">Gas Cost</td><td className="px-4 py-3 font-mono font-bold text-emerald-700">0 Gas (Free)</td><td className="px-4 py-3 font-mono font-bold text-orange-700">&ge; 21,000 Gas</td></tr>
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">Primary Standard</td><td className="px-4 py-3 font-mono">EIP-4361 (Sign-In with Ethereum - SIWE)</td><td className="px-4 py-3 font-mono">EIP-1559 Type 2 Envelope</td></tr>
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">Execution Purpose</td><td className="px-4 py-3">Proves identity, auth sessions, off-chain permit approvals</td><td className="px-4 py-3">Authorizes EVM state changes and token transfers</td></tr>
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">Ledger State Change</td><td className="px-4 py-3 font-bold text-emerald-700">None (Purely off-chain)</td><td className="px-4 py-3 font-bold text-orange-700">Mutates global state trie</td></tr>
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">Gas Cost</td><td className="px-4 py-3 font-mono font-bold text-emerald-700">0 Gas (Free)</td><td className="px-4 py-3 font-mono font-bold text-orange-700">&ge; 21,000 Gas</td></tr>
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">Primary Standard</td><td className="px-4 py-3 font-mono">EIP-4361 (Sign-In with Ethereum - SIWE)</td><td className="px-4 py-3 font-mono">EIP-1559 Type 2 Envelope</td></tr>
                     </tbody>
                   </table>
                 </div>
@@ -1142,20 +1142,20 @@ export default function BlockchainWallets() {
             </section>
 
             {/* PART 10: METAMASK ARCHITECTURE */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-6">
-              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-200/70 pb-4">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
-                  <span className="px-3 py-1 rounded-full bg-stone-100 font-mono text-xs font-bold text-stone-700">Part 10</span>
-                  <h3 className="text-xl font-bold text-[#18181b]">MetaMask Extension Architecture</h3>
+                  <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">Part 10</span>
+                  <h3 className="text-xl font-bold text-[#111111]">MetaMask Extension Architecture</h3>
                 </div>
-                <span className="text-xs text-stone-500 font-mono">Browser Sandboxing &amp; Keyrings</span>
+                <span className="text-xs text-[#6B6B6B] font-mono">Browser Sandboxing &amp; Keyrings</span>
               </div>
 
-              <div className="space-y-4 text-sm text-stone-700 leading-relaxed">
+              <div className="space-y-4 text-sm text-[#555555] leading-relaxed">
                 <p>
                   MetaMask operates inside browser isolation sandboxes, communicating across content scripts, background service workers, and UI popups:
                 </p>
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200/80 font-mono text-xs text-stone-800 space-y-2">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80 font-mono text-xs text-[#111111] space-y-2">
                   <p>1. Injected Provider: Injects window.ethereum into the DOM via content scripts.</p>
                   <p>2. Permission Controller: Prompts user to authorize domain access to accounts.</p>
                   <p>3. Keyring Controller: Encrypted vault storing mnemonic seeds and private keys in IndexedDB.</p>
@@ -1167,20 +1167,20 @@ export default function BlockchainWallets() {
             </section>
 
             {/* PART 11: EIP-1193 PROVIDER STANDARD */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-6">
-              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-200/70 pb-4">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
-                  <span className="px-3 py-1 rounded-full bg-stone-100 font-mono text-xs font-bold text-stone-700">Part 11</span>
-                  <h3 className="text-xl font-bold text-[#18181b]">EIP-1193 Provider Standard</h3>
+                  <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">Part 11</span>
+                  <h3 className="text-xl font-bold text-[#111111]">EIP-1193 Provider Standard</h3>
                 </div>
-                <span className="text-xs text-stone-500 font-mono">window.ethereum &bull; Event Listeners</span>
+                <span className="text-xs text-[#6B6B6B] font-mono">window.ethereum &bull; Event Listeners</span>
               </div>
 
-              <div className="space-y-4 text-sm text-stone-700 leading-relaxed">
+              <div className="space-y-4 text-sm text-[#555555] leading-relaxed">
                 <p>
                   EIP-1193 defines the universal JavaScript API exposed by all Ethereum browser wallets:
                 </p>
-                <pre className="font-mono text-xs bg-[#18181b] text-emerald-400 p-4 rounded-xl overflow-x-auto">{`// Standard EIP-1193 Request Interface
+                <pre className="font-mono text-xs bg-[#111111] text-emerald-400 p-4 rounded-xl overflow-x-auto">{`// Standard EIP-1193 Request Interface
 interface RequestArguments {
   readonly method: string;
   readonly params?: readonly unknown[] | object;
@@ -1188,29 +1188,29 @@ interface RequestArguments {
 
 provider.request(args: RequestArguments): Promise<unknown>;`}</pre>
 
-                <h4 className="text-base font-bold text-stone-900 pt-2">Essential EIP-1193 RPC Methods</h4>
-                <div className="overflow-x-auto rounded-2xl border border-stone-200">
-                  <table className="min-w-full text-xs text-left divide-y divide-stone-200 font-mono">
-                    <thead className="bg-stone-50 font-bold text-stone-700 font-sans">
+                <h4 className="text-base font-bold text-[#111111] pt-2">Essential EIP-1193 RPC Methods</h4>
+                <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+                  <table className="min-w-full text-xs text-left divide-y divide-[#E5E5E5] font-mono">
+                    <thead className="bg-[#FAFAFA] font-bold text-[#555555] font-sans">
                       <tr>
                         <th className="px-4 py-3">RPC Method</th>
                         <th className="px-4 py-3 font-sans">Parameters &amp; Purpose</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200 text-stone-600">
-                      <tr><td className="px-4 py-3 font-bold text-stone-900">eth_requestAccounts</td><td className="px-4 py-3 font-sans">Requests user permission to connect and returns array of hex addresses</td></tr>
-                      <tr><td className="px-4 py-3 font-bold text-stone-900">eth_accounts</td><td className="px-4 py-3 font-sans">Returns currently authorized accounts without prompting UI popups</td></tr>
-                      <tr><td className="px-4 py-3 font-bold text-stone-900">eth_chainId</td><td className="px-4 py-3 font-sans">Returns current active network chain ID as hexadecimal string</td></tr>
-                      <tr><td className="px-4 py-3 font-bold text-stone-900">personal_sign</td><td className="px-4 py-3 font-sans">Prompts user to sign an arbitrary human-readable text message</td></tr>
-                      <tr><td className="px-4 py-3 font-bold text-stone-900">eth_sendTransaction</td><td className="px-4 py-3 font-sans">Prompts user to sign and immediately broadcast a transaction to the network</td></tr>
-                      <tr><td className="px-4 py-3 font-bold text-stone-900">wallet_switchEthereumChain</td><td className="px-4 py-3 font-sans">Requests user to switch active network to a specific chainId</td></tr>
-                      <tr><td className="px-4 py-3 font-bold text-stone-900">wallet_addEthereumChain</td><td className="px-4 py-3 font-sans">Prompts user to add a custom RPC network (e.g. Arbitrum, Polygon)</td></tr>
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
+                      <tr><td className="px-4 py-3 font-bold text-[#111111]">eth_requestAccounts</td><td className="px-4 py-3 font-sans">Requests user permission to connect and returns array of hex addresses</td></tr>
+                      <tr><td className="px-4 py-3 font-bold text-[#111111]">eth_accounts</td><td className="px-4 py-3 font-sans">Returns currently authorized accounts without prompting UI popups</td></tr>
+                      <tr><td className="px-4 py-3 font-bold text-[#111111]">eth_chainId</td><td className="px-4 py-3 font-sans">Returns current active network chain ID as hexadecimal string</td></tr>
+                      <tr><td className="px-4 py-3 font-bold text-[#111111]">personal_sign</td><td className="px-4 py-3 font-sans">Prompts user to sign an arbitrary human-readable text message</td></tr>
+                      <tr><td className="px-4 py-3 font-bold text-[#111111]">eth_sendTransaction</td><td className="px-4 py-3 font-sans">Prompts user to sign and immediately broadcast a transaction to the network</td></tr>
+                      <tr><td className="px-4 py-3 font-bold text-[#111111]">wallet_switchEthereumChain</td><td className="px-4 py-3 font-sans">Requests user to switch active network to a specific chainId</td></tr>
+                      <tr><td className="px-4 py-3 font-bold text-[#111111]">wallet_addEthereumChain</td><td className="px-4 py-3 font-sans">Prompts user to add a custom RPC network (e.g. Arbitrum, Polygon)</td></tr>
                     </tbody>
                   </table>
                 </div>
 
-                <h4 className="text-base font-bold text-stone-900 pt-2">Lifecycle Event Listeners</h4>
-                <pre className="font-mono text-xs bg-[#18181b] text-emerald-400 p-4 rounded-xl overflow-x-auto">{`// 1. Handle Account Switching & Disconnection
+                <h4 className="text-base font-bold text-[#111111] pt-2">Lifecycle Event Listeners</h4>
+                <pre className="font-mono text-xs bg-[#111111] text-emerald-400 p-4 rounded-xl overflow-x-auto">{`// 1. Handle Account Switching & Disconnection
 window.ethereum.on("accountsChanged", (accounts) => {
   if (accounts.length === 0) {
     console.log("User disconnected wallet");
@@ -1228,36 +1228,36 @@ window.ethereum.on("chainChanged", (chainIdHex) => {
             </section>
 
             {/* PART 12: WALLETCONNECT */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-6">
-              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-200/70 pb-4">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
-                  <span className="px-3 py-1 rounded-full bg-stone-100 font-mono text-xs font-bold text-stone-700">Part 12</span>
-                  <h3 className="text-xl font-bold text-[#18181b]">WalletConnect Protocol Architecture</h3>
+                  <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">Part 12</span>
+                  <h3 className="text-xl font-bold text-[#111111]">WalletConnect Protocol Architecture</h3>
                 </div>
-                <span className="text-xs text-stone-500 font-mono">Cross-Device Encrypted Relay</span>
+                <span className="text-xs text-[#6B6B6B] font-mono">Cross-Device Encrypted Relay</span>
               </div>
 
-              <div className="space-y-4 text-sm text-stone-700 leading-relaxed">
+              <div className="space-y-4 text-sm text-[#555555] leading-relaxed">
                 <p>
                   WalletConnect provides an open protocol connecting desktop dApps to mobile wallets across devices without requiring browser extension injections. Communication is established via QR code pairing and end-to-end encrypted relay servers:
                 </p>
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200/80 font-mono text-xs text-stone-800 space-y-2">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80 font-mono text-xs text-[#111111] space-y-2">
                   <p>Desktop dApp &rarr; Pairing URI &rarr; QR Code &rarr; Mobile Wallet Scans &rarr; Diffie-Hellman Key Exchange (X25519) &rarr; Encrypted JSON-RPC Session via Relay</p>
                 </div>
-                <div className="overflow-x-auto rounded-2xl border border-stone-200">
-                  <table className="min-w-full text-xs text-left divide-y divide-stone-200">
-                    <thead className="bg-stone-50 font-bold text-stone-700">
+                <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+                  <table className="min-w-full text-xs text-left divide-y divide-[#E5E5E5]">
+                    <thead className="bg-[#FAFAFA] font-bold text-[#555555]">
                       <tr>
                         <th className="px-4 py-3">Feature</th>
                         <th className="px-4 py-3">Injected Provider (MetaMask)</th>
                         <th className="px-4 py-3">WalletConnect v2</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200 text-stone-600">
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">Connection Medium</td><td className="px-4 py-3">Browser extension injected object (`window.ethereum`)</td><td className="px-4 py-3">Cross-device QR code or mobile deep-linking</td></tr>
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">Supported Devices</td><td className="px-4 py-3">Desktop browsers, in-app mobile webviews</td><td className="px-4 py-3">Universal (iOS, Android, desktop, TV, hardware)</td></tr>
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">Encryption</td><td className="px-4 py-3">Local browser IPC messaging</td><td className="px-4 py-3">End-to-end symmetric encryption (ChaCha20-Poly1305)</td></tr>
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">Private Key Custody</td><td className="px-4 py-3 font-bold text-stone-900">Local client keyring</td><td className="px-4 py-3 font-bold text-stone-900">Mobile device secure element</td></tr>
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">Connection Medium</td><td className="px-4 py-3">Browser extension injected object (`window.ethereum`)</td><td className="px-4 py-3">Cross-device QR code or mobile deep-linking</td></tr>
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">Supported Devices</td><td className="px-4 py-3">Desktop browsers, in-app mobile webviews</td><td className="px-4 py-3">Universal (iOS, Android, desktop, TV, hardware)</td></tr>
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">Encryption</td><td className="px-4 py-3">Local browser IPC messaging</td><td className="px-4 py-3">End-to-end symmetric encryption (ChaCha20-Poly1305)</td></tr>
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">Private Key Custody</td><td className="px-4 py-3 font-bold text-[#111111]">Local client keyring</td><td className="px-4 py-3 font-bold text-[#111111]">Mobile device secure element</td></tr>
                     </tbody>
                   </table>
                 </div>
@@ -1265,63 +1265,63 @@ window.ethereum.on("chainChanged", (chainIdHex) => {
             </section>
 
             {/* PART 13: NONCE MANAGEMENT */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-6">
-              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-200/70 pb-4">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
-                  <span className="px-3 py-1 rounded-full bg-stone-100 font-mono text-xs font-bold text-stone-700">Part 13</span>
-                  <h3 className="text-xl font-bold text-[#18181b]">Transaction Nonce Management</h3>
+                  <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">Part 13</span>
+                  <h3 className="text-xl font-bold text-[#111111]">Transaction Nonce Management</h3>
                 </div>
-                <span className="text-xs text-stone-500 font-mono">Sequencing &bull; Replacements &bull; Gaps</span>
+                <span className="text-xs text-[#6B6B6B] font-mono">Sequencing &bull; Replacements &bull; Gaps</span>
               </div>
 
-              <div className="space-y-4 text-sm text-stone-700 leading-relaxed">
+              <div className="space-y-4 text-sm text-[#555555] leading-relaxed">
                 <p>
                   An account nonce is a strictly incrementing integer representing the number of transactions sent from that EOA. Nonces prevent double-spending and replay attacks on the same blockchain network:
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold block text-stone-900 text-xs mb-1">Strict Ordering</span>
-                    <p className="text-xs text-stone-600">A node will never execute transaction N+1 before transaction N has been validated and mined.</p>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold block text-[#111111] text-xs mb-1">Strict Ordering</span>
+                    <p className="text-xs text-[#555555]">A node will never execute transaction N+1 before transaction N has been validated and mined.</p>
                   </div>
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold block text-stone-900 text-xs mb-1">Nonce Gaps</span>
-                    <p className="text-xs text-stone-600">If nonce 5 is missing, transactions with nonce 6 and 7 remain stuck in mempool indefinitely.</p>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold block text-[#111111] text-xs mb-1">Nonce Gaps</span>
+                    <p className="text-xs text-[#555555]">If nonce 5 is missing, transactions with nonce 6 and 7 remain stuck in mempool indefinitely.</p>
                   </div>
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold block text-stone-900 text-xs mb-1">Speed-Up &amp; Cancel</span>
-                    <p className="text-xs text-stone-600">Broadcasting a new tx with the SAME nonce and &ge;10% higher priority fee replaces the stuck transaction.</p>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold block text-[#111111] text-xs mb-1">Speed-Up &amp; Cancel</span>
+                    <p className="text-xs text-[#555555]">Broadcasting a new tx with the SAME nonce and &ge;10% higher priority fee replaces the stuck transaction.</p>
                   </div>
                 </div>
               </div>
             </section>
 
             {/* PART 14: ETHEREUM TRANSACTION LIFECYCLE */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-6">
-              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-200/70 pb-4">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
-                  <span className="px-3 py-1 rounded-full bg-stone-100 font-mono text-xs font-bold text-stone-700">Part 14</span>
-                  <h3 className="text-xl font-bold text-[#18181b]">Ethereum Transaction Lifecycle</h3>
+                  <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">Part 14</span>
+                  <h3 className="text-xl font-bold text-[#111111]">Ethereum Transaction Lifecycle</h3>
                 </div>
-                <span className="text-xs text-stone-500 font-mono">Mempool to Casper FFG Finality</span>
+                <span className="text-xs text-[#6B6B6B] font-mono">Mempool to Casper FFG Finality</span>
               </div>
 
-              <div className="space-y-4 text-sm text-stone-700 leading-relaxed">
-                <div className="overflow-x-auto rounded-2xl border border-stone-200">
-                  <table className="min-w-full text-xs text-left divide-y divide-stone-200">
-                    <thead className="bg-stone-50 font-bold text-stone-700">
+              <div className="space-y-4 text-sm text-[#555555] leading-relaxed">
+                <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+                  <table className="min-w-full text-xs text-left divide-y divide-[#E5E5E5]">
+                    <thead className="bg-[#FAFAFA] font-bold text-[#555555]">
                       <tr>
                         <th className="px-4 py-3">Lifecycle Status</th>
                         <th className="px-4 py-3">State &amp; Technical Milestone</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200 text-stone-600">
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">1. Created</td><td className="px-4 py-3">DApp or wallet prepares unsigned EIP-1559 payload with gas estimations</td></tr>
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">2. Signed</td><td className="px-4 py-3">Private key computes ECDSA signature (r, s, yParity) over Keccak-256 digest</td></tr>
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">3. Broadcast / Pending</td><td className="px-4 py-3">Dispatched via JSON-RPC `eth_sendRawTransaction` and held in node mempool</td></tr>
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">4. Included</td><td className="px-4 py-3">PoS block proposer builds block containing transaction; block broadcast to peers</td></tr>
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">5. Executed</td><td className="px-4 py-3">EVM processes state transitions, balances update, transaction receipt generated</td></tr>
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">6. Confirmed</td><td className="px-4 py-3">Subsequent blocks built on top of inclusion block, reducing reorg probability</td></tr>
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">1. Created</td><td className="px-4 py-3">DApp or wallet prepares unsigned EIP-1559 payload with gas estimations</td></tr>
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">2. Signed</td><td className="px-4 py-3">Private key computes ECDSA signature (r, s, yParity) over Keccak-256 digest</td></tr>
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">3. Broadcast / Pending</td><td className="px-4 py-3">Dispatched via JSON-RPC `eth_sendRawTransaction` and held in node mempool</td></tr>
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">4. Included</td><td className="px-4 py-3">PoS block proposer builds block containing transaction; block broadcast to peers</td></tr>
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">5. Executed</td><td className="px-4 py-3">EVM processes state transitions, balances update, transaction receipt generated</td></tr>
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">6. Confirmed</td><td className="px-4 py-3">Subsequent blocks built on top of inclusion block, reducing reorg probability</td></tr>
                       <tr><td className="px-4 py-3 font-semibold text-emerald-700 font-bold">7. Finalized</td><td className="px-4 py-3">Casper FFG justifies 2 consecutive epochs (~12.8 minutes); irreversible state</td></tr>
                     </tbody>
                   </table>
@@ -1330,32 +1330,32 @@ window.ethereum.on("chainChanged", (chainIdHex) => {
             </section>
 
             {/* PART 15: HARDWARE WALLETS */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-6">
-              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-200/70 pb-4">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
-                  <span className="px-3 py-1 rounded-full bg-stone-100 font-mono text-xs font-bold text-stone-700">Part 15</span>
-                  <h3 className="text-xl font-bold text-[#18181b]">Hardware Wallets &amp; Secure Elements</h3>
+                  <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">Part 15</span>
+                  <h3 className="text-xl font-bold text-[#111111]">Hardware Wallets &amp; Secure Elements</h3>
                 </div>
-                <span className="text-xs text-stone-500 font-mono">Isolated Cryptographic Enclaves</span>
+                <span className="text-xs text-[#6B6B6B] font-mono">Isolated Cryptographic Enclaves</span>
               </div>
 
-              <div className="space-y-4 text-sm text-stone-700 leading-relaxed">
+              <div className="space-y-4 text-sm text-[#555555] leading-relaxed">
                 <p>
                   A hardware wallet is a dedicated physical device with an embedded Secure Element (e.g. Common Criteria EAL5+ or EAL6+) that isolates private keys from host malware.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-1">
-                    <span className="font-bold text-stone-900 text-xs block">Hardware Protection Guarantees</span>
-                    <ul className="text-xs text-stone-600 list-disc pl-4 space-y-1">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80 space-y-1">
+                    <span className="font-bold text-[#111111] text-xs block">Hardware Protection Guarantees</span>
+                    <ul className="text-xs text-[#555555] list-disc pl-4 space-y-1">
                       <li>Private keys never leave the secure microcontroller.</li>
                       <li>PIN authentication with exponential tamper delay.</li>
                       <li>Physical hardware screen verification prevents address poisoning.</li>
                       <li>Physical tactile button press required for cryptographic signature export.</li>
                     </ul>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-1">
-                    <span className="font-bold text-stone-900 text-xs block">Hardware Attack Vectors</span>
-                    <ul className="text-xs text-stone-600 list-disc pl-4 space-y-1">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80 space-y-1">
+                    <span className="font-bold text-[#111111] text-xs block">Hardware Attack Vectors</span>
+                    <ul className="text-xs text-[#555555] list-disc pl-4 space-y-1">
                       <li><strong>Blind Signing:</strong> Approving unparsed contract calldata blindly.</li>
                       <li><strong>Supply Chain Interdiction:</strong> Counterfeit firmware preloaded by malicious resellers.</li>
                       <li><strong>Physical Theft:</strong> Physical extraction of written 24-word backup recovery sheets.</li>
@@ -1367,27 +1367,27 @@ window.ethereum.on("chainChanged", (chainIdHex) => {
             </section>
 
             {/* PART 16: WALLET SECURITY BEST PRACTICES */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-6">
-              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-200/70 pb-4">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
-                  <span className="px-3 py-1 rounded-full bg-stone-100 font-mono text-xs font-bold text-stone-700">Part 16</span>
-                  <h3 className="text-xl font-bold text-[#18181b]">Wallet Security &amp; Phishing Defense</h3>
+                  <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">Part 16</span>
+                  <h3 className="text-xl font-bold text-[#111111]">Wallet Security &amp; Phishing Defense</h3>
                 </div>
-                <span className="text-xs text-stone-500 font-mono">10 Enterprise Security Rules</span>
+                <span className="text-xs text-[#6B6B6B] font-mono">10 Enterprise Security Rules</span>
               </div>
 
-              <div className="space-y-4 text-sm text-stone-700 leading-relaxed">
+              <div className="space-y-4 text-sm text-[#555555] leading-relaxed">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200"><strong className="block text-stone-900">1. CSPRNG Entropy:</strong> Never use weak pseudo-random seeds or custom dice rolls.</div>
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200"><strong className="block text-stone-900">2. No Code Storage:</strong> Never commit private keys or mnemonics to git or .env files.</div>
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200"><strong className="block text-stone-900">3. Hardware for Treasury:</strong> Store production capital exclusively on hardware or multisig.</div>
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200"><strong className="block text-stone-900">4. Address Poisoning Defense:</strong> Never copy addresses from transaction history; verify full 40 chars.</div>
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200"><strong className="block text-stone-900">5. Approval Limits:</strong> Avoid unlimited approvals (2^256-1); grant only exact transaction allowances.</div>
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200"><strong className="block text-stone-900">6. Physical Backups:</strong> Punch recovery phrases into stainless steel plates; avoid cloud photos.</div>
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200"><strong className="block text-stone-900">7. Separate Test Accounts:</strong> Never use accounts holding real assets for local or testnet dev.</div>
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200"><strong className="block text-stone-900">8. Disable Blind Signing:</strong> Use Clear Signing wallets that decode contract calldata on screen.</div>
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200"><strong className="block text-stone-900">9. SIWE Nonce Checks:</strong> Server must validate cryptographic nonces to prevent signature replays.</div>
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200"><strong className="block text-stone-900">10. Periodic Revocation:</strong> Regularly audit and revoke stale contract allowances via Revoke.cash.</div>
+                  <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]"><strong className="block text-[#111111]">1. CSPRNG Entropy:</strong> Never use weak pseudo-random seeds or custom dice rolls.</div>
+                  <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]"><strong className="block text-[#111111]">2. No Code Storage:</strong> Never commit private keys or mnemonics to git or .env files.</div>
+                  <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]"><strong className="block text-[#111111]">3. Hardware for Treasury:</strong> Store production capital exclusively on hardware or multisig.</div>
+                  <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]"><strong className="block text-[#111111]">4. Address Poisoning Defense:</strong> Never copy addresses from transaction history; verify full 40 chars.</div>
+                  <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]"><strong className="block text-[#111111]">5. Approval Limits:</strong> Avoid unlimited approvals (2^256-1); grant only exact transaction allowances.</div>
+                  <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]"><strong className="block text-[#111111]">6. Physical Backups:</strong> Punch recovery phrases into stainless steel plates; avoid cloud photos.</div>
+                  <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]"><strong className="block text-[#111111]">7. Separate Test Accounts:</strong> Never use accounts holding real assets for local or testnet dev.</div>
+                  <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]"><strong className="block text-[#111111]">8. Disable Blind Signing:</strong> Use Clear Signing wallets that decode contract calldata on screen.</div>
+                  <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]"><strong className="block text-[#111111]">9. SIWE Nonce Checks:</strong> Server must validate cryptographic nonces to prevent signature replays.</div>
+                  <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]"><strong className="block text-[#111111]">10. Periodic Revocation:</strong> Regularly audit and revoke stale contract allowances via Revoke.cash.</div>
                 </div>
               </div>
             </section>
@@ -1397,25 +1397,25 @@ window.ethereum.on("chainChanged", (chainIdHex) => {
         {activeTab === "interactive" && (
           <div className="space-y-12">
             {/* Header */}
-            <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
-              <div className="inline-flex items-center gap-2 rounded-xl bg-orange-50 border border-orange-200/80 px-3 py-1 text-xs font-bold text-[#ea580c] mb-2">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+              <div className="inline-flex items-center gap-2 rounded-xl bg-orange-50 border border-orange-200/80 px-3 py-1 text-xs font-bold text-[#C2410C] mb-2">
                 <Cpu size={14} />
                 <span>Hands-on Cryptographic Engineering Laboratories</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#18181b] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
                 Interactive Wallet &amp; Cryptography Simulators
               </h2>
-              <p className="mt-1 text-xs sm:text-sm text-stone-600 max-w-3xl leading-relaxed">
+              <p className="mt-1 text-xs sm:text-sm text-[#555555] max-w-3xl leading-relaxed">
                 Explore the mathematical and practical operation of blockchain wallets: BIP-39 mnemonic entropy mapping, BIP-32/BIP-44 HD tree derivations, EIP-1559 ECDSA signature verification, and EIP-1193 nonce transaction queueing.
               </p>
             </div>
 
             {/* SIMULATOR 1: BIP-39 MNEMONIC & SEED GENERATOR */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
-              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-200/70 pb-4">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div>
                   <span className="text-xs font-bold text-orange-600 uppercase tracking-wider block">Simulator 1</span>
-                  <h3 className="text-xl font-bold text-[#18181b]">BIP-39 Mnemonic &amp; Seed Generator</h3>
+                  <h3 className="text-xl font-bold text-[#111111]">BIP-39 Mnemonic &amp; Seed Generator</h3>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
@@ -1423,7 +1423,7 @@ window.ethereum.on("chainChanged", (chainIdHex) => {
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition ${
                       mnemonicLength === 12
                         ? "bg-orange-600 text-white shadow-xs"
-                        : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                        : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     12 Words (128-bit)
@@ -1433,7 +1433,7 @@ window.ethereum.on("chainChanged", (chainIdHex) => {
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition ${
                       mnemonicLength === 24
                         ? "bg-orange-600 text-white shadow-xs"
-                        : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                        : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     24 Words (256-bit)
@@ -1444,7 +1444,7 @@ window.ethereum.on("chainChanged", (chainIdHex) => {
               <div className="space-y-4 text-xs">
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="font-bold text-stone-900">Generated BIP-39 Recovery Phrase ({mnemonicLength} words):</span>
+                    <span className="font-bold text-[#111111]">Generated BIP-39 Recovery Phrase ({mnemonicLength} words):</span>
                     <button
                       onClick={() => handleCopy(simSeedPhrase, "mnemonic")}
                       className="inline-flex items-center gap-1 text-[11px] text-orange-600 font-bold hover:underline cursor-pointer"
@@ -1453,37 +1453,37 @@ window.ethereum.on("chainChanged", (chainIdHex) => {
                       <span>{copiedSnippet === "mnemonic" ? "Copied" : "Copy Phrase"}</span>
                     </button>
                   </div>
-                  <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 p-4 bg-stone-50 rounded-2xl border border-stone-200 font-mono">
+                  <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] font-mono">
                     {simSeedPhrase.split(" ").map((w, idx) => (
-                      <div key={idx} className="p-2 bg-white rounded-xl border border-stone-200/80 shadow-2xs">
-                        <span className="text-[10px] text-stone-400 font-bold block">{idx + 1}.</span>
-                        <span className="font-bold text-stone-900">{w}</span>
+                      <div key={idx} className="p-2 bg-white rounded-xl border border-[#E5E5E5]/80 shadow-2xs">
+                        <span className="text-[10px] text-neutral-400 font-bold block">{idx + 1}.</span>
+                        <span className="font-bold text-[#111111]">{w}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                  <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200 space-y-2">
-                    <span className="font-bold text-stone-900 block">Optional Passphrase (&ldquo;25th Word&rdquo;):</span>
+                  <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-2">
+                    <span className="font-bold text-[#111111] block">Optional Passphrase (&ldquo;25th Word&rdquo;):</span>
                     <input
                       type="text"
                       placeholder="Enter optional extra passphrase..."
                       value={passphrase}
                       onChange={(e) => setPassphrase(e.target.value)}
-                      className="w-full px-3 py-2 bg-white border border-stone-300 rounded-xl text-xs font-mono outline-hidden focus:border-orange-500"
+                      className="w-full px-3 py-2 bg-white border border-[#D4D4D8] rounded-xl text-xs font-mono outline-hidden focus:border-orange-500"
                     />
-                    <p className="text-[11px] text-stone-500 leading-relaxed">
+                    <p className="text-[11px] text-[#6B6B6B] leading-relaxed">
                       PBKDF2 Salt: <code>&quot;mnemonic&quot; + &quot;{passphrase}&quot;</code>. Any different passphrase generates an entirely different wallet tree!
                     </p>
                   </div>
 
-                  <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200 space-y-2 font-mono">
-                    <span className="font-bold text-stone-900 block font-sans">Derived 512-bit Binary Seed:</span>
-                    <div className="p-2.5 bg-[#18181b] text-emerald-400 rounded-xl text-[11px] break-all">
+                  <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-2 font-mono">
+                    <span className="font-bold text-[#111111] block font-sans">Derived 512-bit Binary Seed:</span>
+                    <div className="p-2.5 bg-[#111111] text-emerald-400 rounded-xl text-[11px] break-all">
                       {simMasterSeed}
                     </div>
-                    <span className="text-[10px] text-stone-500 font-sans block">
+                    <span className="text-[10px] text-[#6B6B6B] font-sans block">
                       PBKDF2-HMAC-SHA512 (2,048 iterations) &bull; Root input for BIP-32 HD derivations.
                     </span>
                   </div>
@@ -1492,19 +1492,19 @@ window.ethereum.on("chainChanged", (chainIdHex) => {
             </section>
 
             {/* SIMULATOR 2: HD WALLET ACCOUNT DERIVATION TREE */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
-              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-200/70 pb-4">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div>
                   <span className="text-xs font-bold text-orange-600 uppercase tracking-wider block">Simulator 2</span>
-                  <h3 className="text-xl font-bold text-[#18181b]">HD Wallet Account Tree &amp; Derivation Explorer</h3>
+                  <h3 className="text-xl font-bold text-[#111111]">HD Wallet Account Tree &amp; Derivation Explorer</h3>
                 </div>
                 <div className="flex items-center gap-3 text-xs font-mono">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-stone-500 font-sans font-medium">Account:</span>
+                    <span className="text-[#6B6B6B] font-sans font-medium">Account:</span>
                     <select
                       value={hdAccountIndex}
                       onChange={(e) => setHdAccountIndex(Number(e.target.value))}
-                      className="px-2 py-1 bg-stone-100 border border-stone-300 rounded-lg text-xs font-mono"
+                      className="px-2 py-1 bg-[#F4F4F5] border border-[#D4D4D8] rounded-lg text-xs font-mono"
                     >
                       <option value={0}>0&apos; (Account 1)</option>
                       <option value={1}>1&apos; (Account 2)</option>
@@ -1513,11 +1513,11 @@ window.ethereum.on("chainChanged", (chainIdHex) => {
                     </select>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-stone-500 font-sans font-medium">Index:</span>
+                    <span className="text-[#6B6B6B] font-sans font-medium">Index:</span>
                     <select
                       value={hdAddressIndex}
                       onChange={(e) => setHdAddressIndex(Number(e.target.value))}
-                      className="px-2 py-1 bg-stone-100 border border-stone-300 rounded-lg text-xs font-mono"
+                      className="px-2 py-1 bg-[#F4F4F5] border border-[#D4D4D8] rounded-lg text-xs font-mono"
                     >
                       <option value={0}>0 (Primary)</option>
                       <option value={1}>1 (Secondary)</option>
@@ -1529,8 +1529,8 @@ window.ethereum.on("chainChanged", (chainIdHex) => {
 
               <div className="space-y-4">
                 {derivedAccounts.map((acc, idx) => (
-                  <div key={idx} className="p-5 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-3 font-mono text-xs">
-                    <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-stone-200 font-sans">
+                  <div key={idx} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80 space-y-3 font-mono text-xs">
+                    <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-[#E5E5E5] font-sans">
                       <span className="px-2.5 py-1 rounded-md bg-orange-100 text-orange-900 font-bold text-xs font-mono">
                         Path: {acc.path}
                       </span>
@@ -1538,22 +1538,22 @@ window.ethereum.on("chainChanged", (chainIdHex) => {
                     </div>
 
                     <div className="space-y-1">
-                      <span className="text-[10px] text-stone-500 font-bold uppercase tracking-wider font-sans block">Derived secp256k1 Private Key (256-bit scalar):</span>
-                      <div className="p-2.5 bg-[#18181b] text-emerald-400 rounded-xl text-xs break-all">
+                      <span className="text-[10px] text-[#6B6B6B] font-bold uppercase tracking-wider font-sans block">Derived secp256k1 Private Key (256-bit scalar):</span>
+                      <div className="p-2.5 bg-[#111111] text-emerald-400 rounded-xl text-xs break-all">
                         {acc.privateKey}
                       </div>
                     </div>
 
                     <div className="space-y-1">
-                      <span className="text-[10px] text-stone-500 font-bold uppercase tracking-wider font-sans block">Uncompressed Public Key Q = dG (65 bytes):</span>
-                      <div className="p-2 bg-stone-200/80 text-stone-800 rounded-lg text-[11px] break-all">
+                      <span className="text-[10px] text-[#6B6B6B] font-bold uppercase tracking-wider font-sans block">Uncompressed Public Key Q = dG (65 bytes):</span>
+                      <div className="p-2 bg-[#E5E5E5]/80 text-[#111111] rounded-lg text-[11px] break-all">
                         {acc.publicKeyUncompressed}
                       </div>
                     </div>
 
                     <div className="space-y-1">
-                      <span className="text-[10px] text-stone-500 font-bold uppercase tracking-wider font-sans block">EIP-55 Checksummed Ethereum Address (last 20 bytes of Keccak-256):</span>
-                      <div className="p-3 bg-white border border-stone-300 text-orange-700 font-bold rounded-xl text-sm break-all shadow-2xs">
+                      <span className="text-[10px] text-[#6B6B6B] font-bold uppercase tracking-wider font-sans block">EIP-55 Checksummed Ethereum Address (last 20 bytes of Keccak-256):</span>
+                      <div className="p-3 bg-white border border-[#D4D4D8] text-orange-700 font-bold rounded-xl text-sm break-all shadow-2xs">
                         {acc.address}
                       </div>
                     </div>
@@ -1563,99 +1563,99 @@ window.ethereum.on("chainChanged", (chainIdHex) => {
             </section>
 
             {/* SIMULATOR 3: EIP-1559 TRANSACTION BUILDER & ECDSA SIGNATURE */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
-              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-200/70 pb-4">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div>
                   <span className="text-xs font-bold text-orange-600 uppercase tracking-wider block">Simulator 3</span>
-                  <h3 className="text-xl font-bold text-[#18181b]">EIP-1559 Transaction Builder &amp; Signature Visualizer</h3>
+                  <h3 className="text-xl font-bold text-[#111111]">EIP-1559 Transaction Builder &amp; Signature Visualizer</h3>
                 </div>
-                <span className="px-3 py-1 bg-stone-100 rounded-full font-mono text-xs font-bold text-stone-700">Type 2 Envelope</span>
+                <span className="px-3 py-1 bg-[#F4F4F5] rounded-full font-mono text-xs font-bold text-[#555555]">Type 2 Envelope</span>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 text-xs">
                 {/* Form Inputs */}
-                <div className="space-y-3 p-5 rounded-2xl bg-stone-50 border border-stone-200/80">
-                  <span className="font-bold text-stone-900 block text-sm">Transaction Fields</span>
+                <div className="space-y-3 p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                  <span className="font-bold text-[#111111] block text-sm">Transaction Fields</span>
                   <div>
-                    <label className="text-[11px] font-semibold text-stone-600 block mb-1">Recipient Address (to):</label>
+                    <label className="text-[11px] font-semibold text-[#555555] block mb-1">Recipient Address (to):</label>
                     <input
                       type="text"
                       value={txRecipient}
                       onChange={(e) => setTxRecipient(e.target.value)}
-                      className="w-full px-3 py-2 bg-white border border-stone-300 rounded-xl font-mono text-xs outline-hidden focus:border-orange-500"
+                      className="w-full px-3 py-2 bg-white border border-[#D4D4D8] rounded-xl font-mono text-xs outline-hidden focus:border-orange-500"
                     />
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="text-[11px] font-semibold text-stone-600 block mb-1">Value (ETH):</label>
+                      <label className="text-[11px] font-semibold text-[#555555] block mb-1">Value (ETH):</label>
                       <input
                         type="text"
                         value={txValue}
                         onChange={(e) => setTxValue(e.target.value)}
-                        className="w-full px-3 py-2 bg-white border border-stone-300 rounded-xl font-mono text-xs outline-hidden focus:border-orange-500"
+                        className="w-full px-3 py-2 bg-white border border-[#D4D4D8] rounded-xl font-mono text-xs outline-hidden focus:border-orange-500"
                       />
                     </div>
                     <div>
-                      <label className="text-[11px] font-semibold text-stone-600 block mb-1">Nonce:</label>
+                      <label className="text-[11px] font-semibold text-[#555555] block mb-1">Nonce:</label>
                       <input
                         type="number"
                         value={txNonce}
                         onChange={(e) => setTxNonce(Number(e.target.value))}
-                        className="w-full px-3 py-2 bg-white border border-stone-300 rounded-xl font-mono text-xs outline-hidden focus:border-orange-500"
+                        className="w-full px-3 py-2 bg-white border border-[#D4D4D8] rounded-xl font-mono text-xs outline-hidden focus:border-orange-500"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="text-[11px] font-semibold text-stone-600 block mb-1">Max Priority Fee (gwei):</label>
+                      <label className="text-[11px] font-semibold text-[#555555] block mb-1">Max Priority Fee (gwei):</label>
                       <input
                         type="text"
                         value={txMaxPriorityFee}
                         onChange={(e) => setTxMaxPriorityFee(e.target.value)}
-                        className="w-full px-3 py-2 bg-white border border-stone-300 rounded-xl font-mono text-xs outline-hidden focus:border-orange-500"
+                        className="w-full px-3 py-2 bg-white border border-[#D4D4D8] rounded-xl font-mono text-xs outline-hidden focus:border-orange-500"
                       />
                     </div>
                     <div>
-                      <label className="text-[11px] font-semibold text-stone-600 block mb-1">Max Fee Per Gas (gwei):</label>
+                      <label className="text-[11px] font-semibold text-[#555555] block mb-1">Max Fee Per Gas (gwei):</label>
                       <input
                         type="text"
                         value={txMaxFee}
                         onChange={(e) => setTxMaxFee(e.target.value)}
-                        className="w-full px-3 py-2 bg-white border border-stone-300 rounded-xl font-mono text-xs outline-hidden focus:border-orange-500"
+                        className="w-full px-3 py-2 bg-white border border-[#D4D4D8] rounded-xl font-mono text-xs outline-hidden focus:border-orange-500"
                       />
                     </div>
                   </div>
                 </div>
 
                 {/* ECDSA Output */}
-                <div className="space-y-3 p-5 rounded-2xl bg-stone-50 border border-stone-200/80 font-mono">
-                  <span className="font-bold text-stone-900 block text-sm font-sans">Cryptographic Signature Proof</span>
+                <div className="space-y-3 p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80 font-mono">
+                  <span className="font-bold text-[#111111] block text-sm font-sans">Cryptographic Signature Proof</span>
                   <div className="space-y-1">
-                    <span className="text-[10px] text-stone-500 font-sans block">Signing Digest (Keccak256(0x02 || RLP)):</span>
-                    <div className="p-2 bg-[#18181b] text-stone-300 rounded-lg text-[10px] break-all">
+                    <span className="text-[10px] text-[#6B6B6B] font-sans block">Signing Digest (Keccak256(0x02 || RLP)):</span>
+                    <div className="p-2 bg-[#111111] text-neutral-300 rounded-lg text-[10px] break-all">
                       {simulatedSignature.signingDigest}
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-2">
                     <div className="space-y-1">
-                      <span className="text-[10px] text-stone-500 font-sans block">Signature r (32 bytes):</span>
-                      <div className="p-2 bg-white border border-stone-300 rounded-lg text-[10px] break-all text-stone-800">
+                      <span className="text-[10px] text-[#6B6B6B] font-sans block">Signature r (32 bytes):</span>
+                      <div className="p-2 bg-white border border-[#D4D4D8] rounded-lg text-[10px] break-all text-[#111111]">
                         {simulatedSignature.r.slice(0, 20)}...
                       </div>
                     </div>
                     <div className="space-y-1">
-                      <span className="text-[10px] text-stone-500 font-sans block">Signature s (32 bytes):</span>
-                      <div className="p-2 bg-white border border-stone-300 rounded-lg text-[10px] break-all text-stone-800">
+                      <span className="text-[10px] text-[#6B6B6B] font-sans block">Signature s (32 bytes):</span>
+                      <div className="p-2 bg-white border border-[#D4D4D8] rounded-lg text-[10px] break-all text-[#111111]">
                         {simulatedSignature.s.slice(0, 20)}...
                       </div>
                     </div>
                   </div>
 
                   <div className="space-y-1 pt-1">
-                    <span className="text-[10px] text-stone-500 font-sans block">Recovered Signer Address (ecrecover):</span>
+                    <span className="text-[10px] text-[#6B6B6B] font-sans block">Recovered Signer Address (ecrecover):</span>
                     <div className="p-2.5 bg-emerald-50 border border-emerald-300 text-emerald-800 font-bold rounded-xl text-xs break-all">
                       {simulatedSignature.recoveredSender}
                     </div>
@@ -1665,22 +1665,22 @@ window.ethereum.on("chainChanged", (chainIdHex) => {
             </section>
 
             {/* SIMULATOR 4: EIP-1193 & NONCE TRANSACTION LIFECYCLE */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
-              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-200/70 pb-4">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div>
                   <span className="text-xs font-bold text-orange-600 uppercase tracking-wider block">Simulator 4</span>
-                  <h3 className="text-xl font-bold text-[#18181b]">EIP-1193 Provider &amp; Nonce Mempool Lifecycle</h3>
+                  <h3 className="text-xl font-bold text-[#111111]">EIP-1193 Provider &amp; Nonce Mempool Lifecycle</h3>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setSimChainId(simChainId === "11155111" ? "1" : "11155111")}
-                    className="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-xs font-bold font-mono text-stone-800 transition cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl bg-[#F4F4F5] hover:bg-[#E5E5E5] text-xs font-bold font-mono text-[#111111] transition cursor-pointer"
                   >
                     Chain: {simChainId === "11155111" ? "Sepolia (11155111)" : "Mainnet (1)"}
                   </button>
                   <button
                     onClick={() => setSimConnectedAccount(simConnectedAccount === "0xAb58...eC9B" ? "0x7890...1111" : "0xAb58...eC9B")}
-                    className="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-xs font-bold font-mono text-stone-800 transition cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl bg-[#F4F4F5] hover:bg-[#E5E5E5] text-xs font-bold font-mono text-[#111111] transition cursor-pointer"
                   >
                     Account: {simConnectedAccount}
                   </button>
@@ -1688,10 +1688,10 @@ window.ethereum.on("chainChanged", (chainIdHex) => {
               </div>
 
               <div className="space-y-4">
-                <div className="flex items-center justify-between flex-wrap gap-3 p-4 rounded-2xl bg-stone-50 border border-stone-200/80">
+                <div className="flex items-center justify-between flex-wrap gap-3 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                   <div className="text-xs">
-                    <span className="font-bold text-stone-900 block">Account On-Chain Nonce: {accountNonceCounter}</span>
-                    <span className="text-stone-500 text-[11px]">Next transaction must use Nonce {accountNonceCounter + 1}</span>
+                    <span className="font-bold text-[#111111] block">Account On-Chain Nonce: {accountNonceCounter}</span>
+                    <span className="text-[#6B6B6B] text-[11px]">Next transaction must use Nonce {accountNonceCounter + 1}</span>
                   </div>
                   <button
                     onClick={handleSimulateSubmitTx}
@@ -1702,10 +1702,10 @@ window.ethereum.on("chainChanged", (chainIdHex) => {
                 </div>
 
                 <div className="space-y-2">
-                  <span className="text-xs font-bold text-stone-900 block">Mempool &amp; Transaction Queue</span>
-                  <div className="overflow-x-auto rounded-2xl border border-stone-200">
-                    <table className="min-w-full text-xs text-left divide-y divide-stone-200 font-mono">
-                      <thead className="bg-stone-50 font-bold text-stone-700 font-sans">
+                  <span className="text-xs font-bold text-[#111111] block">Mempool &amp; Transaction Queue</span>
+                  <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+                    <table className="min-w-full text-xs text-left divide-y divide-[#E5E5E5] font-mono">
+                      <thead className="bg-[#FAFAFA] font-bold text-[#555555] font-sans">
                         <tr>
                           <th className="px-4 py-3">Nonce</th>
                           <th className="px-4 py-3">Description</th>
@@ -1715,13 +1715,13 @@ window.ethereum.on("chainChanged", (chainIdHex) => {
                           <th className="px-4 py-3 font-sans text-right">Actions</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-200 text-stone-600">
+                      <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                         {mempoolQueue.map((tx) => (
                           <tr key={tx.nonce} className={tx.status === "pending" ? "bg-amber-50/50" : ""}>
-                            <td className="px-4 py-3 font-bold text-stone-900">#{tx.nonce}</td>
+                            <td className="px-4 py-3 font-bold text-[#111111]">#{tx.nonce}</td>
                             <td className="px-4 py-3">{tx.desc}</td>
                             <td className="px-4 py-3">{tx.gas}</td>
-                            <td className="px-4 py-3 text-stone-700">{tx.fee}</td>
+                            <td className="px-4 py-3 text-[#555555]">{tx.fee}</td>
                             <td className="px-4 py-3 font-sans">
                               {tx.status === "confirmed" ? (
                                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">
@@ -1757,50 +1757,50 @@ window.ethereum.on("chainChanged", (chainIdHex) => {
         {activeTab === "labs" && (
           <div className="space-y-12">
             {/* Header */}
-            <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
-              <div className="inline-flex items-center gap-2 rounded-xl bg-orange-50 border border-orange-200/80 px-3 py-1 text-xs font-bold text-[#ea580c] mb-2">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+              <div className="inline-flex items-center gap-2 rounded-xl bg-orange-50 border border-orange-200/80 px-3 py-1 text-xs font-bold text-[#C2410C] mb-2">
                 <Terminal size={14} />
                 <span>Part 17 &bull; Practical Hands-on Laboratory</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#18181b] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
                 Create a Wallet &amp; Sign an Ethereum Test Transaction
               </h2>
-              <p className="mt-1 text-xs sm:text-sm text-stone-600 max-w-3xl leading-relaxed">
+              <p className="mt-1 text-xs sm:text-sm text-[#555555] max-w-3xl leading-relaxed">
                 Connect MetaMask to a custom React + Vite frontend using ethers.js v6, read account balances, sign an off-chain authentication message, broadcast an on-chain transaction to the Sepolia testnet, and verify the transaction receipt on Etherscan.
               </p>
             </div>
 
             {/* Environment Overview */}
-            <div className="p-6 rounded-3xl bg-white border border-[#e7e3da] shadow-xs space-y-4">
-              <h3 className="text-lg font-bold text-[#18181b]">Lab Environment &amp; Tooling</h3>
-              <div className="overflow-x-auto rounded-2xl border border-stone-200">
-                <table className="min-w-full text-xs text-left divide-y divide-stone-200">
-                  <thead className="bg-stone-50 font-bold text-stone-700">
+            <div className="p-6 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-4">
+              <h3 className="text-lg font-bold text-[#111111]">Lab Environment &amp; Tooling</h3>
+              <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+                <table className="min-w-full text-xs text-left divide-y divide-[#E5E5E5]">
+                  <thead className="bg-[#FAFAFA] font-bold text-[#555555]">
                     <tr>
                       <th className="px-4 py-3">Tool</th>
                       <th className="px-4 py-3">Role &amp; Purpose</th>
                       <th className="px-4 py-3">Specification</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-200 text-stone-600">
-                    <tr><td className="px-4 py-3 font-semibold text-stone-900">MetaMask</td><td className="px-4 py-3">Client-side wallet &amp; transaction signer</td><td className="px-4 py-3 font-mono">Browser Extension</td></tr>
-                    <tr><td className="px-4 py-3 font-semibold text-stone-900">Ethereum Sepolia</td><td className="px-4 py-3">Target testnet blockchain network</td><td className="px-4 py-3 font-mono">Chain ID: 11155111</td></tr>
-                    <tr><td className="px-4 py-3 font-semibold text-stone-900">React + Vite</td><td className="px-4 py-3">Frontend dApp user interface</td><td className="px-4 py-3 font-mono">Vite React SPA</td></tr>
-                    <tr><td className="px-4 py-3 font-semibold text-stone-900">ethers.js v6</td><td className="px-4 py-3">Ethereum client library for provider &amp; signer abstractions</td><td className="px-4 py-3 font-mono">^6.13.0</td></tr>
-                    <tr><td className="px-4 py-3 font-semibold text-stone-900">Sepolia Etherscan</td><td className="px-4 py-3">Block explorer for receipt verification</td><td className="px-4 py-3 font-mono">sepolia.etherscan.io</td></tr>
+                  <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
+                    <tr><td className="px-4 py-3 font-semibold text-[#111111]">MetaMask</td><td className="px-4 py-3">Client-side wallet &amp; transaction signer</td><td className="px-4 py-3 font-mono">Browser Extension</td></tr>
+                    <tr><td className="px-4 py-3 font-semibold text-[#111111]">Ethereum Sepolia</td><td className="px-4 py-3">Target testnet blockchain network</td><td className="px-4 py-3 font-mono">Chain ID: 11155111</td></tr>
+                    <tr><td className="px-4 py-3 font-semibold text-[#111111]">React + Vite</td><td className="px-4 py-3">Frontend dApp user interface</td><td className="px-4 py-3 font-mono">Vite React SPA</td></tr>
+                    <tr><td className="px-4 py-3 font-semibold text-[#111111]">ethers.js v6</td><td className="px-4 py-3">Ethereum client library for provider &amp; signer abstractions</td><td className="px-4 py-3 font-mono">^6.13.0</td></tr>
+                    <tr><td className="px-4 py-3 font-semibold text-[#111111]">Sepolia Etherscan</td><td className="px-4 py-3">Block explorer for receipt verification</td><td className="px-4 py-3 font-mono">sepolia.etherscan.io</td></tr>
                   </tbody>
                 </table>
               </div>
             </div>
 
             {/* STEP 1 & 2: SETUP */}
-            <div className="p-6 rounded-3xl bg-white border border-[#e7e3da] shadow-xs space-y-4">
-              <h3 className="text-lg font-bold text-[#18181b]">Step 1 &amp; 2: Wallet Setup &amp; Project Initialization</h3>
-              <div className="space-y-3 text-xs text-stone-700">
+            <div className="p-6 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-4">
+              <h3 className="text-lg font-bold text-[#111111]">Step 1 &amp; 2: Wallet Setup &amp; Project Initialization</h3>
+              <div className="space-y-3 text-xs text-[#555555]">
                 <p>1. Install MetaMask, initialize a clean testing account, and enable the <strong>Sepolia Testnet</strong> in advanced network settings.</p>
                 <p>2. Obtain Sepolia test ETH from a faucet (e.g. Google Cloud Web3 Faucet or Sepolia PoW Faucet).</p>
                 <p>3. Create a new React application with Vite and install ethers v6:</p>
-                <pre className="font-mono text-xs bg-[#18181b] text-emerald-400 p-4 rounded-xl overflow-x-auto">{`# Initialize project workspace
+                <pre className="font-mono text-xs bg-[#111111] text-emerald-400 p-4 rounded-xl overflow-x-auto">{`# Initialize project workspace
 npm create vite@latest wallet-lab -- --template react
 cd wallet-lab
 
@@ -1814,9 +1814,9 @@ npm run dev`}</pre>
             </div>
 
             {/* STEP 3, 4, 5: COMPLETE FRONTEND IMPLEMENTATION */}
-            <div className="p-6 rounded-3xl bg-white border border-[#e7e3da] shadow-xs space-y-4">
+            <div className="p-6 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-2">
-                <h3 className="text-lg font-bold text-[#18181b]">Step 3 &ndash; 5: Complete React dApp (src/App.jsx)</h3>
+                <h3 className="text-lg font-bold text-[#111111]">Step 3 &ndash; 5: Complete React dApp (src/App.jsx)</h3>
                 <button
                   onClick={() => handleCopy(`import { useState } from "react";
 import { ethers } from "ethers";
@@ -1923,14 +1923,14 @@ function App() {
 }
 
 export default App;`, "labcode")}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#111111] text-xs font-bold transition cursor-pointer"
                 >
                   {copiedSnippet === "labcode" ? <Check size={14} /> : <Copy size={14} />}
                   <span>{copiedSnippet === "labcode" ? "Copied Full Source" : "Copy src/App.jsx"}</span>
                 </button>
               </div>
 
-              <pre className="font-mono text-xs bg-[#18181b] text-emerald-400 p-4 rounded-xl overflow-x-auto leading-relaxed">{`// src/App.jsx
+              <pre className="font-mono text-xs bg-[#111111] text-emerald-400 p-4 rounded-xl overflow-x-auto leading-relaxed">{`// src/App.jsx
 import { useState } from "react";
 import { ethers } from "ethers";
 
@@ -2004,11 +2004,11 @@ function App() {
             </div>
 
             {/* STEP 6 & DELIVERABLES */}
-            <div className="p-6 rounded-3xl bg-white border border-[#e7e3da] shadow-xs space-y-4">
-              <h3 className="text-lg font-bold text-[#18181b]">Step 6: On-Chain Explorer Verification &amp; Deliverables</h3>
-              <div className="space-y-3 text-xs text-stone-700">
+            <div className="p-6 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-4">
+              <h3 className="text-lg font-bold text-[#111111]">Step 6: On-Chain Explorer Verification &amp; Deliverables</h3>
+              <div className="space-y-3 text-xs text-[#555555]">
                 <p>After your transaction is mined on Sepolia, inspect the transaction hash on <strong>Sepolia Etherscan</strong> (<a href="https://sepolia.etherscan.io" target="_blank" rel="noreferrer" className="text-orange-600 font-bold hover:underline">sepolia.etherscan.io</a>) and verify:</p>
-                <ul className="list-disc pl-5 space-y-1 text-stone-600">
+                <ul className="list-disc pl-5 space-y-1 text-[#555555]">
                   <li><strong>Status:</strong> Success (confirmed).</li>
                   <li><strong>Block:</strong> The exact block number in which the transaction was included.</li>
                   <li><strong>From:</strong> Your connected MetaMask account address.</li>
@@ -2017,9 +2017,9 @@ function App() {
                   <li><strong>Transaction Fee:</strong> Gas used &times; effective gas price.</li>
                 </ul>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 mt-4 space-y-2">
-                  <span className="font-bold text-stone-900 block">Required Lab Submission Deliverables:</span>
-                  <ol className="list-decimal pl-5 space-y-1 text-stone-600">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] mt-4 space-y-2">
+                  <span className="font-bold text-[#111111] block">Required Lab Submission Deliverables:</span>
+                  <ol className="list-decimal pl-5 space-y-1 text-[#555555]">
                     <li>Screenshot of the running React dApp showing connected account and balance.</li>
                     <li>Connected Ethereum public address (EIP-55 formatted).</li>
                     <li>Verified off-chain message signature string.</li>
@@ -2035,38 +2035,38 @@ function App() {
         {activeTab === "quiz" && (
           <div className="space-y-12">
             {/* Header */}
-            <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
-              <div className="inline-flex items-center gap-2 rounded-xl bg-orange-50 border border-orange-200/80 px-3 py-1 text-xs font-bold text-[#ea580c] mb-2">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+              <div className="inline-flex items-center gap-2 rounded-xl bg-orange-50 border border-orange-200/80 px-3 py-1 text-xs font-bold text-[#C2410C] mb-2">
                 <FileCheck size={14} />
                 <span>Parts 18 &amp; 19 &bull; Assessment &amp; Evaluation</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#18181b] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
                 Practical Assignment &amp; Architectural Interviews
               </h2>
-              <p className="mt-1 text-xs sm:text-sm text-stone-600 max-w-3xl leading-relaxed">
+              <p className="mt-1 text-xs sm:text-sm text-[#555555] max-w-3xl leading-relaxed">
                 Validate your expertise in blockchain wallet engineering, cryptographic key derivation, EIP-1193 lifecycle management, and enterprise custody architecture.
               </p>
             </div>
 
             {/* PART 18: WALLET DASHBOARD ASSIGNMENT */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
-              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-200/70 pb-4">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div>
                   <span className="text-xs font-bold text-orange-600 uppercase tracking-wider block">Part 18 Practical Project</span>
-                  <h3 className="text-xl font-bold text-[#18181b]">Build an Ethereum Wallet Dashboard</h3>
+                  <h3 className="text-xl font-bold text-[#111111]">Build an Ethereum Wallet Dashboard</h3>
                 </div>
-                <span className="px-3 py-1 bg-stone-100 rounded-full font-mono text-xs font-bold text-stone-700">100 Marks</span>
+                <span className="px-3 py-1 bg-[#F4F4F5] rounded-full font-mono text-xs font-bold text-[#555555]">100 Marks</span>
               </div>
 
-              <div className="space-y-4 text-xs text-stone-700 leading-relaxed">
+              <div className="space-y-4 text-xs text-[#555555] leading-relaxed">
                 <p>
                   Architect and deploy a complete production-ready React / Next.js Ethereum Wallet Dashboard that communicates with MetaMask or WalletConnect:
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
-                    <span className="font-bold text-stone-900 block text-xs">Core Requirements</span>
-                    <ul className="list-disc pl-4 space-y-1 text-stone-600">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <span className="font-bold text-[#111111] block text-xs">Core Requirements</span>
+                    <ul className="list-disc pl-4 space-y-1 text-[#555555]">
                       <li>One-click MetaMask / injected provider connection with error handling.</li>
                       <li>Display active account, formatted ETH balance, and active network chain ID.</li>
                       <li>Off-chain message signing with client-side verification via <code>ethers.verifyMessage</code>.</li>
@@ -2075,9 +2075,9 @@ function App() {
                     </ul>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
-                    <span className="font-bold text-stone-900 block text-xs">Advanced Architecture Extensions</span>
-                    <ul className="list-disc pl-4 space-y-1 text-stone-600">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <span className="font-bold text-[#111111] block text-xs">Advanced Architecture Extensions</span>
+                    <ul className="list-disc pl-4 space-y-1 text-[#555555]">
                       <li>ENS reverse resolution (resolve <code>vitalik.eth</code> to hex address).</li>
                       <li>ERC-20 token balance scanner via multicall.</li>
                       <li>WalletConnect v2 QR code pairing integration.</li>
@@ -2088,26 +2088,26 @@ function App() {
                 </div>
 
                 {/* Rubric Table */}
-                <h4 className="font-bold text-stone-900 pt-2 text-sm">Grading Rubric (100 Marks)</h4>
-                <div className="overflow-x-auto rounded-2xl border border-stone-200">
-                  <table className="min-w-full text-xs text-left divide-y divide-stone-200">
-                    <thead className="bg-stone-50 font-bold text-stone-700">
+                <h4 className="font-bold text-[#111111] pt-2 text-sm">Grading Rubric (100 Marks)</h4>
+                <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+                  <table className="min-w-full text-xs text-left divide-y divide-[#E5E5E5]">
+                    <thead className="bg-[#FAFAFA] font-bold text-[#555555]">
                       <tr>
                         <th className="px-4 py-3">Evaluation Criteria</th>
                         <th className="px-4 py-3">Assessment Dimension</th>
                         <th className="px-4 py-3 text-right">Marks</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200 text-stone-600">
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">Wallet Connection</td><td className="px-4 py-3">EIP-1193 provider detection, requestAccounts, rejection handling</td><td className="px-4 py-3 text-right font-bold">10</td></tr>
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">Account &amp; Balance Retrieval</td><td className="px-4 py-3">Accurate balance formatting, wei to ETH, chainId parsing</td><td className="px-4 py-3 text-right font-bold">10</td></tr>
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">Message Signing &amp; Verification</td><td className="px-4 py-3">Sign-in with Ethereum / personal_sign and ecrecover verification</td><td className="px-4 py-3 text-right font-bold">15</td></tr>
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">Transaction Construction</td><td className="px-4 py-3">EIP-1559 envelope parameters, gas limit calculation, maxFeePerGas</td><td className="px-4 py-3 text-right font-bold">15</td></tr>
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">Signing &amp; Broadcasting</td><td className="px-4 py-3">Transaction submission, receipt awaiting, block confirmation</td><td className="px-4 py-3 text-right font-bold">20</td></tr>
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">Error Handling</td><td className="px-4 py-3">RPC timeouts, user cancellations, insufficient funds, wrong network</td><td className="px-4 py-3 text-right font-bold">10</td></tr>
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">Security Implementation</td><td className="px-4 py-3">EIP-55 checksum validation, CSPRNG nonces, zero private key leakage</td><td className="px-4 py-3 text-right font-bold">10</td></tr>
-                      <tr><td className="px-4 py-3 font-semibold text-stone-900">UI &amp; Documentation</td><td className="px-4 py-3">Clean responsive interface, code modularity, README deployment guide</td><td className="px-4 py-3 text-right font-bold">10</td></tr>
-                      <tr className="bg-stone-50 font-bold text-stone-900"><td className="px-4 py-3" colSpan={2}>Total Score</td><td className="px-4 py-3 text-right font-mono text-orange-600">100</td></tr>
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">Wallet Connection</td><td className="px-4 py-3">EIP-1193 provider detection, requestAccounts, rejection handling</td><td className="px-4 py-3 text-right font-bold">10</td></tr>
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">Account &amp; Balance Retrieval</td><td className="px-4 py-3">Accurate balance formatting, wei to ETH, chainId parsing</td><td className="px-4 py-3 text-right font-bold">10</td></tr>
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">Message Signing &amp; Verification</td><td className="px-4 py-3">Sign-in with Ethereum / personal_sign and ecrecover verification</td><td className="px-4 py-3 text-right font-bold">15</td></tr>
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">Transaction Construction</td><td className="px-4 py-3">EIP-1559 envelope parameters, gas limit calculation, maxFeePerGas</td><td className="px-4 py-3 text-right font-bold">15</td></tr>
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">Signing &amp; Broadcasting</td><td className="px-4 py-3">Transaction submission, receipt awaiting, block confirmation</td><td className="px-4 py-3 text-right font-bold">20</td></tr>
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">Error Handling</td><td className="px-4 py-3">RPC timeouts, user cancellations, insufficient funds, wrong network</td><td className="px-4 py-3 text-right font-bold">10</td></tr>
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">Security Implementation</td><td className="px-4 py-3">EIP-55 checksum validation, CSPRNG nonces, zero private key leakage</td><td className="px-4 py-3 text-right font-bold">10</td></tr>
+                      <tr><td className="px-4 py-3 font-semibold text-[#111111]">UI &amp; Documentation</td><td className="px-4 py-3">Clean responsive interface, code modularity, README deployment guide</td><td className="px-4 py-3 text-right font-bold">10</td></tr>
+                      <tr className="bg-[#FAFAFA] font-bold text-[#111111]"><td className="px-4 py-3" colSpan={2}>Total Score</td><td className="px-4 py-3 text-right font-mono text-orange-600">100</td></tr>
                     </tbody>
                   </table>
                 </div>
@@ -2115,11 +2115,11 @@ function App() {
             </section>
 
             {/* PART 19.1: 20 CONCEPTUAL ASSESSMENT QUESTIONS */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
-              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-200/70 pb-4">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div>
                   <span className="text-xs font-bold text-orange-600 uppercase tracking-wider block">Part 19.1 Knowledge Assessment</span>
-                  <h3 className="text-xl font-bold text-[#18181b]">20 Conceptual Questions (Interactive)</h3>
+                  <h3 className="text-xl font-bold text-[#111111]">20 Conceptual Questions (Interactive)</h3>
                 </div>
                 <div className="flex items-center gap-2">
                   {showResults ? (
@@ -2143,9 +2143,9 @@ function App() {
                                     const isCorrect = selectedOpt === q.correct;
 
                   return (
-                    <div key={q.id} className="p-5 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-3 text-xs">
+                    <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80 space-y-3 text-xs">
                       <div className="flex items-start justify-between gap-3">
-                        <span className="font-bold text-stone-900 leading-snug">
+                        <span className="font-bold text-[#111111] leading-snug">
                           {idx + 1}. {q.question}
                         </span>
                         {showResults && (
@@ -2161,7 +2161,7 @@ function App() {
 
                       <div className="space-y-1.5 pt-1">
                         {q.options.map((opt, oIdx) => {
-                          let optStyle = "bg-white border-stone-200 text-stone-700 hover:bg-stone-100";
+                          let optStyle = "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]";
                           if (selectedOpt === oIdx) {
                             optStyle = "bg-orange-50 border-orange-400 text-orange-950 font-medium";
                           }
@@ -2189,7 +2189,7 @@ function App() {
                       </div>
 
                       {showResults && (
-                        <div className="p-3 rounded-xl bg-stone-100 border border-stone-200 text-stone-600 text-[11px] leading-relaxed">
+                        <div className="p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#555555] text-[11px] leading-relaxed">
                           <strong>Explanation:</strong> {q.explanation}
                         </div>
                       )}
@@ -2200,13 +2200,13 @@ function App() {
             </section>
 
             {/* PART 19.2: 12 SENIOR ARCHITECT INTERVIEWS */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
-              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-200/70 pb-4">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div>
                   <span className="text-xs font-bold text-orange-600 uppercase tracking-wider block">Part 19.2 Senior Staff Preparation</span>
-                  <h3 className="text-xl font-bold text-[#18181b]">12 Senior Web3 Architect Interview Questions</h3>
+                  <h3 className="text-xl font-bold text-[#111111]">12 Senior Web3 Architect Interview Questions</h3>
                 </div>
-                <span className="text-xs text-stone-500 font-mono">Exhaustive Model Answers</span>
+                <span className="text-xs text-[#6B6B6B] font-mono">Exhaustive Model Answers</span>
               </div>
 
               <div className="space-y-4">
@@ -2215,24 +2215,24 @@ function App() {
                   return (
                     <div
                       key={item.id}
-                      className="p-5 rounded-2xl bg-stone-50 border border-stone-200/80 transition"
+                      className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80 transition"
                     >
                       <button
                         onClick={() => toggleInterview(item.id)}
                         className="w-full flex items-center justify-between gap-4 text-left cursor-pointer"
                       >
-                        <span className="font-bold text-stone-900 text-sm leading-snug">
+                        <span className="font-bold text-[#111111] text-sm leading-snug">
                           {item.id}. {item.question}
                         </span>
                         {isExpanded ? (
-                          <ChevronUp size={18} className="text-stone-500 shrink-0" />
+                          <ChevronUp size={18} className="text-[#6B6B6B] shrink-0" />
                         ) : (
-                          <ChevronDown size={18} className="text-stone-500 shrink-0" />
+                          <ChevronDown size={18} className="text-[#6B6B6B] shrink-0" />
                         )}
                       </button>
 
                       <AccordionPanel isOpen={Boolean(isExpanded)}>
-                        <div className="mt-4 pt-3 border-t border-stone-200 text-xs text-stone-700 leading-relaxed space-y-2">
+                        <div className="mt-4 pt-3 border-t border-[#E5E5E5] text-xs text-[#555555] leading-relaxed space-y-2">
                           <p>{item.answer}</p>
                         </div>
                       </AccordionPanel>
@@ -2247,25 +2247,25 @@ function App() {
         {activeTab === "checklist" && (
           <div className="space-y-12">
             {/* Header */}
-            <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
-              <div className="inline-flex items-center gap-2 rounded-xl bg-orange-50 border border-orange-200/80 px-3 py-1 text-xs font-bold text-[#ea580c] mb-2">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+              <div className="inline-flex items-center gap-2 rounded-xl bg-orange-50 border border-orange-200/80 px-3 py-1 text-xs font-bold text-[#C2410C] mb-2">
                 <ListChecks size={14} />
                 <span>Part 20 &bull; Mastery Verification</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#18181b] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
                 26-Objective Curriculum Mastery Tracker
               </h2>
-              <p className="mt-1 text-xs sm:text-sm text-stone-600 max-w-3xl leading-relaxed">
+              <p className="mt-1 text-xs sm:text-sm text-[#555555] max-w-3xl leading-relaxed">
                 Track your comprehension across all 20 parts of Module 11. Progress is automatically persisted in local browser storage.
               </p>
 
               {/* Progress Bar */}
-              <div className="mt-6 p-4 rounded-2xl bg-stone-50 border border-stone-200/80">
-                <div className="flex items-center justify-between text-xs font-bold text-stone-900 mb-2">
+              <div className="mt-6 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                <div className="flex items-center justify-between text-xs font-bold text-[#111111] mb-2">
                   <span>Curriculum Completion</span>
                   <span className="font-mono text-orange-600">{completedCount} / {CHECKLIST_ITEMS.length} ({progressPercent}%)</span>
                 </div>
-                <div className="w-full h-3 rounded-full bg-stone-200 overflow-hidden">
+                <div className="w-full h-3 rounded-full bg-[#E5E5E5] overflow-hidden">
                   <div
                     className="h-full bg-orange-600 transition-all duration-300 rounded-full"
                     style={{ width: `${progressPercent}%` }}
@@ -2275,8 +2275,8 @@ function App() {
             </div>
 
             {/* Checklist Items */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-4">
-              <h3 className="text-lg font-bold text-[#18181b] mb-4">Core Competency Checklist</h3>
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-4">
+              <h3 className="text-lg font-bold text-[#111111] mb-4">Core Competency Checklist</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {CHECKLIST_ITEMS.map((item, idx) => {
                   const isChecked = !!completedItems[idx];
@@ -2286,15 +2286,15 @@ function App() {
                       onClick={() => toggleChecklistItem(idx)}
                       className={`flex items-start gap-3 p-3.5 rounded-2xl border text-left transition cursor-pointer text-xs ${
                         isChecked
-                          ? "bg-orange-50/50 border-orange-300 text-stone-900"
-                          : "bg-white border-stone-200 text-stone-600 hover:bg-stone-50"
+                          ? "bg-orange-50/50 border-orange-300 text-[#111111]"
+                          : "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                       }`}
                     >
                       <div
                         className={`w-5 h-5 rounded-lg border flex items-center justify-center shrink-0 mt-0.5 transition ${
                           isChecked
                             ? "bg-orange-600 border-orange-600 text-white"
-                            : "border-stone-300 bg-white"
+                            : "border-[#D4D4D8] bg-white"
                         }`}
                       >
                         {isChecked && <Check size={12} strokeWidth={3} />}
@@ -2307,84 +2307,84 @@ function App() {
             </section>
 
             {/* PART 20: SUMMARY & RECOMMENDED RESOURCES */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
-              <h3 className="text-lg font-bold text-[#18181b]">Key Concepts &amp; Official Specifications</h3>
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <h3 className="text-lg font-bold text-[#111111]">Key Concepts &amp; Official Specifications</h3>
               
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-stone-700">
-                <div className="p-3.5 bg-stone-50 rounded-2xl border border-stone-200 space-y-1">
-                  <strong className="text-stone-900 block font-sans">Wallets:</strong>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#555555]">
+                <div className="p-3.5 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-1">
+                  <strong className="text-[#111111] block font-sans">Wallets:</strong>
                   Manage cryptographic sovereign identities, never holding coins directly.
                 </div>
-                <div className="p-3.5 bg-stone-50 rounded-2xl border border-stone-200 space-y-1">
-                  <strong className="text-stone-900 block font-sans">Private Keys:</strong>
+                <div className="p-3.5 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-1">
+                  <strong className="text-[#111111] block font-sans">Private Keys:</strong>
                   256-bit scalar integers on secp256k1 authorizing state changes.
                 </div>
-                <div className="p-3.5 bg-stone-50 rounded-2xl border border-stone-200 space-y-1">
-                  <strong className="text-stone-900 block font-sans">BIP-39:</strong>
+                <div className="p-3.5 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-1">
+                  <strong className="text-[#111111] block font-sans">BIP-39:</strong>
                   Mnemonic phrase encoding of entropy and PBKDF2 seed derivation.
                 </div>
-                <div className="p-3.5 bg-stone-50 rounded-2xl border border-stone-200 space-y-1">
-                  <strong className="text-stone-900 block font-sans">BIP-32 / BIP-44:</strong>
+                <div className="p-3.5 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-1">
+                  <strong className="text-[#111111] block font-sans">BIP-32 / BIP-44:</strong>
                   Hierarchical deterministic tree paths (m/44&apos;/60&apos;/0&apos;/0/0).
                 </div>
-                <div className="p-3.5 bg-stone-50 rounded-2xl border border-stone-200 space-y-1">
-                  <strong className="text-stone-900 block font-sans">EIP-1193:</strong>
+                <div className="p-3.5 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-1">
+                  <strong className="text-[#111111] block font-sans">EIP-1193:</strong>
                   Standard JavaScript `window.ethereum` request and event API.
                 </div>
-                <div className="p-3.5 bg-stone-50 rounded-2xl border border-stone-200 space-y-1">
-                  <strong className="text-stone-900 block font-sans">Transaction Nonce:</strong>
+                <div className="p-3.5 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-1">
+                  <strong className="text-[#111111] block font-sans">Transaction Nonce:</strong>
                   Strictly sequential counter preventing replay and ordering execution.
                 </div>
               </div>
 
               {/* Official Documentation Links */}
               <div className="pt-2 space-y-2">
-                <span className="text-xs font-bold text-stone-900 block">Authoritative Industry Standards:</span>
+                <span className="text-xs font-bold text-[#111111] block">Authoritative Industry Standards:</span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2 text-xs">
                   <a
                     href="https://ethereum.org/en/developers/docs/accounts/"
                     target="_blank"
                     rel="noreferrer"
-                    className="p-3 rounded-xl bg-stone-50 border border-stone-200 hover:border-orange-400 hover:text-orange-600 transition flex items-center justify-between"
+                    className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] hover:border-orange-400 hover:text-orange-600 transition flex items-center justify-between"
                   >
                     <span>Ethereum Accounts Docs</span>
-                    <Share2 size={12} className="text-stone-400" />
+                    <Share2 size={12} className="text-neutral-400" />
                   </a>
                   <a
                     href="https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki"
                     target="_blank"
                     rel="noreferrer"
-                    className="p-3 rounded-xl bg-stone-50 border border-stone-200 hover:border-orange-400 hover:text-orange-600 transition flex items-center justify-between"
+                    className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] hover:border-orange-400 hover:text-orange-600 transition flex items-center justify-between"
                   >
                     <span>BIP-39 Specification</span>
-                    <Share2 size={12} className="text-stone-400" />
+                    <Share2 size={12} className="text-neutral-400" />
                   </a>
                   <a
                     href="https://eips.ethereum.org/EIPS/eip-1193"
                     target="_blank"
                     rel="noreferrer"
-                    className="p-3 rounded-xl bg-stone-50 border border-stone-200 hover:border-orange-400 hover:text-orange-600 transition flex items-center justify-between"
+                    className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] hover:border-orange-400 hover:text-orange-600 transition flex items-center justify-between"
                   >
                     <span>EIP-1193 Provider API</span>
-                    <Share2 size={12} className="text-stone-400" />
+                    <Share2 size={12} className="text-neutral-400" />
                   </a>
                   <a
                     href="https://docs.ethers.org/v6/"
                     target="_blank"
                     rel="noreferrer"
-                    className="p-3 rounded-xl bg-stone-50 border border-stone-200 hover:border-orange-400 hover:text-orange-600 transition flex items-center justify-between"
+                    className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] hover:border-orange-400 hover:text-orange-600 transition flex items-center justify-between"
                   >
                     <span>ethers.js v6 Docs</span>
-                    <Share2 size={12} className="text-stone-400" />
+                    <Share2 size={12} className="text-neutral-400" />
                   </a>
                 </div>
               </div>
 
               {/* Module Bottom Navigation Buttons */}
-              <div className="pt-6 border-t border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="pt-6 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-4">
                 <button
                   onClick={() => navigate("/learning/blockchain/testing")}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-stone-100 text-stone-700 text-xs font-bold hover:bg-stone-200 transition cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#F4F4F5] text-[#555555] text-xs font-bold hover:bg-[#E5E5E5] transition cursor-pointer"
                 >
                   <ArrowLeft size={16} />
                   <span>Previous: 10. Smart Contract Testing (Foundry &amp; Hardhat)</span>

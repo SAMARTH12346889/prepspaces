@@ -853,14 +853,14 @@ export default function BlockchainHyperledgerFabric() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-neutral-900 pb-28 sm:pb-36 selection:bg-amber-500 selection:text-white overflow-x-hidden">
+    <div className="min-h-screen bg-[#FAFAFA] text-neutral-900 pb-28 sm:pb-36 selection:bg-amber-500 selection:text-white overflow-x-hidden">
       <ModuleNav track="blockchain" currentModuleId="hyperledger-fabric" />
       {/* Module Mode & Tabs Bar */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 mt-1 sm:mt-2">
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#e7e3da] rounded-2xl p-2.5 sm:p-3 shadow-2xs backdrop-blur-md">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#E5E5E5] rounded-2xl p-2.5 sm:p-3 shadow-2xs ">
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 pl-1 hidden sm:inline">View Mode:</span>
-            <div className="flex items-center gap-1 bg-[#f6f4ee] p-1 rounded-xl border border-[#e7e3da] text-xs font-bold">
+            <div className="flex items-center gap-1 bg-[#FAFAFA] p-1 rounded-xl border border-[#E5E5E5] text-xs font-bold">
               <button
                 type="button"
                 onClick={() => setActiveTab("theory")}
@@ -1702,14 +1702,14 @@ export default function BlockchainHyperledgerFabric() {
                 <div className="p-4 rounded-xl bg-white border border-neutral-200 space-y-1">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-neutral-900 text-sm">Hyperledger Besu</span>
-                    <span className="px-2 py-0.5 rounded bg-blue-100 text-blue-900">EVM Client</span>
+                    <span className="px-2 py-0.5 rounded bg-[#F4F4F5] text-[#111111]">EVM Client</span>
                   </div>
                   <p className="text-neutral-600">Enterprise Ethereum client written in Java supporting public Ethereum mainnet and private permissioned networks (QBFT, IBFT 2.0).</p>
                 </div>
                 <div className="p-4 rounded-xl bg-white border border-neutral-200 space-y-1">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-neutral-900 text-sm">Hyperledger Indy &amp; Aries</span>
-                    <span className="px-2 py-0.5 rounded bg-purple-100 text-purple-900">Digital Identity</span>
+                    <span className="px-2 py-0.5 rounded bg-[#FFF4EE] text-[#9A3412]">Digital Identity</span>
                   </div>
                   <p className="text-neutral-600">Self-Sovereign Identity (SSI), verifiable credentials (VCs), and decentralized identifier (DID) communication protocols.</p>
                 </div>
@@ -3115,7 +3115,7 @@ func main() {
         <section id="assessment" className="space-y-16">
           {/* Part 19.A: Senior Enterprise Blockchain Architect Interview Questions */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 text-purple-900 text-xs font-mono font-bold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF4EE] text-[#9A3412] text-xs font-mono font-bold tracking-wide">
               <span>PART 19.A</span>
               <span>•</span>
               <span>SENIOR ARCHITECT INTERVIEWS</span>
@@ -3304,7 +3304,7 @@ func main() {
         <section id="tracker" className="space-y-16">
           {/* Official Resources Table */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-mono font-bold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold tracking-wide">
               <span>PRIMARY LITERATURE</span>
               <span>•</span>
               <span>OFFICIAL HYPERLEDGER DOCUMENTATION</span>
@@ -3405,7 +3405,7 @@ func main() {
           </div>
 
           {/* Module 22 Final Learning Outcomes */}
-          <div className="p-8 rounded-3xl bg-neutral-900 text-neutral-100 space-y-6">
+          <div className="p-8 rounded-xl bg-neutral-900 text-neutral-100 space-y-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-400 text-xs font-mono font-bold tracking-wide">
               <span>EXECUTIVE SUMMARY</span>
               <span>•</span>

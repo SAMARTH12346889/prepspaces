@@ -177,7 +177,7 @@ export default function DevOpsLinux() {
     return <ModuleErrorState track="devops" currentModuleId="linux" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] antialiased selection:bg-[#f97316] selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white">
       {/* AMBIENT BACKGROUND GLOWS */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute -top-40 -right-40 h-[500px] w-[500px] rounded-full bg-orange-400/10 blur-[130px]" />
@@ -185,7 +185,7 @@ return (
         <div className="absolute -bottom-40 right-1/4 h-[500px] w-[500px] rounded-full bg-orange-500/10 blur-[140px]" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-6xl px-4 pb-8 sm:px-6 lg:px-8">
         {/* TOP NAVIGATION & MODULE SWITCHER */}
         <ModuleNav
           track="devops"
@@ -193,18 +193,17 @@ return (
         />
 
         {/* HERO BANNER */}
-        <header className="relative mb-10 overflow-hidden rounded-3xl border border-[#e7e3da] bg-white/85 p-6 sm:p-8 backdrop-blur-xl shadow-xs text-[#18181b]">
+        <header className="relative mb-6 overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs text-[#111111]">
           <div className="relative z-10 max-w-4xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3.5 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-4">
-              <Terminal size={13} />
-              <span>Linux System Administration</span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#18181b]">
+            <p className="text-[13px] font-semibold text-[#555555] mb-2">
+              DevOps &amp; SRE · Module 01 · Linux System Administration
+            </p>
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#111111]">
               Linux for DevOps
             </h1>
-            <p className="mt-3 text-sm sm:text-base leading-relaxed text-stone-600">
+            <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#555555]">
               Grounded in the academic operating systems foundations of{" "}
-              <span className="text-[#ea580c] font-semibold">
+              <span className="text-[#C2410C] font-semibold">
                 MIT 6.033/6.828, Stanford CS111, Harvard CS1610, Cambridge OS, and Imperial College
               </span>
               . Master server administration from first principles: Filesystem Hierarchy Standard, Inode vs Block
@@ -212,80 +211,50 @@ return (
               systemd Service Architecture, journalctl Root-Cause Timelines, and Defensive Bash Automation.
             </p>
 
-            <div className="mt-5 flex flex-wrap items-center gap-3 text-xs font-mono text-stone-600">
-              <span className="flex items-center gap-1.5 text-[#ea580c] font-bold">
+            <div className="mt-5 flex flex-wrap items-center gap-3 text-xs font-mono text-[#555555]">
+              <span className="flex items-center gap-1.5 text-[#C2410C] font-bold">
                 <Check size={14} /> FHS & Inode Exhaustion
               </span>
-              <span className="flex items-center gap-1.5 text-[#ea580c] font-bold">
+              <span className="flex items-center gap-1.5 text-[#C2410C] font-bold">
                 <Check size={14} /> Process States (R, S, D, Z)
               </span>
-              <span className="flex items-center gap-1.5 text-[#ea580c] font-bold">
+              <span className="flex items-center gap-1.5 text-[#C2410C] font-bold">
                 <Check size={14} /> 6-Layer Network Sequence
               </span>
-              <span className="flex items-center gap-1.5 text-[#ea580c] font-bold">
+              <span className="flex items-center gap-1.5 text-[#C2410C] font-bold">
                 <Check size={14} /> systemd & Defensive Bash
               </span>
             </div>
           </div>
         </header>
 
-        {/* WORKSPACE NAVIGATION TABS */}
-        <div className="mb-8 flex flex-wrap items-center gap-2 border-b border-stone-200 pb-3">
-          <button
-            onClick={() => setActiveTab("theory")}
-            className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-bold transition shadow-xs ${
-              activeTab === "theory"
-                ? "bg-[#18181b] text-white"
-                : "bg-white text-stone-700 hover:bg-stone-100"
-            }`}
-          >
-            <BookOpen size={15} />
-            <span>10 Core Curriculum Topics</span>
-          </button>
-          <button
-            onClick={() => setActiveTab("terminal-lab")}
-            className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-bold transition shadow-xs ${
-              activeTab === "terminal-lab"
-                ? "bg-[#f97316] text-white shadow-orange-500/20"
-                : "bg-white text-stone-700 hover:bg-stone-100"
-            }`}
-          >
-            <Terminal size={15} />
-            <span>Lab 1: Interactive Command Terminal</span>
-          </button>
-          <button
-            onClick={() => setActiveTab("permissions-lab")}
-            className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-bold transition shadow-xs ${
-              activeTab === "permissions-lab"
-                ? "bg-[#f97316] text-white shadow-orange-500/20"
-                : "bg-white text-stone-700 hover:bg-stone-100"
-            }`}
-          >
-            <Lock size={15} />
-            <span>Lab 2: Octal Permissions Sandbox</span>
-          </button>
-          <button
-            onClick={() => setActiveTab("gameday")}
-            className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-bold transition shadow-xs ${
-              activeTab === "gameday"
-                ? "bg-[#f97316] text-white shadow-orange-500/20"
-                : "bg-white text-stone-700 hover:bg-stone-100"
-            }`}
-          >
-            <AlertTriangle size={15} />
-            <span>Lab 3: Incident Troubleshooting GameDay</span>
-          </button>
-          <button
-            onClick={() => setActiveTab("mastery")}
-            className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-bold transition shadow-xs ${
-              activeTab === "mastery"
-                ? "bg-[#18181b] text-white"
-                : "bg-white text-stone-700 hover:bg-stone-100"
-            }`}
-          >
-            <CheckCircle2 size={15} />
-            <span>Linux Mastery Test (12 Questions)</span>
-          </button>
+        {/* WORKSPACE NAVIGATION TABS (wraps cleanly, orange underline active state) */}
+        <div className="mb-8 flex flex-wrap items-center gap-1 border-b border-[#E5E5E5]">
+          {[
+            { id: "theory", label: "Curriculum (10 topics)", icon: BookOpen },
+            { id: "terminal-lab", label: "Lab 1: Command Terminal", icon: Terminal },
+            { id: "permissions-lab", label: "Lab 2: Permissions", icon: Lock },
+            { id: "gameday", label: "Lab 3: Troubleshooting", icon: AlertTriangle },
+            { id: "mastery", label: "Mastery Test (12)", icon: CheckCircle2 },
+          ].map((tab) => {
+            const Icon = tab.icon;
+            const isActive = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                className={`flex items-center gap-2 px-3.5 py-2.5 text-[14px] font-semibold transition-colors cursor-pointer border-b-2 -mb-px ${
+                  isActive
+                    ? "border-[#C2410C] text-[#111111] font-bold"
+                    : "border-transparent text-[#555555] hover:text-[#111111] hover:border-[#D4D4D8]"
+                }`}
+              >
+                <Icon size={15} className={isActive ? "text-[#C2410C]" : "text-[#555555]"} aria-hidden="true" />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
         </div>
 
         {/* =================================================================== */}
@@ -295,34 +264,34 @@ return (
           <div className="grid gap-8 lg:grid-cols-12 mb-16">
             {/* TOPIC SELECTOR (COL-4) */}
             <div className="lg:col-span-4 space-y-3">
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-5 shadow-xs">
-                <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-stone-500 mb-4 px-2">
-                  DevOps Module 1 Syllabus • 10 Topics
-                </h3>
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+                <h2 className="text-[14px] font-bold text-[#111111] mb-3 px-2">
+                  DevOps Module 1 Syllabus · 10 Topics
+                </h2>
                 <div className="space-y-1.5">
                   {topics.map((t, idx) => (
                     <button
                       key={t.id}
                       onClick={() => setSelectedTopic(idx)}
-                      className={`w-full text-left rounded-2xl px-4 py-3 text-xs transition flex flex-col gap-1 ${
+                      className={`w-full text-left rounded-xl px-3.5 py-2.5 text-[14px] transition flex flex-col gap-0.5 ${
                         selectedTopic === idx
-                          ? "bg-[#18181b] text-white font-bold shadow-md shadow-black/10"
-                          : "text-stone-700 hover:bg-[#f2efe9] font-medium"
+                          ? "bg-[#FAFAFA] border-l-4 border-[#C2410C] text-[#111111] font-bold"
+                          : "text-[#555555] hover:bg-[#FAFAFA] hover:text-[#111111] font-medium border-l-4 border-transparent"
                       }`}
                     >
                       <div className="flex items-center justify-between">
                         <span
-                          className={`font-mono text-[10px] uppercase tracking-wider ${
-                            selectedTopic === idx ? "text-orange-400" : "text-stone-400"
+                          className={`font-mono text-[13px] ${
+                            selectedTopic === idx ? "text-[#C2410C]" : "text-[#555555]"
                           }`}
                         >
-                          Topic {t.id} • {t.week}
+                          Topic {t.id} · {t.week}
                         </span>
                         <span
-                          className={`text-[10px] px-2 py-0.5 rounded-full font-mono ${
+                          className={`text-[13px] px-2 py-0.5 rounded-full font-mono ${
                             selectedTopic === idx
-                              ? "bg-stone-800 text-orange-300"
-                              : "bg-stone-100 text-stone-600"
+                              ? "bg-orange-50 text-[#C2410C]"
+                              : "bg-[#F4F4F5] text-[#555555]"
                           }`}
                         >
                           {t.badge}
@@ -335,31 +304,31 @@ return (
               </div>
 
               {/* QS TOP 10 ACADEMIC FOUNDATIONS CARD */}
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 shadow-xs">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
                 <span className="inline-block rounded-full bg-orange-100 text-orange-700 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider mb-2">
                   Top 10 QS Universities 2027
                 </span>
-                <h4 className="text-sm font-bold text-[#18181b]">Academic OS Foundations</h4>
-                <p className="text-xs text-stone-500 mt-1 mb-4 leading-relaxed">
+                <h3 className="text-sm font-bold text-[#111111]">Academic OS Foundations</h3>
+                <p className="text-xs text-[#6B6B6B] mt-1 mb-4 leading-relaxed">
                   Synthesizing OS Engineering curricula from MIT, Stanford CS111, Harvard CS1610, Cambridge, Oxford,
                   Caltech, Imperial, ETH Zurich, UCL, and NUS.
                 </p>
-                <div className="space-y-1.5 text-[11px] font-mono text-stone-600">
-                  <div className="flex justify-between border-b border-stone-100 pb-1">
+                <div className="space-y-1.5 text-[11px] font-mono text-[#555555]">
+                  <div className="flex justify-between border-b border-[#E5E5E5] pb-1">
                     <span>MIT 6.828</span>
-                    <span className="font-bold text-stone-800">Kernels & Virtual Memory</span>
+                    <span className="font-bold text-[#111111]">Kernels & Virtual Memory</span>
                   </div>
-                  <div className="flex justify-between border-b border-stone-100 pb-1">
+                  <div className="flex justify-between border-b border-[#E5E5E5] pb-1">
                     <span>Stanford CS111</span>
-                    <span className="font-bold text-stone-800">Crash Recovery & Sockets</span>
+                    <span className="font-bold text-[#111111]">Crash Recovery & Sockets</span>
                   </div>
-                  <div className="flex justify-between border-b border-stone-100 pb-1">
+                  <div className="flex justify-between border-b border-[#E5E5E5] pb-1">
                     <span>Cambridge 2026</span>
-                    <span className="font-bold text-stone-800">Scheduling & Protection</span>
+                    <span className="font-bold text-[#111111]">Scheduling & Protection</span>
                   </div>
-                  <div className="flex justify-between border-b border-stone-100 pb-1">
+                  <div className="flex justify-between border-b border-[#E5E5E5] pb-1">
                     <span>Harvard CS1610</span>
-                    <span className="font-bold text-stone-800">Process Trees & Inodes</span>
+                    <span className="font-bold text-[#111111]">Process Trees & Inodes</span>
                   </div>
                 </div>
               </div>
@@ -367,31 +336,31 @@ return (
 
             {/* MAIN TOPIC CONTENT (COL-8) */}
             <div className="lg:col-span-8 space-y-6">
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 md:p-10 shadow-xs">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-10 shadow-xs">
                 {/* TOPIC HEADER */}
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#e7e3da]">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#E5E5E5]">
                   <div>
                     <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
                       {currentTopic.badge}
                     </span>
-                    <h2 className="text-2xl font-black text-[#18181b] mt-1">{currentTopic.title}</h2>
-                    <p className="text-xs font-medium text-stone-500 mt-1">{currentTopic.focus}</p>
+                    <h2 className="text-2xl font-black text-[#111111] mt-1">{currentTopic.title}</h2>
+                    <p className="text-xs font-medium text-[#6B6B6B] mt-1">{currentTopic.focus}</p>
                   </div>
                   <div className="flex items-center gap-2">
                     <button
                       disabled={selectedTopic === 0}
                       onClick={() => setSelectedTopic((prev) => Math.max(0, prev - 1))}
-                      className="p-2 rounded-xl border border-[#e7e3da] text-stone-600 hover:bg-[#f6f4ee] disabled:opacity-30 disabled:hover:bg-transparent"
+                      className="p-2 rounded-xl border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA] disabled:opacity-30 disabled:hover:bg-transparent"
                     >
                       <ArrowLeft size={16} />
                     </button>
-                    <span className="font-mono text-xs font-bold text-stone-400">
+                    <span className="font-mono text-xs font-bold text-neutral-400">
                       {selectedTopic + 1} / {topics.length}
                     </span>
                     <button
                       disabled={selectedTopic === topics.length - 1}
                       onClick={() => setSelectedTopic((prev) => Math.min(topics.length - 1, prev + 1))}
-                      className="p-2 rounded-xl border border-[#e7e3da] text-stone-600 hover:bg-[#f6f4ee] disabled:opacity-30 disabled:hover:bg-transparent"
+                      className="p-2 rounded-xl border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA] disabled:opacity-30 disabled:hover:bg-transparent"
                     >
                       <ArrowRight size={16} />
                     </button>
@@ -400,18 +369,18 @@ return (
 
                 {/* THEORY DESCRIPTION */}
                 <div className="mt-6">
-                  <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-stone-400 mb-2">
-                    Operating Systems Principles & Administration Rationale
-                  </h4>
-                  <p className="text-sm leading-relaxed text-stone-700">{currentTopic.theory}</p>
+                  <h3 className="text-[13px] font-bold text-[#555555] mb-2">
+                    Operating Systems Principles &amp; Administration Rationale
+                  </h3>
+                  <p className="text-[15px] leading-relaxed text-[#111111]">{currentTopic.theory}</p>
                 </div>
 
                 {/* DIAGRAM CONTAINER */}
                 <div className="mt-6">
-                  <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-stone-400 mb-2">
-                    Linux Architecture & Kernel Flow Diagram
-                  </h4>
-                  <pre className="rounded-2xl bg-[#18181b] p-4 text-[11px] font-mono leading-relaxed text-stone-200 overflow-x-auto shadow-inner border border-stone-800">
+                  <h3 className="text-[13px] font-bold text-[#555555] mb-2">
+                    Linux Architecture &amp; Kernel Flow Diagram
+                  </h3>
+                  <pre className="rounded-2xl bg-[#111111] p-4 text-[11px] font-mono leading-relaxed text-neutral-200 overflow-x-auto shadow-inner border border-[#111111]">
                     {currentTopic.diagram}
                   </pre>
                 </div>
@@ -422,7 +391,7 @@ return (
                     <CheckCircle2 size={16} className="text-orange-600" />
                     Essential DevOps Administration Takeaways
                   </h4>
-                  <ul className="space-y-2 text-xs text-stone-700">
+                  <ul className="space-y-2 text-xs text-[#555555]">
                     {currentTopic.keyTakeaways.map((takeaway, tIdx) => (
                       <li key={tIdx} className="flex items-start gap-2">
                         <span className="text-orange-500 font-bold shrink-0">•</span>
@@ -434,11 +403,11 @@ return (
 
                 {/* CODE / IMPLEMENTATION EXAMPLE */}
                 <div className="mt-6">
-                  <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-stone-400 mb-2 flex items-center gap-2">
+                  <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-400 mb-2 flex items-center gap-2">
                     <FileCode size={14} />
                     Verified Terminal Commands & Production Snippets
                   </h4>
-                  <pre className="rounded-2xl bg-stone-900 p-4 text-[11px] font-mono leading-relaxed text-emerald-400 overflow-x-auto shadow-inner border border-stone-800">
+                  <pre className="rounded-2xl bg-[#111111] p-4 text-[11px] font-mono leading-relaxed text-emerald-400 overflow-x-auto shadow-inner border border-[#111111]">
                     {currentTopic.codeExample}
                   </pre>
                 </div>
@@ -451,15 +420,15 @@ return (
         {/* VIEW 2: LAB 1 - INTERACTIVE BASH TERMINAL COMMAND SIMULATOR */}
         {/* =================================================================== */}
         {activeTab === "terminal-lab" && (
-          <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 md:p-10 shadow-xs mb-16">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-10 shadow-xs mb-16">
             <div className="max-w-3xl mb-8">
               <span className="font-mono text-xs font-bold uppercase tracking-wider text-orange-600">
                 Interactive Engineering Lab 1 • Linux CLI Simulation
               </span>
-              <h2 className="text-2xl font-black text-[#18181b] mt-1">
+              <h2 className="text-2xl font-black text-[#111111] mt-1">
                 Interactive Ubuntu Server Terminal
               </h2>
-              <p className="text-xs md:text-sm text-stone-600 mt-2 leading-relaxed">
+              <p className="text-xs md:text-sm text-[#555555] mt-2 leading-relaxed">
                 Execute live diagnostic commands in an interactive Ubuntu 24.04 LTS shell environment. Test disk space,
                 inode quotas, process states, listening sockets, memory utilization, and systemd units.
               </p>
@@ -467,7 +436,7 @@ return (
 
             {/* QUICK COMMAND PRESETS */}
             <div className="mb-4 flex flex-wrap items-center gap-2">
-              <span className="font-mono text-xs font-bold text-stone-500 mr-2">Quick Commands:</span>
+              <span className="font-mono text-xs font-bold text-[#6B6B6B] mr-2">Quick Commands:</span>
               {[
                 "df -h",
                 "df -i",
@@ -482,7 +451,7 @@ return (
                 <button
                   key={cmd}
                   onClick={() => handleExecuteCommand(cmd)}
-                  className="rounded-xl border border-stone-200 bg-stone-50 px-3 py-1.5 font-mono text-[11px] font-bold text-stone-700 hover:border-orange-400 hover:bg-orange-50/50 transition shadow-2xs"
+                  className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] px-3 py-1.5 font-mono text-[11px] font-bold text-[#555555] hover:border-orange-400 hover:bg-orange-50/50 transition shadow-2xs"
                 >
                   {cmd}
                 </button>
@@ -496,13 +465,13 @@ return (
             </div>
 
             {/* TERMINAL SURFACE */}
-            <div className="rounded-3xl border border-stone-800 bg-[#141416] p-5 md:p-7 shadow-2xl font-mono text-xs">
-              <div className="flex items-center justify-between pb-3 border-b border-stone-800 mb-4 text-stone-400 text-[11px]">
+            <div className="rounded-xl border border-[#111111] bg-[#141416] p-5 md:p-7 shadow-2xl font-mono text-xs">
+              <div className="flex items-center justify-between pb-3 border-b border-[#111111] mb-4 text-neutral-400 text-[11px]">
                 <div className="flex items-center gap-2">
                   <div className="h-3 w-3 rounded-full bg-rose-500/80" />
                   <div className="h-3 w-3 rounded-full bg-amber-500/80" />
                   <div className="h-3 w-3 rounded-full bg-emerald-500/80" />
-                  <span className="ml-2 font-bold text-stone-300">devops@ubuntu-devops-node-01: ~</span>
+                  <span className="ml-2 font-bold text-neutral-300">devops@ubuntu-devops-node-01: ~</span>
                 </div>
                 <span>Ubuntu 24.04 LTS (Bash 5.2.21)</span>
               </div>
@@ -515,7 +484,7 @@ return (
                       <span className="text-orange-400">devops@ubuntu-server:~$</span>
                       <span>{item.cmd}</span>
                     </div>
-                    <pre className="text-stone-300 whitespace-pre-wrap leading-relaxed pl-4 border-l-2 border-stone-800 font-mono text-[11px]">
+                    <pre className="text-neutral-300 whitespace-pre-wrap leading-relaxed pl-4 border-l-2 border-[#111111] font-mono text-[11px]">
                       {item.output}
                     </pre>
                   </div>
@@ -528,7 +497,7 @@ return (
                   e.preventDefault();
                   handleExecuteCommand();
                 }}
-                className="mt-5 flex items-center gap-2 border-t border-stone-800 pt-3"
+                className="mt-5 flex items-center gap-2 border-t border-[#111111] pt-3"
               >
                 <span className="text-orange-400 font-bold">devops@ubuntu-server:~$</span>
                 <input
@@ -536,11 +505,11 @@ return (
                   value={terminalInput}
                   onChange={(e) => setTerminalInput(e.target.value)}
                   placeholder="type command (e.g. df -h, free -h, ss -lntp, clear)..."
-                  className="flex-1 bg-transparent text-emerald-400 focus:outline-hidden font-mono text-xs placeholder:text-stone-600"
+                  className="flex-1 bg-transparent text-emerald-400 focus:outline-hidden font-mono text-xs placeholder:text-[#555555]"
                 />
                 <button
                   type="submit"
-                  className="rounded-xl bg-[#f97316] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#ea580c] transition"
+                  className="rounded-xl bg-[#FF6B2C] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#C2410C] transition"
                 >
                   Run
                 </button>
@@ -553,15 +522,15 @@ return (
         {/* VIEW 3: LAB 2 - PERMISSIONS & OCTAL MODE SANDBOX */}
         {/* =================================================================== */}
         {activeTab === "permissions-lab" && (
-          <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 md:p-10 shadow-xs mb-16">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-10 shadow-xs mb-16">
             <div className="max-w-3xl mb-8">
               <span className="font-mono text-xs font-bold uppercase tracking-wider text-orange-600">
                 Interactive Engineering Lab 2 • Unix DAC & Permissions
               </span>
-              <h2 className="text-2xl font-black text-[#18181b] mt-1">
+              <h2 className="text-2xl font-black text-[#111111] mt-1">
                 Linux Octal Permissions & Mode Sandbox
               </h2>
-              <p className="text-xs md:text-sm text-stone-600 mt-2 leading-relaxed">
+              <p className="text-xs md:text-sm text-[#555555] mt-2 leading-relaxed">
                 Toggle Read (4), Write (2), and Execute (1) bits across Owner, Group, and Others. Observe real-time
                 symbolic string calculation, numeric octal modes, SUID/SGID/Sticky bits, and real-world DevOps usage.
               </p>
@@ -570,9 +539,9 @@ return (
             {/* INTERACTIVE BIT TOGGLE MATRIX */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
               {/* OWNER */}
-              <div className="rounded-2xl border border-stone-200 bg-stone-50 p-5">
-                <div className="flex items-center justify-between pb-3 border-b border-stone-200">
-                  <span className="font-mono text-xs font-bold uppercase text-stone-700">Owner (User / u)</span>
+              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5">
+                <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
+                  <span className="font-mono text-xs font-bold uppercase text-[#555555]">Owner (User / u)</span>
                   <span className="font-mono text-base font-black text-orange-600">Value: {octalOwner}</span>
                 </div>
                 <div className="mt-4 space-y-3">
@@ -582,7 +551,7 @@ return (
                     { key: "x", label: "Execute / Traverse (x = 1)", val: permOwner.x },
                   ].map((bit) => (
                     <label key={bit.key} className="flex items-center justify-between text-xs cursor-pointer">
-                      <span className="font-medium text-stone-700">{bit.label}</span>
+                      <span className="font-medium text-[#555555]">{bit.label}</span>
                       <input
                         type="checkbox"
                         checked={bit.val}
@@ -595,9 +564,9 @@ return (
               </div>
 
               {/* GROUP */}
-              <div className="rounded-2xl border border-stone-200 bg-stone-50 p-5">
-                <div className="flex items-center justify-between pb-3 border-b border-stone-200">
-                  <span className="font-mono text-xs font-bold uppercase text-stone-700">Group (g)</span>
+              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5">
+                <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
+                  <span className="font-mono text-xs font-bold uppercase text-[#555555]">Group (g)</span>
                   <span className="font-mono text-base font-black text-orange-600">Value: {octalGroup}</span>
                 </div>
                 <div className="mt-4 space-y-3">
@@ -607,7 +576,7 @@ return (
                     { key: "x", label: "Execute / Traverse (x = 1)", val: permGroup.x },
                   ].map((bit) => (
                     <label key={bit.key} className="flex items-center justify-between text-xs cursor-pointer">
-                      <span className="font-medium text-stone-700">{bit.label}</span>
+                      <span className="font-medium text-[#555555]">{bit.label}</span>
                       <input
                         type="checkbox"
                         checked={bit.val}
@@ -620,9 +589,9 @@ return (
               </div>
 
               {/* OTHERS */}
-              <div className="rounded-2xl border border-stone-200 bg-stone-50 p-5">
-                <div className="flex items-center justify-between pb-3 border-b border-stone-200">
-                  <span className="font-mono text-xs font-bold uppercase text-stone-700">Others / World (o)</span>
+              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5">
+                <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
+                  <span className="font-mono text-xs font-bold uppercase text-[#555555]">Others / World (o)</span>
                   <span className="font-mono text-base font-black text-orange-600">Value: {octalOther}</span>
                 </div>
                 <div className="mt-4 space-y-3">
@@ -632,7 +601,7 @@ return (
                     { key: "x", label: "Execute / Traverse (x = 1)", val: permOther.x },
                   ].map((bit) => (
                     <label key={bit.key} className="flex items-center justify-between text-xs cursor-pointer">
-                      <span className="font-medium text-stone-700">{bit.label}</span>
+                      <span className="font-medium text-[#555555]">{bit.label}</span>
                       <input
                         type="checkbox"
                         checked={bit.val}
@@ -646,8 +615,8 @@ return (
             </div>
 
             {/* SPECIAL PERMISSIONS TOGGLES */}
-            <div className="rounded-2xl border border-stone-200 bg-stone-50/50 p-4 mb-8">
-              <span className="font-mono text-xs font-bold uppercase text-stone-600 block mb-3">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 p-4 mb-8">
+              <span className="font-mono text-xs font-bold uppercase text-[#555555] block mb-3">
                 Special Permission Bits (Advanced):
               </span>
               <div className="flex flex-wrap items-center gap-6 text-xs">
@@ -682,16 +651,16 @@ return (
             </div>
 
             {/* REAL-TIME CALCULATION & CONTEXT CARD */}
-            <div className="rounded-3xl border border-orange-200 bg-orange-50/40 p-6 md:p-8">
+            <div className="rounded-xl border border-orange-200 bg-orange-50/40 p-6 md:p-8">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-6 border-b border-orange-200/60">
                 <div>
-                  <span className="font-mono text-xs font-bold uppercase text-stone-500">Numeric Mode (chmod)</span>
-                  <div className="text-3xl md:text-4xl font-black font-mono text-[#18181b] mt-1">
+                  <span className="font-mono text-xs font-bold uppercase text-[#6B6B6B]">Numeric Mode (chmod)</span>
+                  <div className="text-3xl md:text-4xl font-black font-mono text-[#111111] mt-1">
                     chmod {numericCode} target_file
                   </div>
                 </div>
                 <div>
-                  <span className="font-mono text-xs font-bold uppercase text-stone-500">Symbolic String (ls -l)</span>
+                  <span className="font-mono text-xs font-bold uppercase text-[#6B6B6B]">Symbolic String (ls -l)</span>
                   <div className="text-3xl md:text-4xl font-black font-mono text-orange-600 mt-1">
                     {symbolicString}
                   </div>
@@ -702,7 +671,7 @@ return (
                 <span className="font-mono text-xs font-bold uppercase text-orange-800 block mb-1">
                   Production DevOps Analysis & Guidance:
                 </span>
-                <p className="text-xs md:text-sm text-stone-800 leading-relaxed font-medium">
+                <p className="text-xs md:text-sm text-[#111111] leading-relaxed font-medium">
                   {permissionDevOpsUsage}
                 </p>
               </div>
@@ -714,16 +683,16 @@ return (
         {/* VIEW 4: LAB 3 - INCIDENT TROUBLESHOOTING GAMEDAY */}
         {/* =================================================================== */}
         {activeTab === "gameday" && (
-          <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 md:p-10 shadow-xs mb-16">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-10 shadow-xs mb-16">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
               <div>
                 <span className="font-mono text-xs font-bold uppercase tracking-wider text-orange-600">
                   Interactive Engineering Lab 3 • Production Troubleshooting
                 </span>
-                <h2 className="text-2xl font-black text-[#18181b] mt-1">
+                <h2 className="text-2xl font-black text-[#111111] mt-1">
                   Linux SRE Incident Troubleshooting GameDay
                 </h2>
-                <p className="text-xs md:text-sm text-stone-600 mt-1">
+                <p className="text-xs md:text-sm text-[#555555] mt-1">
                   Diagnose real-world server failures before executing administrative changes.
                 </p>
               </div>
@@ -734,14 +703,14 @@ return (
             </div>
 
             {/* INCIDENT CARD */}
-            <div className="rounded-2xl border border-stone-200 bg-stone-50 p-6 md:p-8 mb-8">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-6 md:p-8 mb-8">
               <span className="inline-block rounded-full bg-rose-100 text-rose-800 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider mb-3">
                 {gameScenarios[gameScenarioIndex].title}
               </span>
-              <h3 className="text-base font-bold text-stone-900 mb-2">
+              <h3 className="text-base font-bold text-[#111111] mb-2">
                 Production Incident Description & Telemetry:
               </h3>
-              <p className="text-sm text-stone-700 leading-relaxed mb-4">
+              <p className="text-sm text-[#555555] leading-relaxed mb-4">
                 {gameScenarios[gameScenarioIndex].symptom}
               </p>
               <h4 className="text-sm font-bold text-orange-950 font-mono uppercase tracking-wide">
@@ -758,12 +727,12 @@ return (
                   onClick={() => handleSelectGameOption(option)}
                   className={`w-full text-left rounded-2xl border p-4 text-xs md:text-sm transition flex items-start gap-3 ${
                     selectedGameChoice === null
-                      ? "border-stone-200 bg-white hover:border-orange-400 hover:bg-orange-50/30"
+                      ? "border-[#E5E5E5] bg-white hover:border-orange-400 hover:bg-orange-50/30"
                       : option.isCorrect
                       ? "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold"
                       : selectedGameChoice === option.id
                       ? "border-rose-500 bg-rose-50 text-rose-950"
-                      : "border-stone-200 bg-stone-50 opacity-50"
+                      : "border-[#E5E5E5] bg-[#FAFAFA] opacity-50"
                   }`}
                 >
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border font-mono font-bold text-xs bg-white">
@@ -799,7 +768,7 @@ return (
                 <p className="text-xs md:text-sm leading-relaxed mt-2">{gameFeedback.rationale}</p>
                 <button
                   onClick={handleNextGameScenario}
-                  className="mt-4 rounded-xl bg-[#18181b] px-4 py-2 text-xs font-bold text-white hover:bg-stone-800 transition"
+                  className="mt-4 rounded-xl bg-[#111111] px-4 py-2 text-xs font-bold text-white hover:bg-[#262626] transition"
                 >
                   Proceed to Next Incident Case →
                 </button>
@@ -812,15 +781,15 @@ return (
         {/* VIEW 5: MASTERY TEST ACCORDION (12 QUESTIONS) */}
         {/* =================================================================== */}
         {activeTab === "mastery" && (
-          <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 md:p-10 shadow-xs mb-16">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-10 shadow-xs mb-16">
             <div className="max-w-3xl mb-8">
               <span className="font-mono text-xs font-bold uppercase tracking-wider text-orange-600">
                 Final Assessment • SRE Interview Prep
               </span>
-              <h2 className="text-2xl font-black text-[#18181b] mt-1">
+              <h2 className="text-2xl font-black text-[#111111] mt-1">
                 Linux for DevOps Mastery Test
               </h2>
-              <p className="text-xs md:text-sm text-stone-600 mt-2 leading-relaxed">
+              <p className="text-xs md:text-sm text-[#555555] mt-2 leading-relaxed">
                 12 foundational questions derived from MIT, Stanford CS111, Cambridge OS, and production Linux manual
                 pages. Click any question to reveal the rigorous architectural explanation.
               </p>
@@ -832,11 +801,11 @@ return (
                 return (
                   <div
                     key={idx}
-                    className="rounded-2xl border border-stone-200 bg-[#faf8f5] overflow-hidden transition"
+                    className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f5] overflow-hidden transition"
                   >
                     <button
                       onClick={() => setOpenMasteryIndex(isOpen ? null : idx)}
-                      className="w-full text-left p-4 sm:p-5 flex items-center justify-between text-xs sm:text-sm font-bold text-stone-800 hover:text-orange-600"
+                      className="w-full text-left p-4 sm:p-5 flex items-center justify-between text-xs sm:text-sm font-bold text-[#111111] hover:text-orange-600"
                     >
                       <span className="flex items-center gap-3">
                         <span className="font-mono text-xs text-orange-600">Q{idx + 1}.</span>
@@ -845,7 +814,7 @@ return (
                       {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                     </button>
                     <AccordionPanel isOpen={Boolean(isOpen)}>
-                      <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-stone-600 leading-relaxed border-t border-stone-200/60 bg-white">
+                      <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#555555] leading-relaxed border-t border-[#E5E5E5]/60 bg-white">
                         <span className="font-mono text-[10px] font-bold uppercase text-orange-600 block mb-1">
                           Authoritative Operating Systems Answer:
                         </span>
@@ -860,7 +829,7 @@ return (
         )}
 
         {/* BOTTOM CURRICULUM FOOTER */}
-        <div className="rounded-3xl border border-[#27272a] bg-[#18181b] p-8 md:p-12 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 mb-16">
+        <div className="rounded-xl border border-[#27272a] bg-[#111111] p-8 md:p-12 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 mb-16">
           <div>
             <span className="font-mono text-xs font-bold text-orange-400 uppercase tracking-wider">
               DevOps & SRE Track • Module 1 Complete
@@ -868,7 +837,7 @@ return (
             <h3 className="text-2xl font-black text-white mt-1">
               Linux System Administration Completed
             </h3>
-            <p className="text-xs md:text-sm text-stone-300 mt-2 max-w-2xl leading-relaxed">
+            <p className="text-xs md:text-sm text-neutral-300 mt-2 max-w-2xl leading-relaxed">
               From the Filesystem Hierarchy Standard, Inode vs Block Storage, and Kernel Process Scheduling to Octal
               Permissions, 6-Layer Network Diagnostics, systemd Units, journalctl Timelines, and Defensive Bash
               Automation.
@@ -877,7 +846,7 @@ return (
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <button
               onClick={() => navigate("/learning")}
-              className="rounded-xl border border-stone-700 bg-stone-800 px-4 py-2.5 text-xs font-bold text-stone-200 hover:bg-stone-700 transition"
+              className="rounded-xl border border-[#3F3F46] bg-[#262626] px-4 py-2.5 text-xs font-bold text-neutral-200 hover:bg-[#3F3F46] transition"
             >
               Dashboard
             </button>

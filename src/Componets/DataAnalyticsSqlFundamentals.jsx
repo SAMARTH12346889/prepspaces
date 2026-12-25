@@ -233,12 +233,12 @@ export default function DataAnalyticsSqlFundamentals() {
   const activePillar = SQL_PILLARS.find((s) => s.id === selectedPillar) || SQL_PILLARS[0];
 
   return (
-    <div className="min-h-screen bg-[#faf8f4] text-[#18181b] font-sans">
+    <div className="min-h-screen bg-[#faf8f4] text-[#111111] font-sans">
       <ModuleNav track="data-analytics" currentModuleId="sql-fundamentals-for-data-analysts" />
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
         {/* Header */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 mb-4">
             <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-orange-700">
               DA M9 &middot; University-level curriculum
@@ -248,20 +248,20 @@ export default function DataAnalyticsSqlFundamentals() {
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#18181b] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#111111] tracking-tight">
             DA M9 &mdash; SQL Fundamentals for Data Analysts
           </h1>
-          <p className="mt-3 text-sm sm:text-base md:text-lg leading-relaxed text-stone-600 max-w-4xl">
+          <p className="mt-3 text-sm sm:text-base md:text-lg leading-relaxed text-[#555555] max-w-4xl">
             Theory + Practical SQL + PostgreSQL. Learn relational database architecture, schemas, keys, PostgreSQL data types, declarative querying, filtering, NULL three-valued logic, CASE expressions, aggregations, GROUP BY, HAVING, and retail product-performance analysis.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-stone-200 pt-6">
+          <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-[#E5E5E5] pt-6">
             <button
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-stone-900 text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#111111] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <BookOpen size={16} />
@@ -272,8 +272,8 @@ export default function DataAnalyticsSqlFundamentals() {
               onClick={() => setActiveTab("workbench")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "workbench"
-                  ? "bg-[#f97316] text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <Database size={16} />
@@ -286,13 +286,13 @@ export default function DataAnalyticsSqlFundamentals() {
           <DataAnalyticsSqlFundamentalsSections />
         ) : (
           <div className="space-y-8">
-            <div className="flex flex-wrap items-center gap-2 border-b border-stone-200 pb-4">
+            <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">
               <button
                 onClick={() => setActiveWorkbenchTab("pillars")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "pillars"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 1. SQL &amp; Database Pillars
@@ -301,8 +301,8 @@ export default function DataAnalyticsSqlFundamentals() {
                 onClick={() => setActiveWorkbenchTab("lab")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "lab"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 2. Retail SQL Lab Checklist
@@ -311,8 +311,8 @@ export default function DataAnalyticsSqlFundamentals() {
                 onClick={() => setActiveWorkbenchTab("code")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "code"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 3. PostgreSQL Query Reference
@@ -321,8 +321,8 @@ export default function DataAnalyticsSqlFundamentals() {
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 4. Knowledge Assessment (12 Questions)
@@ -330,10 +330,10 @@ export default function DataAnalyticsSqlFundamentals() {
             </div>
 
             {activeWorkbenchTab === "pillars" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
                 <div className="flex items-center gap-2">
-                  <Layers className="text-[#f97316]" size={20} />
-                  <h2 className="text-lg sm:text-xl font-bold text-[#18181b]">
+                  <Layers className="text-[#FF6B2C]" size={20} />
+                  <h2 className="text-lg sm:text-xl font-bold text-[#111111]">
                     PostgreSQL &amp; SQL Fundamentals Architecture
                   </h2>
                 </div>
@@ -345,23 +345,23 @@ export default function DataAnalyticsSqlFundamentals() {
                       onClick={() => setSelectedPillar(pillar.id)}
                       className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
                         selectedPillar === pillar.id
-                          ? "border-[#f97316] bg-orange-50/70 shadow-xs"
-                          : "border-stone-200 bg-stone-50 hover:bg-stone-100"
+                          ? "border-[#FF6B2C] bg-orange-50/70 shadow-xs"
+                          : "border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5]"
                       }`}
                     >
-                      <div className="font-bold text-sm text-stone-900">{pillar.title}</div>
-                      <div className="text-xs text-stone-600 mt-1">{pillar.summary}</div>
+                      <div className="font-bold text-sm text-[#111111]">{pillar.title}</div>
+                      <div className="text-xs text-[#555555] mt-1">{pillar.summary}</div>
                     </button>
                   ))}
                 </div>
 
-                <div className="rounded-2xl border border-stone-200 bg-stone-50 p-5 space-y-3">
-                  <div className="font-bold text-stone-900 text-sm sm:text-base">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 space-y-3">
+                  <div className="font-bold text-[#111111] text-sm sm:text-base">
                     {activePillar.title} &mdash; Key Mechanics
                   </div>
                   <ul className="space-y-2">
                     {activePillar.details.map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-stone-700">
+                      <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-[#555555]">
                         <CheckCircle2 size={16} className="text-emerald-600 shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </li>
@@ -372,15 +372,15 @@ export default function DataAnalyticsSqlFundamentals() {
             )}
 
             {activeWorkbenchTab === "lab" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div className="flex items-center gap-2">
-                    <ListChecks className="text-[#f97316]" size={20} />
-                    <h2 className="text-lg sm:text-xl font-bold text-[#18181b]">
+                    <ListChecks className="text-[#FF6B2C]" size={20} />
+                    <h2 className="text-lg sm:text-xl font-bold text-[#111111]">
                       DA M9 Lab &mdash; Retail Database Product Analysis
                     </h2>
                   </div>
-                  <span className="rounded-full bg-stone-100 border border-stone-200 px-3 py-1 text-xs font-bold text-stone-700">
+                  <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-xs font-bold text-[#555555]">
                     {completedLabTasks} / {SQL_LAB_TASKS.length} Completed
                   </span>
                 </div>
@@ -395,14 +395,14 @@ export default function DataAnalyticsSqlFundamentals() {
                         className={`w-full flex items-center gap-3 p-4 rounded-2xl border text-left transition-all cursor-pointer ${
                           checked
                             ? "border-emerald-300 bg-emerald-50/70"
-                            : "border-stone-200 bg-stone-50 hover:bg-stone-100"
+                            : "border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         <CheckCircle2
                           size={18}
-                          className={checked ? "text-emerald-600 shrink-0" : "text-stone-300 shrink-0"}
+                          className={checked ? "text-emerald-600 shrink-0" : "text-neutral-300 shrink-0"}
                         />
-                        <span className={`text-xs sm:text-sm font-medium ${checked ? "text-emerald-950" : "text-stone-700"}`}>
+                        <span className={`text-xs sm:text-sm font-medium ${checked ? "text-emerald-950" : "text-[#555555]"}`}>
                           {item.label}
                         </span>
                       </button>
@@ -413,25 +413,25 @@ export default function DataAnalyticsSqlFundamentals() {
             )}
 
             {activeWorkbenchTab === "code" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-4">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-4">
                 <div className="flex items-center gap-2">
-                  <Code2 className="text-[#f97316]" size={20} />
-                  <h2 className="text-lg sm:text-xl font-bold text-[#18181b]">
+                  <Code2 className="text-[#FF6B2C]" size={20} />
+                  <h2 className="text-lg sm:text-xl font-bold text-[#111111]">
                     PostgreSQL Retail Product-Performance Query
                   </h2>
                 </div>
-                <div className="rounded-2xl bg-stone-900 text-stone-100 p-5 font-mono text-xs overflow-x-auto">
+                <div className="rounded-2xl bg-[#111111] text-neutral-100 p-5 font-mono text-xs overflow-x-auto">
                   <pre className="whitespace-pre leading-relaxed">{SQL_REFERENCE_SNIPPET}</pre>
                 </div>
               </div>
             )}
 
             {activeWorkbenchTab === "quiz" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div className="flex items-center gap-2">
-                    <HelpCircle className="text-[#f97316]" size={20} />
-                    <h2 className="text-lg sm:text-xl font-bold text-[#18181b]">
+                    <HelpCircle className="text-[#FF6B2C]" size={20} />
+                    <h2 className="text-lg sm:text-xl font-bold text-[#111111]">
                       DA M9 &mdash; SQL Fundamentals Assessment
                     </h2>
                   </div>
@@ -443,7 +443,7 @@ export default function DataAnalyticsSqlFundamentals() {
                       </span>
                       <button
                         onClick={handleResetQuiz}
-                        className="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold cursor-pointer"
+                        className="px-4 py-2 rounded-xl bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555] text-xs font-bold cursor-pointer"
                       >
                         Retry Quiz
                       </button>
@@ -452,7 +452,7 @@ export default function DataAnalyticsSqlFundamentals() {
                     <button
                       onClick={handleSubmitQuiz}
                       disabled={Object.keys(answers).length < QUIZ_QUESTIONS.length}
-                      className="px-5 py-2.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] disabled:opacity-50 text-white text-xs sm:text-sm font-bold cursor-pointer"
+                      className="px-5 py-2.5 rounded-xl bg-[#FF6B2C] hover:bg-[#C2410C] disabled:opacity-50 text-white text-xs sm:text-sm font-bold cursor-pointer"
                     >
                       Submit Assessment ({Object.keys(answers).length}/{QUIZ_QUESTIONS.length})
                     </button>
@@ -464,15 +464,15 @@ export default function DataAnalyticsSqlFundamentals() {
                     const userChoice = answers[q.id];
                     const isCorrect = userChoice === q.correctIndex;
                     return (
-                      <div key={q.id} className="rounded-2xl border border-stone-200 p-5 space-y-3 bg-stone-50/50">
-                        <div className="font-bold text-sm sm:text-base text-stone-900">
+                      <div key={q.id} className="rounded-2xl border border-[#E5E5E5] p-5 space-y-3 bg-[#FAFAFA]/50">
+                        <div className="font-bold text-sm sm:text-base text-[#111111]">
                           Q{idx + 1}. {q.question}
                         </div>
 
                         <div className="space-y-2">
                           {q.options.map((opt, optIdx) => {
                             const selected = userChoice === optIdx;
-                            let btnStyle = "border-stone-200 bg-white text-stone-700 hover:bg-stone-50";
+                            let btnStyle = "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]";
                             if (showResults) {
                               if (optIdx === q.correctIndex) {
                                 btnStyle = "border-emerald-400 bg-emerald-50 text-emerald-900 font-semibold";
@@ -480,7 +480,7 @@ export default function DataAnalyticsSqlFundamentals() {
                                 btnStyle = "border-rose-300 bg-rose-50 text-rose-900";
                               }
                             } else if (selected) {
-                              btnStyle = "border-[#f97316] bg-orange-50 text-stone-900 font-semibold";
+                              btnStyle = "border-[#FF6B2C] bg-orange-50 text-[#111111] font-semibold";
                             }
 
                             return (
@@ -506,7 +506,7 @@ export default function DataAnalyticsSqlFundamentals() {
                             className={`p-3 rounded-xl text-xs ${
                               isCorrect
                                 ? "bg-emerald-50 text-emerald-900 border border-emerald-200"
-                                : "bg-stone-100 text-stone-800 border border-stone-200"
+                                : "bg-[#F4F4F5] text-[#111111] border border-[#E5E5E5]"
                             }`}
                           >
                             <strong>Explanation:</strong> {q.explanation}
@@ -522,10 +522,10 @@ export default function DataAnalyticsSqlFundamentals() {
         )}
 
         {/* Footer Navigation */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-stone-200">
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-[#E5E5E5]">
           <button
             onClick={() => navigate("/learning/data-analytics/statistical-inference-hypothesis-testing-experimentation")}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 text-xs sm:text-sm font-semibold cursor-pointer"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA] text-xs sm:text-sm font-semibold cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: DA M8 — Statistical Inference &amp; Experimentation</span>
@@ -533,7 +533,7 @@ export default function DataAnalyticsSqlFundamentals() {
 
           <button
             onClick={() => navigate("/learning/data-analytics/sql-joins-subqueries-business-data-analysis")}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#f97316] text-white hover:bg-orange-600 text-xs sm:text-sm font-semibold cursor-pointer"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF6B2C] text-white hover:bg-orange-600 text-xs sm:text-sm font-semibold cursor-pointer"
           >
             <span>Next: DA M10 — SQL Joins, Subqueries &amp; Business Data Analysis</span>
             <ArrowRight size={16} />

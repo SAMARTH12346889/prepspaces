@@ -1,92 +1,44 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import Logo from "../Componets/Logo";
-import { ArrowLeft, BookOpen, Compass, Home } from "lucide-react";
+import SiteHeader from "../Componets/SiteHeader";
+import SiteFooter from "../Componets/SiteFooter";
+import { ArrowLeft, BookOpen } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#1c1917] flex flex-col justify-between p-4 sm:p-12 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] font-sans selection:bg-[#f97316] selection:text-white">
-      <header className="flex items-center justify-between max-w-5xl w-full mx-auto">
-        <Link to="/" className="inline-block">
-          <Logo size="md" />
-        </Link>
-        <Link
-          to="/"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-stone-600 hover:text-stone-900 transition"
-        >
-          <Home size={14} />
-          <span>Home</span>
-        </Link>
-      </header>
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-[#FF6B2C]/20 selection:text-[#111111]">
+      <SiteHeader ctaId="notfound_header_try_q1" />
 
-      <main className="max-w-xl w-full mx-auto text-center py-16">
-        <div className="inline-flex items-center justify-center h-16 w-16 rounded-2xl bg-orange-100 text-[#ea580c] font-black text-2xl font-mono mb-6 shadow-sm">
+      <main className="flex-1 max-w-xl w-full mx-auto text-center px-4 py-16 sm:py-24 ps-page-enter">
+        <div className="inline-flex items-center justify-center h-16 w-16 rounded-2xl bg-orange-50 border border-orange-200 text-[#C2410C] font-black text-2xl font-mono mb-6">
           404
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#18181b] mb-3">
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#111111] mb-3">
           Page not found
         </h1>
-        <p className="text-sm sm:text-base text-stone-600 mb-8 leading-relaxed">
-          The curriculum module, resource, or link you requested does not exist or may have been moved.
+        <p className="text-base text-[#555555] mb-8 leading-relaxed">
+          The page or lesson you requested does not exist or may have been moved.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link
             to="/"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#f97316] to-[#ea580c] px-5 py-3 text-xs sm:text-sm font-bold text-white shadow-sm hover:scale-102 transition"
+            className="w-full sm:w-auto inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#111111] hover:bg-[#262626] px-5 py-2.5 text-[15px] font-bold text-white transition-colors"
           >
-            <ArrowLeft size={16} />
+            <ArrowLeft size={16} aria-hidden="true" />
             <span>Back to Home</span>
           </Link>
           <Link
             to="/learning"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-stone-200 bg-white px-5 py-3 text-xs sm:text-sm font-bold text-stone-700 hover:bg-stone-50 transition"
+            className="w-full sm:w-auto inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#D4D4D8] bg-white hover:border-[#C2410C] px-5 py-2.5 text-[15px] font-semibold text-[#111111] transition-colors"
           >
-            <BookOpen size={16} />
-            <span>Browse Curriculum</span>
+            <BookOpen size={16} aria-hidden="true" />
+            <span>Browse tracks</span>
           </Link>
-        </div>
-
-        <div className="mt-12 pt-8 border-t border-stone-200/80 text-left">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-stone-400 mb-3">
-            Popular Learning Tracks
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-            <Link
-              to="/learning/system-design"
-              className="p-3 rounded-lg bg-white border border-stone-200/60 hover:border-orange-300 font-semibold text-stone-800 transition flex items-center gap-2"
-            >
-              <Compass size={14} className="text-[#ea580c]" />
-              <span>System Design Masterclass</span>
-            </Link>
-            <Link
-              to="/learning/devops/linux"
-              className="p-3 rounded-lg bg-white border border-stone-200/60 hover:border-orange-300 font-semibold text-stone-800 transition flex items-center gap-2"
-            >
-              <Compass size={14} className="text-[#ea580c]" />
-              <span>DevOps & SRE Track</span>
-            </Link>
-            <Link
-              to="/learning/cloud"
-              className="p-3 rounded-lg bg-white border border-stone-200/60 hover:border-orange-300 font-semibold text-stone-800 transition flex items-center gap-2"
-            >
-              <Compass size={14} className="text-[#ea580c]" />
-              <span>Cloud Computing</span>
-            </Link>
-            <Link
-              to="/learning"
-              className="p-3 rounded-lg bg-white border border-stone-200/60 hover:border-orange-300 font-semibold text-stone-800 transition flex items-center gap-2"
-            >
-              <Compass size={14} className="text-[#ea580c]" />
-              <span>Full Curriculum Directory</span>
-            </Link>
-          </div>
         </div>
       </main>
 
-      <footer className="text-center text-xs text-stone-400 max-w-5xl w-full mx-auto py-4">
-        &copy; {new Date().getFullYear()} PrepSpaces. All rights reserved.
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

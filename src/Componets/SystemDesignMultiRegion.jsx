@@ -160,22 +160,22 @@ export default function SystemDesignMultiRegion() {
       week: 1,
       readTime: "12 min",
       content: (
-        <div className="space-y-6 text-stone-800 leading-relaxed text-sm">
+        <div className="space-y-6 text-[#111111] leading-relaxed text-sm">
           <div className="rounded-2xl border border-orange-200 bg-orange-50/60 p-5">
             <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-700 block mb-1">
               Catastrophic Regional Failure Scenario
             </span>
-            <p className="text-stone-900 font-medium">
+            <p className="text-[#111111] font-medium">
               Imagine PrepSpaces is serving <strong>5,000 concurrent candidates</strong> and <strong>1,500 RPS</strong> during a nationwide placement season. Its primary cloud region (<code className="bg-white px-1.5 py-0.5 rounded text-xs text-orange-800 font-mono">us-east-1</code>) suffers a prolonged power grid failure, optical transit cut, or control-plane outage.
             </p>
-            <p className="mt-2 text-xs text-stone-700">
+            <p className="mt-2 text-xs text-[#555555]">
               The application servers, database connections, interview evaluation pipelines, and object stores in that region become completely unreachable. A well-architected distributed system must fail over to a secondary region, preserve data within defined business recovery targets, and maintain candidate session continuity.
             </p>
           </div>
 
-          <h3 className="text-lg font-bold text-stone-900 pt-2">Learning Objectives</h3>
+          <h3 className="text-lg font-bold text-[#111111] pt-2">Learning Objectives</h3>
           <p>By the end of this module, you will be equipped to:</p>
-          <ul className="list-disc pl-5 space-y-2 text-stone-700">
+          <ul className="list-disc pl-5 space-y-2 text-[#555555]">
             <li>Differentiate <strong>Availability Zones (AZs)</strong>, <strong>Geographic Cloud Regions</strong>, <strong>High Availability (HA)</strong>, and <strong>Disaster Recovery (DR)</strong>.</li>
             <li>Design and evaluate <strong>Active-Active</strong> and <strong>Active-Passive (Warm Standby, Pilot Light, Backup & Restore)</strong> topologies.</li>
             <li>Contrast <strong>Synchronous vs. Asynchronous Replication</strong> trade-offs across speed of light latency bounds.</li>
@@ -185,12 +185,12 @@ export default function SystemDesignMultiRegion() {
             <li>Establish immutable backup, Point-in-Time Recovery (PITR), and cross-region KMS key recovery procedures.</li>
           </ul>
 
-          <div className="rounded-xl border border-stone-200 bg-white p-4">
-            <h4 className="font-bold text-stone-900 mb-2 flex items-center gap-2">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-4">
+            <h4 className="font-bold text-[#111111] mb-2 flex items-center gap-2">
               <Compass size={16} className="text-orange-600" />
               Core Architectural Mindset
             </h4>
-            <p className="text-xs text-stone-600 leading-relaxed">
+            <p className="text-xs text-[#555555] leading-relaxed">
               Multi-region resilience is not a single database checkbox or DNS switch. It is an end-to-end property spanning network routing, identity and authentication providers, secret management, asynchronous queues, database replication streams, and human operational runbooks.
             </p>
           </div>
@@ -203,40 +203,40 @@ export default function SystemDesignMultiRegion() {
       week: 1,
       readTime: "14 min",
       content: (
-        <div className="space-y-6 text-stone-800 leading-relaxed text-sm">
+        <div className="space-y-6 text-[#111111] leading-relaxed text-sm">
           <p>
             Before engineering a multi-region deployment, you must master the physical and logical infrastructure hierarchy provided by cloud hyperscalers (AWS, Azure, GCP).
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-2">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
               <span className="text-xs font-mono font-bold uppercase text-orange-600 block">Single Region Failure Boundary</span>
-              <h4 className="font-bold text-stone-900 text-sm">Availability Zone (AZ)</h4>
-              <p className="text-xs text-stone-600">
+              <h4 className="font-bold text-[#111111] text-sm">Availability Zone (AZ)</h4>
+              <p className="text-xs text-[#555555]">
                 One or more discrete data centers with independent power, cooling, and physical networking within a geographic area. AZs are connected via low-latency (&lt;1–2 ms) private fiber rings.
               </p>
-              <div className="p-2.5 rounded-lg bg-stone-50 text-[11px] text-stone-700 font-mono">
+              <div className="p-2.5 rounded-lg bg-[#FAFAFA] text-[11px] text-[#555555] font-mono">
                 Scope: Data center power cut, cooling failure, rack switch failure.
               </div>
             </div>
 
-            <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-2">
-              <span className="text-xs font-mono font-bold uppercase text-blue-600 block">Geographic Failure Boundary</span>
-              <h4 className="font-bold text-stone-900 text-sm">Cloud Region</h4>
-              <p className="text-xs text-stone-600">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
+              <span className="text-xs font-mono font-bold uppercase text-[#111111] block">Geographic Failure Boundary</span>
+              <h4 className="font-bold text-[#111111] text-sm">Cloud Region</h4>
+              <p className="text-xs text-[#555555]">
                 A separate geographic territory containing 3+ isolated AZs. Regions are separated by hundreds or thousands of kilometers with network latency ranging from 30ms to 250ms RTT.
               </p>
-              <div className="p-2.5 rounded-lg bg-stone-50 text-[11px] text-stone-700 font-mono">
+              <div className="p-2.5 rounded-lg bg-[#FAFAFA] text-[11px] text-[#555555] font-mono">
                 Scope: Natural disaster, regional power blackout, regional DNS outage, fiber cuts.
               </div>
             </div>
           </div>
 
-          <h3 className="text-lg font-bold text-stone-900 pt-2">Why Not Run Everything Multi-Region?</h3>
+          <h3 className="text-lg font-bold text-[#111111] pt-2">Why Not Run Everything Multi-Region?</h3>
           <p>
             Junior engineers often assume &quot;all production systems should be active-active multi-region.&quot; In practice, cross-region replication introduces extreme operational friction:
           </p>
-          <ul className="list-disc pl-5 space-y-2 text-stone-700">
+          <ul className="list-disc pl-5 space-y-2 text-[#555555]">
             <li><strong>Speed-of-light Latency:</strong> Packets travel at ~200 km/ms in optical fiber. Synchronous replication between Northern Virginia and Frankfurt adds ~80–90 ms to every database commit.</li>
             <li><strong>Data Egress Taxation:</strong> Cross-region inter-DC data transfer incurs substantial per-gigabyte costs.</li>
             <li><strong>Deployment Complexity:</strong> Coordinating canary rollouts, database schema migrations, and version skew across geographic regions requires sophisticated orchestration.</li>
@@ -255,43 +255,43 @@ export default function SystemDesignMultiRegion() {
       week: 1,
       readTime: "15 min",
       content: (
-        <div className="space-y-6 text-stone-800 leading-relaxed text-sm">
+        <div className="space-y-6 text-[#111111] leading-relaxed text-sm">
           <p>
             Although High Availability (HA) and Disaster Recovery (DR) both defend service continuity, they address fundamentally different failure regimes and operational horizons.
           </p>
 
-          <div className="overflow-x-auto rounded-xl border border-stone-200">
+          <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-stone-100 text-stone-700 font-bold border-b border-stone-200">
+                <tr className="bg-[#F4F4F5] text-[#555555] font-bold border-b border-[#E5E5E5]">
                   <th className="p-3">Dimension</th>
                   <th className="p-3">High Availability (HA)</th>
                   <th className="p-3">Disaster Recovery (DR)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-200 font-mono text-[11px]">
-                <tr className="hover:bg-stone-50">
-                  <td className="p-3 font-bold text-stone-900 font-sans">Primary Goal</td>
+              <tbody className="divide-y divide-[#E5E5E5] font-mono text-[11px]">
+                <tr className="hover:bg-[#FAFAFA]">
+                  <td className="p-3 font-bold text-[#111111] font-sans">Primary Goal</td>
                   <td className="p-3">Minimize localized downtime (&lt; seconds/minutes)</td>
                   <td className="p-3 text-orange-700">Survive catastrophic regional loss &amp; corruption</td>
                 </tr>
-                <tr className="hover:bg-stone-50">
-                  <td className="p-3 font-bold text-stone-900 font-sans">Failure Scope</td>
+                <tr className="hover:bg-[#FAFAFA]">
+                  <td className="p-3 font-bold text-[#111111] font-sans">Failure Scope</td>
                   <td className="p-3">Host failure, AZ power failure, disk corruption</td>
                   <td className="p-3">Whole-region blackout, fiber cut, ransomware, human error</td>
                 </tr>
-                <tr className="hover:bg-stone-50">
-                  <td className="p-3 font-bold text-stone-900 font-sans">Failover Mechanism</td>
+                <tr className="hover:bg-[#FAFAFA]">
+                  <td className="p-3 font-bold text-[#111111] font-sans">Failover Mechanism</td>
                   <td className="p-3">Automatic via load balancer / cluster heartbeat</td>
                   <td className="p-3">Automated or human-authorized runbook failover</td>
                 </tr>
-                <tr className="hover:bg-stone-50">
-                  <td className="p-3 font-bold text-stone-900 font-sans">Replication Distance</td>
+                <tr className="hover:bg-[#FAFAFA]">
+                  <td className="p-3 font-bold text-[#111111] font-sans">Replication Distance</td>
                   <td className="p-3">Synchronous intra-region (&lt; 2 ms)</td>
                   <td className="p-3">Asynchronous inter-region (&gt; 30–120 ms)</td>
                 </tr>
-                <tr className="hover:bg-stone-50">
-                  <td className="p-3 font-bold text-stone-900 font-sans">Defense Against Accidental Deletion</td>
+                <tr className="hover:bg-[#FAFAFA]">
+                  <td className="p-3 font-bold text-[#111111] font-sans">Defense Against Accidental Deletion</td>
                   <td className="p-3 text-red-600 font-bold">Zero: `DROP TABLE` replicates instantly</td>
                   <td className="p-3 text-emerald-700 font-bold">Protected via Point-In-Time Recovery &amp; WORM Backups</td>
                 </tr>
@@ -299,11 +299,11 @@ export default function SystemDesignMultiRegion() {
             </table>
           </div>
 
-          <h3 className="text-lg font-bold text-stone-900 pt-2">The &quot;Replication != Backup&quot; Fallacy</h3>
+          <h3 className="text-lg font-bold text-[#111111] pt-2">The &quot;Replication != Backup&quot; Fallacy</h3>
           <p>
             Consider a DevOps engineer who accidentally executes a rogue migration:
           </p>
-          <pre className="p-3.5 rounded-xl bg-stone-900 text-amber-300 font-mono text-xs overflow-x-auto">
+          <pre className="p-3.5 rounded-xl bg-[#111111] text-amber-300 font-mono text-xs overflow-x-auto">
             TRUNCATE TABLE candidate_interviews CASCADE;
           </pre>
           <p>
@@ -321,7 +321,7 @@ export default function SystemDesignMultiRegion() {
       week: 1,
       readTime: "16 min",
       content: (
-        <div className="space-y-6 text-stone-800 leading-relaxed text-sm">
+        <div className="space-y-6 text-[#111111] leading-relaxed text-sm">
           <p>
             Disaster Recovery budgets and architectural topologies must always be derived backwards from two business metrics:
           </p>
@@ -329,8 +329,8 @@ export default function SystemDesignMultiRegion() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="p-4 rounded-xl border border-orange-200 bg-orange-50/50 space-y-2">
               <span className="text-xs font-mono font-bold uppercase text-orange-700 block">Metric 1</span>
-              <h4 className="font-bold text-stone-900 text-sm">RTO (Recovery Time Objective)</h4>
-              <p className="text-xs text-stone-700 leading-relaxed">
+              <h4 className="font-bold text-[#111111] text-sm">RTO (Recovery Time Objective)</h4>
+              <p className="text-xs text-[#555555] leading-relaxed">
                 The <strong>maximum allowable downtime duration</strong> before the service is restored to an operational state following an outage.
               </p>
               <div className="p-2 rounded bg-white text-[11px] font-mono text-orange-950 border border-orange-200">
@@ -340,8 +340,8 @@ export default function SystemDesignMultiRegion() {
 
             <div className="p-4 rounded-xl border border-red-200 bg-red-50/50 space-y-2">
               <span className="text-xs font-mono font-bold uppercase text-red-700 block">Metric 2</span>
-              <h4 className="font-bold text-stone-900 text-sm">RPO (Recovery Point Objective)</h4>
-              <p className="text-xs text-stone-700 leading-relaxed">
+              <h4 className="font-bold text-[#111111] text-sm">RPO (Recovery Point Objective)</h4>
+              <p className="text-xs text-[#555555] leading-relaxed">
                 The <strong>maximum allowable data loss window</strong> expressed as a span of time (e.g. at most 5 minutes of committed transactions lost).
               </p>
               <div className="p-2 rounded bg-white text-[11px] font-mono text-red-950 border border-red-200">
@@ -350,17 +350,17 @@ export default function SystemDesignMultiRegion() {
             </div>
           </div>
 
-          <h3 className="text-lg font-bold text-stone-900 pt-2">Interactive RTO vs. RPO Visualizer</h3>
+          <h3 className="text-lg font-bold text-[#111111] pt-2">Interactive RTO vs. RPO Visualizer</h3>
           <RtoRpoTimelineDiagram />
 
-          <h3 className="text-lg font-bold text-stone-900 pt-2">Workload Tier SLA Matrix</h3>
+          <h3 className="text-lg font-bold text-[#111111] pt-2">Workload Tier SLA Matrix</h3>
           <p>
             Enterprise systems segment microservices into tier-based recovery classifications:
           </p>
-          <div className="overflow-x-auto rounded-xl border border-stone-200">
+          <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-stone-100 text-stone-700 font-bold border-b border-stone-200">
+                <tr className="bg-[#F4F4F5] text-[#555555] font-bold border-b border-[#E5E5E5]">
                   <th className="p-3">Tier</th>
                   <th className="p-3">Workload Description</th>
                   <th className="p-3">RTO Target</th>
@@ -368,34 +368,34 @@ export default function SystemDesignMultiRegion() {
                   <th className="p-3">Target Topology</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-200 text-xs">
-                <tr className="hover:bg-stone-50">
+              <tbody className="divide-y divide-[#E5E5E5] text-xs">
+                <tr className="hover:bg-[#FAFAFA]">
                   <td className="p-3 font-mono font-bold text-red-700">Tier 0</td>
                   <td className="p-3">Live Video/Audio Interview Sessions &amp; Auth</td>
                   <td className="p-3 font-mono font-bold">5 minutes</td>
                   <td className="p-3 font-mono font-bold">&lt; 1 minute</td>
-                  <td className="p-3 text-stone-600">Active-Active / Warm Standby</td>
+                  <td className="p-3 text-[#555555]">Active-Active / Warm Standby</td>
                 </tr>
-                <tr className="hover:bg-stone-50">
+                <tr className="hover:bg-[#FAFAFA]">
                   <td className="p-3 font-mono font-bold text-orange-700">Tier 1</td>
                   <td className="p-3">Candidate Evaluation Reports &amp; Scoring</td>
                   <td className="p-3 font-mono font-bold">30 minutes</td>
                   <td className="p-3 font-mono font-bold">5 minutes</td>
-                  <td className="p-3 text-stone-600">Warm Standby (Auto-scaled)</td>
+                  <td className="p-3 text-[#555555]">Warm Standby (Auto-scaled)</td>
                 </tr>
-                <tr className="hover:bg-stone-50">
-                  <td className="p-3 font-mono font-bold text-blue-700">Tier 2</td>
+                <tr className="hover:bg-[#FAFAFA]">
+                  <td className="p-3 font-mono font-bold text-[#111111]">Tier 2</td>
                   <td className="p-3">Course Materials &amp; Public Coding Problems</td>
                   <td className="p-3 font-mono font-bold">2 hours</td>
                   <td className="p-3 font-mono font-bold">15 minutes</td>
-                  <td className="p-3 text-stone-600">Pilot Light</td>
+                  <td className="p-3 text-[#555555]">Pilot Light</td>
                 </tr>
-                <tr className="hover:bg-stone-50">
-                  <td className="p-3 font-mono font-bold text-stone-600">Tier 3</td>
+                <tr className="hover:bg-[#FAFAFA]">
+                  <td className="p-3 font-mono font-bold text-[#555555]">Tier 3</td>
                   <td className="p-3">Historical Analytics &amp; Compliance Logs</td>
                   <td className="p-3 font-mono font-bold">24 hours</td>
                   <td className="p-3 font-mono font-bold">24 hours</td>
-                  <td className="p-3 text-stone-600">Backup &amp; Restore</td>
+                  <td className="p-3 text-[#555555]">Backup &amp; Restore</td>
                 </tr>
               </tbody>
             </table>
@@ -409,52 +409,52 @@ export default function SystemDesignMultiRegion() {
       week: 1,
       readTime: "15 min",
       content: (
-        <div className="space-y-6 text-stone-800 leading-relaxed text-sm">
+        <div className="space-y-6 text-[#111111] leading-relaxed text-sm">
           <p>
             Cloud disaster recovery strategies scale along an exponential cost-versus-recovery curve. Here we analyze the two lower-cost asymmetric patterns:
           </p>
 
           <div className="space-y-6">
-            <div className="p-5 rounded-2xl border border-stone-200 bg-white space-y-3">
+            <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-white space-y-3">
               <div className="flex items-center justify-between">
-                <h4 className="font-bold text-stone-900 text-base">Pattern A: Backup and Restore</h4>
+                <h4 className="font-bold text-[#111111] text-base">Pattern A: Backup and Restore</h4>
                 <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
                   Lowest Cost ($) · RTO: Hours to Days
                 </span>
               </div>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <p className="text-xs text-[#555555] leading-relaxed">
                 In normal operation, Region B runs <strong>zero compute resources</strong>. Automated database snapshots, WAL archives, and IaC Terraform templates are replicated into cross-region object storage (e.g. S3 Cross-Region Replication).
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-2">
-                <div className="p-3 rounded-xl bg-stone-50 border border-stone-100">
-                  <strong className="text-stone-900 block mb-1 text-xs">Pros:</strong>
-                  <span className="text-stone-600">Near-zero ongoing standby compute cost. Minimal cross-region data transfer tax.</span>
+                <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <strong className="text-[#111111] block mb-1 text-xs">Pros:</strong>
+                  <span className="text-[#555555]">Near-zero ongoing standby compute cost. Minimal cross-region data transfer tax.</span>
                 </div>
-                <div className="p-3 rounded-xl bg-stone-50 border border-stone-100">
-                  <strong className="text-stone-900 block mb-1 text-xs">Cons:</strong>
-                  <span className="text-stone-600">Very long RTO (restoring multi-terabyte databases takes hours). High risk of provisioning quota limits in secondary region during a massive regional disaster.</span>
+                <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <strong className="text-[#111111] block mb-1 text-xs">Cons:</strong>
+                  <span className="text-[#555555]">Very long RTO (restoring multi-terabyte databases takes hours). High risk of provisioning quota limits in secondary region during a massive regional disaster.</span>
                 </div>
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl border border-stone-200 bg-white space-y-3">
+            <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-white space-y-3">
               <div className="flex items-center justify-between">
-                <h4 className="font-bold text-stone-900 text-base">Pattern B: Pilot Light</h4>
-                <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">
+                <h4 className="font-bold text-[#111111] text-base">Pattern B: Pilot Light</h4>
+                <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[#F4F4F5] text-[#111111]">
                   Moderate Cost ($$) · RTO: 30–60 mins
                 </span>
               </div>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <p className="text-xs text-[#555555] leading-relaxed">
                 Like a gas furnace pilot light, the core stateful foundation is kept permanently ignited in Region B. The database replica runs continuously applying replication logs, and VPCs, secrets, and KMS keys exist. However, the compute fleet (Kubernetes clusters, worker nodes) is kept scaled to 0 or 1 minimum instance.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-2">
-                <div className="p-3 rounded-xl bg-stone-50 border border-stone-100">
-                  <strong className="text-stone-900 block mb-1 text-xs">Pros:</strong>
-                  <span className="text-stone-600">Continuous database sync keeps RPO very low (seconds to minutes). No need to restore terabytes of data from backup storage.</span>
+                <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <strong className="text-[#111111] block mb-1 text-xs">Pros:</strong>
+                  <span className="text-[#555555]">Continuous database sync keeps RPO very low (seconds to minutes). No need to restore terabytes of data from backup storage.</span>
                 </div>
-                <div className="p-3 rounded-xl bg-stone-50 border border-stone-100">
-                  <strong className="text-stone-900 block mb-1 text-xs">Cons:</strong>
-                  <span className="text-stone-600">Scaling the compute cluster from 0 to 500 instances takes 15–30 minutes, during which users encounter errors.</span>
+                <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <strong className="text-[#111111] block mb-1 text-xs">Cons:</strong>
+                  <span className="text-[#555555]">Scaling the compute cluster from 0 to 500 instances takes 15–30 minutes, during which users encounter errors.</span>
                 </div>
               </div>
             </div>
@@ -468,7 +468,7 @@ export default function SystemDesignMultiRegion() {
       week: 1,
       readTime: "16 min",
       content: (
-        <div className="space-y-6 text-stone-800 leading-relaxed text-sm">
+        <div className="space-y-6 text-[#111111] leading-relaxed text-sm">
           <p>
             For enterprise SaaS applications with strict RTO SLAs (&lt; 15 minutes), high-availability multi-region patterns are required:
           </p>
@@ -476,14 +476,14 @@ export default function SystemDesignMultiRegion() {
           <MultiRegionPatternsDiagram />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4">
-            <div className="p-5 rounded-2xl border border-stone-200 bg-white space-y-3">
+            <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-white space-y-3">
               <div className="flex items-center justify-between">
-                <h4 className="font-bold text-stone-900 text-sm">Pattern C: Warm Standby (Active-Passive)</h4>
+                <h4 className="font-bold text-[#111111] text-sm">Pattern C: Warm Standby (Active-Passive)</h4>
                 <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-orange-100 text-orange-800">
                   RTO: 5–15 mins
                 </span>
               </div>
-              <p className="text-xs text-stone-600">
+              <p className="text-xs text-[#555555]">
                 Region B runs a fully functional, running deployment at reduced capacity (e.g. 20–30% of production traffic capacity). The database replica receives continuous streaming replication. Health checks detect Region A failure, traffic flips via DNS/Anycast, and auto-scalers expand Region B to 100% capacity.
               </p>
               <div className="p-2.5 rounded-lg bg-orange-50/70 border border-orange-200 text-xs text-orange-950 font-mono">
@@ -491,17 +491,17 @@ export default function SystemDesignMultiRegion() {
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl border border-stone-200 bg-white space-y-3">
+            <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-white space-y-3">
               <div className="flex items-center justify-between">
-                <h4 className="font-bold text-stone-900 text-sm">Pattern D: Active-Active (Multi-Region)</h4>
-                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-purple-100 text-purple-800">
+                <h4 className="font-bold text-[#111111] text-sm">Pattern D: Active-Active (Multi-Region)</h4>
+                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#FFF4EE] text-[#C2410C]">
                   RTO: ~0 mins (Instant)
                 </span>
               </div>
-              <p className="text-xs text-stone-600">
+              <p className="text-xs text-[#555555]">
                 Both Region A and Region B simultaneously serve live production traffic. Global traffic controllers route users to their nearest healthy edge. If Region A goes dark, edge routers immediately redirect all incoming requests to Region B without human intervention.
               </p>
-              <div className="p-2.5 rounded-lg bg-purple-50/70 border border-purple-200 text-xs text-purple-950 font-mono">
+              <div className="p-2.5 rounded-lg bg-[#FFF4EE]/70 border border-[#FFD4C0] text-xs text-[#9A3412] font-mono">
                 Trade-off: Extremely high complexity, write conflict resolution, cross-region replication lag.
               </div>
             </div>
@@ -515,48 +515,48 @@ export default function SystemDesignMultiRegion() {
       week: 1,
       readTime: "14 min",
       content: (
-        <div className="space-y-6 text-stone-800 leading-relaxed text-sm">
+        <div className="space-y-6 text-[#111111] leading-relaxed text-sm">
           <p>
             Replication is the transmission and application of database transaction logs (Write-Ahead Logs / WAL / binlog) across discrete database nodes:
           </p>
 
-          <div className="p-5 rounded-2xl border border-stone-200 bg-[#faf8f4] space-y-4">
-            <h4 className="font-bold text-stone-900 text-sm flex items-center gap-2">
+          <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] space-y-4">
+            <h4 className="font-bold text-[#111111] text-sm flex items-center gap-2">
               <Database size={16} className="text-orange-600" />
               The Write-Ahead Log (WAL) Streaming Pipeline
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 text-center text-xs font-mono">
-              <div className="p-3 rounded-xl bg-white border border-stone-200">
-                <span className="text-[10px] text-stone-500 block">Step 1</span>
-                <span className="font-bold text-stone-800">Commit to WAL</span>
-                <span className="text-[10px] text-stone-500 block mt-1">Region A Disk</span>
+              <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+                <span className="text-[10px] text-[#6B6B6B] block">Step 1</span>
+                <span className="font-bold text-[#111111]">Commit to WAL</span>
+                <span className="text-[10px] text-[#6B6B6B] block mt-1">Region A Disk</span>
               </div>
-              <div className="p-3 rounded-xl bg-white border border-stone-200">
-                <span className="text-[10px] text-stone-500 block">Step 2</span>
-                <span className="font-bold text-stone-800">WAL Sender</span>
-                <span className="text-[10px] text-stone-500 block mt-1">TCP Transmit</span>
+              <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+                <span className="text-[10px] text-[#6B6B6B] block">Step 2</span>
+                <span className="font-bold text-[#111111]">WAL Sender</span>
+                <span className="text-[10px] text-[#6B6B6B] block mt-1">TCP Transmit</span>
               </div>
-              <div className="p-3 rounded-xl bg-white border border-stone-200">
-                <span className="text-[10px] text-stone-500 block">Step 3</span>
-                <span className="font-bold text-stone-800">WAL Receiver</span>
-                <span className="text-[10px] text-stone-500 block mt-1">Region B Buffer</span>
+              <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+                <span className="text-[10px] text-[#6B6B6B] block">Step 3</span>
+                <span className="font-bold text-[#111111]">WAL Receiver</span>
+                <span className="text-[10px] text-[#6B6B6B] block mt-1">Region B Buffer</span>
               </div>
-              <div className="p-3 rounded-xl bg-white border border-stone-200">
-                <span className="text-[10px] text-stone-500 block">Step 4</span>
-                <span className="font-bold text-stone-800">WAL Applier</span>
-                <span className="text-[10px] text-stone-500 block mt-1">Replay on Disk</span>
+              <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+                <span className="text-[10px] text-[#6B6B6B] block">Step 4</span>
+                <span className="font-bold text-[#111111]">WAL Applier</span>
+                <span className="text-[10px] text-[#6B6B6B] block mt-1">Replay on Disk</span>
               </div>
             </div>
           </div>
 
-          <h3 className="text-lg font-bold text-stone-900 pt-2">The Four Durability Boundaries</h3>
+          <h3 className="text-lg font-bold text-[#111111] pt-2">The Four Durability Boundaries</h3>
           <p>
             When a replica acknowledges replication, what did it actually guarantee?
           </p>
-          <ul className="list-disc pl-5 space-y-2 text-stone-700">
+          <ul className="list-disc pl-5 space-y-2 text-[#555555]">
             <li><strong>Received in Memory:</strong> Packet received by OS network buffer in Region B. If the host reboots, unwritten data is lost.</li>
             <li><strong>Written to Disk:</strong> The WAL stream is written to Region B&apos;s disk buffer (paged into kernel cache).</li>
-            <li><strong>Fsync to Disk:</strong> The replica explicitly issues <code className="bg-stone-100 px-1 py-0.5 rounded text-xs font-mono">fsync()</code> ensuring data survives a hard power cut.</li>
+            <li><strong>Fsync to Disk:</strong> The replica explicitly issues <code className="bg-[#F4F4F5] px-1 py-0.5 rounded text-xs font-mono">fsync()</code> ensuring data survives a hard power cut.</li>
             <li><strong>Applied to State Machine:</strong> The database engine replays the WAL into the database buffer pool and indexes, making the new rows visible to SELECT queries.</li>
           </ul>
         </div>
@@ -569,47 +569,47 @@ export default function SystemDesignMultiRegion() {
       week: 2,
       readTime: "16 min",
       content: (
-        <div className="space-y-6 text-stone-800 leading-relaxed text-sm">
+        <div className="space-y-6 text-[#111111] leading-relaxed text-sm">
           <p>
             The fundamental trade-off between synchronous and asynchronous replication boils down to <strong>Write Latency vs. Potential Data Loss</strong>:
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-2">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
               <span className="text-xs font-mono font-bold uppercase text-emerald-700 block">Zero RPO Mode</span>
-              <h4 className="font-bold text-stone-900 text-sm">Synchronous Replication</h4>
-              <p className="text-xs text-stone-600">
+              <h4 className="font-bold text-[#111111] text-sm">Synchronous Replication</h4>
+              <p className="text-xs text-[#555555]">
                 The primary blocks the client thread until the remote replica explicitly confirms it has durably written the transaction to disk.
               </p>
-              <div className="p-2 rounded bg-stone-50 text-[11px] font-mono text-stone-700">
+              <div className="p-2 rounded bg-[#FAFAFA] text-[11px] font-mono text-[#555555]">
                 Penalty: Commits incur full Round Trip Time (RTT). E.g. US to Europe = +80ms to every write.
               </div>
             </div>
 
-            <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-2">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
               <span className="text-xs font-mono font-bold uppercase text-orange-700 block">Low Latency Mode</span>
-              <h4 className="font-bold text-stone-900 text-sm">Asynchronous Replication</h4>
-              <p className="text-xs text-stone-600">
+              <h4 className="font-bold text-[#111111] text-sm">Asynchronous Replication</h4>
+              <p className="text-xs text-[#555555]">
                 The primary commits to its local WAL and returns HTTP 200 immediately. WAL chunks are streamed in the background.
               </p>
-              <div className="p-2 rounded bg-stone-50 text-[11px] font-mono text-stone-700">
+              <div className="p-2 rounded bg-[#FAFAFA] text-[11px] font-mono text-[#555555]">
                 Risk: If primary is destroyed, un-replicated WAL in flight is lost (RPO gap).
               </div>
             </div>
           </div>
 
-          <h3 className="text-lg font-bold text-stone-900 pt-2">Mathematical Backlog Accumulation Formula</h3>
+          <h3 className="text-lg font-bold text-[#111111] pt-2">Mathematical Backlog Accumulation Formula</h3>
           <p>
             When write demand temporarily exceeds the replica&apos;s apply throughput, unreplicated backlog accumulates according to:
           </p>
-          <div className="p-4 rounded-xl bg-stone-900 text-amber-300 font-mono text-center text-sm">
+          <div className="p-4 rounded-xl bg-[#111111] text-amber-300 font-mono text-center text-sm">
             {"Backlog Accumulation = (WriteRate_primary - ApplyRate_replica) * Δt"}
           </div>
 
-          <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 text-xs space-y-1">
-            <div className="font-bold text-stone-900">PostgreSQL Streaming Replication Default:</div>
-            <p className="text-stone-600">
-              In PostgreSQL, <code className="bg-white px-1.5 py-0.5 rounded border border-stone-200 font-mono">synchronous_commit = off</code> or asynchronous streaming is the default. To enable cross-region zero-loss replication, you configure <code className="bg-white px-1.5 py-0.5 rounded border border-stone-200 font-mono">synchronous_commit = on</code> and set <code className="bg-white px-1.5 py-0.5 rounded border border-stone-200 font-mono">synchronous_standby_names = &apos;standby_region_b&apos;</code>.
+          <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] text-xs space-y-1">
+            <div className="font-bold text-[#111111]">PostgreSQL Streaming Replication Default:</div>
+            <p className="text-[#555555]">
+              In PostgreSQL, <code className="bg-white px-1.5 py-0.5 rounded border border-[#E5E5E5] font-mono">synchronous_commit = off</code> or asynchronous streaming is the default. To enable cross-region zero-loss replication, you configure <code className="bg-white px-1.5 py-0.5 rounded border border-[#E5E5E5] font-mono">synchronous_commit = on</code> and set <code className="bg-white px-1.5 py-0.5 rounded border border-[#E5E5E5] font-mono">synchronous_standby_names = &apos;standby_region_b&apos;</code>.
             </p>
           </div>
         </div>
@@ -621,15 +621,15 @@ export default function SystemDesignMultiRegion() {
       week: 2,
       readTime: "15 min",
       content: (
-        <div className="space-y-6 text-stone-800 leading-relaxed text-sm">
+        <div className="space-y-6 text-[#111111] leading-relaxed text-sm">
           <p>
             Designing multi-region data topologies requires deciding which node possesses authority to accept mutating SQL transactions:
           </p>
 
           <div className="space-y-4">
-            <div className="p-4 rounded-xl border border-stone-200 bg-white">
-              <h4 className="font-bold text-stone-900 text-sm">Strategy 1: Single-Primary with Cross-Region Read Replica</h4>
-              <p className="text-xs text-stone-600 mt-1">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
+              <h4 className="font-bold text-[#111111] text-sm">Strategy 1: Single-Primary with Cross-Region Read Replica</h4>
+              <p className="text-xs text-[#555555] mt-1">
                 Only Region A accepts writes. Region B maintains an asynchronous read-only standby. All mutations from Region B are proxied back to Region A over an internal private backbone.
               </p>
               <div className="mt-2 text-[11px] font-mono text-emerald-700 bg-emerald-50 p-2 rounded">
@@ -637,9 +637,9 @@ export default function SystemDesignMultiRegion() {
               </div>
             </div>
 
-            <div className="p-4 rounded-xl border border-stone-200 bg-white">
-              <h4 className="font-bold text-stone-900 text-sm">Strategy 2: Multi-Leader (Bidirectional Active-Active)</h4>
-              <p className="text-xs text-stone-600 mt-1">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
+              <h4 className="font-bold text-[#111111] text-sm">Strategy 2: Multi-Leader (Bidirectional Active-Active)</h4>
+              <p className="text-xs text-[#555555] mt-1">
                 Both Region A and Region B accept local writes simultaneously, then asynchronously replicate WAL mutations to each other.
               </p>
               <div className="mt-2 text-[11px] font-mono text-amber-700 bg-amber-50 p-2 rounded">
@@ -647,12 +647,12 @@ export default function SystemDesignMultiRegion() {
               </div>
             </div>
 
-            <div className="p-4 rounded-xl border border-stone-200 bg-white">
-              <h4 className="font-bold text-stone-900 text-sm">Strategy 3: Multi-Writer with Partitioned Geographic Ownership</h4>
-              <p className="text-xs text-stone-600 mt-1">
-                Records are partitioned deterministically by geographic tenant or customer ID. European candidates (<code className="bg-stone-100 px-1 py-0.5 rounded font-mono">region_eu</code>) write strictly to Frankfurt; North American candidates write strictly to Virginia.
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
+              <h4 className="font-bold text-[#111111] text-sm">Strategy 3: Multi-Writer with Partitioned Geographic Ownership</h4>
+              <p className="text-xs text-[#555555] mt-1">
+                Records are partitioned deterministically by geographic tenant or customer ID. European candidates (<code className="bg-[#F4F4F5] px-1 py-0.5 rounded font-mono">region_eu</code>) write strictly to Frankfurt; North American candidates write strictly to Virginia.
               </p>
-              <div className="mt-2 text-[11px] font-mono text-blue-700 bg-blue-50 p-2 rounded">
+              <div className="mt-2 text-[11px] font-mono text-[#111111] bg-[#FAFAFA] p-2 rounded">
                 Benefit: Eliminates write conflicts entirely while preserving sub-10ms local write latency.
               </div>
             </div>
@@ -666,15 +666,15 @@ export default function SystemDesignMultiRegion() {
       week: 2,
       readTime: "15 min",
       content: (
-        <div className="space-y-6 text-stone-800 leading-relaxed text-sm">
+        <div className="space-y-6 text-[#111111] leading-relaxed text-sm">
           <p>
             When multiple regions accept concurrent modifications for the same database row, conflicting updates inevitably collide:
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-2">
-              <h4 className="font-bold text-stone-900 text-sm">Last-Write-Wins (LWW)</h4>
-              <p className="text-xs text-stone-600">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
+              <h4 className="font-bold text-[#111111] text-sm">Last-Write-Wins (LWW)</h4>
+              <p className="text-xs text-[#555555]">
                 The database compares physical timestamps attached to mutations and accepts whichever is larger.
               </p>
               <div className="p-2 rounded bg-red-50 text-[11px] text-red-900 font-mono">
@@ -682,32 +682,32 @@ export default function SystemDesignMultiRegion() {
               </div>
             </div>
 
-            <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-2">
-              <h4 className="font-bold text-stone-900 text-sm">Version Vectors &amp; Detection</h4>
-              <p className="text-xs text-stone-600">
-                Every mutation increments a regional version counter vector: <code className="bg-stone-100 px-1 py-0.5 rounded font-mono">[A:2, B:1]</code>.
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
+              <h4 className="font-bold text-[#111111] text-sm">Version Vectors &amp; Detection</h4>
+              <p className="text-xs text-[#555555]">
+                Every mutation increments a regional version counter vector: <code className="bg-[#F4F4F5] px-1 py-0.5 rounded font-mono">[A:2, B:1]</code>.
               </p>
               <div className="p-2 rounded bg-emerald-50 text-[11px] text-emerald-900 font-mono">
                 Benefit: Detects concurrent causality without relying on wall-clock synchrony.
               </div>
             </div>
 
-            <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-2">
-              <h4 className="font-bold text-stone-900 text-sm">Application-Level Merges</h4>
-              <p className="text-xs text-stone-600">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
+              <h4 className="font-bold text-[#111111] text-sm">Application-Level Merges</h4>
+              <p className="text-xs text-[#555555]">
                 Instead of blind row replacement, individual non-overlapping fields are merged (e.g. updating telephone vs. updating home address).
               </p>
-              <div className="p-2 rounded bg-blue-50 text-[11px] text-blue-900 font-mono">
+              <div className="p-2 rounded bg-[#FAFAFA] text-[11px] text-[#111111] font-mono">
                 Best Practice: Preserves granular user updates without database corruption.
               </div>
             </div>
 
-            <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-2">
-              <h4 className="font-bold text-stone-900 text-sm">CRDTs (Conflict-free Types)</h4>
-              <p className="text-xs text-stone-600">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
+              <h4 className="font-bold text-[#111111] text-sm">CRDTs (Conflict-free Types)</h4>
+              <p className="text-xs text-[#555555]">
                 Mathematical data structures (P-N Counters, OR-Sets) whose operations are associative, commutative, and idempotent.
               </p>
-              <div className="p-2 rounded bg-purple-50 text-[11px] text-purple-900 font-mono">
+              <div className="p-2 rounded bg-[#FFF4EE] text-[11px] text-[#9A3412] font-mono">
                 Guarantee: All replicas mathematically converge to the identical state regardless of delivery order.
               </div>
             </div>
@@ -721,7 +721,7 @@ export default function SystemDesignMultiRegion() {
       week: 2,
       readTime: "15 min",
       content: (
-        <div className="space-y-6 text-stone-800 leading-relaxed text-sm">
+        <div className="space-y-6 text-[#111111] leading-relaxed text-sm">
           <p>
             When candidate updates flow through asynchronous cross-region replicas, users may experience anomalous read staleness:
           </p>
@@ -730,33 +730,33 @@ export default function SystemDesignMultiRegion() {
             <strong>The Stale Read Scenario:</strong> A candidate submits their coding interview answer in Region A. They immediately refresh their browser, which connects to Region B. Because of 500ms replication lag, the dashboard shows &quot;Incomplete / Unsubmitted&quot;. The candidate panics and submits a duplicate attempt.
           </div>
 
-          <h3 className="text-lg font-bold text-stone-900 pt-2">Proven Consistency Engineering Patterns</h3>
+          <h3 className="text-lg font-bold text-[#111111] pt-2">Proven Consistency Engineering Patterns</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-1.5">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-1.5">
               <span className="text-xs font-bold text-orange-600 font-mono">1. Read-Your-Writes Consistency</span>
-              <p className="text-xs text-stone-600">
+              <p className="text-xs text-[#555555]">
                 After a client writes to Region A, the API gateway sets a sticky cookie containing the transaction LSN. For the next 60 seconds, all reads from that user are pinned to Region A or checked against replica LSN.
               </p>
             </div>
 
-            <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-1.5">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-1.5">
               <span className="text-xs font-bold text-orange-600 font-mono">2. Bounded Staleness Routing</span>
-              <p className="text-xs text-stone-600">
+              <p className="text-xs text-[#555555]">
                 Replicas advertise their current replication delay in milliseconds via health checks. The load balancer drops replicas from read rotation if lag exceeds 5 seconds.
               </p>
             </div>
 
-            <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-1.5">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-1.5">
               <span className="text-xs font-bold text-orange-600 font-mono">3. Primary Reads for Critical Paths</span>
-              <p className="text-xs text-stone-600">
+              <p className="text-xs text-[#555555]">
                 Financial charges, hiring offers, and interview grading read directly from the authoritative primary database, bypassing stale read replicas.
               </p>
             </div>
 
-            <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-1.5">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-1.5">
               <span className="text-xs font-bold text-orange-600 font-mono">4. Idempotency Keys in Mutation Headers</span>
-              <p className="text-xs text-stone-600">
-                Every write includes an <code className="bg-stone-100 px-1 py-0.5 rounded font-mono">X-Idempotency-Key: uuid</code>. If network retries or failover reroute requests, duplicate transactions are safely de-duplicated.
+              <p className="text-xs text-[#555555]">
+                Every write includes an <code className="bg-[#F4F4F5] px-1 py-0.5 rounded font-mono">X-Idempotency-Key: uuid</code>. If network retries or failover reroute requests, duplicate transactions are safely de-duplicated.
               </p>
             </div>
           </div>
@@ -769,18 +769,18 @@ export default function SystemDesignMultiRegion() {
       week: 2,
       readTime: "18 min",
       content: (
-        <div className="space-y-6 text-stone-800 leading-relaxed text-sm">
+        <div className="space-y-6 text-[#111111] leading-relaxed text-sm">
           <p>
             Failover is the controlled promotion of a recovery environment to active status. Executing failover without split-brain defense is catastrophic:
           </p>
 
           <RegionalFailoverDiagram />
 
-          <h3 className="text-lg font-bold text-stone-900 pt-3">The Split-Brain Catastrophe</h3>
+          <h3 className="text-lg font-bold text-[#111111] pt-3">The Split-Brain Catastrophe</h3>
           <p>
             Split-brain occurs when a transatlantic network partition separates Region A from Region B. Both regions conclude the other has died:
           </p>
-          <ul className="list-disc pl-5 space-y-2 text-stone-700">
+          <ul className="list-disc pl-5 space-y-2 text-[#555555]">
             <li>Region A continues accepting writes from East Coast users.</li>
             <li>Region B promotes its replica to primary and accepts writes from European users.</li>
             <li>Both databases accumulate conflicting auto-incrementing IDs and modified rows.</li>
@@ -802,38 +802,38 @@ export default function SystemDesignMultiRegion() {
       week: 2,
       readTime: "15 min",
       content: (
-        <div className="space-y-6 text-stone-800 leading-relaxed text-sm">
+        <div className="space-y-6 text-[#111111] leading-relaxed text-sm">
           <p>
             Routing internet traffic globally requires coordinating edge DNS resolvers and Anycast BGP announcements:
           </p>
 
-          <div className="overflow-x-auto rounded-xl border border-stone-200">
+          <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-stone-100 text-stone-700 font-bold border-b border-stone-200">
+                <tr className="bg-[#F4F4F5] text-[#555555] font-bold border-b border-[#E5E5E5]">
                   <th className="p-3">Routing Policy</th>
                   <th className="p-3">Mechanism</th>
                   <th className="p-3">Primary Use Case</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-200 text-xs">
-                <tr className="hover:bg-stone-50">
-                  <td className="p-3 font-mono font-bold text-stone-900">Latency-Based Routing</td>
+              <tbody className="divide-y divide-[#E5E5E5] text-xs">
+                <tr className="hover:bg-[#FAFAFA]">
+                  <td className="p-3 font-mono font-bold text-[#111111]">Latency-Based Routing</td>
                   <td className="p-3">DNS responds with IP of region with lowest measured RTT</td>
                   <td className="p-3">Active-Active global performance optimization</td>
                 </tr>
-                <tr className="hover:bg-stone-50">
-                  <td className="p-3 font-mono font-bold text-stone-900">Geolocation / Geo-Proximity</td>
+                <tr className="hover:bg-[#FAFAFA]">
+                  <td className="p-3 font-mono font-bold text-[#111111]">Geolocation / Geo-Proximity</td>
                   <td className="p-3">Maps client IP to geographic country/continent coordinates</td>
                   <td className="p-3">GDPR data sovereignty &amp; partitioned writes</td>
                 </tr>
-                <tr className="hover:bg-stone-50">
-                  <td className="p-3 font-mono font-bold text-stone-900">Priority Failover</td>
+                <tr className="hover:bg-[#FAFAFA]">
+                  <td className="p-3 font-mono font-bold text-[#111111]">Priority Failover</td>
                   <td className="p-3">Primary record active; switches to standby if health check fails</td>
                   <td className="p-3">Warm Standby &amp; Active-Passive DR</td>
                 </tr>
-                <tr className="hover:bg-stone-50">
-                  <td className="p-3 font-mono font-bold text-stone-900">Anycast IP Routing</td>
+                <tr className="hover:bg-[#FAFAFA]">
+                  <td className="p-3 font-mono font-bold text-[#111111]">Anycast IP Routing</td>
                   <td className="p-3">Single IP advertised via BGP from hundreds of edge PoPs</td>
                   <td className="p-3">Cloudflare / AWS Global Accelerator instant failover</td>
                 </tr>
@@ -841,11 +841,11 @@ export default function SystemDesignMultiRegion() {
             </table>
           </div>
 
-          <h3 className="text-lg font-bold text-stone-900 pt-2">Why Shallow Health Checks Cause Outages</h3>
+          <h3 className="text-lg font-bold text-[#111111] pt-2">Why Shallow Health Checks Cause Outages</h3>
           <p>
-            A shallow health check simply pings <code className="bg-stone-100 px-1.5 py-0.5 rounded font-mono">GET /healthz</code> returning HTTP 200 from an Nginx web server. If the underlying PostgreSQL primary exhausts its connection pool or deadlocks, the shallow health check continues reporting &quot;HEALTHY&quot; while 100% of user transactions fail.
+            A shallow health check simply pings <code className="bg-[#F4F4F5] px-1.5 py-0.5 rounded font-mono">GET /healthz</code> returning HTTP 200 from an Nginx web server. If the underlying PostgreSQL primary exhausts its connection pool or deadlocks, the shallow health check continues reporting &quot;HEALTHY&quot; while 100% of user transactions fail.
           </p>
-          <div className="p-3.5 rounded-xl bg-stone-900 text-emerald-400 font-mono text-xs overflow-x-auto">
+          <div className="p-3.5 rounded-xl bg-[#111111] text-emerald-400 font-mono text-xs overflow-x-auto">
             // Deep Health Check Response Structure
             <br />
             &#123;
@@ -869,14 +869,14 @@ export default function SystemDesignMultiRegion() {
       week: 2,
       readTime: "17 min",
       content: (
-        <div className="space-y-6 text-stone-800 leading-relaxed text-sm">
+        <div className="space-y-6 text-[#111111] leading-relaxed text-sm">
           <p>
             Disaster recovery plans fail most frequently due to <strong>Configuration Drift</strong> between the primary and standby environments:
           </p>
 
-          <div className="rounded-xl border border-stone-200 bg-white p-4 space-y-2">
-            <h4 className="font-bold text-stone-900 text-sm">The 5 Culprits of Configuration Drift</h4>
-            <ul className="list-disc pl-5 space-y-1.5 text-xs text-stone-600">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-4 space-y-2">
+            <h4 className="font-bold text-[#111111] text-sm">The 5 Culprits of Configuration Drift</h4>
+            <ul className="list-disc pl-5 space-y-1.5 text-xs text-[#555555]">
               <li><strong>Missing Secrets &amp; KMS Keys:</strong> Region B lacks the decryption key to unwrap database passwords or JWT tokens.</li>
               <li><strong>Schema Migration Skew:</strong> Region A received table migration v42; Region B standby database was not updated.</li>
               <li><strong>Third-Party IP Whitelists:</strong> Payment gateways whitelist Region A NAT Gateway IPs but reject traffic from Region B.</li>
@@ -885,10 +885,10 @@ export default function SystemDesignMultiRegion() {
             </ul>
           </div>
 
-          <h3 className="text-lg font-bold text-stone-900 pt-2">The PrepSpaces Case Study Summary</h3>
+          <h3 className="text-lg font-bold text-[#111111] pt-2">The PrepSpaces Case Study Summary</h3>
           <div className="p-4 rounded-xl border border-orange-200 bg-orange-50/60 text-xs space-y-2">
             <div className="font-bold text-orange-900 text-sm">Final PrepSpaces Architectural Blueprint</div>
-            <p className="text-stone-800">
+            <p className="text-[#111111]">
               <strong>Primary:</strong> <code className="font-mono">us-east-1</code> (5,000 active interview sessions, 1,500 RPS).
               <br />
               <strong>Secondary:</strong> <code className="font-mono">eu-central-1</code> (Warm standby running 25% compute fleet, async streaming database replica).
@@ -911,7 +911,7 @@ export default function SystemDesignMultiRegion() {
     return <ModuleErrorState track="system-design" currentModuleId="multi-region" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-stone-900 font-sans pb-20">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] font-sans pb-20">
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6">
         {/* Top Module Navigation Bar */}
@@ -922,7 +922,7 @@ return (
 
         {/* Module Header & Breadcrumb */}
         <div className="mb-6">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-stone-500 mb-2">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#6B6B6B] mb-2">
             <span>System Design Masterclass</span>
             <span>&bull;</span>
             <span className="text-orange-600 font-bold">Module 16</span>
@@ -932,16 +932,16 @@ return (
 
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#111111] tracking-tight">
                 Multi-Region Systems, Replication Strategies &amp; Disaster Recovery
               </h1>
-              <p className="text-xs sm:text-sm text-stone-600 mt-1 max-w-3xl leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#555555] mt-1 max-w-3xl leading-relaxed">
                 Design fault-tolerant architectures capable of surviving complete cloud region blackouts. Master RTO vs. RPO trade-offs, synchronous vs. asynchronous replication lag, split-brain prevention, and production failover runbooks.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 bg-white text-xs font-mono font-bold text-stone-700 shadow-2xs">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E5E5E5] bg-white text-xs font-mono font-bold text-[#555555] shadow-2xs">
                 <Clock size={13} className="text-orange-600" />
                 35–45 study hrs
               </span>
@@ -954,7 +954,7 @@ return (
         </div>
 
         {/* Primary Tab Navigation */}
-        <div className="flex items-center gap-1 overflow-x-auto border-b border-stone-200 pb-2 mb-6 scrollbar-none text-xs font-bold">
+        <div className="flex items-center gap-1 overflow-x-auto border-b border-[#E5E5E5] pb-2 mb-6 scrollbar-none text-xs font-bold">
           {[
             { id: "curriculum", label: "Curriculum & Lessons", icon: BookOpen },
             { id: "simulators", label: "Interactive Simulators", icon: Sliders },
@@ -972,11 +972,11 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-xl transition cursor-pointer whitespace-nowrap ${
                   isActive
-                    ? "bg-stone-900 text-white shadow-xs"
-                    : "text-stone-600 hover:text-stone-900 hover:bg-stone-100"
+                    ? "bg-[#111111] text-white shadow-xs"
+                    : "text-[#555555] hover:text-[#111111] hover:bg-[#F4F4F5]"
                 }`}
               >
-                <Icon size={14} className={isActive ? "text-orange-400" : "text-stone-500"} />
+                <Icon size={14} className={isActive ? "text-orange-400" : "text-[#6B6B6B]"} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -991,14 +991,14 @@ return (
             {/* Left Sidebar: Week & Lesson Selector */}
             <div className="lg:col-span-4 space-y-4">
               {/* Week Toggle */}
-              <div className="grid grid-cols-2 gap-2 p-1.5 rounded-2xl border border-stone-200 bg-white">
+              <div className="grid grid-cols-2 gap-2 p-1.5 rounded-2xl border border-[#E5E5E5] bg-white">
                 <button
                   type="button"
                   onClick={() => setActiveWeek(1)}
                   className={`py-2 px-3 rounded-xl text-xs font-bold text-center transition cursor-pointer ${
                     activeWeek === 1
-                      ? "bg-stone-900 text-white shadow-xs"
-                      : "text-stone-600 hover:text-stone-900"
+                      ? "bg-[#111111] text-white shadow-xs"
+                      : "text-[#555555] hover:text-[#111111]"
                   }`}
                 >
                   Week 31: Foundations &amp; HA/DR
@@ -1008,8 +1008,8 @@ return (
                   onClick={() => setActiveWeek(2)}
                   className={`py-2 px-3 rounded-xl text-xs font-bold text-center transition cursor-pointer ${
                     activeWeek === 2
-                      ? "bg-stone-900 text-white shadow-xs"
-                      : "text-stone-600 hover:text-stone-900"
+                      ? "bg-[#111111] text-white shadow-xs"
+                      : "text-[#555555] hover:text-[#111111]"
                   }`}
                 >
                   Week 32: Replication &amp; Failover
@@ -1017,8 +1017,8 @@ return (
               </div>
 
               {/* Lesson List */}
-              <div className="rounded-2xl border border-stone-200 bg-white p-3 space-y-1">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-stone-500 px-2 block mb-1">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-white p-3 space-y-1">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6B6B6B] px-2 block mb-1">
                   {activeWeek === 1 ? "Week 31 Curriculum (7 Lessons)" : "Week 32 Curriculum (7 Lessons)"}
                 </span>
 
@@ -1034,18 +1034,18 @@ return (
                         className={`w-full text-left p-2.5 rounded-xl text-xs transition flex items-center justify-between cursor-pointer ${
                           isSelected
                             ? "bg-orange-50 border border-orange-200 font-bold text-orange-950"
-                            : "text-stone-700 hover:bg-stone-50"
+                            : "text-[#555555] hover:bg-[#FAFAFA]"
                         }`}
                       >
                         <div className="flex items-center gap-2 truncate">
                           <span
                             className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                              isSelected ? "bg-orange-600" : "bg-stone-300"
+                              isSelected ? "bg-orange-600" : "bg-[#D4D4D8]"
                             }`}
                           />
                           <span className="truncate">{data.title}</span>
                         </div>
-                        <span className="text-[10px] font-mono text-stone-400 shrink-0 ml-2">
+                        <span className="text-[10px] font-mono text-neutral-400 shrink-0 ml-2">
                           {data.readTime}
                         </span>
                       </button>
@@ -1054,12 +1054,12 @@ return (
               </div>
 
               {/* Quick Stat Card */}
-              <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-4 text-xs space-y-2">
-                <span className="font-bold text-stone-900 block flex items-center gap-1.5">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-4 text-xs space-y-2">
+                <span className="font-bold text-[#111111] block flex items-center gap-1.5">
                   <ShieldAlert size={14} className="text-orange-600" />
                   Key Takeaway
                 </span>
-                <p className="text-stone-600 text-[11px] leading-relaxed">
+                <p className="text-[#555555] text-[11px] leading-relaxed">
                   Never blindly restart a recovered primary after a regional outage. It must be resynchronized as a replica from the current authoritative primary to prevent data corruption.
                 </p>
               </div>
@@ -1067,17 +1067,17 @@ return (
 
             {/* Right Main Panel: Lesson Content */}
             <div className="lg:col-span-8">
-              <div className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8 shadow-xs">
-                <div className="flex items-center justify-between border-b border-stone-100 pb-4 mb-6">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+                <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-4 mb-6">
                   <div>
                     <span className="text-[10px] font-mono uppercase font-bold text-orange-600 tracking-wider">
                       Module 16 &bull; Lesson {activeLesson}
                     </span>
-                    <h2 className="text-xl font-bold text-stone-900 mt-1">
+                    <h2 className="text-xl font-bold text-[#111111] mt-1">
                       {lessons[activeLesson]?.title}
                     </h2>
                   </div>
-                  <span className="text-xs font-mono px-2.5 py-1 rounded-lg bg-stone-100 text-stone-600 font-bold">
+                  <span className="text-xs font-mono px-2.5 py-1 rounded-lg bg-[#F4F4F5] text-[#555555] font-bold">
                     {lessons[activeLesson]?.readTime}
                   </span>
                 </div>
@@ -1086,7 +1086,7 @@ return (
                 {lessons[activeLesson]?.content}
 
                 {/* Next / Previous Lesson Buttons */}
-                <div className="mt-8 pt-6 border-t border-stone-100 flex items-center justify-between">
+                <div className="mt-8 pt-6 border-t border-[#E5E5E5] flex items-center justify-between">
                   {(() => {
                     const keys = Object.keys(lessons);
                     const currIndex = keys.indexOf(activeLesson);
@@ -1102,7 +1102,7 @@ return (
                               setActiveLesson(prevKey);
                               setActiveWeek(lessons[prevKey].week);
                             }}
-                            className="flex items-center gap-1.5 text-xs font-bold text-stone-600 hover:text-stone-950 transition cursor-pointer"
+                            className="flex items-center gap-1.5 text-xs font-bold text-[#555555] hover:text-[#111111] transition cursor-pointer"
                           >
                             <ArrowLeft size={13} />
                             <span>Previous: {prevKey}</span>
@@ -1139,13 +1139,13 @@ return (
         {activeTab === "simulators" && (
           <div className="space-y-8">
             {/* SIMULATOR 1: RTO/RPO BUSINESS IMPACT */}
-            <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-6">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-6">
                 <div>
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
                     Interactive Simulator 1
                   </span>
-                  <h3 className="font-extrabold text-stone-900 text-base">
+                  <h3 className="font-extrabold text-[#111111] text-base">
                     RTO &amp; RPO Business Financial Loss &amp; SLA Estimator
                   </h3>
                 </div>
@@ -1156,7 +1156,7 @@ return (
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-stone-700 flex justify-between">
+                  <label className="text-xs font-bold text-[#555555] flex justify-between">
                     <span>Target RPO (Data Loss)</span>
                     <span className="font-mono text-orange-600">{simRpoMinutes} mins</span>
                   </label>
@@ -1169,11 +1169,11 @@ return (
                     onChange={(e) => setSimRpoMinutes(Number(e.target.value))}
                     className="w-full accent-orange-600 cursor-pointer"
                   />
-                  <span className="text-[10px] text-stone-500">Interval of committed data lost</span>
+                  <span className="text-[10px] text-[#6B6B6B]">Interval of committed data lost</span>
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-stone-700 flex justify-between">
+                  <label className="text-xs font-bold text-[#555555] flex justify-between">
                     <span>Target RTO (Downtime)</span>
                     <span className="font-mono text-orange-600">{simRtoMinutes} mins</span>
                   </label>
@@ -1186,13 +1186,13 @@ return (
                     onChange={(e) => setSimRtoMinutes(Number(e.target.value))}
                     className="w-full accent-orange-600 cursor-pointer"
                   />
-                  <span className="text-[10px] text-stone-500">Service restoration duration</span>
+                  <span className="text-[10px] text-[#6B6B6B]">Service restoration duration</span>
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-stone-700 flex justify-between">
+                  <label className="text-xs font-bold text-[#555555] flex justify-between">
                     <span>Hourly Outage Cost ($)</span>
-                    <span className="font-mono text-stone-900">${simHourlyCost.toLocaleString()}</span>
+                    <span className="font-mono text-[#111111]">${simHourlyCost.toLocaleString()}</span>
                   </label>
                   <input
                     type="range"
@@ -1203,13 +1203,13 @@ return (
                     onChange={(e) => setSimHourlyCost(Number(e.target.value))}
                     className="w-full accent-stone-800 cursor-pointer"
                   />
-                  <span className="text-[10px] text-stone-500">Lost revenue &amp; SLA penalties/hr</span>
+                  <span className="text-[10px] text-[#6B6B6B]">Lost revenue &amp; SLA penalties/hr</span>
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-stone-700 flex justify-between">
+                  <label className="text-xs font-bold text-[#555555] flex justify-between">
                     <span>Write Rate (Mutations/s)</span>
-                    <span className="font-mono text-stone-900">{simWriteRps} RPS</span>
+                    <span className="font-mono text-[#111111]">{simWriteRps} RPS</span>
                   </label>
                   <input
                     type="range"
@@ -1220,63 +1220,63 @@ return (
                     onChange={(e) => setSimWriteRps(Number(e.target.value))}
                     className="w-full accent-stone-800 cursor-pointer"
                   />
-                  <span className="text-[10px] text-stone-500">Candidate submissions/sec</span>
+                  <span className="text-[10px] text-[#6B6B6B]">Candidate submissions/sec</span>
                 </div>
               </div>
 
               {/* Metric Output Cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-[#faf8f4] border border-stone-200">
-                <div className="p-3 rounded-lg bg-white border border-stone-200 text-center">
-                  <span className="text-[10px] font-mono uppercase text-stone-500 block mb-1">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-[#faf8f4] border border-[#E5E5E5]">
+                <div className="p-3 rounded-lg bg-white border border-[#E5E5E5] text-center">
+                  <span className="text-[10px] font-mono uppercase text-[#6B6B6B] block mb-1">
                     Direct Downtime Loss
                   </span>
-                  <span className="text-xl font-extrabold text-stone-900 font-mono">
+                  <span className="text-xl font-extrabold text-[#111111] font-mono">
                     ${rtoRpoImpact.directDowntimeLoss.toLocaleString()}
                   </span>
-                  <span className="text-[10px] text-stone-500 block mt-1">Based on {simRtoMinutes} min RTO</span>
+                  <span className="text-[10px] text-[#6B6B6B] block mt-1">Based on {simRtoMinutes} min RTO</span>
                 </div>
 
-                <div className="p-3 rounded-lg bg-white border border-stone-200 text-center">
+                <div className="p-3 rounded-lg bg-white border border-[#E5E5E5] text-center">
                   <span className="text-[10px] font-mono uppercase text-red-600 block mb-1">
                     Unrecoverable Mutations
                   </span>
                   <span className="text-xl font-extrabold text-red-700 font-mono">
                     {rtoRpoImpact.potentialLostRecords.toLocaleString()}
                   </span>
-                  <span className="text-[10px] text-stone-500 block mt-1">Candidate answers lost in gap</span>
+                  <span className="text-[10px] text-[#6B6B6B] block mt-1">Candidate answers lost in gap</span>
                 </div>
 
-                <div className="p-3 rounded-lg bg-white border border-stone-200 text-center">
+                <div className="p-3 rounded-lg bg-white border border-[#E5E5E5] text-center">
                   <span className="text-[10px] font-mono uppercase text-emerald-600 block mb-1">
                     Architectural Class
                   </span>
-                  <span className="text-xs font-bold text-stone-800 block mt-1">
+                  <span className="text-xs font-bold text-[#111111] block mt-1">
                     {rtoRpoImpact.slaTier.split(" (")[1]?.replace(")", "") || "Warm Standby"}
                   </span>
-                  <span className="text-[10px] text-stone-500 block mt-0.5">Recommended DR Pattern</span>
+                  <span className="text-[10px] text-[#6B6B6B] block mt-0.5">Recommended DR Pattern</span>
                 </div>
               </div>
             </div>
 
             {/* SIMULATOR 2: REPLICATION LAG ACCUMULATION */}
-            <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-6">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-6">
                 <div>
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
                     Interactive Simulator 2
                   </span>
-                  <h3 className="font-extrabold text-stone-900 text-base">
+                  <h3 className="font-extrabold text-[#111111] text-base">
                     Cross-Region Replication Lag &amp; Backlog Calculator
                   </h3>
                 </div>
-                <span className="text-xs font-mono font-bold text-stone-600">
+                <span className="text-xs font-mono font-bold text-[#555555]">
                   Formula: Backlog = (Writes &minus; Applies) &times; &Delta;t
                 </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-stone-700 flex justify-between">
+                  <label className="text-xs font-bold text-[#555555] flex justify-between">
                     <span>Primary Commit Rate</span>
                     <span className="font-mono text-orange-600">{simPrimaryWrites} writes/s</span>
                   </label>
@@ -1292,9 +1292,9 @@ return (
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-stone-700 flex justify-between">
+                  <label className="text-xs font-bold text-[#555555] flex justify-between">
                     <span>Replica Apply Rate</span>
-                    <span className="font-mono text-stone-900">{simReplicaApplies} writes/s</span>
+                    <span className="font-mono text-[#111111]">{simReplicaApplies} writes/s</span>
                   </label>
                   <input
                     type="range"
@@ -1308,9 +1308,9 @@ return (
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-stone-700 flex justify-between">
+                  <label className="text-xs font-bold text-[#555555] flex justify-between">
                     <span>Network Contention Duration</span>
-                    <span className="font-mono text-stone-900">{simDegradeSeconds}s</span>
+                    <span className="font-mono text-[#111111]">{simDegradeSeconds}s</span>
                   </label>
                   <input
                     type="range"
@@ -1324,27 +1324,27 @@ return (
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 p-4 rounded-xl bg-stone-50 border border-stone-200 text-xs font-mono">
-                <div className="p-3 rounded-lg bg-white border border-stone-200">
-                  <span className="text-[10px] text-stone-500 block">Net Growth Rate</span>
-                  <span className="text-base font-bold text-stone-900">
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs font-mono">
+                <div className="p-3 rounded-lg bg-white border border-[#E5E5E5]">
+                  <span className="text-[10px] text-[#6B6B6B] block">Net Growth Rate</span>
+                  <span className="text-base font-bold text-[#111111]">
                     +{replicationLagStats.netGrowthRate} msgs/s
                   </span>
                 </div>
-                <div className="p-3 rounded-lg bg-white border border-stone-200">
-                  <span className="text-[10px] text-stone-500 block">Accumulated Backlog</span>
+                <div className="p-3 rounded-lg bg-white border border-[#E5E5E5]">
+                  <span className="text-[10px] text-[#6B6B6B] block">Accumulated Backlog</span>
                   <span className="text-base font-bold text-orange-700">
                     {replicationLagStats.totalBacklogUpdates.toLocaleString()} updates
                   </span>
                 </div>
-                <div className="p-3 rounded-lg bg-white border border-stone-200">
-                  <span className="text-[10px] text-stone-500 block">Unreplicated WAL Volume</span>
-                  <span className="text-base font-bold text-stone-900">
+                <div className="p-3 rounded-lg bg-white border border-[#E5E5E5]">
+                  <span className="text-[10px] text-[#6B6B6B] block">Unreplicated WAL Volume</span>
+                  <span className="text-base font-bold text-[#111111]">
                     {replicationLagStats.backlogSizeMb} MB
                   </span>
                 </div>
-                <div className="p-3 rounded-lg bg-white border border-stone-200">
-                  <span className="text-[10px] text-stone-500 block">Replica Catch-up Time</span>
+                <div className="p-3 rounded-lg bg-white border border-[#E5E5E5]">
+                  <span className="text-[10px] text-[#6B6B6B] block">Replica Catch-up Time</span>
                   <span className="text-base font-bold text-emerald-700">
                     {replicationLagStats.recoveryCatchupSeconds}s
                   </span>
@@ -1353,12 +1353,12 @@ return (
             </div>
 
             {/* SIMULATOR 3: 6-STEP FAILOVER RUNNER */}
-            <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs">
-              <div className="border-b border-stone-200 pb-3 mb-4">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+              <div className="border-b border-[#E5E5E5] pb-3 mb-4">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
                   Interactive Simulator 3
                 </span>
-                <h3 className="font-extrabold text-stone-900 text-base">
+                <h3 className="font-extrabold text-[#111111] text-base">
                   Interactive 6-Step Failover &amp; Split-Brain Fencing Runner
                 </h3>
               </div>
@@ -1373,10 +1373,10 @@ return (
         {activeTab === "qa" && (
           <div className="space-y-4">
             <div className="p-4 rounded-2xl border border-orange-200 bg-orange-50/60 mb-2">
-              <h3 className="font-bold text-stone-900 text-sm">
+              <h3 className="font-bold text-[#111111] text-sm">
                 12 Senior System Design Interview Questions &amp; Architectural Answers
               </h3>
-              <p className="text-xs text-stone-600 mt-1">
+              <p className="text-xs text-[#555555] mt-1">
                 These questions represent core scenarios asked at Google, AWS, Meta, and Netflix for Staff &amp; Principal Distributed Systems roles.
               </p>
             </div>
@@ -1445,17 +1445,17 @@ return (
             ].map((qa) => {
               const isOpen = expandedQA[qa.id];
               return (
-                <div key={qa.id} className="rounded-xl border border-stone-200 bg-white overflow-hidden">
+                <div key={qa.id} className="rounded-xl border border-[#E5E5E5] bg-white overflow-hidden">
                   <button
                     type="button"
                     onClick={() => toggleQA(qa.id)}
-                    className="w-full text-left p-4 flex items-center justify-between gap-3 hover:bg-stone-50 transition cursor-pointer"
+                    className="w-full text-left p-4 flex items-center justify-between gap-3 hover:bg-[#FAFAFA] transition cursor-pointer"
                   >
-                    <span className="font-bold text-stone-900 text-xs sm:text-sm">{qa.q}</span>
-                    <span className="text-stone-400 font-mono text-xs">{isOpen ? "−" : "+"}</span>
+                    <span className="font-bold text-[#111111] text-xs sm:text-sm">{qa.q}</span>
+                    <span className="text-neutral-400 font-mono text-xs">{isOpen ? "−" : "+"}</span>
                   </button>
                   <AccordionPanel isOpen={Boolean(isOpen)}>
-                    <div className="p-4 pt-0 border-t border-stone-100 bg-stone-50/50 text-xs text-stone-700 leading-relaxed">
+                    <div className="p-4 pt-0 border-t border-[#E5E5E5] bg-[#FAFAFA]/50 text-xs text-[#555555] leading-relaxed">
                       {qa.a}
                     </div>
                   </AccordionPanel>
@@ -1470,18 +1470,18 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "assignments" && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="p-5 rounded-2xl border border-stone-200 bg-white space-y-3 shadow-xs">
+            <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-white space-y-3 shadow-xs">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono font-bold uppercase text-orange-600">Lab 1 &bull; Architecture</span>
-                <span className="text-xs font-mono font-bold text-stone-500">2–3 hours</span>
+                <span className="text-xs font-mono font-bold text-[#6B6B6B]">2–3 hours</span>
               </div>
-              <h3 className="font-bold text-stone-900 text-sm">Multi-Region Blueprint Design</h3>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <h3 className="font-bold text-[#111111] text-sm">Multi-Region Blueprint Design</h3>
+              <p className="text-xs text-[#555555] leading-relaxed">
                 Design a comprehensive two-region architecture for an e-commerce platform with one primary region (Virginia) and one recovery region (Frankfurt).
               </p>
-              <div className="p-3 rounded-xl bg-[#faf8f4] border border-stone-200 text-xs space-y-1.5">
-                <strong className="text-stone-900 block text-[11px]">Required Deliverables:</strong>
-                <ul className="list-disc pl-4 space-y-1 text-stone-600 text-[11px]">
+              <div className="p-3 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] text-xs space-y-1.5">
+                <strong className="text-[#111111] block text-[11px]">Required Deliverables:</strong>
+                <ul className="list-disc pl-4 space-y-1 text-[#555555] text-[11px]">
                   <li>Topology diagram with API gateways, databases, queues, caches, and object storage.</li>
                   <li>Failure domain analysis matrix detailing single points of failure.</li>
                   <li>Cross-region network security model (VPC peering, private endpoints, TLS).</li>
@@ -1489,18 +1489,18 @@ return (
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl border border-stone-200 bg-white space-y-3 shadow-xs">
+            <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-white space-y-3 shadow-xs">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono font-bold uppercase text-blue-600">Lab 2 &bull; Replication</span>
-                <span className="text-xs font-mono font-bold text-stone-500">3–4 hours</span>
+                <span className="text-[10px] font-mono font-bold uppercase text-[#111111]">Lab 2 &bull; Replication</span>
+                <span className="text-xs font-mono font-bold text-[#6B6B6B]">3–4 hours</span>
               </div>
-              <h3 className="font-bold text-stone-900 text-sm">Replication &amp; Lag Monitoring</h3>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <h3 className="font-bold text-[#111111] text-sm">Replication &amp; Lag Monitoring</h3>
+              <p className="text-xs text-[#555555] leading-relaxed">
                 Model a PostgreSQL database serving 500 writes/sec. Calculate backlog accumulation during a 90-second network degradation event.
               </p>
-              <div className="p-3 rounded-xl bg-[#faf8f4] border border-stone-200 text-xs space-y-1.5">
-                <strong className="text-stone-900 block text-[11px]">Required Deliverables:</strong>
-                <ul className="list-disc pl-4 space-y-1 text-stone-600 text-[11px]">
+              <div className="p-3 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] text-xs space-y-1.5">
+                <strong className="text-[#111111] block text-[11px]">Required Deliverables:</strong>
+                <ul className="list-disc pl-4 space-y-1 text-[#555555] text-[11px]">
                   <li>Mathematical proof of potential RPO data loss window.</li>
                   <li>PostgreSQL <code className="font-mono">postgresql.conf</code> configuration for streaming replication.</li>
                   <li>Automated shell script querying <code className="font-mono">pg_stat_replication</code> for lag metrics.</li>
@@ -1508,18 +1508,18 @@ return (
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl border border-stone-200 bg-white space-y-3 shadow-xs">
+            <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-white space-y-3 shadow-xs">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono font-bold uppercase text-emerald-600">Lab 3 &bull; DR Runbook</span>
-                <span className="text-xs font-mono font-bold text-stone-500">3–4 hours</span>
+                <span className="text-xs font-mono font-bold text-[#6B6B6B]">3–4 hours</span>
               </div>
-              <h3 className="font-bold text-stone-900 text-sm">Production Regional Failover Runbook</h3>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <h3 className="font-bold text-[#111111] text-sm">Production Regional Failover Runbook</h3>
+              <p className="text-xs text-[#555555] leading-relaxed">
                 Draft a production-grade incident failover runbook simulating a total catastrophic failure of the primary application region.
               </p>
-              <div className="p-3 rounded-xl bg-[#faf8f4] border border-stone-200 text-xs space-y-1.5">
-                <strong className="text-stone-900 block text-[11px]">Required Deliverables:</strong>
-                <ul className="list-disc pl-4 space-y-1 text-stone-600 text-[11px]">
+              <div className="p-3 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] text-xs space-y-1.5">
+                <strong className="text-[#111111] block text-[11px]">Required Deliverables:</strong>
+                <ul className="list-disc pl-4 space-y-1 text-[#555555] text-[11px]">
                   <li>6-phase runbook (Preparation, Detection, Decision, Recovery, Stabilization, Failback).</li>
                   <li>RACI matrix specifying Incident Commander, DB Lead, and Traffic Lead roles.</li>
                   <li>Split-brain fencing procedure and STONITH command checklist.</li>
@@ -1527,18 +1527,18 @@ return (
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl border border-stone-200 bg-white space-y-3 shadow-xs">
+            <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-white space-y-3 shadow-xs">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono font-bold uppercase text-purple-600">Lab 4 &bull; Game Day</span>
-                <span className="text-xs font-mono font-bold text-stone-500">4–5 hours</span>
+                <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C]">Lab 4 &bull; Game Day</span>
+                <span className="text-xs font-mono font-bold text-[#6B6B6B]">4–5 hours</span>
               </div>
-              <h3 className="font-bold text-stone-900 text-sm">Chaos Testing &amp; Game Day Simulation</h3>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <h3 className="font-bold text-[#111111] text-sm">Chaos Testing &amp; Game Day Simulation</h3>
+              <p className="text-xs text-[#555555] leading-relaxed">
                 Execute a chaos engineering simulation injecting network latency and database primary node termination in a staging environment.
               </p>
-              <div className="p-3 rounded-xl bg-[#faf8f4] border border-stone-200 text-xs space-y-1.5">
-                <strong className="text-stone-900 block text-[11px]">Required Deliverables:</strong>
-                <ul className="list-disc pl-4 space-y-1 text-stone-600 text-[11px]">
+              <div className="p-3 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] text-xs space-y-1.5">
+                <strong className="text-[#111111] block text-[11px]">Required Deliverables:</strong>
+                <ul className="list-disc pl-4 space-y-1 text-[#555555] text-[11px]">
                   <li>Measured RTO vs. Target RTO comparison log.</li>
                   <li>Audit of lost candidate records during failover window.</li>
                   <li>Remediation list covering configuration drift and secret mismatches.</li>
@@ -1552,19 +1552,19 @@ return (
         {/* TAB 5: KNOWLEDGE CHECK (QUIZ)                                      */}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "assessment" && (
-          <div className="max-w-3xl mx-auto rounded-2xl border border-stone-200 bg-white p-6 sm:p-8 shadow-xs">
-            <div className="flex items-center justify-between border-b border-stone-200 pb-4 mb-6">
+          <div className="max-w-3xl mx-auto rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-4 mb-6">
               <div>
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
                   Self-Assessment Assessment
                 </span>
-                <h3 className="font-extrabold text-stone-900 text-lg">
+                <h3 className="font-extrabold text-[#111111] text-lg">
                   Module 16 Knowledge Check
                 </h3>
               </div>
               {quizSubmitted && (
                 <div className="text-right">
-                  <span className="text-xs font-mono font-bold block text-stone-500">Score</span>
+                  <span className="text-xs font-mono font-bold block text-[#6B6B6B]">Score</span>
                   <span
                     className={`text-xl font-extrabold font-mono ${
                       calculateScore() >= 4 ? "text-emerald-600" : "text-orange-600"
@@ -1583,11 +1583,11 @@ return (
                 const isCorrect = isAnswered && selectedOpt === q.correctIndex;
 
                 return (
-                  <div key={q.id} className="p-4 rounded-xl border border-stone-200 bg-stone-50/50 space-y-3">
-                    <h4 className="font-bold text-stone-900 text-xs sm:text-sm">{q.question}</h4>
+                  <div key={q.id} className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-3">
+                    <h4 className="font-bold text-[#111111] text-xs sm:text-sm">{q.question}</h4>
                     <div className="space-y-2">
                       {q.options.map((opt, idx) => {
-                        let btnStyle = "border-stone-200 bg-white text-stone-800 hover:bg-stone-50";
+                        let btnStyle = "border-[#E5E5E5] bg-white text-[#111111] hover:bg-[#FAFAFA]";
 
                         if (quizSubmitted) {
                           if (idx === q.correctIndex) {
@@ -1595,7 +1595,7 @@ return (
                           } else if (selectedOpt === idx) {
                             btnStyle = "border-red-400 bg-red-50 text-red-950 line-through";
                           } else {
-                            btnStyle = "border-stone-200 bg-white text-stone-400 opacity-60";
+                            btnStyle = "border-[#E5E5E5] bg-white text-neutral-400 opacity-60";
                           }
                         } else if (selectedOpt === idx) {
                           btnStyle = "border-orange-500 bg-orange-50 text-orange-950 font-bold ring-1 ring-orange-500";
@@ -1621,8 +1621,8 @@ return (
                     </div>
 
                     {quizSubmitted && (
-                      <div className="p-3 rounded-lg bg-stone-100 border border-stone-200 text-xs text-stone-700 leading-relaxed">
-                        <strong className="block text-stone-900 mb-0.5">Explanation:</strong>
+                      <div className="p-3 rounded-lg bg-[#F4F4F5] border border-[#E5E5E5] text-xs text-[#555555] leading-relaxed">
+                        <strong className="block text-[#111111] mb-0.5">Explanation:</strong>
                         {q.explanation}
                       </div>
                     )}
@@ -1631,13 +1631,13 @@ return (
               })}
             </div>
 
-            <div className="mt-8 pt-4 border-t border-stone-100 flex items-center justify-between">
+            <div className="mt-8 pt-4 border-t border-[#E5E5E5] flex items-center justify-between">
               {!quizSubmitted ? (
                 <button
                   type="button"
                   onClick={() => setQuizSubmitted(true)}
                   disabled={Object.keys(selectedAnswers).length < quizQuestions.length}
-                  className="w-full py-3 rounded-xl bg-[#f97316] text-white text-xs font-bold hover:bg-[#ea580c] transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shadow-xs"
+                  className="w-full py-3 rounded-xl bg-[#FF6B2C] text-white text-xs font-bold hover:bg-[#C2410C] transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shadow-xs"
                 >
                   Submit &amp; Check Answers
                 </button>
@@ -1648,7 +1648,7 @@ return (
                     setQuizSubmitted(false);
                     setSelectedAnswers({});
                   }}
-                  className="w-full py-3 rounded-xl bg-stone-900 text-white text-xs font-bold hover:bg-stone-800 transition cursor-pointer flex items-center justify-center gap-2"
+                  className="w-full py-3 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#262626] transition cursor-pointer flex items-center justify-center gap-2"
                 >
                   <RotateCcw size={14} />
                   <span>Retake Quiz</span>
@@ -1695,19 +1695,19 @@ return (
                   href={paper.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-5 rounded-2xl border border-stone-200 bg-white hover:border-orange-400 hover:shadow-xs transition group flex flex-col justify-between"
+                  className="p-5 rounded-2xl border border-[#E5E5E5] bg-white hover:border-orange-400 hover:shadow-xs transition group flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-center justify-between text-[10px] font-mono text-stone-500 mb-2">
+                    <div className="flex items-center justify-between text-[10px] font-mono text-[#6B6B6B] mb-2">
                       <span className="font-bold text-orange-600">Resource {paper.id}</span>
                       <span>{paper.source}</span>
                     </div>
-                    <h4 className="font-bold text-sm text-stone-900 group-hover:text-orange-600 transition">
+                    <h4 className="font-bold text-sm text-[#111111] group-hover:text-orange-600 transition">
                       {paper.title}
                     </h4>
-                    <p className="text-xs text-stone-600 mt-2 leading-relaxed">{paper.focus}</p>
+                    <p className="text-xs text-[#555555] mt-2 leading-relaxed">{paper.focus}</p>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs font-bold text-orange-600">
+                  <div className="mt-4 pt-3 border-t border-[#E5E5E5] flex items-center justify-between text-xs font-bold text-orange-600">
                     <span>Read Documentation</span>
                     <ExternalLink size={13} />
                   </div>
@@ -1721,10 +1721,10 @@ return (
                 <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 block">
                   Masterclass Milestone &bull; Module 16 Complete
                 </span>
-                <span className="text-sm font-bold text-stone-900 block mt-0.5">
+                <span className="text-sm font-bold text-[#111111] block mt-0.5">
                   Multi-Region Systems, Replication Strategies &amp; Disaster Recovery
                 </span>
-                <span className="text-xs text-stone-600 block mt-0.5">
+                <span className="text-xs text-[#555555] block mt-0.5">
                   You now know how to design resilient architectures that survive complete cloud region outages, evaluate RTO vs. RPO trade-offs, compute replication lag backlogs, and execute split-brain-safe failover runbooks.
                 </span>
               </div>
@@ -1740,7 +1740,7 @@ return (
                 <button
                   type="button"
                   onClick={() => navigate("/learning/system-design/reliability")}
-                  className="flex items-center gap-1.5 rounded-xl bg-[#f97316] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#ea580c] transition cursor-pointer"
+                  className="flex items-center gap-1.5 rounded-xl bg-[#FF6B2C] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#C2410C] transition cursor-pointer"
                 >
                   <span>Advance to Module 17 (Reliability &amp; Observability)</span>
                   <ArrowRight size={14} />

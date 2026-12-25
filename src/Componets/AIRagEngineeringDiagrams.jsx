@@ -94,14 +94,14 @@ export function RagPipelineFlowSimulator() {
   const current = stages[activeStage];
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-7 shadow-xs">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200/80 pb-4 mb-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-7 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div>
-          <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+          <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
             <Workflow className="text-orange-600" size={20} />
             RAG End-to-End Pipeline Simulator
           </h3>
-          <p className="text-xs text-stone-600 mt-0.5">
+          <p className="text-xs text-[#555555] mt-0.5">
             Step through the 8 stages of the production RAG lifecycle from offline document ingestion to real-time grounded generation.
           </p>
         </div>
@@ -119,7 +119,7 @@ export function RagPipelineFlowSimulator() {
             className={`px-2 py-2 text-xs font-medium rounded-lg text-center transition cursor-pointer border ${
               activeStage === idx
                 ? "bg-orange-600 text-white border-orange-700 shadow-xs"
-                : "bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100"
+                : "bg-[#FAFAFA] text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
             }`}
           >
             <div className="text-[10px] opacity-80">S{idx + 1}</div>
@@ -129,30 +129,30 @@ export function RagPipelineFlowSimulator() {
       </div>
 
       {/* Stage Detail Card */}
-      <div className="rounded-xl border border-stone-200 bg-stone-50 p-4 sm:p-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-200 pb-3 mb-4">
+      <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 sm:p-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3 mb-4">
           <div>
             <span className={`inline-block text-[11px] font-bold px-2 py-0.5 rounded-md mr-2 ${
-              current.tag === "Offline Phase" ? "bg-stone-200 text-stone-800" : "bg-emerald-100 text-emerald-800"
+              current.tag === "Offline Phase" ? "bg-[#E5E5E5] text-[#111111]" : "bg-emerald-100 text-emerald-800"
             }`}>
               {current.tag}
             </span>
-            <h4 className="inline-block text-base font-bold text-stone-900">{current.name}</h4>
+            <h4 className="inline-block text-base font-bold text-[#111111]">{current.name}</h4>
           </div>
-          <div className="text-xs font-mono font-semibold text-stone-600">
+          <div className="text-xs font-mono font-semibold text-[#555555]">
             Typical Latency: <span className="text-orange-700 font-bold">{current.latency}</span>
           </div>
         </div>
 
-        <p className="text-sm text-stone-700 mb-4">{current.desc}</p>
+        <p className="text-sm text-[#555555] mb-4">{current.desc}</p>
 
         <div className="grid sm:grid-cols-2 gap-3 text-xs mb-4">
-          <div className="p-3 rounded-lg bg-white border border-stone-200">
-            <span className="font-bold text-stone-900 block mb-1">Incoming Input:</span>
-            <span className="font-mono text-stone-600">{current.input}</span>
+          <div className="p-3 rounded-lg bg-white border border-[#E5E5E5]">
+            <span className="font-bold text-[#111111] block mb-1">Incoming Input:</span>
+            <span className="font-mono text-[#555555]">{current.input}</span>
           </div>
-          <div className="p-3 rounded-lg bg-white border border-stone-200">
-            <span className="font-bold text-stone-900 block mb-1">Stage Output:</span>
+          <div className="p-3 rounded-lg bg-white border border-[#E5E5E5]">
+            <span className="font-bold text-[#111111] block mb-1">Stage Output:</span>
             <span className="font-mono text-emerald-700">{current.output}</span>
           </div>
         </div>
@@ -165,11 +165,11 @@ export function RagPipelineFlowSimulator() {
           </div>
         </div>
 
-        <div className="flex items-center justify-between mt-5 pt-3 border-t border-stone-200/80">
+        <div className="flex items-center justify-between mt-5 pt-3 border-t border-[#E5E5E5]/80">
           <button
             disabled={activeStage === 0}
             onClick={() => setActiveStage((p) => Math.max(0, p - 1))}
-            className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-stone-300 bg-white text-stone-700 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-stone-50"
+            className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-[#D4D4D8] bg-white text-[#555555] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#FAFAFA]"
           >
             ← Previous Stage
           </button>
@@ -219,18 +219,18 @@ export function ChunkingStrategyPlayground() {
   const estimatedChunks = Math.max(1, Math.ceil((totalTokens - overlapTokens) / stepSize));
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-7 shadow-xs">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200/80 pb-4 mb-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-7 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div>
-          <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+          <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
             <Layers className="text-orange-600" size={20} />
             Document Chunking Strategy & Sliding Overlap Simulator
           </h3>
-          <p className="text-xs text-stone-600 mt-0.5">
+          <p className="text-xs text-[#555555] mt-0.5">
             Observe the impact of token size targets, sliding overlap, and structural boundary preservation.
           </p>
         </div>
-        <span className="rounded-full bg-stone-100 border border-stone-200 px-3 py-1 text-xs font-mono font-bold text-stone-800">
+        <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-xs font-mono font-bold text-[#111111]">
           Step: {stepSize} tokens
         </span>
       </div>
@@ -249,20 +249,20 @@ export function ChunkingStrategyPlayground() {
             className={`p-3 rounded-xl border text-left transition cursor-pointer ${
               selectedStrategy === strat.id
                 ? "border-orange-500 bg-orange-50/50 shadow-xs ring-1 ring-orange-400"
-                : "border-stone-200 bg-stone-50 hover:bg-stone-100"
+                : "border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5]"
             }`}
           >
-            <div className="text-xs font-bold text-stone-900">{strat.name}</div>
-            <div className="text-[11px] text-stone-500 mt-0.5">{strat.desc}</div>
+            <div className="text-xs font-bold text-[#111111]">{strat.name}</div>
+            <div className="text-[11px] text-[#6B6B6B] mt-0.5">{strat.desc}</div>
           </button>
         ))}
       </div>
 
       {/* Sliders */}
-      <div className="grid sm:grid-cols-2 gap-5 p-4 rounded-xl border border-stone-200 bg-stone-50 mb-6">
+      <div className="grid sm:grid-cols-2 gap-5 p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] mb-6">
         <div>
           <div className="flex justify-between items-center text-xs mb-1.5">
-            <label htmlFor={chunkSizeId} className="font-semibold text-stone-700">Chunk Size Target:</label>
+            <label htmlFor={chunkSizeId} className="font-semibold text-[#555555]">Chunk Size Target:</label>
             <span className="font-mono font-bold text-orange-700">{chunkSize} tokens</span>
           </div>
           <input
@@ -275,7 +275,7 @@ export function ChunkingStrategyPlayground() {
             onChange={(e) => setChunkSize(Number(e.target.value))}
             className="w-full accent-orange-600 cursor-pointer"
           />
-          <div className="flex justify-between text-[10px] text-stone-600 mt-1">
+          <div className="flex justify-between text-[10px] text-[#555555] mt-1">
             <span>60 tokens (Fine)</span>
             <span>300 tokens (Balanced)</span>
             <span>600 tokens (Broad)</span>
@@ -284,7 +284,7 @@ export function ChunkingStrategyPlayground() {
 
         <div>
           <div className="flex justify-between items-center text-xs mb-1.5">
-            <label htmlFor={overlapPctId} className="font-semibold text-stone-700">Sliding Overlap Percentage:</label>
+            <label htmlFor={overlapPctId} className="font-semibold text-[#555555]">Sliding Overlap Percentage:</label>
             <span className="font-mono font-bold text-orange-700">
               {overlapPct}% ({overlapTokens} tokens)
             </span>
@@ -299,7 +299,7 @@ export function ChunkingStrategyPlayground() {
             onChange={(e) => setOverlapPct(Number(e.target.value))}
             className="w-full accent-orange-600 cursor-pointer"
           />
-          <div className="flex justify-between text-[10px] text-stone-600 mt-1">
+          <div className="flex justify-between text-[10px] text-[#555555] mt-1">
             <span>0% (No overlap)</span>
             <span>20% (Standard)</span>
             <span>40% (Heavy redundancy)</span>
@@ -309,21 +309,21 @@ export function ChunkingStrategyPlayground() {
 
       {/* Mathematical Metrics */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 text-center">
-        <div className="p-3 rounded-lg border border-stone-200 bg-white">
-          <span className="text-[11px] text-stone-600 block">Corpus Tokens</span>
-          <span className="text-lg font-extrabold text-stone-900 font-mono">~{totalTokens}</span>
+        <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+          <span className="text-[11px] text-[#555555] block">Corpus Tokens</span>
+          <span className="text-lg font-extrabold text-[#111111] font-mono">~{totalTokens}</span>
         </div>
-        <div className="p-3 rounded-lg border border-stone-200 bg-white">
-          <span className="text-[11px] text-stone-600 block">Generated Chunks</span>
+        <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+          <span className="text-[11px] text-[#555555] block">Generated Chunks</span>
           <span className="text-lg font-extrabold text-orange-700 font-mono">{estimatedChunks}</span>
         </div>
-        <div className="p-3 rounded-lg border border-stone-200 bg-white">
-          <span className="text-[11px] text-stone-600 block">Step Size (S = N - K)</span>
-          <span className="text-lg font-extrabold text-stone-900 font-mono">{stepSize}</span>
+        <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+          <span className="text-[11px] text-[#555555] block">Step Size (S = N - K)</span>
+          <span className="text-lg font-extrabold text-[#111111] font-mono">{stepSize}</span>
         </div>
-        <div className="p-3 rounded-lg border border-stone-200 bg-white">
-          <span className="text-[11px] text-stone-600 block">Redundancy Overhead</span>
-          <span className="text-lg font-extrabold text-stone-900 font-mono">
+        <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+          <span className="text-[11px] text-[#555555] block">Redundancy Overhead</span>
+          <span className="text-lg font-extrabold text-[#111111] font-mono">
             {Math.round(((overlapTokens * (estimatedChunks - 1)) / totalTokens) * 100)}%
           </span>
         </div>
@@ -331,14 +331,14 @@ export function ChunkingStrategyPlayground() {
 
       {/* Visual Chunk Slices */}
       <div className="space-y-2.5">
-        <span className="text-xs font-bold text-stone-800 block">Simulated Chunk Boundaries:</span>
+        <span className="text-xs font-bold text-[#111111] block">Simulated Chunk Boundaries:</span>
         {Array.from({ length: Math.min(3, estimatedChunks) }).map((_, idx) => (
-          <div key={idx} className="p-3 rounded-lg border border-stone-200 bg-stone-50 text-xs">
-            <div className="flex items-center justify-between border-b border-stone-200 pb-1 mb-1.5 font-mono text-[11px]">
+          <div key={idx} className="p-3 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-xs">
+            <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-1 mb-1.5 font-mono text-[11px]">
               <span className="font-bold text-orange-800">Chunk #{idx + 1}</span>
-              <span className="text-stone-600">Tokens: {idx * stepSize} → {idx * stepSize + chunkSize}</span>
+              <span className="text-[#555555]">Tokens: {idx * stepSize} → {idx * stepSize + chunkSize}</span>
             </div>
-            <p className="text-stone-700 leading-relaxed font-mono text-[11px]">
+            <p className="text-[#555555] leading-relaxed font-mono text-[11px]">
               {idx > 0 && (
                 <span className="bg-amber-200 text-amber-900 px-1 py-0.5 rounded font-semibold mr-1">
                   [Overlap: {overlapTokens} tok]
@@ -400,14 +400,14 @@ export function HybridSearchRrfCalculator() {
   scoredDocs.sort((a, b) => b.rrfScore - a.rrfScore);
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-7 shadow-xs">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200/80 pb-4 mb-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-7 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div>
-          <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+          <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
             <GitMerge className="text-orange-600" size={20} />
             Hybrid Search & Reciprocal Rank Fusion (RRF) Calculator
           </h3>
-          <p className="text-xs text-stone-600 mt-0.5">
+          <p className="text-xs text-[#555555] mt-0.5">
             Test how dense semantic ranking and sparse BM25 ranking combine via RRF formula:{" "}
             <span className="font-mono text-orange-700">RRF(d) = Σ [1 / (k + rank)]</span>
           </p>
@@ -418,7 +418,7 @@ export function HybridSearchRrfCalculator() {
             className={`px-3 py-1 text-xs font-semibold rounded-lg border ${
               selectedQuery === "java_oom"
                 ? "bg-orange-600 text-white border-orange-700"
-                : "bg-stone-50 text-stone-700 border-stone-200"
+                : "bg-[#FAFAFA] text-[#555555] border-[#E5E5E5]"
             }`}
           >
             Exact Alphanumeric Query
@@ -428,7 +428,7 @@ export function HybridSearchRrfCalculator() {
             className={`px-3 py-1 text-xs font-semibold rounded-lg border ${
               selectedQuery === "gc_concept"
                 ? "bg-orange-600 text-white border-orange-700"
-                : "bg-stone-50 text-stone-700 border-stone-200"
+                : "bg-[#FAFAFA] text-[#555555] border-[#E5E5E5]"
             }`}
           >
             Conceptual Query
@@ -437,17 +437,17 @@ export function HybridSearchRrfCalculator() {
       </div>
 
       {/* Query Banner */}
-      <div className="p-3.5 rounded-xl border border-stone-200 bg-stone-50 mb-5 text-xs">
-        <div className="font-semibold text-stone-800">
+      <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] mb-5 text-xs">
+        <div className="font-semibold text-[#111111]">
           User Query: <span className="text-orange-800 font-mono font-bold">"{activePreset.query}"</span>
         </div>
-        <div className="text-stone-500 mt-1">{activePreset.explanation}</div>
+        <div className="text-[#6B6B6B] mt-1">{activePreset.explanation}</div>
       </div>
 
       {/* Constant Slider */}
-      <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 mb-6">
+      <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] mb-6">
         <div className="flex justify-between items-center text-xs mb-1.5">
-          <label htmlFor={kConstantId} className="font-semibold text-stone-700">Rank Constant (k):</label>
+          <label htmlFor={kConstantId} className="font-semibold text-[#555555]">Rank Constant (k):</label>
           <span className="font-mono font-bold text-orange-700">{kConstant} (Standard: 60)</span>
         </div>
         <input
@@ -459,7 +459,7 @@ export function HybridSearchRrfCalculator() {
           onChange={(e) => setKConstant(Number(e.target.value))}
           className="w-full accent-orange-600 cursor-pointer"
         />
-        <div className="flex justify-between text-[10px] text-stone-600 mt-1">
+        <div className="flex justify-between text-[10px] text-[#555555] mt-1">
           <span>k = 1 (Extreme Rank 1 bias)</span>
           <span>k = 60 (Industry standard smooth decay)</span>
           <span>k = 100 (Flat score distribution)</span>
@@ -468,8 +468,8 @@ export function HybridSearchRrfCalculator() {
 
       {/* Fusion Comparison Table */}
       <div className="overflow-x-auto">
-        <table className="w-full text-left text-xs border border-stone-200 rounded-lg overflow-hidden">
-          <thead className="bg-stone-100 text-stone-700 font-semibold uppercase text-[10px] tracking-wider">
+        <table className="w-full text-left text-xs border border-[#E5E5E5] rounded-lg overflow-hidden">
+          <thead className="bg-[#F4F4F5] text-[#555555] font-semibold uppercase text-[10px] tracking-wider">
             <tr>
               <th className="py-2.5 px-3">Fused Rank</th>
               <th className="py-2.5 px-3">Document Title</th>
@@ -478,19 +478,19 @@ export function HybridSearchRrfCalculator() {
               <th className="py-2.5 px-3 text-right">RRF Score</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-stone-200 bg-white">
+          <tbody className="divide-y divide-[#E5E5E5] bg-white">
             {scoredDocs.map((doc, idx) => (
-              <tr key={doc.id} className={idx === 0 ? "bg-orange-50/50 font-semibold" : "hover:bg-stone-50"}>
+              <tr key={doc.id} className={idx === 0 ? "bg-orange-50/50 font-semibold" : "hover:bg-[#FAFAFA]"}>
                 <td className="py-2.5 px-3 font-mono">
                   <span className={`inline-block w-5 h-5 rounded-full text-center leading-5 text-[11px] font-bold ${
-                    idx === 0 ? "bg-orange-600 text-white" : "bg-stone-200 text-stone-700"
+                    idx === 0 ? "bg-orange-600 text-white" : "bg-[#E5E5E5] text-[#555555]"
                   }`}>
                     {idx + 1}
                   </span>
                 </td>
-                <td className="py-2.5 px-3 text-stone-900">{doc.title}</td>
-                <td className="py-2.5 px-3 text-center font-mono text-stone-600">#{doc.denseRank}</td>
-                <td className="py-2.5 px-3 text-center font-mono text-stone-600">#{doc.sparseRank}</td>
+                <td className="py-2.5 px-3 text-[#111111]">{doc.title}</td>
+                <td className="py-2.5 px-3 text-center font-mono text-[#555555]">#{doc.denseRank}</td>
+                <td className="py-2.5 px-3 text-center font-mono text-[#555555]">#{doc.sparseRank}</td>
                 <td className="py-2.5 px-3 text-right font-mono font-bold text-orange-700">
                   {doc.rrfScore.toFixed(5)}
                 </td>
@@ -561,23 +561,23 @@ export function CrossEncoderRerankerComparison() {
   const rerankedList = [...initialCandidates].sort((a, b) => b.crossEncoderScore - a.crossEncoderScore);
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-7 shadow-xs">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200/80 pb-4 mb-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-7 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div>
-          <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+          <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
             <Scale className="text-orange-600" size={20} />
             Bi-Encoder Candidate Retrieval vs Cross-Encoder Reranking
           </h3>
-          <p className="text-xs text-stone-600 mt-0.5">
+          <p className="text-xs text-[#555555] mt-0.5">
             Query: <span className="font-mono text-orange-800 font-semibold">"Does Java ReentrantLock support fair ordering policies?"</span>
           </p>
         </div>
         <div className="flex items-center gap-2 text-xs">
-          <span className="text-stone-600 font-semibold">Final Context Cutoff:</span>
+          <span className="text-[#555555] font-semibold">Final Context Cutoff:</span>
           <select
             value={cutoffTopN}
             onChange={(e) => setCutoffTopN(Number(e.target.value))}
-            className="border border-stone-300 rounded-lg px-2.5 py-1 text-xs bg-stone-50 font-semibold text-stone-800"
+            className="border border-[#D4D4D8] rounded-lg px-2.5 py-1 text-xs bg-[#FAFAFA] font-semibold text-[#111111]"
           >
             <option value={2}>Top 2 Chunks</option>
             <option value={3}>Top 3 Chunks (Recommended)</option>
@@ -588,22 +588,22 @@ export function CrossEncoderRerankerComparison() {
 
       <div className="grid md:grid-cols-2 gap-5 mb-5">
         {/* Stage 1: Bi-Encoder List */}
-        <div className="rounded-xl border border-stone-200 bg-stone-50 p-4">
-          <div className="flex items-center justify-between border-b border-stone-200 pb-2 mb-3">
-            <h4 className="text-xs font-bold uppercase text-stone-700 tracking-wider">
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4">
+          <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-2 mb-3">
+            <h4 className="text-xs font-bold uppercase text-[#555555] tracking-wider">
               Stage 1: Bi-Encoder Initial Candidates
             </h4>
-            <span className="text-[11px] font-mono text-stone-500">Latency: ~15ms</span>
+            <span className="text-[11px] font-mono text-[#6B6B6B]">Latency: ~15ms</span>
           </div>
           <div className="space-y-2">
             {initialCandidates.map((doc) => (
-              <div key={doc.id} className="p-2.5 rounded-lg border border-stone-200 bg-white text-xs">
+              <div key={doc.id} className="p-2.5 rounded-lg border border-[#E5E5E5] bg-white text-xs">
                 <div className="flex justify-between items-start gap-2">
-                  <span className="font-semibold text-stone-900">
-                    <span className="font-mono text-stone-500 mr-1.5">#{doc.biEncoderRank}</span>
+                  <span className="font-semibold text-[#111111]">
+                    <span className="font-mono text-[#6B6B6B] mr-1.5">#{doc.biEncoderRank}</span>
                     {doc.title}
                   </span>
-                  <span className="font-mono text-stone-600 font-bold shrink-0">
+                  <span className="font-mono text-[#555555] font-bold shrink-0">
                     {doc.biEncoderScore.toFixed(2)}
                   </span>
                 </div>
@@ -629,11 +629,11 @@ export function CrossEncoderRerankerComparison() {
                   className={`p-2.5 rounded-lg border text-xs transition ${
                     isSelected
                       ? "border-emerald-300 bg-emerald-50/60 shadow-xs"
-                      : "border-stone-200 bg-white opacity-60"
+                      : "border-[#E5E5E5] bg-white opacity-60"
                   }`}
                 >
                   <div className="flex justify-between items-start gap-2">
-                    <span className="font-semibold text-stone-900">
+                    <span className="font-semibold text-[#111111]">
                       <span className="font-mono text-orange-700 font-bold mr-1.5">#{idx + 1}</span>
                       {doc.title}
                     </span>
@@ -641,7 +641,7 @@ export function CrossEncoderRerankerComparison() {
                       {doc.crossEncoderScore.toFixed(2)}
                     </span>
                   </div>
-                  <div className="text-[11px] text-stone-600 mt-1">{doc.reason}</div>
+                  <div className="text-[11px] text-[#555555] mt-1">{doc.reason}</div>
                   {isSelected && (
                     <span className="inline-block mt-1 text-[10px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">
                       Included in Context Assembly
@@ -706,14 +706,14 @@ export function RagTriadEvaluationBenchmark() {
   const activeCase = cases[selectedCase];
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-7 shadow-xs">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200/80 pb-4 mb-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-7 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div>
-          <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+          <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
             <ShieldCheck className="text-orange-600" size={20} />
             Ragas Triad Evaluation & Error Diagnostics
           </h3>
-          <p className="text-xs text-stone-600 mt-0.5">
+          <p className="text-xs text-[#555555] mt-0.5">
             Test and isolate retrieval failures versus generation failures across Faithfulness, Relevancy, and Context Precision.
           </p>
         </div>
@@ -725,7 +725,7 @@ export function RagTriadEvaluationBenchmark() {
               className={`px-3 py-1 text-xs font-semibold rounded-lg border transition ${
                 selectedCase === k
                   ? "bg-orange-600 text-white border-orange-700"
-                  : "bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100"
+                  : "bg-[#FAFAFA] text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
               }`}
             >
               {cases[k].name.split(":")[0]}
@@ -735,63 +735,63 @@ export function RagTriadEvaluationBenchmark() {
       </div>
 
       {/* Case Details */}
-      <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 mb-5 text-xs space-y-2">
+      <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] mb-5 text-xs space-y-2">
         <div>
-          <span className="font-bold text-stone-800">Scenario: </span>
-          <span className="text-stone-700">{activeCase.desc}</span>
+          <span className="font-bold text-[#111111]">Scenario: </span>
+          <span className="text-[#555555]">{activeCase.desc}</span>
         </div>
         <div>
-          <span className="font-bold text-stone-800">User Query: </span>
+          <span className="font-bold text-[#111111]">User Query: </span>
           <span className="font-mono text-orange-800 font-semibold">{activeCase.query}</span>
         </div>
         <div>
-          <span className="font-bold text-stone-800">Retrieved Context: </span>
-          <span className="font-mono text-stone-600">{activeCase.context}</span>
+          <span className="font-bold text-[#111111]">Retrieved Context: </span>
+          <span className="font-mono text-[#555555]">{activeCase.context}</span>
         </div>
         <div>
-          <span className="font-bold text-stone-800">Generated Answer: </span>
+          <span className="font-bold text-[#111111]">Generated Answer: </span>
           <span className="font-mono text-emerald-800">{activeCase.response}</span>
         </div>
       </div>
 
       {/* Gauges */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5 text-center">
-        <div className="p-3 rounded-lg border border-stone-200 bg-white">
-          <span className="text-[11px] text-stone-600 block mb-1">Faithfulness</span>
+        <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+          <span className="text-[11px] text-[#555555] block mb-1">Faithfulness</span>
           <span className={`text-xl font-extrabold font-mono ${
             activeCase.faithfulness >= 0.8 ? "text-emerald-600" : "text-red-600"
           }`}>
             {(activeCase.faithfulness * 100).toFixed(0)}%
           </span>
-          <span className="text-[10px] text-stone-600 block mt-0.5">Claims backed by context</span>
+          <span className="text-[10px] text-[#555555] block mt-0.5">Claims backed by context</span>
         </div>
 
-        <div className="p-3 rounded-lg border border-stone-200 bg-white">
-          <span className="text-[11px] text-stone-600 block mb-1">Answer Relevancy</span>
+        <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+          <span className="text-[11px] text-[#555555] block mb-1">Answer Relevancy</span>
           <span className="text-xl font-extrabold font-mono text-emerald-600">
             {(activeCase.relevancy * 100).toFixed(0)}%
           </span>
-          <span className="text-[10px] text-stone-600 block mt-0.5">Answers user intent</span>
+          <span className="text-[10px] text-[#555555] block mt-0.5">Answers user intent</span>
         </div>
 
-        <div className="p-3 rounded-lg border border-stone-200 bg-white">
-          <span className="text-[11px] text-stone-600 block mb-1">Context Precision</span>
+        <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+          <span className="text-[11px] text-[#555555] block mb-1">Context Precision</span>
           <span className={`text-xl font-extrabold font-mono ${
             activeCase.contextPrecision >= 0.8 ? "text-emerald-600" : "text-amber-600"
           }`}>
             {(activeCase.contextPrecision * 100).toFixed(0)}%
           </span>
-          <span className="text-[10px] text-stone-600 block mt-0.5">Relevance of retrieved chunks</span>
+          <span className="text-[10px] text-[#555555] block mt-0.5">Relevance of retrieved chunks</span>
         </div>
 
-        <div className="p-3 rounded-lg border border-stone-200 bg-white">
-          <span className="text-[11px] text-stone-600 block mb-1">Context Recall</span>
+        <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+          <span className="text-[11px] text-[#555555] block mb-1">Context Recall</span>
           <span className={`text-xl font-extrabold font-mono ${
             activeCase.contextRecall >= 0.8 ? "text-emerald-600" : "text-amber-600"
           }`}>
             {(activeCase.contextRecall * 100).toFixed(0)}%
           </span>
-          <span className="text-[10px] text-stone-600 block mt-0.5">Coverage of needed facts</span>
+          <span className="text-[10px] text-[#555555] block mt-0.5">Coverage of needed facts</span>
         </div>
       </div>
 

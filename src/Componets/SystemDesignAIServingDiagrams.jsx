@@ -77,14 +77,14 @@ export function InferenceLifecycleDiagram() {
   };
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-100 text-orange-800 mb-1">
             <Cpu className="w-3.5 h-3.5 text-orange-600" />
             Inference Engine Runtime
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             LLM Inference Lifecycle: Prefill vs. Autoregressive Decode
           </h4>
         </div>
@@ -100,7 +100,7 @@ export function InferenceLifecycleDiagram() {
           ) : (
             <button
               onClick={resetInference}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-800 hover:bg-stone-700 text-white shadow-xs transition-all"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#262626] hover:bg-[#3F3F46] text-white shadow-xs transition-all"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Reset
@@ -111,8 +111,8 @@ export function InferenceLifecycleDiagram() {
 
       {/* Sliders for Context & Generation */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="flex justify-between text-xs font-semibold text-stone-800">
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="flex justify-between text-xs font-semibold text-[#111111]">
             <span>Input Prompt Context:</span>
             <span className="font-mono text-orange-600 font-bold">{promptTokens} tokens</span>
           </div>
@@ -126,15 +126,15 @@ export function InferenceLifecycleDiagram() {
             onChange={(e) => setPromptTokens(parseInt(e.target.value))}
             className="w-full accent-orange-600 mt-2"
           />
-          <div className="flex justify-between text-[10px] text-stone-700 mt-1">
+          <div className="flex justify-between text-[10px] text-[#555555] mt-1">
             <span>200 (Short question)</span>
             <span>4000 (RAG context)</span>
             <span>8000 (Full resume + history)</span>
           </div>
         </div>
 
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="flex justify-between text-xs font-semibold text-stone-800">
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="flex justify-between text-xs font-semibold text-[#111111]">
             <span>Target Output Tokens:</span>
             <span className="font-mono text-orange-600 font-bold">{outputTokensMax} tokens</span>
           </div>
@@ -148,7 +148,7 @@ export function InferenceLifecycleDiagram() {
             onChange={(e) => setOutputTokensMax(parseInt(e.target.value))}
             className="w-full accent-orange-600 mt-2"
           />
-          <div className="flex justify-between text-[10px] text-stone-700 mt-1">
+          <div className="flex justify-between text-[10px] text-[#555555] mt-1">
             <span>50 (Quick status)</span>
             <span>250 (Code review)</span>
             <span>1000 (Complete mock eval)</span>
@@ -158,45 +158,45 @@ export function InferenceLifecycleDiagram() {
 
       {/* Latency Pipeline Visualizer */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-4">
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="text-xs text-stone-700 font-medium">Queue Wait Delay</div>
-          <div className="text-lg font-bold font-mono text-stone-900 mt-0.5">{queueDelayMs} ms</div>
-          <div className="text-[11px] text-stone-700">Admission scheduler latency</div>
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="text-xs text-[#555555] font-medium">Queue Wait Delay</div>
+          <div className="text-lg font-bold font-mono text-[#111111] mt-0.5">{queueDelayMs} ms</div>
+          <div className="text-[11px] text-[#555555]">Admission scheduler latency</div>
         </div>
 
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="text-xs text-stone-700 font-medium">Phase 1: Prefill Time</div>
-          <div className="text-lg font-bold font-mono text-stone-900 mt-0.5">{prefillTimeMs} ms</div>
-          <div className="text-[11px] text-stone-700">Compute attention over prompt</div>
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="text-xs text-[#555555] font-medium">Phase 1: Prefill Time</div>
+          <div className="text-lg font-bold font-mono text-[#111111] mt-0.5">{prefillTimeMs} ms</div>
+          <div className="text-[11px] text-[#555555]">Compute attention over prompt</div>
         </div>
 
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="text-xs text-stone-700 font-medium">TTFT (Time to First Token)</div>
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="text-xs text-[#555555] font-medium">TTFT (Time to First Token)</div>
           <div className="text-lg font-bold font-mono text-orange-600 mt-0.5">{ttftMs} ms</div>
-          <div className="text-[11px] text-stone-700">Perceived user responsiveness</div>
+          <div className="text-[11px] text-[#555555]">Perceived user responsiveness</div>
         </div>
 
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="text-xs text-stone-700 font-medium">Phase 2: Decode Speed</div>
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="text-xs text-[#555555] font-medium">Phase 2: Decode Speed</div>
           <div className="text-lg font-bold font-mono text-emerald-600 mt-0.5">~40 tokens/s</div>
-          <div className="text-[11px] text-stone-700">{interTokenTimeMs}ms inter-token gap</div>
+          <div className="text-[11px] text-[#555555]">{interTokenTimeMs}ms inter-token gap</div>
         </div>
       </div>
 
       {/* Live Generation Progress Bar */}
-      <div className="p-4 rounded-xl bg-white border border-stone-200">
-        <div className="flex items-center justify-between text-xs font-semibold text-stone-800 mb-2">
+      <div className="p-4 rounded-xl bg-white border border-[#E5E5E5]">
+        <div className="flex items-center justify-between text-xs font-semibold text-[#111111] mb-2">
           <div className="flex items-center gap-2">
             <span>Generation State:</span>
             <span
               className={`px-2 py-0.5 rounded text-[11px] font-mono font-bold uppercase ${
                 phase === "idle"
-                  ? "bg-stone-100 text-stone-700"
+                  ? "bg-[#F4F4F5] text-[#555555]"
                   : phase === "prefill"
                   ? "bg-amber-100 text-amber-800 animate-pulse"
                   : phase === "decode"
                   ? "bg-emerald-100 text-emerald-800"
-                  : "bg-blue-100 text-blue-800"
+                  : "bg-[#F4F4F5] text-[#111111]"
               }`}
             >
               {phase === "idle"
@@ -208,18 +208,18 @@ export function InferenceLifecycleDiagram() {
                 : "Generation Complete"}
             </span>
           </div>
-          <span className="font-mono text-stone-700">
+          <span className="font-mono text-[#555555]">
             {currentTokensGenerated} / {outputTokensMax} tokens
           </span>
         </div>
 
-        <div className="w-full bg-stone-100 rounded-full h-3 overflow-hidden">
+        <div className="w-full bg-[#F4F4F5] rounded-full h-3 overflow-hidden">
           <div
             className={`h-full transition-all duration-100 ${
               phase === "prefill"
                 ? "bg-amber-500 w-1/12 animate-pulse"
                 : phase === "complete"
-                ? "bg-blue-600"
+                ? "bg-[#262626]"
                 : "bg-emerald-500"
             }`}
             style={{
@@ -231,7 +231,7 @@ export function InferenceLifecycleDiagram() {
           />
         </div>
 
-        <div className="mt-3 text-[11px] text-stone-700 flex items-center justify-between">
+        <div className="mt-3 text-[11px] text-[#555555] flex items-center justify-between">
           <span>
             <strong>Key takeaway:</strong> Oversized prompts heavily inflate Phase 1 (prefill) and KV-cache
             allocation. Context pruning is a major latency optimization.
@@ -291,14 +291,14 @@ export function GpuMemoryCalculatorDiagram() {
   );
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 mb-1">
-            <HardDrive className="w-3.5 h-3.5 text-blue-600" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#111111] mb-1">
+            <HardDrive className="w-3.5 h-3.5 text-[#111111]" />
             VRAM & KV Cache Sizing
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             GPU Memory Capacity & Dynamic KV-Cache Sizing Calculator
           </h4>
         </div>
@@ -313,8 +313,8 @@ export function GpuMemoryCalculatorDiagram() {
               onClick={() => setModelParamsB(m.p)}
               className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
                 modelParamsB === m.p
-                  ? "bg-stone-900 text-white shadow-xs"
-                  : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-100"
+                  ? "bg-[#111111] text-white shadow-xs"
+                  : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
               }`}
             >
               {m.label}
@@ -325,8 +325,8 @@ export function GpuMemoryCalculatorDiagram() {
 
       {/* Sliders Grid */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-4">
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <label className="text-xs font-semibold text-stone-800 block mb-1">Quantization Format</label>
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <label className="text-xs font-semibold text-[#111111] block mb-1">Quantization Format</label>
           <div className="grid grid-cols-3 gap-1">
             {[
               { id: "fp16", label: "FP16 (2B)" },
@@ -339,7 +339,7 @@ export function GpuMemoryCalculatorDiagram() {
                 className={`py-1 rounded text-[11px] font-medium transition-all ${
                   quantFormat === q.id
                     ? "bg-orange-600 text-white font-bold"
-                    : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                    : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                 }`}
               >
                 {q.label}
@@ -348,8 +348,8 @@ export function GpuMemoryCalculatorDiagram() {
           </div>
         </div>
 
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="flex justify-between text-xs font-semibold text-stone-800">
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="flex justify-between text-xs font-semibold text-[#111111]">
             <span>Concurrent Sequences:</span>
             <span className="font-mono text-orange-600 font-bold">{concurrentUsers}</span>
           </div>
@@ -364,8 +364,8 @@ export function GpuMemoryCalculatorDiagram() {
           />
         </div>
 
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="flex justify-between text-xs font-semibold text-stone-800">
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="flex justify-between text-xs font-semibold text-[#111111]">
             <span>Avg Context Length:</span>
             <span className="font-mono text-orange-600 font-bold">{contextTokens}</span>
           </div>
@@ -380,12 +380,12 @@ export function GpuMemoryCalculatorDiagram() {
           />
         </div>
 
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <label className="text-xs font-semibold text-stone-800 block mb-1">Target Accelerator</label>
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <label className="text-xs font-semibold text-[#111111] block mb-1">Target Accelerator</label>
           <select
             value={gpuModel}
             onChange={(e) => setGpuModel(e.target.value)}
-            className="w-full text-xs p-1.5 border border-stone-300 rounded bg-stone-50 text-stone-900"
+            className="w-full text-xs p-1.5 border border-[#D4D4D8] rounded bg-[#FAFAFA] text-[#111111]"
           >
             <option value="T4_16GB">NVIDIA T4 (16 GB VRAM)</option>
             <option value="A10G_24GB">NVIDIA A10G (24 GB VRAM)</option>
@@ -397,24 +397,24 @@ export function GpuMemoryCalculatorDiagram() {
 
       {/* Memory Breakdown Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-4">
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="text-xs text-stone-700 font-medium">Model Weights</div>
-          <div className="text-xl font-bold font-mono text-stone-900 mt-0.5">{weightMemoryGb} GB</div>
-          <div className="text-[11px] text-stone-700">{modelParamsB}B params @ {bytesPerParam}B/param</div>
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="text-xs text-[#555555] font-medium">Model Weights</div>
+          <div className="text-xl font-bold font-mono text-[#111111] mt-0.5">{weightMemoryGb} GB</div>
+          <div className="text-[11px] text-[#555555]">{modelParamsB}B params @ {bytesPerParam}B/param</div>
         </div>
 
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="text-xs text-stone-700 font-medium">Dynamic KV Cache</div>
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="text-xs text-[#555555] font-medium">Dynamic KV Cache</div>
           <div className="text-xl font-bold font-mono text-orange-600 mt-0.5">{totalKvCacheGb} GB</div>
-          <div className="text-[11px] text-stone-700">For {concurrentUsers} active streams</div>
+          <div className="text-[11px] text-[#555555]">For {concurrentUsers} active streams</div>
         </div>
 
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="text-xs text-stone-700 font-medium">Total VRAM Demand</div>
-          <div className="text-xl font-bold font-mono text-stone-900 mt-0.5">
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="text-xs text-[#555555] font-medium">Total VRAM Demand</div>
+          <div className="text-xl font-bold font-mono text-[#111111] mt-0.5">
             {totalMemoryRequiredGb} GB
           </div>
-          <div className="text-[11px] text-stone-700">Includes 2.0 GB CUDA overhead</div>
+          <div className="text-[11px] text-[#555555]">Includes 2.0 GB CUDA overhead</div>
         </div>
 
         <div
@@ -422,7 +422,7 @@ export function GpuMemoryCalculatorDiagram() {
             fitsOnSingleGpu ? "bg-emerald-50 border-emerald-200" : "bg-rose-50 border-rose-200"
           }`}
         >
-          <div className="text-xs font-semibold text-stone-700">Placement Assessment</div>
+          <div className="text-xs font-semibold text-[#555555]">Placement Assessment</div>
           <div
             className={`text-sm font-bold mt-0.5 flex items-center gap-1.5 ${
               fitsOnSingleGpu ? "text-emerald-800" : "text-rose-800"
@@ -440,7 +440,7 @@ export function GpuMemoryCalculatorDiagram() {
               </>
             )}
           </div>
-          <div className="text-[10px] text-stone-600 mt-0.5">
+          <div className="text-[10px] text-[#555555] mt-0.5">
             {fitsOnSingleGpu
               ? "Safe headroom for bursts."
               : `Needs Tensor Parallelism (TP=${Math.ceil(parseFloat(totalMemoryRequiredGb) / gpuVramCapacity)})`}
@@ -509,14 +509,14 @@ export function HybridRetrievalDiagram() {
     .sort((a, b) => b.rrfScore - a.rrfScore);
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-1">
             <Search className="w-3.5 h-3.5 text-emerald-600" />
             Hybrid Retrieval & RRF
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             Lexical (BM25) + Dense Vector (kNN) Fusion with Tenant Scoping
           </h4>
         </div>
@@ -525,7 +525,7 @@ export function HybridRetrievalDiagram() {
             onClick={() => setEnableTenantFilter(!enableTenantFilter)}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
               enableTenantFilter
-                ? "bg-stone-900 text-white shadow-xs"
+                ? "bg-[#111111] text-white shadow-xs"
                 : "bg-rose-600 text-white"
             }`}
           >
@@ -535,12 +535,12 @@ export function HybridRetrievalDiagram() {
       </div>
 
       {/* Query Bar */}
-      <div className="p-3 mb-4 rounded-xl bg-white border border-stone-200 flex items-center justify-between gap-3">
-        <div className="text-xs text-stone-800 flex items-center gap-2">
-          <span className="font-semibold text-stone-500">Query:</span>
+      <div className="p-3 mb-4 rounded-xl bg-white border border-[#E5E5E5] flex items-center justify-between gap-3">
+        <div className="text-xs text-[#111111] flex items-center gap-2">
+          <span className="font-semibold text-[#6B6B6B]">Query:</span>
           <span className="font-mono text-orange-700 font-bold">"{query}"</span>
         </div>
-        <div className="text-[11px] text-stone-700">
+        <div className="text-[11px] text-[#555555]">
           {"Fusion Formula: RRF(d) = Σ 1 / (60 + rank(d))"}
         </div>
       </div>
@@ -553,13 +553,13 @@ export function HybridRetrievalDiagram() {
             className={`p-3 rounded-xl border transition-all ${
               doc.tenantId === "tenant_private_enterprise"
                 ? "border-rose-300 bg-rose-50/70"
-                : "border-stone-200 bg-white"
+                : "border-[#E5E5E5] bg-white"
             }`}
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <div className="text-xs font-bold text-stone-900 flex items-center gap-2">
-                  <span className="w-5 h-5 rounded-full bg-stone-200 text-stone-800 flex items-center justify-center text-[10px]">
+                <div className="text-xs font-bold text-[#111111] flex items-center gap-2">
+                  <span className="w-5 h-5 rounded-full bg-[#E5E5E5] text-[#111111] flex items-center justify-center text-[10px]">
                     {idx + 1}
                   </span>
                   <span>{doc.title}</span>
@@ -569,13 +569,13 @@ export function HybridRetrievalDiagram() {
                     </span>
                   )}
                 </div>
-                <p className="text-[11px] text-stone-600 mt-1">{doc.snippet}</p>
+                <p className="text-[11px] text-[#555555] mt-1">{doc.snippet}</p>
               </div>
               <div className="text-right shrink-0">
                 <div className="text-xs font-mono font-bold text-orange-600">
                   RRF: {doc.rrfScore}
                 </div>
-                <div className="text-[10px] text-stone-500 mt-0.5">
+                <div className="text-[10px] text-[#6B6B6B] mt-0.5">
                   Lexical Rank: #{doc.lexicalRank} | Vector Rank: #{doc.vectorRank}
                 </div>
               </div>

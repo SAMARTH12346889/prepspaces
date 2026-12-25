@@ -247,13 +247,13 @@ print("Model serialized to models/house_price_model.joblib successfully.")`;
   };
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col antialiased selection:bg-[#f97316] selection:text-white pb-24">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col antialiased selection:bg-[#FF6B2C] selection:text-white pb-24">
       {/* Top Module Navigation */}
       <ModuleNav track="machine-learning" currentModuleId="environment-workflow" />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
         {/* Module Header Badge & Title */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 mb-4">
             <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider flex items-center gap-1.5">
               <Sparkles size={12} className="text-orange-600" />
@@ -264,21 +264,21 @@ print("Model serialized to models/house_price_model.joblib successfully.")`;
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#18181b] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#111111] tracking-tight">
             Module 1 &mdash; Machine Learning Environment &amp; Workflow
           </h1>
-          <p className="mt-3 text-sm sm:text-base md:text-lg leading-relaxed text-stone-600 max-w-4xl">
+          <p className="mt-3 text-sm sm:text-base md:text-lg leading-relaxed text-[#555555] max-w-4xl">
             Configure a reliable development environment and a repeatable ML workflow. Master Python virtual environments, local Jupyter vs Google Colab, project directory layout, dataset formats (CSV, JSON, Parquet), Scikit-learn architecture (Estimators, Transformers, Predictors, Pipelines), and experiment reproducibility.
           </p>
 
           {/* Mode Switcher Tabs */}
-          <div className="mt-8 flex items-center gap-3 border-t border-stone-200 pt-6">
+          <div className="mt-8 flex items-center gap-3 border-t border-[#E5E5E5] pt-6">
             <button
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-stone-900 text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#111111] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <BookOpen size={16} />
@@ -289,8 +289,8 @@ print("Model serialized to models/house_price_model.joblib successfully.")`;
               onClick={() => setActiveTab("workbench")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "workbench"
-                  ? "bg-[#f97316] text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <Sparkles size={16} />
@@ -305,13 +305,13 @@ print("Model serialized to models/house_price_model.joblib successfully.")`;
         ) : (
           <div className="space-y-8">
             {/* Workbench Subtabs */}
-            <div className="flex flex-wrap items-center gap-2 border-b border-stone-200 pb-4">
+            <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">
               <button
                 onClick={() => setActiveWorkbenchTab("pipeline")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "pipeline"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 1. Live ML Experiment Workflow
@@ -320,8 +320,8 @@ print("Model serialized to models/house_price_model.joblib successfully.")`;
                 onClick={() => setActiveWorkbenchTab("formats")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "formats"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 2. Dataset Formats Inspector (CSV vs Parquet)
@@ -330,8 +330,8 @@ print("Model serialized to models/house_price_model.joblib successfully.")`;
                 onClick={() => setActiveWorkbenchTab("sklearn")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "sklearn"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 3. Scikit-learn Pipeline Runner
@@ -340,8 +340,8 @@ print("Model serialized to models/house_price_model.joblib successfully.")`;
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 4. Knowledge Assessment (10 Qs)
@@ -350,23 +350,23 @@ print("Model serialized to models/house_price_model.joblib successfully.")`;
 
             {/* Workbench 1: Live ML Experiment Simulator */}
             {activeWorkbenchTab === "pipeline" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
                       Interactive Simulator &middot; End-to-End Pipeline
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                       Live ML Experiment Workflow Simulator
                     </h2>
-                    <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                    <p className="text-xs sm:text-sm text-[#555555] mt-1">
                       Step through each phase of the 10-stage ML experiment lifecycle to observe feature splitting, model fitting, and evaluation metrics.
                     </p>
                   </div>
 
                   <button
                     onClick={() => setMlStep(0)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-300 text-stone-600 hover:bg-stone-100 text-xs font-semibold cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#D4D4D8] text-[#555555] hover:bg-[#F4F4F5] text-xs font-semibold cursor-pointer"
                   >
                     <RefreshCw size={12} />
                     <span>Reset Experiment</span>
@@ -387,27 +387,27 @@ print("Model serialized to models/house_price_model.joblib successfully.")`;
                       onClick={() => setMlStep(s.idx)}
                       className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                         mlStep === s.idx
-                          ? "border-[#f97316] bg-orange-50/50 shadow-xs ring-1 ring-[#f97316]"
-                          : "border-stone-200 bg-stone-50/60 hover:bg-stone-100"
+                          ? "border-[#FF6B2C] bg-orange-50/50 shadow-xs ring-1 ring-[#FF6B2C]"
+                          : "border-[#E5E5E5] bg-[#FAFAFA]/60 hover:bg-[#F4F4F5]"
                       }`}
                     >
-                      <div className="text-xs font-bold text-stone-900">{s.title}</div>
-                      <div className="text-[10px] text-stone-500 mt-0.5">{s.desc}</div>
+                      <div className="text-xs font-bold text-[#111111]">{s.title}</div>
+                      <div className="text-[10px] text-[#6B6B6B] mt-0.5">{s.desc}</div>
                     </button>
                   ))}
                 </div>
 
                 {/* Step Content */}
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-4">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
                   {mlStep === 0 && (
                     <div className="space-y-3">
-                      <div className="flex items-center justify-between text-xs text-stone-600">
+                      <div className="flex items-center justify-between text-xs text-[#555555]">
                         <span className="font-bold">Raw House Prices Dataset (data/raw/house_prices.csv)</span>
                         <span className="font-mono">10 records &bull; 3 columns</span>
                       </div>
-                      <div className="overflow-x-auto rounded-xl border border-stone-200 bg-white">
+                      <div className="overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
                         <table className="w-full text-left text-xs font-mono">
-                          <thead className="bg-stone-100 border-b border-stone-200 text-stone-700">
+                          <thead className="bg-[#F4F4F5] border-b border-[#E5E5E5] text-[#555555]">
                             <tr>
                               <th className="p-2.5">ID</th>
                               <th className="p-2.5">Area (sq ft)</th>
@@ -416,13 +416,13 @@ print("Model serialized to models/house_price_model.joblib successfully.")`;
                               <th className="p-2.5">Price (INR)</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-stone-100">
+                          <tbody className="divide-y divide-[#E5E5E5]">
                             {rawHouseData.map((row) => (
                               <tr key={row.id}>
-                                <td className="p-2.5 font-bold text-stone-500">{row.id}</td>
+                                <td className="p-2.5 font-bold text-[#6B6B6B]">{row.id}</td>
                                 <td className="p-2.5">{row.area}</td>
                                 <td className="p-2.5">{row.bedrooms}</td>
-                                <td className="p-2.5 text-stone-600">{row.location}</td>
+                                <td className="p-2.5 text-[#555555]">{row.location}</td>
                                 <td className="p-2.5 font-bold text-orange-700">₹{row.price.toLocaleString("en-IN")}</td>
                               </tr>
                             ))}
@@ -435,15 +435,15 @@ print("Model serialized to models/house_price_model.joblib successfully.")`;
                   {mlStep === 1 && (
                     <div className="space-y-4">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <span className="font-bold text-stone-800">
+                        <span className="font-bold text-[#111111]">
                           Reproducible Split: <code className="font-mono text-orange-700">train_test_split(X, y, test_size=0.2, random_state={randomSeed})</code>
                         </span>
                         <div className="flex items-center gap-2">
-                          <label className="text-stone-500 font-mono text-[11px]">Seed:</label>
+                          <label className="text-[#6B6B6B] font-mono text-[11px]">Seed:</label>
                           <select
                             value={randomSeed}
                             onChange={(e) => setRandomSeed(Number(e.target.value))}
-                            className="px-2 py-1 rounded border border-stone-300 bg-white text-xs"
+                            className="px-2 py-1 rounded border border-[#D4D4D8] bg-white text-xs"
                           >
                             <option value={42}>42 (Default)</option>
                             <option value={100}>100</option>
@@ -452,13 +452,13 @@ print("Model serialized to models/house_price_model.joblib successfully.")`;
                         </div>
                       </div>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <div className="p-3 bg-white rounded-xl border border-stone-200">
-                          <span className="text-xs font-bold text-stone-800 block mb-1">Training Set (80% &bull; 8 Samples)</span>
-                          <span className="text-[11px] text-stone-500">Learns feature-to-target mapping during fit()</span>
+                        <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
+                          <span className="text-xs font-bold text-[#111111] block mb-1">Training Set (80% &bull; 8 Samples)</span>
+                          <span className="text-[11px] text-[#6B6B6B]">Learns feature-to-target mapping during fit()</span>
                         </div>
                         <div className="p-3 bg-white rounded-xl border border-orange-200 bg-orange-50/30">
                           <span className="text-xs font-bold text-orange-800 block mb-1">Testing Set (20% &bull; 2 Samples)</span>
-                          <span className="text-[11px] text-stone-500">Unseen test observations to evaluate generalization error</span>
+                          <span className="text-[11px] text-[#6B6B6B]">Unseen test observations to evaluate generalization error</span>
                         </div>
                       </div>
                     </div>
@@ -466,10 +466,10 @@ print("Model serialized to models/house_price_model.joblib successfully.")`;
 
                   {mlStep === 2 && (
                     <div className="space-y-3">
-                      <span className="font-bold text-xs text-stone-800 block">
+                      <span className="font-bold text-xs text-[#111111] block">
                         Model Training Execution: <code className="font-mono text-orange-700">RandomForestRegressor(n_estimators=100, random_state=42).fit(X_train, y_train)</code>
                       </span>
-                      <div className="p-4 bg-stone-900 rounded-xl font-mono text-xs text-stone-200 space-y-1">
+                      <div className="p-4 bg-[#111111] rounded-xl font-mono text-xs text-neutral-200 space-y-1">
                         <div className="text-emerald-400">[INFO] Fitting 100 decision trees...</div>
                         <div>Feature matrix shape: (8, 2)</div>
                         <div>Target vector shape: (8,)</div>
@@ -481,15 +481,15 @@ print("Model serialized to models/house_price_model.joblib successfully.")`;
                   {mlStep === 3 && (
                     <div className="space-y-4">
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <div className="p-3.5 bg-white rounded-xl border border-stone-200">
-                          <span className="text-[11px] text-stone-500 font-bold block uppercase">Mean Absolute Error (MAE)</span>
-                          <span className="text-lg font-black text-stone-900 font-mono">₹{experimentData.mae.toLocaleString("en-IN")}</span>
-                          <span className="text-[10px] text-stone-500 block mt-0.5">Average magnitude of error</span>
+                        <div className="p-3.5 bg-white rounded-xl border border-[#E5E5E5]">
+                          <span className="text-[11px] text-[#6B6B6B] font-bold block uppercase">Mean Absolute Error (MAE)</span>
+                          <span className="text-lg font-black text-[#111111] font-mono">₹{experimentData.mae.toLocaleString("en-IN")}</span>
+                          <span className="text-[10px] text-[#6B6B6B] block mt-0.5">Average magnitude of error</span>
                         </div>
-                        <div className="p-3.5 bg-white rounded-xl border border-stone-200">
-                          <span className="text-[11px] text-stone-500 font-bold block uppercase">Mean Squared Error (MSE)</span>
-                          <span className="text-lg font-black text-stone-900 font-mono">{(experimentData.mse / 1e9).toFixed(2)}B</span>
-                          <span className="text-[10px] text-stone-500 block mt-0.5">Penalizes large errors</span>
+                        <div className="p-3.5 bg-white rounded-xl border border-[#E5E5E5]">
+                          <span className="text-[11px] text-[#6B6B6B] font-bold block uppercase">Mean Squared Error (MSE)</span>
+                          <span className="text-lg font-black text-[#111111] font-mono">{(experimentData.mse / 1e9).toFixed(2)}B</span>
+                          <span className="text-[10px] text-[#6B6B6B] block mt-0.5">Penalizes large errors</span>
                         </div>
                         <div className="p-3.5 bg-white rounded-xl border border-emerald-200 bg-emerald-50/40">
                           <span className="text-[11px] text-emerald-800 font-bold block uppercase">R&sup2; Score</span>
@@ -506,7 +506,7 @@ print("Model serialized to models/house_price_model.joblib successfully.")`;
                         <CheckCircle size={16} />
                         <span>Artifact Serialized with Joblib: <code className="font-mono">models/house_price_model.joblib</code></span>
                       </div>
-                      <pre className="p-4 rounded-xl bg-stone-900 text-stone-100 font-mono text-xs overflow-x-auto">
+                      <pre className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
 {`# Reload & Generate Prediction for 1,700 sq ft, 3 Bedrooms:
 loaded_model = joblib.load("models/house_price_model.joblib")
 prediction = loaded_model.predict([[1700, 3]])
@@ -521,37 +521,37 @@ print("Predicted Price: ₹", round(prediction[0]))
 
             {/* Workbench 2: Formats Inspector */}
             {activeWorkbenchTab === "formats" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
                     Storage Architecture
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-1">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                     Dataset Formats: CSV vs JSON vs Apache Parquet
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                  <p className="text-xs sm:text-sm text-[#555555] mt-1">
                     Inspect how row-oriented formats (CSV) differ from column-oriented formats (Parquet) during analytics.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50 space-y-2">
-                    <span className="text-xs font-bold text-stone-900 block">CSV (Comma-Separated)</span>
-                    <p className="text-xs text-stone-600">Row-oriented. Reads complete row records. Excellent for human inspection and simple datasets.</p>
-                    <pre className="p-2 rounded bg-white text-[11px] font-mono text-stone-700 border border-stone-200">
+                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
+                    <span className="text-xs font-bold text-[#111111] block">CSV (Comma-Separated)</span>
+                    <p className="text-xs text-[#555555]">Row-oriented. Reads complete row records. Excellent for human inspection and simple datasets.</p>
+                    <pre className="p-2 rounded bg-white text-[11px] font-mono text-[#555555] border border-[#E5E5E5]">
                       area,bedrooms,price{"\n"}1200,2,6000000{"\n"}1800,3,9000000
                     </pre>
                   </div>
-                  <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50 space-y-2">
-                    <span className="text-xs font-bold text-stone-900 block">JSON (Object Notation)</span>
-                    <p className="text-xs text-stone-600">Hierarchical. Native support for nested objects from web APIs and log events.</p>
-                    <pre className="p-2 rounded bg-white text-[11px] font-mono text-stone-700 border border-stone-200">
+                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
+                    <span className="text-xs font-bold text-[#111111] block">JSON (Object Notation)</span>
+                    <p className="text-xs text-[#555555]">Hierarchical. Native support for nested objects from web APIs and log events.</p>
+                    <pre className="p-2 rounded bg-white text-[11px] font-mono text-[#555555] border border-[#E5E5E5]">
                       &#123;"area": 1200, "specs": &#123;"beds": 2&#125;&#125;
                     </pre>
                   </div>
                   <div className="p-4 rounded-2xl border border-orange-200 bg-orange-50/40 space-y-2">
                     <span className="text-xs font-bold text-orange-950 block">Apache Parquet</span>
-                    <p className="text-xs text-stone-600">Columnar storage with built-in compression. Reads only selected columns for high analytical speed.</p>
+                    <p className="text-xs text-[#555555]">Columnar storage with built-in compression. Reads only selected columns for high analytical speed.</p>
                     <pre className="p-2 rounded bg-white text-[11px] font-mono text-orange-800 border border-orange-200">
                       area &rarr; [1200, 1800]{"\n"}price &rarr; [6M, 9M]
                     </pre>
@@ -562,30 +562,30 @@ print("Predicted Price: ₹", round(prediction[0]))
 
             {/* Workbench 3: Scikit-learn Pipeline Runner */}
             {activeWorkbenchTab === "sklearn" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
                       Code Automation
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                       Complete Scikit-learn Pipeline Runner Script
                     </h2>
-                    <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                    <p className="text-xs sm:text-sm text-[#555555] mt-1">
                       Copy the verified, production-grade end-to-end Python script implementing data loading, split, training, evaluation, and Joblib export.
                     </p>
                   </div>
 
                   <button
                     onClick={handleCopyPythonCode}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-stone-900 text-white hover:bg-stone-800 text-xs font-semibold cursor-pointer shadow-xs transition-all"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#111111] text-white hover:bg-[#262626] text-xs font-semibold cursor-pointer shadow-xs transition-all"
                   >
                     {copiedCode ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
                     <span>{copiedCode ? "Copied!" : "Copy Python Script"}</span>
                   </button>
                 </div>
 
-                <pre className="p-5 rounded-2xl bg-stone-950 text-stone-100 font-mono text-xs overflow-x-auto leading-relaxed border border-stone-800">
+                <pre className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto leading-relaxed border border-[#111111]">
 {`import joblib
 import pandas as pd
 from sklearn.model_selection import train_test_split
@@ -620,16 +620,16 @@ print("Model serialized to models/house_price_model.joblib successfully.")`}
 
             {/* Workbench 4: Knowledge Assessment Quiz */}
             {activeWorkbenchTab === "quiz" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
                     <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
                       Module 1 Knowledge Assessment
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
                       Conceptual &amp; Architectural Examination
                     </h2>
-                    <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                    <p className="text-xs sm:text-sm text-[#555555] mt-1">
                       10 questions directly testing environment setup, Scikit-learn design, dataset formats, and experiment reproducibility.
                     </p>
                   </div>
@@ -642,7 +642,7 @@ print("Model serialized to models/house_price_model.joblib successfully.")`}
                     )}
                     <button
                       onClick={() => setShowResults(!showResults)}
-                      className="px-4 py-2 rounded-xl bg-[#f97316] text-white hover:bg-orange-600 text-xs font-semibold cursor-pointer shadow-xs transition-all"
+                      className="px-4 py-2 rounded-xl bg-[#FF6B2C] text-white hover:bg-orange-600 text-xs font-semibold cursor-pointer shadow-xs transition-all"
                     >
                       {showResults ? "Hide Explanations" : "Check Answers"}
                     </button>
@@ -655,12 +655,12 @@ print("Model serialized to models/house_price_model.joblib successfully.")`}
                     const isCorrect = selected === q.correct;
 
                     return (
-                      <div key={q.id} className="p-5 rounded-2xl border border-stone-200 bg-stone-50/40 space-y-3">
-                        <div className="font-bold text-stone-900 text-sm">{q.question}</div>
+                      <div key={q.id} className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/40 space-y-3">
+                        <div className="font-bold text-[#111111] text-sm">{q.question}</div>
                         <div className="space-y-2">
                           {q.options.map((opt, oIdx) => {
                             const isChosen = selected === oIdx;
-                            let btnStyle = "border-stone-200 bg-white text-stone-700 hover:bg-stone-50";
+                            let btnStyle = "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]";
 
                             if (showResults) {
                               if (oIdx === q.correct) {
@@ -669,7 +669,7 @@ print("Model serialized to models/house_price_model.joblib successfully.")`}
                                 btnStyle = "border-rose-300 bg-rose-50 text-rose-900";
                               }
                             } else if (isChosen) {
-                              btnStyle = "border-[#f97316] bg-orange-50 text-orange-950 font-semibold";
+                              btnStyle = "border-[#FF6B2C] bg-orange-50 text-orange-950 font-semibold";
                             }
 
                             return (
@@ -685,7 +685,7 @@ print("Model serialized to models/house_price_model.joblib successfully.")`}
                         </div>
 
                         {showResults && (
-                          <div className={`p-3 rounded-xl text-xs ${isCorrect ? "bg-emerald-50 text-emerald-900 border border-emerald-200" : "bg-stone-100 text-stone-800 border border-stone-200"}`}>
+                          <div className={`p-3 rounded-xl text-xs ${isCorrect ? "bg-emerald-50 text-emerald-900 border border-emerald-200" : "bg-[#F4F4F5] text-[#111111] border border-[#E5E5E5]"}`}>
                             <strong>Explanation:</strong> {q.explanation}
                           </div>
                         )}
@@ -699,10 +699,10 @@ print("Model serialized to models/house_price_model.joblib successfully.")`}
         )}
 
         {/* Bottom Nav: Next Module */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning")}
-            className="flex items-center gap-2 text-stone-600 hover:text-stone-900 font-bold text-xs sm:text-sm cursor-pointer"
+            className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Curriculum Hub</span>

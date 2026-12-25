@@ -149,22 +149,22 @@ export default function SystemDesignReliability() {
       week: 1,
       readTime: "12 min",
       content: (
-        <div className="space-y-6 text-stone-800 leading-relaxed text-sm">
+        <div className="space-y-6 text-[#111111] leading-relaxed text-sm">
           <div className="rounded-2xl border border-orange-200 bg-orange-50/60 p-5">
             <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-700 block mb-1">
               Catastrophic Dependency Failure Scenario
             </span>
-            <p className="text-stone-900 font-medium">
+            <p className="text-[#111111] font-medium">
               Imagine PrepSpaces has thousands of candidates practicing coding and behavioral interviews. During peak hiring hours, our third-party external AI provider (e.g. OpenAI/Anthropic/Gemini) experiences a severe outage, returning HTTP 504 timeouts and taking 30+ seconds to respond.
             </p>
-            <p className="mt-2 text-xs text-stone-700">
+            <p className="mt-2 text-xs text-[#555555]">
               In an unresilient architecture, every incoming web request blocks waiting for the AI response, completely exhausting server worker threads and database connection pools. In minutes, <strong>candidate dashboards, login screens, previous interview reports, and recruiter evaluations are all dragged down into total blackout</strong>.
             </p>
           </div>
 
-          <h3 className="text-lg font-bold text-stone-900 pt-2">Learning Objectives</h3>
+          <h3 className="text-lg font-bold text-[#111111] pt-2">Learning Objectives</h3>
           <p>By the end of this module, you will be equipped to:</p>
-          <ul className="list-disc pl-5 space-y-2 text-stone-700">
+          <ul className="list-disc pl-5 space-y-2 text-[#555555]">
             <li>Distinguish <strong>Reliability, Availability, Resilience, and Fault Tolerance</strong> with mathematical rigor.</li>
             <li>Define actionable <strong>Service Level Indicators (SLIs)</strong>, <strong>Service Level Objectives (SLOs)</strong>, and contractual <strong>SLAs</strong>.</li>
             <li>Calculate monthly downtime allowances across the <strong>&quot;Nines of Availability&quot;</strong> and manage <strong>Error Budgets</strong>.</li>
@@ -174,12 +174,12 @@ export default function SystemDesignReliability() {
             <li>Lead <strong>Incident Response</strong> and author evidence-driven <strong>Blameless Postmortems</strong>.</li>
           </ul>
 
-          <div className="rounded-xl border border-stone-200 bg-white p-4">
-            <h4 className="font-bold text-stone-900 mb-2 flex items-center gap-2">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-4">
+            <h4 className="font-bold text-[#111111] mb-2 flex items-center gap-2">
               <Compass size={16} className="text-orange-600" />
               Core Principle of Site Reliability Engineering
             </h4>
-            <p className="text-xs text-stone-600 leading-relaxed">
+            <p className="text-xs text-[#555555] leading-relaxed">
               A reliable system is not one that never experiences failures. It is one whose failures are <strong>observable, bounded in blast radius, automatically contained, rapidly recoverable</strong>, and transparently degraded for end users.
             </p>
           </div>
@@ -192,50 +192,50 @@ export default function SystemDesignReliability() {
       week: 1,
       readTime: "15 min",
       content: (
-        <div className="space-y-6 text-stone-800 leading-relaxed text-sm">
+        <div className="space-y-6 text-[#111111] leading-relaxed text-sm">
           <p>
             Engineers often conflate reliability, availability, and resilience. In production engineering, each concept addresses an orthogonal property:
           </p>
 
-          <div className="overflow-x-auto rounded-xl border border-stone-200">
+          <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-stone-100 text-stone-700 font-bold border-b border-stone-200">
+                <tr className="bg-[#F4F4F5] text-[#555555] font-bold border-b border-[#E5E5E5]">
                   <th className="p-3">Concept</th>
                   <th className="p-3">Core Definition</th>
                   <th className="p-3">PrepSpaces Concrete Example</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-200 text-xs">
-                <tr className="hover:bg-stone-50">
-                  <td className="p-3 font-mono font-bold text-stone-900">Reliability</td>
+              <tbody className="divide-y divide-[#E5E5E5] text-xs">
+                <tr className="hover:bg-[#FAFAFA]">
+                  <td className="p-3 font-mono font-bold text-[#111111]">Reliability</td>
                   <td className="p-3">Performs required function correctly and accurately over time</td>
-                  <td className="p-3 text-stone-600">Candidate interview scores and report metrics are calculated without corrupted data.</td>
+                  <td className="p-3 text-[#555555]">Candidate interview scores and report metrics are calculated without corrupted data.</td>
                 </tr>
-                <tr className="hover:bg-stone-50">
-                  <td className="p-3 font-mono font-bold text-stone-900">Availability</td>
+                <tr className="hover:bg-[#FAFAFA]">
+                  <td className="p-3 font-mono font-bold text-[#111111]">Availability</td>
                   <td className="p-3">The proportion of time the service is usable by clients</td>
-                  <td className="p-3 text-stone-600">Candidates can load their dashboard and start an interview when requested.</td>
+                  <td className="p-3 text-[#555555]">Candidates can load their dashboard and start an interview when requested.</td>
                 </tr>
-                <tr className="hover:bg-stone-50">
+                <tr className="hover:bg-[#FAFAFA]">
                   <td className="p-3 font-mono font-bold text-orange-700">Resilience</td>
                   <td className="p-3">Recovers or maintains operating status when internal faults occur</td>
-                  <td className="p-3 text-stone-600">When an AI vendor fails, the system serves cached practice tests instead of crashing.</td>
+                  <td className="p-3 text-[#555555]">When an AI vendor fails, the system serves cached practice tests instead of crashing.</td>
                 </tr>
-                <tr className="hover:bg-stone-50">
-                  <td className="p-3 font-mono font-bold text-blue-700">Fault Tolerance</td>
+                <tr className="hover:bg-[#FAFAFA]">
+                  <td className="p-3 font-mono font-bold text-[#111111]">Fault Tolerance</td>
                   <td className="p-3">Continues defined function without degradation despite specific failures</td>
-                  <td className="p-3 text-stone-600">A database primary fails, but synchronous replicas elect a new leader with zero lost writes.</td>
+                  <td className="p-3 text-[#555555]">A database primary fails, but synchronous replicas elect a new leader with zero lost writes.</td>
                 </tr>
-                <tr className="hover:bg-stone-50">
-                  <td className="p-3 font-mono font-bold text-purple-700">Recoverability</td>
+                <tr className="hover:bg-[#FAFAFA]">
+                  <td className="p-3 font-mono font-bold text-[#C2410C]">Recoverability</td>
                   <td className="p-3">Restores service state or data after an outage or catastrophic loss</td>
-                  <td className="p-3 text-stone-600">Point-in-Time Recovery restores candidate interview answers from WAL snapshots.</td>
+                  <td className="p-3 text-[#555555]">Point-in-Time Recovery restores candidate interview answers from WAL snapshots.</td>
                 </tr>
-                <tr className="hover:bg-stone-50">
+                <tr className="hover:bg-[#FAFAFA]">
                   <td className="p-3 font-mono font-bold text-emerald-700">Observability</td>
                   <td className="p-3">Ability to deduce internal system state from external telemetry</td>
-                  <td className="p-3 text-stone-600">A distributed trace pinpoints that a slow API call is waiting on an unindexed DB query.</td>
+                  <td className="p-3 text-[#555555]">A distributed trace pinpoints that a slow API call is waiting on an unindexed DB query.</td>
                 </tr>
               </tbody>
             </table>
@@ -253,43 +253,43 @@ export default function SystemDesignReliability() {
       week: 1,
       readTime: "15 min",
       content: (
-        <div className="space-y-6 text-stone-800 leading-relaxed text-sm">
+        <div className="space-y-6 text-[#111111] leading-relaxed text-sm">
           <p>
             Availability measures the proportion of time a service is operational and serving valid requests:
           </p>
 
-          <div className="p-4 rounded-xl bg-stone-900 text-amber-300 font-mono text-center text-sm">
+          <div className="p-4 rounded-xl bg-[#111111] text-amber-300 font-mono text-center text-sm">
             {"Availability = Uptime / (Uptime + Downtime) = Successful Eligible Requests / Total Eligible Requests"}
           </div>
 
-          <h3 className="text-lg font-bold text-stone-900 pt-2">The Exponential Cost of the Nines</h3>
+          <h3 className="text-lg font-bold text-[#111111] pt-2">The Exponential Cost of the Nines</h3>
           <p>
             Every additional &quot;nine&quot; of availability cuts permissible downtime by an order of magnitude, demanding exponentially greater infrastructure redundancy, automation, and operational discipline:
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-2">
-              <span className="text-xs font-mono font-bold text-stone-500 uppercase">Two Nines (99%)</span>
-              <h4 className="text-xl font-extrabold text-stone-900 font-mono">7h 12m</h4>
-              <p className="text-xs text-stone-600">Permissible downtime per 30-day month. Single-node architecture with manual recovery.</p>
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
+              <span className="text-xs font-mono font-bold text-[#6B6B6B] uppercase">Two Nines (99%)</span>
+              <h4 className="text-xl font-extrabold text-[#111111] font-mono">7h 12m</h4>
+              <p className="text-xs text-[#555555]">Permissible downtime per 30-day month. Single-node architecture with manual recovery.</p>
             </div>
 
             <div className="p-4 rounded-xl border border-orange-200 bg-orange-50/50 space-y-2">
               <span className="text-xs font-mono font-bold text-orange-700 uppercase">Three Nines (99.9%)</span>
               <h4 className="text-xl font-extrabold text-orange-800 font-mono">43.2 mins</h4>
-              <p className="text-xs text-stone-600">Permissible downtime per month. Multi-AZ redundant deployment with automated health checks.</p>
+              <p className="text-xs text-[#555555]">Permissible downtime per month. Multi-AZ redundant deployment with automated health checks.</p>
             </div>
 
             <div className="p-4 rounded-xl border border-red-200 bg-red-50/50 space-y-2">
               <span className="text-xs font-mono font-bold text-red-700 uppercase">Four Nines (99.99%)</span>
               <h4 className="text-xl font-extrabold text-red-800 font-mono">4.32 mins</h4>
-              <p className="text-xs text-stone-600">Permissible downtime per month. Fully automated cross-AZ failover, zero human intervention allowed.</p>
+              <p className="text-xs text-[#555555]">Permissible downtime per month. Fully automated cross-AZ failover, zero human intervention allowed.</p>
             </div>
           </div>
 
-          <div className="rounded-xl border border-stone-200 bg-stone-50 p-4 text-xs space-y-1.5">
-            <strong className="text-stone-900 block">The Fallacy of 100% Availability:</strong>
-            <p className="text-stone-600 leading-relaxed">
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-xs space-y-1.5">
+            <strong className="text-[#111111] block">The Fallacy of 100% Availability:</strong>
+            <p className="text-[#555555] leading-relaxed">
               Google SRE teaches that targeting 100% availability is almost always a flawed business decision. The extreme cost of achieving the final fractions of a percent produces diminishing returns for end users whose own ISP, browser, or cellular connection typically has an availability below 99.5%.
             </p>
           </div>
@@ -302,47 +302,47 @@ export default function SystemDesignReliability() {
       week: 1,
       readTime: "16 min",
       content: (
-        <div className="space-y-6 text-stone-800 leading-relaxed text-sm">
+        <div className="space-y-6 text-[#111111] leading-relaxed text-sm">
           <p>
             Reliability objectives must bridge the gap between low-level telemetry counters and user satisfaction. This is achieved through three tiered concepts:
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-2">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
               <span className="text-xs font-mono font-bold uppercase text-orange-600 block">1. The Indicator</span>
-              <h4 className="font-bold text-stone-900 text-sm">Service Level Indicator (SLI)</h4>
-              <p className="text-xs text-stone-600">
+              <h4 className="font-bold text-[#111111] text-sm">Service Level Indicator (SLI)</h4>
+              <p className="text-xs text-[#555555]">
                 A quantitative, user-centric measurement of service performance over time.
               </p>
-              <div className="p-2.5 rounded bg-stone-50 text-[11px] font-mono text-stone-700">
+              <div className="p-2.5 rounded bg-[#FAFAFA] text-[11px] font-mono text-[#555555]">
                 Example: Proportion of candidate dashboard GET requests completing in &lt; 300ms with HTTP 200.
               </div>
             </div>
 
-            <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-2">
-              <span className="text-xs font-mono font-bold uppercase text-blue-600 block">2. The Target</span>
-              <h4 className="font-bold text-stone-900 text-sm">Service Level Objective (SLO)</h4>
-              <p className="text-xs text-stone-600">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
+              <span className="text-xs font-mono font-bold uppercase text-[#111111] block">2. The Target</span>
+              <h4 className="font-bold text-[#111111] text-sm">Service Level Objective (SLO)</h4>
+              <p className="text-xs text-[#555555]">
                 An internal engineering reliability target for an SLI over a specified rolling window.
               </p>
-              <div className="p-2.5 rounded bg-stone-50 text-[11px] font-mono text-stone-700">
+              <div className="p-2.5 rounded bg-[#FAFAFA] text-[11px] font-mono text-[#555555]">
                 Example: 99.9% of candidate dashboard requests must satisfy the SLI over a rolling 30-day window.
               </div>
             </div>
 
-            <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-2">
-              <span className="text-xs font-mono font-bold uppercase text-purple-600 block">3. The Contract</span>
-              <h4 className="font-bold text-stone-900 text-sm">Service Level Agreement (SLA)</h4>
-              <p className="text-xs text-stone-600">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
+              <span className="text-xs font-mono font-bold uppercase text-[#C2410C] block">3. The Contract</span>
+              <h4 className="font-bold text-[#111111] text-sm">Service Level Agreement (SLA)</h4>
+              <p className="text-xs text-[#555555]">
                 A legally binding commercial agreement with customers specifying financial penalties or credits if breached.
               </p>
-              <div className="p-2.5 rounded bg-stone-50 text-[11px] font-mono text-stone-700">
+              <div className="p-2.5 rounded bg-[#FAFAFA] text-[11px] font-mono text-[#555555]">
                 Example: 99.5% monthly availability. If breached, enterprise customers receive a 15% billing credit.
               </div>
             </div>
           </div>
 
-          <h3 className="text-lg font-bold text-stone-900 pt-2">Why Internal SLOs Must Be Stricter Than SLAs</h3>
+          <h3 className="text-lg font-bold text-[#111111] pt-2">Why Internal SLOs Must Be Stricter Than SLAs</h3>
           <p>
             An internal SLO should always be tighter than the external SLA (e.g. 99.9% internal SLO vs. 99.5% commercial SLA). This gives the engineering team an early warning buffer to remediate degradation before contractual breach penalties occur.
           </p>
@@ -355,27 +355,27 @@ export default function SystemDesignReliability() {
       week: 1,
       readTime: "15 min",
       content: (
-        <div className="space-y-6 text-stone-800 leading-relaxed text-sm">
+        <div className="space-y-6 text-[#111111] leading-relaxed text-sm">
           <p>
             An <strong>Error Budget</strong> is the permissible unreliability guaranteed by an SLO:
           </p>
 
-          <div className="p-4 rounded-xl bg-stone-900 text-amber-300 font-mono text-center text-sm">
+          <div className="p-4 rounded-xl bg-[#111111] text-amber-300 font-mono text-center text-sm">
             {"Error Budget = 1 - SLO"}
           </div>
 
           <p>
             For an application with a <strong>99.9% SLO</strong> serving 1,000,000 requests per month:
           </p>
-          <div className="p-3.5 rounded-xl bg-[#faf8f4] border border-stone-200 text-xs font-mono space-y-1">
+          <div className="p-3.5 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] text-xs font-mono space-y-1">
             <div>Permissible Failure Rate = 0.1%</div>
             <div>Allowed Failed Requests = 1,000,000 &times; 0.001 = <strong>1,000 failed requests</strong></div>
           </div>
 
-          <h3 className="text-lg font-bold text-stone-900 pt-2">Interactive Error Budget Visualizer</h3>
+          <h3 className="text-lg font-bold text-[#111111] pt-2">Interactive Error Budget Visualizer</h3>
           <ErrorBudgetDiagram />
 
-          <h3 className="text-lg font-bold text-stone-900 pt-3">The Three Release Gate Policies</h3>
+          <h3 className="text-lg font-bold text-[#111111] pt-3">The Three Release Gate Policies</h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="p-3.5 rounded-xl border border-emerald-300 bg-emerald-50 text-xs space-y-1">
               <strong className="text-emerald-950 block">Green Zone (&lt; 75% Burned)</strong>
@@ -401,47 +401,47 @@ export default function SystemDesignReliability() {
       week: 1,
       readTime: "16 min",
       content: (
-        <div className="space-y-6 text-stone-800 leading-relaxed text-sm">
+        <div className="space-y-6 text-[#111111] leading-relaxed text-sm">
           <p>
             <strong>Monitoring</strong> answers &quot;Is the system broken?&quot; based on predefined thresholds. <strong>Observability</strong> empowers you to answer &quot;Why is it broken?&quot; when diagnosing novel failure modes you never anticipated.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-2">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
               <span className="text-xs font-mono font-bold uppercase text-orange-600 block">Signal 1: Metrics</span>
-              <h4 className="font-bold text-stone-900 text-sm">Numeric Aggregations</h4>
-              <p className="text-xs text-stone-600">
+              <h4 className="font-bold text-[#111111] text-sm">Numeric Aggregations</h4>
+              <p className="text-xs text-[#555555]">
                 Time-series numeric measurements (counters, gauges, histograms) recorded at fixed intervals.
               </p>
-              <div className="p-2 rounded bg-stone-50 text-[11px] font-mono text-stone-700">
+              <div className="p-2 rounded bg-[#FAFAFA] text-[11px] font-mono text-[#555555]">
                 Use: Alerting, high-level dashboards, capacity trends, anomaly detection.
               </div>
             </div>
 
-            <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-2">
-              <span className="text-xs font-mono font-bold uppercase text-blue-600 block">Signal 2: Structured Logs</span>
-              <h4 className="font-bold text-stone-900 text-sm">Contextual Event Records</h4>
-              <p className="text-xs text-stone-600">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
+              <span className="text-xs font-mono font-bold uppercase text-[#111111] block">Signal 2: Structured Logs</span>
+              <h4 className="font-bold text-[#111111] text-sm">Contextual Event Records</h4>
+              <p className="text-xs text-[#555555]">
                 JSON-formatted event logs containing timestamp, severity, user ID, trace ID, and detailed error stack traces.
               </p>
-              <div className="p-2 rounded bg-stone-50 text-[11px] font-mono text-stone-700">
+              <div className="p-2 rounded bg-[#FAFAFA] text-[11px] font-mono text-[#555555]">
                 Use: Forensic root-cause analysis, debugging, regulatory audits.
               </div>
             </div>
 
-            <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-2">
-              <span className="text-xs font-mono font-bold uppercase text-purple-600 block">Signal 3: Distributed Traces</span>
-              <h4 className="font-bold text-stone-900 text-sm">Request Path Journeys</h4>
-              <p className="text-xs text-stone-600">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
+              <span className="text-xs font-mono font-bold uppercase text-[#C2410C] block">Signal 3: Distributed Traces</span>
+              <h4 className="font-bold text-[#111111] text-sm">Request Path Journeys</h4>
+              <p className="text-xs text-[#555555]">
                 Propagated context IDs (Trace ID &amp; Span ID) tracking a request across network boundaries and microservices.
               </p>
-              <div className="p-2 rounded bg-stone-50 text-[11px] font-mono text-stone-700">
+              <div className="p-2 rounded bg-[#FAFAFA] text-[11px] font-mono text-[#555555]">
                 Use: Identifying critical path bottlenecks, cross-service timeouts, serialization lag.
               </div>
             </div>
           </div>
 
-          <h3 className="text-lg font-bold text-stone-900 pt-2">Interactive OpenTelemetry Trace Waterfall</h3>
+          <h3 className="text-lg font-bold text-[#111111] pt-2">Interactive OpenTelemetry Trace Waterfall</h3>
           <DistributedTraceDiagram />
         </div>
       ),
@@ -452,46 +452,46 @@ export default function SystemDesignReliability() {
       week: 1,
       readTime: "15 min",
       content: (
-        <div className="space-y-6 text-stone-800 leading-relaxed text-sm">
+        <div className="space-y-6 text-[#111111] leading-relaxed text-sm">
           <p>
             Google SRE defines the <strong>Four Golden Signals</strong> as the core foundation for monitoring any distributed service:
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-1.5">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-1.5">
               <span className="text-xs font-mono font-bold text-orange-600 block">1. Latency</span>
-              <p className="text-xs text-stone-600">
+              <p className="text-xs text-[#555555]">
                 The time it takes to service a request. Crucially, distinguish the latency of successful requests from failed requests (fast 500 errors can deceptively mask real latency spikes). Always track p50, p95, and p99 percentiles.
               </p>
             </div>
 
-            <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-1.5">
-              <span className="text-xs font-mono font-bold text-blue-600 block">2. Traffic</span>
-              <p className="text-xs text-stone-600">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-1.5">
+              <span className="text-xs font-mono font-bold text-[#111111] block">2. Traffic</span>
+              <p className="text-xs text-[#555555]">
                 A measure of demand placed on the system. For HTTP services: requests per second (RPS); for streaming services: network I/O or message throughput.
               </p>
             </div>
 
-            <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-1.5">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-1.5">
               <span className="text-xs font-mono font-bold text-red-600 block">3. Errors</span>
-              <p className="text-xs text-stone-600">
+              <p className="text-xs text-[#555555]">
                 The rate of requests that fail, either explicitly (HTTP 500 internal server errors), implicitly (HTTP 200 with an empty error body), or by policy (HTTP 429 rate limited).
               </p>
             </div>
 
-            <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-1.5">
-              <span className="text-xs font-mono font-bold text-purple-600 block">4. Saturation</span>
-              <p className="text-xs text-stone-600">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-1.5">
+              <span className="text-xs font-mono font-bold text-[#C2410C] block">4. Saturation</span>
+              <p className="text-xs text-[#555555]">
                 How close the service is to its resource ceiling. High saturation indicates impending degradation. Examples: CPU core utilization, memory heap percentage, DB connection pool occupancy, queue age.
               </p>
             </div>
           </div>
 
-          <h3 className="text-lg font-bold text-stone-900 pt-2">The Four Dashboard Tiers</h3>
+          <h3 className="text-lg font-bold text-[#111111] pt-2">The Four Dashboard Tiers</h3>
           <p>
             Never dump hundreds of unorganized charts onto one screen. Structure dashboards into a 4-tier drill-down hierarchy:
           </p>
-          <ol className="list-decimal pl-5 space-y-1 text-xs text-stone-700">
+          <ol className="list-decimal pl-5 space-y-1 text-xs text-[#555555]">
             <li><strong>Tier 1 (User Experience):</strong> High-level SLIs (login success rate, interview report save rate, p95 latency).</li>
             <li><strong>Tier 2 (Application Service):</strong> Service-specific RPS, worker thread pools, memory allocations, garbage collection pauses.</li>
             <li><strong>Tier 3 (Dependencies):</strong> Database query durations, connection pools, Redis cache hit ratio, external AI API latency.</li>
@@ -507,14 +507,14 @@ export default function SystemDesignReliability() {
       week: 2,
       readTime: "15 min",
       content: (
-        <div className="space-y-6 text-stone-800 leading-relaxed text-sm">
+        <div className="space-y-6 text-[#111111] leading-relaxed text-sm">
           <p>
             <strong>Alert fatigue</strong> is one of the greatest threats to software reliability. When engineers receive dozens of non-actionable or transient alerts per shift, they subconsciously learn to ignore notifications, inevitably missing real customer-impacting disasters.
           </p>
 
-          <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-3">
-            <h4 className="font-bold text-stone-900 text-sm">The 5 Rules of Actionable Alerting</h4>
-            <ul className="list-disc pl-5 space-y-2 text-xs text-stone-600">
+          <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-3">
+            <h4 className="font-bold text-[#111111] text-sm">The 5 Rules of Actionable Alerting</h4>
+            <ul className="list-disc pl-5 space-y-2 text-xs text-[#555555]">
               <li><strong>Alert on Symptoms, Not Causes:</strong> Page on &quot;Candidate login failure rate &gt; 1%&quot; rather than &quot;Server CPU &gt; 85%&quot;. High CPU with happy users does not warrant waking someone at 3 AM.</li>
               <li><strong>Every Page Must Require Human Intervention:</strong> If an alert resolves itself within 2 minutes or can be remediated by a script, automate the script and demote the alert to a dashboard log.</li>
               <li><strong>Include Concrete Evidence:</strong> The alert notification must display the affected microservice, current metric value, threshold, and customer impact.</li>
@@ -531,31 +531,31 @@ export default function SystemDesignReliability() {
       week: 2,
       readTime: "16 min",
       content: (
-        <div className="space-y-6 text-stone-800 leading-relaxed text-sm">
+        <div className="space-y-6 text-[#111111] leading-relaxed text-sm">
           <p>
             When network calls hang or fail transiently, careless retry logic can trigger catastrophic <strong>retry storms</strong> that destroy struggling dependencies:
           </p>
 
-          <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 space-y-2 text-xs">
-            <strong className="text-stone-900 block font-mono text-sm">The Downstream Timeout Invariant:</strong>
-            <p className="text-stone-600">
+          <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2 text-xs">
+            <strong className="text-[#111111] block font-mono text-sm">The Downstream Timeout Invariant:</strong>
+            <p className="text-[#555555]">
               A downstream call timeout must always be strictly less than the remaining deadline of the upstream parent request. If API Gateway has a 5-second timeout, calling an internal service with a 10-second timeout wastes compute threads servicing requests the user has already canceled.
             </p>
           </div>
 
-          <h3 className="text-lg font-bold text-stone-900 pt-2">Exponential Backoff with Full Jitter</h3>
+          <h3 className="text-lg font-bold text-[#111111] pt-2">Exponential Backoff with Full Jitter</h3>
           <p>
             To prevent synchronized retry spikes from thousands of clients, randomize retry delays using <strong>Full Jitter</strong>:
           </p>
-          <div className="p-4 rounded-xl bg-stone-900 text-amber-300 font-mono text-center text-sm">
+          <div className="p-4 rounded-xl bg-[#111111] text-amber-300 font-mono text-center text-sm">
             {"Sleep = random(0, min(MaxDelay, InitialDelay * 2^attempt))"}
           </div>
 
-          <div className="rounded-2xl border border-stone-200 bg-white p-5 space-y-4">
-            <span className="text-xs font-bold text-stone-900 block">Interactive Backoff &amp; Jitter Simulator:</span>
+          <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 space-y-4">
+            <span className="text-xs font-bold text-[#111111] block">Interactive Backoff &amp; Jitter Simulator:</span>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="text-xs text-stone-600 block mb-1">Initial Delay: {simInitialDelayMs}ms</label>
+                <label className="text-xs text-[#555555] block mb-1">Initial Delay: {simInitialDelayMs}ms</label>
                 <input
                   type="range"
                   min="100"
@@ -567,7 +567,7 @@ export default function SystemDesignReliability() {
                 />
               </div>
               <div>
-                <label className="text-xs text-stone-600 block mb-1">Max Delay: {simMaxDelayMs}ms</label>
+                <label className="text-xs text-[#555555] block mb-1">Max Delay: {simMaxDelayMs}ms</label>
                 <input
                   type="range"
                   min="1000"
@@ -579,11 +579,11 @@ export default function SystemDesignReliability() {
                 />
               </div>
               <div>
-                <label className="text-xs text-stone-600 block mb-1">Jitter Strategy</label>
+                <label className="text-xs text-[#555555] block mb-1">Jitter Strategy</label>
                 <select
                   value={simJitterType}
                   onChange={(e) => setSimJitterType(e.target.value)}
-                  className="w-full text-xs font-mono p-1.5 rounded border border-stone-200 bg-white"
+                  className="w-full text-xs font-mono p-1.5 rounded border border-[#E5E5E5] bg-white"
                 >
                   <option value="none">No Jitter (Synchronized Thundering Herd)</option>
                   <option value="full">Full Jitter (AWS Recommended)</option>
@@ -592,20 +592,20 @@ export default function SystemDesignReliability() {
               </div>
             </div>
 
-            <div className="overflow-x-auto rounded-xl border border-stone-200">
+            <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
               <table className="w-full text-left text-xs font-mono">
-                <thead className="bg-stone-50 border-b border-stone-200 text-stone-600">
+                <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] text-[#555555]">
                   <tr>
                     <th className="p-2.5">Attempt</th>
                     <th className="p-2.5">Nominal Exponential Delay</th>
                     <th className="p-2.5">Actual Delay (With Jitter)</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-stone-100 text-[11px]">
+                <tbody className="divide-y divide-[#E5E5E5] text-[11px]">
                   {backoffSchedule.attempts.map((att) => (
                     <tr key={att.attempt}>
-                      <td className="p-2.5 font-bold text-stone-800">Retry #{att.attempt}</td>
-                      <td className="p-2.5 text-stone-500">{att.nominalDelayMs} ms</td>
+                      <td className="p-2.5 font-bold text-[#111111]">Retry #{att.attempt}</td>
+                      <td className="p-2.5 text-[#6B6B6B]">{att.nominalDelayMs} ms</td>
                       <td className="p-2.5 font-bold text-orange-600">{att.actualDelayMs} ms</td>
                     </tr>
                   ))}
@@ -622,29 +622,29 @@ export default function SystemDesignReliability() {
       week: 2,
       readTime: "16 min",
       content: (
-        <div className="space-y-6 text-stone-800 leading-relaxed text-sm">
+        <div className="space-y-6 text-[#111111] leading-relaxed text-sm">
           <p>
             To prevent a slow dependency from consuming all system threads, you deploy <strong>Circuit Breakers</strong> and <strong>Bulkheads</strong>:
           </p>
 
           <CircuitBreakerDiagram />
 
-          <h3 className="text-lg font-bold text-stone-900 pt-3">The Bulkhead Pattern (Ship Hull Isolation)</h3>
+          <h3 className="text-lg font-bold text-[#111111] pt-3">The Bulkhead Pattern (Ship Hull Isolation)</h3>
           <p>
             In naval architecture, bulkheads divide a ship into watertight compartments so a single hull puncture doesn&apos;t sink the vessel. In distributed systems, bulkheads partition computing pools so an overload in one workflow cannot starve others:
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-2">
-              <h4 className="font-bold text-stone-900 text-sm">Dedicated Thread / Worker Pools</h4>
-              <p className="text-xs text-stone-600">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
+              <h4 className="font-bold text-[#111111] text-sm">Dedicated Thread / Worker Pools</h4>
+              <p className="text-xs text-[#555555]">
                 Candidate live interview sessions run on Worker Pool A (max 200 threads). Async PDF report generation runs on Worker Pool B (max 50 threads). A spike in report generation cannot consume threads needed for live candidate interviews.
               </p>
             </div>
 
-            <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-2">
-              <h4 className="font-bold text-stone-900 text-sm">Database Connection Segmenting</h4>
-              <p className="text-xs text-stone-600">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
+              <h4 className="font-bold text-[#111111] text-sm">Database Connection Segmenting</h4>
+              <p className="text-xs text-[#555555]">
                 Allocate connection pools by criticality: 70 connections reserved for transaction-critical write paths, 20 connections for read queries, and 10 connections for background cron jobs.
               </p>
             </div>
@@ -658,23 +658,23 @@ export default function SystemDesignReliability() {
       week: 2,
       readTime: "15 min",
       content: (
-        <div className="space-y-6 text-stone-800 leading-relaxed text-sm">
+        <div className="space-y-6 text-[#111111] leading-relaxed text-sm">
           <p>
             When inbound traffic surpasses physical capacity, systems must proactively shed lower-priority work to protect survival:
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-2">
-              <h4 className="font-bold text-stone-900 text-sm">Rate Limiting vs. Load Shedding</h4>
-              <p className="text-xs text-stone-600">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
+              <h4 className="font-bold text-[#111111] text-sm">Rate Limiting vs. Load Shedding</h4>
+              <p className="text-xs text-[#555555]">
                 <strong>Rate Limiting</strong> restricts individual users based on client IP or token bucket quotas. <strong>Load Shedding</strong> occurs globally at the server ingress when internal CPU or queue depth reaches 90% capacity, dropping non-critical requests immediately with HTTP 503.
               </p>
             </div>
 
-            <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-2">
-              <h4 className="font-bold text-stone-900 text-sm">Idempotency Key Architecture</h4>
-              <p className="text-xs text-stone-600">
-                Every state-mutating request carries an <code className="bg-stone-100 px-1 py-0.5 rounded font-mono">X-Idempotency-Key: &lt;UUID&gt;</code>. The server caches the result of the key in Redis for 24 hours. If a network timeout prompts the client to retry, the server returns the cached response without re-executing the payment or interview submission.
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
+              <h4 className="font-bold text-[#111111] text-sm">Idempotency Key Architecture</h4>
+              <p className="text-xs text-[#555555]">
+                Every state-mutating request carries an <code className="bg-[#F4F4F5] px-1 py-0.5 rounded font-mono">X-Idempotency-Key: &lt;UUID&gt;</code>. The server caches the result of the key in Redis for 24 hours. If a network timeout prompts the client to retry, the server returns the cached response without re-executing the payment or interview submission.
               </p>
             </div>
           </div>
@@ -687,42 +687,42 @@ export default function SystemDesignReliability() {
       week: 2,
       readTime: "16 min",
       content: (
-        <div className="space-y-6 text-stone-800 leading-relaxed text-sm">
+        <div className="space-y-6 text-[#111111] leading-relaxed text-sm">
           <p>
             <strong>Graceful Degradation</strong> ensures an application remains partially functional when upstream dependencies crash, serving degraded but valuable UX:
           </p>
 
-          <div className="rounded-xl border border-stone-200 bg-white p-4">
-            <h4 className="font-bold text-stone-900 text-sm mb-3">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-4">
+            <h4 className="font-bold text-[#111111] text-sm mb-3">
               PrepSpaces Degradation Matrix (AI Provider Outage)
             </h4>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-stone-100 text-stone-700 font-bold border-b border-stone-200">
+                  <tr className="bg-[#F4F4F5] text-[#555555] font-bold border-b border-[#E5E5E5]">
                     <th className="p-2.5">Feature</th>
                     <th className="p-2.5">Normal Mode</th>
                     <th className="p-2.5 text-orange-700">Degraded Fallback Mode</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-stone-200 text-[11px]">
+                <tbody className="divide-y divide-[#E5E5E5] text-[11px]">
                   <tr>
-                    <td className="p-2.5 font-bold text-stone-900">Candidate Dashboard</td>
+                    <td className="p-2.5 font-bold text-[#111111]">Candidate Dashboard</td>
                     <td className="p-2.5">Real-time AI readiness scores</td>
                     <td className="p-2.5">Serves cached scores from Redis with &quot;Cached 2h ago&quot; badge</td>
                   </tr>
                   <tr>
-                    <td className="p-2.5 font-bold text-stone-900">New AI Interviews</td>
+                    <td className="p-2.5 font-bold text-[#111111]">New AI Interviews</td>
                     <td className="p-2.5">Dynamic adaptive question generator</td>
                     <td className="p-2.5">Falls back to static curated question bank from PostgreSQL</td>
                   </tr>
                   <tr>
-                    <td className="p-2.5 font-bold text-stone-900">Answer Evaluation</td>
+                    <td className="p-2.5 font-bold text-[#111111]">Answer Evaluation</td>
                     <td className="p-2.5">Instant 5-second LLM feedback</td>
                     <td className="p-2.5">Saves answers durably to DB; queues evaluation job in RabbitMQ/Kafka</td>
                   </tr>
                   <tr>
-                    <td className="p-2.5 font-bold text-stone-900">Previous Reports</td>
+                    <td className="p-2.5 font-bold text-[#111111]">Previous Reports</td>
                     <td className="p-2.5">Full interactive report retrieval</td>
                     <td className="p-2.5 text-emerald-700 font-bold">100% operational (reads from S3/Postgres, zero AI dependency)</td>
                   </tr>
@@ -739,41 +739,41 @@ export default function SystemDesignReliability() {
       week: 2,
       readTime: "15 min",
       content: (
-        <div className="space-y-6 text-stone-800 leading-relaxed text-sm">
+        <div className="space-y-6 text-[#111111] leading-relaxed text-sm">
           <p>
             Kubernetes and load balancers rely on distinct health check probes to orchestrate container lifecycles safely:
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-2">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
               <span className="text-xs font-mono font-bold uppercase text-orange-600 block">Probe 1</span>
-              <h4 className="font-bold text-stone-900 text-sm">Liveness Probe</h4>
-              <p className="text-xs text-stone-600">
+              <h4 className="font-bold text-[#111111] text-sm">Liveness Probe</h4>
+              <p className="text-xs text-[#555555]">
                 &quot;Is the process deadlocked or zombie?&quot; If this fails, the container engine kills and restarts the container.
               </p>
-              <div className="p-2 rounded bg-stone-50 text-[11px] font-mono text-stone-700">
+              <div className="p-2 rounded bg-[#FAFAFA] text-[11px] font-mono text-[#555555]">
                 Rule: Never check external databases in liveness! If DB slows down, all containers restart simultaneously in a cascading death loop.
               </div>
             </div>
 
-            <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-2">
-              <span className="text-xs font-mono font-bold uppercase text-blue-600 block">Probe 2</span>
-              <h4 className="font-bold text-stone-900 text-sm">Readiness Probe</h4>
-              <p className="text-xs text-stone-600">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
+              <span className="text-xs font-mono font-bold uppercase text-[#111111] block">Probe 2</span>
+              <h4 className="font-bold text-[#111111] text-sm">Readiness Probe</h4>
+              <p className="text-xs text-[#555555]">
                 &quot;Can this pod accept network traffic right now?&quot; If this fails, the load balancer removes the pod from active rotation without killing it.
               </p>
-              <div className="p-2 rounded bg-stone-50 text-[11px] font-mono text-stone-700">
+              <div className="p-2 rounded bg-[#FAFAFA] text-[11px] font-mono text-[#555555]">
                 Use: Warming up local caches, verifying critical DB connectivity.
               </div>
             </div>
 
-            <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-2">
-              <span className="text-xs font-mono font-bold uppercase text-purple-600 block">Probe 3</span>
-              <h4 className="font-bold text-stone-900 text-sm">Startup Probe</h4>
-              <p className="text-xs text-stone-600">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
+              <span className="text-xs font-mono font-bold uppercase text-[#C2410C] block">Probe 3</span>
+              <h4 className="font-bold text-[#111111] text-sm">Startup Probe</h4>
+              <p className="text-xs text-[#555555]">
                 Disables liveness and readiness checks until the legacy app completes its slow initial boot sequence.
               </p>
-              <div className="p-2 rounded bg-stone-50 text-[11px] font-mono text-stone-700">
+              <div className="p-2 rounded bg-[#FAFAFA] text-[11px] font-mono text-[#555555]">
                 Benefit: Prevents fast liveness timeouts from killing slow-starting applications.
               </div>
             </div>
@@ -787,46 +787,46 @@ export default function SystemDesignReliability() {
       week: 2,
       readTime: "18 min",
       content: (
-        <div className="space-y-6 text-stone-800 leading-relaxed text-sm">
+        <div className="space-y-6 text-[#111111] leading-relaxed text-sm">
           <p>
             Reliability is maintained through operational discipline during and after production incidents:
           </p>
 
-          <div className="p-5 rounded-2xl border border-stone-200 bg-[#faf8f4] space-y-3">
-            <h4 className="font-bold text-stone-900 text-sm">The 6-Step Incident Response Lifecycle</h4>
+          <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] space-y-3">
+            <h4 className="font-bold text-[#111111] text-sm">The 6-Step Incident Response Lifecycle</h4>
             <div className="grid grid-cols-2 sm:grid-cols-6 gap-2 text-center text-xs font-mono">
-              <div className="p-2 rounded-lg bg-white border border-stone-200">
-                <span className="text-[10px] text-stone-400 block">1</span>
-                <span className="font-bold text-stone-800">Detect</span>
+              <div className="p-2 rounded-lg bg-white border border-[#E5E5E5]">
+                <span className="text-[10px] text-neutral-400 block">1</span>
+                <span className="font-bold text-[#111111]">Detect</span>
               </div>
-              <div className="p-2 rounded-lg bg-white border border-stone-200">
-                <span className="text-[10px] text-stone-400 block">2</span>
-                <span className="font-bold text-stone-800">Triage</span>
+              <div className="p-2 rounded-lg bg-white border border-[#E5E5E5]">
+                <span className="text-[10px] text-neutral-400 block">2</span>
+                <span className="font-bold text-[#111111]">Triage</span>
               </div>
-              <div className="p-2 rounded-lg bg-white border border-stone-200">
-                <span className="text-[10px] text-stone-400 block">3</span>
-                <span className="font-bold text-stone-800">Mitigate</span>
+              <div className="p-2 rounded-lg bg-white border border-[#E5E5E5]">
+                <span className="text-[10px] text-neutral-400 block">3</span>
+                <span className="font-bold text-[#111111]">Mitigate</span>
               </div>
-              <div className="p-2 rounded-lg bg-white border border-stone-200">
-                <span className="text-[10px] text-stone-400 block">4</span>
-                <span className="font-bold text-stone-800">Investigate</span>
+              <div className="p-2 rounded-lg bg-white border border-[#E5E5E5]">
+                <span className="text-[10px] text-neutral-400 block">4</span>
+                <span className="font-bold text-[#111111]">Investigate</span>
               </div>
-              <div className="p-2 rounded-lg bg-white border border-stone-200">
-                <span className="text-[10px] text-stone-400 block">5</span>
-                <span className="font-bold text-stone-800">Recover</span>
+              <div className="p-2 rounded-lg bg-white border border-[#E5E5E5]">
+                <span className="text-[10px] text-neutral-400 block">5</span>
+                <span className="font-bold text-[#111111]">Recover</span>
               </div>
-              <div className="p-2 rounded-lg bg-white border border-stone-200">
-                <span className="text-[10px] text-stone-400 block">6</span>
-                <span className="font-bold text-stone-800">Learn</span>
+              <div className="p-2 rounded-lg bg-white border border-[#E5E5E5]">
+                <span className="text-[10px] text-neutral-400 block">6</span>
+                <span className="font-bold text-[#111111]">Learn</span>
               </div>
             </div>
           </div>
 
-          <h3 className="text-lg font-bold text-stone-900 pt-2">Structure of a Blameless Postmortem</h3>
+          <h3 className="text-lg font-bold text-[#111111] pt-2">Structure of a Blameless Postmortem</h3>
           <p>
             A high-maturity engineering culture writes postmortems that investigate systemic and procedural vulnerabilities rather than attributing human blame:
           </p>
-          <ul className="list-disc pl-5 space-y-1.5 text-xs text-stone-700">
+          <ul className="list-disc pl-5 space-y-1.5 text-xs text-[#555555]">
             <li><strong>Incident Timeline:</strong> Exact timestamps of detection, escalation, mitigation, and resolution.</li>
             <li><strong>Customer Impact:</strong> Number of affected candidates, error percentage, and consumed error budget.</li>
             <li><strong>Root Cause &amp; Trigger:</strong> What condition allowed the failure to cascade?</li>
@@ -846,7 +846,7 @@ export default function SystemDesignReliability() {
     return <ModuleErrorState track="system-design" currentModuleId="reliability" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-stone-900 font-sans pb-20">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] font-sans pb-20">
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6">
         {/* Top Module Navigation Bar */}
@@ -857,7 +857,7 @@ return (
 
         {/* Module Header & Breadcrumb */}
         <div className="mb-6">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-stone-500 mb-2">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#6B6B6B] mb-2">
             <span>System Design Masterclass</span>
             <span>&bull;</span>
             <span className="text-orange-600 font-bold">Module 17</span>
@@ -867,16 +867,16 @@ return (
 
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#111111] tracking-tight">
                 Reliability Engineering, Observability &amp; Graceful Degradation
               </h1>
-              <p className="text-xs sm:text-sm text-stone-600 mt-1 max-w-3xl leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#555555] mt-1 max-w-3xl leading-relaxed">
                 Design fault-isolated, self-healing distributed systems. Master SLIs/SLOs, error budgets, OpenTelemetry distributed tracing, circuit breakers, bulkheads, rate limiting, and blameless postmortems.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 bg-white text-xs font-mono font-bold text-stone-700 shadow-2xs">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E5E5E5] bg-white text-xs font-mono font-bold text-[#555555] shadow-2xs">
                 <Clock size={13} className="text-orange-600" />
                 35–45 study hrs
               </span>
@@ -889,7 +889,7 @@ return (
         </div>
 
         {/* Primary Tab Navigation */}
-        <div className="flex items-center gap-1 overflow-x-auto border-b border-stone-200 pb-2 mb-6 scrollbar-none text-xs font-bold">
+        <div className="flex items-center gap-1 overflow-x-auto border-b border-[#E5E5E5] pb-2 mb-6 scrollbar-none text-xs font-bold">
           {[
             { id: "curriculum", label: "Curriculum & Lessons", icon: BookOpen },
             { id: "simulators", label: "Interactive Simulators", icon: Sliders },
@@ -907,11 +907,11 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-xl transition cursor-pointer whitespace-nowrap ${
                   isActive
-                    ? "bg-stone-900 text-white shadow-xs"
-                    : "text-stone-600 hover:text-stone-900 hover:bg-stone-100"
+                    ? "bg-[#111111] text-white shadow-xs"
+                    : "text-[#555555] hover:text-[#111111] hover:bg-[#F4F4F5]"
                 }`}
               >
-                <Icon size={14} className={isActive ? "text-orange-400" : "text-stone-500"} />
+                <Icon size={14} className={isActive ? "text-orange-400" : "text-[#6B6B6B]"} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -926,14 +926,14 @@ return (
             {/* Left Sidebar: Week & Lesson Selector */}
             <div className="lg:col-span-4 space-y-4">
               {/* Week Toggle */}
-              <div className="grid grid-cols-2 gap-2 p-1.5 rounded-2xl border border-stone-200 bg-white">
+              <div className="grid grid-cols-2 gap-2 p-1.5 rounded-2xl border border-[#E5E5E5] bg-white">
                 <button
                   type="button"
                   onClick={() => setActiveWeek(1)}
                   className={`py-2 px-3 rounded-xl text-xs font-bold text-center transition cursor-pointer ${
                     activeWeek === 1
-                      ? "bg-stone-900 text-white shadow-xs"
-                      : "text-stone-600 hover:text-stone-900"
+                      ? "bg-[#111111] text-white shadow-xs"
+                      : "text-[#555555] hover:text-[#111111]"
                   }`}
                 >
                   Week 33: Foundations &amp; SLOs
@@ -943,8 +943,8 @@ return (
                   onClick={() => setActiveWeek(2)}
                   className={`py-2 px-3 rounded-xl text-xs font-bold text-center transition cursor-pointer ${
                     activeWeek === 2
-                      ? "bg-stone-900 text-white shadow-xs"
-                      : "text-stone-600 hover:text-stone-900"
+                      ? "bg-[#111111] text-white shadow-xs"
+                      : "text-[#555555] hover:text-[#111111]"
                   }`}
                 >
                   Week 34: Resilience &amp; Incidents
@@ -952,8 +952,8 @@ return (
               </div>
 
               {/* Lesson List */}
-              <div className="rounded-2xl border border-stone-200 bg-white p-3 space-y-1">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-stone-500 px-2 block mb-1">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-white p-3 space-y-1">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6B6B6B] px-2 block mb-1">
                   {activeWeek === 1 ? "Week 33 Curriculum (7 Lessons)" : "Week 34 Curriculum (7 Lessons)"}
                 </span>
 
@@ -969,18 +969,18 @@ return (
                         className={`w-full text-left p-2.5 rounded-xl text-xs transition flex items-center justify-between cursor-pointer ${
                           isSelected
                             ? "bg-orange-50 border border-orange-200 font-bold text-orange-950"
-                            : "text-stone-700 hover:bg-stone-50"
+                            : "text-[#555555] hover:bg-[#FAFAFA]"
                         }`}
                       >
                         <div className="flex items-center gap-2 truncate">
                           <span
                             className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                              isSelected ? "bg-orange-600" : "bg-stone-300"
+                              isSelected ? "bg-orange-600" : "bg-[#D4D4D8]"
                             }`}
                           />
                           <span className="truncate">{data.title}</span>
                         </div>
-                        <span className="text-[10px] font-mono text-stone-400 shrink-0 ml-2">
+                        <span className="text-[10px] font-mono text-neutral-400 shrink-0 ml-2">
                           {data.readTime}
                         </span>
                       </button>
@@ -989,12 +989,12 @@ return (
               </div>
 
               {/* Quick Stat Card */}
-              <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-4 text-xs space-y-2">
-                <span className="font-bold text-stone-900 block flex items-center gap-1.5">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-4 text-xs space-y-2">
+                <span className="font-bold text-[#111111] block flex items-center gap-1.5">
                   <ShieldAlert size={14} className="text-orange-600" />
                   Key Takeaway
                 </span>
-                <p className="text-stone-600 text-[11px] leading-relaxed">
+                <p className="text-[#555555] text-[11px] leading-relaxed">
                   Never blindly retry failing database queries or external AI calls without backoff and jitter. Uncontrolled retries multiply load on struggling components and transform minor glitches into catastrophic outages.
                 </p>
               </div>
@@ -1002,17 +1002,17 @@ return (
 
             {/* Right Main Panel: Lesson Content */}
             <div className="lg:col-span-8">
-              <div className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8 shadow-xs">
-                <div className="flex items-center justify-between border-b border-stone-100 pb-4 mb-6">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+                <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-4 mb-6">
                   <div>
                     <span className="text-[10px] font-mono uppercase font-bold text-orange-600 tracking-wider">
                       Module 17 &bull; Lesson {activeLesson}
                     </span>
-                    <h2 className="text-xl font-bold text-stone-900 mt-1">
+                    <h2 className="text-xl font-bold text-[#111111] mt-1">
                       {lessons[activeLesson]?.title}
                     </h2>
                   </div>
-                  <span className="text-xs font-mono px-2.5 py-1 rounded-lg bg-stone-100 text-stone-600 font-bold">
+                  <span className="text-xs font-mono px-2.5 py-1 rounded-lg bg-[#F4F4F5] text-[#555555] font-bold">
                     {lessons[activeLesson]?.readTime}
                   </span>
                 </div>
@@ -1021,7 +1021,7 @@ return (
                 {lessons[activeLesson]?.content}
 
                 {/* Next / Previous Lesson Buttons */}
-                <div className="mt-8 pt-6 border-t border-stone-100 flex items-center justify-between">
+                <div className="mt-8 pt-6 border-t border-[#E5E5E5] flex items-center justify-between">
                   {(() => {
                     const keys = Object.keys(lessons);
                     const currIndex = keys.indexOf(activeLesson);
@@ -1037,7 +1037,7 @@ return (
                               setActiveLesson(prevKey);
                               setActiveWeek(lessons[prevKey].week);
                             }}
-                            className="flex items-center gap-1.5 text-xs font-bold text-stone-600 hover:text-stone-950 transition cursor-pointer"
+                            className="flex items-center gap-1.5 text-xs font-bold text-[#555555] hover:text-[#111111] transition cursor-pointer"
                           >
                             <ArrowLeft size={13} />
                             <span>Previous: {prevKey}</span>
@@ -1074,12 +1074,12 @@ return (
         {activeTab === "simulators" && (
           <div className="space-y-8">
             {/* SIMULATOR 1: CIRCUIT BREAKER STATE MACHINE */}
-            <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs">
-              <div className="border-b border-stone-200 pb-3 mb-4">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+              <div className="border-b border-[#E5E5E5] pb-3 mb-4">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
                   Interactive Simulator 1
                 </span>
-                <h3 className="font-extrabold text-stone-900 text-base">
+                <h3 className="font-extrabold text-[#111111] text-base">
                   Dynamic Circuit Breaker &amp; Blast Radius Containment
                 </h3>
               </div>
@@ -1087,12 +1087,12 @@ return (
             </div>
 
             {/* SIMULATOR 2: DISTRIBUTED TRACE WATERFALL */}
-            <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs">
-              <div className="border-b border-stone-200 pb-3 mb-4">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+              <div className="border-b border-[#E5E5E5] pb-3 mb-4">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
                   Interactive Simulator 2
                 </span>
-                <h3 className="font-extrabold text-stone-900 text-base">
+                <h3 className="font-extrabold text-[#111111] text-base">
                   OpenTelemetry Distributed Trace Waterfall Analysis
                 </h3>
               </div>
@@ -1100,12 +1100,12 @@ return (
             </div>
 
             {/* SIMULATOR 3: ERROR BUDGET SLA CALCULATOR */}
-            <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs">
-              <div className="border-b border-stone-200 pb-3 mb-4">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+              <div className="border-b border-[#E5E5E5] pb-3 mb-4">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
                   Interactive Simulator 3
                 </span>
-                <h3 className="font-extrabold text-stone-900 text-base">
+                <h3 className="font-extrabold text-[#111111] text-base">
                   Availability Targets &amp; Monthly Error Budget Burn Engine
                 </h3>
               </div>
@@ -1120,10 +1120,10 @@ return (
         {activeTab === "qa" && (
           <div className="space-y-4">
             <div className="p-4 rounded-2xl border border-orange-200 bg-orange-50/60 mb-2">
-              <h3 className="font-bold text-stone-900 text-sm">
+              <h3 className="font-bold text-[#111111] text-sm">
                 15 Senior System Design Interview Questions &amp; Architectural Answers
               </h3>
-              <p className="text-xs text-stone-600 mt-1">
+              <p className="text-xs text-[#555555] mt-1">
                 Essential questions asked in Staff &amp; Principal SRE / Distributed Systems loops at Google, AWS, Meta, and Netflix.
               </p>
             </div>
@@ -1207,17 +1207,17 @@ return (
             ].map((qa) => {
               const isOpen = expandedQA[qa.id];
               return (
-                <div key={qa.id} className="rounded-xl border border-stone-200 bg-white overflow-hidden">
+                <div key={qa.id} className="rounded-xl border border-[#E5E5E5] bg-white overflow-hidden">
                   <button
                     type="button"
                     onClick={() => toggleQA(qa.id)}
-                    className="w-full text-left p-4 flex items-center justify-between gap-3 hover:bg-stone-50 transition cursor-pointer"
+                    className="w-full text-left p-4 flex items-center justify-between gap-3 hover:bg-[#FAFAFA] transition cursor-pointer"
                   >
-                    <span className="font-bold text-stone-900 text-xs sm:text-sm">{qa.q}</span>
-                    <span className="text-stone-400 font-mono text-xs">{isOpen ? "−" : "+"}</span>
+                    <span className="font-bold text-[#111111] text-xs sm:text-sm">{qa.q}</span>
+                    <span className="text-neutral-400 font-mono text-xs">{isOpen ? "−" : "+"}</span>
                   </button>
                   <AccordionPanel isOpen={Boolean(isOpen)}>
-                    <div className="p-4 pt-0 border-t border-stone-100 bg-stone-50/50 text-xs text-stone-700 leading-relaxed">
+                    <div className="p-4 pt-0 border-t border-[#E5E5E5] bg-[#FAFAFA]/50 text-xs text-[#555555] leading-relaxed">
                       {qa.a}
                     </div>
                   </AccordionPanel>
@@ -1232,18 +1232,18 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "assignments" && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="p-5 rounded-2xl border border-stone-200 bg-white space-y-3 shadow-xs">
+            <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-white space-y-3 shadow-xs">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono font-bold uppercase text-orange-600">Assignment 1 &bull; SLO Design</span>
-                <span className="text-xs font-mono font-bold text-stone-500">2–3 hours</span>
+                <span className="text-xs font-mono font-bold text-[#6B6B6B]">2–3 hours</span>
               </div>
-              <h3 className="font-bold text-stone-900 text-sm">Define Reliability Objectives for PrepSpaces</h3>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <h3 className="font-bold text-[#111111] text-sm">Define Reliability Objectives for PrepSpaces</h3>
+              <p className="text-xs text-[#555555] leading-relaxed">
                 Establish SLIs and SLOs for candidate login, interview response saving, and completed report rendering.
               </p>
-              <div className="p-3 rounded-xl bg-[#faf8f4] border border-stone-200 text-xs space-y-1.5">
-                <strong className="text-stone-900 block text-[11px]">Required Deliverables:</strong>
-                <ul className="list-disc pl-4 space-y-1 text-stone-600 text-[11px]">
+              <div className="p-3 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] text-xs space-y-1.5">
+                <strong className="text-[#111111] block text-[11px]">Required Deliverables:</strong>
+                <ul className="list-disc pl-4 space-y-1 text-[#555555] text-[11px]">
                   <li>Mathematical SLI formulas based on good requests / total valid requests.</li>
                   <li>30-day rolling SLO targets and associated error budget allowances.</li>
                   <li>Error budget policy document specifying engineering response to budget burn.</li>
@@ -1251,18 +1251,18 @@ return (
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl border border-stone-200 bg-white space-y-3 shadow-xs">
+            <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-white space-y-3 shadow-xs">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono font-bold uppercase text-blue-600">Assignment 2 &bull; Observability</span>
-                <span className="text-xs font-mono font-bold text-stone-500">3–4 hours</span>
+                <span className="text-[10px] font-mono font-bold uppercase text-[#111111]">Assignment 2 &bull; Observability</span>
+                <span className="text-xs font-mono font-bold text-[#6B6B6B]">3–4 hours</span>
               </div>
-              <h3 className="font-bold text-stone-900 text-sm">Investigate a Slow API with OpenTelemetry</h3>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <h3 className="font-bold text-[#111111] text-sm">Investigate a Slow API with OpenTelemetry</h3>
+              <p className="text-xs text-[#555555] leading-relaxed">
                 Trace an interview endpoint experiencing p95 latency of 2.5s where external AI calls average 1.8s.
               </p>
-              <div className="p-3 rounded-xl bg-[#faf8f4] border border-stone-200 text-xs space-y-1.5">
-                <strong className="text-stone-900 block text-[11px]">Required Deliverables:</strong>
-                <ul className="list-disc pl-4 space-y-1 text-stone-600 text-[11px]">
+              <div className="p-3 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] text-xs space-y-1.5">
+                <strong className="text-[#111111] block text-[11px]">Required Deliverables:</strong>
+                <ul className="list-disc pl-4 space-y-1 text-[#555555] text-[11px]">
                   <li>OpenTelemetry trace waterfall schema mapping client, gateway, and backend spans.</li>
                   <li>Grafana 4-tier dashboard specification monitoring the Four Golden Signals.</li>
                   <li>Latency breakdown report showing percentage of time spent in external LLM calls.</li>
@@ -1270,18 +1270,18 @@ return (
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl border border-stone-200 bg-white space-y-3 shadow-xs">
+            <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-white space-y-3 shadow-xs">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono font-bold uppercase text-emerald-600">Assignment 3 &bull; Resilience</span>
-                <span className="text-xs font-mono font-bold text-stone-500">3–4 hours</span>
+                <span className="text-xs font-mono font-bold text-[#6B6B6B]">3–4 hours</span>
               </div>
-              <h3 className="font-bold text-stone-900 text-sm">Circuit Breaker &amp; Backoff Implementation</h3>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <h3 className="font-bold text-[#111111] text-sm">Circuit Breaker &amp; Backoff Implementation</h3>
+              <p className="text-xs text-[#555555] leading-relaxed">
                 Implement a resilient HTTP client wrapper with timeouts, exponential backoff, full jitter, and a 3-state circuit breaker.
               </p>
-              <div className="p-3 rounded-xl bg-[#faf8f4] border border-stone-200 text-xs space-y-1.5">
-                <strong className="text-stone-900 block text-[11px]">Required Deliverables:</strong>
-                <ul className="list-disc pl-4 space-y-1 text-stone-600 text-[11px]">
+              <div className="p-3 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] text-xs space-y-1.5">
+                <strong className="text-[#111111] block text-[11px]">Required Deliverables:</strong>
+                <ul className="list-disc pl-4 space-y-1 text-[#555555] text-[11px]">
                   <li>Resilient client source code in Node.js / Python / Go.</li>
                   <li>Unit test suite simulating 504 timeouts, tripping circuit to OPEN, and verifying fallback.</li>
                   <li>Canary probe test verifying transition from HALF-OPEN back to CLOSED.</li>
@@ -1289,18 +1289,18 @@ return (
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl border border-stone-200 bg-white space-y-3 shadow-xs">
+            <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-white space-y-3 shadow-xs">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono font-bold uppercase text-purple-600">Assignment 4 &bull; Degradation</span>
-                <span className="text-xs font-mono font-bold text-stone-500">3–4 hours</span>
+                <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C]">Assignment 4 &bull; Degradation</span>
+                <span className="text-xs font-mono font-bold text-[#6B6B6B]">3–4 hours</span>
               </div>
-              <h3 className="font-bold text-stone-900 text-sm">Graceful Degradation Architecture</h3>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <h3 className="font-bold text-[#111111] text-sm">Graceful Degradation Architecture</h3>
+              <p className="text-xs text-[#555555] leading-relaxed">
                 Design the fallback user experience for PrepSpaces when the AI evaluation service is completely unreachable.
               </p>
-              <div className="p-3 rounded-xl bg-[#faf8f4] border border-stone-200 text-xs space-y-1.5">
-                <strong className="text-stone-900 block text-[11px]">Required Deliverables:</strong>
-                <ul className="list-disc pl-4 space-y-1 text-stone-600 text-[11px]">
+              <div className="p-3 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] text-xs space-y-1.5">
+                <strong className="text-[#111111] block text-[11px]">Required Deliverables:</strong>
+                <ul className="list-disc pl-4 space-y-1 text-[#555555] text-[11px]">
                   <li>Feature matrix detailing normal vs degraded behavior for candidate &amp; recruiter workflows.</li>
                   <li>Asynchronous queueing pipeline for delayed background evaluations.</li>
                   <li>Frontend UI state mockups showing &quot;Evaluations queued / Results pending&quot; messaging.</li>
@@ -1308,18 +1308,18 @@ return (
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl border border-stone-200 bg-white space-y-3 shadow-xs md:col-span-2">
+            <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-white space-y-3 shadow-xs md:col-span-2">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono font-bold uppercase text-stone-600">Assignment 5 &bull; Incident Management</span>
-                <span className="text-xs font-mono font-bold text-stone-500">4–5 hours</span>
+                <span className="text-[10px] font-mono font-bold uppercase text-[#555555]">Assignment 5 &bull; Incident Management</span>
+                <span className="text-xs font-mono font-bold text-[#6B6B6B]">4–5 hours</span>
               </div>
-              <h3 className="font-bold text-stone-900 text-sm">Production Incident Blameless Postmortem</h3>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <h3 className="font-bold text-[#111111] text-sm">Production Incident Blameless Postmortem</h3>
+              <p className="text-xs text-[#555555] leading-relaxed">
                 Write a complete production postmortem for an incident where aggressive client retries exhausted database connection pools during a flash traffic surge.
               </p>
-              <div className="p-3 rounded-xl bg-[#faf8f4] border border-stone-200 text-xs space-y-1.5">
-                <strong className="text-stone-900 block text-[11px]">Required Deliverables:</strong>
-                <ul className="list-disc pl-4 space-y-1 text-stone-600 text-[11px]">
+              <div className="p-3 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] text-xs space-y-1.5">
+                <strong className="text-[#111111] block text-[11px]">Required Deliverables:</strong>
+                <ul className="list-disc pl-4 space-y-1 text-[#555555] text-[11px]">
                   <li>Minute-by-minute incident timeline detailing detection, triage, and mitigation.</li>
                   <li>Root cause analysis explaining why connection pools lacked bulkheads and rate limits.</li>
                   <li>Prioritized P0/P1 corrective action tracker with designated owners and 30-day deadlines.</li>
@@ -1333,19 +1333,19 @@ return (
         {/* TAB 5: KNOWLEDGE CHECK (QUIZ)                                      */}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "assessment" && (
-          <div className="max-w-3xl mx-auto rounded-2xl border border-stone-200 bg-white p-6 sm:p-8 shadow-xs">
-            <div className="flex items-center justify-between border-b border-stone-200 pb-4 mb-6">
+          <div className="max-w-3xl mx-auto rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-4 mb-6">
               <div>
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
                   Self-Assessment Assessment
                 </span>
-                <h3 className="font-extrabold text-stone-900 text-lg">
+                <h3 className="font-extrabold text-[#111111] text-lg">
                   Module 17 Knowledge Check
                 </h3>
               </div>
               {quizSubmitted && (
                 <div className="text-right">
-                  <span className="text-xs font-mono font-bold block text-stone-500">Score</span>
+                  <span className="text-xs font-mono font-bold block text-[#6B6B6B]">Score</span>
                   <span
                     className={`text-xl font-extrabold font-mono ${
                       calculateScore() >= 5 ? "text-emerald-600" : "text-orange-600"
@@ -1363,11 +1363,11 @@ return (
                 const isAnswered = selectedOpt !== undefined;
 
                 return (
-                  <div key={q.id} className="p-4 rounded-xl border border-stone-200 bg-stone-50/50 space-y-3">
-                    <h4 className="font-bold text-stone-900 text-xs sm:text-sm">{q.question}</h4>
+                  <div key={q.id} className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-3">
+                    <h4 className="font-bold text-[#111111] text-xs sm:text-sm">{q.question}</h4>
                     <div className="space-y-2">
                       {q.options.map((opt, idx) => {
-                        let btnStyle = "border-stone-200 bg-white text-stone-800 hover:bg-stone-50";
+                        let btnStyle = "border-[#E5E5E5] bg-white text-[#111111] hover:bg-[#FAFAFA]";
 
                         if (quizSubmitted) {
                           if (idx === q.correctIndex) {
@@ -1375,7 +1375,7 @@ return (
                           } else if (selectedOpt === idx) {
                             btnStyle = "border-red-400 bg-red-50 text-red-950 line-through";
                           } else {
-                            btnStyle = "border-stone-200 bg-white text-stone-400 opacity-60";
+                            btnStyle = "border-[#E5E5E5] bg-white text-neutral-400 opacity-60";
                           }
                         } else if (selectedOpt === idx) {
                           btnStyle = "border-orange-500 bg-orange-50 text-orange-950 font-bold ring-1 ring-orange-500";
@@ -1401,8 +1401,8 @@ return (
                     </div>
 
                     {quizSubmitted && (
-                      <div className="p-3 rounded-lg bg-stone-100 border border-stone-200 text-xs text-stone-700 leading-relaxed">
-                        <strong className="block text-stone-900 mb-0.5">Explanation:</strong>
+                      <div className="p-3 rounded-lg bg-[#F4F4F5] border border-[#E5E5E5] text-xs text-[#555555] leading-relaxed">
+                        <strong className="block text-[#111111] mb-0.5">Explanation:</strong>
                         {q.explanation}
                       </div>
                     )}
@@ -1411,13 +1411,13 @@ return (
               })}
             </div>
 
-            <div className="mt-8 pt-4 border-t border-stone-100 flex items-center justify-between">
+            <div className="mt-8 pt-4 border-t border-[#E5E5E5] flex items-center justify-between">
               {!quizSubmitted ? (
                 <button
                   type="button"
                   onClick={() => setQuizSubmitted(true)}
                   disabled={Object.keys(selectedAnswers).length < quizQuestions.length}
-                  className="w-full py-3 rounded-xl bg-[#f97316] text-white text-xs font-bold hover:bg-[#ea580c] transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shadow-xs"
+                  className="w-full py-3 rounded-xl bg-[#FF6B2C] text-white text-xs font-bold hover:bg-[#C2410C] transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shadow-xs"
                 >
                   Submit &amp; Check Answers
                 </button>
@@ -1428,7 +1428,7 @@ return (
                     setQuizSubmitted(false);
                     setSelectedAnswers({});
                   }}
-                  className="w-full py-3 rounded-xl bg-stone-900 text-white text-xs font-bold hover:bg-stone-800 transition cursor-pointer flex items-center justify-center gap-2"
+                  className="w-full py-3 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#262626] transition cursor-pointer flex items-center justify-center gap-2"
                 >
                   <RotateCcw size={14} />
                   <span>Retake Quiz</span>
@@ -1483,19 +1483,19 @@ return (
                   href={paper.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-5 rounded-2xl border border-stone-200 bg-white hover:border-orange-400 hover:shadow-xs transition group flex flex-col justify-between"
+                  className="p-5 rounded-2xl border border-[#E5E5E5] bg-white hover:border-orange-400 hover:shadow-xs transition group flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-center justify-between text-[10px] font-mono text-stone-500 mb-2">
+                    <div className="flex items-center justify-between text-[10px] font-mono text-[#6B6B6B] mb-2">
                       <span className="font-bold text-orange-600">Resource {paper.id}</span>
                       <span>{paper.source}</span>
                     </div>
-                    <h4 className="font-bold text-sm text-stone-900 group-hover:text-orange-600 transition">
+                    <h4 className="font-bold text-sm text-[#111111] group-hover:text-orange-600 transition">
                       {paper.title}
                     </h4>
-                    <p className="text-xs text-stone-600 mt-2 leading-relaxed">{paper.focus}</p>
+                    <p className="text-xs text-[#555555] mt-2 leading-relaxed">{paper.focus}</p>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs font-bold text-orange-600">
+                  <div className="mt-4 pt-3 border-t border-[#E5E5E5] flex items-center justify-between text-xs font-bold text-orange-600">
                     <span>Read Guide</span>
                     <ExternalLink size={13} />
                   </div>
@@ -1509,10 +1509,10 @@ return (
                 <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 block">
                   Masterclass Milestone &bull; Module 17 Complete
                 </span>
-                <span className="text-sm font-bold text-stone-900 block mt-0.5">
+                <span className="text-sm font-bold text-[#111111] block mt-0.5">
                   Reliability Engineering, Observability, Resilience &amp; Graceful Degradation
                 </span>
-                <span className="text-xs text-stone-600 block mt-0.5">
+                <span className="text-xs text-[#555555] block mt-0.5">
                   You now know how to build observable, fault-tolerant distributed systems using SLIs/SLOs, error budgets, OpenTelemetry distributed tracing, circuit breakers, bulkheads, rate limiting, and blameless postmortems.
                 </span>
               </div>
@@ -1528,7 +1528,7 @@ return (
                 <button
                   type="button"
                   onClick={() => navigate("/learning/system-design/security")}
-                  className="flex items-center gap-1.5 rounded-xl bg-[#f97316] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#ea580c] transition cursor-pointer"
+                  className="flex items-center gap-1.5 rounded-xl bg-[#FF6B2C] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#C2410C] transition cursor-pointer"
                 >
                   <span>Advance to Module 18 (Security &amp; Multi-Tenancy)</span>
                   <ArrowRight size={14} />

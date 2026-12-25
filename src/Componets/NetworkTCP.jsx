@@ -491,7 +491,7 @@ export default function NetworkTCP() {
     return <ModuleErrorState track="networks" currentModuleId="tcp" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col font-sans selection:bg-orange-200">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-orange-200">
 
       {/* Main Container */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-1">
@@ -503,34 +503,34 @@ return (
 
         {/* Breadcrumb & Header */}
         <div className="mb-8">
-          <div className="flex items-center gap-2 text-xs font-mono text-stone-500 mb-2">
-            <span className="cursor-pointer hover:text-[#ea580c]" onClick={() => navigate("/learning")}>
+          <div className="flex items-center gap-2 text-xs font-mono text-[#6B6B6B] mb-2">
+            <span className="cursor-pointer hover:text-[#C2410C]" onClick={() => navigate("/learning")}>
               Learning
             </span>
             <span>/</span>
-            <span className="cursor-pointer hover:text-[#ea580c]" onClick={() => navigate("/learning/networks")}>
+            <span className="cursor-pointer hover:text-[#C2410C]" onClick={() => navigate("/learning/networks")}>
               Computer Networks
             </span>
             <span>/</span>
-            <span className="text-[#ea580c] font-semibold">Module 9: TCP — Reliable Transport</span>
+            <span className="text-[#C2410C] font-semibold">Module 9: TCP — Reliable Transport</span>
           </div>
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100/80 border border-orange-200/60 text-[#ea580c] text-xs font-bold uppercase tracking-wider mb-2">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100/80 border border-orange-200/60 text-[#C2410C] text-xs font-bold uppercase tracking-wider mb-2">
                 <Workflow size={14} />
                 <span>Layer 4 Transport Core</span>
               </div>
-              <h1 className="text-3xl sm:text-4xl font-extrabold text-[#18181b] tracking-tight">
+              <h1 className="text-3xl sm:text-4xl font-extrabold text-[#111111] tracking-tight">
                 TCP: Reliable Transport &amp; Performance Engineering
               </h1>
-              <p className="mt-2 text-base text-stone-600 max-w-3xl leading-relaxed">
+              <p className="mt-2 text-base text-[#555555] max-w-3xl leading-relaxed">
                 IP provides best-effort, lossy packet delivery. Transmission Control Protocol (TCP) synthesizes an ordered, reliable byte stream over chaotic networks. Master connection state machines, sliding windows, receiver flow control, congestion algorithms, PMTUD black holes, and Wireshark trace analysis.
               </p>
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="px-3 py-1 rounded-xl bg-white border border-[#e7e3da] text-xs font-mono text-stone-600">
+              <span className="px-3 py-1 rounded-xl bg-white border border-[#E5E5E5] text-xs font-mono text-[#555555]">
                 Stanford CS144 &bull; CMU 15-441
               </span>
             </div>
@@ -538,7 +538,7 @@ return (
         </div>
 
         {/* Top-Level Navigation Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-8 border-b border-[#e7e3da] scrollbar-none">
+        <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-8 border-b border-[#E5E5E5] scrollbar-none">
           {[
             { id: "theory", label: "Core Theory (9.1-9.11)", icon: BookOpen },
             { id: "handshake-sim", label: "3-Way Handshake & Teardown", icon: Workflow },
@@ -558,11 +558,11 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? "bg-[#18181b] text-white shadow-sm"
-                    : "bg-white text-stone-600 hover:text-stone-900 border border-[#e7e3da] hover:border-stone-400"
+                    ? "bg-[#111111] text-white shadow-sm"
+                    : "bg-white text-[#555555] hover:text-[#111111] border border-[#E5E5E5] hover:border-[#6B6B6B]"
                 }`}
               >
-                <Icon size={16} className={isActive ? "text-orange-400" : "text-stone-500"} />
+                <Icon size={16} className={isActive ? "text-orange-400" : "text-[#6B6B6B]"} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -576,8 +576,8 @@ return (
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
             {/* Sidebar Sticky Navigation */}
             <div className="lg:col-span-1">
-              <div className="relative lg:sticky lg:top-6 p-4 bg-white rounded-2xl border border-[#e7e3da] shadow-sm">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-stone-400 mb-3 px-2">
+              <div className="relative lg:sticky lg:top-6 p-4 bg-white rounded-2xl border border-[#E5E5E5] shadow-sm">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-3 px-2">
                   Module 9 Sections
                 </h3>
                 <nav className="space-y-1">
@@ -599,8 +599,8 @@ return (
                       onClick={() => setActiveSection(item.id)}
                       className={`w-full text-left px-3 py-2 rounded-xl text-xs font-medium transition cursor-pointer flex items-center justify-between ${
                         activeSection === item.id
-                          ? "bg-orange-50 text-[#ea580c] font-bold border border-orange-200"
-                          : "text-stone-600 hover:bg-stone-50"
+                          ? "bg-orange-50 text-[#C2410C] font-bold border border-orange-200"
+                          : "text-[#555555] hover:bg-[#FAFAFA]"
                       }`}
                     >
                       <span>{item.title}</span>
@@ -609,9 +609,9 @@ return (
                   ))}
                 </nav>
 
-                <div className="mt-6 pt-4 border-t border-[#e7e3da]">
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200 text-xs text-stone-600">
-                    <p className="font-semibold text-stone-800 mb-1">Key Takeaway:</p>
+                <div className="mt-6 pt-4 border-t border-[#E5E5E5]">
+                  <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] text-xs text-[#555555]">
+                    <p className="font-semibold text-[#111111] mb-1">Key Takeaway:</p>
                     TCP tracks <em>bytes</em>, not packets. Flow control protects the receiver; congestion control protects the network.
                   </div>
                 </div>
@@ -622,82 +622,82 @@ return (
             <div className="lg:col-span-3 space-y-8">
               {/* SECTION 9.1 */}
               {activeSection === "9.1" && (
-                <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#e7e3da] shadow-sm space-y-6">
-                  <div className="flex items-center gap-2 text-xs font-mono text-[#ea580c] font-bold">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                  <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 9.1</span>
                     <span>&bull;</span>
                     <span>TRANSPORT FOUNDATIONS</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">Why TCP Exists: Reliable Transport vs. Best-Effort IP</h2>
+                  <h2 className="text-2xl font-bold text-[#111111]">Why TCP Exists: Reliable Transport vs. Best-Effort IP</h2>
 
-                  <p className="text-stone-700 leading-relaxed">
+                  <p className="text-[#555555] leading-relaxed">
                     The Internet Protocol (IP) provides <strong>best-effort packet delivery</strong>. It provides zero guarantees that packets will arrive, arrive in order, or avoid duplicate transmission. If an optical transceiver overheats or a switch queue overflows, packets are discarded without notice. The Transmission Control Protocol (TCP, RFC 9293) operates directly above IP to assemble individual, unordered datagrams into an unbroken, in-order byte stream.
                   </p>
 
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs border border-stone-200 rounded-xl overflow-hidden">
-                      <thead className="bg-stone-100 text-stone-700 font-bold border-b border-stone-200">
+                    <table className="w-full text-left text-xs border border-[#E5E5E5] rounded-xl overflow-hidden">
+                      <thead className="bg-[#F4F4F5] text-[#555555] font-bold border-b border-[#E5E5E5]">
                         <tr>
                           <th className="p-3">Architectural Feature</th>
                           <th className="p-3">TCP (Transmission Control Protocol)</th>
                           <th className="p-3">UDP (User Datagram Protocol)</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-200">
-                        <tr className="hover:bg-stone-50">
-                          <td className="p-3 font-semibold text-stone-900">Connection Model</td>
-                          <td className="p-3 text-stone-700">Connection-oriented (Requires 3-way handshake before data transfer).</td>
-                          <td className="p-3 text-stone-700">Connectionless (Fire-and-forget; zero setup latency).</td>
+                      <tbody className="divide-y divide-[#E5E5E5]">
+                        <tr className="hover:bg-[#FAFAFA]">
+                          <td className="p-3 font-semibold text-[#111111]">Connection Model</td>
+                          <td className="p-3 text-[#555555]">Connection-oriented (Requires 3-way handshake before data transfer).</td>
+                          <td className="p-3 text-[#555555]">Connectionless (Fire-and-forget; zero setup latency).</td>
                         </tr>
-                        <tr className="hover:bg-stone-50">
-                          <td className="p-3 font-semibold text-stone-900">Delivery Guarantees</td>
-                          <td className="p-3 text-stone-700">Guaranteed delivery via sequence numbers, cumulative ACKs, and retransmissions.</td>
-                          <td className="p-3 text-stone-700">No guarantee. Lost packets are discarded forever.</td>
+                        <tr className="hover:bg-[#FAFAFA]">
+                          <td className="p-3 font-semibold text-[#111111]">Delivery Guarantees</td>
+                          <td className="p-3 text-[#555555]">Guaranteed delivery via sequence numbers, cumulative ACKs, and retransmissions.</td>
+                          <td className="p-3 text-[#555555]">No guarantee. Lost packets are discarded forever.</td>
                         </tr>
-                        <tr className="hover:bg-stone-50">
-                          <td className="p-3 font-semibold text-stone-900">Data Abstraction</td>
-                          <td className="p-3 text-stone-700">Continuous byte stream (No message boundaries preserved).</td>
-                          <td className="p-3 text-stone-700">Discrete datagrams (Application message boundaries strictly preserved).</td>
+                        <tr className="hover:bg-[#FAFAFA]">
+                          <td className="p-3 font-semibold text-[#111111]">Data Abstraction</td>
+                          <td className="p-3 text-[#555555]">Continuous byte stream (No message boundaries preserved).</td>
+                          <td className="p-3 text-[#555555]">Discrete datagrams (Application message boundaries strictly preserved).</td>
                         </tr>
-                        <tr className="hover:bg-stone-50">
-                          <td className="p-3 font-semibold text-stone-900">Flow &amp; Congestion Control</td>
-                          <td className="p-3 text-stone-700">Built-in: Receiver window (rwnd) &amp; dynamic congestion window (cwnd).</td>
-                          <td className="p-3 text-stone-700">None built in. Must be implemented in userland application or QUIC.</td>
+                        <tr className="hover:bg-[#FAFAFA]">
+                          <td className="p-3 font-semibold text-[#111111]">Flow &amp; Congestion Control</td>
+                          <td className="p-3 text-[#555555]">Built-in: Receiver window (rwnd) &amp; dynamic congestion window (cwnd).</td>
+                          <td className="p-3 text-[#555555]">None built in. Must be implemented in userland application or QUIC.</td>
                         </tr>
-                        <tr className="hover:bg-stone-50">
-                          <td className="p-3 font-semibold text-stone-900">Typical Protocols</td>
-                          <td className="p-3 text-stone-700">HTTP/1.1, HTTP/2, HTTPS (TLS), SSH, MySQL, PostgreSQL, BGP.</td>
-                          <td className="p-3 text-stone-700">DNS queries, DHCP, VoIP, video streaming, gaming, HTTP/3 (QUIC).</td>
+                        <tr className="hover:bg-[#FAFAFA]">
+                          <td className="p-3 font-semibold text-[#111111]">Typical Protocols</td>
+                          <td className="p-3 text-[#555555]">HTTP/1.1, HTTP/2, HTTPS (TLS), SSH, MySQL, PostgreSQL, BGP.</td>
+                          <td className="p-3 text-[#555555]">DNS queries, DHCP, VoIP, video streaming, gaming, HTTP/3 (QUIC).</td>
                         </tr>
                       </tbody>
                     </table>
                   </div>
 
-                  <div className="p-4 bg-orange-50 rounded-2xl border border-orange-200 text-xs text-stone-700 space-y-1">
-                    <span className="font-bold text-stone-900">Essential Engineering Distinction:</span> TCP guarantees <em>transport delivery</em>, not application success. A successful TCP handshake and ACK does NOT mean an SQL query succeeded or an HTTP 200 was generated. It only guarantees the application bytes arrived uncorrupted at the operating system socket buffer.
+                  <div className="p-4 bg-orange-50 rounded-2xl border border-orange-200 text-xs text-[#555555] space-y-1">
+                    <span className="font-bold text-[#111111]">Essential Engineering Distinction:</span> TCP guarantees <em>transport delivery</em>, not application success. A successful TCP handshake and ACK does NOT mean an SQL query succeeded or an HTTP 200 was generated. It only guarantees the application bytes arrived uncorrupted at the operating system socket buffer.
                   </div>
                 </div>
               )}
 
               {/* SECTION 9.2 */}
               {activeSection === "9.2" && (
-                <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#e7e3da] shadow-sm space-y-6">
-                  <div className="flex items-center gap-2 text-xs font-mono text-[#ea580c] font-bold">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                  <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 9.2</span>
                     <span>&bull;</span>
                     <span>PACKET STRUCTURE</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">TCP Segment &amp; Header Architecture</h2>
+                  <h2 className="text-2xl font-bold text-[#111111]">TCP Segment &amp; Header Architecture</h2>
 
-                  <p className="text-stone-700 leading-relaxed">
+                  <p className="text-[#555555] leading-relaxed">
                     A TCP segment is encapsulated inside an IP packet. The base TCP header is <strong>20 bytes</strong>, and can expand up to <strong>60 bytes</strong> using optional parameter fields.
                   </p>
 
-                  <div className="p-4 bg-stone-900 text-stone-100 rounded-2xl font-mono text-xs space-y-3">
-                    <div className="text-orange-400 font-bold border-b border-stone-800 pb-2">
+                  <div className="p-4 bg-[#111111] text-neutral-100 rounded-2xl font-mono text-xs space-y-3">
+                    <div className="text-orange-400 font-bold border-b border-[#111111] pb-2">
                       RFC 9293 TCP Segment Bit Layout (32 Bits Wide)
                     </div>
-                    <pre className="text-stone-300 text-[11px] leading-relaxed overflow-x-auto">
+                    <pre className="text-neutral-300 text-[11px] leading-relaxed overflow-x-auto">
 {` 0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
@@ -721,19 +721,19 @@ return (
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                    <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
-                      <div className="font-bold text-stone-900 mb-1">Four-Tuple Connection Identity</div>
-                      <p className="text-stone-600">
+                    <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+                      <div className="font-bold text-[#111111] mb-1">Four-Tuple Connection Identity</div>
+                      <p className="text-[#555555]">
                         A TCP socket is uniquely identified by: <br />
-                        <code className="font-mono text-[11px] bg-white px-1 py-0.5 rounded border border-stone-200">
+                        <code className="font-mono text-[11px] bg-white px-1 py-0.5 rounded border border-[#E5E5E5]">
                           (SrcIP, SrcPort, DstIP, DstPort)
                         </code>
                       </p>
                     </div>
 
-                    <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
-                      <div className="font-bold text-stone-900 mb-1">Control Flags</div>
-                      <p className="text-stone-600">
+                    <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+                      <div className="font-bold text-[#111111] mb-1">Control Flags</div>
+                      <p className="text-[#555555]">
                         <strong>SYN:</strong> Synchronize ISN <br />
                         <strong>ACK:</strong> Ack valid <br />
                         <strong>FIN:</strong> Graceful close <br />
@@ -743,9 +743,9 @@ return (
                       </p>
                     </div>
 
-                    <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
-                      <div className="font-bold text-stone-900 mb-1">Receive Window &amp; Options</div>
-                      <p className="text-stone-600">
+                    <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+                      <div className="font-bold text-[#111111] mb-1">Receive Window &amp; Options</div>
+                      <p className="text-[#555555]">
                         16-bit <strong>Window</strong> specifies flow control bytes receiver can buffer. Options include MSS (Max Segment Size), Window Scale, and SACK.
                       </p>
                     </div>
@@ -755,30 +755,30 @@ return (
 
               {/* SECTION 9.3 */}
               {activeSection === "9.3" && (
-                <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#e7e3da] shadow-sm space-y-6">
-                  <div className="flex items-center gap-2 text-xs font-mono text-[#ea580c] font-bold">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                  <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 9.3</span>
                     <span>&bull;</span>
                     <span>BYTE ARITHMETIC</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">Sequence Numbers &amp; Cumulative Acknowledgments</h2>
+                  <h2 className="text-2xl font-bold text-[#111111]">Sequence Numbers &amp; Cumulative Acknowledgments</h2>
 
-                  <p className="text-stone-700 leading-relaxed">
+                  <p className="text-[#555555] leading-relaxed">
                     TCP tracks <strong>bytes</strong>, not packets. When a connection begins, each endpoint generates an independent 32-bit Initial Sequence Number (ISN). As bytes flow, the sequence number increments by the number of payload bytes transmitted.
                   </p>
 
-                  <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200 space-y-3 text-xs">
-                    <h4 className="font-bold text-stone-900">Step-by-Step Cumulative Byte Math</h4>
-                    <p className="text-stone-600 leading-relaxed">
+                  <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-3 text-xs">
+                    <h4 className="font-bold text-[#111111]">Step-by-Step Cumulative Byte Math</h4>
+                    <p className="text-[#555555] leading-relaxed">
                       Suppose a client initiates a connection with Initial Sequence Number <code className="font-mono bg-white px-1">ISN = 5000</code> and transmits 1,000 bytes of data:
                     </p>
-                    <ul className="list-disc list-inside space-y-1 font-mono text-stone-800">
-                      <li>First Byte Transmitted: <strong className="text-[#ea580c]">5,000</strong></li>
-                      <li>Last Byte Transmitted: <strong className="text-[#ea580c]">5,999</strong> (5000 + 1000 - 1)</li>
+                    <ul className="list-disc list-inside space-y-1 font-mono text-[#111111]">
+                      <li>First Byte Transmitted: <strong className="text-[#C2410C]">5,000</strong></li>
+                      <li>Last Byte Transmitted: <strong className="text-[#C2410C]">5,999</strong> (5000 + 1000 - 1)</li>
                       <li>Receiver processes bytes 5000 through 5999 successfully into buffer.</li>
                       <li>Receiver generates cumulative ACK: <strong className="text-emerald-700">ACK = 6,000</strong></li>
                     </ul>
-                    <p className="text-stone-600 mt-2">
+                    <p className="text-[#555555] mt-2">
                       An ACK number always means: <em>"I have successfully received and assembled all bytes up to ACK - 1; send me byte number ACK next."</em>
                     </p>
                   </div>
@@ -787,47 +787,47 @@ return (
 
               {/* SECTION 9.4 */}
               {activeSection === "9.4" && (
-                <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#e7e3da] shadow-sm space-y-6">
-                  <div className="flex items-center gap-2 text-xs font-mono text-[#ea580c] font-bold">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                  <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 9.4</span>
                     <span>&bull;</span>
                     <span>CONNECTION SETUP</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">TCP Three-Way Handshake &amp; Option Negotiation</h2>
+                  <h2 className="text-2xl font-bold text-[#111111]">TCP Three-Way Handshake &amp; Option Negotiation</h2>
 
-                  <p className="text-stone-700 leading-relaxed">
+                  <p className="text-[#555555] leading-relaxed">
                     Before any application bytes can be delivered, the client and server must establish shared connection state, synchronize initial sequence numbers, and negotiate critical transport parameters.
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                    <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200 space-y-1">
-                      <div className="font-bold text-[#ea580c]">Step 1: Client &rarr; Server</div>
-                      <div className="font-mono font-bold text-stone-900">SYN (SEQ = X)</div>
-                      <p className="text-stone-600 text-[11px] leading-snug">
+                    <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-1">
+                      <div className="font-bold text-[#C2410C]">Step 1: Client &rarr; Server</div>
+                      <div className="font-mono font-bold text-[#111111]">SYN (SEQ = X)</div>
+                      <p className="text-[#555555] text-[11px] leading-snug">
                         Proposes client ISN. Advertises client MSS, Window Scale factor, and SACK permission. Consumes 1 sequence number.
                       </p>
                     </div>
 
-                    <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200 space-y-1">
-                      <div className="font-bold text-[#ea580c]">Step 2: Server &rarr; Client</div>
-                      <div className="font-mono font-bold text-stone-900">SYN, ACK (SEQ = Y, ACK = X + 1)</div>
-                      <p className="text-stone-600 text-[11px] leading-snug">
+                    <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-1">
+                      <div className="font-bold text-[#C2410C]">Step 2: Server &rarr; Client</div>
+                      <div className="font-mono font-bold text-[#111111]">SYN, ACK (SEQ = Y, ACK = X + 1)</div>
+                      <p className="text-[#555555] text-[11px] leading-snug">
                         Proposes server ISN Y, acknowledges client SYN by setting ACK = X + 1. Advertises server parameters.
                       </p>
                     </div>
 
-                    <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200 space-y-1">
-                      <div className="font-bold text-[#ea580c]">Step 3: Client &rarr; Server</div>
-                      <div className="font-mono font-bold text-stone-900">ACK (SEQ = X + 1, ACK = Y + 1)</div>
-                      <p className="text-stone-600 text-[11px] leading-snug">
+                    <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-1">
+                      <div className="font-bold text-[#C2410C]">Step 3: Client &rarr; Server</div>
+                      <div className="font-mono font-bold text-[#111111]">ACK (SEQ = X + 1, ACK = Y + 1)</div>
+                      <p className="text-[#555555] text-[11px] leading-snug">
                         Confirms server ISN Y + 1. Both sides transition to ESTABLISHED state. Data transfer may begin immediately.
                       </p>
                     </div>
                   </div>
 
-                  <div className="p-4 bg-stone-900 text-stone-100 rounded-2xl font-mono text-xs space-y-2">
+                  <div className="p-4 bg-[#111111] text-neutral-100 rounded-2xl font-mono text-xs space-y-2">
                     <div className="text-orange-400 font-bold">Standard Options Negotiated in Handshake:</div>
-                    <ul className="text-stone-300 text-[11px] space-y-1">
+                    <ul className="text-neutral-300 text-[11px] space-y-1">
                       <li>&bull; <strong>MSS (Maximum Segment Size):</strong> Maximum payload size endpoint will accept (e.g. 1460).</li>
                       <li>&bull; <strong>Window Scale (RFC 7323):</strong> Bit-shift multiplier (0–14) allowing receive windows up to 1 GB.</li>
                       <li>&bull; <strong>SACK Permitted (RFC 2018):</strong> Enables selective acknowledgments for out-of-order recovery.</li>
@@ -839,22 +839,22 @@ return (
 
               {/* SECTION 9.5 */}
               {activeSection === "9.5" && (
-                <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#e7e3da] shadow-sm space-y-6">
-                  <div className="flex items-center gap-2 text-xs font-mono text-[#ea580c] font-bold">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                  <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 9.5</span>
                     <span>&bull;</span>
                     <span>TEARDOWN &amp; RESETS</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">Connection Teardown (FIN) &amp; Abrupt Aborts (RST)</h2>
+                  <h2 className="text-2xl font-bold text-[#111111]">Connection Teardown (FIN) &amp; Abrupt Aborts (RST)</h2>
 
-                  <p className="text-stone-700 leading-relaxed">
+                  <p className="text-[#555555] leading-relaxed">
                     TCP is a full-duplex protocol: each direction of the data stream closes independently. A graceful close allows the transmitting side to signal that it has finished sending data, while still remaining capable of receiving data until its peer finishes.
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                    <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200 space-y-2">
-                      <h4 className="font-bold text-stone-900">Graceful Four-Way Teardown (FIN)</h4>
-                      <ol className="list-decimal list-inside space-y-1 text-stone-600">
+                    <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-2">
+                      <h4 className="font-bold text-[#111111]">Graceful Four-Way Teardown (FIN)</h4>
+                      <ol className="list-decimal list-inside space-y-1 text-[#555555]">
                         <li>Active closer sends <code className="font-mono bg-white px-1">FIN, ACK</code> (Transitions to FIN-WAIT-1).</li>
                         <li>Passive closer returns <code className="font-mono bg-white px-1">ACK</code> (Transitions to CLOSE-WAIT).</li>
                         <li>Passive closer flushes remaining data, then sends its own <code className="font-mono bg-white px-1">FIN, ACK</code> (Transitions to LAST-ACK).</li>
@@ -862,12 +862,12 @@ return (
                       </ol>
                     </div>
 
-                    <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200 space-y-2">
-                      <h4 className="font-bold text-stone-900">Abrupt Termination (RST)</h4>
-                      <p className="text-stone-600 leading-relaxed">
+                    <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-2">
+                      <h4 className="font-bold text-[#111111]">Abrupt Termination (RST)</h4>
+                      <p className="text-[#555555] leading-relaxed">
                         A Reset (RST) packet immediately aborts the connection. No state transitions occur; the socket is destroyed instantly.
                       </p>
-                      <ul className="list-disc list-inside space-y-1 text-stone-600">
+                      <ul className="list-disc list-inside space-y-1 text-[#555555]">
                         <li>Connection attempt to closed port (Port Unreachable).</li>
                         <li>Application crashes with unread data in socket receive buffer.</li>
                         <li>Firewall or middlebox actively rejecting unauthorized traffic.</li>
@@ -879,34 +879,34 @@ return (
 
               {/* SECTION 9.6 */}
               {activeSection === "9.6" && (
-                <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#e7e3da] shadow-sm space-y-6">
-                  <div className="flex items-center gap-2 text-xs font-mono text-[#ea580c] font-bold">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                  <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 9.6</span>
                     <span>&bull;</span>
                     <span>STATE MACHINE</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">The 11 TCP Connection States</h2>
+                  <h2 className="text-2xl font-bold text-[#111111]">The 11 TCP Connection States</h2>
 
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs border border-stone-200 rounded-xl overflow-hidden font-mono">
-                      <thead className="bg-stone-100 text-stone-700 font-bold border-b border-stone-200 font-sans">
+                    <table className="w-full text-left text-xs border border-[#E5E5E5] rounded-xl overflow-hidden font-mono">
+                      <thead className="bg-[#F4F4F5] text-[#555555] font-bold border-b border-[#E5E5E5] font-sans">
                         <tr>
                           <th className="p-3">State Name</th>
                           <th className="p-3">Role</th>
                           <th className="p-3">Operational Meaning</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-200 text-stone-700">
-                        <tr className="hover:bg-stone-50"><td className="p-2.5 font-bold text-stone-900">CLOSED</td><td>Both</td><td>No active connection state exists on the host.</td></tr>
-                        <tr className="hover:bg-stone-50"><td className="p-2.5 font-bold text-stone-900">LISTEN</td><td>Server</td><td>Waiting for incoming connection requests (bind/listen).</td></tr>
-                        <tr className="hover:bg-stone-50"><td className="p-2.5 font-bold text-stone-900">SYN-SENT</td><td>Client</td><td>SYN sent; awaiting SYN-ACK from server.</td></tr>
-                        <tr className="hover:bg-stone-50"><td className="p-2.5 font-bold text-stone-900">SYN-RECEIVED</td><td>Server</td><td>SYN received, SYN-ACK sent; awaiting final ACK.</td></tr>
-                        <tr className="hover:bg-stone-50"><td className="p-2.5 font-bold text-emerald-700">ESTABLISHED</td><td>Both</td><td>Connection open; bidirectional data transfer active.</td></tr>
-                        <tr className="hover:bg-stone-50"><td className="p-2.5 font-bold text-stone-900">FIN-WAIT-1</td><td>Active Closer</td><td>Sent FIN; awaiting ACK from peer.</td></tr>
-                        <tr className="hover:bg-stone-50"><td className="p-2.5 font-bold text-stone-900">FIN-WAIT-2</td><td>Active Closer</td><td>ACK received for local FIN; waiting for peer to close.</td></tr>
-                        <tr className="hover:bg-stone-50"><td className="p-2.5 font-bold text-amber-700">CLOSE-WAIT</td><td>Passive Closer</td><td>Peer closed its sending side; local app must close socket.</td></tr>
-                        <tr className="hover:bg-stone-50"><td className="p-2.5 font-bold text-stone-900">LAST-ACK</td><td>Passive Closer</td><td>Local FIN sent; awaiting final ACK.</td></tr>
-                        <tr className="hover:bg-stone-50"><td className="p-2.5 font-bold text-orange-700">TIME-WAIT</td><td>Active Closer</td><td>Waiting 2MSL (60s) to absorb delayed duplicate packets.</td></tr>
+                      <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
+                        <tr className="hover:bg-[#FAFAFA]"><td className="p-2.5 font-bold text-[#111111]">CLOSED</td><td>Both</td><td>No active connection state exists on the host.</td></tr>
+                        <tr className="hover:bg-[#FAFAFA]"><td className="p-2.5 font-bold text-[#111111]">LISTEN</td><td>Server</td><td>Waiting for incoming connection requests (bind/listen).</td></tr>
+                        <tr className="hover:bg-[#FAFAFA]"><td className="p-2.5 font-bold text-[#111111]">SYN-SENT</td><td>Client</td><td>SYN sent; awaiting SYN-ACK from server.</td></tr>
+                        <tr className="hover:bg-[#FAFAFA]"><td className="p-2.5 font-bold text-[#111111]">SYN-RECEIVED</td><td>Server</td><td>SYN received, SYN-ACK sent; awaiting final ACK.</td></tr>
+                        <tr className="hover:bg-[#FAFAFA]"><td className="p-2.5 font-bold text-emerald-700">ESTABLISHED</td><td>Both</td><td>Connection open; bidirectional data transfer active.</td></tr>
+                        <tr className="hover:bg-[#FAFAFA]"><td className="p-2.5 font-bold text-[#111111]">FIN-WAIT-1</td><td>Active Closer</td><td>Sent FIN; awaiting ACK from peer.</td></tr>
+                        <tr className="hover:bg-[#FAFAFA]"><td className="p-2.5 font-bold text-[#111111]">FIN-WAIT-2</td><td>Active Closer</td><td>ACK received for local FIN; waiting for peer to close.</td></tr>
+                        <tr className="hover:bg-[#FAFAFA]"><td className="p-2.5 font-bold text-amber-700">CLOSE-WAIT</td><td>Passive Closer</td><td>Peer closed its sending side; local app must close socket.</td></tr>
+                        <tr className="hover:bg-[#FAFAFA]"><td className="p-2.5 font-bold text-[#111111]">LAST-ACK</td><td>Passive Closer</td><td>Local FIN sent; awaiting final ACK.</td></tr>
+                        <tr className="hover:bg-[#FAFAFA]"><td className="p-2.5 font-bold text-orange-700">TIME-WAIT</td><td>Active Closer</td><td>Waiting 2MSL (60s) to absorb delayed duplicate packets.</td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -919,35 +919,35 @@ return (
 
               {/* SECTION 9.7 */}
               {activeSection === "9.7" && (
-                <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#e7e3da] shadow-sm space-y-6">
-                  <div className="flex items-center gap-2 text-xs font-mono text-[#ea580c] font-bold">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                  <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 9.7</span>
                     <span>&bull;</span>
                     <span>LOSS RECOVERY</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">Retransmission, RTO &amp; Fast Retransmit (3 Dup ACKs)</h2>
+                  <h2 className="text-2xl font-bold text-[#111111]">Retransmission, RTO &amp; Fast Retransmit (3 Dup ACKs)</h2>
 
-                  <p className="text-stone-700 leading-relaxed">
+                  <p className="text-[#555555] leading-relaxed">
                     TCP relies on two distinct mechanisms to detect and recover from lost segments:
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                    <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200 space-y-2">
-                      <h4 className="font-bold text-stone-900">1. Retransmission Timeout (RTO)</h4>
-                      <p className="text-stone-600 leading-relaxed">
+                    <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-2">
+                      <h4 className="font-bold text-[#111111]">1. Retransmission Timeout (RTO)</h4>
+                      <p className="text-[#555555] leading-relaxed">
                         An adaptive timer calculated dynamically using smoothed round-trip time (SRTT) and variance (RTTVAR) via the Jacobson/Karels algorithm:
                       </p>
-                      <code className="block bg-white p-2 rounded border border-stone-200 font-mono text-center text-[#ea580c]">
+                      <code className="block bg-white p-2 rounded border border-[#E5E5E5] font-mono text-center text-[#C2410C]">
                         RTO = SRTT + 4 × RTTVAR
                       </code>
-                      <p className="text-stone-600">
+                      <p className="text-[#555555]">
                         If no acknowledgment arrives before RTO expires, TCP retransmits the oldest unacknowledged packet and drops cwnd to 1 MSS (entering Slow Start).
                       </p>
                     </div>
 
-                    <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200 space-y-2">
-                      <h4 className="font-bold text-stone-900">2. Fast Retransmit (3 Duplicate ACKs)</h4>
-                      <p className="text-stone-600 leading-relaxed">
+                    <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-2">
+                      <h4 className="font-bold text-[#111111]">2. Fast Retransmit (3 Duplicate ACKs)</h4>
+                      <p className="text-[#555555] leading-relaxed">
                         When an out-of-order segment arrives, the receiver returns a duplicate ACK for the last contiguous byte. The sender treats <strong>3 consecutive Duplicate ACKs</strong> as proof of loss and retransmits the missing segment immediately without waiting for RTO!
                       </p>
                       <div className="p-2 bg-emerald-50 rounded border border-emerald-200 text-emerald-900">
@@ -960,33 +960,33 @@ return (
 
               {/* SECTION 9.8 */}
               {activeSection === "9.8" && (
-                <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#e7e3da] shadow-sm space-y-6">
-                  <div className="flex items-center gap-2 text-xs font-mono text-[#ea580c] font-bold">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                  <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 9.8</span>
                     <span>&bull;</span>
                     <span>FLOW &amp; CONGESTION</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">Sliding Windows: Flow Control vs. Congestion Control</h2>
+                  <h2 className="text-2xl font-bold text-[#111111]">Sliding Windows: Flow Control vs. Congestion Control</h2>
 
-                  <p className="text-stone-700 leading-relaxed">
+                  <p className="text-[#555555] leading-relaxed">
                     TCP uses a sliding window protocol to pipeline multiple segments into flight simultaneously, maximizing link utilization. The maximum amount of unacknowledged data a sender may have in flight is strictly constrained:
                   </p>
 
-                  <div className="p-3 bg-stone-100 rounded-xl font-mono text-center text-sm font-bold text-[#ea580c]">
+                  <div className="p-3 bg-[#F4F4F5] rounded-xl font-mono text-center text-sm font-bold text-[#C2410C]">
                     Effective Send Window ≈ min(rwnd, cwnd)
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs mt-4">
-                    <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200 space-y-1">
-                      <h4 className="font-bold text-stone-900">Receiver Flow Control (rwnd)</h4>
-                      <p className="text-stone-600 leading-relaxed">
+                    <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-1">
+                      <h4 className="font-bold text-[#111111]">Receiver Flow Control (rwnd)</h4>
+                      <p className="text-[#555555] leading-relaxed">
                         Advertised in the TCP header Window field. Informs the sender how many bytes the receiver's application buffer can accept before overflowing. If <code className="font-mono">rwnd = 0</code>, the sender halts and triggers Zero Window Probes.
                       </p>
                     </div>
 
-                    <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200 space-y-1">
-                      <h4 className="font-bold text-stone-900">Network Congestion Control (cwnd)</h4>
-                      <p className="text-stone-600 leading-relaxed">
+                    <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-1">
+                      <h4 className="font-bold text-[#111111]">Network Congestion Control (cwnd)</h4>
+                      <p className="text-[#555555] leading-relaxed">
                         Maintained internally by the sender's kernel stack. Probes available path capacity:
                         <br />&bull; <strong>Slow Start:</strong> Exponential growth (doubles every RTT).
                         <br />&bull; <strong>Congestion Avoidance:</strong> Linear growth (+1 MSS per RTT).
@@ -999,22 +999,22 @@ return (
 
               {/* SECTION 9.9 */}
               {activeSection === "9.9" && (
-                <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#e7e3da] shadow-sm space-y-6">
-                  <div className="flex items-center gap-2 text-xs font-mono text-[#ea580c] font-bold">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                  <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 9.9</span>
                     <span>&bull;</span>
                     <span>MTU &amp; BLACK HOLES</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">MSS, MTU, IP Fragmentation &amp; PMTUD Black Holes</h2>
+                  <h2 className="text-2xl font-bold text-[#111111]">MSS, MTU, IP Fragmentation &amp; PMTUD Black Holes</h2>
 
-                  <p className="text-stone-700 leading-relaxed">
+                  <p className="text-[#555555] leading-relaxed">
                     The <strong>Maximum Transmission Unit (MTU)</strong> is the largest IP packet that can traverse a link without fragmentation (standard Ethernet = 1500 bytes). The <strong>Maximum Segment Size (MSS)</strong> is the maximum application payload TCP will put into a single segment:
                   </p>
 
-                  <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200 font-mono text-xs space-y-2">
-                    <div className="text-stone-900 font-bold">Standard Calculations (Assuming 1500 MTU):</div>
-                    <div>IPv4: MSS = 1500 - 20 (IP) - 20 (TCP) = <strong className="text-[#ea580c]">1460 bytes</strong></div>
-                    <div>IPv6: MSS = 1500 - 40 (IPv6) - 20 (TCP) = <strong className="text-[#ea580c]">1440 bytes</strong></div>
+                  <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] font-mono text-xs space-y-2">
+                    <div className="text-[#111111] font-bold">Standard Calculations (Assuming 1500 MTU):</div>
+                    <div>IPv4: MSS = 1500 - 20 (IP) - 20 (TCP) = <strong className="text-[#C2410C]">1460 bytes</strong></div>
+                    <div>IPv6: MSS = 1500 - 40 (IPv6) - 20 (TCP) = <strong className="text-[#C2410C]">1440 bytes</strong></div>
                   </div>
 
                   <div className="p-4 bg-red-50 rounded-2xl border border-red-200 text-xs text-red-950 space-y-2">
@@ -1034,26 +1034,26 @@ return (
 
               {/* SECTION 9.10 */}
               {activeSection === "9.10" && (
-                <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#e7e3da] shadow-sm space-y-6">
-                  <div className="flex items-center gap-2 text-xs font-mono text-[#ea580c] font-bold">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                  <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 9.10</span>
                     <span>&bull;</span>
                     <span>THROUGHPUT ENGINEERING</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">Bandwidth-Delay Product (BDP) &amp; Buffer Tuning</h2>
+                  <h2 className="text-2xl font-bold text-[#111111]">Bandwidth-Delay Product (BDP) &amp; Buffer Tuning</h2>
 
-                  <p className="text-stone-700 leading-relaxed">
+                  <p className="text-[#555555] leading-relaxed">
                     The Bandwidth-Delay Product (BDP) defines the volume of unacknowledged data that must be in flight across the network pipe to fully saturate available bandwidth:
                   </p>
 
-                  <div className="p-4 bg-stone-900 text-stone-100 rounded-2xl font-mono text-xs text-center">
+                  <div className="p-4 bg-[#111111] text-neutral-100 rounded-2xl font-mono text-xs text-center">
                     <span className="text-orange-400 font-bold text-sm">BDP = Bandwidth (bps) × Round-Trip Time (seconds)</span>
-                    <div className="text-stone-300 text-xs mt-1">
+                    <div className="text-neutral-300 text-xs mt-1">
                       Example: 1 Gbps link with 50 ms latency &rarr; 1,000,000,000 × 0.050 = 50,000,000 bits = <strong>6.25 Megabytes!</strong>
                     </div>
                   </div>
 
-                  <p className="text-xs text-stone-600 leading-relaxed">
+                  <p className="text-xs text-[#555555] leading-relaxed">
                     If an application's TCP socket buffer or the receiver's window is capped at the legacy 16-bit limit of 64 KB, the connection will only achieve <code className="font-mono">64 KB / 0.050s = 10.2 Mbps</code>—a <strong>99% throughput loss</strong> on a 1 Gbps fiber link! Modern TCP stacks require <strong>Window Scaling (RFC 7323)</strong> to scale window sizes into megabytes.
                   </p>
                 </div>
@@ -1061,15 +1061,15 @@ return (
 
               {/* SECTION 9.11 */}
               {activeSection === "9.11" && (
-                <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#e7e3da] shadow-sm space-y-6">
-                  <div className="flex items-center gap-2 text-xs font-mono text-[#ea580c] font-bold">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                  <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 9.11</span>
                     <span>&bull;</span>
                     <span>TRANSPORT SECURITY</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">TCP Security: SYN Floods &amp; SYN Cookies</h2>
+                  <h2 className="text-2xl font-bold text-[#111111]">TCP Security: SYN Floods &amp; SYN Cookies</h2>
 
-                  <p className="text-stone-700 leading-relaxed">
+                  <p className="text-[#555555] leading-relaxed">
                     In a standard TCP implementation, when a server receives a SYN packet, it allocates a state block in its kernel memory (the <code className="font-mono bg-white px-1">SYN_RECV</code> backlog queue) and starts an RTO timer while awaiting the client's final ACK.
                   </p>
 
@@ -1098,17 +1098,17 @@ return (
         {/* TAB 2: THREE-WAY HANDSHAKE & TEARDOWN SIMULATOR                      */}
         {/* -------------------------------------------------------------------- */}
         {activeTab === "handshake-sim" && (
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#e7e3da] shadow-sm space-y-6">
+          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <div className="flex items-center gap-2 text-xs font-mono text-[#ea580c] font-bold">
+                <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                   <Workflow size={14} />
                   <span>CONNECTION LIFECYCLE SIMULATOR</span>
                 </div>
-                <h2 className="text-2xl font-bold text-stone-900 mt-1">
+                <h2 className="text-2xl font-bold text-[#111111] mt-1">
                   Three-Way Handshake, Data Transfer &amp; Graceful Teardown
                 </h2>
-                <p className="text-xs text-stone-600 max-w-2xl mt-1">
+                <p className="text-xs text-[#555555] max-w-2xl mt-1">
                   Step through the complete state transitions of a TCP connection. Observe sequence and acknowledgment number increments, full-duplex FIN teardown, and RST aborts.
                 </p>
               </div>
@@ -1116,7 +1116,7 @@ return (
               <div className="flex items-center gap-2">
                 <button
                   onClick={resetHandshake}
-                  className="px-3 py-1.5 rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 text-xs font-semibold text-stone-700 flex items-center gap-1.5 transition cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5] text-xs font-semibold text-[#555555] flex items-center gap-1.5 transition cursor-pointer"
                 >
                   <RotateCcw size={14} />
                   <span>Reset</span>
@@ -1132,12 +1132,12 @@ return (
 
             {/* Current Connection State Display */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-4 bg-stone-900 text-stone-100 rounded-2xl font-mono text-xs space-y-1">
-                <div className="text-stone-400 text-[10px] uppercase font-bold">Client Socket (192.168.1.20:51514)</div>
+              <div className="p-4 bg-[#111111] text-neutral-100 rounded-2xl font-mono text-xs space-y-1">
+                <div className="text-neutral-400 text-[10px] uppercase font-bold">Client Socket (192.168.1.20:51514)</div>
                 <div className="text-emerald-400 font-bold text-sm">{clientState}</div>
               </div>
-              <div className="p-4 bg-stone-900 text-stone-100 rounded-2xl font-mono text-xs space-y-1">
-                <div className="text-stone-400 text-[10px] uppercase font-bold">Server Socket (203.0.113.10:443)</div>
+              <div className="p-4 bg-[#111111] text-neutral-100 rounded-2xl font-mono text-xs space-y-1">
+                <div className="text-neutral-400 text-[10px] uppercase font-bold">Server Socket (203.0.113.10:443)</div>
                 <div className="text-emerald-400 font-bold text-sm">{serverState}</div>
               </div>
             </div>
@@ -1147,7 +1147,7 @@ return (
               <button
                 disabled={connPhase !== "closed" && connPhase !== "syn-sent"}
                 onClick={stepHandshake}
-                className="px-4 py-2 bg-[#ea580c] hover:bg-orange-600 disabled:opacity-40 text-white rounded-xl text-xs font-bold transition cursor-pointer shadow"
+                className="px-4 py-2 bg-[#C2410C] hover:bg-orange-600 disabled:opacity-40 text-white rounded-xl text-xs font-bold transition cursor-pointer shadow"
               >
                 {connPhase === "closed" ? "1. Send Client SYN" : "2. Complete Handshake (SYN-ACK & ACK)"}
               </button>
@@ -1155,7 +1155,7 @@ return (
               <button
                 disabled={connPhase !== "established" && connPhase !== "data-sent"}
                 onClick={stepSendData}
-                className="px-4 py-2 bg-stone-900 hover:bg-stone-800 disabled:opacity-40 text-white rounded-xl text-xs font-bold transition cursor-pointer shadow"
+                className="px-4 py-2 bg-[#111111] hover:bg-[#262626] disabled:opacity-40 text-white rounded-xl text-xs font-bold transition cursor-pointer shadow"
               >
                 Send 500-Byte HTTP Request (PSH, ACK)
               </button>
@@ -1163,7 +1163,7 @@ return (
               <button
                 disabled={connPhase !== "established" && connPhase !== "data-sent"}
                 onClick={stepTeardown}
-                className="px-4 py-2 bg-stone-700 hover:bg-stone-600 disabled:opacity-40 text-white rounded-xl text-xs font-bold transition cursor-pointer shadow"
+                className="px-4 py-2 bg-[#3F3F46] hover:bg-[#555555] disabled:opacity-40 text-white rounded-xl text-xs font-bold transition cursor-pointer shadow"
               >
                 Initiate Graceful Teardown (FIN)
               </button>
@@ -1171,12 +1171,12 @@ return (
 
             {/* Ladder Packet Trace */}
             <div className="space-y-2">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-stone-500">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B]">
                 Segment Flow &amp; Packet Header Trace:
               </h4>
 
               {packetLadder.length === 0 ? (
-                <div className="p-6 bg-stone-50 rounded-2xl border border-stone-200 text-center text-xs text-stone-500">
+                <div className="p-6 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] text-center text-xs text-[#6B6B6B]">
                   Connection is CLOSED. Click "1. Send Client SYN" to initiate connection establishment.
                 </div>
               ) : (
@@ -1189,19 +1189,19 @@ return (
                         : pkt.flags.includes("FIN")
                         ? "bg-amber-50 border-amber-300 text-amber-950"
                         : pkt.flags.includes("SYN")
-                        ? "bg-orange-50 border-orange-300 text-stone-900"
-                        : "bg-stone-50 border-stone-200 text-stone-900"
+                        ? "bg-orange-50 border-orange-300 text-[#111111]"
+                        : "bg-[#FAFAFA] border-[#E5E5E5] text-[#111111]"
                     }`}
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200/60 pb-1.5 mb-1.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5]/60 pb-1.5 mb-1.5">
                       <span className="font-bold">
-                        [{pkt.step}] {pkt.dir} &bull; Flags: <span className="text-[#ea580c]">{pkt.flags}</span>
+                        [{pkt.step}] {pkt.dir} &bull; Flags: <span className="text-[#C2410C]">{pkt.flags}</span>
                       </span>
-                      <span className="text-stone-500 text-[11px]">
+                      <span className="text-[#6B6B6B] text-[11px]">
                         SEQ={pkt.seq} | ACK={pkt.ack} | LEN={pkt.len}B
                       </span>
                     </div>
-                    <p className="font-sans text-[11px] text-stone-700">{pkt.desc}</p>
+                    <p className="font-sans text-[11px] text-[#555555]">{pkt.desc}</p>
                   </div>
                 ))
               )}
@@ -1213,17 +1213,17 @@ return (
         {/* TAB 3: SLIDING WINDOW & FLOW CONTROL SIMULATOR                       */}
         {/* -------------------------------------------------------------------- */}
         {activeTab === "window-sim" && (
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#e7e3da] shadow-sm space-y-6">
+          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <div className="flex items-center gap-2 text-xs font-mono text-[#ea580c] font-bold">
+                <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                   <SlidersHorizontal size={14} />
                   <span>WINDOW SLICING &amp; BUFFER CONTROL</span>
                 </div>
-                <h2 className="text-2xl font-bold text-stone-900 mt-1">
+                <h2 className="text-2xl font-bold text-[#111111] mt-1">
                   Sliding Window &amp; Receiver Flow Control (rwnd vs cwnd)
                 </h2>
-                <p className="text-xs text-stone-600 max-w-2xl mt-1">
+                <p className="text-xs text-[#555555] max-w-2xl mt-1">
                   Adjust receiver advertised window and network congestion window. Transmit data and observe how in-flight bytes shrink usable window capacity until cumulative acknowledgments arrive.
                 </p>
               </div>
@@ -1231,7 +1231,7 @@ return (
               <button
                 onClick={toggleZeroWindow}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                  isZeroWindow ? "bg-rose-600 text-white" : "bg-stone-100 hover:bg-stone-200 text-stone-800"
+                  isZeroWindow ? "bg-rose-600 text-white" : "bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#111111]"
                 }`}
               >
                 {isZeroWindow ? "Recover Zero Window" : "Simulate Receiver Full (rwnd=0)"}
@@ -1240,10 +1240,10 @@ return (
 
             {/* Sliders */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200 space-y-2 text-xs">
-                <div className="flex justify-between font-bold text-stone-900">
+              <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-2 text-xs">
+                <div className="flex justify-between font-bold text-[#111111]">
                   <span>Receiver Flow Window (rwnd):</span>
-                  <span className="text-[#ea580c] font-mono">{rwndKB} KB</span>
+                  <span className="text-[#C2410C] font-mono">{rwndKB} KB</span>
                 </div>
                 <input
                   type="range"
@@ -1255,13 +1255,13 @@ return (
                   onChange={(e) => setRwndKB(parseInt(e.target.value, 10))}
                   className="w-full accent-orange-600"
                 />
-                <span className="text-[10px] text-stone-500">Limits data to protect receiver memory buffer.</span>
+                <span className="text-[10px] text-[#6B6B6B]">Limits data to protect receiver memory buffer.</span>
               </div>
 
-              <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200 space-y-2 text-xs">
-                <div className="flex justify-between font-bold text-stone-900">
+              <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-2 text-xs">
+                <div className="flex justify-between font-bold text-[#111111]">
                   <span>Congestion Window (cwnd):</span>
-                  <span className="text-[#ea580c] font-mono">{cwndKB} KB</span>
+                  <span className="text-[#C2410C] font-mono">{cwndKB} KB</span>
                 </div>
                 <input
                   type="range"
@@ -1272,26 +1272,26 @@ return (
                   onChange={(e) => setCwndKB(parseInt(e.target.value, 10))}
                   className="w-full accent-orange-600"
                 />
-                <span className="text-[10px] text-stone-500">Dynamically estimated to protect network path from congestion.</span>
+                <span className="text-[10px] text-[#6B6B6B]">Dynamically estimated to protect network path from congestion.</span>
               </div>
             </div>
 
             {/* Calculations Card */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center font-mono text-xs">
-              <div className="p-3 bg-stone-900 text-stone-100 rounded-2xl">
-                <div className="text-stone-400 text-[10px] uppercase font-bold">Effective Send Window</div>
+              <div className="p-3 bg-[#111111] text-neutral-100 rounded-2xl">
+                <div className="text-neutral-400 text-[10px] uppercase font-bold">Effective Send Window</div>
                 <div className="text-lg font-bold text-orange-400 mt-1">{effectiveWindowKB} KB</div>
-                <div className="text-[9px] text-stone-500">min(rwnd, cwnd)</div>
+                <div className="text-[9px] text-[#6B6B6B]">min(rwnd, cwnd)</div>
               </div>
-              <div className="p-3 bg-stone-900 text-stone-100 rounded-2xl">
-                <div className="text-stone-400 text-[10px] uppercase font-bold">Bytes Currently In-Flight</div>
+              <div className="p-3 bg-[#111111] text-neutral-100 rounded-2xl">
+                <div className="text-neutral-400 text-[10px] uppercase font-bold">Bytes Currently In-Flight</div>
                 <div className="text-lg font-bold text-amber-400 mt-1">{inFlightKB} KB</div>
-                <div className="text-[9px] text-stone-500">Unacknowledged data</div>
+                <div className="text-[9px] text-[#6B6B6B]">Unacknowledged data</div>
               </div>
-              <div className="p-3 bg-stone-900 text-stone-100 rounded-2xl">
-                <div className="text-stone-400 text-[10px] uppercase font-bold">Usable Window Remaining</div>
+              <div className="p-3 bg-[#111111] text-neutral-100 rounded-2xl">
+                <div className="text-neutral-400 text-[10px] uppercase font-bold">Usable Window Remaining</div>
                 <div className="text-lg font-bold text-emerald-400 mt-1">{usableWindowKB} KB</div>
-                <div className="text-[9px] text-stone-500">Eligible to send immediately</div>
+                <div className="text-[9px] text-[#6B6B6B]">Eligible to send immediately</div>
               </div>
             </div>
 
@@ -1300,14 +1300,14 @@ return (
               <button
                 disabled={usableWindowKB < 2}
                 onClick={transmitChunk}
-                className="px-4 py-2 bg-[#ea580c] hover:bg-orange-600 disabled:opacity-40 text-white rounded-xl text-xs font-bold transition cursor-pointer shadow"
+                className="px-4 py-2 bg-[#C2410C] hover:bg-orange-600 disabled:opacity-40 text-white rounded-xl text-xs font-bold transition cursor-pointer shadow"
               >
                 Transmit 2 KB Payload
               </button>
               <button
                 disabled={inFlightKB <= 0}
                 onClick={receiveAck}
-                className="px-4 py-2 bg-stone-900 hover:bg-stone-800 disabled:opacity-40 text-white rounded-xl text-xs font-bold transition cursor-pointer shadow"
+                className="px-4 py-2 bg-[#111111] hover:bg-[#262626] disabled:opacity-40 text-white rounded-xl text-xs font-bold transition cursor-pointer shadow"
               >
                 Receive Cumulative ACK (Free 2 KB)
               </button>
@@ -1319,17 +1319,17 @@ return (
         {/* TAB 4: LOSS, RTO & FAST RETRANSMIT (3 DUP ACKS)                      */}
         {/* -------------------------------------------------------------------- */}
         {activeTab === "loss-sim" && (
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#e7e3da] shadow-sm space-y-6">
+          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <div className="flex items-center gap-2 text-xs font-mono text-[#ea580c] font-bold">
+                <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                   <RotateCcw size={14} />
                   <span>LOSS RECOVERY ENGINE</span>
                 </div>
-                <h2 className="text-2xl font-bold text-stone-900 mt-1">
+                <h2 className="text-2xl font-bold text-[#111111] mt-1">
                   Fast Retransmit (3 Duplicate ACKs) vs. RTO Timeout
                 </h2>
-                <p className="text-xs text-stone-600 max-w-2xl mt-1">
+                <p className="text-xs text-[#555555] max-w-2xl mt-1">
                   Observe how TCP detects isolated packet loss without waiting for a retransmission timeout (RTO). Toggle Selective Acknowledgments (SACK) to see how missing blocks are signaled.
                 </p>
               </div>
@@ -1337,14 +1337,14 @@ return (
               <div className="flex items-center gap-2">
                 <button
                   onClick={resetLoss}
-                  className="px-3 py-1.5 rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 text-xs font-semibold text-stone-700 transition cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5] text-xs font-semibold text-[#555555] transition cursor-pointer"
                 >
                   Reset Trace
                 </button>
                 <button
                   onClick={() => setSackEnabled(!sackEnabled)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                    sackEnabled ? "bg-emerald-600 text-white" : "bg-stone-200 text-stone-700"
+                    sackEnabled ? "bg-emerald-600 text-white" : "bg-[#E5E5E5] text-[#555555]"
                   }`}
                 >
                   SACK: {sackEnabled ? "ENABLED" : "DISABLED"}
@@ -1352,7 +1352,7 @@ return (
                 <button
                   disabled={lossStep >= 4}
                   onClick={advanceLoss}
-                  className="px-4 py-2 bg-[#ea580c] hover:bg-orange-600 disabled:opacity-40 text-white rounded-xl text-xs font-bold transition cursor-pointer shadow"
+                  className="px-4 py-2 bg-[#C2410C] hover:bg-orange-600 disabled:opacity-40 text-white rounded-xl text-xs font-bold transition cursor-pointer shadow"
                 >
                   <span>Step Event ({lossStep}/4)</span>
                   <ArrowRight size={14} />
@@ -1373,8 +1373,8 @@ return (
                           ? "bg-rose-50 border-rose-300 text-rose-950 font-bold"
                           : ev.status === "retransmitted"
                           ? "bg-emerald-50 border-emerald-300 text-emerald-950 font-bold"
-                          : "bg-stone-50 border-stone-200 text-stone-900"
-                        : "bg-white border-stone-200 opacity-30"
+                          : "bg-[#FAFAFA] border-[#E5E5E5] text-[#111111]"
+                        : "bg-white border-[#E5E5E5] opacity-30"
                     }`}
                   >
                     <div className="flex items-center justify-between text-xs mb-1">
@@ -1383,7 +1383,7 @@ return (
                     </div>
 
                     {isPassed && ev.step === 3 && sackEnabled && (
-                      <div className="mt-2 p-2 bg-white rounded-xl border border-stone-200 font-mono text-[11px] text-emerald-800">
+                      <div className="mt-2 p-2 bg-white rounded-xl border border-[#E5E5E5] font-mono text-[11px] text-emerald-800">
                         SACK Option Active: <code className="font-bold">TCP SACK SLE=4000 SRE=5000</code> &bull; Receiver informs sender that Segment 4 arrived safely; retransmit ONLY Segment 3!
                       </div>
                     )}
@@ -1398,17 +1398,17 @@ return (
         {/* TAB 5: BDP & PMTUD CALCULATOR                                        */}
         {/* -------------------------------------------------------------------- */}
         {activeTab === "bdp-sim" && (
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#e7e3da] shadow-sm space-y-6">
+          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <div className="flex items-center gap-2 text-xs font-mono text-[#ea580c] font-bold">
+                <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                   <Gauge size={14} />
                   <span>THROUGHPUT &amp; MTU MODELING</span>
                 </div>
-                <h2 className="text-2xl font-bold text-stone-900 mt-1">
+                <h2 className="text-2xl font-bold text-[#111111] mt-1">
                   Bandwidth-Delay Product &amp; Path MTU Discovery
                 </h2>
-                <p className="text-xs text-stone-600 max-w-2xl mt-1">
+                <p className="text-xs text-[#555555] max-w-2xl mt-1">
                   Calculate the exact buffer size required to saturate high-latency links without stalling. Evaluate overhead for IPsec, GRE, and VXLAN tunnels to prevent PMTUD black holes.
                 </p>
               </div>
@@ -1416,10 +1416,10 @@ return (
 
             {/* BDP Sliders */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200 space-y-2 text-xs">
-                <div className="flex justify-between font-bold text-stone-900">
+              <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-2 text-xs">
+                <div className="flex justify-between font-bold text-[#111111]">
                   <span>Link Bandwidth:</span>
-                  <span className="text-[#ea580c] font-mono">{bandwidthMbps} Mbps</span>
+                  <span className="text-[#C2410C] font-mono">{bandwidthMbps} Mbps</span>
                 </div>
                 <input
                   type="range"
@@ -1432,10 +1432,10 @@ return (
                 />
               </div>
 
-              <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200 space-y-2 text-xs">
-                <div className="flex justify-between font-bold text-stone-900">
+              <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-2 text-xs">
+                <div className="flex justify-between font-bold text-[#111111]">
                   <span>Round-Trip Time (RTT):</span>
-                  <span className="text-[#ea580c] font-mono">{rttMs} ms</span>
+                  <span className="text-[#C2410C] font-mono">{rttMs} ms</span>
                 </div>
                 <input
                   type="range"
@@ -1450,21 +1450,21 @@ return (
             </div>
 
             {/* BDP Results */}
-            <div className="p-5 bg-stone-900 text-stone-100 rounded-3xl font-mono text-xs space-y-2 text-center sm:text-left">
+            <div className="p-5 bg-[#111111] text-neutral-100 rounded-xl font-mono text-xs space-y-2 text-center sm:text-left">
               <div className="text-orange-400 font-bold uppercase tracking-wider text-[10px]">
                 Calculated Bandwidth-Delay Product (BDP):
               </div>
               <div className="text-xl sm:text-2xl font-bold text-white">
                 {bdpCalculations.bytes.toLocaleString()} Bytes ({bdpCalculations.kbytes} KB) &bull; ~{bdpCalculations.mssCount} Segments
               </div>
-              <p className="text-stone-400 text-[11px] font-sans">
-                To saturate this {bandwidthMbps} Mbps connection over {rttMs}ms RTT, your operating system socket buffer (<code className="font-mono text-stone-300">tcp_rmem / tcp_wmem</code>) must support at least {bdpCalculations.kbytes} KB in flight.
+              <p className="text-neutral-400 text-[11px] font-sans">
+                To saturate this {bandwidthMbps} Mbps connection over {rttMs}ms RTT, your operating system socket buffer (<code className="font-mono text-neutral-300">tcp_rmem / tcp_wmem</code>) must support at least {bdpCalculations.kbytes} KB in flight.
               </p>
             </div>
 
             {/* MTU / Tunnel Profiles */}
             <div className="space-y-3">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-stone-500">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B]">
                 Tunnel Overhead &amp; MSS Clamping Reference:
               </h4>
 
@@ -1475,19 +1475,19 @@ return (
                     onClick={() => setSelectedMtuType(key)}
                     className={`p-3 rounded-2xl border text-left transition cursor-pointer ${
                       selectedMtuType === key
-                        ? "bg-orange-50 border-orange-400 ring-2 ring-[#ea580c]"
-                        : "bg-stone-50 border-stone-200 hover:bg-stone-100"
+                        ? "bg-orange-50 border-orange-400 ring-2 ring-[#C2410C]"
+                        : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                     }`}
                   >
-                    <div className="text-xs font-bold text-stone-900">{val.name}</div>
-                    <div className="text-[11px] font-mono text-[#ea580c] font-bold mt-1">MSS = {val.mss}B</div>
-                    <div className="text-[10px] text-stone-500 mt-0.5">MTU {val.mtu}B</div>
+                    <div className="text-xs font-bold text-[#111111]">{val.name}</div>
+                    <div className="text-[11px] font-mono text-[#C2410C] font-bold mt-1">MSS = {val.mss}B</div>
+                    <div className="text-[10px] text-[#6B6B6B] mt-0.5">MTU {val.mtu}B</div>
                   </button>
                 ))}
               </div>
 
-              <div className="p-3 bg-stone-50 rounded-xl border border-stone-200 text-xs text-stone-700">
-                <strong>Selected Profile:</strong> {mtuProfiles[selectedMtuType].name} (MTU: {mtuProfiles[selectedMtuType].mtu} bytes). Payload limit: <span className="font-mono font-bold text-[#ea580c]">{mtuProfiles[selectedMtuType].mss} bytes</span>. {mtuProfiles[selectedMtuType].desc}.
+              <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] text-xs text-[#555555]">
+                <strong>Selected Profile:</strong> {mtuProfiles[selectedMtuType].name} (MTU: {mtuProfiles[selectedMtuType].mtu} bytes). Payload limit: <span className="font-mono font-bold text-[#C2410C]">{mtuProfiles[selectedMtuType].mss} bytes</span>. {mtuProfiles[selectedMtuType].desc}.
               </div>
             </div>
           </div>
@@ -1497,17 +1497,17 @@ return (
         {/* TAB 6: SYN FLOOD & SYN COOKIES DEFENSE SANDBOX                       */}
         {/* -------------------------------------------------------------------- */}
         {activeTab === "sec-sim" && (
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#e7e3da] shadow-sm space-y-6">
+          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <div className="flex items-center gap-2 text-xs font-mono text-[#ea580c] font-bold">
+                <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                   <ShieldCheck size={14} />
                   <span>TRANSPORT SECURITY LAB</span>
                 </div>
-                <h2 className="text-2xl font-bold text-stone-900 mt-1">
+                <h2 className="text-2xl font-bold text-[#111111] mt-1">
                   SYN Flood Attack &amp; Cryptographic SYN Cookies Defense
                 </h2>
-                <p className="text-xs text-stone-600 max-w-2xl mt-1">
+                <p className="text-xs text-[#555555] max-w-2xl mt-1">
                   Simulate an adversary flooding thousands of half-open TCP connection requests. Test how RFC 4987 SYN Cookies protect legitimate users from denial-of-service.
                 </p>
               </div>
@@ -1516,7 +1516,7 @@ return (
                 <button
                   onClick={() => setSynCookiesActive(!synCookiesActive)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                    synCookiesActive ? "bg-emerald-600 text-white" : "bg-stone-200 text-stone-700"
+                    synCookiesActive ? "bg-emerald-600 text-white" : "bg-[#E5E5E5] text-[#555555]"
                   }`}
                 >
                   SYN Cookies: {synCookiesActive ? "ENABLED" : "DISABLED"}
@@ -1524,7 +1524,7 @@ return (
                 <button
                   onClick={toggleFlood}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                    floodActive ? "bg-rose-600 text-white" : "bg-stone-900 text-white"
+                    floodActive ? "bg-rose-600 text-white" : "bg-[#111111] text-white"
                   }`}
                 >
                   {floodActive ? "Halt SYN Flood" : "Launch SYN Flood"}
@@ -1533,14 +1533,14 @@ return (
             </div>
 
             {/* Server Backlog Meter */}
-            <div className="p-5 bg-stone-50 rounded-2xl border border-stone-200 space-y-3">
+            <div className="p-5 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-3">
               <div className="flex justify-between text-xs font-bold">
-                <span className="text-stone-900">Server SYN_RECV Backlog Queue Usage:</span>
+                <span className="text-[#111111]">Server SYN_RECV Backlog Queue Usage:</span>
                 <span className={backlogUsage >= 100 ? "text-rose-600 font-bold font-mono" : "text-emerald-700 font-mono"}>
                   {backlogUsage}% {backlogUsage >= 100 && "(EXHAUSTED!)"}
                 </span>
               </div>
-              <div className="w-full bg-stone-200 h-3 rounded-full overflow-hidden">
+              <div className="w-full bg-[#E5E5E5] h-3 rounded-full overflow-hidden">
                 <div
                   className={`h-full transition-all duration-500 ${
                     backlogUsage >= 100 ? "bg-rose-600" : backlogUsage > 50 ? "bg-amber-500" : "bg-emerald-600"
@@ -1551,13 +1551,13 @@ return (
             </div>
 
             {/* Test Legitimate User Button */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 bg-stone-100 rounded-2xl">
-              <span className="text-xs font-bold text-stone-800">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 bg-[#F4F4F5] rounded-2xl">
+              <span className="text-xs font-bold text-[#111111]">
                 Test Connection as a Legitimate User:
               </span>
               <button
                 onClick={testLegitimateClient}
-                className="px-4 py-2 bg-[#ea580c] hover:bg-orange-600 text-white rounded-xl text-xs font-bold transition cursor-pointer shadow"
+                className="px-4 py-2 bg-[#C2410C] hover:bg-orange-600 text-white rounded-xl text-xs font-bold transition cursor-pointer shadow"
               >
                 Attempt 3-Way Handshake
               </button>
@@ -1583,17 +1583,17 @@ return (
         {/* TAB 7: LINUX SS & SOCKET CLI REFERENCE                               */}
         {/* -------------------------------------------------------------------- */}
         {activeTab === "cli" && (
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#e7e3da] shadow-sm space-y-6">
-            <div className="flex items-center gap-2 text-xs font-mono text-[#ea580c] font-bold">
+          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+            <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
               <Terminal size={14} />
               <span>PRODUCTION COMMAND CHEATSHEET</span>
             </div>
-            <h2 className="text-2xl font-bold text-stone-900">Linux TCP Diagnostics &amp; Socket Inspection</h2>
+            <h2 className="text-2xl font-bold text-[#111111]">Linux TCP Diagnostics &amp; Socket Inspection</h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* ss block */}
-              <div className="p-4 bg-stone-900 text-stone-100 rounded-2xl font-mono text-xs space-y-3">
-                <div className="flex items-center justify-between border-b border-stone-800 pb-2 text-emerald-400 font-bold">
+              <div className="p-4 bg-[#111111] text-neutral-100 rounded-2xl font-mono text-xs space-y-3">
+                <div className="flex items-center justify-between border-b border-[#111111] pb-2 text-emerald-400 font-bold">
                   <span>Socket Statistics (ss)</span>
                   <button
                     onClick={() =>
@@ -1602,13 +1602,13 @@ return (
                         "ss-cli"
                       )
                     }
-                    className="text-stone-400 hover:text-white flex items-center gap-1 text-[11px] cursor-pointer"
+                    className="text-neutral-400 hover:text-white flex items-center gap-1 text-[11px] cursor-pointer"
                   >
                     {copiedCodeId === "ss-cli" ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
                     <span>{copiedCodeId === "ss-cli" ? "Copied" : "Copy"}</span>
                   </button>
                 </div>
-                <pre className="text-stone-300 text-[11px] leading-relaxed overflow-x-auto">
+                <pre className="text-neutral-300 text-[11px] leading-relaxed overflow-x-auto">
 {`# Show all established TCP sockets:
 ss -tan
 
@@ -1627,8 +1627,8 @@ nstat -az | grep -i tcp`}
               </div>
 
               {/* tcpdump & kernel tuning block */}
-              <div className="p-4 bg-stone-900 text-stone-100 rounded-2xl font-mono text-xs space-y-3">
-                <div className="flex items-center justify-between border-b border-stone-800 pb-2 text-orange-400 font-bold">
+              <div className="p-4 bg-[#111111] text-neutral-100 rounded-2xl font-mono text-xs space-y-3">
+                <div className="flex items-center justify-between border-b border-[#111111] pb-2 text-orange-400 font-bold">
                   <span>Kernel Tuning &amp; tcpdump</span>
                   <button
                     onClick={() =>
@@ -1637,13 +1637,13 @@ nstat -az | grep -i tcp`}
                         "kernel-cli"
                       )
                     }
-                    className="text-stone-400 hover:text-white flex items-center gap-1 text-[11px] cursor-pointer"
+                    className="text-neutral-400 hover:text-white flex items-center gap-1 text-[11px] cursor-pointer"
                   >
                     {copiedCodeId === "kernel-cli" ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
                     <span>{copiedCodeId === "kernel-cli" ? "Copied" : "Copy"}</span>
                   </button>
                 </div>
-                <pre className="text-stone-300 text-[11px] leading-relaxed overflow-x-auto">
+                <pre className="text-neutral-300 text-[11px] leading-relaxed overflow-x-auto">
 {`# Capture only SYN and FIN packets (Handshake tracking):
 sudo tcpdump -i any -nn 'tcp[tcpflags] & (tcp-syn|tcp-fin) != 0'
 
@@ -1665,23 +1665,23 @@ sysctl net.ipv4.tcp_congestion_control`}
         {/* TAB 8: KNOWLEDGE CHECK ASSESSMENT                                    */}
         {/* -------------------------------------------------------------------- */}
         {activeTab === "quiz" && (
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#e7e3da] shadow-sm space-y-8">
+          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <div className="flex items-center gap-2 text-xs font-mono text-[#ea580c] font-bold">
+                <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                   <Award size={14} />
                   <span>ASSESSMENT MODULE</span>
                 </div>
-                <h2 className="text-2xl font-bold text-stone-900 mt-1">Module 9 Examination: TCP Internals</h2>
-                <p className="text-xs text-stone-600 max-w-2xl mt-1">
+                <h2 className="text-2xl font-bold text-[#111111] mt-1">Module 9 Examination: TCP Internals</h2>
+                <p className="text-xs text-[#555555] max-w-2xl mt-1">
                   Validate your mastery of sequence number byte counting, 3-way handshake mechanics, flow vs congestion control, Fast Retransmit, and PMTUD black hole recovery.
                 </p>
               </div>
 
               {showResults && (
-                <div className="p-3 bg-stone-50 rounded-xl border border-stone-200 text-xs font-mono">
-                  <div className="text-[10px] uppercase text-stone-400 font-bold">Your Score</div>
-                  <div className="text-lg font-bold text-[#ea580c]">
+                <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] text-xs font-mono">
+                  <div className="text-[10px] uppercase text-neutral-400 font-bold">Your Score</div>
+                  <div className="text-lg font-bold text-[#C2410C]">
                     {calculateScore()} / {quizQuestions.length} ({Math.round((calculateScore() / quizQuestions.length) * 100)}%)
                   </div>
                 </div>
@@ -1693,25 +1693,25 @@ sysctl net.ipv4.tcp_congestion_control`}
                 const userChoice = selectedAnswers[q.id];
                 const isCorrect = userChoice === q.correct;
                 return (
-                  <div key={q.id} className="p-5 rounded-2xl border border-stone-200 bg-stone-50/50 space-y-3">
-                    <div className="font-bold text-sm text-stone-900">
+                  <div key={q.id} className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-3">
+                    <div className="font-bold text-sm text-[#111111]">
                       {idx + 1}. {q.question}
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {q.options.map((opt, optIdx) => {
                         const isSelected = userChoice === optIdx;
-                        let optionStyle = "bg-white border-stone-200 text-stone-700 hover:border-stone-400";
+                        let optionStyle = "bg-white border-[#E5E5E5] text-[#555555] hover:border-[#6B6B6B]";
                         if (showResults) {
                           if (optIdx === q.correct) {
                             optionStyle = "bg-emerald-50 border-emerald-500 text-emerald-900 font-bold";
                           } else if (isSelected && !isCorrect) {
                             optionStyle = "bg-red-50 border-red-500 text-red-900";
                           } else {
-                            optionStyle = "bg-white border-stone-200 text-stone-400 opacity-60";
+                            optionStyle = "bg-white border-[#E5E5E5] text-neutral-400 opacity-60";
                           }
                         } else if (isSelected) {
-                          optionStyle = "bg-orange-50 border-[#ea580c] text-[#ea580c] font-bold";
+                          optionStyle = "bg-orange-50 border-[#C2410C] text-[#C2410C] font-bold";
                         }
 
                         return (
@@ -1728,8 +1728,8 @@ sysctl net.ipv4.tcp_congestion_control`}
                     </div>
 
                     {showResults && (
-                      <div className="p-3 bg-white rounded-xl border border-stone-200 text-xs text-stone-600">
-                        <strong className="text-stone-900">Explanation:</strong> {q.explanation}
+                      <div className="p-3 bg-white rounded-xl border border-[#E5E5E5] text-xs text-[#555555]">
+                        <strong className="text-[#111111]">Explanation:</strong> {q.explanation}
                       </div>
                     )}
                   </div>
@@ -1737,13 +1737,13 @@ sysctl net.ipv4.tcp_congestion_control`}
               })}
             </div>
 
-            <div className="pt-4 flex items-center justify-between border-t border-stone-200">
+            <div className="pt-4 flex items-center justify-between border-t border-[#E5E5E5]">
               <button
                 onClick={() => {
                   setSelectedAnswers({});
                   setShowResults(false);
                 }}
-                className="px-4 py-2 rounded-xl border border-stone-300 text-xs font-bold text-stone-700 hover:bg-stone-50 transition cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-[#D4D4D8] text-xs font-bold text-[#555555] hover:bg-[#FAFAFA] transition cursor-pointer"
               >
                 Reset Exam
               </button>
@@ -1751,7 +1751,7 @@ sysctl net.ipv4.tcp_congestion_control`}
               <button
                 onClick={() => setShowResults(true)}
                 disabled={Object.keys(selectedAnswers).length === 0}
-                className="px-5 py-2.5 rounded-xl bg-[#ea580c] hover:bg-orange-600 text-white text-xs font-bold transition cursor-pointer shadow disabled:opacity-40"
+                className="px-5 py-2.5 rounded-xl bg-[#C2410C] hover:bg-orange-600 text-white text-xs font-bold transition cursor-pointer shadow disabled:opacity-40"
               >
                 Submit Assessment
               </button>
@@ -1763,24 +1763,24 @@ sysctl net.ipv4.tcp_congestion_control`}
         {/* TAB 9: LAB REPORT & INCIDENT REPORT TEMPLATE                         */}
         {/* -------------------------------------------------------------------- */}
         {activeTab === "lab-report" && (
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#e7e3da] shadow-sm space-y-6">
+          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <div className="flex items-center gap-2 text-xs font-mono text-[#ea580c] font-bold">
+                <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                   <ListChecks size={14} />
                   <span>WIRESHARK LAB &amp; TECHNICAL INCIDENT REPORT</span>
                 </div>
-                <h2 className="text-2xl font-bold text-stone-900 mt-1">
+                <h2 className="text-2xl font-bold text-[#111111] mt-1">
                   Wireshark Packet Analysis &amp; Report Generator
                 </h2>
-                <p className="text-xs text-stone-600 max-w-2xl mt-1">
+                <p className="text-xs text-[#555555] max-w-2xl mt-1">
                   Complete the hands-on Wireshark packet capture exercises. Copy the production incident report covering 3-way handshake analysis, Fast Retransmissions, and PMTUD black hole remediation.
                 </p>
               </div>
 
               <button
                 onClick={() => copyToClipboard(wiresharkReportTemplate, "wireshark-report")}
-                className="px-4 py-2 bg-stone-900 hover:bg-stone-800 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow"
+                className="px-4 py-2 bg-[#111111] hover:bg-[#262626] text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow"
               >
                 {copiedCodeId === "wireshark-report" ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
                 <span>{copiedCodeId === "wireshark-report" ? "Report Copied" : "Copy Wireshark Incident Report"}</span>
@@ -1788,8 +1788,8 @@ sysctl net.ipv4.tcp_congestion_control`}
             </div>
 
             {/* Checklist */}
-            <div className="p-5 bg-stone-50 rounded-2xl border border-stone-200 space-y-3">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-stone-500">
+            <div className="p-5 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-3">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B]">
                 Wireshark Lab Milestone Checklist:
               </h4>
 
@@ -1806,13 +1806,13 @@ sysctl net.ipv4.tcp_congestion_control`}
                   <button
                     key={item.key}
                     onClick={() => toggleChecklistItem(item.key)}
-                    className="flex items-center gap-2 p-2.5 rounded-xl border border-stone-200 bg-white text-left text-stone-800 transition cursor-pointer hover:border-orange-300"
+                    className="flex items-center gap-2 p-2.5 rounded-xl border border-[#E5E5E5] bg-white text-left text-[#111111] transition cursor-pointer hover:border-orange-300"
                   >
                     <div
                       className={`w-4 h-4 rounded-md border flex items-center justify-center ${
                         labChecklist[item.key]
                           ? "bg-emerald-600 border-emerald-600 text-white"
-                          : "border-stone-300 bg-white"
+                          : "border-[#D4D4D8] bg-white"
                       }`}
                     >
                       {labChecklist[item.key] && <Check size={12} />}
@@ -1824,12 +1824,12 @@ sysctl net.ipv4.tcp_congestion_control`}
             </div>
 
             {/* Markdown Report Preview */}
-            <div className="p-4 bg-stone-900 text-stone-100 rounded-2xl font-mono text-xs space-y-2">
-              <div className="text-stone-400 text-[10px] uppercase font-bold flex items-center justify-between border-b border-stone-800 pb-2">
+            <div className="p-4 bg-[#111111] text-neutral-100 rounded-2xl font-mono text-xs space-y-2">
+              <div className="text-neutral-400 text-[10px] uppercase font-bold flex items-center justify-between border-b border-[#111111] pb-2">
                 <span>Markdown Wireshark Report Preview (RFC 9293 &amp; SRE Standard)</span>
                 <span>Production Ready</span>
               </div>
-              <pre className="text-stone-300 text-[11px] leading-relaxed overflow-x-auto max-h-80 whitespace-pre-wrap">
+              <pre className="text-neutral-300 text-[11px] leading-relaxed overflow-x-auto max-h-80 whitespace-pre-wrap">
                 {wiresharkReportTemplate}
               </pre>
             </div>
@@ -1837,10 +1837,10 @@ sysctl net.ipv4.tcp_congestion_control`}
         )}
 
         {/* Footer Navigation Bar */}
-        <div className="module-footer-nav mt-10 pt-6 border-t border-[#e7e3da] flex flex-wrap items-center justify-between gap-4">
+        <div className="module-footer-nav mt-10 pt-6 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/networks/config")}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#e7e3da] bg-white text-xs font-bold text-stone-700 hover:border-orange-300 hover:text-[#ea580c] transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#C2410C] transition cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 8 — ICMP, ARP, DHCP &amp; Host Configuration</span>

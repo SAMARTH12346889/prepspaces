@@ -294,13 +294,13 @@ export default function MachineLearningDecisionTrees() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col antialiased selection:bg-[#f97316] selection:text-white pb-24">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col antialiased selection:bg-[#FF6B2C] selection:text-white pb-24">
       {/* Top Module Navigation */}
       <ModuleNav track="machine-learning" currentModuleId="decision-trees" />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
         {/* Module Header Badge & Title */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 mb-4">
             <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider flex items-center gap-1.5">
               <Sparkles size={12} className="text-orange-600" />
@@ -311,21 +311,21 @@ export default function MachineLearningDecisionTrees() {
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#18181b] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#111111] tracking-tight">
             Module 8 &mdash; Decision Trees &amp; Rule-Based Learning
           </h1>
-          <p className="mt-3 text-sm sm:text-base md:text-lg leading-relaxed text-stone-600 max-w-4xl">
+          <p className="mt-3 text-sm sm:text-base md:text-lg leading-relaxed text-[#555555] max-w-4xl">
             Master non-parametric tree-based supervised learning. Understand recursive partitioning and greedy split search, calculate Shannon entropy, information gain, and Gini impurity, construct classification and regression trees, control overfitting via pre-pruning and minimal cost-complexity post-pruning (ccp_alpha), extract transparent white-box decision rules, and evaluate impurity versus permutation feature importance.
           </p>
 
           {/* Mode Switcher Tabs */}
-          <div className="mt-8 flex items-center gap-3 border-t border-stone-200 pt-6">
+          <div className="mt-8 flex items-center gap-3 border-t border-[#E5E5E5] pt-6">
             <button
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "curriculum"
                   ? "bg-orange-600 text-white shadow-xs"
-                  : "bg-stone-100 hover:bg-stone-200 text-stone-700"
+                  : "bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555]"
               }`}
             >
               <BookOpen size={16} />
@@ -337,7 +337,7 @@ export default function MachineLearningDecisionTrees() {
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "workbench"
                   ? "bg-orange-600 text-white shadow-xs"
-                  : "bg-stone-100 hover:bg-stone-200 text-stone-700"
+                  : "bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555]"
               }`}
             >
               <Terminal size={16} />
@@ -356,13 +356,13 @@ export default function MachineLearningDecisionTrees() {
         {activeTab === "workbench" && (
           <div className="space-y-8">
             {/* Workbench Navigation Pills */}
-            <div className="flex flex-wrap gap-2 p-1.5 bg-stone-200/70 rounded-2xl w-fit">
+            <div className="flex flex-wrap gap-2 p-1.5 bg-[#E5E5E5]/70 rounded-2xl w-fit">
               <button
                 onClick={() => setActiveWorkbenchTab("impurity_lab")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "impurity_lab"
-                    ? "bg-white text-stone-900 shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <Calculator size={15} />
@@ -373,8 +373,8 @@ export default function MachineLearningDecisionTrees() {
                 onClick={() => setActiveWorkbenchTab("tree_types")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "tree_types"
-                    ? "bg-white text-stone-900 shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <GitBranch size={15} />
@@ -385,8 +385,8 @@ export default function MachineLearningDecisionTrees() {
                 onClick={() => setActiveWorkbenchTab("pruning_sim")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "pruning_sim"
-                    ? "bg-white text-stone-900 shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <Scissors size={15} />
@@ -397,8 +397,8 @@ export default function MachineLearningDecisionTrees() {
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-white text-stone-900 shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <HelpCircle size={15} />
@@ -408,22 +408,22 @@ export default function MachineLearningDecisionTrees() {
 
             {/* LAB 1: IMPURITY & INFORMATION GAIN LAB */}
             {activeWorkbenchTab === "impurity_lab" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
                 <div>
                   <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
                     Interactive Workbench 01
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b] tracking-tight mt-2">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight mt-2">
                     Shannon Entropy &amp; Gini Impurity Calculator
                   </h2>
-                  <p className="text-stone-600 text-xs sm:text-sm mt-1">
+                  <p className="text-[#555555] text-xs sm:text-sm mt-1">
                     Adjust the class counts in the parent node and test how candidate splits reduce entropy (Information Gain) and Gini impurity.
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-4 p-5 rounded-2xl bg-stone-50 border border-stone-200">
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4 p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div>
-                    <label className="text-xs font-mono text-stone-600 font-bold block mb-1">
+                    <label className="text-xs font-mono text-[#555555] font-bold block mb-1">
                       Parent Positive Class (y=1): <span className="text-orange-700">{posCount}</span>
                     </label>
                     <input
@@ -437,7 +437,7 @@ export default function MachineLearningDecisionTrees() {
                   </div>
 
                   <div>
-                    <label className="text-xs font-mono text-stone-600 font-bold block mb-1">
+                    <label className="text-xs font-mono text-[#555555] font-bold block mb-1">
                       Parent Negative Class (y=0): <span className="text-orange-700">{negCount}</span>
                     </label>
                     <input
@@ -451,7 +451,7 @@ export default function MachineLearningDecisionTrees() {
                   </div>
 
                   <div>
-                    <label className="text-xs font-mono text-stone-600 font-bold block mb-1">
+                    <label className="text-xs font-mono text-[#555555] font-bold block mb-1">
                       Left Child Positives: <span className="text-orange-700">{Math.min(leftPos, posCount)}</span>
                     </label>
                     <input
@@ -465,7 +465,7 @@ export default function MachineLearningDecisionTrees() {
                   </div>
 
                   <div>
-                    <label className="text-xs font-mono text-stone-600 font-bold block mb-1">
+                    <label className="text-xs font-mono text-[#555555] font-bold block mb-1">
                       Left Child Negatives: <span className="text-orange-700">{Math.min(leftNeg, negCount)}</span>
                     </label>
                     <input
@@ -481,16 +481,16 @@ export default function MachineLearningDecisionTrees() {
 
                 {/* Impurity Metrics Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-mono text-stone-500 uppercase">Parent Entropy</span>
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-mono text-[#6B6B6B] uppercase">Parent Entropy</span>
                     <div className="text-2xl font-black font-mono text-orange-700 mt-1">{impurityMetrics.parentEntropy} bits</div>
-                    <div className="text-[11px] text-stone-500 mt-1">p₁={impurityMetrics.p1}, p₀={impurityMetrics.p0}</div>
+                    <div className="text-[11px] text-[#6B6B6B] mt-1">p₁={impurityMetrics.p1}, p₀={impurityMetrics.p0}</div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-mono text-stone-500 uppercase">Parent Gini Impurity</span>
-                    <div className="text-2xl font-black font-mono text-stone-900 mt-1">{impurityMetrics.parentGini}</div>
-                    <div className="text-[11px] text-stone-500 mt-1">Max binary Gini = 0.500</div>
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-mono text-[#6B6B6B] uppercase">Parent Gini Impurity</span>
+                    <div className="text-2xl font-black font-mono text-[#111111] mt-1">{impurityMetrics.parentGini}</div>
+                    <div className="text-[11px] text-[#6B6B6B] mt-1">Max binary Gini = 0.500</div>
                   </div>
 
                   <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
@@ -507,13 +507,13 @@ export default function MachineLearningDecisionTrees() {
                 </div>
 
                 {/* Subtree Visualizer */}
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs font-mono text-stone-700 flex flex-col sm:flex-row justify-around gap-4">
-                  <div className="p-3 bg-white rounded-xl border border-stone-200">
-                    <div className="font-bold text-stone-900">Left Child Subset ({impurityMetrics.leftTotal} samples)</div>
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs font-mono text-[#555555] flex flex-col sm:flex-row justify-around gap-4">
+                  <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
+                    <div className="font-bold text-[#111111]">Left Child Subset ({impurityMetrics.leftTotal} samples)</div>
                     <div className="mt-1">Entropy: {impurityMetrics.leftEntropy} bits | Gini: {impurityMetrics.leftGini}</div>
                   </div>
-                  <div className="p-3 bg-white rounded-xl border border-stone-200">
-                    <div className="font-bold text-stone-900">Right Child Subset ({impurityMetrics.rightTotal} samples)</div>
+                  <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
+                    <div className="font-bold text-[#111111]">Right Child Subset ({impurityMetrics.rightTotal} samples)</div>
                     <div className="mt-1">Entropy: {impurityMetrics.rightEntropy} bits | Gini: {impurityMetrics.rightGini}</div>
                   </div>
                 </div>
@@ -522,16 +522,16 @@ export default function MachineLearningDecisionTrees() {
 
             {/* LAB 2: CLASSIFICATION VS REGRESSION LEAF SIMULATOR */}
             {activeWorkbenchTab === "tree_types" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                   <div>
                     <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
                       Interactive Workbench 02
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-black text-[#18181b] tracking-tight mt-2">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight mt-2">
                       Classification Mode vs. Regression Mode Leaves
                     </h2>
-                    <p className="text-stone-600 text-xs sm:text-sm mt-1">
+                    <p className="text-[#555555] text-xs sm:text-sm mt-1">
                       Explore how classification leaves make predictions via majority class voting vs how regression leaves output regional means.
                     </p>
                   </div>
@@ -542,7 +542,7 @@ export default function MachineLearningDecisionTrees() {
                       className={`px-3 py-1.5 rounded-xl font-mono text-xs font-bold cursor-pointer ${
                         treeMode === "classification"
                           ? "bg-orange-600 text-white"
-                          : "bg-stone-100 hover:bg-stone-200 text-stone-700"
+                          : "bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555]"
                       }`}
                     >
                       Classification Mode
@@ -552,7 +552,7 @@ export default function MachineLearningDecisionTrees() {
                       className={`px-3 py-1.5 rounded-xl font-mono text-xs font-bold cursor-pointer ${
                         treeMode === "regression"
                           ? "bg-orange-600 text-white"
-                          : "bg-stone-100 hover:bg-stone-200 text-stone-700"
+                          : "bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555]"
                       }`}
                     >
                       Regression Mode
@@ -562,10 +562,10 @@ export default function MachineLearningDecisionTrees() {
 
                 {treeMode === "classification" ? (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-4">
-                      <h3 className="text-xs font-mono font-bold text-stone-700 uppercase">Leaf Class Counts</h3>
+                    <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+                      <h3 className="text-xs font-mono font-bold text-[#555555] uppercase">Leaf Class Counts</h3>
                       <div>
-                        <label className="text-xs font-mono text-stone-600 font-bold block mb-1">
+                        <label className="text-xs font-mono text-[#555555] font-bold block mb-1">
                           Approved Samples: <span className="text-emerald-700">{clfA}</span>
                         </label>
                         <input
@@ -578,7 +578,7 @@ export default function MachineLearningDecisionTrees() {
                         />
                       </div>
                       <div>
-                        <label className="text-xs font-mono text-stone-600 font-bold block mb-1">
+                        <label className="text-xs font-mono text-[#555555] font-bold block mb-1">
                           Rejected Samples: <span className="text-rose-700">{clfB}</span>
                         </label>
                         <input
@@ -606,32 +606,32 @@ export default function MachineLearningDecisionTrees() {
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
-                      <h3 className="text-xs font-mono font-bold text-stone-700 uppercase">Input Property Prices in Node (₹ Lakh)</h3>
+                    <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                      <h3 className="text-xs font-mono font-bold text-[#555555] uppercase">Input Property Prices in Node (₹ Lakh)</h3>
                       <div className="grid grid-cols-2 gap-2">
                         <input
                           type="number"
                           value={regSample1}
                           onChange={(e) => setRegSample1(parseFloat(e.target.value) || 0)}
-                          className="p-2 rounded-lg border border-stone-300 font-mono text-sm bg-white"
+                          className="p-2 rounded-lg border border-[#D4D4D8] font-mono text-sm bg-white"
                         />
                         <input
                           type="number"
                           value={regSample2}
                           onChange={(e) => setRegSample2(parseFloat(e.target.value) || 0)}
-                          className="p-2 rounded-lg border border-stone-300 font-mono text-sm bg-white"
+                          className="p-2 rounded-lg border border-[#D4D4D8] font-mono text-sm bg-white"
                         />
                         <input
                           type="number"
                           value={regSample3}
                           onChange={(e) => setRegSample3(parseFloat(e.target.value) || 0)}
-                          className="p-2 rounded-lg border border-stone-300 font-mono text-sm bg-white"
+                          className="p-2 rounded-lg border border-[#D4D4D8] font-mono text-sm bg-white"
                         />
                         <input
                           type="number"
                           value={regSample4}
                           onChange={(e) => setRegSample4(parseFloat(e.target.value) || 0)}
-                          className="p-2 rounded-lg border border-stone-300 font-mono text-sm bg-white"
+                          className="p-2 rounded-lg border border-[#D4D4D8] font-mono text-sm bg-white"
                         />
                       </div>
                     </div>
@@ -653,22 +653,22 @@ export default function MachineLearningDecisionTrees() {
 
             {/* LAB 3: PRUNING COMPLEXITY EXPLORER */}
             {activeWorkbenchTab === "pruning_sim" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
                 <div>
                   <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
                     Interactive Workbench 03
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b] tracking-tight mt-2">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight mt-2">
                     Pre-Pruning (max_depth) vs Post-Pruning (ccp_alpha) Explorer
                   </h2>
-                  <p className="text-stone-600 text-xs sm:text-sm mt-1">
+                  <p className="text-[#555555] text-xs sm:text-sm mt-1">
                     Observe how tree depth and cost-complexity penalties alter tree size, training memorization, and validation generalization.
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-5 rounded-2xl bg-stone-50 border border-stone-200">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div>
-                    <label className="text-xs font-mono text-stone-600 font-bold block mb-1">
+                    <label className="text-xs font-mono text-[#555555] font-bold block mb-1">
                       Pre-Pruning: max_depth = <span className="text-orange-700">{maxDepth}</span>
                     </label>
                     <input
@@ -682,7 +682,7 @@ export default function MachineLearningDecisionTrees() {
                   </div>
 
                   <div>
-                    <label className="text-xs font-mono text-stone-600 font-bold block mb-1">
+                    <label className="text-xs font-mono text-[#555555] font-bold block mb-1">
                       Post-Pruning: ccp_alpha = <span className="text-orange-700">{ccpAlpha}</span>
                     </label>
                     <input
@@ -698,22 +698,22 @@ export default function MachineLearningDecisionTrees() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-mono text-stone-500 uppercase">Effective Tree Depth</span>
-                    <div className="text-2xl font-black font-mono text-stone-900 mt-1">{pruningMetrics.effectiveDepth} levels</div>
-                    <div className="text-[11px] text-stone-500 mt-1">Root to deepest leaf</div>
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-mono text-[#6B6B6B] uppercase">Effective Tree Depth</span>
+                    <div className="text-2xl font-black font-mono text-[#111111] mt-1">{pruningMetrics.effectiveDepth} levels</div>
+                    <div className="text-[11px] text-[#6B6B6B] mt-1">Root to deepest leaf</div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-mono text-stone-500 uppercase">Terminal Leaves</span>
-                    <div className="text-2xl font-black font-mono text-stone-900 mt-1">{pruningMetrics.effectiveLeaves} leaves</div>
-                    <div className="text-[11px] text-stone-500 mt-1">Regions formed</div>
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-mono text-[#6B6B6B] uppercase">Terminal Leaves</span>
+                    <div className="text-2xl font-black font-mono text-[#111111] mt-1">{pruningMetrics.effectiveLeaves} leaves</div>
+                    <div className="text-[11px] text-[#6B6B6B] mt-1">Regions formed</div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-mono text-stone-500 uppercase">Training Accuracy</span>
-                    <div className="text-2xl font-black font-mono text-stone-900 mt-1">{pruningMetrics.trainAcc}%</div>
-                    <div className="text-[11px] text-stone-500 mt-1">In-sample fit</div>
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-mono text-[#6B6B6B] uppercase">Training Accuracy</span>
+                    <div className="text-2xl font-black font-mono text-[#111111] mt-1">{pruningMetrics.trainAcc}%</div>
+                    <div className="text-[11px] text-[#6B6B6B] mt-1">In-sample fit</div>
                   </div>
 
                   <div className="p-4 rounded-2xl bg-orange-50 border border-orange-200">
@@ -723,7 +723,7 @@ export default function MachineLearningDecisionTrees() {
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-100 border border-stone-200 text-xs font-mono text-stone-800 flex items-center justify-between">
+                <div className="p-4 rounded-2xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs font-mono text-[#111111] flex items-center justify-between">
                   <span>Current Bias-Variance Regime:</span>
                   <span className="font-bold text-orange-700">{pruningMetrics.status}</span>
                 </div>
@@ -732,22 +732,22 @@ export default function MachineLearningDecisionTrees() {
 
             {/* LAB 4: KNOWLEDGE EXAM */}
             {activeWorkbenchTab === "quiz" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-8">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-8">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                   <div>
                     <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
                       Module Assessment
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-black text-[#18181b] tracking-tight mt-2">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight mt-2">
                       Module 8 Knowledge Check &mdash; 10 Questions
                     </h2>
-                    <p className="text-stone-600 text-xs sm:text-sm mt-1">
+                    <p className="text-[#555555] text-xs sm:text-sm mt-1">
                       Test your understanding of recursive partitioning, root/leaf roles, entropy, information gain, Gini impurity, regression trees, max_depth, and cost-complexity pruning.
                     </p>
                   </div>
 
                   <div className="flex items-center gap-3">
-                    <span className="text-xs font-mono font-bold text-stone-600">
+                    <span className="text-xs font-mono font-bold text-[#555555]">
                       Answered: {Object.keys(selectedAnswers).length} / {quizQuestions.length}
                     </span>
                     {quizSubmitted && (
@@ -770,7 +770,7 @@ export default function MachineLearningDecisionTrees() {
                             ? isCorrect
                               ? "bg-emerald-50/50 border-emerald-200"
                               : "bg-rose-50/50 border-rose-200"
-                            : "bg-stone-50 border-stone-200"
+                            : "bg-[#FAFAFA] border-[#E5E5E5]"
                         }`}
                       >
                         <div className="flex items-start gap-3">
@@ -778,7 +778,7 @@ export default function MachineLearningDecisionTrees() {
                             Q{q.id}.
                           </span>
                           <div className="flex-1">
-                            <h3 className="text-sm font-bold text-[#18181b]">{q.question}</h3>
+                            <h3 className="text-sm font-bold text-[#111111]">{q.question}</h3>
 
                             <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
                               {q.options.map((opt, optIdx) => {
@@ -789,8 +789,8 @@ export default function MachineLearningDecisionTrees() {
                                     onClick={() => handleSelectOption(q.id, optIdx)}
                                     className={`p-3 rounded-xl text-left text-xs font-medium transition-all cursor-pointer flex items-center justify-between ${
                                       selected
-                                        ? "bg-stone-900 text-white font-bold"
-                                        : "bg-white hover:bg-stone-100 text-stone-700 border border-stone-200"
+                                        ? "bg-[#111111] text-white font-bold"
+                                        : "bg-white hover:bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]"
                                     }`}
                                   >
                                     <span>{opt}</span>
@@ -803,7 +803,7 @@ export default function MachineLearningDecisionTrees() {
                             </div>
 
                             {quizSubmitted && (
-                              <div className="mt-3 p-3 rounded-xl bg-white/80 border border-stone-200 text-xs text-stone-700">
+                              <div className="mt-3 p-3 rounded-xl bg-white/80 border border-[#E5E5E5] text-xs text-[#555555]">
                                 <strong>Explanation:</strong> {q.explanation}
                               </div>
                             )}
@@ -814,7 +814,7 @@ export default function MachineLearningDecisionTrees() {
                   })}
                 </div>
 
-                <div className="flex items-center gap-3 pt-4 border-t border-stone-200">
+                <div className="flex items-center gap-3 pt-4 border-t border-[#E5E5E5]">
                   <button
                     onClick={() => setQuizSubmitted(true)}
                     className="px-6 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm cursor-pointer shadow-xs transition-colors"
@@ -827,7 +827,7 @@ export default function MachineLearningDecisionTrees() {
                       setSelectedAnswers({});
                       setQuizSubmitted(false);
                     }}
-                    className="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-xs sm:text-sm cursor-pointer transition-colors"
+                    className="px-4 py-2.5 rounded-xl bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555] font-bold text-xs sm:text-sm cursor-pointer transition-colors"
                   >
                     Clear All
                   </button>
@@ -838,10 +838,10 @@ export default function MachineLearningDecisionTrees() {
         )}
 
         {/* Bottom Nav: Previous Module / Next Step */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/machine-learning/classification")}
-            className="flex items-center gap-2 text-stone-600 hover:text-stone-900 font-bold text-xs sm:text-sm cursor-pointer"
+            className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 7 &mdash; Classification &amp; Logistic Regression</span>

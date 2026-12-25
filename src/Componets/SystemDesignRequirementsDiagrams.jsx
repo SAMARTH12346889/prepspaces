@@ -69,17 +69,17 @@ export function RequirementsProcessDiagram() {
   const current = stages[activeStage];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#e7e3da] bg-white p-5 sm:p-6 shadow-xs">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#e7e3da] pb-3">
+    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
         <div>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#ea580c]">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
             CMU SEI & ISO 29148 Standard
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             The 7-Stage Iterative Requirements Engineering Lifecycle
           </h4>
         </div>
-        <span className="text-xs text-stone-500">Click a stage to inspect</span>
+        <span className="text-xs text-[#6B6B6B]">Click a stage to inspect</span>
       </div>
 
       {/* Horizontal Stages Scroll Strip */}
@@ -91,8 +91,8 @@ export function RequirementsProcessDiagram() {
             onClick={() => setActiveStage(idx)}
             className={`shrink-0 rounded-xl px-3 py-2 text-left border transition cursor-pointer ${
               activeStage === idx
-                ? "border-[#f97316] bg-orange-50 text-orange-950 font-bold shadow-xs"
-                : "border-[#e7e3da] bg-[#faf8f4] text-stone-700 hover:border-orange-200"
+                ? "border-[#FF6B2C] bg-orange-50 text-orange-950 font-bold shadow-xs"
+                : "border-[#E5E5E5] bg-[#faf8f4] text-[#555555] hover:border-orange-200"
             }`}
           >
             <span className="block font-mono text-[10px] text-orange-600">Stage {st.num}</span>
@@ -111,14 +111,14 @@ export function RequirementsProcessDiagram() {
             Activity: {current.activity}
           </span>
         </div>
-        <p className="text-xs sm:text-sm text-stone-800 font-medium mb-3">{current.desc}</p>
+        <p className="text-xs sm:text-sm text-[#111111] font-medium mb-3">{current.desc}</p>
 
         <div className="grid gap-3 sm:grid-cols-2 text-xs">
           <div className="rounded-xl bg-white border border-orange-100 p-3">
-            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-stone-400 block mb-1">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-neutral-400 block mb-1">
               Core Architectural Investigation
             </span>
-            <p className="text-stone-700 leading-relaxed font-medium">"{current.question}"</p>
+            <p className="text-[#555555] leading-relaxed font-medium">"{current.question}"</p>
           </div>
           <div className="rounded-xl bg-white border border-emerald-200 p-3">
             <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-700 block mb-1">
@@ -148,8 +148,8 @@ export function StakeholderDiscoveryDiagram() {
     },
     {
       name: "Alternative Path",
-      color: "border-blue-300 bg-blue-50/70 text-blue-950",
-      accent: "bg-blue-600",
+      color: "border-[#D4D4D8] bg-[#FAFAFA]/70 text-[#111111]",
+      accent: "bg-[#262626]",
       question: "What if the user changes their mind or submits incomplete data?",
       example: "Student navigates away mid-upload or replaces previous submission before the deadline cutoff.",
     },
@@ -162,8 +162,8 @@ export function StakeholderDiscoveryDiagram() {
     },
     {
       name: "Security Path",
-      color: "border-stone-400 bg-stone-100 text-stone-900",
-      accent: "bg-stone-800",
+      color: "border-[#6B6B6B] bg-[#F4F4F5] text-[#111111]",
+      accent: "bg-[#262626]",
       question: "What happens if the requester is unauthenticated or unauthorized?",
       example: "Student modifies course ID parameter in API URL -> backend rejects with 403 Forbidden before querying data.",
     },
@@ -176,25 +176,25 @@ export function StakeholderDiscoveryDiagram() {
     },
     {
       name: "Recovery Path",
-      color: "border-purple-300 bg-purple-50/70 text-purple-950",
-      accent: "bg-purple-600",
+      color: "border-[#FFD4C0] bg-[#FFF4EE]/70 text-[#9A3412]",
+      accent: "bg-[#C2410C]",
       question: "What happens after a server crash, accidental deletion, or regional outage?",
       example: "Primary database instance fails in AZ-1 -> standby in AZ-2 automatically promoted with <60s RTO and zero data loss.",
     },
   ];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#e7e3da] bg-white p-5 sm:p-6 shadow-xs">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#e7e3da] pb-3">
+    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
         <div>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#ea580c]">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
             Deep Discovery Framework
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             The 6 Investigation Paths to Uncover Hidden Requirements
           </h4>
         </div>
-        <span className="text-xs text-stone-500">Click a path to inspect questions</span>
+        <span className="text-xs text-[#6B6B6B]">Click a path to inspect questions</span>
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-4">
@@ -206,7 +206,7 @@ export function StakeholderDiscoveryDiagram() {
             className={`p-2.5 rounded-xl border text-center transition cursor-pointer ${
               activePath === idx
                 ? `${p.color} font-bold shadow-xs scale-[1.02]`
-                : "border-[#e7e3da] bg-[#faf8f4] text-stone-700 hover:border-orange-200"
+                : "border-[#E5E5E5] bg-[#faf8f4] text-[#555555] hover:border-orange-200"
             }`}
           >
             <span className="block text-xs truncate">{p.name}</span>
@@ -214,20 +214,20 @@ export function StakeholderDiscoveryDiagram() {
         ))}
       </div>
 
-      <div className="rounded-2xl border border-[#e7e3da] bg-[#faf8f4] p-4 text-xs">
+      <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-4 text-xs">
         <div className="flex items-center gap-2 mb-2">
           <span className={`h-2.5 w-2.5 rounded-full ${paths[activePath].accent}`} />
-          <h5 className="font-bold text-sm text-stone-900">{paths[activePath].name} Investigation</h5>
+          <h5 className="font-bold text-sm text-[#111111]">{paths[activePath].name} Investigation</h5>
         </div>
-        <div className="rounded-xl bg-white border border-[#e7e3da] p-3 mb-2">
-          <span className="font-mono text-[10px] text-stone-400 font-bold block uppercase mb-1">
+        <div className="rounded-xl bg-white border border-[#E5E5E5] p-3 mb-2">
+          <span className="font-mono text-[10px] text-neutral-400 font-bold block uppercase mb-1">
             Question Every Senior Architect Must Ask
           </span>
-          <p className="text-stone-900 font-medium text-xs leading-relaxed">
+          <p className="text-[#111111] font-medium text-xs leading-relaxed">
             "{paths[activePath].question}"
           </p>
         </div>
-        <div className="rounded-xl bg-orange-50/70 border border-orange-200 p-3 text-stone-800">
+        <div className="rounded-xl bg-orange-50/70 border border-orange-200 p-3 text-[#111111]">
           <span className="font-mono text-[10px] text-orange-700 font-bold block uppercase mb-1">
             Real Learning Platform Architecture Example
           </span>
@@ -292,18 +292,18 @@ export function RequirementsClassificationDiagram() {
   const current = categories[selectedCategory];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#e7e3da] bg-white p-5 sm:p-6 shadow-xs">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#e7e3da] pb-3">
+    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
         <div>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#ea580c]">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
             Taxonomy of Specifications
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             Requirements Classification Hierarchy
           </h4>
         </div>
 
-        <div className="flex gap-1 rounded-xl border border-[#e7e3da] bg-[#faf8f4] p-1">
+        <div className="flex gap-1 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-1">
           {Object.entries({
             fr: "Functional",
             nfr: "Non-Functional ⭐",
@@ -316,8 +316,8 @@ export function RequirementsClassificationDiagram() {
               onClick={() => setSelectedCategory(key)}
               className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
                 selectedCategory === key
-                  ? "bg-[#f97316] text-white shadow-xs"
-                  : "text-stone-600 hover:text-stone-900"
+                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  : "text-[#555555] hover:text-[#111111]"
               }`}
             >
               {label}
@@ -326,29 +326,29 @@ export function RequirementsClassificationDiagram() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-[#e7e3da] bg-[#faf8f4] p-5 text-xs">
+      <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5 text-xs">
         <div className="mb-3">
-          <h5 className="font-bold text-sm sm:text-base text-stone-900">{current.title}</h5>
-          <span className="text-stone-500 font-medium">{current.subtitle}</span>
+          <h5 className="font-bold text-sm sm:text-base text-[#111111]">{current.title}</h5>
+          <span className="text-[#6B6B6B] font-medium">{current.subtitle}</span>
         </div>
 
         <div className="space-y-2 mb-4">
           {current.items.map((item, idx) => (
-            <div key={idx} className="flex items-start gap-2.5 rounded-xl bg-white border border-[#e7e3da] p-3">
-              <CheckCircle2 size={16} className="text-[#f97316] shrink-0 mt-0.5" />
-              <span className="text-stone-800 leading-relaxed font-medium">{item}</span>
+            <div key={idx} className="flex items-start gap-2.5 rounded-xl bg-white border border-[#E5E5E5] p-3">
+              <CheckCircle2 size={16} className="text-[#FF6B2C] shrink-0 mt-0.5" />
+              <span className="text-[#111111] leading-relaxed font-medium">{item}</span>
             </div>
           ))}
         </div>
 
-        <div className="rounded-xl bg-white border border-stone-200 p-3 flex items-center justify-between gap-3">
+        <div className="rounded-xl bg-white border border-[#E5E5E5] p-3 flex items-center justify-between gap-3">
           <div>
-            <span className="font-mono text-[10px] text-stone-400 font-bold uppercase block">
+            <span className="font-mono text-[10px] text-neutral-400 font-bold uppercase block">
               Validation & Verification Method
             </span>
-            <span className="text-xs font-bold text-stone-800">{current.testMethod}</span>
+            <span className="text-xs font-bold text-[#111111]">{current.testMethod}</span>
           </div>
-          <span className="font-mono text-[10px] px-2.5 py-1 rounded-full bg-stone-100 text-stone-700 border border-stone-200">
+          <span className="font-mono text-[10px] px-2.5 py-1 rounded-full bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
             ISO 29148 Verifiable
           </span>
         </div>
@@ -393,22 +393,22 @@ export function RequirementsTraceabilityDiagram() {
   ];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#e7e3da] bg-white p-5 sm:p-6 shadow-xs">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#e7e3da] pb-3">
+    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
         <div>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#ea580c]">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
             Traceability & Quality Assurance
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             Requirements Traceability Matrix (RTM)
           </h4>
         </div>
-        <span className="text-xs text-stone-500">Links requirements to architecture & tests</span>
+        <span className="text-xs text-[#6B6B6B]">Links requirements to architecture & tests</span>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-[#e7e3da]">
+      <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
         <table className="w-full text-left text-xs">
-          <thead className="bg-stone-100 font-semibold text-stone-700">
+          <thead className="bg-[#F4F4F5] font-semibold text-[#555555]">
             <tr>
               <th className="p-3 font-mono">Req ID</th>
               <th className="p-3">Requirement Statement</th>
@@ -417,13 +417,13 @@ export function RequirementsTraceabilityDiagram() {
               <th className="p-3 text-center">Status</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#e7e3da]">
+          <tbody className="divide-y divide-[#E5E5E5]">
             {rtmData.map((row, idx) => (
               <tr key={idx} className="hover:bg-orange-50/40 transition">
                 <td className="p-3 font-mono font-bold text-orange-600">{row.id}</td>
-                <td className="p-3 font-medium text-stone-900">{row.req}</td>
-                <td className="p-3 text-stone-700 font-mono text-[11px]">{row.design}</td>
-                <td className="p-3 text-stone-600">{row.verification}</td>
+                <td className="p-3 font-medium text-[#111111]">{row.req}</td>
+                <td className="p-3 text-[#555555] font-mono text-[11px]">{row.design}</td>
+                <td className="p-3 text-[#555555]">{row.verification}</td>
                 <td className="p-3 text-center">
                   <span
                     className={`font-mono text-[10px] font-bold px-2 py-0.5 rounded-full ${
@@ -431,7 +431,7 @@ export function RequirementsTraceabilityDiagram() {
                         ? "bg-emerald-100 text-emerald-800"
                         : row.status === "In Progress"
                         ? "bg-amber-100 text-amber-800"
-                        : "bg-blue-100 text-blue-800"
+                        : "bg-[#F4F4F5] text-[#111111]"
                     }`}
                   >
                     {row.status}
@@ -443,7 +443,7 @@ export function RequirementsTraceabilityDiagram() {
         </table>
       </div>
 
-      <div className="mt-3 rounded-xl bg-[#faf8f4] border border-[#e7e3da] p-3 text-xs text-stone-600">
+      <div className="mt-3 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] p-3 text-xs text-[#555555]">
         <strong>Why RTM is Mandatory:</strong> When an engineer modifies the database schema or changes caching policies, the RTM immediately highlights which business requirements and automated tests are impacted.
       </div>
     </div>
@@ -467,17 +467,17 @@ export function ChangeManagementWorkflowDiagram() {
   ];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#e7e3da] bg-white p-5 sm:p-6 shadow-xs">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#e7e3da] pb-3">
+    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
         <div>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#ea580c]">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
             Engineering Governance
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             Structured Scope & Architectural Change Workflow
           </h4>
         </div>
-        <span className="text-xs text-stone-500">Prevents uncontrolled scope creep</span>
+        <span className="text-xs text-[#6B6B6B]">Prevents uncontrolled scope creep</span>
       </div>
 
       <div className="flex gap-2 overflow-x-auto pb-2 mb-4">
@@ -488,8 +488,8 @@ export function ChangeManagementWorkflowDiagram() {
             onClick={() => setSelectedStep(idx)}
             className={`shrink-0 rounded-xl px-3 py-2 text-left border transition cursor-pointer ${
               selectedStep === idx
-                ? "border-[#f97316] bg-orange-50 text-orange-950 font-bold shadow-xs"
-                : "border-[#e7e3da] bg-[#faf8f4] text-stone-700 hover:border-orange-200"
+                ? "border-[#FF6B2C] bg-orange-50 text-orange-950 font-bold shadow-xs"
+                : "border-[#E5E5E5] bg-[#faf8f4] text-[#555555] hover:border-orange-200"
             }`}
           >
             <span className="block font-mono text-[10px] text-orange-600">Step {st.num}</span>
@@ -503,8 +503,8 @@ export function ChangeManagementWorkflowDiagram() {
           Step {steps[selectedStep].num}: {steps[selectedStep].name}
         </span>
         <div className="rounded-xl bg-white border border-orange-200/80 p-3 mt-2">
-          <span className="font-bold text-stone-900 block mb-1">Real Learning Platform Case Example:</span>
-          <p className="text-stone-700 leading-relaxed font-mono text-xs">
+          <span className="font-bold text-[#111111] block mb-1">Real Learning Platform Case Example:</span>
+          <p className="text-[#555555] leading-relaxed font-mono text-xs">
             {steps[selectedStep].action}
           </p>
         </div>
@@ -548,27 +548,27 @@ export function WorkloadProfileDiagram() {
       peakRps: 52,
       dominant: "Submit metadata & file uploads",
       resource: "S3 pre-signed URLs, async BullMQ workers",
-      color: "bg-blue-500",
+      color: "bg-[#3F3F46]",
     },
   ];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#e7e3da] bg-white p-5 sm:p-6 shadow-xs">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#e7e3da] pb-3">
+    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
         <div>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#ea580c]">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
             Traffic Distribution Model
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             Workload Journey Breakdown & Resource Pressure
           </h4>
         </div>
-        <span className="text-xs text-stone-500">Based on 1,042 Peak RPS</span>
+        <span className="text-xs text-[#6B6B6B]">Based on 1,042 Peak RPS</span>
       </div>
 
       {/* Stacked Percentage Bar */}
       <div className="mb-4">
-        <div className="flex h-4 w-full overflow-hidden rounded-full border border-stone-200">
+        <div className="flex h-4 w-full overflow-hidden rounded-full border border-[#E5E5E5]">
           {journeys.map((j, idx) => (
             <div
               key={idx}
@@ -578,7 +578,7 @@ export function WorkloadProfileDiagram() {
             />
           ))}
         </div>
-        <div className="mt-2 flex flex-wrap justify-between gap-2 text-[11px] text-stone-600">
+        <div className="mt-2 flex flex-wrap justify-between gap-2 text-[11px] text-[#555555]">
           {journeys.map((j, idx) => (
             <div key={idx} className="flex items-center gap-1.5 font-medium">
               <span className={`h-2.5 w-2.5 rounded-full ${j.color}`} />
@@ -593,16 +593,16 @@ export function WorkloadProfileDiagram() {
       {/* Journey Detail Grid */}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-xs">
         {journeys.map((j, idx) => (
-          <div key={idx} className="rounded-xl border border-[#e7e3da] bg-[#faf8f4] p-3 flex flex-col justify-between">
+          <div key={idx} className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3 flex flex-col justify-between">
             <div>
               <div className="flex justify-between items-center mb-1">
-                <span className="font-bold text-stone-900">{j.name}</span>
+                <span className="font-bold text-[#111111]">{j.name}</span>
                 <span className="font-mono font-bold text-orange-600">{j.peakRps} RPS</span>
               </div>
-              <p className="text-stone-600 text-[11px] leading-relaxed mb-2">{j.dominant}</p>
+              <p className="text-[#555555] text-[11px] leading-relaxed mb-2">{j.dominant}</p>
             </div>
-            <div className="pt-2 border-t border-[#e7e3da] text-[10px] text-stone-500 font-mono">
-              <span className="font-bold text-stone-700 block">Critical Resource:</span>
+            <div className="pt-2 border-t border-[#E5E5E5] text-[10px] text-[#6B6B6B] font-mono">
+              <span className="font-bold text-[#555555] block">Critical Resource:</span>
               <span>{j.resource}</span>
             </div>
           </div>
@@ -629,13 +629,13 @@ export function WorkedCapacityModelDiagram() {
   ];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#e7e3da] bg-white p-5 sm:p-6 shadow-xs">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#e7e3da] pb-3">
+    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
         <div>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#ea580c]">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
             End-to-End Mathematical Derivation
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             The 9-Step Worked Capacity Model (250k DAU Baseline)
           </h4>
         </div>
@@ -646,15 +646,15 @@ export function WorkedCapacityModelDiagram() {
 
       <div className="grid gap-2.5 sm:grid-cols-3 text-xs">
         {steps.map((st) => (
-          <div key={st.num} className="rounded-xl border border-[#e7e3da] bg-[#faf8f4] p-3 flex flex-col justify-between">
+          <div key={st.num} className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3 flex flex-col justify-between">
             <div>
-              <div className="flex justify-between items-center text-[10px] text-stone-400 font-mono font-bold mb-1">
+              <div className="flex justify-between items-center text-[10px] text-neutral-400 font-mono font-bold mb-1">
                 <span>STEP {st.num}</span>
                 <span className="text-orange-600 font-bold">{st.title}</span>
               </div>
-              <span className="text-sm font-black text-stone-900 font-mono block mb-1">{st.val}</span>
+              <span className="text-sm font-black text-[#111111] font-mono block mb-1">{st.val}</span>
             </div>
-            <span className="text-[11px] text-stone-500 font-mono pt-1 border-t border-stone-200/80">
+            <span className="text-[11px] text-[#6B6B6B] font-mono pt-1 border-t border-[#E5E5E5]/80">
               {st.math}
             </span>
           </div>
@@ -693,34 +693,34 @@ export function LoadTestingLifecycleDiagram() {
       name: "Soak Testing",
       desc: "Sustains steady-state load over 12 to 24 continuous hours.",
       goal: "Detect slow memory leaks, connection leaks, and disk exhaustion.",
-      color: "border-blue-300 bg-blue-50",
+      color: "border-[#D4D4D8] bg-[#FAFAFA]",
     },
     {
       name: "Resilience / Chaos",
       desc: "Terminates compute nodes or simulates AZ network partitions during load.",
       goal: "Verify automated N+1 failover with zero dropped transactions.",
-      color: "border-purple-300 bg-purple-50",
+      color: "border-[#FFD4C0] bg-[#FFF4EE]",
     },
   ];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#e7e3da] bg-white p-5 sm:p-6 shadow-xs">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#e7e3da] pb-3">
+    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
         <div>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#ea580c]">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
             AWS & Google SRE Best Practice
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             The Complete Load-Testing & Verification Suite
           </h4>
         </div>
 
-        <div className="flex gap-1.5 rounded-xl border border-[#e7e3da] bg-[#faf8f4] p-1">
+        <div className="flex gap-1.5 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-1">
           <button
             type="button"
             onClick={() => setActiveCycle("types")}
             className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-              activeCycle === "types" ? "bg-white text-stone-900 shadow-xs" : "text-stone-600 hover:text-stone-900"
+              activeCycle === "types" ? "bg-white text-[#111111] shadow-xs" : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             5 Test Methodologies
@@ -729,7 +729,7 @@ export function LoadTestingLifecycleDiagram() {
             type="button"
             onClick={() => setActiveCycle("phases")}
             className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-              activeCycle === "phases" ? "bg-white text-stone-900 shadow-xs" : "text-stone-600 hover:text-stone-900"
+              activeCycle === "phases" ? "bg-white text-[#111111] shadow-xs" : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             Verification Workflow
@@ -742,26 +742,26 @@ export function LoadTestingLifecycleDiagram() {
           {testTypes.map((t, idx) => (
             <div key={idx} className={`rounded-xl border p-3 flex flex-col justify-between ${t.color}`}>
               <div>
-                <span className="font-bold text-stone-900 block mb-1">{t.name}</span>
-                <p className="text-stone-700 leading-relaxed mb-2 text-[11px]">{t.desc}</p>
+                <span className="font-bold text-[#111111] block mb-1">{t.name}</span>
+                <p className="text-[#555555] leading-relaxed mb-2 text-[11px]">{t.desc}</p>
               </div>
-              <div className="pt-2 border-t border-stone-200 text-[10px] text-stone-800 font-medium">
-                <span className="font-bold block text-stone-500 uppercase">Target:</span>
+              <div className="pt-2 border-t border-[#E5E5E5] text-[10px] text-[#111111] font-medium">
+                <span className="font-bold block text-[#6B6B6B] uppercase">Target:</span>
                 <span>{t.goal}</span>
               </div>
             </div>
           ))}
         </div>
       ) : (
-        <div className="rounded-xl bg-[#faf8f4] border border-[#e7e3da] p-4 text-xs">
+        <div className="rounded-xl bg-[#faf8f4] border border-[#E5E5E5] p-4 text-xs">
           <div className="flex flex-wrap items-center justify-between gap-2 text-center font-mono">
-            <span className="px-2.5 py-1.5 rounded-lg bg-white border border-stone-200">1. Define Scenarios</span>
+            <span className="px-2.5 py-1.5 rounded-lg bg-white border border-[#E5E5E5]">1. Define Scenarios</span>
             <span className="text-orange-500 font-bold">→</span>
-            <span className="px-2.5 py-1.5 rounded-lg bg-white border border-stone-200">2. Generate Traffic</span>
+            <span className="px-2.5 py-1.5 rounded-lg bg-white border border-[#E5E5E5]">2. Generate Traffic</span>
             <span className="text-orange-500 font-bold">→</span>
-            <span className="px-2.5 py-1.5 rounded-lg bg-white border border-stone-200">3. Profile Bottlenecks</span>
+            <span className="px-2.5 py-1.5 rounded-lg bg-white border border-[#E5E5E5]">3. Profile Bottlenecks</span>
             <span className="text-orange-500 font-bold">→</span>
-            <span className="px-2.5 py-1.5 rounded-lg bg-white border border-stone-200">4. Retest at Peak</span>
+            <span className="px-2.5 py-1.5 rounded-lg bg-white border border-[#E5E5E5]">4. Retest at Peak</span>
             <span className="text-orange-500 font-bold">→</span>
             <span className="px-2.5 py-1.5 rounded-lg bg-orange-100 text-orange-950 font-bold border border-orange-300">
               5. Baseline Capacity

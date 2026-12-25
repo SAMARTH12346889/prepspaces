@@ -306,7 +306,7 @@ export default function CybersecurityOSSecurity() {
     return <ModuleErrorState track="cybersecurity" currentModuleId="os-security" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] antialiased selection:bg-[#f97316] selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white">
       {/* Ambient background glows */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute top-12 left-1/4 w-[500px] h-[500px] bg-orange-500/[0.04] rounded-full blur-[140px]" />
@@ -321,16 +321,16 @@ return (
         />
 
         {/* HERO BANNER CARD */}
-        <header className="mb-8 rounded-3xl border border-[#e7e3da] bg-white/85 p-6 sm:p-8 backdrop-blur-xl shadow-xs">
+        <header className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/85 p-6 sm:p-8  shadow-xs">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#ea580c]">
-              <Shield size={12} className="text-[#f97316]" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#C2410C]">
+              <Shield size={12} className="text-[#FF6B2C]" />
               Prepspaces Cybersecurity Masterclass
             </span>
-            <span className="rounded-full bg-stone-100 border border-stone-200 px-3 py-1 text-[11px] font-mono font-medium text-stone-600">
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono font-medium text-[#555555]">
               Module 10 of 24
             </span>
-            <span className="rounded-full bg-stone-100 border border-stone-200 px-3 py-1 text-[11px] font-mono font-medium text-stone-600">
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono font-medium text-[#555555]">
               NIST SP 800-123 · CIS Benchmarks · SELinux · LAPS
             </span>
             <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-mono font-bold text-emerald-700">
@@ -338,35 +338,35 @@ return (
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#18181b]">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#111111]">
             Operating System Security, Hardening, Permissions, and Privilege Management
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-stone-600 max-w-4xl leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-[#555555] max-w-4xl leading-relaxed">
             An operating system provides the foundation on which applications, users, services, and security controls operate. Learn to systematically harden Linux and Windows systems using repeatable workflows, least privilege, mandatory access control, patch management, and audit verification.
           </p>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-stone-200/80">
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Duration</span>
-              <span className="text-sm font-bold text-stone-900">12–16 Hours</span>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-[#E5E5E5]/80">
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Duration</span>
+              <span className="text-sm font-bold text-[#111111]">12–16 Hours</span>
             </div>
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Track</span>
-              <span className="text-sm font-bold text-stone-900">Linux + Windows Hardening</span>
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Track</span>
+              <span className="text-sm font-bold text-[#111111]">Linux + Windows Hardening</span>
             </div>
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Standards</span>
-              <span className="text-sm font-bold text-stone-900">NIST SP 800-123 / CIS</span>
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Standards</span>
+              <span className="text-sm font-bold text-[#111111]">NIST SP 800-123 / CIS</span>
             </div>
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Hands-on Labs</span>
-              <span className="text-sm font-bold text-stone-900">6 Interactive Labs</span>
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Hands-on Labs</span>
+              <span className="text-sm font-bold text-[#111111]">6 Interactive Labs</span>
             </div>
           </div>
         </header>
 
         {/* WORKSPACE NAVIGATION TABS */}
-        <div className="mb-8 flex flex-wrap items-center gap-2 border-b border-stone-200 pb-3">
+        <div className="mb-8 flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-3">
           {[
             { id: "theory", label: "Theory & Frameworks", icon: BookOpen },
             { id: "labs", label: "Interactive Labs (1–6)", icon: Terminal },
@@ -382,11 +382,11 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold transition shadow-xs cursor-pointer ${
                   isActive
-                    ? "bg-[#18181b] text-white shadow-stone-900/10"
-                    : "bg-white text-stone-700 hover:bg-stone-100/80 border border-stone-200/70"
+                    ? "bg-[#111111] text-white shadow-stone-900/10"
+                    : "bg-white text-[#555555] hover:bg-[#F4F4F5]/80 border border-[#E5E5E5]/70"
                 }`}
               >
-                <Icon className={`w-4 h-4 ${isActive ? "text-[#f97316]" : "text-stone-400"}`} />
+                <Icon className={`w-4 h-4 ${isActive ? "text-[#FF6B2C]" : "text-neutral-400"}`} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -399,8 +399,8 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-8">
             {/* Quick jump pills */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-stone-200">
-              <span className="text-xs font-mono text-stone-400 uppercase tracking-wider font-bold">
+            <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-[#E5E5E5]">
+              <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider font-bold">
                 Jump To:
               </span>
               {[
@@ -417,8 +417,8 @@ return (
                   onClick={() => setSelectedLesson(pill.num)}
                   className={`text-xs px-3 py-1.5 rounded-lg font-medium transition whitespace-nowrap cursor-pointer ${
                     selectedLesson === pill.num
-                      ? "bg-[#18181b] text-white"
-                      : "bg-white text-stone-600 border border-stone-200 hover:bg-stone-50"
+                      ? "bg-[#111111] text-white"
+                      : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                   }`}
                 >
                   {pill.title}
@@ -428,28 +428,28 @@ return (
 
             {/* LESSON 1 */}
             {selectedLesson === 1 && (
-              <section className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6 shadow-xs">
-                <div className="border-b border-stone-100 pb-4">
+              <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6 shadow-xs">
+                <div className="border-b border-[#E5E5E5] pb-4">
                   <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
                     Lesson 1 · Foundational Architecture
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     Operating System Security Fundamentals
                   </h2>
-                  <p className="text-stone-600 text-sm mt-1">
+                  <p className="text-[#555555] text-sm mt-1">
                     The operating system's role as a resource mediator, the OS attack surface, layered defense, and distinguishing vulnerabilities from misconfigurations.
                   </p>
                 </div>
 
                 {/* 1.1 What is OS security? */}
                 <div className="space-y-3">
-                  <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-md bg-stone-100 text-stone-700 flex items-center justify-center text-xs font-mono">
+                  <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
+                    <span className="w-6 h-6 rounded-md bg-[#F4F4F5] text-[#555555] flex items-center justify-center text-xs font-mono">
                       1.1
                     </span>
                     What is Operating System Security?
                   </h3>
-                  <p className="text-stone-700 text-sm leading-relaxed">
+                  <p className="text-[#555555] text-sm leading-relaxed">
                     Operating system security is the practice of protecting the OS, its configuration, accounts, processes, files, system interfaces, and administrative functions against unauthorized access and misuse. The OS mediates access to CPU, memory, filesystem objects, network sockets, hardware peripherals, and security principals.
                   </p>
                   <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 text-xs">
@@ -458,50 +458,50 @@ return (
                 </div>
 
                 {/* 1.2 The OS Attack Surface Table */}
-                <div className="space-y-3 pt-4 border-t border-stone-100">
-                  <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-md bg-stone-100 text-stone-700 flex items-center justify-center text-xs font-mono">
+                <div className="space-y-3 pt-4 border-t border-[#E5E5E5]">
+                  <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
+                    <span className="w-6 h-6 rounded-md bg-[#F4F4F5] text-[#555555] flex items-center justify-center text-xs font-mono">
                       1.2
                     </span>
                     The Operating System Attack Surface
                   </h3>
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs border border-stone-200 rounded-xl overflow-hidden">
-                      <thead className="bg-stone-100 text-stone-700 font-mono uppercase text-[11px]">
+                    <table className="w-full text-left text-xs border border-[#E5E5E5] rounded-xl overflow-hidden">
+                      <thead className="bg-[#F4F4F5] text-[#555555] font-mono uppercase text-[11px]">
                         <tr>
                           <th className="p-3">Attack Surface</th>
                           <th className="p-3">Example Risk</th>
                           <th className="p-3">Defensive Engineering Response</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-100 text-stone-700">
-                        <tr className="hover:bg-stone-50">
-                          <td className="p-3 font-bold text-stone-900">User Accounts</td>
+                      <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
+                        <tr className="hover:bg-[#FAFAFA]">
+                          <td className="p-3 font-bold text-[#111111]">User Accounts</td>
                           <td className="p-3">Unauthorized sign-in, credential stuffing</td>
                           <td className="p-3">MFA, lockouts, centralized identity governance</td>
                         </tr>
-                        <tr className="hover:bg-stone-50">
+                        <tr className="hover:bg-[#FAFAFA]">
                           <td className="p-3 font-bold text-red-600">Privileged Accounts</td>
                           <td className="p-3">Unrestricted root / Administrator abuse</td>
                           <td className="p-3">Least privilege, sudoers restriction, Windows LAPS</td>
                         </tr>
-                        <tr className="hover:bg-stone-50">
-                          <td className="p-3 font-bold text-stone-900">Network Listeners</td>
+                        <tr className="hover:bg-[#FAFAFA]">
+                          <td className="p-3 font-bold text-[#111111]">Network Listeners</td>
                           <td className="p-3">Unnecessary daemons (RPC, SMB, legacy rsh)</td>
                           <td className="p-3">Service deactivation, loopback binding, host firewalls</td>
                         </tr>
-                        <tr className="hover:bg-stone-50">
+                        <tr className="hover:bg-[#FAFAFA]">
                           <td className="p-3 font-bold text-amber-700">File Permissions</td>
                           <td className="p-3">World-writable configs, unhashed shadow files</td>
                           <td className="p-3">Strict DAC ownership, restrictive umask, ACL hardening</td>
                         </tr>
-                        <tr className="hover:bg-stone-50">
-                          <td className="p-3 font-bold text-stone-900">Software Packages</td>
+                        <tr className="hover:bg-[#FAFAFA]">
+                          <td className="p-3 font-bold text-[#111111]">Software Packages</td>
                           <td className="p-3">Outdated packages with public CVEs</td>
                           <td className="p-3">Automated patch management (unattended-upgrades, WSUS)</td>
                         </tr>
-                        <tr className="hover:bg-stone-50">
-                          <td className="p-3 font-bold text-stone-900">Scheduled Tasks / Cron</td>
+                        <tr className="hover:bg-[#FAFAFA]">
+                          <td className="p-3 font-bold text-[#111111]">Scheduled Tasks / Cron</td>
                           <td className="p-3">Root cron job running user-writable scripts</td>
                           <td className="p-3">Strict path protection, service account isolation</td>
                         </tr>
@@ -511,28 +511,28 @@ return (
                 </div>
 
                 {/* 1.4 Vulnerability vs Misconfiguration */}
-                <div className="space-y-3 pt-4 border-t border-stone-100">
-                  <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-md bg-stone-100 text-stone-700 flex items-center justify-center text-xs font-mono">
+                <div className="space-y-3 pt-4 border-t border-[#E5E5E5]">
+                  <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
+                    <span className="w-6 h-6 rounded-md bg-[#F4F4F5] text-[#555555] flex items-center justify-center text-xs font-mono">
                       1.4–1.5
                     </span>
                     Vulnerability vs. Misconfiguration & True Hardening
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 space-y-1.5">
-                      <div className="font-bold text-stone-900 font-mono text-sm">Software Vulnerability</div>
-                      <p className="text-stone-600">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-1.5">
+                      <div className="font-bold text-[#111111] font-mono text-sm">Software Vulnerability</div>
+                      <p className="text-[#555555]">
                         A flaw or bug in binary logic (e.g. heap buffer overflow or use-after-free). Requires vendor source patch or recompilation.
                       </p>
                     </div>
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 space-y-1.5">
-                      <div className="font-bold text-stone-900 font-mono text-sm">Security Misconfiguration</div>
-                      <p className="text-stone-600">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-1.5">
+                      <div className="font-bold text-[#111111] font-mono text-sm">Security Misconfiguration</div>
+                      <p className="text-[#555555]">
                         An administrative setting or policy choice (e.g. leaving SSH root login permitted, mode 777 on sensitive logs, disabled host firewall).
                       </p>
                     </div>
                   </div>
-                  <p className="text-xs text-stone-700 italic">
+                  <p className="text-xs text-[#555555] italic">
                     NIST SP 800-123 emphasizes: Hardening is not the act of disabling as many features as possible. It is the disciplined process of making the system's actual configuration match its documented security requirements.
                   </p>
                 </div>
@@ -541,40 +541,40 @@ return (
 
             {/* LESSON 2 */}
             {selectedLesson === 2 && (
-              <section className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6 shadow-xs">
-                <div className="border-b border-stone-100 pb-4">
+              <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6 shadow-xs">
+                <div className="border-b border-[#E5E5E5] pb-4">
                   <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
                     Lesson 2 · Governance & Lifecycle
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     Security Baselines and the Hardening Lifecycle
                   </h2>
-                  <p className="text-stone-600 text-sm mt-1">
+                  <p className="text-[#555555] text-sm mt-1">
                     CIS Benchmarks, Microsoft Security Baselines, avoiding blind hardening, baseline recordkeeping, and managing configuration drift.
                   </p>
                 </div>
 
                 {/* 2.1 What is a security baseline? */}
                 <div className="space-y-3">
-                  <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-md bg-stone-100 text-stone-700 flex items-center justify-center text-xs font-mono">
+                  <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
+                    <span className="w-6 h-6 rounded-md bg-[#F4F4F5] text-[#555555] flex items-center justify-center text-xs font-mono">
                       2.1
                     </span>
                     What is a Security Baseline?
                   </h3>
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     A security baseline is an approved, tested set of configuration settings and requirements used to establish a known security posture. Two authoritative standards dominate the industry:
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono">
-                    <div className="p-3.5 bg-stone-50 rounded-xl border border-stone-200 space-y-1">
-                      <div className="font-bold text-stone-900">1. Center for Internet Security (CIS) Benchmarks</div>
-                      <div className="text-stone-600 font-sans">
+                    <div className="p-3.5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-1">
+                      <div className="font-bold text-[#111111]">1. Center for Internet Security (CIS) Benchmarks</div>
+                      <div className="text-[#555555] font-sans">
                         Consensus-based configuration standards for Ubuntu, RHEL, Windows Server, macOS, and cloud virtual machines.
                       </div>
                     </div>
-                    <div className="p-3.5 bg-stone-50 rounded-xl border border-stone-200 space-y-1">
-                      <div className="font-bold text-stone-900">2. Microsoft Security Compliance Toolkit (SCT)</div>
-                      <div className="text-stone-600 font-sans">
+                    <div className="p-3.5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-1">
+                      <div className="font-bold text-[#111111]">2. Microsoft Security Compliance Toolkit (SCT)</div>
+                      <div className="text-[#555555] font-sans">
                         Official Group Policy Objects (GPOs) and registry templates designed specifically for Windows Server and Windows Enterprise.
                       </div>
                     </div>
@@ -582,9 +582,9 @@ return (
                 </div>
 
                 {/* 2.3 The 8-Step Hardening Lifecycle */}
-                <div className="space-y-3 pt-4 border-t border-stone-100">
-                  <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-md bg-stone-100 text-stone-700 flex items-center justify-center text-xs font-mono">
+                <div className="space-y-3 pt-4 border-t border-[#E5E5E5]">
+                  <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
+                    <span className="w-6 h-6 rounded-md bg-[#F4F4F5] text-[#555555] flex items-center justify-center text-xs font-mono">
                       2.3
                     </span>
                     The 8-Step Hardening Lifecycle
@@ -600,19 +600,19 @@ return (
                       { step: "07", title: "Document", desc: "Record evidence, approved deviations, and sign-offs." },
                       { step: "08", title: "Monitor Drift", desc: "Schedule continuous compliance audits." }
                     ].map((st) => (
-                      <div key={st.step} className="p-3 rounded-xl border border-stone-200 bg-white space-y-1">
+                      <div key={st.step} className="p-3 rounded-xl border border-[#E5E5E5] bg-white space-y-1">
                         <span className="font-mono font-bold text-orange-600">{st.step}</span>
-                        <div className="font-bold text-stone-900">{st.title}</div>
-                        <p className="text-[11px] text-stone-500 leading-tight">{st.desc}</p>
+                        <div className="font-bold text-[#111111]">{st.title}</div>
+                        <p className="text-[11px] text-[#6B6B6B] leading-tight">{st.desc}</p>
                       </div>
                     ))}
                   </div>
                 </div>
 
                 {/* 2.5 Configuration Drift */}
-                <div className="space-y-2 pt-4 border-t border-stone-100 text-xs">
-                  <h4 className="font-bold text-stone-900 text-sm">Managing Configuration Drift</h4>
-                  <p className="text-stone-700">
+                <div className="space-y-2 pt-4 border-t border-[#E5E5E5] text-xs">
+                  <h4 className="font-bold text-[#111111] text-sm">Managing Configuration Drift</h4>
+                  <p className="text-[#555555]">
                     Configuration drift occurs when manual sysadmin troubleshooting, unmanaged updates, or developer shortcuts alter security parameters. Maintain continuous auditing via tools like OpenSCAP, Ansible, or Microsoft Intune to detect deviations immediately.
                   </p>
                 </div>
@@ -621,34 +621,34 @@ return (
 
             {/* LESSON 3 */}
             {selectedLesson === 3 && (
-              <section className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6 shadow-xs">
-                <div className="border-b border-stone-100 pb-4">
+              <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6 shadow-xs">
+                <div className="border-b border-[#E5E5E5] pb-4">
                   <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
                     Lesson 3 · Linux Access Control
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     Linux Security: Users, Groups, Ownership, and Permissions
                   </h2>
-                  <p className="text-stone-600 text-sm mt-1">
+                  <p className="text-[#555555] text-sm mt-1">
                     UIDs, GIDs, traditional discretionary access control (DAC), octal and symbolic modes, directory traversal, and umask calculation.
                   </p>
                 </div>
 
                 {/* 3.1 & 3.2 Linux Permissions */}
                 <div className="space-y-3">
-                  <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-md bg-stone-100 text-stone-700 flex items-center justify-center text-xs font-mono">
+                  <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
+                    <span className="w-6 h-6 rounded-md bg-[#F4F4F5] text-[#555555] flex items-center justify-center text-xs font-mono">
                       3.1–3.3
                     </span>
                     The Traditional Linux Discretionary Access Control (DAC) Model
                   </h3>
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     Linux represents identities via numeric UIDs and GIDs. Every filesystem object has three permission sets: User (owner), Group, and Other.
                   </p>
-                  <div className="p-4 bg-stone-900 text-stone-200 rounded-xl font-mono text-xs space-y-2">
+                  <div className="p-4 bg-[#111111] text-neutral-200 rounded-xl font-mono text-xs space-y-2">
                     <div className="text-orange-400 font-bold">Dissecting 'ls -l report.txt':</div>
                     <div className="text-emerald-400 font-bold">-rw-r----- 1 alice developers 2048 Oct 16 14:00 report.txt</div>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-stone-300 pt-2 border-t border-stone-800 text-[11px]">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-neutral-300 pt-2 border-t border-[#111111] text-[11px]">
                       <div><code>-</code> = Regular file</div>
                       <div><code>rw-</code> = Owner (Alice: R/W)</div>
                       <div><code>r--</code> = Group (Devs: Read)</div>
@@ -658,41 +658,41 @@ return (
                 </div>
 
                 {/* 3.4 Octal Notation */}
-                <div className="space-y-3 pt-4 border-t border-stone-100">
-                  <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-md bg-stone-100 text-stone-700 flex items-center justify-center text-xs font-mono">
+                <div className="space-y-3 pt-4 border-t border-[#E5E5E5]">
+                  <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
+                    <span className="w-6 h-6 rounded-md bg-[#F4F4F5] text-[#555555] flex items-center justify-center text-xs font-mono">
                       3.4
                     </span>
                     Octal Permission Mathematical Notation
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
-                    <div className="p-3 bg-stone-50 rounded-lg border border-stone-200">
+                    <div className="p-3 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5]">
                       <strong>Read (r)</strong> = Value 4
                     </div>
-                    <div className="p-3 bg-stone-50 rounded-lg border border-stone-200">
+                    <div className="p-3 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5]">
                       <strong>Write (w)</strong> = Value 2
                     </div>
-                    <div className="p-3 bg-stone-50 rounded-lg border border-stone-200">
+                    <div className="p-3 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5]">
                       <strong>Execute (x)</strong> = Value 1
                     </div>
                   </div>
-                  <p className="text-xs text-stone-600">
+                  <p className="text-xs text-[#555555]">
                     Calculated by summing bits: <code>6 (4+2)</code>, <code>4 (4)</code>, <code>0 (0)</code> $\to$ <code>chmod 640 report.txt</code>.
                   </p>
                 </div>
 
                 {/* 3.7 Umask */}
-                <div className="space-y-3 pt-4 border-t border-stone-100">
-                  <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-md bg-stone-100 text-stone-700 flex items-center justify-center text-xs font-mono">
+                <div className="space-y-3 pt-4 border-t border-[#E5E5E5]">
+                  <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
+                    <span className="w-6 h-6 rounded-md bg-[#F4F4F5] text-[#555555] flex items-center justify-center text-xs font-mono">
                       3.7
                     </span>
                     The Role of Umask
                   </h3>
-                  <p className="text-xs text-stone-700 leading-relaxed">
+                  <p className="text-xs text-[#555555] leading-relaxed">
                     The <code>umask</code> determines which permission bits are automatically stripped when new files or directories are created. With a secure enterprise baseline umask of <code>027</code>:
                   </p>
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200 font-mono text-xs space-y-1">
+                  <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] font-mono text-xs space-y-1">
                     <div>New file: Base <code>666</code> - Umask <code>027</code> = <code>640 (rw-r-----)</code></div>
                     <div>New directory: Base <code>777</code> - Umask <code>027</code> = <code>750 (rwxr-x---)</code></div>
                   </div>
@@ -702,49 +702,49 @@ return (
 
             {/* LESSON 4 */}
             {selectedLesson === 4 && (
-              <section className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6 shadow-xs">
-                <div className="border-b border-stone-100 pb-4">
+              <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6 shadow-xs">
+                <div className="border-b border-[#E5E5E5] pb-4">
                   <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
                     Lesson 4 · Linux Advanced Privilege
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     Linux ACLs, Special Permission Bits, and Privilege Management
                   </h2>
-                  <p className="text-stone-600 text-sm mt-1">
+                  <p className="text-[#555555] text-sm mt-1">
                     POSIX ACLs (getfacl/setfacl), SUID/SGID security risks, sticky bits, sudoers governance, and mandatory access control (SELinux & AppArmor).
                   </p>
                 </div>
 
                 {/* 4.2 Special Bits */}
                 <div className="space-y-3">
-                  <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-md bg-stone-100 text-stone-700 flex items-center justify-center text-xs font-mono">
+                  <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
+                    <span className="w-6 h-6 rounded-md bg-[#F4F4F5] text-[#555555] flex items-center justify-center text-xs font-mono">
                       4.2
                     </span>
                     Special Permission Bits: SUID, SGID, and Sticky Bit
                   </h3>
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs border border-stone-200 rounded-xl overflow-hidden">
-                      <thead className="bg-stone-100 text-stone-700 font-mono uppercase text-[11px]">
+                    <table className="w-full text-left text-xs border border-[#E5E5E5] rounded-xl overflow-hidden">
+                      <thead className="bg-[#F4F4F5] text-[#555555] font-mono uppercase text-[11px]">
                         <tr>
                           <th className="p-3">Special Bit</th>
                           <th className="p-3">Octal Digit</th>
                           <th className="p-3">Security Significance</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-100 text-stone-700">
-                        <tr className="hover:bg-stone-50">
+                      <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
+                        <tr className="hover:bg-[#FAFAFA]">
                           <td className="p-3 font-bold text-red-600 font-mono">Set-user-ID (SUID)</td>
                           <td className="p-3 font-mono font-bold">4</td>
                           <td className="p-3">Executes with the file owner's privileges (often root). Misconfigured binaries are prime privilege escalation targets.</td>
                         </tr>
-                        <tr className="hover:bg-stone-50">
+                        <tr className="hover:bg-[#FAFAFA]">
                           <td className="p-3 font-bold text-amber-700 font-mono">Set-group-ID (SGID)</td>
                           <td className="p-3 font-mono font-bold">2</td>
                           <td className="p-3">Executes with file group privileges; on directories, newly created files inherit the parent directory's group.</td>
                         </tr>
-                        <tr className="hover:bg-stone-50">
-                          <td className="p-3 font-bold text-stone-900 font-mono">Sticky Bit</td>
+                        <tr className="hover:bg-[#FAFAFA]">
+                          <td className="p-3 font-bold text-[#111111] font-mono">Sticky Bit</td>
                           <td className="p-3 font-mono font-bold">1</td>
                           <td className="p-3">On shared directories (e.g. <code>/tmp</code>), prevents non-owners from deleting or renaming another user's files.</td>
                         </tr>
@@ -754,43 +754,43 @@ return (
                 </div>
 
                 {/* 4.3 & 4.4 Sudo & Sudoers Governance */}
-                <div className="space-y-3 pt-4 border-t border-stone-100">
-                  <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-md bg-stone-100 text-stone-700 flex items-center justify-center text-xs font-mono">
+                <div className="space-y-3 pt-4 border-t border-[#E5E5E5]">
+                  <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
+                    <span className="w-6 h-6 rounded-md bg-[#F4F4F5] text-[#555555] flex items-center justify-center text-xs font-mono">
                       4.3–4.4
                     </span>
                     Root and Sudoers Governance
                   </h3>
-                  <p className="text-xs text-stone-700 leading-relaxed">
+                  <p className="text-xs text-[#555555] leading-relaxed">
                     Ubuntu and enterprise distributions disable direct root password logins, routing administrative actions through <code>sudo</code>. When auditing sudoers:
                   </p>
                   <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-xs text-red-950 font-mono space-y-1">
                     <strong>Dangerous Sudo Rule:</strong>
                     <div><code>alice ALL=(ALL) NOPASSWD: /usr/bin/find, /usr/bin/vim</code></div>
-                    <div className="text-stone-700 font-sans text-[11px] pt-1">
+                    <div className="text-[#555555] font-sans text-[11px] pt-1">
                       Both <code>find</code> and <code>vim</code> can escape to a shell. Granting NOPASSWD on these executables is effectively equivalent to granting full unrestricted root access.
                     </div>
                   </div>
                 </div>
 
                 {/* 4.6 Mandatory Access Control */}
-                <div className="space-y-3 pt-4 border-t border-stone-100">
-                  <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-md bg-stone-100 text-stone-700 flex items-center justify-center text-xs font-mono">
+                <div className="space-y-3 pt-4 border-t border-[#E5E5E5]">
+                  <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
+                    <span className="w-6 h-6 rounded-md bg-[#F4F4F5] text-[#555555] flex items-center justify-center text-xs font-mono">
                       4.6
                     </span>
                     Linux Mandatory Access Control: SELinux and AppArmor
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                    <div className="p-3.5 bg-stone-50 rounded-xl border border-stone-200 space-y-1">
-                      <div className="font-bold text-stone-900 font-mono">SELinux (Red Hat / CentOS)</div>
-                      <p className="text-stone-600">
+                    <div className="p-3.5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-1">
+                      <div className="font-bold text-[#111111] font-mono">SELinux (Red Hat / CentOS)</div>
+                      <p className="text-[#555555]">
                         Label-based security contexts (Type Enforcement). Processes cannot touch files outside their assigned label domain even if running as UID 0.
                       </p>
                     </div>
-                    <div className="p-3.5 bg-stone-50 rounded-xl border border-stone-200 space-y-1">
-                      <div className="font-bold text-stone-900 font-mono">AppArmor (Ubuntu / Debian)</div>
-                      <p className="text-stone-600">
+                    <div className="p-3.5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-1">
+                      <div className="font-bold text-[#111111] font-mono">AppArmor (Ubuntu / Debian)</div>
+                      <p className="text-[#555555]">
                         Path-based profile enforcement confining programs to approved files, network sockets, and capabilities.
                       </p>
                     </div>
@@ -801,64 +801,64 @@ return (
 
             {/* LESSON 5 */}
             {selectedLesson === 5 && (
-              <section className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6 shadow-xs">
-                <div className="border-b border-stone-100 pb-4">
+              <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6 shadow-xs">
+                <div className="border-b border-[#E5E5E5] pb-4">
                   <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
                     Lesson 5 · Windows Security Architecture
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     Windows Security, Permissions, and Privilege Management
                   </h2>
-                  <p className="text-stone-600 text-sm mt-1">
+                  <p className="text-[#555555] text-sm mt-1">
                     Security Principals, SIDs, Access Tokens, NTFS Permissions, UAC token filtering, and Windows LAPS password rotation.
                   </p>
                 </div>
 
                 {/* 5.1 & 5.2 NTFS Permissions */}
                 <div className="space-y-3">
-                  <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-md bg-stone-100 text-stone-700 flex items-center justify-center text-xs font-mono">
+                  <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
+                    <span className="w-6 h-6 rounded-md bg-[#F4F4F5] text-[#555555] flex items-center justify-center text-xs font-mono">
                       5.1–5.2
                     </span>
                     NTFS Access Control & Inheritance
                   </h3>
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     Windows relies on Security Identifiers (SIDs) and Access Tokens. NTFS permissions govern objects, supporting Full Control, Modify, Read & Execute, Read, and Write.
                   </p>
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200 font-mono text-xs space-y-1">
-                    <div className="font-bold text-stone-900">Auditing with icacls:</div>
-                    <div className="text-stone-600"><code>icacls C:\OS-Security-Lab</code></div>
-                    <div className="text-stone-500 text-[11px]">
+                  <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] font-mono text-xs space-y-1">
+                    <div className="font-bold text-[#111111]">Auditing with icacls:</div>
+                    <div className="text-[#555555]"><code>icacls C:\OS-Security-Lab</code></div>
+                    <div className="text-[#6B6B6B] text-[11px]">
                       Displays Discretionary Access Control List (DACL). Beware of inherited permissive grants from parent root folders!
                     </div>
                   </div>
                 </div>
 
                 {/* 5.4 UAC & 5.5 Windows LAPS */}
-                <div className="space-y-3 pt-4 border-t border-stone-100">
-                  <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-md bg-stone-100 text-stone-700 flex items-center justify-center text-xs font-mono">
+                <div className="space-y-3 pt-4 border-t border-[#E5E5E5]">
+                  <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
+                    <span className="w-6 h-6 rounded-md bg-[#F4F4F5] text-[#555555] flex items-center justify-center text-xs font-mono">
                       5.4–5.5
                     </span>
                     User Account Control (UAC) & Windows LAPS
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                    <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-2">
-                      <div className="font-bold text-stone-900 font-mono flex items-center gap-1.5 text-sm">
-                        <Lock className="w-4 h-4 text-blue-600" />
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
+                      <div className="font-bold text-[#111111] font-mono flex items-center gap-1.5 text-sm">
+                        <Lock className="w-4 h-4 text-[#111111]" />
                         User Account Control (UAC)
                       </div>
-                      <p className="text-stone-600">
+                      <p className="text-[#555555]">
                         Splits administrative logins into a filtered standard token and an elevated token. Restricts silent execution of malware requiring admin rights.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-2">
-                      <div className="font-bold text-stone-900 font-mono flex items-center gap-1.5 text-sm">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
+                      <div className="font-bold text-[#111111] font-mono flex items-center gap-1.5 text-sm">
                         <Key className="w-4 h-4 text-orange-600" />
                         Windows LAPS
                       </div>
-                      <p className="text-stone-600">
+                      <p className="text-[#555555]">
                         Automatically randomizes and rotates the local Administrator account password on every machine, storing it securely in Active Directory / Azure AD to eliminate lateral password pass-the-hash attacks.
                       </p>
                     </div>
@@ -869,43 +869,43 @@ return (
 
             {/* LESSON 6 */}
             {selectedLesson === 6 && (
-              <section className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6 shadow-xs">
-                <div className="border-b border-stone-100 pb-4">
+              <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6 shadow-xs">
+                <div className="border-b border-[#E5E5E5] pb-4">
                   <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
                     Lesson 6 · Operational Hardening
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     Operating System Hardening in Practice
                   </h2>
-                  <p className="text-stone-600 text-sm mt-1">
+                  <p className="text-[#555555] text-sm mt-1">
                     Patch pipelines, disabling unneeded services, SSH & RDP hardening, host firewalls (UFW/Defender), and configuration integrity.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs">
-                  <div className="p-3.5 bg-stone-50 rounded-xl border border-stone-200 space-y-1">
-                    <strong className="text-stone-900 block font-mono">1. Automated Patching</strong>
-                    <p className="text-stone-600">Configure <code>unattended-upgrades</code> for security updates; automate WSUS testing.</p>
+                  <div className="p-3.5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-1">
+                    <strong className="text-[#111111] block font-mono">1. Automated Patching</strong>
+                    <p className="text-[#555555]">Configure <code>unattended-upgrades</code> for security updates; automate WSUS testing.</p>
                   </div>
-                  <div className="p-3.5 bg-stone-50 rounded-xl border border-stone-200 space-y-1">
-                    <strong className="text-stone-900 block font-mono">2. Service Pruning</strong>
-                    <p className="text-stone-600">Disable unused systemd services with <code>systemctl disable --now</code>.</p>
+                  <div className="p-3.5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-1">
+                    <strong className="text-[#111111] block font-mono">2. Service Pruning</strong>
+                    <p className="text-[#555555]">Disable unused systemd services with <code>systemctl disable --now</code>.</p>
                   </div>
-                  <div className="p-3.5 bg-stone-50 rounded-xl border border-stone-200 space-y-1">
-                    <strong className="text-stone-900 block font-mono">3. SSH Hardening</strong>
-                    <p className="text-stone-600">Set <code>PermitRootLogin no</code>, disable password auth, restrict to admin subnet.</p>
+                  <div className="p-3.5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-1">
+                    <strong className="text-[#111111] block font-mono">3. SSH Hardening</strong>
+                    <p className="text-[#555555]">Set <code>PermitRootLogin no</code>, disable password auth, restrict to admin subnet.</p>
                   </div>
-                  <div className="p-3.5 bg-stone-50 rounded-xl border border-stone-200 space-y-1">
-                    <strong className="text-stone-900 block font-mono">4. Host Firewalls</strong>
-                    <p className="text-stone-600">Enable UFW (<code>ufw default deny incoming</code>) or Windows Defender Firewall.</p>
+                  <div className="p-3.5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-1">
+                    <strong className="text-[#111111] block font-mono">4. Host Firewalls</strong>
+                    <p className="text-[#555555]">Enable UFW (<code>ufw default deny incoming</code>) or Windows Defender Firewall.</p>
                   </div>
-                  <div className="p-3.5 bg-stone-50 rounded-xl border border-stone-200 space-y-1">
-                    <strong className="text-stone-900 block font-mono">5. Secure Boot & TPM</strong>
-                    <p className="text-stone-600">Enforce UEFI Secure Boot, BitLocker / LUKS full-disk encryption.</p>
+                  <div className="p-3.5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-1">
+                    <strong className="text-[#111111] block font-mono">5. Secure Boot & TPM</strong>
+                    <p className="text-[#555555]">Enforce UEFI Secure Boot, BitLocker / LUKS full-disk encryption.</p>
                   </div>
-                  <div className="p-3.5 bg-stone-50 rounded-xl border border-stone-200 space-y-1">
-                    <strong className="text-stone-900 block font-mono">6. Endpoint Protections</strong>
-                    <p className="text-stone-600">Validate EDR health, AppLocker / WDAC application execution policies.</p>
+                  <div className="p-3.5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-1">
+                    <strong className="text-[#111111] block font-mono">6. Endpoint Protections</strong>
+                    <p className="text-[#555555]">Validate EDR health, AppLocker / WDAC application execution policies.</p>
                   </div>
                 </div>
               </section>
@@ -913,33 +913,33 @@ return (
 
             {/* LESSON 7 */}
             {selectedLesson === 7 && (
-              <section className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6 shadow-xs">
-                <div className="border-b border-stone-100 pb-4">
+              <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6 shadow-xs">
+                <div className="border-b border-[#E5E5E5] pb-4">
                   <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
                     Lesson 7 · Verification & Logging
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     Logging, Auditing, and Security Verification
                   </h2>
-                  <p className="text-stone-600 text-sm mt-1">
+                  <p className="text-[#555555] text-sm mt-1">
                     Linux journalctl and auditd, Windows Event Viewer and PowerShell Get-WinEvent, evidence validation, and regression testing.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
-                  <div className="p-4 rounded-xl border border-stone-200 bg-stone-900 text-stone-100 space-y-2">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#111111] text-neutral-100 space-y-2">
                     <div className="text-orange-400 font-bold">Linux Telemetry Verification:</div>
-                    <div className="text-stone-300"># Check recent authentication events:</div>
+                    <div className="text-neutral-300"># Check recent authentication events:</div>
                     <div className="text-emerald-400">journalctl -u ssh -n 30</div>
-                    <div className="text-stone-300"># Audit file modifications on /etc/passwd:</div>
+                    <div className="text-neutral-300"># Audit file modifications on /etc/passwd:</div>
                     <div className="text-emerald-400">ausearch -k passwd_changes -ts today</div>
                   </div>
 
-                  <div className="p-4 rounded-xl border border-stone-200 bg-stone-900 text-stone-100 space-y-2">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#111111] text-neutral-100 space-y-2">
                     <div className="text-orange-400 font-bold">Windows Event Log Inspection:</div>
-                    <div className="text-stone-300"># Query failed logons (Event ID 4625):</div>
+                    <div className="text-neutral-300"># Query failed logons (Event ID 4625):</div>
                     <div className="text-emerald-400">Get-WinEvent -FilterHashtable @&#123;LogName='Security'; Id=4625&#125; -MaxEvents 10</div>
-                    <div className="text-stone-300"># Query privilege assignment (Event ID 4672):</div>
+                    <div className="text-neutral-300"># Query privilege assignment (Event ID 4672):</div>
                     <div className="text-emerald-400">Get-WinEvent -FilterHashtable @&#123;LogName='Security'; Id=4672&#125; -MaxEvents 5</div>
                   </div>
                 </div>
@@ -947,9 +947,9 @@ return (
             )}
 
             {/* Official References Section */}
-            <div className="bg-stone-50 rounded-2xl border border-stone-200 p-6 space-y-4">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold text-stone-500 uppercase tracking-wider">
-                <BookOpen className="w-4 h-4 text-stone-600" />
+            <div className="bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] p-6 space-y-4">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#6B6B6B] uppercase tracking-wider">
+                <BookOpen className="w-4 h-4 text-[#555555]" />
                 Authoritative Reading & Reference Documentation
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs">
@@ -957,52 +957,52 @@ return (
                   href="https://www.nist.gov/publications/guide-general-server-security"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-3 bg-white rounded-xl border border-stone-200 hover:border-orange-500 transition block group"
+                  className="p-3 bg-white rounded-xl border border-[#E5E5E5] hover:border-orange-500 transition block group"
                 >
-                  <div className="font-bold text-stone-900 group-hover:text-orange-600 flex items-center justify-between">
+                  <div className="font-bold text-[#111111] group-hover:text-orange-600 flex items-center justify-between">
                     NIST SP 800-123
                     <ExternalLink className="w-3.5 h-3.5" />
                   </div>
-                  <div className="text-[11px] text-stone-500 mt-1">General Server Security Guide</div>
+                  <div className="text-[11px] text-[#6B6B6B] mt-1">General Server Security Guide</div>
                 </a>
 
                 <a
                   href="https://www.cisecurity.org/cis-benchmarks"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-3 bg-white rounded-xl border border-stone-200 hover:border-orange-500 transition block group"
+                  className="p-3 bg-white rounded-xl border border-[#E5E5E5] hover:border-orange-500 transition block group"
                 >
-                  <div className="font-bold text-stone-900 group-hover:text-orange-600 flex items-center justify-between">
+                  <div className="font-bold text-[#111111] group-hover:text-orange-600 flex items-center justify-between">
                     CIS Benchmarks
                     <ExternalLink className="w-3.5 h-3.5" />
                   </div>
-                  <div className="text-[11px] text-stone-500 mt-1">Linux & Windows Configuration</div>
+                  <div className="text-[11px] text-[#6B6B6B] mt-1">Linux & Windows Configuration</div>
                 </a>
 
                 <a
                   href="https://learn.microsoft.com/windows/security/operating-system-security/device-management/windows-security-configuration-framework/windows-security-baselines"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-3 bg-white rounded-xl border border-stone-200 hover:border-orange-500 transition block group"
+                  className="p-3 bg-white rounded-xl border border-[#E5E5E5] hover:border-orange-500 transition block group"
                 >
-                  <div className="font-bold text-stone-900 group-hover:text-orange-600 flex items-center justify-between">
+                  <div className="font-bold text-[#111111] group-hover:text-orange-600 flex items-center justify-between">
                     Microsoft Baselines
                     <ExternalLink className="w-3.5 h-3.5" />
                   </div>
-                  <div className="text-[11px] text-stone-500 mt-1">Security Compliance Toolkit</div>
+                  <div className="text-[11px] text-[#6B6B6B] mt-1">Security Compliance Toolkit</div>
                 </a>
 
                 <a
                   href="https://learn.microsoft.com/windows-server/identity/laps/laps-overview"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-3 bg-white rounded-xl border border-stone-200 hover:border-orange-500 transition block group"
+                  className="p-3 bg-white rounded-xl border border-[#E5E5E5] hover:border-orange-500 transition block group"
                 >
-                  <div className="font-bold text-stone-900 group-hover:text-orange-600 flex items-center justify-between">
+                  <div className="font-bold text-[#111111] group-hover:text-orange-600 flex items-center justify-between">
                     Windows LAPS Docs
                     <ExternalLink className="w-3.5 h-3.5" />
                   </div>
-                  <div className="text-[11px] text-stone-500 mt-1">Local Admin Password Solution</div>
+                  <div className="text-[11px] text-[#6B6B6B] mt-1">Local Admin Password Solution</div>
                 </a>
               </div>
             </div>
@@ -1015,48 +1015,48 @@ return (
         {activeTab === "labs" && (
           <div className="space-y-10">
             {/* Lab Intro Card */}
-            <div className="bg-white rounded-2xl border border-stone-200 p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xs">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xs">
               <div>
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-orange-600">
                   Hands-On Hardening Laboratories · 6 Sandboxes
                 </span>
-                <h2 className="text-lg sm:text-xl font-black text-[#18181b]">
+                <h2 className="text-lg sm:text-xl font-black text-[#111111]">
                   Operating System Hardening & Validation Labs
                 </h2>
-                <p className="text-xs text-stone-600 mt-0.5">
+                <p className="text-xs text-[#555555] mt-0.5">
                   Audit Linux accounts, calculate octal/symbolic permissions, hunt for risky SUID binaries, configure Windows UAC & LAPS, evaluate CIS compliance, and verify telemetry.
                 </p>
               </div>
 
-              <div className="px-3 py-2 bg-stone-50 rounded-xl border border-stone-200 text-xs font-mono flex items-center gap-2">
+              <div className="px-3 py-2 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] text-xs font-mono flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                 <span>Checklist: <strong>{completedChecklistCount}/8</strong> Complete</span>
               </div>
             </div>
 
             {/* LAB 1: LINUX USER & GROUP AUDIT */}
-            <div className="bg-white rounded-2xl border border-stone-200 p-6 space-y-5 shadow-xs">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-stone-100 gap-2">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 space-y-5 shadow-xs">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-[#E5E5E5] gap-2">
                 <div>
                   <div className="text-xs font-mono font-bold text-orange-600 uppercase">
                     Lab 1 · Foundation
                   </div>
-                  <h3 className="text-base font-bold text-[#18181b]">
+                  <h3 className="text-base font-bold text-[#111111]">
                     Linux Account & Group Audit
                   </h3>
                 </div>
-                <div className="text-xs font-mono text-stone-500">
+                <div className="text-xs font-mono text-[#6B6B6B]">
                   Remediated Accounts: <strong className="text-emerald-600">{accounts.filter(a => a.status === 'remediated').length}</strong>
                 </div>
               </div>
 
-              <p className="text-xs text-stone-600">
+              <p className="text-xs text-[#555555]">
                 Inspect <code>/etc/passwd</code> and administrative group memberships. Click <strong>Enforce Least Privilege</strong> to revoke unnecessary sudo rights and lock service shells.
               </p>
 
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs border border-stone-200 rounded-xl overflow-hidden font-mono">
-                  <thead className="bg-stone-100 text-stone-700 uppercase text-[11px]">
+                <table className="w-full text-left text-xs border border-[#E5E5E5] rounded-xl overflow-hidden font-mono">
+                  <thead className="bg-[#F4F4F5] text-[#555555] uppercase text-[11px]">
                     <tr>
                       <th className="p-3">User</th>
                       <th className="p-3">UID/GID</th>
@@ -1066,11 +1066,11 @@ return (
                       <th className="p-3 text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-100 text-stone-700">
+                  <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                     {accounts.map((acc) => (
                       <tr
                         key={acc.id}
-                        className={`hover:bg-stone-50 ${
+                        className={`hover:bg-[#FAFAFA] ${
                           acc.status === "critical"
                             ? "bg-red-50/40"
                             : acc.status === "high"
@@ -1080,7 +1080,7 @@ return (
                             : ""
                         }`}
                       >
-                        <td className="p-3 font-bold text-stone-900">{acc.user}</td>
+                        <td className="p-3 font-bold text-[#111111]">{acc.user}</td>
                         <td className="p-3">{acc.uid}:{acc.gid}</td>
                         <td className="p-3">{acc.groups.join(", ")}</td>
                         <td className="p-3">{acc.shell}</td>
@@ -1108,7 +1108,7 @@ return (
                             </span>
                           )}
                           {acc.status === "compliant" && (
-                            <span className="text-stone-400 text-xs">Compliant</span>
+                            <span className="text-neutral-400 text-xs">Compliant</span>
                           )}
                         </td>
                       </tr>
@@ -1119,19 +1119,19 @@ return (
             </div>
 
             {/* LAB 2: FILE PERMISSIONS & OCTAL/UMASK CALCULATOR */}
-            <div className="bg-white rounded-2xl border border-stone-200 p-6 space-y-5 shadow-xs">
-              <div className="pb-3 border-b border-stone-100">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 space-y-5 shadow-xs">
+              <div className="pb-3 border-b border-[#E5E5E5]">
                 <div className="text-xs font-mono font-bold text-orange-600 uppercase">
                   Lab 2 · Permissions
                 </div>
-                <h3 className="text-base font-bold text-[#18181b]">
+                <h3 className="text-base font-bold text-[#111111]">
                   Octal Notation, Symbolic Converter & Umask Simulator
                 </h3>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-3">
-                  <span className="text-xs font-mono text-stone-500 font-bold">Select Octal Mode:</span>
+                  <span className="text-xs font-mono text-[#6B6B6B] font-bold">Select Octal Mode:</span>
                   <div className="grid grid-cols-3 gap-2">
                     {Object.keys(permissionMatrix).map((m) => (
                       <button
@@ -1140,7 +1140,7 @@ return (
                         className={`p-2.5 rounded-lg border font-mono text-xs font-bold transition cursor-pointer ${
                           octalMode === m
                             ? "bg-orange-600 text-white border-orange-600"
-                            : "bg-white text-stone-700 border-stone-200 hover:bg-stone-50"
+                            : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#FAFAFA]"
                         }`}
                       >
                         chmod {m}
@@ -1148,14 +1148,14 @@ return (
                     ))}
                   </div>
 
-                  <div className="p-4 bg-stone-50 rounded-xl border border-stone-200 space-y-2 text-xs font-mono">
+                  <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-2 text-xs font-mono">
                     <div>Dissected String: <strong className="text-emerald-600">{permissionMatrix[octalMode].owner}{permissionMatrix[octalMode].group}{permissionMatrix[octalMode].other}</strong></div>
-                    <div className="text-stone-600 font-sans">{permissionMatrix[octalMode].desc}</div>
+                    <div className="text-[#555555] font-sans">{permissionMatrix[octalMode].desc}</div>
                   </div>
                 </div>
 
                 <div className="space-y-3">
-                  <span className="text-xs font-mono text-stone-500 font-bold">Umask Calculator:</span>
+                  <span className="text-xs font-mono text-[#6B6B6B] font-bold">Umask Calculator:</span>
                   <div className="flex gap-2">
                     {["022", "027", "077"].map((um) => (
                       <button
@@ -1163,8 +1163,8 @@ return (
                         onClick={() => setLabUmask(um)}
                         className={`px-3 py-1.5 rounded-lg border font-mono text-xs font-bold cursor-pointer transition ${
                           labUmask === um
-                            ? "bg-[#18181b] text-white border-[#18181b]"
-                            : "bg-white text-stone-700 border-stone-200 hover:bg-stone-50"
+                            ? "bg-[#111111] text-white border-[#111111]"
+                            : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#FAFAFA]"
                         }`}
                       >
                         umask {um}
@@ -1172,7 +1172,7 @@ return (
                     ))}
                   </div>
 
-                  <div className="p-4 bg-stone-900 text-stone-200 rounded-xl font-mono text-xs space-y-2">
+                  <div className="p-4 bg-[#111111] text-neutral-200 rounded-xl font-mono text-xs space-y-2">
                     <div className="text-orange-400 font-bold">Default Created Perms (umask {labUmask}):</div>
                     <div>touch file.txt $\to$ Mode {labUmask === "027" ? "640 (rw-r-----)" : labUmask === "077" ? "600 (rw-------)" : "644 (rw-r--r--)"}</div>
                     <div>mkdir folder $\to$ Mode {labUmask === "027" ? "750 (rwxr-x---)" : labUmask === "077" ? "700 (rwx------)" : "755 (rwxr-xr-x)"}</div>
@@ -1182,22 +1182,22 @@ return (
             </div>
 
             {/* LAB 3: REVIEW PRIVILEGE ESCALATION & SUID */}
-            <div className="bg-white rounded-2xl border border-stone-200 p-6 space-y-5 shadow-xs">
-              <div className="pb-3 border-b border-stone-100">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 space-y-5 shadow-xs">
+              <div className="pb-3 border-b border-[#E5E5E5]">
                 <div className="text-xs font-mono font-bold text-orange-600 uppercase">
                   Lab 3 · Access Control
                 </div>
-                <h3 className="text-base font-bold text-[#18181b]">
+                <h3 className="text-base font-bold text-[#111111]">
                   SUID / SGID Audit & Dangerous Binary Remediation
                 </h3>
-                <p className="text-xs text-stone-600 mt-1">
+                <p className="text-xs text-[#555555] mt-1">
                   Simulation of <code>find / -perm /6000 -type f 2&gt;/dev/null</code>. Spot dangerous GTFOBins and strip SUID bits.
                 </p>
               </div>
 
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs font-mono border border-stone-200 rounded-xl overflow-hidden">
-                  <thead className="bg-stone-100 text-stone-700 uppercase text-[11px]">
+                <table className="w-full text-left text-xs font-mono border border-[#E5E5E5] rounded-xl overflow-hidden">
+                  <thead className="bg-[#F4F4F5] text-[#555555] uppercase text-[11px]">
                     <tr>
                       <th className="p-3">File Path</th>
                       <th className="p-3">Permissions</th>
@@ -1206,7 +1206,7 @@ return (
                       <th className="p-3 text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-100 text-stone-800">
+                  <tbody className="divide-y divide-[#E5E5E5] text-[#111111]">
                     {suidFiles.map((f) => (
                       <tr
                         key={f.path}
@@ -1229,7 +1229,7 @@ return (
                             <span className="text-emerald-700 font-bold text-xs">Remediated</span>
                           )}
                           {f.status === "safe" && (
-                            <span className="text-stone-400 text-xs">Valid SUID</span>
+                            <span className="text-neutral-400 text-xs">Valid SUID</span>
                           )}
                         </td>
                       </tr>
@@ -1240,29 +1240,29 @@ return (
             </div>
 
             {/* LAB 4: WINDOWS PRIVILEGE & ACL REVIEW */}
-            <div className="bg-white rounded-2xl border border-stone-200 p-6 space-y-5 shadow-xs">
-              <div className="pb-3 border-b border-stone-100">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 space-y-5 shadow-xs">
+              <div className="pb-3 border-b border-[#E5E5E5]">
                 <div className="text-xs font-mono font-bold text-orange-600 uppercase">
                   Lab 4 · Windows
                 </div>
-                <h3 className="text-base font-bold text-[#18181b]">
+                <h3 className="text-base font-bold text-[#111111]">
                   Windows NTFS ACLs, UAC & LAPS Configuration
                 </h3>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                 {/* UAC Setting */}
-                <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 space-y-2">
-                  <div className="font-bold text-stone-900 font-mono flex items-center gap-1.5">
-                    <Shield className="w-4 h-4 text-blue-600" />
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
+                  <div className="font-bold text-[#111111] font-mono flex items-center gap-1.5">
+                    <Shield className="w-4 h-4 text-[#111111]" />
                     User Account Control (UAC)
                   </div>
-                  <p className="text-stone-600">Current Level: <strong>{uacLevel}</strong></p>
+                  <p className="text-[#555555]">Current Level: <strong>{uacLevel}</strong></p>
                   <div className="flex gap-2">
                     <button
                       onClick={() => setUacLevel("AlwaysNotify")}
                       className={`px-2.5 py-1 rounded text-xs font-bold cursor-pointer ${
-                        uacLevel === "AlwaysNotify" ? "bg-emerald-700 text-white" : "bg-white border border-stone-200"
+                        uacLevel === "AlwaysNotify" ? "bg-emerald-700 text-white" : "bg-white border border-[#E5E5E5]"
                       }`}
                     >
                       Always Notify (CIS)
@@ -1270,7 +1270,7 @@ return (
                     <button
                       onClick={() => setUacLevel("Disabled")}
                       className={`px-2.5 py-1 rounded text-xs font-bold cursor-pointer ${
-                        uacLevel === "Disabled" ? "bg-red-700 text-white" : "bg-white border border-stone-200"
+                        uacLevel === "Disabled" ? "bg-red-700 text-white" : "bg-white border border-[#E5E5E5]"
                       }`}
                     >
                       Disabled (Insecure)
@@ -1279,29 +1279,29 @@ return (
                 </div>
 
                 {/* Windows LAPS */}
-                <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 space-y-2">
-                  <div className="font-bold text-stone-900 font-mono flex items-center gap-1.5">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
+                  <div className="font-bold text-[#111111] font-mono flex items-center gap-1.5">
                     <Key className="w-4 h-4 text-orange-600" />
                     Windows LAPS Status
                   </div>
-                  <p className="text-stone-600">
+                  <p className="text-[#555555]">
                     Local Admin Rotation: <strong>{lapsEnabled ? "Active (30-day rotation)" : "Disabled (Shared Passwords!)"}</strong>
                   </p>
                   <button
                     onClick={() => setLapsEnabled(!lapsEnabled)}
-                    className="px-3 py-1.5 bg-[#18181b] text-white rounded text-xs font-bold cursor-pointer hover:bg-stone-800"
+                    className="px-3 py-1.5 bg-[#111111] text-white rounded text-xs font-bold cursor-pointer hover:bg-[#262626]"
                   >
                     {lapsEnabled ? "Disable LAPS" : "Enable Windows LAPS"}
                   </button>
                 </div>
 
                 {/* NTFS Inheritance */}
-                <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 space-y-2">
-                  <div className="font-bold text-stone-900 font-mono flex items-center gap-1.5">
-                    <Lock className="w-4 h-4 text-purple-600" />
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
+                  <div className="font-bold text-[#111111] font-mono flex items-center gap-1.5">
+                    <Lock className="w-4 h-4 text-[#C2410C]" />
                     C:\OS-Security-Lab ACL
                   </div>
-                  <p className="text-stone-600">
+                  <p className="text-[#555555]">
                     Inherited DACL: <strong>{aclInheritance ? "Permissive (Inherited from C:\\)" : "Explicit Least-Privilege"}</strong>
                   </p>
                   <button
@@ -1315,13 +1315,13 @@ return (
             </div>
 
             {/* LAB 5: OS HARDENING BASELINE ASSESSMENT */}
-            <div className="bg-white rounded-2xl border border-stone-200 p-6 space-y-5 shadow-xs">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-stone-100 gap-2">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 space-y-5 shadow-xs">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-[#E5E5E5] gap-2">
                 <div>
                   <div className="text-xs font-mono font-bold text-orange-600 uppercase">
                     Lab 5 · Hardening Baseline
                   </div>
-                  <h3 className="text-base font-bold text-[#18181b]">
+                  <h3 className="text-base font-bold text-[#111111]">
                     CIS & Microsoft Baseline Compliance Evaluation
                   </h3>
                 </div>
@@ -1337,13 +1337,13 @@ return (
                     onClick={() => toggleCheckStatus(chk.id)}
                     className={`p-3 rounded-xl border flex items-center justify-between cursor-pointer transition select-none ${
                       chk.status === "Compliant"
-                        ? "bg-white border-stone-200 hover:border-emerald-500"
+                        ? "bg-white border-[#E5E5E5] hover:border-emerald-500"
                         : "bg-red-50/50 border-red-200 hover:border-red-400"
                     }`}
                   >
                     <div>
-                      <span className="font-mono text-[10px] font-bold text-stone-400 block">{chk.id} · {chk.category}</span>
-                      <span className="font-bold text-stone-900">{chk.title}</span>
+                      <span className="font-mono text-[10px] font-bold text-neutral-400 block">{chk.id} · {chk.category}</span>
+                      <span className="font-bold text-[#111111]">{chk.title}</span>
                     </div>
                     <span
                       className={`px-2 py-0.5 rounded font-mono text-[10px] font-bold ${
@@ -1358,24 +1358,24 @@ return (
             </div>
 
             {/* LAB 6: LOGGING & POST-HARDENING AUDIT */}
-            <div className="bg-white rounded-2xl border border-stone-200 p-6 space-y-5 shadow-xs">
-              <div className="pb-3 border-b border-stone-100">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 space-y-5 shadow-xs">
+              <div className="pb-3 border-b border-[#E5E5E5]">
                 <div className="text-xs font-mono font-bold text-orange-600 uppercase">
                   Lab 6 · Validation
                 </div>
-                <h3 className="text-base font-bold text-[#18181b]">
+                <h3 className="text-base font-bold text-[#111111]">
                   Post-Hardening Telemetry & Regression Testing
                 </h3>
               </div>
 
-              <div className="p-4 bg-stone-900 text-stone-200 rounded-xl font-mono text-xs space-y-2 border border-stone-800">
+              <div className="p-4 bg-[#111111] text-neutral-200 rounded-xl font-mono text-xs space-y-2 border border-[#111111]">
                 <div className="text-orange-400 font-bold uppercase tracking-wider">
                   Live Unified Audit Stream (Linux journalctl & Windows Event 4672/4720):
                 </div>
-                <div className="divide-y divide-stone-800 space-y-1">
+                <div className="divide-y divide-[#111111] space-y-1">
                   {mockAuditLogs.map((log, idx) => (
                     <div key={idx} className="pt-1.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                      <span className="text-stone-400 text-[11px]">{log.time} [{log.facility}]</span>
+                      <span className="text-neutral-400 text-[11px]">{log.time} [{log.facility}]</span>
                       <span className="text-emerald-300 truncate">{log.event}</span>
                     </div>
                   ))}
@@ -1384,13 +1384,13 @@ return (
             </div>
 
             {/* LAB SUBMISSION CHECKLIST (8 Items) */}
-            <div className="bg-stone-50 rounded-2xl border border-stone-200 p-6 space-y-4">
-              <div className="flex items-center justify-between border-b border-stone-200 pb-3">
+            <div className="bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] p-6 space-y-4">
+              <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
                 <div>
-                  <h3 className="text-sm font-bold text-stone-900">
+                  <h3 className="text-sm font-bold text-[#111111]">
                     Lab Submission Readiness Checklist
                   </h3>
-                  <span className="text-xs text-stone-500">
+                  <span className="text-xs text-[#6B6B6B]">
                     Ensure all OS security and baseline validation artifacts are complete before capstone submission.
                   </span>
                 </div>
@@ -1413,7 +1413,7 @@ return (
                   <label
                     key={item.key}
                     onClick={() => toggleChecklist(item.key)}
-                    className="flex items-center gap-3 p-3 bg-white rounded-xl border border-stone-200 hover:border-stone-300 cursor-pointer transition select-none"
+                    className="flex items-center gap-3 p-3 bg-white rounded-xl border border-[#E5E5E5] hover:border-[#D4D4D8] cursor-pointer transition select-none"
                   >
                     <input
                       type="checkbox"
@@ -1421,7 +1421,7 @@ return (
                       readOnly
                       className="rounded text-orange-600 focus:ring-orange-500"
                     />
-                    <span className={checklist[item.key] ? "line-through text-stone-400" : "text-stone-800 font-medium"}>
+                    <span className={checklist[item.key] ? "line-through text-neutral-400" : "text-[#111111] font-medium"}>
                       {item.label}
                     </span>
                   </label>
@@ -1435,24 +1435,24 @@ return (
         {/* TAB 3: APPLIED CASE STUDY                                                 */}
         {/* ========================================================================= */}
         {activeTab === "case-study" && (
-          <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6 shadow-xs">
-            <div className="border-b border-stone-100 pb-4">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6 shadow-xs">
+            <div className="border-b border-[#E5E5E5] pb-4">
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
                 Applied Scenario & Root-Cause Autopsy
               </span>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-1">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                 Case Study: ApexCorp Multi-OS Privilege Escalation Crisis
               </h2>
-              <p className="text-stone-600 text-sm mt-1">
+              <p className="text-[#555555] text-sm mt-1">
                 How an unhardened developer utility and overly permissive sudoers policy compromised an enterprise jump server.
               </p>
             </div>
 
             <div className="space-y-4">
-              <h3 className="text-base font-bold text-stone-900">
+              <h3 className="text-base font-bold text-[#111111]">
                 1. The Exploit Chain
               </h3>
-              <p className="text-sm text-stone-700 leading-relaxed">
+              <p className="text-sm text-[#555555] leading-relaxed">
                 ApexCorp deployed a shared Linux bastion server for 25 engineers. To facilitate troubleshooting, sysadmins added an entry in <code>/etc/sudoers</code> allowing the <code>devs</code> group to execute <code>/usr/bin/find</code> without a password.
               </p>
 
@@ -1465,37 +1465,37 @@ return (
               </div>
             </div>
 
-            <div className="space-y-4 pt-4 border-t border-stone-100">
-              <h3 className="text-base font-bold text-stone-900">
+            <div className="space-y-4 pt-4 border-t border-[#E5E5E5]">
+              <h3 className="text-base font-bold text-[#111111]">
                 2. The Hardened Defense Posture
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-                <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 space-y-2">
-                  <div className="font-bold text-stone-900 font-mono text-sm flex items-center gap-1.5">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
+                  <div className="font-bold text-[#111111] font-mono text-sm flex items-center gap-1.5">
                     <Terminal className="w-4 h-4 text-orange-600" />
                     1. Purged Sudo Escape Binaries
                   </div>
-                  <p className="text-stone-600">
+                  <p className="text-[#555555]">
                     Eliminated wildcards in sudoers. Replaced arbitrary script execution with specific, non-interactive wrapper scripts.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 space-y-2">
-                  <div className="font-bold text-stone-900 font-mono text-sm flex items-center gap-1.5">
-                    <Key className="w-4 h-4 text-blue-600" />
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
+                  <div className="font-bold text-[#111111] font-mono text-sm flex items-center gap-1.5">
+                    <Key className="w-4 h-4 text-[#111111]" />
                     2. Enforced Windows LAPS
                   </div>
-                  <p className="text-stone-600">
+                  <p className="text-[#555555]">
                     Deployed Windows LAPS to eliminate shared local administrator passwords across workstations and member servers.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 space-y-2">
-                  <div className="font-bold text-stone-900 font-mono text-sm flex items-center gap-1.5">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
+                  <div className="font-bold text-[#111111] font-mono text-sm flex items-center gap-1.5">
                     <ShieldCheck className="w-4 h-4 text-emerald-600" />
                     3. CIS Baseline Compliance
                   </div>
-                  <p className="text-stone-600">
+                  <p className="text-[#555555]">
                     Enforced automated CIS Level 1 hardening benchmarks, AppArmor profiles, and automated auditd alerting.
                   </p>
                 </div>
@@ -1508,15 +1508,15 @@ return (
         {/* TAB 4: KNOWLEDGE ASSESSMENT (6 Questions)                                 */}
         {/* ========================================================================= */}
         {activeTab === "assessment" && (
-          <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-8 shadow-xs">
-            <div className="border-b border-stone-100 pb-4">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-8 shadow-xs">
+            <div className="border-b border-[#E5E5E5] pb-4">
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
                 Interactive Knowledge Assessment · 6 Questions
               </span>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-1">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                 Module 10 Knowledge Validation
               </h2>
-              <p className="text-stone-600 text-sm mt-1">
+              <p className="text-[#555555] text-sm mt-1">
                 Evaluate your mastery of system hardening, Linux permissions, Windows NTFS & UAC, and security baseline enforcement.
               </p>
             </div>
@@ -1528,10 +1528,10 @@ return (
                 return (
                   <div
                     key={q.id}
-                    className="p-5 rounded-xl border border-stone-200 bg-stone-50/50 space-y-4"
+                    className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-4"
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <h4 className="text-sm sm:text-base font-bold text-stone-900">
+                      <h4 className="text-sm sm:text-base font-bold text-[#111111]">
                         <span className="font-mono text-orange-600 mr-2">Question {idx + 1} of 6:</span>
                         {q.question}
                       </h4>
@@ -1550,7 +1550,7 @@ return (
 
                     <div className="space-y-2">
                       {q.options.map((opt, oIdx) => {
-                        let btnStyle = "bg-white border-stone-200 text-stone-700 hover:bg-stone-100";
+                        let btnStyle = "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]";
                         if (selectedOpt === oIdx) {
                           btnStyle = "bg-orange-50 border-orange-500 text-orange-950 font-semibold";
                         }
@@ -1568,7 +1568,7 @@ return (
                             onClick={() => handleSelectAnswer(idx, oIdx)}
                             className={`w-full text-left p-3 rounded-lg border text-xs sm:text-sm transition cursor-pointer ${btnStyle}`}
                           >
-                            <span className="font-mono mr-2 text-stone-400">
+                            <span className="font-mono mr-2 text-neutral-400">
                               {String.fromCharCode(65 + oIdx)}.
                             </span>
                             {opt}
@@ -1578,8 +1578,8 @@ return (
                     </div>
 
                     {quizSubmitted && (
-                      <div className="p-3 bg-white rounded-lg border border-stone-200 text-xs text-stone-600 leading-relaxed">
-                        <strong className="text-stone-800 block mb-0.5">Pedagogical Explanation:</strong>
+                      <div className="p-3 bg-white rounded-lg border border-[#E5E5E5] text-xs text-[#555555] leading-relaxed">
+                        <strong className="text-[#111111] block mb-0.5">Pedagogical Explanation:</strong>
                         {q.explanation}
                       </div>
                     )}
@@ -1588,7 +1588,7 @@ return (
               })}
             </div>
 
-            <div className="pt-4 border-t border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="pt-4 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-4">
               {!quizSubmitted ? (
                 <button
                   onClick={() => setQuizSubmitted(true)}
@@ -1599,7 +1599,7 @@ return (
                 </button>
               ) : (
                 <div className="flex items-center gap-4 flex-wrap">
-                  <div className="text-sm font-bold text-stone-900 font-mono">
+                  <div className="text-sm font-bold text-[#111111] font-mono">
                     Score: {calculateScore()} / 6 ({Math.round((calculateScore() / 6) * 100)}%)
                   </div>
                   <button
@@ -1607,7 +1607,7 @@ return (
                       setQuizSubmitted(false);
                       setQuizAnswers({});
                     }}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-stone-300 bg-white text-stone-700 text-xs font-bold hover:bg-stone-50 transition cursor-pointer"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[#D4D4D8] bg-white text-[#555555] text-xs font-bold hover:bg-[#FAFAFA] transition cursor-pointer"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     Reset & Retake
@@ -1622,63 +1622,63 @@ return (
         {/* TAB 5: CAPSTONE PROJECT & EVALUATION RUBRIC                                */}
         {/* ========================================================================= */}
         {activeTab === "capstone" && (
-          <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-8 shadow-xs">
-            <div className="border-b border-stone-100 pb-4">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-8 shadow-xs">
+            <div className="border-b border-[#E5E5E5] pb-4">
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
                 Portfolio Deliverable · System Hardening
               </span>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mt-1">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                 Final Capstone: Secure and Audit a Linux or Windows System
               </h2>
-              <p className="text-stone-600 text-sm mt-1">
+              <p className="text-[#555555] text-sm mt-1">
                 Conduct a rigorous baseline assessment on a disposable VM, execute approved hardening changes, verify security with telemetry, and document rollback scripts.
               </p>
             </div>
 
             {/* Capstone Deliverables Parts A-G */}
             <div className="space-y-4">
-              <h3 className="text-base font-bold text-stone-900">
+              <h3 className="text-base font-bold text-[#111111]">
                 Capstone Deliverables (Parts A–G)
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                <div className="p-4 rounded-xl border border-stone-200 bg-stone-50/50 space-y-1.5">
-                  <strong className="text-stone-900 font-bold block text-sm">Part A — Scope & System Inventory</strong>
-                  <p className="text-stone-600">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-1.5">
+                  <strong className="text-[#111111] font-bold block text-sm">Part A — Scope & System Inventory</strong>
+                  <p className="text-[#555555]">
                     Record exact OS release, installed packages, running services, network listeners, local accounts, and administrative boundaries.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl border border-stone-200 bg-stone-50/50 space-y-1.5">
-                  <strong className="text-stone-900 font-bold block text-sm">Part B — Initial Vulnerability & Configuration Assessment</strong>
-                  <p className="text-stone-600">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-1.5">
+                  <strong className="text-[#111111] font-bold block text-sm">Part B — Initial Vulnerability & Configuration Assessment</strong>
+                  <p className="text-[#555555]">
                     Identify at least 8 verified findings across account security, file permissions, unnecessary services, and missing patches.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl border border-stone-200 bg-stone-50/50 space-y-1.5">
-                  <strong className="text-stone-900 font-bold block text-sm">Part C — Baseline Comparison Matrix</strong>
-                  <p className="text-stone-600">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-1.5">
+                  <strong className="text-[#111111] font-bold block text-sm">Part C — Baseline Comparison Matrix</strong>
+                  <p className="text-[#555555]">
                     Select a CIS Benchmark or Microsoft Security Baseline; document compliance status across at least 10 specific checks.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl border border-stone-200 bg-stone-50/50 space-y-1.5">
-                  <strong className="text-stone-900 font-bold block text-sm">Part D — Risk-Ranked Remediation Plan</strong>
-                  <p className="text-stone-600">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-1.5">
+                  <strong className="text-[#111111] font-bold block text-sm">Part D — Risk-Ranked Remediation Plan</strong>
+                  <p className="text-[#555555]">
                     Prioritize fixes based on technical severity and operational impact. Include rollback scripts for every change.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl border border-stone-200 bg-stone-50/50 space-y-1.5">
-                  <strong className="text-stone-900 font-bold block text-sm">Part E — Safe Hardening Implementation</strong>
-                  <p className="text-stone-600">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-1.5">
+                  <strong className="text-[#111111] font-bold block text-sm">Part E — Safe Hardening Implementation</strong>
+                  <p className="text-[#555555]">
                     Execute a minimum of 5 justified hardening actions (e.g. umask hardening, SUID removal, SSH configuration, LAPS activation).
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl border border-stone-200 bg-stone-50/50 space-y-1.5">
-                  <strong className="text-stone-900 font-bold block text-sm">Part F & G — Verification & Executive Report</strong>
-                  <p className="text-stone-600">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-1.5">
+                  <strong className="text-[#111111] font-bold block text-sm">Part F & G — Verification & Executive Report</strong>
+                  <p className="text-[#555555]">
                     Verify post-change status via journalctl / Event Viewer; confirm legitimate services remain online; produce final executive summary.
                   </p>
                 </div>
@@ -1686,52 +1686,52 @@ return (
             </div>
 
             {/* Evaluation Rubric */}
-            <div className="space-y-4 pt-4 border-t border-stone-100">
-              <h3 className="text-base font-bold text-stone-900">
+            <div className="space-y-4 pt-4 border-t border-[#E5E5E5]">
+              <h3 className="text-base font-bold text-[#111111]">
                 Evaluation Rubric (100% Total · 70% Passing Threshold)
               </h3>
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs border border-stone-200 rounded-xl overflow-hidden">
-                  <thead className="bg-stone-100 text-stone-700 font-mono uppercase text-[11px]">
+                <table className="w-full text-left text-xs border border-[#E5E5E5] rounded-xl overflow-hidden">
+                  <thead className="bg-[#F4F4F5] text-[#555555] font-mono uppercase text-[11px]">
                     <tr>
                       <th className="p-3">Assessment Area</th>
                       <th className="p-3">Weight</th>
                       <th className="p-3">Passing Standard (Competent)</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-100 text-stone-700">
-                    <tr className="hover:bg-stone-50">
-                      <td className="p-3 font-bold text-stone-900">Scope and Asset Inventory</td>
+                  <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
+                    <tr className="hover:bg-[#FAFAFA]">
+                      <td className="p-3 font-bold text-[#111111]">Scope and Asset Inventory</td>
                       <td className="p-3 font-mono font-bold text-orange-600">10%</td>
                       <td className="p-3">Complete OS inventory with release, services, listeners, and user accounts documented.</td>
                     </tr>
-                    <tr className="hover:bg-stone-50">
-                      <td className="p-3 font-bold text-stone-900">User, Group & Permission Review</td>
+                    <tr className="hover:bg-[#FAFAFA]">
+                      <td className="p-3 font-bold text-[#111111]">User, Group & Permission Review</td>
                       <td className="p-3 font-mono font-bold text-orange-600">20%</td>
                       <td className="p-3">Accurate identification of overprivileged accounts, dangerous sudoers, and file mode flaws.</td>
                     </tr>
-                    <tr className="hover:bg-stone-50">
-                      <td className="p-3 font-bold text-stone-900">Baseline Selection & Gap Analysis</td>
+                    <tr className="hover:bg-[#FAFAFA]">
+                      <td className="p-3 font-bold text-[#111111]">Baseline Selection & Gap Analysis</td>
                       <td className="p-3 font-mono font-bold text-orange-600">15%</td>
                       <td className="p-3">Version-appropriate CIS or MS baseline evaluated across at least 10 documented checks.</td>
                     </tr>
-                    <tr className="hover:bg-stone-50">
-                      <td className="p-3 font-bold text-stone-900">Risk-Ranked Remediation Plan</td>
+                    <tr className="hover:bg-[#FAFAFA]">
+                      <td className="p-3 font-bold text-[#111111]">Risk-Ranked Remediation Plan</td>
                       <td className="p-3 font-mono font-bold text-orange-600">15%</td>
                       <td className="p-3">Clear technical rationale, assigned roles, testing protocols, and documented rollback plans.</td>
                     </tr>
-                    <tr className="hover:bg-stone-50">
-                      <td className="p-3 font-bold text-stone-900">Safe Hardening Implementation</td>
+                    <tr className="hover:bg-[#FAFAFA]">
+                      <td className="p-3 font-bold text-[#111111]">Safe Hardening Implementation</td>
                       <td className="p-3 font-mono font-bold text-orange-600">20%</td>
                       <td className="p-3">At least 5 approved hardening actions executed safely without breaking business workflows.</td>
                     </tr>
-                    <tr className="hover:bg-stone-50">
-                      <td className="p-3 font-bold text-stone-900">Validation and Evidence</td>
+                    <tr className="hover:bg-[#FAFAFA]">
+                      <td className="p-3 font-bold text-[#111111]">Validation and Evidence</td>
                       <td className="p-3 font-mono font-bold text-orange-600">15%</td>
                       <td className="p-3">Empirical before-and-after command outputs and log records proving security improvement.</td>
                     </tr>
-                    <tr className="hover:bg-stone-50">
-                      <td className="p-3 font-bold text-stone-900">Reporting & Professional Judgment</td>
+                    <tr className="hover:bg-[#FAFAFA]">
+                      <td className="p-3 font-bold text-[#111111]">Reporting & Professional Judgment</td>
                       <td className="p-3 font-mono font-bold text-orange-600">5%</td>
                       <td className="p-3">Professional executive summary, documented exceptions, and ongoing drift prevention guidance.</td>
                     </tr>
@@ -1743,10 +1743,10 @@ return (
         )}
 
         {/* 5. FOOTER NAVIGATION (PREVIOUS & NEXT MODULE) */}
-        <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#e7e3da] pt-6">
+        <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">
           <button
             onClick={() => navigate("/learning/cybersecurity/network-security")}
-            className="flex items-center gap-2 rounded-2xl border border-stone-200 bg-white px-5 py-3 text-xs font-bold text-stone-700 hover:border-orange-300 hover:text-[#f97316] transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-2xl border border-[#E5E5E5] bg-white px-5 py-3 text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] transition shadow-xs cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Previous: Module 9 (Network Security & Firewalls)</span>
@@ -1754,7 +1754,7 @@ return (
 
           <button
             onClick={() => navigate("/learning/cybersecurity/iam")}
-            className="flex items-center gap-2 rounded-2xl bg-[#ea580c] px-5 py-3 text-xs font-bold text-white hover:bg-orange-600 transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-2xl bg-[#C2410C] px-5 py-3 text-xs font-bold text-white hover:bg-orange-600 transition shadow-xs cursor-pointer"
           >
             <span>Next: Module 11 (Identity & Access Management)</span>
             <ArrowRight className="w-3.5 h-3.5" />

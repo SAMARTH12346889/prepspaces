@@ -27,6 +27,22 @@ const EVENT_TYPE_MAP = {
   microphone_interrupted: "MICROPHONE_INTERRUPTED",
   microphone_restored: "MICROPHONE_RESTORED",
   session_conflict: "SESSION_CONFLICT",
+  // Phase 3 events
+  screen_share_started: "SCREEN_SHARE_STARTED",
+  screen_share_stopped: "SCREEN_SHARE_STOPPED",
+  screen_share_permission_denied: "SCREEN_SHARE_PERMISSION_DENIED",
+  screen_share_incompatible_surface: "SCREEN_SHARE_INCOMPATIBLE_SURFACE",
+  screen_share_policy_enforced: "SCREEN_SHARE_POLICY_ENFORCED",
+  multiple_faces_detected: "MULTIPLE_FACES_DETECTED",
+  no_face_detected: "NO_FACE_DETECTED",
+  face_detection_restored: "FACE_DETECTION_RESTORED",
+  mobile_phone_detected: "MOBILE_PHONE_DETECTED",
+  mobile_phone_cleared: "MOBILE_PHONE_CLEARED",
+  multi_monitor_detected: "MULTI_MONITOR_DETECTED",
+  monitor_check_single: "MONITOR_CHECK_SINGLE",
+  monitor_check_denied: "MONITOR_CHECK_DENIED",
+  monitor_check_unsupported: "MONITOR_CHECK_UNSUPPORTED",
+  proctoring_model_unavailable: "PROCTORING_MODEL_UNAVAILABLE",
   esc_key: "ESC_KEY",
   window_blur: "WINDOW_BLUR",
   copy_paste: "COPY_PASTE",
@@ -303,10 +319,75 @@ export function createIntegrityReporter({
   hasConsent = () => false,
   getMode = () => "voice",
   dedupeWindowMs = 2500,
+  maxPendingQueue = 25,
 } = {}) {
   const lastSentByType = new Map();
+  const seenIncidentEvents = new Set();
+  const pendingQueue = [];
+  let flushing = false;
 
-  async function report(rawType, { questionIndex = null, metadata = null } = {}) {
+  async function sendPayload(payload) {
+    const headers = getHeaders();
+    return await fetch(`${apiUrl}/api/interviews/${sessionId}/violation`, {
+      method: "POST",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+        ...headers,
+      },
+      body: JSON.stringify(payload),
+      keepalive: true,
+    });
+  }
+
+  async function flushPending() {
+    if (flushing || pendingQueue.length === 0 || !sessionId || String(sessionId).startsWith("local_")) {
+      return { flushed: 0, remaining: pendingQueue.length };
+    }
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      return { flushed: 0, remaining: pendingQueue.length };
+    }
+    flushing = true;
+    let flushed = 0;
+    try {
+      while (pendingQueue.length > 0) {
+        const nextPayload = pendingQueue[0];
+        try {
+          const res = await sendPayload({
+            ...nextPayload,
+            metadata: {
+              ...(nextPayload.metadata || {}),
+              offlineQueued: true,
+            },
+          });
+          if (res.ok || (res.status >= 400 && res.status < 500 && res.status !== 429)) {
+            pendingQueue.shift();
+            if (res.ok) flushed++;
+          } else {
+            break;
+          }
+        } catch {
+          break;
+        }
+      }
+    } finally {
+      flushing = false;
+    }
+    return { flushed, remaining: pendingQueue.length };
+  }
+
+  async function report(
+    rawType,
+    {
+      questionIndex = null,
+      metadata = null,
+      incidentId = null,
+      confidence = null,
+      durationMs = null,
+      detectionSource = null,
+      skipDedupe = false,
+    } = {}
+  ) {
     if (!sessionId || String(sessionId).startsWith("local_")) {
       return { sent: false, reason: "local_session" };
     }
@@ -316,16 +397,33 @@ export function createIntegrityReporter({
 
     const type = mapIntegrityEventType(rawType);
     const now = Date.now();
-    const lastTs = lastSentByType.get(type) || 0;
-    if (dedupeWindowMs > 0 && now - lastTs < dedupeWindowMs) {
-      return { sent: false, reason: "deduplicated" };
+    const safeIncidentId =
+      typeof incidentId === "string" && /^[a-zA-Z0-9_-]{6,80}$/.test(incidentId.trim())
+        ? incidentId.trim()
+        : null;
+
+    if (safeIncidentId) {
+      const incKey = `${type}:${safeIncidentId}`;
+      if (seenIncidentEvents.has(incKey)) {
+        return { sent: false, reason: "duplicate_incident", type, incidentId: safeIncidentId };
+      }
+      seenIncidentEvents.add(incKey);
+    } else if (!skipDedupe) {
+      const lastTs = lastSentByType.get(type) || 0;
+      if (dedupeWindowMs > 0 && now - lastTs < dedupeWindowMs) {
+        return { sent: false, reason: "deduplicated" };
+      }
+      lastSentByType.set(type, now);
     }
-    lastSentByType.set(type, now);
 
     const clientEventId = makeRandomId("evt").slice(0, 40);
     const payload = {
       type,
       clientEventId,
+      ...(safeIncidentId ? { incidentId: safeIncidentId } : {}),
+      ...(Number.isFinite(Number(confidence)) && confidence !== null ? { confidence: Number(confidence) } : {}),
+      ...(Number.isFinite(Number(durationMs)) && durationMs !== null ? { durationMs: Math.round(Number(durationMs)) } : {}),
+      ...(typeof detectionSource === "string" && detectionSource.trim() ? { detectionSource: detectionSource.trim().slice(0, 40) } : {}),
       ...(Number.isFinite(Number(questionIndex)) ? { questionIndex: Number(questionIndex) } : {}),
       metadata: {
         mode: getMode(),
@@ -334,20 +432,18 @@ export function createIntegrityReporter({
     };
 
     try {
-      const headers = getHeaders();
-      const res = await fetch(`${apiUrl}/api/interviews/${sessionId}/violation`, {
-        method: "POST",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-          ...headers,
-        },
-        body: JSON.stringify(payload),
-        keepalive: true,
-      });
-      return { sent: res.ok, status: res.status, type, clientEventId };
+      const res = await sendPayload(payload);
+      if (res.ok && pendingQueue.length > 0) {
+        flushPending().catch(() => {});
+      }
+      return { sent: res.ok, status: res.status, type, clientEventId, incidentId: safeIncidentId };
     } catch {
-      return { sent: false, reason: "network_error", type };
+      // Queue bounded retry payload on transient network interruption
+      if (pendingQueue.length >= maxPendingQueue) {
+        pendingQueue.shift();
+      }
+      pendingQueue.push(payload);
+      return { sent: false, queued: true, reason: "network_error", type, clientEventId };
     }
   }
 
@@ -376,9 +472,15 @@ export function createIntegrityReporter({
     }
   }
 
-  function reset() {
-    lastSentByType.clear();
+  function getPendingCount() {
+    return pendingQueue.length;
   }
 
-  return { report, recordConsent, reset };
+  function reset() {
+    lastSentByType.clear();
+    seenIncidentEvents.clear();
+    pendingQueue.length = 0;
+  }
+
+  return { report, recordConsent, flushPending, getPendingCount, reset };
 }

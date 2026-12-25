@@ -410,7 +410,7 @@ export default function SystemDesignTransactions() {
     return <ModuleErrorState track="system-design" currentModuleId="transactions" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] antialiased selection:bg-[#f97316] selection:text-white pb-24">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white pb-24">
       {/* Ambient background lighting */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute top-12 left-1/4 w-96 h-96 bg-orange-500/[0.04] rounded-full blur-[140px]" />
@@ -425,17 +425,17 @@ return (
         />
 
         {/* Hero Section */}
-        <div className="mb-8 rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 backdrop-blur-xl shadow-xs">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e7e3da] pb-6">
+        <div className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8  shadow-xs">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-6">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-orange-50 px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-orange-700 mb-2">
-                <Workflow size={13} className="text-[#f97316]" />
+                <Workflow size={13} className="text-[#FF6B2C]" />
                 <span>System Design Masterclass · Module 13</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-stone-900">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#111111]">
                 Transactions, Distributed Transactions, Sagas &amp; Idempotency
               </h1>
-              <p className="mt-2 max-w-3xl text-xs sm:text-sm text-stone-600 leading-relaxed">
+              <p className="mt-2 max-w-3xl text-xs sm:text-sm text-[#555555] leading-relaxed">
                 How do we keep data correct when machines, networks, and services fail? Master ACID boundaries,
                 concurrency anomalies, Two-Phase Commit (2PC) blocking hazards, Saga orchestration with compensating
                 transactions, idempotency keys, and the dual-boundary Outbox + Inbox architecture.
@@ -444,7 +444,7 @@ return (
 
             {/* Quick Metadata Pill */}
             <div className="flex flex-wrap gap-2 text-xs font-mono">
-              <span className="px-3 py-1.5 rounded-xl bg-[#faf8f4] border border-stone-200 font-bold text-stone-700">
+              <span className="px-3 py-1.5 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] font-bold text-[#555555]">
                 Duration: 3 Weeks (35–45 hrs)
               </span>
               <span className="px-3 py-1.5 rounded-xl bg-orange-50 border border-orange-200 font-bold text-orange-700">
@@ -455,39 +455,39 @@ return (
 
           {/* Quick Stats Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6">
-            <div className="p-3 rounded-2xl border border-stone-200 bg-[#faf8f4]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">
+            <div className="p-3 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+              <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">
                 Local Atomicity
               </span>
-              <span className="text-sm font-bold text-stone-900 mt-0.5 block">ACID Boundaries</span>
-              <span className="text-[11px] text-stone-500">WAL &amp; MVCC Isolation</span>
+              <span className="text-sm font-bold text-[#111111] mt-0.5 block">ACID Boundaries</span>
+              <span className="text-[11px] text-[#6B6B6B]">WAL &amp; MVCC Isolation</span>
             </div>
-            <div className="p-3 rounded-2xl border border-stone-200 bg-[#faf8f4]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">
+            <div className="p-3 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+              <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">
                 Distributed Consensus
               </span>
-              <span className="text-sm font-bold text-stone-900 mt-0.5 block">2PC vs. Sagas</span>
-              <span className="text-[11px] text-stone-500">Blocking vs. Eventual Rollback</span>
+              <span className="text-sm font-bold text-[#111111] mt-0.5 block">2PC vs. Sagas</span>
+              <span className="text-[11px] text-[#6B6B6B]">Blocking vs. Eventual Rollback</span>
             </div>
-            <div className="p-3 rounded-2xl border border-stone-200 bg-[#faf8f4]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">
+            <div className="p-3 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+              <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">
                 Lost-Response Shield
               </span>
-              <span className="text-sm font-bold text-stone-900 mt-0.5 block">Idempotency Keys</span>
-              <span className="text-[11px] text-stone-500">Payload Hash &amp; Safe Retries</span>
+              <span className="text-sm font-bold text-[#111111] mt-0.5 block">Idempotency Keys</span>
+              <span className="text-[11px] text-[#6B6B6B]">Payload Hash &amp; Safe Retries</span>
             </div>
-            <div className="p-3 rounded-2xl border border-stone-200 bg-[#faf8f4]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">
+            <div className="p-3 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+              <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">
                 Dual-Boundary Model
               </span>
-              <span className="text-sm font-bold text-stone-900 mt-0.5 block">Outbox + Inbox</span>
-              <span className="text-[11px] text-stone-500">Exactly-Once App Semantics</span>
+              <span className="text-sm font-bold text-[#111111] mt-0.5 block">Outbox + Inbox</span>
+              <span className="text-[11px] text-[#6B6B6B]">Exactly-Once App Semantics</span>
             </div>
           </div>
         </div>
 
         {/* Navigation Tabs Bar */}
-        <div className="mb-8 flex items-center gap-1.5 overflow-x-auto rounded-2xl border border-[#e7e3da] bg-white/80 p-1.5 shadow-2xs backdrop-blur-md">
+        <div className="mb-8 flex items-center gap-1.5 overflow-x-auto rounded-2xl border border-[#E5E5E5] bg-white/80 p-1.5 shadow-2xs ">
           {[
             { id: "curriculum", label: "Curriculum & Lessons", icon: BookOpen },
             { id: "simulators", label: "Interactive Simulators", icon: Zap },
@@ -505,8 +505,8 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "text-[#555555] hover:bg-[#F4F4F5] hover:text-[#111111]"
                 }`}
               >
                 <Icon size={14} />
@@ -522,7 +522,7 @@ return (
         {activeTab === "curriculum" && (
           <div className="space-y-8">
             {/* Week Selector Bar */}
-            <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-200 pb-4">
+            <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5] pb-4">
               <div className="flex items-center gap-2">
                 {[
                   { week: 1, title: "Week 1: Single-Node ACID, Concurrency & OCC" },
@@ -540,15 +540,15 @@ return (
                     }}
                     className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                       activeWeek === w.week
-                        ? "bg-stone-900 text-white"
-                        : "bg-white border border-stone-200 text-stone-600 hover:bg-stone-50"
+                        ? "bg-[#111111] text-white"
+                        : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                     }`}
                   >
                     {w.title}
                   </button>
                 ))}
               </div>
-              <span className="text-xs font-mono text-stone-500">
+              <span className="text-xs font-mono text-[#6B6B6B]">
                 13 Core Architectural Lessons
               </span>
             </div>
@@ -568,8 +568,8 @@ return (
                     onClick={() => setActiveLesson(l.id)}
                     className={`p-2.5 rounded-xl border text-left text-xs font-bold transition cursor-pointer ${
                       activeLesson === l.id
-                        ? "border-[#f97316] bg-orange-50 text-orange-900"
-                        : "border-stone-200 bg-white text-stone-700 hover:bg-stone-50"
+                        ? "border-[#FF6B2C] bg-orange-50 text-orange-900"
+                        : "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
                     }`}
                   >
                     {l.label}
@@ -590,8 +590,8 @@ return (
                     onClick={() => setActiveLesson(l.id)}
                     className={`p-2.5 rounded-xl border text-left text-xs font-bold transition cursor-pointer ${
                       activeLesson === l.id
-                        ? "border-[#f97316] bg-orange-50 text-orange-900"
-                        : "border-stone-200 bg-white text-stone-700 hover:bg-stone-50"
+                        ? "border-[#FF6B2C] bg-orange-50 text-orange-900"
+                        : "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
                     }`}
                   >
                     {l.label}
@@ -611,8 +611,8 @@ return (
                     onClick={() => setActiveLesson(l.id)}
                     className={`p-2.5 rounded-xl border text-left text-xs font-bold transition cursor-pointer ${
                       activeLesson === l.id
-                        ? "border-[#f97316] bg-orange-50 text-orange-900"
-                        : "border-stone-200 bg-white text-stone-700 hover:bg-stone-50"
+                        ? "border-[#FF6B2C] bg-orange-50 text-orange-900"
+                        : "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
                     }`}
                   >
                     {l.label}
@@ -621,20 +621,20 @@ return (
             </div>
 
             {/* ACTIVE LESSON VIEWPORT */}
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-xs space-y-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
               {/* LESSON 13.1 */}
               {activeLesson === "13.1" && (
                 <div className="space-y-5">
-                  <div className="border-b border-stone-200 pb-4">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                       Lesson 13.1 · Foundational Theory
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                       Why Transactions Matter &amp; The Limits of Single-Database ACID
                     </h2>
                   </div>
 
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     Imagine a candidate completes an interview on PrepSpaces. Several operations must occur:
                     record the final status as <code>COMPLETED</code>, persist the AI score (e.g. 94), deduct an
                     assessment credit from their organization, generate a detailed feedback report, and dispatch an
@@ -657,9 +657,9 @@ return (
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                    <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                      <h4 className="font-bold text-xs text-stone-900 mb-2">What Single-Node ACID Guarantees</h4>
-                      <ul className="text-xs text-stone-600 space-y-1.5">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                      <h4 className="font-bold text-xs text-[#111111] mb-2">What Single-Node ACID Guarantees</h4>
+                      <ul className="text-xs text-[#555555] space-y-1.5">
                         <li><strong>Atomicity:</strong> All mutations or none commit via the Write-Ahead Log (WAL).</li>
                         <li><strong>Consistency:</strong> Schema constraints, unique keys, and foreign keys hold true.</li>
                         <li><strong>Isolation:</strong> Concurrent transactions run as if executed serially (per isolation level).</li>
@@ -683,24 +683,24 @@ return (
               {/* LESSON 13.2 */}
               {activeLesson === "13.2" && (
                 <div className="space-y-5">
-                  <div className="border-b border-stone-200 pb-4">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                       Lesson 13.2 · Database Isolation
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                       Transaction Isolation Levels &amp; Concurrency Anomalies
                     </h2>
                   </div>
 
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     When hundreds of candidates complete interviews concurrently, multiple transactions read and mutate
                     the same records simultaneously. SQL standards define four classic isolation levels, each trading
                     performance against susceptibility to concurrency anomalies.
                   </p>
 
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs border border-stone-200 rounded-xl overflow-hidden font-mono">
-                      <thead className="bg-stone-100 text-stone-700 uppercase font-bold text-[10px]">
+                    <table className="w-full text-left text-xs border border-[#E5E5E5] rounded-xl overflow-hidden font-mono">
+                      <thead className="bg-[#F4F4F5] text-[#555555] uppercase font-bold text-[10px]">
                         <tr>
                           <th className="p-3 border-b">Isolation Level</th>
                           <th className="p-3 border-b">Dirty Read</th>
@@ -709,23 +709,23 @@ return (
                           <th className="p-3 border-b">Serialization Anomaly</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-200 text-stone-800">
+                      <tbody className="divide-y divide-[#E5E5E5] text-[#111111]">
                         <tr className="bg-white">
-                          <td className="p-3 font-bold text-stone-900">Read Uncommitted</td>
+                          <td className="p-3 font-bold text-[#111111]">Read Uncommitted</td>
                           <td className="p-3 text-red-600 font-bold">Allowed</td>
                           <td className="p-3 text-red-600 font-bold">Allowed</td>
                           <td className="p-3 text-red-600 font-bold">Allowed</td>
                           <td className="p-3 text-red-600 font-bold">Allowed</td>
                         </tr>
-                        <tr className="bg-stone-50/50">
-                          <td className="p-3 font-bold text-stone-900">Read Committed (PG Default)</td>
+                        <tr className="bg-[#FAFAFA]/50">
+                          <td className="p-3 font-bold text-[#111111]">Read Committed (PG Default)</td>
                           <td className="p-3 text-emerald-600 font-bold">Prevented</td>
                           <td className="p-3 text-red-600 font-bold">Allowed</td>
                           <td className="p-3 text-red-600 font-bold">Allowed</td>
                           <td className="p-3 text-red-600 font-bold">Allowed</td>
                         </tr>
                         <tr className="bg-white">
-                          <td className="p-3 font-bold text-stone-900">Repeatable Read</td>
+                          <td className="p-3 font-bold text-[#111111]">Repeatable Read</td>
                           <td className="p-3 text-emerald-600 font-bold">Prevented</td>
                           <td className="p-3 text-emerald-600 font-bold">Prevented</td>
                           <td className="p-3 text-emerald-600 font-bold">Prevented (in PG MVCC)</td>
@@ -743,22 +743,22 @@ return (
                   </div>
 
                   <div className="space-y-3 pt-2">
-                    <h3 className="font-bold text-sm text-stone-900">Key Concurrency Anomalies Explained:</h3>
+                    <h3 className="font-bold text-sm text-[#111111]">Key Concurrency Anomalies Explained:</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                      <div className="p-3 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                        <span className="font-bold text-stone-900 block mb-1">Dirty Read:</span>
+                      <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                        <span className="font-bold text-[#111111] block mb-1">Dirty Read:</span>
                         Transaction A modifies score to 98 but has not committed. Transaction B reads 98. Transaction A rolls back. Transaction B acted on data that never existed.
                       </div>
-                      <div className="p-3 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                        <span className="font-bold text-stone-900 block mb-1">Non-Repeatable Read:</span>
+                      <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                        <span className="font-bold text-[#111111] block mb-1">Non-Repeatable Read:</span>
                         Transaction A reads interview status as <code>IN_PROGRESS</code>. Transaction B commits status <code>COMPLETED</code>. Transaction A reads again and sees <code>COMPLETED</code>.
                       </div>
-                      <div className="p-3 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                        <span className="font-bold text-stone-900 block mb-1">Phantom Read:</span>
+                      <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                        <span className="font-bold text-[#111111] block mb-1">Phantom Read:</span>
                         Transaction A counts 3 active interviews for user X. Transaction B inserts a 4th interview. Transaction A repeats the query and receives 4 records.
                       </div>
-                      <div className="p-3 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                        <span className="font-bold text-stone-900 block mb-1">Write Skew:</span>
+                      <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                        <span className="font-bold text-[#111111] block mb-1">Write Skew:</span>
                         Two concurrent transactions enforce an invariant (e.g. at least one proctor on duty). Both check simultaneously, see 2 proctors, and both check out, leaving 0 on duty.
                       </div>
                     </div>
@@ -769,31 +769,31 @@ return (
               {/* LESSON 13.3 */}
               {activeLesson === "13.3" && (
                 <div className="space-y-5">
-                  <div className="border-b border-stone-200 pb-4">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                       Lesson 13.3 · Concurrency Control
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                       Pessimistic Locking (`SELECT FOR UPDATE`) vs. Optimistic Concurrency Control (OCC)
                     </h2>
                   </div>
 
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     When preventing concurrent writes to the same interview or user account, engineers choose between
                     two distinct operational philosophies: locking upfront (pessimistic) or detecting collisions at commit time (optimistic).
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4] space-y-3">
+                    <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] space-y-3">
                       <div className="flex items-center gap-2">
                         <Lock size={16} className="text-orange-600" />
-                        <h4 className="font-bold text-sm text-stone-900">Pessimistic Locking</h4>
+                        <h4 className="font-bold text-sm text-[#111111]">Pessimistic Locking</h4>
                       </div>
-                      <p className="text-xs text-stone-600">
+                      <p className="text-xs text-[#555555]">
                         Assumes conflicts will happen frequently. Locks the row immediately upon reading, preventing any
                         other transaction from reading for update or modifying it until commit.
                       </p>
-                      <pre className="p-3 rounded-xl bg-stone-900 text-stone-100 font-mono text-[11px] overflow-x-auto">
+                      <pre className="p-3 rounded-xl bg-[#111111] text-neutral-100 font-mono text-[11px] overflow-x-auto">
 {`-- Transaction 1
 BEGIN;
 SELECT * FROM interviews 
@@ -811,16 +811,16 @@ COMMIT; -- Releases lock`}
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4] space-y-3">
+                    <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] space-y-3">
                       <div className="flex items-center gap-2">
                         <Zap size={16} className="text-emerald-600" />
-                        <h4 className="font-bold text-sm text-stone-900">Optimistic Concurrency Control (OCC)</h4>
+                        <h4 className="font-bold text-sm text-[#111111]">Optimistic Concurrency Control (OCC)</h4>
                       </div>
-                      <p className="text-xs text-stone-600">
+                      <p className="text-xs text-[#555555]">
                         Assumes conflicts are rare. Reads without locking. Relies on an integer <code>version</code> or timestamp
                         column to verify the record has not changed prior to committing.
                       </p>
-                      <pre className="p-3 rounded-xl bg-stone-900 text-stone-100 font-mono text-[11px] overflow-x-auto">
+                      <pre className="p-3 rounded-xl bg-[#111111] text-neutral-100 font-mono text-[11px] overflow-x-auto">
 {`-- Step 1: Read without locking
 SELECT id, status, version 
 FROM interviews WHERE id = 101;
@@ -845,23 +845,23 @@ WHERE id = 101 AND version = 3;
               {/* LESSON 13.4 */}
               {activeLesson === "13.4" && (
                 <div className="space-y-5">
-                  <div className="border-b border-stone-200 pb-4">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                       Lesson 13.4 · State Transitions
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                       Atomic State Transitions via Conditional Updates
                     </h2>
                   </div>
 
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     Often, a full OCC version counter is unnecessary if the business entity follows a strict, one-way
                     finite state machine (e.g. <code>SCHEDULED</code> &rarr; <code>IN_PROGRESS</code> &rarr; <code>COMPLETED</code>).
                     We can enforce atomic state transitions directly using conditional SQL updates.
                   </p>
 
-                  <div className="p-4 rounded-2xl bg-stone-900 text-stone-100 font-mono text-xs space-y-2">
-                    <div className="text-stone-400">// Atomic State Transition Pattern:</div>
+                  <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-2">
+                    <div className="text-neutral-400">// Atomic State Transition Pattern:</div>
                     <div className="text-orange-400">
                       UPDATE interviews<br />
                       &nbsp;&nbsp;SET status = 'COMPLETED', score = 94, completed_at = NOW()<br />
@@ -869,8 +869,8 @@ WHERE id = 101 AND version = 3;
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4] space-y-2 text-xs text-stone-700">
-                    <h4 className="font-bold text-stone-900">Why this is atomic and safe:</h4>
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] space-y-2 text-xs text-[#555555]">
+                    <h4 className="font-bold text-[#111111]">Why this is atomic and safe:</h4>
                     <p>
                       In PostgreSQL and MySQL, the database engine obtains an exclusive row lock for the duration of the
                       single <code>UPDATE</code> statement. It evaluates the <code>WHERE status = 'IN_PROGRESS'</code> predicate
@@ -889,25 +889,25 @@ WHERE id = 101 AND version = 3;
               {/* LESSON 13.5 */}
               {activeLesson === "13.5" && (
                 <div className="space-y-5">
-                  <div className="border-b border-stone-200 pb-4">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                       Lesson 13.5 · Distributed Boundaries
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                       Local Transactions vs. Distributed Transactions
                     </h2>
                   </div>
 
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     A local transaction operates against a single storage engine. Its atomicity relies on local memory and
                     a Write-Ahead Log (WAL) on disk. When microservices split databases into bounded contexts, an operation
                     spanning services becomes a distributed transaction.
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                      <h4 className="font-bold text-xs text-stone-900 mb-2">Local Transaction Properties</h4>
-                      <ul className="text-xs text-stone-600 space-y-1.5">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                      <h4 className="font-bold text-xs text-[#111111] mb-2">Local Transaction Properties</h4>
+                      <ul className="text-xs text-[#555555] space-y-1.5">
                         <li>Sub-millisecond commit latency (single disk fsync).</li>
                         <li>Deterministic rollback: WAL records can be cleanly unapplied.</li>
                         <li>Hardware failure on one machine stops only that node.</li>
@@ -931,39 +931,39 @@ WHERE id = 101 AND version = 3;
               {/* LESSON 13.6 */}
               {activeLesson === "13.6" && (
                 <div className="space-y-5">
-                  <div className="border-b border-stone-200 pb-4">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                       Lesson 13.6 · Two-Phase Commit
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                       The Two-Phase Commit (2PC) Protocol &amp; The Coordinator Crash Dilemma
                     </h2>
                   </div>
 
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     Two-Phase Commit (2PC) is a distributed consensus algorithm designed to achieve atomic commit
                     across multiple participating databases. It separates execution into two explicit phases:
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                      <h4 className="font-bold text-xs text-stone-900 mb-1">Phase 1: Prepare Phase</h4>
-                      <p className="text-xs text-stone-600 mb-2">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                      <h4 className="font-bold text-xs text-[#111111] mb-1">Phase 1: Prepare Phase</h4>
+                      <p className="text-xs text-[#555555] mb-2">
                         The coordinator asks each participant: "Can you commit this transaction?".
                       </p>
-                      <ul className="text-xs text-stone-600 list-disc list-inside space-y-1">
+                      <ul className="text-xs text-[#555555] list-disc list-inside space-y-1">
                         <li>Participants acquire local row locks.</li>
                         <li>Write intention and undo/redo data to local WAL.</li>
                         <li>Reply <strong>YES</strong> (guaranteeing ability to commit) or <strong>NO</strong>.</li>
                       </ul>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                      <h4 className="font-bold text-xs text-stone-900 mb-1">Phase 2: Commit / Abort Phase</h4>
-                      <p className="text-xs text-stone-600 mb-2">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                      <h4 className="font-bold text-xs text-[#111111] mb-1">Phase 2: Commit / Abort Phase</h4>
+                      <p className="text-xs text-[#555555] mb-2">
                         The coordinator evaluates votes:
                       </p>
-                      <ul className="text-xs text-stone-600 list-disc list-inside space-y-1">
+                      <ul className="text-xs text-[#555555] list-disc list-inside space-y-1">
                         <li>If <strong>ALL</strong> voted YES: Coordinator logs COMMIT to WAL and broadcasts COMMIT.</li>
                         <li>If <strong>ANY</strong> voted NO or timed out: Coordinator broadcasts ABORT.</li>
                         <li>Participants finalize and release local locks.</li>
@@ -993,29 +993,29 @@ WHERE id = 101 AND version = 3;
               {/* LESSON 13.7 */}
               {activeLesson === "13.7" && (
                 <div className="space-y-5">
-                  <div className="border-b border-stone-200 pb-4">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                       Lesson 13.7 · The Saga Pattern
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                       The Saga Pattern: Sequence of Local Commits &amp; Compensating Transactions
                     </h2>
                   </div>
 
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     First introduced in 1987 by Hector Garcia-Molina and Kenneth Salem, a <strong>Saga</strong> decomposes a
                     distributed business operation into a sequence of local transactions: \(T_1, T_2, \dots, T_n\).
                     Each step commits its changes locally to its own database immediately.
                   </p>
 
-                  <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4] space-y-2 text-xs text-stone-700">
-                    <h4 className="font-bold text-stone-900">How Rollback Works in a Saga:</h4>
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] space-y-2 text-xs text-[#555555]">
+                    <h4 className="font-bold text-[#111111]">How Rollback Works in a Saga:</h4>
                     <p>
                       Because each step commits immediately, an SQL <code>ROLLBACK</code> cannot be used if step \(T_k\) fails.
                       Instead, each forward transaction \(T_i\) has an associated <strong>compensating transaction</strong> \(C_i\)
                       that semantically undoes its effects:
                     </p>
-                    <div className="p-3 rounded-lg bg-stone-900 text-stone-100 font-mono text-center">
+                    <div className="p-3 rounded-lg bg-[#111111] text-neutral-100 font-mono text-center">
                       {"Forward: T1 → T2 → T3 (Fails!) | Compensation: C2 → C1"}
                     </div>
                   </div>
@@ -1026,8 +1026,8 @@ WHERE id = 101 AND version = 3;
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs">
-                    <div className="p-3 rounded-xl border border-stone-200 bg-white">
-                      <span className="font-bold text-stone-900 block mb-1">Compensable Transactions</span>
+                    <div className="p-3 rounded-xl border border-[#E5E5E5] bg-white">
+                      <span className="font-bold text-[#111111] block mb-1">Compensable Transactions</span>
                       Steps that precede the pivot step. Must have defined compensating actions (e.g. unreserve slot, release hold).
                     </div>
                     <div className="p-3 rounded-xl border border-orange-200 bg-orange-50">
@@ -1045,48 +1045,48 @@ WHERE id = 101 AND version = 3;
               {/* LESSON 13.8 */}
               {activeLesson === "13.8" && (
                 <div className="space-y-5">
-                  <div className="border-b border-stone-200 pb-4">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                       Lesson 13.8 · Coordination Topologies
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                       Saga Coordination: Choreography (Event-Driven) vs. Orchestration (Central Coordinator)
                     </h2>
                   </div>
 
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     Sagas can be coordinated in two architectural ways: decentralized events (Choreography) or
                     a centralized state machine (Orchestration).
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4] space-y-3">
+                    <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] space-y-3">
                       <div className="flex items-center gap-2">
                         <Radio size={16} className="text-orange-600" />
-                        <h4 className="font-bold text-sm text-stone-900">Choreography (Event-Driven)</h4>
+                        <h4 className="font-bold text-sm text-[#111111]">Choreography (Event-Driven)</h4>
                       </div>
-                      <p className="text-xs text-stone-600">
+                      <p className="text-xs text-[#555555]">
                         No central manager. Each service listens for events from other services, executes its local
                         transaction, and publishes a new event. If a failure occurs, services listen for failure events
                         and trigger their own compensations.
                       </p>
-                      <div className="p-2.5 rounded-lg bg-white border border-stone-200 text-[11px] text-stone-700">
+                      <div className="p-2.5 rounded-lg bg-white border border-[#E5E5E5] text-[11px] text-[#555555]">
                         <strong>Pros:</strong> Simple for small workflows (2–3 steps); loose coupling.<br />
                         <strong>Cons:</strong> Difficult to track global state; high cognitive load; risk of circular event dependencies; hard to debug.
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4] space-y-3">
+                    <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] space-y-3">
                       <div className="flex items-center gap-2">
                         <Workflow size={16} className="text-emerald-600" />
-                        <h4 className="font-bold text-sm text-stone-900">Orchestration (State Machine)</h4>
+                        <h4 className="font-bold text-sm text-[#111111]">Orchestration (State Machine)</h4>
                       </div>
-                      <p className="text-xs text-stone-600">
+                      <p className="text-xs text-[#555555]">
                         A dedicated orchestrator service (e.g. Temporal, AWS Step Functions, or custom engine)
                         maintains the Saga state machine in a persistent database. It commands participants to execute
                         steps and commands compensations if an error occurs.
                       </p>
-                      <div className="p-2.5 rounded-lg bg-white border border-stone-200 text-[11px] text-stone-700">
+                      <div className="p-2.5 rounded-lg bg-white border border-[#E5E5E5] text-[11px] text-[#555555]">
                         <strong>Pros:</strong> Clear central audit trail; easy visualization of workflow state; handles complex branching and timeouts cleanly.<br />
                         <strong>Cons:</strong> Additional service dependency; risk of concentrating too much business logic in the orchestrator.
                       </div>
@@ -1098,16 +1098,16 @@ WHERE id = 101 AND version = 3;
               {/* LESSON 13.9 */}
               {activeLesson === "13.9" && (
                 <div className="space-y-5">
-                  <div className="border-b border-stone-200 pb-4">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                       Lesson 13.9 · Consistency Anomalies
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                       Intermediate States &amp; The Lack of Global Isolation in Sagas
                     </h2>
                   </div>
 
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     The fundamental architectural tradeoff of the Saga pattern is: <strong>Sagas sacrifice Isolation (the 'I' in ACID)</strong>.
                     Because each step commits immediately to its local database, other concurrent users and queries can observe intermediate states.
                   </p>
@@ -1120,8 +1120,8 @@ WHERE id = 101 AND version = 3;
                     </ul>
                   </div>
 
-                  <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4] space-y-2 text-xs text-stone-700">
-                    <h4 className="font-bold text-stone-900">How Production Systems Counteract Lack of Isolation:</h4>
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] space-y-2 text-xs text-[#555555]">
+                    <h4 className="font-bold text-[#111111]">How Production Systems Counteract Lack of Isolation:</h4>
                     <p>
                       <strong>1. Semantic State Flags:</strong> Never mark a record as <code>CONFIRMED</code> or <code>COMPLETED</code> in step 1. Use <code>PENDING_PAYMENT</code>, <code>HOLD</code>, or <code>RESERVED</code>.
                     </p>
@@ -1138,29 +1138,29 @@ WHERE id = 101 AND version = 3;
               {/* LESSON 13.10 */}
               {activeLesson === "13.10" && (
                 <div className="space-y-5">
-                  <div className="border-b border-stone-200 pb-4">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                       Lesson 13.10 · Network Realities
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                       The Lost-Response Problem: Network Timeouts vs. Execution State
                     </h2>
                   </div>
 
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     In distributed systems, a network call has three possible outcomes, not two: <strong>Success</strong>,
                     <strong>Definite Failure</strong>, and <strong>Unknown (Timeout)</strong>.
                   </p>
 
-                  <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4] space-y-3">
-                    <h4 className="font-bold text-xs text-stone-900">The Scenario:</h4>
-                    <div className="p-3 rounded-lg bg-stone-900 text-stone-100 font-mono text-xs space-y-1">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] space-y-3">
+                    <h4 className="font-bold text-xs text-[#111111]">The Scenario:</h4>
+                    <div className="p-3 rounded-lg bg-[#111111] text-neutral-100 font-mono text-xs space-y-1">
                       <div>1. Client sends: POST /api/v1/interviews/101/complete</div>
                       <div>2. Server executes DB update: status = 'COMPLETED', score = 94 (COMMITTED)</div>
                       <div className="text-red-400">3. Network router fails: HTTP 200 OK dropped on return path!</div>
                       <div className="text-amber-300">4. Client HTTP client throws: "ETIMEDOUT after 5000ms"</div>
                     </div>
-                    <p className="text-xs text-stone-600">
+                    <p className="text-xs text-[#555555]">
                       The client has no idea whether: (a) The request never reached the server, (b) The server crashed before executing,
                       or (c) The server executed perfectly and only the acknowledgement was lost.
                     </p>
@@ -1176,25 +1176,25 @@ WHERE id = 101 AND version = 3;
               {/* LESSON 13.11 */}
               {activeLesson === "13.11" && (
                 <div className="space-y-5">
-                  <div className="border-b border-stone-200 pb-4">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                       Lesson 13.11 · Robust API Design
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                       Designing Idempotent APIs with Idempotency Keys
                     </h2>
                   </div>
 
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     An operation is <strong>idempotent</strong> if executing it multiple times produces the exact same side effects
                     as executing it once: \(f(f(x)) = f(x)\). HTTP <code>GET</code>, <code>PUT</code>, and <code>DELETE</code> are
                     naturally idempotent by specification; HTTP <code>POST</code> is not.
                   </p>
 
                   <div className="space-y-3">
-                    <h4 className="font-bold text-xs text-stone-900">Industry-Standard Idempotency Key Architecture (e.g. Stripe):</h4>
-                    <div className="p-4 rounded-xl bg-stone-900 text-stone-100 font-mono text-xs space-y-2">
-                      <div className="text-stone-400">// PostgreSQL Idempotency Records Table</div>
+                    <h4 className="font-bold text-xs text-[#111111]">Industry-Standard Idempotency Key Architecture (e.g. Stripe):</h4>
+                    <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-2">
+                      <div className="text-neutral-400">// PostgreSQL Idempotency Records Table</div>
                       <div className="text-orange-300">
                         CREATE TABLE idempotency_records (<br />
                         &nbsp;&nbsp;idempotency_key VARCHAR(255) PRIMARY KEY,<br />
@@ -1210,18 +1210,18 @@ WHERE id = 101 AND version = 3;
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs pt-1">
-                      <div className="p-3 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                        <span className="font-bold text-stone-900 block mb-1">1. First Request</span>
+                      <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                        <span className="font-bold text-[#111111] block mb-1">1. First Request</span>
                         Inserts record with <code>status = 'PENDING'</code> and <code>payload_hash</code>. Executes business logic.
                         Updates record to <code>status = 'COMPLETED'</code> with serialized response body.
                       </div>
-                      <div className="p-3 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                        <span className="font-bold text-stone-900 block mb-1">2. Retry with Same Key</span>
+                      <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                        <span className="font-bold text-[#111111] block mb-1">2. Retry with Same Key</span>
                         Middleware intercepts key. Sees <code>status = 'COMPLETED'</code>. Immediately returns stored <code>response_body</code>
                         without touching business logic or mutating the database.
                       </div>
-                      <div className="p-3 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                        <span className="font-bold text-stone-900 block mb-1">3. Payload Hash Guard</span>
+                      <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                        <span className="font-bold text-[#111111] block mb-1">3. Payload Hash Guard</span>
                         If incoming payload hash does not match stored hash, the client is reusing a key with altered parameters.
                         Immediately reject with <code>HTTP 422 Unprocessable Entity</code>.
                       </div>
@@ -1233,28 +1233,28 @@ WHERE id = 101 AND version = 3;
               {/* LESSON 13.12 */}
               {activeLesson === "13.12" && (
                 <div className="space-y-5">
-                  <div className="border-b border-stone-200 pb-4">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                       Lesson 13.12 · Consumer Deduplication
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                       Idempotent Consumers &amp; The Transactional Inbox Pattern
                     </h2>
                   </div>
 
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     Message brokers like Apache Kafka, RabbitMQ, and AWS SQS provide <strong>at-least-once delivery</strong>.
                     If a worker finishes its task but crashes before sending an acknowledgement (ACK), the broker redelivers
                     the message to another worker. Without deduplication, duplicate business actions occur.
                   </p>
 
-                  <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4] space-y-3">
-                    <h4 className="font-bold text-xs text-stone-900">The Transactional Inbox Pattern:</h4>
-                    <p className="text-xs text-stone-600 leading-relaxed">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] space-y-3">
+                    <h4 className="font-bold text-xs text-[#111111]">The Transactional Inbox Pattern:</h4>
+                    <p className="text-xs text-[#555555] leading-relaxed">
                       To achieve exactly-once processing semantics at the application layer, the consumer wraps the message deduplication
                       check and the business mutation in the <strong>exact same local database transaction</strong>:
                     </p>
-                    <pre className="p-3 rounded-xl bg-stone-900 text-stone-100 font-mono text-[11px] overflow-x-auto">
+                    <pre className="p-3 rounded-xl bg-[#111111] text-neutral-100 font-mono text-[11px] overflow-x-auto">
 {`BEGIN;
 
 -- 1. Try to record message in the consumer inbox
@@ -1268,7 +1268,7 @@ VALUES ($2, $3, $4);
 COMMIT;
 -- 3. Acknowledge message to Kafka broker only AFTER commit succeeds!`}
                     </pre>
-                    <div className="text-[11px] text-stone-700 bg-white p-2.5 rounded-lg border border-stone-200">
+                    <div className="text-[11px] text-[#555555] bg-white p-2.5 rounded-lg border border-[#E5E5E5]">
                       <strong>What happens during a redelivery?</strong> If Kafka redelivers message <code>$1</code>, the
                       <code>INSERT INTO processed_messages</code> violates the primary key unique constraint. The transaction aborts
                       cleanly, leaving business data untouched, and the worker ACKs the message to stop redelivery.
@@ -1280,24 +1280,24 @@ COMMIT;
               {/* LESSON 13.13 */}
               {activeLesson === "13.13" && (
                 <div className="space-y-5">
-                  <div className="border-b border-stone-200 pb-4">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                       Lesson 13.13 · End-to-End Reliability
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                       The Dual-Boundary Pattern: Transactional Outbox + Transactional Inbox
                     </h2>
                   </div>
 
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     By combining the <strong>Transactional Outbox</strong> on the producer side with the
                     <strong>Transactional Inbox</strong> on the consumer side, we achieve unbreakable, resilient
                     event delivery across distributed microservices.
                   </p>
 
-                  <div className="p-4 rounded-2xl bg-stone-900 text-stone-100 font-mono text-xs space-y-3">
+                  <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-3">
                     <div className="text-orange-400 font-bold">// Complete Dual-Boundary Workflow</div>
-                    <div className="space-y-1.5 text-stone-300">
+                    <div className="space-y-1.5 text-neutral-300">
                       <div>1. [Interview API]: Atomically commits interview status + Outbox Event in PostgreSQL.</div>
                       <div>2. [Debezium CDC]: Captures Outbox WAL insertion and publishes event to Kafka topic.</div>
                       <div>3. [Kafka Broker]: Stores partitioned event with at-least-once durability guarantee.</div>
@@ -1327,16 +1327,16 @@ COMMIT;
         {activeTab === "simulators" && (
           <div className="space-y-8">
             {/* SIMULATOR 1: SAGA ORCHESTRATOR */}
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4 mb-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div>
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
                     Interactive Simulator 1
                   </span>
-                  <h3 className="text-lg sm:text-xl font-extrabold text-stone-900">
+                  <h3 className="text-lg sm:text-xl font-extrabold text-[#111111]">
                     Saga Orchestrator &amp; Backward Compensation Runner
                   </h3>
-                  <p className="text-xs text-stone-600 mt-0.5">
+                  <p className="text-xs text-[#555555] mt-0.5">
                     Execute a 4-step interview booking saga. Inject a failure at Step 2, 3, or 4 and watch the orchestrator trigger compensating transactions in reverse order.
                   </p>
                 </div>
@@ -1344,7 +1344,7 @@ COMMIT;
                   <button
                     type="button"
                     onClick={resetSagaSim}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-bold text-stone-700 hover:bg-stone-100 transition cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-xs font-bold text-[#555555] hover:bg-[#F4F4F5] transition cursor-pointer"
                   >
                     <RotateCcw size={13} />
                     <span>Reset</span>
@@ -1355,11 +1355,11 @@ COMMIT;
               {/* Controls */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
                 <div>
-                  <label className="text-xs font-bold text-stone-700 block mb-1">Failure Injection Point:</label>
+                  <label className="text-xs font-bold text-[#555555] block mb-1">Failure Injection Point:</label>
                   <select
                     value={sagaFailAt}
                     onChange={(e) => setSagaFailAt(e.target.value)}
-                    className="w-full p-2 text-xs rounded-xl border border-stone-200 bg-stone-50 font-mono text-stone-800"
+                    className="w-full p-2 text-xs rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] font-mono text-[#111111]"
                   >
                     <option value="none">No Failure (Happy Path - 4 Steps)</option>
                     <option value="step2">Fail at Step 2 (GPU Compute Node)</option>
@@ -1373,7 +1373,7 @@ COMMIT;
                     type="button"
                     onClick={executeSagaStep}
                     disabled={sagaStatus === "RUNNING"}
-                    className="flex-1 py-2 px-3 rounded-xl bg-stone-900 text-white text-xs font-bold hover:bg-stone-800 transition cursor-pointer disabled:opacity-50"
+                    className="flex-1 py-2 px-3 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#262626] transition cursor-pointer disabled:opacity-50"
                   >
                     {sagaStatus === "SUCCESS" || sagaStatus === "FAILED_COMPENSATED"
                       ? "Reset & Run Again"
@@ -1383,7 +1383,7 @@ COMMIT;
                     type="button"
                     onClick={runFullSaga}
                     disabled={sagaStatus === "RUNNING"}
-                    className="flex-1 py-2 px-3 rounded-xl bg-[#f97316] text-white text-xs font-bold hover:bg-[#ea580c] transition cursor-pointer disabled:opacity-50"
+                    className="flex-1 py-2 px-3 rounded-xl bg-[#FF6B2C] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer disabled:opacity-50"
                   >
                     Auto-Run Full Saga
                   </button>
@@ -1393,7 +1393,7 @@ COMMIT;
               {/* Saga Steps Visualizer */}
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 mb-6">
                 {sagaStepsState.map((step) => {
-                  let badgeBg = "bg-stone-100 text-stone-600 border-stone-200";
+                  let badgeBg = "bg-[#F4F4F5] text-[#555555] border-[#E5E5E5]";
                   if (step.status === "COMMITTED") badgeBg = "bg-emerald-50 text-emerald-800 border-emerald-300";
                   if (step.status === "FAILED") badgeBg = "bg-red-50 text-red-800 border-red-300";
                   if (step.status === "COMPENSATED") badgeBg = "bg-amber-50 text-amber-800 border-amber-300";
@@ -1402,18 +1402,18 @@ COMMIT;
                     <div
                       key={step.id}
                       className={`p-3.5 rounded-2xl border transition-all ${
-                        sagaCurrentStep === step.id ? "ring-2 ring-orange-500 shadow-xs" : "border-stone-200 bg-[#faf8f4]"
+                        sagaCurrentStep === step.id ? "ring-2 ring-orange-500 shadow-xs" : "border-[#E5E5E5] bg-[#faf8f4]"
                       }`}
                     >
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-[10px] font-mono font-bold text-stone-500">Step {step.id}</span>
+                        <span className="text-[10px] font-mono font-bold text-[#6B6B6B]">Step {step.id}</span>
                         <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border ${badgeBg}`}>
                           {step.status}
                         </span>
                       </div>
-                      <h4 className="font-bold text-xs text-stone-900">{step.name}</h4>
-                      <span className="text-[11px] text-stone-500 block mt-0.5">{step.service}</span>
-                      <div className="mt-3 pt-2 border-t border-stone-200/60 text-[10px] text-stone-500">
+                      <h4 className="font-bold text-xs text-[#111111]">{step.name}</h4>
+                      <span className="text-[11px] text-[#6B6B6B] block mt-0.5">{step.service}</span>
+                      <div className="mt-3 pt-2 border-t border-[#E5E5E5]/60 text-[10px] text-[#6B6B6B]">
                         Compensator: <strong>{step.comp}</strong>
                       </div>
                     </div>
@@ -1422,16 +1422,16 @@ COMMIT;
               </div>
 
               {/* Console Logs */}
-              <div className="rounded-2xl border border-stone-200 bg-stone-900 p-4 font-mono text-xs text-stone-100">
-                <div className="flex items-center justify-between mb-2 pb-2 border-b border-stone-800">
-                  <span className="text-stone-400 font-bold text-[11px]">Saga Orchestrator Audit Log</span>
-                  <span className="text-[10px] px-2 py-0.5 rounded bg-stone-800 text-orange-400 font-bold">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-[#111111] p-4 font-mono text-xs text-neutral-100">
+                <div className="flex items-center justify-between mb-2 pb-2 border-b border-[#111111]">
+                  <span className="text-neutral-400 font-bold text-[11px]">Saga Orchestrator Audit Log</span>
+                  <span className="text-[10px] px-2 py-0.5 rounded bg-[#262626] text-orange-400 font-bold">
                     State: {sagaStatus}
                   </span>
                 </div>
                 <div className="space-y-1.5 max-h-40 overflow-y-auto">
                   {sagaLogs.length === 0 ? (
-                    <span className="text-stone-500">Ready to execute. Click &quot;Execute Step 1&quot; or &quot;Auto-Run Full Saga&quot;.</span>
+                    <span className="text-[#6B6B6B]">Ready to execute. Click &quot;Execute Step 1&quot; or &quot;Auto-Run Full Saga&quot;.</span>
                   ) : (
                     sagaLogs.map((log, i) => (
                       <div
@@ -1443,7 +1443,7 @@ COMMIT;
                             ? "text-emerald-400"
                             : log.includes("[COMPENSAT")
                             ? "text-amber-400"
-                            : "text-stone-300"
+                            : "text-neutral-300"
                         }`}
                       >
                         {log}
@@ -1455,23 +1455,23 @@ COMMIT;
             </div>
 
             {/* SIMULATOR 2: IDEMPOTENCY KEY & LOST-RESPONSE REPLAYER */}
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4 mb-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div>
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
                     Interactive Simulator 2
                   </span>
-                  <h3 className="text-lg sm:text-xl font-extrabold text-stone-900">
+                  <h3 className="text-lg sm:text-xl font-extrabold text-[#111111]">
                     Idempotency Key &amp; Lost-Response Replay Simulator
                   </h3>
-                  <p className="text-xs text-stone-600 mt-0.5">
+                  <p className="text-xs text-[#555555] mt-0.5">
                     Test client retry behavior when an HTTP 200 is dropped on the return path. Observe how the idempotency middleware returns cached JSON without duplicate DB mutations.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={resetIdempSim}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-bold text-stone-700 hover:bg-stone-100 transition cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-xs font-bold text-[#555555] hover:bg-[#F4F4F5] transition cursor-pointer"
                 >
                   <RotateCcw size={13} />
                   <span>Reset</span>
@@ -1481,21 +1481,21 @@ COMMIT;
               {/* Controls */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
                 <div>
-                  <label className="text-xs font-bold text-stone-700 block mb-1">Idempotency-Key Header:</label>
+                  <label className="text-xs font-bold text-[#555555] block mb-1">Idempotency-Key Header:</label>
                   <input
                     type="text"
                     value={idempKey}
                     onChange={(e) => setIdempKey(e.target.value)}
-                    className="w-full p-2 text-xs rounded-xl border border-stone-200 bg-stone-50 font-mono text-stone-800"
+                    className="w-full p-2 text-xs rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] font-mono text-[#111111]"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-stone-700 block mb-1">Payload Score:</label>
+                  <label className="text-xs font-bold text-[#555555] block mb-1">Payload Score:</label>
                   <input
                     type="number"
                     value={candidateScore}
                     onChange={(e) => setCandidateScore(Number(e.target.value))}
-                    className="w-full p-2 text-xs rounded-xl border border-stone-200 bg-stone-50 font-mono text-stone-800"
+                    className="w-full p-2 text-xs rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] font-mono text-[#111111]"
                   />
                 </div>
                 <div className="flex items-center gap-2 pt-6">
@@ -1506,7 +1506,7 @@ COMMIT;
                     onChange={(e) => setSimulateLostAck(e.target.checked)}
                     className="rounded text-orange-600 focus:ring-orange-500 cursor-pointer"
                   />
-                  <label htmlFor="lostAckCheck" className="text-xs font-bold text-stone-700 cursor-pointer">
+                  <label htmlFor="lostAckCheck" className="text-xs font-bold text-[#555555] cursor-pointer">
                     Simulate Lost Response on Attempt 1
                   </label>
                 </div>
@@ -1517,7 +1517,7 @@ COMMIT;
                 <button
                   type="button"
                   onClick={() => handleSendIdempotentRequest(false)}
-                  className="px-4 py-2 rounded-xl bg-stone-900 text-white text-xs font-bold hover:bg-stone-800 transition cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#262626] transition cursor-pointer"
                 >
                   Send POST /interviews/complete (Retry)
                 </button>
@@ -1532,35 +1532,35 @@ COMMIT;
 
               {/* State Comparison Card */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-                <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                  <span className="text-[10px] font-mono uppercase text-stone-500 font-bold block">Client Requests Sent</span>
-                  <span className="text-xl font-extrabold text-stone-900 mt-1 block">{serverState.attempts}</span>
-                  <span className="text-[11px] text-stone-500">Total client HTTP attempts</span>
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                  <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold block">Client Requests Sent</span>
+                  <span className="text-xl font-extrabold text-[#111111] mt-1 block">{serverState.attempts}</span>
+                  <span className="text-[11px] text-[#6B6B6B]">Total client HTTP attempts</span>
                 </div>
-                <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                  <span className="text-[10px] font-mono uppercase text-stone-500 font-bold block">DB Records Created</span>
-                  <span className="text-xl font-extrabold text-stone-900 mt-1 block">{serverState.dbRows}</span>
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                  <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold block">DB Records Created</span>
+                  <span className="text-xl font-extrabold text-[#111111] mt-1 block">{serverState.dbRows}</span>
                   <span className="text-[11px] text-emerald-600 font-bold">
                     {serverState.dbRows <= 1 ? "Zero duplicate records!" : "Duplicate detected!"}
                   </span>
                 </div>
-                <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                  <span className="text-[10px] font-mono uppercase text-stone-500 font-bold block">Active Payload Hash</span>
-                  <span className="text-xs font-mono font-bold text-stone-800 mt-1 block truncate">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                  <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold block">Active Payload Hash</span>
+                  <span className="text-xs font-mono font-bold text-[#111111] mt-1 block truncate">
                     {currentPayloadHash}
                   </span>
-                  <span className="text-[11px] text-stone-500">SHA-256 payload fingerprint</span>
+                  <span className="text-[11px] text-[#6B6B6B]">SHA-256 payload fingerprint</span>
                 </div>
               </div>
 
               {/* Logs */}
-              <div className="rounded-2xl border border-stone-200 bg-stone-900 p-4 font-mono text-xs text-stone-100">
-                <div className="font-bold text-[11px] text-stone-400 mb-2 pb-2 border-b border-stone-800">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-[#111111] p-4 font-mono text-xs text-neutral-100">
+                <div className="font-bold text-[11px] text-neutral-400 mb-2 pb-2 border-b border-[#111111]">
                   Idempotency Middleware Traffic Stream
                 </div>
                 <div className="space-y-1.5 max-h-36 overflow-y-auto">
                   {serverState.logs.length === 0 ? (
-                    <span className="text-stone-500">No requests sent yet. Click &quot;Send POST&quot; to test.</span>
+                    <span className="text-[#6B6B6B]">No requests sent yet. Click &quot;Send POST&quot; to test.</span>
                   ) : (
                     serverState.logs.map((log, i) => (
                       <div
@@ -1572,7 +1572,7 @@ COMMIT;
                             ? "text-emerald-400 font-bold"
                             : log.includes("[NETWORK DROP")
                             ? "text-amber-400"
-                            : "text-stone-300"
+                            : "text-neutral-300"
                         }`}
                       >
                         {log}
@@ -1584,23 +1584,23 @@ COMMIT;
             </div>
 
             {/* SIMULATOR 3: OCC VERSION CHECKER */}
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4 mb-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div>
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
                     Interactive Simulator 3
                   </span>
-                  <h3 className="text-lg sm:text-xl font-extrabold text-stone-900">
+                  <h3 className="text-lg sm:text-xl font-extrabold text-[#111111]">
                     Concurrency Guard: OCC Version Check vs. Pessimistic Locking
                   </h3>
-                  <p className="text-xs text-stone-600 mt-0.5">
+                  <p className="text-xs text-[#555555] mt-0.5">
                     Simulate Worker A and Worker B attempting to finalize the same interview simultaneously.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={resetOccSim}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-bold text-stone-700 hover:bg-stone-100 transition cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-xs font-bold text-[#555555] hover:bg-[#F4F4F5] transition cursor-pointer"
                 >
                   <RotateCcw size={13} />
                   <span>Reset</span>
@@ -1615,7 +1615,7 @@ COMMIT;
                   className={`px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                     concurrencyMode === "occ"
                       ? "bg-orange-600 text-white"
-                      : "bg-[#faf8f4] border border-stone-200 text-stone-700 hover:bg-stone-100"
+                      : "bg-[#faf8f4] border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                   }`}
                 >
                   Optimistic Concurrency Control (OCC)
@@ -1625,8 +1625,8 @@ COMMIT;
                   onClick={() => setConcurrencyMode("pessimistic")}
                   className={`px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                     concurrencyMode === "pessimistic"
-                      ? "bg-stone-900 text-white"
-                      : "bg-[#faf8f4] border border-stone-200 text-stone-700 hover:bg-stone-100"
+                      ? "bg-[#111111] text-white"
+                      : "bg-[#faf8f4] border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                   }`}
                 >
                   Pessimistic Locking (SELECT FOR UPDATE)
@@ -1635,18 +1635,18 @@ COMMIT;
 
               {/* Record State Display */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-                <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                  <span className="text-[10px] font-mono uppercase text-stone-500 font-bold block">Interview ID</span>
-                  <span className="text-lg font-bold text-stone-900 mt-1 block">interview_101</span>
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                  <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold block">Interview ID</span>
+                  <span className="text-lg font-bold text-[#111111] mt-1 block">interview_101</span>
                 </div>
-                <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                  <span className="text-[10px] font-mono uppercase text-stone-500 font-bold block">Status</span>
-                  <span className="text-lg font-bold text-stone-900 mt-1 block font-mono">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                  <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold block">Status</span>
+                  <span className="text-lg font-bold text-[#111111] mt-1 block font-mono">
                     {interviewRecordStatus}
                   </span>
                 </div>
-                <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                  <span className="text-[10px] font-mono uppercase text-stone-500 font-bold block">Current Version</span>
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                  <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold block">Current Version</span>
                   <span className="text-lg font-bold text-orange-600 mt-1 block font-mono">
                     version = {recordVersion}
                   </span>
@@ -1657,20 +1657,20 @@ COMMIT;
                 <button
                   type="button"
                   onClick={handleSimulateConcurrentWrites}
-                  className="px-4 py-2 rounded-xl bg-stone-900 text-white text-xs font-bold hover:bg-stone-800 transition cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#262626] transition cursor-pointer"
                 >
                   Fire Concurrent Finalize Requests (Worker A &amp; Worker B)
                 </button>
               </div>
 
               {/* OCC Logs */}
-              <div className="rounded-2xl border border-stone-200 bg-stone-900 p-4 font-mono text-xs text-stone-100">
-                <div className="font-bold text-[11px] text-stone-400 mb-2 pb-2 border-b border-stone-800">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-[#111111] p-4 font-mono text-xs text-neutral-100">
+                <div className="font-bold text-[11px] text-neutral-400 mb-2 pb-2 border-b border-[#111111]">
                   Database Lock &amp; Mutation Execution Log
                 </div>
                 <div className="space-y-1.5 max-h-36 overflow-y-auto">
                   {occLogs.length === 0 ? (
-                    <span className="text-stone-500">Ready to simulate. Click button above.</span>
+                    <span className="text-[#6B6B6B]">Ready to simulate. Click button above.</span>
                   ) : (
                     occLogs.map((log, i) => (
                       <div
@@ -1680,7 +1680,7 @@ COMMIT;
                             ? "text-red-400 font-bold"
                             : log.includes("[WORKER A")
                             ? "text-emerald-400"
-                            : "text-stone-300"
+                            : "text-neutral-300"
                         }`}
                       >
                         {log}
@@ -1698,14 +1698,14 @@ COMMIT;
         ====================================================================== */}
         {activeTab === "qa" && (
           <div className="space-y-6">
-            <div className="border-b border-stone-200 pb-4 mb-4">
+            <div className="border-b border-[#E5E5E5] pb-4 mb-4">
               <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                 Senior Staff &amp; Principal Questions
               </span>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                 Distributed Transactions, Sagas &amp; Idempotency Interview Scenarios
               </h2>
-              <p className="text-xs sm:text-sm text-stone-600 mt-1">
+              <p className="text-xs sm:text-sm text-[#555555] mt-1">
                 Real-world architectural trade-offs asked at Google, Meta, Stripe, and AWS system design interviews.
               </p>
             </div>
@@ -1752,7 +1752,7 @@ COMMIT;
               return (
                 <div
                   key={qa.id}
-                  className="rounded-2xl border border-stone-200 bg-white p-5 shadow-2xs transition"
+                  className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-2xs transition"
                 >
                   <button
                     type="button"
@@ -1763,15 +1763,15 @@ COMMIT;
                       <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-orange-100 font-mono text-xs font-bold text-orange-700">
                         ?
                       </span>
-                      <h3 className="font-bold text-stone-900 text-sm sm:text-base">{qa.q}</h3>
+                      <h3 className="font-bold text-[#111111] text-sm sm:text-base">{qa.q}</h3>
                     </div>
-                    <span className="text-stone-400 font-mono text-xs font-bold">
+                    <span className="text-neutral-400 font-mono text-xs font-bold">
                       {isExpanded ? "−" : "+"}
                     </span>
                   </button>
 
                   <AccordionPanel isOpen={Boolean(isExpanded)}>
-                    <div className="mt-4 pt-4 border-t border-stone-100 text-xs sm:text-sm text-stone-700 leading-relaxed whitespace-pre-line pl-9">
+                    <div className="mt-4 pt-4 border-t border-[#E5E5E5] text-xs sm:text-sm text-[#555555] leading-relaxed whitespace-pre-line pl-9">
                       {qa.answer}
                     </div>
                   </AccordionPanel>
@@ -1786,22 +1786,22 @@ COMMIT;
         ====================================================================== */}
         {activeTab === "project" && (
           <div className="space-y-6">
-            <div className="border-b border-stone-200 pb-4 mb-4">
+            <div className="border-b border-[#E5E5E5] pb-4 mb-4">
               <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                 Production Engineering Milestone
               </span>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                 Final Project: Resilient Distributed Workflow &amp; Idempotent API Gateway
               </h2>
-              <p className="text-xs sm:text-sm text-stone-600 mt-1">
+              <p className="text-xs sm:text-sm text-[#555555] mt-1">
                 Build, simulate, and verify a complete fault-tolerant workflow implementing OCC, Sagas, Idempotency Keys, and the Dual-Boundary Outbox/Inbox architecture.
               </p>
             </div>
 
             {/* Progress Bar */}
-            <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
               <div className="flex items-center justify-between text-xs font-bold mb-2">
-                <span className="text-stone-700">Lab Deliverables Completion:</span>
+                <span className="text-[#555555]">Lab Deliverables Completion:</span>
                 <span className="text-orange-600 font-mono">
                   {Math.round(
                     (Object.values(projectChecklist).filter(Boolean).length /
@@ -1811,9 +1811,9 @@ COMMIT;
                   %
                 </span>
               </div>
-              <div className="w-full bg-stone-100 h-2.5 rounded-full overflow-hidden">
+              <div className="w-full bg-[#F4F4F5] h-2.5 rounded-full overflow-hidden">
                 <div
-                  className="bg-[#f97316] h-full transition-all duration-300"
+                  className="bg-[#FF6B2C] h-full transition-all duration-300"
                   style={{
                     width: `${
                       (Object.values(projectChecklist).filter(Boolean).length /
@@ -1899,8 +1899,8 @@ COMMIT;
                   ],
                 },
               ].map((sec, idx) => (
-                <div key={idx} className="rounded-2xl border border-stone-200 bg-white p-5 shadow-2xs">
-                  <h4 className="font-extrabold text-stone-900 text-sm mb-3 text-orange-600 font-mono">
+                <div key={idx} className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-2xs">
+                  <h4 className="font-extrabold text-[#111111] text-sm mb-3 text-orange-600 font-mono">
                     {sec.phase}
                   </h4>
                   <div className="space-y-3">
@@ -1908,7 +1908,7 @@ COMMIT;
                       <div
                         key={item.key}
                         onClick={() => toggleChecklist(item.key)}
-                        className="flex items-start gap-3 p-3 rounded-xl border border-stone-100 bg-[#faf8f4] hover:bg-stone-100 transition cursor-pointer"
+                        className="flex items-start gap-3 p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] hover:bg-[#F4F4F5] transition cursor-pointer"
                       >
                         <input
                           type="checkbox"
@@ -1917,8 +1917,8 @@ COMMIT;
                           className="mt-0.5 rounded text-orange-600 focus:ring-orange-500 cursor-pointer"
                         />
                         <div>
-                          <span className="font-bold text-xs text-stone-900 block">{item.title}</span>
-                          <span className="text-xs text-stone-600 mt-0.5 block">{item.desc}</span>
+                          <span className="font-bold text-xs text-[#111111] block">{item.title}</span>
+                          <span className="text-xs text-[#555555] mt-0.5 block">{item.desc}</span>
                         </div>
                       </div>
                     ))}
@@ -1934,14 +1934,14 @@ COMMIT;
         ====================================================================== */}
         {activeTab === "assessment" && (
           <div className="space-y-6">
-            <div className="border-b border-stone-200 pb-4 mb-4">
+            <div className="border-b border-[#E5E5E5] pb-4 mb-4">
               <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                 Verification &amp; Mastery
               </span>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                 Module 13 Knowledge Check: Sagas, Transactions &amp; Idempotency
               </h2>
-              <p className="text-xs sm:text-sm text-stone-600 mt-1">
+              <p className="text-xs sm:text-sm text-[#555555] mt-1">
                 Evaluate your architectural comprehension of distributed transaction boundaries and fault tolerance.
               </p>
             </div>
@@ -1956,20 +1956,20 @@ COMMIT;
                 return (
                   <div
                     key={q.id}
-                    className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-xs"
+                    className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs"
                   >
                     <div className="flex items-start gap-3 mb-4">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-stone-900 font-mono text-xs font-bold text-white">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#111111] font-mono text-xs font-bold text-white">
                         {q.id}
                       </span>
-                      <h3 className="font-bold text-stone-900 text-sm sm:text-base leading-snug">
+                      <h3 className="font-bold text-[#111111] text-sm sm:text-base leading-snug">
                         {q.question}
                       </h3>
                     </div>
 
                     <div className="space-y-2 pl-9">
                       {q.options.map((opt, idx) => {
-                        let optBg = "border-stone-200 bg-[#faf8f4] text-stone-700 hover:bg-stone-100";
+                        let optBg = "border-[#E5E5E5] bg-[#faf8f4] text-[#555555] hover:bg-[#F4F4F5]";
                         if (quizSubmitted) {
                           if (idx === q.correct) {
                             optBg = "border-emerald-300 bg-emerald-50 text-emerald-950 font-bold";
@@ -1993,7 +1993,7 @@ COMMIT;
                     </div>
 
                     {quizSubmitted && (
-                      <div className="mt-4 pt-3 border-t border-stone-100 pl-9 text-xs text-stone-600 leading-relaxed">
+                      <div className="mt-4 pt-3 border-t border-[#E5E5E5] pl-9 text-xs text-[#555555] leading-relaxed">
                         <strong className={isCorrect ? "text-emerald-700" : "text-red-700"}>
                           {isCorrect ? "✓ Correct!" : "✗ Incorrect."}
                         </strong>{" "}
@@ -2006,10 +2006,10 @@ COMMIT;
             </div>
 
             {/* Submit / Reset Actions */}
-            <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs flex items-center justify-between flex-wrap gap-4">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs flex items-center justify-between flex-wrap gap-4">
               <div>
                 {quizSubmitted ? (
-                  <div className="text-xs sm:text-sm font-bold text-stone-900">
+                  <div className="text-xs sm:text-sm font-bold text-[#111111]">
                     Your Score:{" "}
                     <span className="text-orange-600 font-mono text-base">
                       {calculateScore()} / {quizQuestions.length}
@@ -2017,7 +2017,7 @@ COMMIT;
                     ({Math.round((calculateScore() / quizQuestions.length) * 100)}%)
                   </div>
                 ) : (
-                  <div className="text-xs text-stone-500">
+                  <div className="text-xs text-[#6B6B6B]">
                     Answer all 6 questions before submitting for feedback.
                   </div>
                 )}
@@ -2028,7 +2028,7 @@ COMMIT;
                   <button
                     type="button"
                     onClick={resetQuiz}
-                    className="px-4 py-2 rounded-xl border border-stone-200 bg-stone-50 text-xs font-bold text-stone-700 hover:bg-stone-100 transition cursor-pointer"
+                    className="px-4 py-2 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] text-xs font-bold text-[#555555] hover:bg-[#F4F4F5] transition cursor-pointer"
                   >
                     Retake Quiz
                   </button>
@@ -2037,7 +2037,7 @@ COMMIT;
                     type="button"
                     onClick={() => setQuizSubmitted(true)}
                     disabled={Object.keys(selectedAnswers).length < quizQuestions.length}
-                    className="px-5 py-2.5 rounded-xl bg-[#f97316] text-white text-xs font-bold hover:bg-[#ea580c] transition cursor-pointer disabled:opacity-50"
+                    className="px-5 py-2.5 rounded-xl bg-[#FF6B2C] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer disabled:opacity-50"
                   >
                     Submit Answers
                   </button>
@@ -2052,14 +2052,14 @@ COMMIT;
         ====================================================================== */}
         {activeTab === "reading" && (
           <div className="space-y-6">
-            <div className="border-b border-stone-200 pb-4 mb-4">
+            <div className="border-b border-[#E5E5E5] pb-4 mb-4">
               <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
                 Academic &amp; Industry Literature
               </span>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
                 Seminal Papers, RFCs &amp; Architecture Documentation
               </h2>
-              <p className="text-xs sm:text-sm text-stone-600 mt-1">
+              <p className="text-xs sm:text-sm text-[#555555] mt-1">
                 The authoritative foundations of distributed atomic commitments, compensating workflows, and reliable API design.
               </p>
             </div>
@@ -2128,19 +2128,19 @@ COMMIT;
                   href={paper.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-5 rounded-2xl border border-stone-200 bg-white hover:border-orange-300 hover:shadow-xs transition group flex flex-col justify-between"
+                  className="p-5 rounded-2xl border border-[#E5E5E5] bg-white hover:border-orange-300 hover:shadow-xs transition group flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-center justify-between text-[10px] font-mono text-stone-500 mb-2">
+                    <div className="flex items-center justify-between text-[10px] font-mono text-[#6B6B6B] mb-2">
                       <span className="font-bold text-orange-600">Resource {paper.id}</span>
                       <span>{paper.source}</span>
                     </div>
-                    <h4 className="font-bold text-sm text-stone-900 group-hover:text-orange-600 transition">
+                    <h4 className="font-bold text-sm text-[#111111] group-hover:text-orange-600 transition">
                       {paper.title}
                     </h4>
-                    <p className="text-xs text-stone-600 mt-2 leading-relaxed">{paper.focus}</p>
+                    <p className="text-xs text-[#555555] mt-2 leading-relaxed">{paper.focus}</p>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs font-bold text-orange-600">
+                  <div className="mt-4 pt-3 border-t border-[#E5E5E5] flex items-center justify-between text-xs font-bold text-orange-600">
                     <span>Read Paper / Architecture Guide</span>
                     <ExternalLink size={13} />
                   </div>
@@ -2154,10 +2154,10 @@ COMMIT;
                 <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 block">
                   What You Mastered in Module 13
                 </span>
-                <span className="text-sm font-bold text-stone-900 block mt-0.5">
+                <span className="text-sm font-bold text-[#111111] block mt-0.5">
                   Transactions, Distributed Transactions, Sagas &amp; Idempotency
                 </span>
-                <span className="text-xs text-stone-600 block mt-0.5">
+                <span className="text-xs text-[#555555] block mt-0.5">
                   You now know how to architect distributed transactions using Sagas with compensating actions, enforce OCC concurrency guards, design idempotent APIs with payload hashes, and implement the dual-boundary Outbox + Inbox pattern.
                 </span>
               </div>
@@ -2180,7 +2180,7 @@ COMMIT;
                 <button
                   type="button"
                   onClick={() => navigate("/learning/system-design/traffic")}
-                  className="flex items-center gap-1.5 rounded-xl bg-[#f97316] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#ea580c] transition cursor-pointer"
+                  className="flex items-center gap-1.5 rounded-xl bg-[#FF6B2C] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#C2410C] transition cursor-pointer"
                 >
                   <span>Start Module 14 (Load Balancing &amp; Traffic)</span>
                   <ArrowRight size={14} />

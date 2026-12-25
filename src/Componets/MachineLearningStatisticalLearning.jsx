@@ -411,36 +411,36 @@ export default function MachineLearningStatisticalLearning() {
   }, [quizQuestions, selectedAnswers]);
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col antialiased selection:bg-[#f97316] selection:text-white pb-24">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col antialiased selection:bg-[#FF6B2C] selection:text-white pb-24">
       {/* Top Navigation */}
       <ModuleNav track="ml" activeModuleId="advanced-statistical-learning" />
 
       {/* Main Content Container */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8 flex-1">
         {/* Hero Card */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
           <div className="relative z-10 space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-orange-50 text-orange-700 border border-orange-200">
               <Brain size={14} />
               <span>Module 21 &bull; Advanced Machine Learning &amp; Research</span>
             </div>
 
-            <h1 className="text-2xl sm:text-4xl font-black text-stone-900 tracking-tight">
+            <h1 className="text-2xl sm:text-4xl font-black text-[#111111] tracking-tight">
               Advanced Statistical Learning &amp; ML Research
             </h1>
 
-            <p className="text-stone-600 text-xs sm:text-sm max-w-3xl leading-relaxed">
+            <p className="text-[#555555] text-xs sm:text-sm max-w-3xl leading-relaxed">
               Dive deep into the mathematical theory and scientific research methodology behind modern machine learning. Master Empirical Risk Minimization (ERM), Generalization Bounds, Bias-Variance Decomposition, PAC Learning, VC Dimension, Structural Risk Minimization (SRM), Regularization Theory, Semi-Supervised Self-Training, Active Learning, and Reproducible ML Research.
             </p>
 
             {/* Dual Tabs: Curriculum vs Interactive Workbench */}
-            <div className="flex items-center gap-2 pt-4 border-t border-stone-200">
+            <div className="flex items-center gap-2 pt-4 border-t border-[#E5E5E5]">
               <button
                 onClick={() => setActiveTab("curriculum")}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                   activeTab === "curriculum"
                     ? "bg-orange-600 text-white shadow-xs"
-                    : "text-stone-600 hover:bg-stone-100"
+                    : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
                 <BookOpen size={16} />
@@ -451,7 +451,7 @@ export default function MachineLearningStatisticalLearning() {
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                   activeTab === "workbench"
                     ? "bg-orange-600 text-white shadow-xs"
-                    : "text-stone-600 hover:bg-stone-100"
+                    : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
                 <Terminal size={16} />
@@ -468,13 +468,13 @@ export default function MachineLearningStatisticalLearning() {
         {activeTab === "workbench" && (
           <div className="space-y-6">
             {/* Workbench Sub-navigation */}
-            <div className="flex flex-wrap gap-2 p-1.5 bg-white rounded-2xl border border-[#e7e3da] shadow-xs">
+            <div className="flex flex-wrap gap-2 p-1.5 bg-white rounded-2xl border border-[#E5E5E5] shadow-xs">
               <button
                 onClick={() => setActiveWorkbenchTab("erm_srm")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "erm_srm"
                     ? "bg-orange-600 text-white shadow-xs"
-                    : "text-stone-600 hover:bg-stone-100"
+                    : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
                 <Scale size={15} />
@@ -485,7 +485,7 @@ export default function MachineLearningStatisticalLearning() {
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "self_training"
                     ? "bg-orange-600 text-white shadow-xs"
-                    : "text-stone-600 hover:bg-stone-100"
+                    : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
                 <Share2 size={15} />
@@ -496,7 +496,7 @@ export default function MachineLearningStatisticalLearning() {
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "active_learning"
                     ? "bg-orange-600 text-white shadow-xs"
-                    : "text-stone-600 hover:bg-stone-100"
+                    : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
                 <Eye size={15} />
@@ -507,7 +507,7 @@ export default function MachineLearningStatisticalLearning() {
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "quiz"
                     ? "bg-orange-600 text-white shadow-xs"
-                    : "text-stone-600 hover:bg-stone-100"
+                    : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
                 <HelpCircle size={15} />
@@ -517,21 +517,21 @@ export default function MachineLearningStatisticalLearning() {
 
             {/* LAB 1: ERM VS SRM SIMULATOR */}
             {activeWorkbenchTab === "erm_srm" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
                 <div>
                   <span className="text-xs font-mono font-bold text-orange-600 uppercase">Interactive Lab 1</span>
-                  <h2 className="text-xl sm:text-2xl font-black text-stone-900 tracking-tight">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                     Empirical Risk vs Structural Risk Minimization (ERM vs SRM)
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                  <p className="text-xs sm:text-sm text-[#555555] mt-1">
                     Tune model polynomial complexity d, sample size N, and confidence tolerance &delta;. Observe how pure ERM pushes training loss to 0, while SRM minimizes the total generalization bound, exposing the classic U-shaped true risk curve.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                   {/* Controls */}
-                  <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-4 text-xs">
-                    <span className="font-bold text-stone-800 uppercase tracking-wider block">
+                  <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4 text-xs">
+                    <span className="font-bold text-[#111111] uppercase tracking-wider block">
                       Hypothesis &amp; Sample Controls
                     </span>
 
@@ -582,8 +582,8 @@ export default function MachineLearningStatisticalLearning() {
                       />
                     </div>
 
-                    <div className="pt-2 border-t border-stone-200 space-y-2">
-                      <div className="text-[11px] font-bold text-stone-700">Diagnostic Status:</div>
+                    <div className="pt-2 border-t border-[#E5E5E5] space-y-2">
+                      <div className="text-[11px] font-bold text-[#555555]">Diagnostic Status:</div>
                       <div className={`p-2.5 rounded-xl border font-bold text-xs ${srmData.regimeColor}`}>
                         {srmData.regime}
                       </div>
@@ -594,32 +594,32 @@ export default function MachineLearningStatisticalLearning() {
                   <div className="lg:col-span-2 space-y-4">
                     {/* Metrics Banner */}
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
-                      <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                        <span className="text-stone-500 block text-[10px] uppercase">Empirical Risk R_emp</span>
+                      <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <span className="text-[#6B6B6B] block text-[10px] uppercase">Empirical Risk R_emp</span>
                         <span className="text-base font-bold text-emerald-700">{srmData.current.trainLoss.toFixed(3)}</span>
                       </div>
-                      <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                        <span className="text-stone-500 block text-[10px] uppercase">VC Capacity Penalty</span>
-                        <span className="text-base font-bold text-purple-700">{srmData.current.penalty.toFixed(3)}</span>
+                      <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <span className="text-[#6B6B6B] block text-[10px] uppercase">VC Capacity Penalty</span>
+                        <span className="text-base font-bold text-[#C2410C]">{srmData.current.penalty.toFixed(3)}</span>
                       </div>
-                      <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                        <span className="text-stone-500 block text-[10px] uppercase">SRM Bound R(h) &le;</span>
+                      <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <span className="text-[#6B6B6B] block text-[10px] uppercase">SRM Bound R(h) &le;</span>
                         <span className="text-base font-bold text-orange-600">{srmData.current.srmBound.toFixed(3)}</span>
                       </div>
-                      <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                        <span className="text-stone-500 block text-[10px] uppercase">True Risk R(h)</span>
-                        <span className="text-base font-bold text-stone-900">{srmData.current.trueRisk.toFixed(3)}</span>
+                      <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <span className="text-[#6B6B6B] block text-[10px] uppercase">True Risk R(h)</span>
+                        <span className="text-base font-bold text-[#111111]">{srmData.current.trueRisk.toFixed(3)}</span>
                       </div>
                     </div>
 
                     {/* SVG Chart */}
-                    <div className="p-4 rounded-2xl bg-stone-900 border border-stone-800 text-white">
-                      <div className="flex justify-between items-center text-xs text-stone-400 mb-2 font-mono">
+                    <div className="p-4 rounded-2xl bg-[#111111] border border-[#111111] text-white">
+                      <div className="flex justify-between items-center text-xs text-neutral-400 mb-2 font-mono">
                         <span>Risk Curves vs. Hypothesis Complexity (d = 1 .. 10)</span>
                         <div className="flex gap-4">
                           <span className="flex items-center gap-1.5"><span className="w-2.5 h-0.5 bg-emerald-400 inline-block"></span> Training Loss R_emp</span>
-                          <span className="flex items-center gap-1.5"><span className="w-2.5 h-0.5 bg-blue-400 inline-block"></span> True Risk R(h)</span>
-                          <span className="flex items-center gap-1.5"><span className="w-2.5 h-0.5 bg-purple-400 inline-block"></span> SRM Bound</span>
+                          <span className="flex items-center gap-1.5"><span className="w-2.5 h-0.5 bg-[#71717A] inline-block"></span> True Risk R(h)</span>
+                          <span className="flex items-center gap-1.5"><span className="w-2.5 h-0.5 bg-[#FF6B2C] inline-block"></span> SRM Bound</span>
                         </div>
                       </div>
 
@@ -681,8 +681,8 @@ export default function MachineLearningStatisticalLearning() {
                           const cyTrue = 140 - (srmData.current.trueRisk / 1.5) * 120;
                           return (
                             <g>
-                              <line x1={cx} y1="10" x2={cx} y2="140" stroke="#f97316" strokeWidth="1.5" strokeDasharray="2,2" />
-                              <circle cx={cx} cy={cyTrue} r="5" fill="#f97316" />
+                              <line x1={cx} y1="10" x2={cx} y2="140" stroke="#FF6B2C" strokeWidth="1.5" strokeDasharray="2,2" />
+                              <circle cx={cx} cy={cyTrue} r="5" fill="#FF6B2C" />
                             </g>
                           );
                         })()}
@@ -714,21 +714,21 @@ export default function MachineLearningStatisticalLearning() {
 
             {/* LAB 2: SELF-TRAINING & PSEUDO-LABELING EXPLORER */}
             {activeWorkbenchTab === "self_training" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
                 <div>
                   <span className="text-xs font-mono font-bold text-orange-600 uppercase">Interactive Lab 2</span>
-                  <h2 className="text-xl sm:text-2xl font-black text-stone-900 tracking-tight">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                     Semi-Supervised Self-Training &amp; Confirmation Bias Simulator
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                  <p className="text-xs sm:text-sm text-[#555555] mt-1">
                     Simulate how an algorithm bootstraps from a tiny labeled seed dataset. Tune the confidence threshold &tau; and step through iterations to observe pseudo-label acceptance and confirmation bias.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                   {/* Controls */}
-                  <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-4 text-xs">
-                    <span className="font-bold text-stone-800 uppercase tracking-wider block">
+                  <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4 text-xs">
+                    <span className="font-bold text-[#111111] uppercase tracking-wider block">
                       Self-Training Parameters
                     </span>
 
@@ -762,7 +762,7 @@ export default function MachineLearningStatisticalLearning() {
                         onChange={(e) => setConfThreshold(parseFloat(e.target.value))}
                         className="w-full accent-orange-600 cursor-pointer"
                       />
-                      <span className="text-[10px] text-stone-500">Only points with P(Y|x) &ge; &tau; are accepted as pseudo-labels.</span>
+                      <span className="text-[10px] text-[#6B6B6B]">Only points with P(Y|x) &ge; &tau; are accepted as pseudo-labels.</span>
                     </div>
 
                     <div>
@@ -778,7 +778,7 @@ export default function MachineLearningStatisticalLearning() {
                             className={`flex-1 py-1.5 rounded-lg font-bold text-xs cursor-pointer border ${
                               stIteration === step
                                 ? "bg-orange-600 text-white border-orange-600"
-                                : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                                : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                             }`}
                           >
                             {step === 0 ? "Init" : `It ${step}`}
@@ -802,20 +802,20 @@ export default function MachineLearningStatisticalLearning() {
                   <div className="lg:col-span-2 space-y-4">
                     {/* Status Stats */}
                     <div className="grid grid-cols-4 gap-2 text-xs font-mono">
-                      <div className="p-2.5 rounded-xl bg-stone-50 border border-stone-200">
-                        <span className="text-stone-500 block text-[10px]">Seed Labeled</span>
-                        <span className="text-base font-bold text-blue-700">{selfTrainingState.seedsTotal}</span>
+                      <div className="p-2.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <span className="text-[#6B6B6B] block text-[10px]">Seed Labeled</span>
+                        <span className="text-base font-bold text-[#555555]">{selfTrainingState.seedsTotal}</span>
                       </div>
-                      <div className="p-2.5 rounded-xl bg-stone-50 border border-stone-200">
-                        <span className="text-stone-500 block text-[10px]">Pseudo-Labeled</span>
+                      <div className="p-2.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <span className="text-[#6B6B6B] block text-[10px]">Pseudo-Labeled</span>
                         <span className="text-base font-bold text-emerald-700">{selfTrainingState.pseudoTotal}</span>
                       </div>
-                      <div className="p-2.5 rounded-xl bg-stone-50 border border-stone-200">
-                        <span className="text-stone-500 block text-[10px]">Unlabeled Pool</span>
-                        <span className="text-base font-bold text-stone-500">{selfTrainingState.unlabeledTotal}</span>
+                      <div className="p-2.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <span className="text-[#6B6B6B] block text-[10px]">Unlabeled Pool</span>
+                        <span className="text-base font-bold text-[#6B6B6B]">{selfTrainingState.unlabeledTotal}</span>
                       </div>
-                      <div className="p-2.5 rounded-xl bg-stone-50 border border-stone-200">
-                        <span className="text-stone-500 block text-[10px]">Corrupt Labels</span>
+                      <div className="p-2.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <span className="text-[#6B6B6B] block text-[10px]">Corrupt Labels</span>
                         <span className={`text-base font-bold ${selfTrainingState.errorTotal > 0 ? "text-red-600" : "text-emerald-700"}`}>
                           {selfTrainingState.errorTotal}
                         </span>
@@ -823,14 +823,14 @@ export default function MachineLearningStatisticalLearning() {
                     </div>
 
                     {/* 2D Scatter Plot Canvas */}
-                    <div className="p-4 rounded-2xl bg-stone-900 border border-stone-800 text-white">
-                      <div className="flex justify-between items-center text-xs text-stone-400 mb-2 font-mono">
+                    <div className="p-4 rounded-2xl bg-[#111111] border border-[#111111] text-white">
+                      <div className="flex justify-between items-center text-xs text-neutral-400 mb-2 font-mono">
                         <span>Feature Space (x1 vs x2)</span>
                         <div className="flex gap-3 text-[11px]">
-                          <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-blue-500 inline-block"></span> Class 0 Seed</span>
+                          <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-[#3F3F46] inline-block"></span> Class 0 Seed</span>
                           <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-orange-500 inline-block"></span> Class 1 Seed</span>
                           <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full border border-emerald-400 inline-block"></span> Pseudo-label</span>
-                          <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full border border-stone-600 inline-block"></span> Unlabeled</span>
+                          <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full border border-[#3F3F46] inline-block"></span> Unlabeled</span>
                         </div>
                       </div>
 
@@ -840,7 +840,7 @@ export default function MachineLearningStatisticalLearning() {
                         <line x1="0" y1="-120" x2="0" y2="120" stroke="#333" />
 
                         {/* Estimated Decision Boundary line (perpendicular to center vector) */}
-                        <line x1="-120" y1="120" x2="120" y2="-120" stroke="#f97316" strokeWidth="1.5" strokeDasharray="3,3" />
+                        <line x1="-120" y1="120" x2="120" y2="-120" stroke="#FF6B2C" strokeWidth="1.5" strokeDasharray="3,3" />
 
                         {/* Data Points */}
                         {selfTrainingState.points.map((pt) => {
@@ -848,7 +848,7 @@ export default function MachineLearningStatisticalLearning() {
                           const py = -pt.y * 50;
 
                           if (pt.status === "seed_labeled") {
-                            const fill = pt.assignedClass === 0 ? "#3b82f6" : "#f97316";
+                            const fill = pt.assignedClass === 0 ? "#3b82f6" : "#FF6B2C";
                             return (
                               <circle
                                 key={pt.id}
@@ -905,33 +905,33 @@ export default function MachineLearningStatisticalLearning() {
 
             {/* LAB 3: ACTIVE LEARNING QUERY STRATEGY SIMULATOR */}
             {activeWorkbenchTab === "active_learning" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
                 <div>
                   <span className="text-xs font-mono font-bold text-orange-600 uppercase">Interactive Lab 3</span>
-                  <h2 className="text-xl sm:text-2xl font-black text-stone-900 tracking-tight">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                     Active Learning Query Strategies &amp; Oracle Labeling
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                  <p className="text-xs sm:text-sm text-[#555555] mt-1">
                     Compare Least Confidence, Margin Sampling, and Shannon Entropy query strategies over an unlabeled pool of candidates. Observe which instances are chosen for oracle annotation to maximize label value.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                   {/* Controls */}
-                  <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-4 text-xs">
-                    <span className="font-bold text-stone-800 uppercase tracking-wider block">
+                  <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4 text-xs">
+                    <span className="font-bold text-[#111111] uppercase tracking-wider block">
                       Active Query Settings
                     </span>
 
                     <div>
-                      <div className="text-stone-700 font-bold mb-2">Query Heuristic Strategy:</div>
+                      <div className="text-[#555555] font-bold mb-2">Query Heuristic Strategy:</div>
                       <div className="space-y-1.5">
                         <button
                           onClick={() => setAlStrategy("margin")}
                           className={`w-full text-left p-2.5 rounded-xl border font-bold transition-all cursor-pointer ${
                             alStrategy === "margin"
                               ? "bg-orange-600 text-white border-orange-600"
-                              : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                              : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                           }`}
                         >
                           Margin Sampling (P1 &minus; P2)
@@ -941,7 +941,7 @@ export default function MachineLearningStatisticalLearning() {
                           className={`w-full text-left p-2.5 rounded-xl border font-bold transition-all cursor-pointer ${
                             alStrategy === "least_conf"
                               ? "bg-orange-600 text-white border-orange-600"
-                              : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                              : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                           }`}
                         >
                           Least Confidence (1 &minus; P_max)
@@ -951,7 +951,7 @@ export default function MachineLearningStatisticalLearning() {
                           className={`w-full text-left p-2.5 rounded-xl border font-bold transition-all cursor-pointer ${
                             alStrategy === "entropy"
                               ? "bg-orange-600 text-white border-orange-600"
-                              : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                              : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                           }`}
                         >
                           Shannon Entropy (&minus;&sum; p log p)
@@ -984,8 +984,8 @@ export default function MachineLearningStatisticalLearning() {
 
                   {/* Priority Ranked Candidates Table */}
                   <div className="lg:col-span-2 overflow-x-auto">
-                    <table className="w-full text-xs text-left text-stone-700 border border-stone-200 rounded-2xl overflow-hidden bg-white shadow-xs">
-                      <thead className="bg-stone-100 text-stone-800 font-bold border-b border-stone-200">
+                    <table className="w-full text-xs text-left text-[#555555] border border-[#E5E5E5] rounded-2xl overflow-hidden bg-white shadow-xs">
+                      <thead className="bg-[#F4F4F5] text-[#111111] font-bold border-b border-[#E5E5E5]">
                         <tr>
                           <th className="p-3">Rank</th>
                           <th className="p-3">Sample ID</th>
@@ -995,16 +995,16 @@ export default function MachineLearningStatisticalLearning() {
                           <th className="p-3">Oracle Decision</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-200">
+                      <tbody className="divide-y divide-[#E5E5E5]">
                         {alPool.map((item) => (
                           <tr
                             key={item.id}
-                            className={item.isQueried ? "bg-orange-50/60 font-semibold" : "hover:bg-stone-50"}
+                            className={item.isQueried ? "bg-orange-50/60 font-semibold" : "hover:bg-[#FAFAFA]"}
                           >
-                            <td className="p-3 font-mono font-bold text-stone-600">#{item.rank}</td>
+                            <td className="p-3 font-mono font-bold text-[#555555]">#{item.rank}</td>
                             <td className="p-3">
-                              <span className="font-bold text-stone-900">{item.id}</span>
-                              <span className="text-stone-500 block text-[11px]">{item.desc}</span>
+                              <span className="font-bold text-[#111111]">{item.id}</span>
+                              <span className="text-[#6B6B6B] block text-[11px]">{item.desc}</span>
                             </td>
                             <td className="p-3 font-mono text-[11px]">
                               [{item.p.map((v) => v.toFixed(2)).join(", ")}]
@@ -1017,7 +1017,7 @@ export default function MachineLearningStatisticalLearning() {
                                   <Eye size={12} /> Query Oracle
                                 </span>
                               ) : (
-                                <span className="text-stone-400 text-xs font-mono">Leave in pool</span>
+                                <span className="text-neutral-400 text-xs font-mono">Leave in pool</span>
                               )}
                             </td>
                           </tr>
@@ -1031,14 +1031,14 @@ export default function MachineLearningStatisticalLearning() {
 
             {/* LAB 4: CERTIFICATION ASSESSMENT */}
             {activeWorkbenchTab === "quiz" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-200">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                   <div>
                     <span className="text-xs font-mono font-bold text-orange-600 uppercase">Interactive Lab 4</span>
-                    <h2 className="text-xl sm:text-2xl font-black text-stone-900 tracking-tight">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                       Module 21 Knowledge Assessment
                     </h2>
-                    <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                    <p className="text-xs sm:text-sm text-[#555555] mt-1">
                       Test your theoretical and research mastery of Empirical Risk Minimization, PAC learning, VC dimension, and semi-supervised workflows.
                     </p>
                   </div>
@@ -1051,18 +1051,18 @@ export default function MachineLearningStatisticalLearning() {
 
                 <div className="space-y-6">
                   {quizQuestions.map((q, idx) => (
-                    <div key={q.id} className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
+                    <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                       <div className="flex items-start gap-3">
-                        <span className="w-6 h-6 rounded-full bg-stone-200 text-stone-800 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        <span className="w-6 h-6 rounded-full bg-[#E5E5E5] text-[#111111] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                           {idx + 1}
                         </span>
-                        <h3 className="font-bold text-stone-900 text-sm">{q.question}</h3>
+                        <h3 className="font-bold text-[#111111] text-sm">{q.question}</h3>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 pl-9">
                         {q.options.map((opt, oIdx) => {
                           const isSelected = selectedAnswers[q.id] === oIdx;
-                          let btnClass = "bg-white border-stone-200 text-stone-700 hover:bg-stone-100";
+                          let btnClass = "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]";
                           if (isSelected) {
                             btnClass = "bg-orange-600 text-white border-orange-600 shadow-xs";
                           }
@@ -1099,13 +1099,13 @@ export default function MachineLearningStatisticalLearning() {
                   ))}
                 </div>
 
-                <div className="flex justify-end gap-3 pt-4 border-t border-stone-200">
+                <div className="flex justify-end gap-3 pt-4 border-t border-[#E5E5E5]">
                   <button
                     onClick={() => {
                       setSelectedAnswers({});
                       setShowResults(false);
                     }}
-                    className="px-5 py-2.5 rounded-xl border border-stone-200 text-stone-600 hover:bg-stone-100 font-bold text-xs cursor-pointer"
+                    className="px-5 py-2.5 rounded-xl border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5] font-bold text-xs cursor-pointer"
                   >
                     Reset Answers
                   </button>
@@ -1122,10 +1122,10 @@ export default function MachineLearningStatisticalLearning() {
         )}
 
         {/* Bottom Navigation: Previous Module / Overview */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/machine-learning/probabilistic-machine-learning")}
-            className="flex items-center gap-2 text-stone-600 hover:text-stone-900 font-bold text-xs sm:text-sm cursor-pointer"
+            className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 20 &mdash; Probabilistic Machine Learning &amp; Bayesian Methods</span>

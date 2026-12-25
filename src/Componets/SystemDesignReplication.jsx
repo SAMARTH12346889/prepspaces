@@ -256,17 +256,17 @@ export default function SystemDesignReplication() {
         "Maintain copies of data across multiple database nodes for high availability, disaster recovery, and read scaling.",
       diagram: "replication-topology",
       content: (
-        <div className="space-y-4 text-stone-700 leading-relaxed text-sm">
+        <div className="space-y-4 text-[#555555] leading-relaxed text-sm">
           <p>
             Replication maintains copies of data across multiple database nodes or instances. A standard topology consists of one authoritative <strong>Primary Database</strong> that accepts writes, and one or more <strong>Replicas (Standbys)</strong> that receive change streams from the primary.
           </p>
-          <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-4 text-xs font-mono">
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 text-xs font-mono">
             <code>
               Write Request &rarr; Primary DB (WAL Commit) &rarr; Streaming WAL &rarr; Replicas (Replay WAL)
             </code>
           </div>
-          <h4 className="font-bold text-stone-900 text-base mt-4">Why Replicate a Database?</h4>
-          <ul className="list-disc pl-5 space-y-1.5 text-xs text-stone-600">
+          <h4 className="font-bold text-[#111111] text-base mt-4">Why Replicate a Database?</h4>
+          <ul className="list-disc pl-5 space-y-1.5 text-xs text-[#555555]">
             <li><strong>High Availability (HA):</strong> Standby nodes can take over when the primary crashes.</li>
             <li><strong>Read Scaling:</strong> Move intensive read queries off the primary to prevent CPU exhaustion.</li>
             <li><strong>Disaster Recovery (DR):</strong> Replicate data to a geographically distinct cloud region.</li>
@@ -286,25 +286,25 @@ export default function SystemDesignReplication() {
         "Deep comparison of Asynchronous vs. Synchronous replication protocols, durability guarantees, and commit latencies.",
       diagram: "replication-topology",
       content: (
-        <div className="space-y-4 text-stone-700 leading-relaxed text-sm">
+        <div className="space-y-4 text-[#555555] leading-relaxed text-sm">
           <p>
             Primary-replica replication separates write responsibilities from read queries. The fundamental engineering choice is between <strong>Asynchronous</strong> and <strong>Synchronous</strong> replication.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-            <div className="p-3 rounded-xl border border-stone-200 bg-white">
-              <span className="font-bold text-stone-900 block mb-1">Asynchronous Replication</span>
-              <p className="text-stone-600">
+            <div className="p-3 rounded-xl border border-[#E5E5E5] bg-white">
+              <span className="font-bold text-[#111111] block mb-1">Asynchronous Replication</span>
+              <p className="text-[#555555]">
                 Primary commits locally and returns ACK to the client immediately. WAL records stream in the background. Write latency is minimal, but un-replicated commits will be permanently lost if the primary host dies.
               </p>
             </div>
-            <div className="p-3 rounded-xl border border-stone-200 bg-white">
-              <span className="font-bold text-stone-900 block mb-1">Synchronous Replication</span>
-              <p className="text-stone-600">
+            <div className="p-3 rounded-xl border border-[#E5E5E5] bg-white">
+              <span className="font-bold text-[#111111] block mb-1">Synchronous Replication</span>
+              <p className="text-[#555555]">
                 Primary holds client commit acknowledgement until at least one configured standby confirms durable disk flush. Protects against data loss during failover, but adds network round-trip time (RTT) to every write.
               </p>
             </div>
           </div>
-          <p className="text-xs text-stone-600">
+          <p className="text-xs text-[#555555]">
             In PostgreSQL, <code>synchronous_commit = on</code> guarantees that WAL records are flushed to disk on the standby before the transaction returns success to the application.
           </p>
         </div>
@@ -318,26 +318,26 @@ export default function SystemDesignReplication() {
         "Write-Ahead Log (WAL) byte-level streaming versus publication/subscription table changes and Change-Data Capture (CDC).",
       diagram: "replication-topology",
       content: (
-        <div className="space-y-4 text-stone-700 leading-relaxed text-sm">
+        <div className="space-y-4 text-[#555555] leading-relaxed text-sm">
           <p>
             Databases move data between nodes using two distinct internal mechanisms:
           </p>
           <div className="space-y-2 text-xs">
-            <div className="p-3 rounded-xl border border-stone-200 bg-white">
-              <strong className="text-stone-900 block">Physical Replication (WAL Streaming)</strong>
-              <p className="text-stone-600 mt-1">
+            <div className="p-3 rounded-xl border border-[#E5E5E5] bg-white">
+              <strong className="text-[#111111] block">Physical Replication (WAL Streaming)</strong>
+              <p className="text-[#555555] mt-1">
                 Replays exact byte-level storage disk pages and WAL records. The replica is an exact byte-for-byte clone of the primary cluster. Ideal for high availability and hot standbys. Standbys must run identical database major versions.
               </p>
             </div>
-            <div className="p-3 rounded-xl border border-stone-200 bg-white">
-              <strong className="text-stone-900 block">Logical Replication (Publication / Subscription)</strong>
-              <p className="text-stone-600 mt-1">
+            <div className="p-3 rounded-xl border border-[#E5E5E5] bg-white">
+              <strong className="text-[#111111] block">Logical Replication (Publication / Subscription)</strong>
+              <p className="text-[#555555] mt-1">
                 Replicates table-level row changes (INSERT, UPDATE, DELETE) encoded as logical events. Allows selective table replication, replicating between different major versions, and feeding downstream systems.
               </p>
             </div>
           </div>
-          <h4 className="font-bold text-stone-900 text-base mt-3">Change-Data Capture (CDC)</h4>
-          <p className="text-xs text-stone-600">
+          <h4 className="font-bold text-[#111111] text-base mt-3">Change-Data Capture (CDC)</h4>
+          <p className="text-xs text-[#555555]">
             Using Debezium and Apache Kafka, logical replication streams database mutations into event queues to update search indexes (Elasticsearch), invalidate Redis caches, and hydrate data lakes.
           </p>
         </div>
@@ -351,16 +351,16 @@ export default function SystemDesignReplication() {
         "The physics of replication lag, the read-after-write anomaly, and production consistency strategies.",
       diagram: "replication-topology",
       content: (
-        <div className="space-y-4 text-stone-700 leading-relaxed text-sm">
+        <div className="space-y-4 text-[#555555] leading-relaxed text-sm">
           <p>
             <strong>Replication Lag</strong> is the duration between when a transaction commits on the primary and when its results become visible on a replica.
           </p>
-          <h4 className="font-bold text-stone-900 text-base">The Read-After-Write Problem</h4>
-          <p className="text-xs text-stone-600">
+          <h4 className="font-bold text-[#111111] text-base">The Read-After-Write Problem</h4>
+          <p className="text-xs text-[#555555]">
             An instructor edits a course description. The write commits to the primary. When the browser reloads, the load balancer routes the read to a replica lagging by 80ms. The instructor sees their old course title and submits a duplicate edit or files a bug.
           </p>
-          <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-4 text-xs font-mono space-y-1">
-            <span className="text-stone-500 font-bold block">Production Consistency Strategies:</span>
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 text-xs font-mono space-y-1">
+            <span className="text-[#6B6B6B] font-bold block">Production Consistency Strategies:</span>
             <div>1. Primary Read Routing for user-initiated mutations (5-second sticky cookie)</div>
             <div>2. LSN / Replication Position Tracking (Query replica only when replay &ge; write LSN)</div>
             <div>3. Bounded Staleness circuit breakers (Evict replicas lagging &gt; 100ms)</div>
@@ -376,19 +376,19 @@ export default function SystemDesignReplication() {
         "Automated leader election, fencing dead primaries, RPO vs. RTO calculations, and why replication is not backup.",
       diagram: "replication-topology",
       content: (
-        <div className="space-y-4 text-stone-700 leading-relaxed text-sm">
+        <div className="space-y-4 text-[#555555] leading-relaxed text-sm">
           <p>
             When a primary database crashes, the cluster must promote a healthy standby to become the authoritative write leader.
           </p>
-          <h4 className="font-bold text-stone-900 text-base">Split-Brain Syndrome</h4>
-          <p className="text-xs text-stone-600">
+          <h4 className="font-bold text-[#111111] text-base">Split-Brain Syndrome</h4>
+          <p className="text-xs text-[#555555]">
             If a network partition isolates Node A from Node B, and both believe the other is dead, both may accept writes independently. Their transaction histories permanently diverge.
           </p>
           <div className="p-3 rounded-xl border border-red-200 bg-red-50/70 text-xs text-red-900">
             <strong>Prevention:</strong> Always deploy an odd number of consensus participants (e.g. 3 or 5 voting nodes in Patroni/etcd). A candidate requires a majority quorum $\lfloor N/2 \rfloor + 1$ to promote. Use STONITH to forcefully power off the old primary.
           </div>
-          <h4 className="font-bold text-stone-900 text-base mt-3">RPO vs. RTO Defined</h4>
-          <ul className="list-disc pl-5 space-y-1 text-xs text-stone-600">
+          <h4 className="font-bold text-[#111111] text-base mt-3">RPO vs. RTO Defined</h4>
+          <ul className="list-disc pl-5 space-y-1 text-xs text-[#555555]">
             <li><strong>RPO (Recovery Point Objective):</strong> Maximum tolerated lost data window (e.g. &le; 5 seconds).</li>
             <li><strong>RTO (Recovery Time Objective):</strong> Maximum duration required to restore operational service (e.g. &le; 2 minutes).</li>
           </ul>
@@ -405,26 +405,26 @@ export default function SystemDesignReplication() {
         "Declarative table partitioning in PostgreSQL: Range, List, and Hash partitioning with query partition pruning.",
       diagram: "partitioning-matrix",
       content: (
-        <div className="space-y-4 text-stone-700 leading-relaxed text-sm">
+        <div className="space-y-4 text-[#555555] leading-relaxed text-sm">
           <p>
             Table partitioning divides <strong>one logical table</strong> on a single database engine into smaller physical sub-tables according to a partition key.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            <div className="p-3 rounded-lg border border-stone-200 bg-white">
-              <strong className="text-stone-900 block">Range Partitioning</strong>
-              <span className="text-stone-500 text-[11px] block mt-1">Key intervals (e.g. timestamp by month). Ideal for event logs and audit streams.</span>
+            <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+              <strong className="text-[#111111] block">Range Partitioning</strong>
+              <span className="text-[#6B6B6B] text-[11px] block mt-1">Key intervals (e.g. timestamp by month). Ideal for event logs and audit streams.</span>
             </div>
-            <div className="p-3 rounded-lg border border-stone-200 bg-white">
-              <strong className="text-stone-900 block">List Partitioning</strong>
-              <span className="text-stone-500 text-[11px] block mt-1">Discrete enumerated values (e.g. country code &apos;US&apos;, &apos;IN&apos;, &apos;EU&apos;).</span>
+            <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+              <strong className="text-[#111111] block">List Partitioning</strong>
+              <span className="text-[#6B6B6B] text-[11px] block mt-1">Discrete enumerated values (e.g. country code &apos;US&apos;, &apos;IN&apos;, &apos;EU&apos;).</span>
             </div>
-            <div className="p-3 rounded-lg border border-stone-200 bg-white">
-              <strong className="text-stone-900 block">Hash Partitioning</strong>
-              <span className="text-stone-500 text-[11px] block mt-1">Modulo on hashed key remainder (e.g. user_id % 4) for even physical file spread.</span>
+            <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+              <strong className="text-[#111111] block">Hash Partitioning</strong>
+              <span className="text-[#6B6B6B] text-[11px] block mt-1">Modulo on hashed key remainder (e.g. user_id % 4) for even physical file spread.</span>
             </div>
           </div>
-          <h4 className="font-bold text-stone-900 text-base mt-2">Partition Pruning</h4>
-          <p className="text-xs text-stone-600">
+          <h4 className="font-bold text-[#111111] text-base mt-2">Partition Pruning</h4>
+          <p className="text-xs text-[#555555]">
             When executing <code>SELECT * FROM activity WHERE created_at &gt;= &apos;2026-10-01&apos;</code>, the PostgreSQL query optimizer inspects partition constraints and skips scanning all partitions from prior months completely.
           </p>
         </div>
@@ -438,15 +438,15 @@ export default function SystemDesignReplication() {
         "Horizontal distribution across independent database servers, shard routers, and shard-key design trade-offs.",
       diagram: "partitioning-matrix",
       content: (
-        <div className="space-y-4 text-stone-700 leading-relaxed text-sm">
+        <div className="space-y-4 text-[#555555] leading-relaxed text-sm">
           <p>
             While table partitioning divides data inside one database engine, <strong>Sharding</strong> distributes records across separate, independently operating database servers or clusters.
           </p>
-          <h4 className="font-bold text-stone-900 text-base">Choosing a Shard Key</h4>
-          <p className="text-xs text-stone-600">
+          <h4 className="font-bold text-[#111111] text-base">Choosing a Shard Key</h4>
+          <p className="text-xs text-[#555555]">
             The shard key determines data placement. Evaluate candidates across:
           </p>
-          <ul className="list-disc pl-5 space-y-1 text-xs text-stone-600">
+          <ul className="list-disc pl-5 space-y-1 text-xs text-[#555555]">
             <li><strong>High Cardinality:</strong> Millions of unique values (e.g. <code>user_id</code> vs. low-cardinality <code>gender</code>).</li>
             <li><strong>Query Locality:</strong> 90%+ of transactional queries should filter by the shard key to avoid scatter-gather.</li>
             <li><strong>Write Uniformity:</strong> Avoid sequential timestamps as shard keys, which concentrate writes on the highest shard.</li>
@@ -462,16 +462,16 @@ export default function SystemDesignReplication() {
         "The definitive mental model distinguishing the three concepts, and how to combine them in production architectures.",
       diagram: "partitioning-matrix",
       content: (
-        <div className="space-y-4 text-stone-700 leading-relaxed text-sm">
+        <div className="space-y-4 text-[#555555] leading-relaxed text-sm">
           <p>
             Engineers often confuse these terms in system design interviews. Here is the canonical distinction:
           </p>
-          <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-4 text-xs font-mono space-y-2">
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 text-xs font-mono space-y-2">
             <div><strong>Replication:</strong> Keep identical copies of data on multiple nodes (Availability &amp; Read Scaling).</div>
             <div><strong>Partitioning:</strong> Divide one table into sub-tables within one database engine (Query Pruning &amp; Retention).</div>
             <div><strong>Sharding:</strong> Split a dataset across separate physical database servers (Horizontal Write &amp; Storage Scaling).</div>
           </div>
-          <p className="text-xs text-stone-600">
+          <p className="text-xs text-[#555555]">
             <strong>Combined Real-World Architecture:</strong> Shard 10M users across 4 database clusters &rarr; partition each shard&apos;s activity table by month &rarr; replicate each shard across 3 Availability Zones.
           </p>
         </div>
@@ -485,31 +485,31 @@ export default function SystemDesignReplication() {
         "Targeted queries, scatter-gather aggregations, fan-out network physics, and distributed join strategies.",
       diagram: "scatter-gather",
       content: (
-        <div className="space-y-4 text-stone-700 leading-relaxed text-sm">
+        <div className="space-y-4 text-[#555555] leading-relaxed text-sm">
           <p>
             When data is sharded, queries fall into two operational categories:
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-            <div className="p-3 rounded-lg border border-stone-200 bg-white">
-              <strong className="text-stone-900 block">Targeted Query (Single Shard)</strong>
-              <p className="text-stone-600 mt-1">
+            <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+              <strong className="text-[#111111] block">Targeted Query (Single Shard)</strong>
+              <p className="text-[#555555] mt-1">
                 <code>SELECT * FROM users WHERE user_id = 42;</code><br />
                 Router evaluates hash(42) and sends request directly to Shard 2. Fast, predictable, and local.
               </p>
             </div>
-            <div className="p-3 rounded-lg border border-stone-200 bg-white">
-              <strong className="text-stone-900 block">Scatter-Gather (Multi-Shard Fan-out)</strong>
-              <p className="text-stone-600 mt-1">
+            <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+              <strong className="text-[#111111] block">Scatter-Gather (Multi-Shard Fan-out)</strong>
+              <p className="text-[#555555] mt-1">
                 <code>SELECT COUNT(*) FROM submissions;</code><br />
                 Coordinator broadcasts to all shards, waits for partial counts, and sums them. Latency is bounded by the slowest shard.
               </p>
             </div>
           </div>
-          <h4 className="font-bold text-stone-900 text-base mt-2">Fan-Out Latency Math</h4>
-          <p className="text-xs text-stone-600">
+          <h4 className="font-bold text-[#111111] text-base mt-2">Fan-Out Latency Math</h4>
+          <p className="text-xs text-[#555555]">
             If 7 shards execute in 25ms but 1 shard encounters a garbage collection pause and takes 180ms, total query latency surges from 50ms to 205ms:
           </p>
-          <div className="rounded-lg border border-stone-200 bg-[#faf8f4] p-2.5 font-mono text-xs text-stone-800">
+          <div className="rounded-lg border border-[#E5E5E5] bg-[#faf8f4] p-2.5 font-mono text-xs text-[#111111]">
             T = T_coordinator (8ms) + T_network (7ms) + max(T_shard) (180ms) + T_merge (10ms) = 205ms
           </div>
         </div>
@@ -523,20 +523,20 @@ export default function SystemDesignReplication() {
         "The cross-shard update dilemma: Two-Phase Commit (2PC) atomic protocol vs. Saga Compensating Transactions.",
       diagram: "distributed-transactions",
       content: (
-        <div className="space-y-4 text-stone-700 leading-relaxed text-sm">
+        <div className="space-y-4 text-[#555555] leading-relaxed text-sm">
           <p>
             When a single business operation updates rows residing on two different shards, standard single-node ACID transactions no longer apply.
           </p>
           <div className="space-y-2 text-xs">
-            <div className="p-3 rounded-xl border border-stone-200 bg-white">
-              <strong className="text-stone-900 block">Two-Phase Commit (2PC)</strong>
-              <p className="text-stone-600 mt-1">
+            <div className="p-3 rounded-xl border border-[#E5E5E5] bg-white">
+              <strong className="text-[#111111] block">Two-Phase Commit (2PC)</strong>
+              <p className="text-[#555555] mt-1">
                 Phase 1 (Prepare): All participants lock rows and vote. Phase 2 (Commit): Coordinator instructs commit. Strong atomicity, but holds database locks across network RTTs and blocks indefinitely if the coordinator fails.
               </p>
             </div>
-            <div className="p-3 rounded-xl border border-stone-200 bg-white">
-              <strong className="text-stone-900 block">Saga Pattern (Compensating Actions)</strong>
-              <p className="text-stone-600 mt-1">
+            <div className="p-3 rounded-xl border border-[#E5E5E5] bg-white">
+              <strong className="text-[#111111] block">Saga Pattern (Compensating Actions)</strong>
+              <p className="text-[#555555] mt-1">
                 Series of local transactions. If step 3 fails, compensating transactions are dispatched backward to undo steps 2 and 1 (e.g. releasing reserved seats). Avoids long locks, but exposes intermediate states.
               </p>
             </div>
@@ -552,18 +552,18 @@ export default function SystemDesignReplication() {
         "Strong vs. Eventual consistency, Quorum math (R + W > N), and practical application of the CAP Theorem.",
       diagram: "replication-topology",
       content: (
-        <div className="space-y-4 text-stone-700 leading-relaxed text-sm">
+        <div className="space-y-4 text-[#555555] leading-relaxed text-sm">
           <p>
             Distributed databases navigate trade-offs between write latency, availability during network partitions, and data freshness.
           </p>
-          <h4 className="font-bold text-stone-900 text-base">Quorum Mathematics ($R + W &gt; N$)</h4>
-          <p className="text-xs text-stone-600">
+          <h4 className="font-bold text-[#111111] text-base">Quorum Mathematics ($R + W &gt; N$)</h4>
+          <p className="text-xs text-[#555555]">
             For replication factor $N$, requiring $W$ nodes to acknowledge a write and $R$ nodes to respond to a read ensures intersection:
           </p>
-          <div className="rounded-lg border border-stone-200 bg-[#faf8f4] p-3 text-xs font-mono">
+          <div className="rounded-lg border border-[#E5E5E5] bg-[#faf8f4] p-3 text-xs font-mono">
             N = 3, W = 2, R = 2 &rarr; R + W = 4 &gt; 3 (Guarantees at least 1 overlapping node has the latest write)
           </div>
-          <p className="text-xs text-stone-600">
+          <p className="text-xs text-[#555555]">
             In Apache Cassandra, specifying <code>CONSISTENCY QUORUM</code> achieves strong consistency, while <code>CONSISTENCY ONE</code> optimizes for lowest write latency with eventual convergence.
           </p>
         </div>
@@ -577,15 +577,15 @@ export default function SystemDesignReplication() {
         "Google Cloud Spanner, CockroachDB, TrueTime atomic clocks, Multi-Raft consensus, and Distributed SQL vs. App Sharding.",
       diagram: "distributed-transactions",
       content: (
-        <div className="space-y-4 text-stone-700 leading-relaxed text-sm">
+        <div className="space-y-4 text-[#555555] leading-relaxed text-sm">
           <p>
             Distributed SQL engines provide a standard relational SQL interface with full ACID transactions while automatically distributing and replicating data across nodes.
           </p>
-          <ul className="list-disc pl-5 space-y-1.5 text-xs text-stone-600">
+          <ul className="list-disc pl-5 space-y-1.5 text-xs text-[#555555]">
             <li><strong>Google Cloud Spanner:</strong> Uses TrueTime (atomic clocks + GPS) to provide externally consistent transactions without central coordination. Tables are partitioned into splits replicated via Paxos.</li>
             <li><strong>CockroachDB:</strong> Range-based data distribution using Multi-Raft consensus and hybrid logical clocks (HLC).</li>
           </ul>
-          <p className="text-xs text-stone-600">
+          <p className="text-xs text-[#555555]">
             Unlike manual application sharding where developers write router middleware, Distributed SQL handles routing, distributed query execution, and rebalancing internally in the database engine.
           </p>
         </div>
@@ -601,15 +601,15 @@ export default function SystemDesignReplication() {
         "Detecting and resolving key skew, the 8,000 RPS 4-shard bottleneck example, and key salting techniques.",
       diagram: "hot-partition-skew",
       content: (
-        <div className="space-y-4 text-stone-700 leading-relaxed text-sm">
+        <div className="space-y-4 text-[#555555] leading-relaxed text-sm">
           <p>
             Distributing records evenly across shards does <strong>not</strong> guarantee evenly distributed traffic. A system can have millions of rows per shard and still crash due to a single hot key.
           </p>
-          <h4 className="font-bold text-stone-900 text-base">Worked 8,000 RPS Bottleneck</h4>
-          <p className="text-xs text-stone-600">
+          <h4 className="font-bold text-[#111111] text-base">Worked 8,000 RPS Bottleneck</h4>
+          <p className="text-xs text-[#555555]">
             Suppose 4 shards each sustain 2,000 RPS (8,000 RPS total). Shards A, B, and C receive ~1,600 RPS, but Shard D receives 3,200 RPS because it hosts an enterprise university account. Shard D saturates at 160% capacity and drops queries, even though the cluster aggregate utilization is only 75%.
           </p>
-          <div className="p-3 rounded-xl border border-stone-200 bg-[#faf8f4] text-xs font-mono">
+          <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] text-xs font-mono">
             <strong>Key Salting Fix:</strong> Append a random suffix: <code>org_id + &apos;_&apos; + rand(0, 3)</code>, spreading writes across 4 shards. Reads query all 4 salted keys in parallel and merge.
           </div>
         </div>
@@ -623,11 +623,11 @@ export default function SystemDesignReplication() {
         "Modulo routing vs. Consistent Hashing vs. Directory-based routing, and zero-downtime resharding migration workflows.",
       diagram: "partitioning-matrix",
       content: (
-        <div className="space-y-4 text-stone-700 leading-relaxed text-sm">
+        <div className="space-y-4 text-[#555555] leading-relaxed text-sm">
           <p>
             How does an application know which database instance holds user 101?
           </p>
-          <ul className="list-disc pl-5 space-y-1.5 text-xs text-stone-600">
+          <ul className="list-disc pl-5 space-y-1.5 text-xs text-[#555555]">
             <li><strong>Fixed Hash Routing:</strong> <code>shard = hash(key) % N</code>. Simple, but resharding when N changes requires moving almost all keys.</li>
             <li><strong>Consistent Hashing:</strong> Nodes and keys map to a hash ring. Adding a shard moves only $K/N$ keys from adjacent nodes.</li>
             <li><strong>Directory-Based (Lookup) Routing:</strong> A central metadata service tracks explicit mappings (e.g. <code>tenant_101 &rarr; shard_B</code>). Highly flexible, but requires caching and high directory availability.</li>
@@ -643,12 +643,12 @@ export default function SystemDesignReplication() {
         "Global data placement, cross-region replication latency, regional data residency compliance (GDPR), and multi-master trade-offs.",
       diagram: "replication-topology",
       content: (
-        <div className="space-y-4 text-stone-700 leading-relaxed text-sm">
+        <div className="space-y-4 text-[#555555] leading-relaxed text-sm">
           <p>
             Deploying databases across global regions minimizes read latency for international students and provides disaster tolerance against regional cloud outages.
           </p>
-          <h4 className="font-bold text-stone-900 text-base">Key Architecture Patterns</h4>
-          <ul className="list-disc pl-5 space-y-1 text-xs text-stone-600">
+          <h4 className="font-bold text-[#111111] text-base">Key Architecture Patterns</h4>
+          <ul className="list-disc pl-5 space-y-1 text-xs text-[#555555]">
             <li><strong>Single Write Leader with Regional Read Replicas:</strong> All writes travel to us-east-1. Europe and Asia standbys serve local reads asynchronously.</li>
             <li><strong>Multi-Region Active-Active:</strong> Amazon DynamoDB Global Tables or Spanner. Writes accepted locally in every region with asynchronous or Paxos synchronization. Requires Last-Write-Wins (LWW) or CRDT conflict resolution.</li>
           </ul>
@@ -663,40 +663,40 @@ export default function SystemDesignReplication() {
         "Real-world network partition scenarios, operational consistency choices by business workflow, and audit checklists.",
       diagram: "replication-topology",
       content: (
-        <div className="space-y-4 text-stone-700 leading-relaxed text-sm">
+        <div className="space-y-4 text-[#555555] leading-relaxed text-sm">
           <p>
             The CAP theorem states that during a network partition, a distributed system must choose between <strong>Linearizable Consistency (CP)</strong> or <strong>Availability (AP)</strong>.
           </p>
-          <h4 className="font-bold text-stone-900 text-base">Consistency Choices by PrepSpaces Operation</h4>
+          <h4 className="font-bold text-[#111111] text-base">Consistency Choices by PrepSpaces Operation</h4>
           <div className="overflow-x-auto">
-            <table className="w-full text-xs text-left border border-stone-200 mt-2">
-              <thead className="bg-[#faf8f4] text-stone-700 font-bold border-b border-stone-200">
+            <table className="w-full text-xs text-left border border-[#E5E5E5] mt-2">
+              <thead className="bg-[#faf8f4] text-[#555555] font-bold border-b border-[#E5E5E5]">
                 <tr>
                   <th className="p-2">Operation</th>
                   <th className="p-2">Recommended Model</th>
                   <th className="p-2">Engineering Rationale</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-200">
+              <tbody className="divide-y divide-[#E5E5E5]">
                 <tr>
                   <td className="p-2 font-medium">Browse Course Catalog</td>
                   <td className="p-2 text-amber-700 font-bold">Eventual Consistency (AP)</td>
-                  <td className="p-2 text-stone-600">Stale description for 5 seconds causes zero harm; high availability is priority.</td>
+                  <td className="p-2 text-[#555555]">Stale description for 5 seconds causes zero harm; high availability is priority.</td>
                 </tr>
                 <tr>
                   <td className="p-2 font-medium">Course Checkout / Payment</td>
                   <td className="p-2 text-emerald-700 font-bold">Strong Consistency (CP)</td>
-                  <td className="p-2 text-stone-600">Double charging or over-subscribing seats must be strictly prevented.</td>
+                  <td className="p-2 text-[#555555]">Double charging or over-subscribing seats must be strictly prevented.</td>
                 </tr>
                 <tr>
                   <td className="p-2 font-medium">Lesson Video Progress Checkpoint</td>
-                  <td className="p-2 text-blue-700 font-bold">Session Consistency</td>
-                  <td className="p-2 text-stone-600">Student must see their own checkpoint immediately; other devices can lag by seconds.</td>
+                  <td className="p-2 text-[#111111] font-bold">Session Consistency</td>
+                  <td className="p-2 text-[#555555]">Student must see their own checkpoint immediately; other devices can lag by seconds.</td>
                 </tr>
                 <tr>
                   <td className="p-2 font-medium">Global Course Popularity Counter</td>
                   <td className="p-2 text-amber-700 font-bold">Eventual Consistency (AP)</td>
-                  <td className="p-2 text-stone-600">Approximate views buffer in Redis; exact synchronized counter would bottle writes.</td>
+                  <td className="p-2 text-[#555555]">Approximate views buffer in Redis; exact synchronized counter would bottle writes.</td>
                 </tr>
               </tbody>
             </table>
@@ -716,7 +716,7 @@ export default function SystemDesignReplication() {
     return <ModuleErrorState track="system-design" currentModuleId="replication" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] px-4 py-8 sm:px-8 md:px-12 antialiased selection:bg-[#f97316] selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] px-4 py-8 sm:px-8 md:px-12 antialiased selection:bg-[#FF6B2C] selection:text-white">
       {/* Background ambient lighting */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute top-10 left-1/4 w-96 h-96 bg-orange-500/[0.04] rounded-full blur-[140px]" />
@@ -731,53 +731,53 @@ return (
         />
 
         {/* Hero Section */}
-        <div className="mb-8 rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs backdrop-blur-md">
+        <div className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs ">
           <div className="flex flex-wrap items-center gap-2 mb-3">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-0.5 text-[11px] font-mono font-bold uppercase tracking-wider text-orange-700">
-              <Database size={12} className="text-[#f97316]" />
+              <Database size={12} className="text-[#FF6B2C]" />
               System Design Masterclass · Module 7
             </span>
-            <span className="rounded-full border border-stone-200 bg-stone-50 px-2.5 py-0.5 text-[11px] font-mono text-stone-600">
+            <span className="rounded-full border border-[#E5E5E5] bg-[#FAFAFA] px-2.5 py-0.5 text-[11px] font-mono text-[#555555]">
               Distributed Databases · High Availability, Scalability &amp; Placement
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-stone-900 leading-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#111111] leading-tight">
             Database Replication, Partitioning, Sharding, and Distributed Queries
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-stone-600 max-w-3xl leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-[#555555] max-w-3xl leading-relaxed">
             Master the engineering principles of horizontal scaling: primary-replica streaming, synchronous commits,
             declarative table partitioning in PostgreSQL, horizontal sharding, distributed query routing, two-phase commit,
             and quorum consistency guarantees.
           </p>
 
           {/* Metadata Grid */}
-          <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 border-t border-[#e7e3da] pt-5">
-            <div className="rounded-xl bg-[#faf8f4] p-3 border border-[#e7e3da]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">Duration</span>
-              <span className="text-xs sm:text-sm font-bold text-stone-900">3 weeks</span>
-              <span className="text-[10px] text-stone-500 block">40–50 study hours</span>
+          <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 border-t border-[#E5E5E5] pt-5">
+            <div className="rounded-xl bg-[#faf8f4] p-3 border border-[#E5E5E5]">
+              <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">Duration</span>
+              <span className="text-xs sm:text-sm font-bold text-[#111111]">3 weeks</span>
+              <span className="text-[10px] text-[#6B6B6B] block">40–50 study hours</span>
             </div>
-            <div className="rounded-xl bg-[#faf8f4] p-3 border border-[#e7e3da]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">Prerequisites</span>
-              <span className="text-xs sm:text-sm font-bold text-stone-900">Modules 1–6</span>
-              <span className="text-[10px] text-stone-500 block">SQL, Caching &amp; APIs</span>
+            <div className="rounded-xl bg-[#faf8f4] p-3 border border-[#E5E5E5]">
+              <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">Prerequisites</span>
+              <span className="text-xs sm:text-sm font-bold text-[#111111]">Modules 1–6</span>
+              <span className="text-[10px] text-[#6B6B6B] block">SQL, Caching &amp; APIs</span>
             </div>
-            <div className="rounded-xl bg-[#faf8f4] p-3 border border-[#e7e3da]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">Core Engines</span>
-              <span className="text-xs sm:text-sm font-bold text-stone-900">PostgreSQL, Spanner</span>
-              <span className="text-[10px] text-stone-500 block">Replication &amp; Sharding</span>
+            <div className="rounded-xl bg-[#faf8f4] p-3 border border-[#E5E5E5]">
+              <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">Core Engines</span>
+              <span className="text-xs sm:text-sm font-bold text-[#111111]">PostgreSQL, Spanner</span>
+              <span className="text-[10px] text-[#6B6B6B] block">Replication &amp; Sharding</span>
             </div>
-            <div className="rounded-xl bg-[#faf8f4] p-3 border border-[#e7e3da]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">Final Project</span>
-              <span className="text-xs sm:text-sm font-bold text-stone-900">Distributed DB</span>
+            <div className="rounded-xl bg-[#faf8f4] p-3 border border-[#E5E5E5]">
+              <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">Final Project</span>
+              <span className="text-xs sm:text-sm font-bold text-[#111111]">Distributed DB</span>
               <span className="text-[10px] text-orange-600 font-bold block">Design, Simulate, Validate</span>
             </div>
           </div>
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex border-b border-[#e7e3da] mb-8 overflow-x-auto no-scrollbar gap-2">
+        <div className="flex border-b border-[#E5E5E5] mb-8 overflow-x-auto no-scrollbar gap-2">
           {[
             { id: "curriculum", label: "Curriculum & Lessons", count: "16 Lessons", icon: BookOpen },
             { id: "calculators", label: "Capacity & Quorum Tools", count: "3 Simulators", icon: Sliders },
@@ -795,13 +795,13 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold border-b-2 transition whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? "border-[#f97316] text-[#ea580c] bg-orange-50/50 rounded-t-xl"
-                    : "border-transparent text-stone-500 hover:text-stone-900 hover:border-stone-300"
+                    ? "border-[#FF6B2C] text-[#C2410C] bg-orange-50/50 rounded-t-xl"
+                    : "border-transparent text-[#6B6B6B] hover:text-[#111111] hover:border-[#D4D4D8]"
                 }`}
               >
                 <Icon size={16} />
                 <span>{tab.label}</span>
-                <span className="rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-mono text-stone-600">
+                <span className="rounded-full bg-[#F4F4F5] px-2 py-0.5 text-[10px] font-mono text-[#555555]">
                   {tab.count}
                 </span>
               </button>
@@ -817,7 +817,7 @@ return (
             {/* Left Column: Lesson Selector */}
             <div className="lg:col-span-4 space-y-4">
               {/* Week Selector */}
-              <div className="flex rounded-xl border border-stone-200 bg-white p-1 shadow-xs">
+              <div className="flex rounded-xl border border-[#E5E5E5] bg-white p-1 shadow-xs">
                 {[
                   { num: 1, label: "Week 1: Replication & HA" },
                   { num: 2, label: "Week 2: Partitioning & Sharding" },
@@ -834,8 +834,8 @@ return (
                     }}
                     className={`flex-1 py-1.5 px-2 text-center text-[11px] font-bold rounded-lg transition cursor-pointer ${
                       activeWeek === wk.num
-                        ? "bg-[#f97316] text-white shadow-xs"
-                        : "text-stone-600 hover:text-stone-900"
+                        ? "bg-[#FF6B2C] text-white shadow-xs"
+                        : "text-[#555555] hover:text-[#111111]"
                     }`}
                   >
                     W{wk.num}
@@ -845,7 +845,7 @@ return (
 
               {/* Lesson List */}
               <div className="space-y-2">
-                <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block px-1">
+                <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block px-1">
                   Week {activeWeek} Lessons
                 </span>
                 {lessons
@@ -863,7 +863,7 @@ return (
                         className={`w-full text-left p-3 rounded-2xl border transition cursor-pointer flex items-start justify-between gap-3 ${
                           isSelected
                             ? "border-orange-300 bg-white shadow-xs ring-1 ring-orange-400"
-                            : "border-stone-200/80 bg-white/70 hover:bg-white hover:border-stone-300"
+                            : "border-[#E5E5E5]/80 bg-white/70 hover:bg-white hover:border-[#D4D4D8]"
                         }`}
                       >
                         <div>
@@ -872,15 +872,15 @@ return (
                               Lesson {l.id}
                             </span>
                           </div>
-                          <h4 className="text-xs font-bold text-stone-900 mt-0.5">{l.title}</h4>
-                          <p className="text-[11px] text-stone-500 mt-1 line-clamp-2">
+                          <h4 className="text-xs font-bold text-[#111111] mt-0.5">{l.title}</h4>
+                          <p className="text-[11px] text-[#6B6B6B] mt-1 line-clamp-2">
                             {l.summary}
                           </p>
                         </div>
                         <ArrowRight
                           size={14}
                           className={`mt-1 shrink-0 ${
-                            isSelected ? "text-orange-600" : "text-stone-300"
+                            isSelected ? "text-orange-600" : "text-neutral-300"
                           }`}
                         />
                       </button>
@@ -891,13 +891,13 @@ return (
 
             {/* Right Column: Detailed Lesson Viewer */}
             <div className="lg:col-span-8 space-y-6">
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e7e3da] pb-4 mb-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-4 mb-6">
                   <div>
                     <span className="text-[11px] font-mono font-bold uppercase text-orange-600">
                       Module 7 · Week {currentLessonData.week} · Lesson {currentLessonData.id}
                     </span>
-                    <h3 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-0.5">
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-0.5">
                       {currentLessonData.title}
                     </h3>
                   </div>
@@ -907,7 +907,7 @@ return (
                 {currentLessonData.content}
 
                 {/* Interactive Architectural Diagram for this Lesson */}
-                <div className="mt-8 pt-6 border-t border-[#e7e3da]">
+                <div className="mt-8 pt-6 border-t border-[#E5E5E5]">
                   <VisualDiagramComponentModule7 diagramType={currentLessonData.diagram} />
                 </div>
               </div>
@@ -921,21 +921,21 @@ return (
         {activeTab === "calculators" && (
           <div className="space-y-8">
             {/* Tool 1: Shard Capacity & Cluster Sizing Planner */}
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 shadow-xs">
-              <div className="border-b border-[#e7e3da] pb-3 mb-4">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+              <div className="border-b border-[#E5E5E5] pb-3 mb-4">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
                   Interactive Sizing Tool 1
                 </span>
-                <h3 className="text-lg font-bold text-stone-900">
+                <h3 className="text-lg font-bold text-[#111111]">
                   Shard Capacity &amp; Cluster Sizing Planner (Phase 4 Mathematical Model)
                 </h3>
-                <p className="text-xs text-stone-500 mt-0.5">
+                <p className="text-xs text-[#6B6B6B] mt-0.5">
                   Calculate required shard count based on target peak RPS, measured node throughput, and design utilization ceiling: Initial Shards = ⌈Target Peak RPS / (Measured Capacity × Utilization %)⌉
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-                <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-3 text-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3 text-xs">
                   <div className="flex justify-between font-bold mb-1">
                     <span>Target Peak Workload</span>
                     <span className="text-orange-600 font-mono">{targetPeakRps.toLocaleString()} RPS</span>
@@ -949,10 +949,10 @@ return (
                     onChange={(e) => setTargetPeakRps(Number(e.target.value))}
                     className="w-full accent-orange-600 cursor-pointer"
                   />
-                  <span className="text-[10px] text-stone-400">Total expected peak query load</span>
+                  <span className="text-[10px] text-neutral-400">Total expected peak query load</span>
                 </div>
 
-                <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-3 text-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3 text-xs">
                   <div className="flex justify-between font-bold mb-1">
                     <span>Measured Node Capacity</span>
                     <span className="text-orange-600 font-mono">{measuredShardCapacity.toLocaleString()} RPS</span>
@@ -966,10 +966,10 @@ return (
                     onChange={(e) => setMeasuredShardCapacity(Number(e.target.value))}
                     className="w-full accent-orange-600 cursor-pointer"
                   />
-                  <span className="text-[10px] text-stone-400">Benchmark capacity per single database node</span>
+                  <span className="text-[10px] text-neutral-400">Benchmark capacity per single database node</span>
                 </div>
 
-                <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-3 text-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3 text-xs">
                   <div className="flex justify-between font-bold mb-1">
                     <span>Target Utilization</span>
                     <span className="text-orange-600 font-mono">{utilizationTargetPct}%</span>
@@ -983,20 +983,20 @@ return (
                     onChange={(e) => setUtilizationTargetPct(Number(e.target.value))}
                     className="w-full accent-orange-600 cursor-pointer"
                   />
-                  <span className="text-[10px] text-stone-400">Safety headroom before degradation</span>
+                  <span className="text-[10px] text-neutral-400">Safety headroom before degradation</span>
                 </div>
               </div>
 
               {/* Sizing Outputs */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="rounded-xl border border-stone-200 bg-white p-3 text-center">
-                  <span className="text-[10px] font-mono text-stone-500 block uppercase">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-3 text-center">
+                  <span className="text-[10px] font-mono text-[#6B6B6B] block uppercase">
                     Design Capacity / Shard
                   </span>
-                  <span className="text-lg font-extrabold text-stone-900 mt-1 block">
+                  <span className="text-lg font-extrabold text-[#111111] mt-1 block">
                     {shardPlanningResults.designCapacityPerShard.toLocaleString()} RPS
                   </span>
-                  <span className="text-[10px] text-stone-400">
+                  <span className="text-[10px] text-neutral-400">
                     {utilizationTargetPct}% of {measuredShardCapacity.toLocaleString()}
                   </span>
                 </div>
@@ -1013,20 +1013,20 @@ return (
                   </span>
                 </div>
 
-                <div className="rounded-xl border border-stone-200 bg-white p-3 text-center">
-                  <span className="text-[10px] font-mono text-stone-500 block uppercase">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-3 text-center">
+                  <span className="text-[10px] font-mono text-[#6B6B6B] block uppercase">
                     Cluster Absolute Limit
                   </span>
-                  <span className="text-lg font-extrabold text-stone-900 mt-1 block">
+                  <span className="text-lg font-extrabold text-[#111111] mt-1 block">
                     {shardPlanningResults.clusterMaxRps.toLocaleString()} RPS
                   </span>
-                  <span className="text-[10px] text-stone-400">
+                  <span className="text-[10px] text-neutral-400">
                     {shardPlanningResults.initialShardCount} &times; {measuredShardCapacity.toLocaleString()}
                   </span>
                 </div>
 
-                <div className="rounded-xl border border-stone-200 bg-white p-3 text-center">
-                  <span className="text-[10px] font-mono text-stone-500 block uppercase">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-3 text-center">
+                  <span className="text-[10px] font-mono text-[#6B6B6B] block uppercase">
                     Headroom Factor
                   </span>
                   <span className="text-lg font-extrabold text-emerald-600 mt-1 block">
@@ -1038,21 +1038,21 @@ return (
             </div>
 
             {/* Tool 2: Quorum Consistency & Overlap Evaluator */}
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 shadow-xs">
-              <div className="border-b border-[#e7e3da] pb-3 mb-4">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+              <div className="border-b border-[#E5E5E5] pb-3 mb-4">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
                   Interactive Sizing Tool 2
                 </span>
-                <h3 className="text-lg font-bold text-stone-900">
+                <h3 className="text-lg font-bold text-[#111111]">
                   Quorum Consistency &amp; Replica Overlap Evaluator (\(R + W &gt; N\))
                 </h3>
-                <p className="text-xs text-stone-500 mt-0.5">
+                <p className="text-xs text-[#6B6B6B] mt-0.5">
                   Analyze read/write overlap and determine whether an operation achieves strong consistency or risks stale reads under node failures.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-                <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-3 text-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3 text-xs">
                   <div className="flex justify-between font-bold mb-1">
                     <span>Replication Factor (N)</span>
                     <span className="text-orange-600 font-mono">{replicationFactorN} Nodes</span>
@@ -1066,10 +1066,10 @@ return (
                     onChange={(e) => setReplicationFactorN(Number(e.target.value))}
                     className="w-full accent-orange-600 cursor-pointer"
                   />
-                  <span className="text-[10px] text-stone-400">Total replica copies (odd numbers preferred)</span>
+                  <span className="text-[10px] text-neutral-400">Total replica copies (odd numbers preferred)</span>
                 </div>
 
-                <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-3 text-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3 text-xs">
                   <div className="flex justify-between font-bold mb-1">
                     <span>Write Quorum (W)</span>
                     <span className="text-orange-600 font-mono">{writeQuorumW} Nodes</span>
@@ -1082,10 +1082,10 @@ return (
                     onChange={(e) => setWriteQuorumW(Number(e.target.value))}
                     className="w-full accent-orange-600 cursor-pointer"
                   />
-                  <span className="text-[10px] text-stone-400">Nodes acknowledging write before success</span>
+                  <span className="text-[10px] text-neutral-400">Nodes acknowledging write before success</span>
                 </div>
 
-                <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-3 text-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3 text-xs">
                   <div className="flex justify-between font-bold mb-1">
                     <span>Read Quorum (R)</span>
                     <span className="text-orange-600 font-mono">{readQuorumR} Nodes</span>
@@ -1098,7 +1098,7 @@ return (
                     onChange={(e) => setReadQuorumR(Number(e.target.value))}
                     className="w-full accent-orange-600 cursor-pointer"
                   />
-                  <span className="text-[10px] text-stone-400">Nodes queried to resolve latest version</span>
+                  <span className="text-[10px] text-neutral-400">Nodes queried to resolve latest version</span>
                 </div>
               </div>
 
@@ -1110,7 +1110,7 @@ return (
                       : "border-amber-300 bg-amber-50/50"
                   }`}
                 >
-                  <span className="text-[10px] font-mono font-bold uppercase block text-stone-600">
+                  <span className="text-[10px] font-mono font-bold uppercase block text-[#555555]">
                     Guaranteed Consistency
                   </span>
                   <span
@@ -1120,32 +1120,32 @@ return (
                   >
                     {quorumAnalysis.consistencyLevel}
                   </span>
-                  <span className="text-[10px] text-stone-500 mt-1 block font-mono">
+                  <span className="text-[10px] text-[#6B6B6B] mt-1 block font-mono">
                     R ({readQuorumR}) + W ({writeQuorumW}) = {readQuorumR + writeQuorumW}{" "}
                     {quorumAnalysis.isStrictQuorum ? ">" : "<="} N ({replicationFactorN})
                   </span>
                 </div>
 
-                <div className="p-4 rounded-xl border border-stone-200 bg-white">
-                  <span className="text-[10px] font-mono font-bold uppercase block text-stone-500">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
+                  <span className="text-[10px] font-mono font-bold uppercase block text-[#6B6B6B]">
                     Write Fault Tolerance
                   </span>
-                  <span className="text-lg font-bold text-stone-900 mt-1 block">
+                  <span className="text-lg font-bold text-[#111111] mt-1 block">
                     Can tolerate {quorumAnalysis.writeFailureTolerance} dead node(s)
                   </span>
-                  <span className="text-[10px] text-stone-400">
+                  <span className="text-[10px] text-neutral-400">
                     Requires {writeQuorumW} healthy node(s) to accept writes
                   </span>
                 </div>
 
-                <div className="p-4 rounded-xl border border-stone-200 bg-white">
-                  <span className="text-[10px] font-mono font-bold uppercase block text-stone-500">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
+                  <span className="text-[10px] font-mono font-bold uppercase block text-[#6B6B6B]">
                     Read Fault Tolerance
                   </span>
-                  <span className="text-lg font-bold text-stone-900 mt-1 block">
+                  <span className="text-lg font-bold text-[#111111] mt-1 block">
                     Can tolerate {quorumAnalysis.readFailureTolerance} dead node(s)
                   </span>
-                  <span className="text-[10px] text-stone-400">
+                  <span className="text-[10px] text-neutral-400">
                     Requires {readQuorumR} healthy node(s) to fulfill reads
                   </span>
                 </div>
@@ -1153,21 +1153,21 @@ return (
             </div>
 
             {/* Tool 3: Scatter-Gather Fan-Out Latency Simulator */}
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 shadow-xs">
-              <div className="border-b border-[#e7e3da] pb-3 mb-4">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+              <div className="border-b border-[#E5E5E5] pb-3 mb-4">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
                   Interactive Sizing Tool 3
                 </span>
-                <h3 className="text-lg font-bold text-stone-900">
+                <h3 className="text-lg font-bold text-[#111111]">
                   Scatter-Gather Fan-Out Latency &amp; Tail Bottleneck Simulator
                 </h3>
-                <p className="text-xs text-stone-500 mt-0.5">
+                <p className="text-xs text-[#6B6B6B] mt-0.5">
                   See how parallel query latency across N shards is dominated by the single slowest participant: T_total ≈ T_coordinator + T_network + max(T_shard) + T_merge
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
-                <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-3 text-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3 text-xs">
                   <div className="flex justify-between font-bold mb-1">
                     <span>Average Shard Duration</span>
                     <span className="text-orange-600 font-mono">{p50ShardLatency} ms</span>
@@ -1180,10 +1180,10 @@ return (
                     onChange={(e) => setP50ShardLatency(Number(e.target.value))}
                     className="w-full accent-orange-600 cursor-pointer"
                   />
-                  <span className="text-[10px] text-stone-400">Standard indexed shard execution time</span>
+                  <span className="text-[10px] text-neutral-400">Standard indexed shard execution time</span>
                 </div>
 
-                <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-3 text-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3 text-xs">
                   <div className="flex justify-between font-bold mb-1">
                     <span>Tail Outlier Latency</span>
                     <span className="text-orange-600 font-mono">{tailOutlierLatency} ms</span>
@@ -1197,10 +1197,10 @@ return (
                     onChange={(e) => setTailOutlierLatency(Number(e.target.value))}
                     className="w-full accent-orange-600 cursor-pointer"
                   />
-                  <span className="text-[10px] text-stone-400">GC pause or disk I/O wait outlier</span>
+                  <span className="text-[10px] text-neutral-400">GC pause or disk I/O wait outlier</span>
                 </div>
 
-                <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-3 text-xs flex flex-col justify-between">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3 text-xs flex flex-col justify-between">
                   <div className="flex items-center justify-between">
                     <span className="font-bold">Inject Slow Shard</span>
                     <input
@@ -1210,23 +1210,23 @@ return (
                       className="accent-orange-600 h-4 w-4 rounded cursor-pointer"
                     />
                   </div>
-                  <span className="text-[10px] text-stone-500">
+                  <span className="text-[10px] text-[#6B6B6B]">
                     Toggle whether one degraded shard delays the entire client aggregation
                   </span>
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4] flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
+              <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
                 <div>
-                  <span className="text-stone-500">Coordinator Overhead:</span> <strong>8ms</strong> ·{" "}
-                  <span className="text-stone-500">Network Transit:</span> <strong>7ms</strong> ·{" "}
-                  <span className="text-stone-500">Slowest Shard:</span>{" "}
+                  <span className="text-[#6B6B6B]">Coordinator Overhead:</span> <strong>8ms</strong> ·{" "}
+                  <span className="text-[#6B6B6B]">Network Transit:</span> <strong>7ms</strong> ·{" "}
+                  <span className="text-[#6B6B6B]">Slowest Shard:</span>{" "}
                   <strong className={hasTailOutlier ? "text-red-600 font-bold" : "text-emerald-600 font-bold"}>
                     {fanOutResults.effectiveSlowestShard}ms
                   </strong>{" "}
-                  · <span className="text-stone-500">Merge Overhead:</span> <strong>10ms</strong>
+                  · <span className="text-[#6B6B6B]">Merge Overhead:</span> <strong>10ms</strong>
                 </div>
-                <div className="text-sm font-extrabold text-stone-900">
+                <div className="text-sm font-extrabold text-[#111111]">
                   Total Latency:{" "}
                   <span className={hasTailOutlier ? "text-red-600" : "text-emerald-700"}>
                     {fanOutResults.totalLatency} ms
@@ -1242,14 +1242,14 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "qa" && (
           <div className="space-y-4">
-            <div className="rounded-2xl border border-stone-200 bg-white p-5 mb-4 shadow-xs">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 mb-4 shadow-xs">
               <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
                 Engineering Interview Scenarios
               </span>
-              <h3 className="text-lg font-bold text-stone-900">
+              <h3 className="text-lg font-bold text-[#111111]">
                 Senior Systems Engineering Q&amp;A: Distributed Databases
               </h3>
-              <p className="text-xs text-stone-500 mt-1">
+              <p className="text-xs text-[#6B6B6B] mt-1">
                 Real-world operational failure modes, lock contention trade-offs, and consistency guarantees discussed in top-tier infrastructure design interviews.
               </p>
             </div>
@@ -1259,32 +1259,32 @@ return (
               return (
                 <div
                   key={qa.id}
-                  className="rounded-2xl border border-stone-200 bg-white shadow-xs overflow-hidden transition"
+                  className="rounded-2xl border border-[#E5E5E5] bg-white shadow-xs overflow-hidden transition"
                 >
                   <button
                     type="button"
                     onClick={() => toggleQA(qa.id)}
-                    className="w-full text-left p-4 sm:p-5 flex items-start justify-between gap-4 hover:bg-stone-50/50 transition cursor-pointer"
+                    className="w-full text-left p-4 sm:p-5 flex items-start justify-between gap-4 hover:bg-[#FAFAFA]/50 transition cursor-pointer"
                   >
                     <div>
                       <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider">
                         Scenario {qa.id.replace("qa-", "")}
                       </span>
-                      <h4 className="text-sm sm:text-base font-bold text-stone-900 mt-0.5">
+                      <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-0.5">
                         {qa.title}
                       </h4>
-                      <p className="text-xs text-stone-500 mt-1">{qa.context}</p>
+                      <p className="text-xs text-[#6B6B6B] mt-1">{qa.context}</p>
                     </div>
                     {isExpanded ? (
-                      <ChevronUp size={18} className="text-stone-400 shrink-0 mt-1" />
+                      <ChevronUp size={18} className="text-neutral-400 shrink-0 mt-1" />
                     ) : (
-                      <ChevronDown size={18} className="text-stone-400 shrink-0 mt-1" />
+                      <ChevronDown size={18} className="text-neutral-400 shrink-0 mt-1" />
                     )}
                   </button>
 
                   <AccordionPanel isOpen={Boolean(isExpanded)}>
-                    <div className="px-4 pb-5 sm:px-5 border-t border-stone-100 bg-[#faf8f4] text-xs sm:text-sm text-stone-700 leading-relaxed pt-3">
-                      <div className="font-semibold text-stone-900 mb-1 flex items-center gap-1.5">
+                    <div className="px-4 pb-5 sm:px-5 border-t border-[#E5E5E5] bg-[#faf8f4] text-xs sm:text-sm text-[#555555] leading-relaxed pt-3">
+                      <div className="font-semibold text-[#111111] mb-1 flex items-center gap-1.5">
                         <CheckCircle2 size={14} className="text-emerald-600" />
                         <span>Production Solution &amp; Architectural Rationale</span>
                       </div>
@@ -1302,21 +1302,21 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "project" && (
           <div className="space-y-6">
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e7e3da] pb-4 mb-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div>
                   <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
                     Capstone Specification
                   </span>
-                  <h3 className="text-xl font-extrabold text-stone-900">
+                  <h3 className="text-xl font-extrabold text-[#111111]">
                     Design PrepSpaces for Distributed Database Workloads
                   </h3>
-                  <p className="text-xs text-stone-500 mt-1">
+                  <p className="text-xs text-[#6B6B6B] mt-1">
                     Decide which records need replication, which tables should be partitioned, and whether data should be sharded.
                   </p>
                 </div>
                 <div className="text-right">
-                  <span className="text-[11px] font-mono text-stone-500 block">Deliverables Completed</span>
+                  <span className="text-[11px] font-mono text-[#6B6B6B] block">Deliverables Completed</span>
                   <span className="text-xl font-black text-orange-600">
                     {completedCount} / 9
                   </span>
@@ -1325,50 +1325,50 @@ return (
 
               {/* 5 Implementation Phases */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
                   <span className="text-xs font-mono font-bold text-orange-600 block">Phase 1</span>
-                  <h4 className="font-bold text-stone-900 text-sm mt-0.5">Define Data Placement Strategy</h4>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <h4 className="font-bold text-[#111111] text-sm mt-0.5">Define Data Placement Strategy</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Map each entity (Courses, Enrollments, Progress, Activity Events, Submissions, Grades) to its primary design question, durability requirement, and freshness needs.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
                   <span className="text-xs font-mono font-bold text-orange-600 block">Phase 2</span>
-                  <h4 className="font-bold text-stone-900 text-sm mt-0.5">Draw Three Architecture Options</h4>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <h4 className="font-bold text-[#111111] text-sm mt-0.5">Draw Three Architecture Options</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Option A (Single DB + Replicas), Option B (Time-partitioned tables inside relational DB), Option C (Horizontally sharded cluster). Document write paths and failover behavior.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
                   <span className="text-xs font-mono font-bold text-orange-600 block">Phase 3</span>
-                  <h4 className="font-bold text-stone-900 text-sm mt-0.5">Design One Partitioned Table</h4>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <h4 className="font-bold text-[#111111] text-sm mt-0.5">Design One Partitioned Table</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Implement monthly range partitioning for <code>activity_events</code> in PostgreSQL. Compare <code>EXPLAIN ANALYZE</code> query plans with and without time filters to verify partition pruning.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
                   <span className="text-xs font-mono font-bold text-orange-600 block">Phase 4</span>
-                  <h4 className="font-bold text-stone-900 text-sm mt-0.5">Model Sharded Workload Capacity</h4>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <h4 className="font-bold text-[#111111] text-sm mt-0.5">Model Sharded Workload Capacity</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Model 18,000 peak RPS with 4,000 RPS node limits at 70% target utilization (2,800 design capacity &rarr; 7 shards). Validate storage growth, cross-shard fan-out, and failure scenarios.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4] md:col-span-2">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] md:col-span-2">
                   <span className="text-xs font-mono font-bold text-orange-600 block">Phase 5</span>
-                  <h4 className="font-bold text-stone-900 text-sm mt-0.5">Design &amp; Test Consistency Models</h4>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <h4 className="font-bold text-[#111111] text-sm mt-0.5">Design &amp; Test Consistency Models</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Test 7 edge failure cases: post-write immediate read, lagging replica, primary node loss, stale router mapping during resharding, cross-shard query with 1 offline node, and duplicate retries.
                   </p>
                 </div>
               </div>
 
               {/* 9 Deliverables Interactive Checklist */}
-              <div className="border-t border-[#e7e3da] pt-6">
-                <h4 className="font-bold text-stone-900 text-sm mb-3">
+              <div className="border-t border-[#E5E5E5] pt-6">
+                <h4 className="font-bold text-[#111111] text-sm mb-3">
                   Distributed Database Design Portfolio Checklist (9 Required Deliverables)
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -1385,7 +1385,7 @@ return (
                   ].map((item) => (
                     <label
                       key={item.key}
-                      className="flex items-center gap-2.5 p-3 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 cursor-pointer transition select-none"
+                      className="flex items-center gap-2.5 p-3 rounded-xl border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] cursor-pointer transition select-none"
                     >
                       <input
                         type="checkbox"
@@ -1393,7 +1393,7 @@ return (
                         onChange={() => toggleChecklist(item.key)}
                         className="accent-orange-600 h-4 w-4 rounded"
                       />
-                      <span className={projectChecklist[item.key] ? "line-through text-stone-400" : "text-stone-800"}>
+                      <span className={projectChecklist[item.key] ? "line-through text-neutral-400" : "text-[#111111]"}>
                         {item.label}
                       </span>
                     </label>
@@ -1409,22 +1409,22 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "assessment" && (
           <div className="space-y-6">
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e7e3da] pb-4 mb-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div>
                   <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
                     Knowledge Verification
                   </span>
-                  <h3 className="text-xl font-extrabold text-stone-900">
+                  <h3 className="text-xl font-extrabold text-[#111111]">
                     Module 7 Assessment: Distributed Database Engineering
                   </h3>
-                  <p className="text-xs text-stone-500 mt-1">
+                  <p className="text-xs text-[#6B6B6B] mt-1">
                     9 questions verifying replication topology, partition pruning, sharding mechanics, quorum mathematics, and disaster recovery.
                   </p>
                 </div>
                 {quizSubmitted && (
                   <div className="text-right">
-                    <span className="text-xs text-stone-500 block">Assessment Score</span>
+                    <span className="text-xs text-[#6B6B6B] block">Assessment Score</span>
                     <span className="text-2xl font-black text-orange-600">
                       {calculateScore()} / {quizQuestions.length}
                     </span>
@@ -1440,16 +1440,16 @@ return (
                   return (
                     <div
                       key={q.id}
-                      className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5 text-xs sm:text-sm"
+                      className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5 text-xs sm:text-sm"
                     >
                       <span className="text-[10px] font-mono font-bold text-orange-600 block mb-1">
                         Question {idx + 1} of {quizQuestions.length}
                       </span>
-                      <h4 className="font-bold text-stone-900 mb-3">{q.question}</h4>
+                      <h4 className="font-bold text-[#111111] mb-3">{q.question}</h4>
 
                       <div className="space-y-2">
                         {q.options.map((opt, oIdx) => {
-                          let optStyle = "border-stone-200 bg-white hover:border-orange-300";
+                          let optStyle = "border-[#E5E5E5] bg-white hover:border-orange-300";
                           if (userAnswer === oIdx) {
                             optStyle = "border-orange-500 bg-orange-50/50 font-semibold";
                           }
@@ -1478,8 +1478,8 @@ return (
                       </div>
 
                       {quizSubmitted && (
-                        <div className="mt-3 p-3 rounded-xl bg-white border border-stone-200 text-xs text-stone-600 leading-relaxed">
-                          <strong className="text-stone-900 block mb-0.5">Explanation:</strong>
+                        <div className="mt-3 p-3 rounded-xl bg-white border border-[#E5E5E5] text-xs text-[#555555] leading-relaxed">
+                          <strong className="text-[#111111] block mb-0.5">Explanation:</strong>
                           {q.explanation}
                         </div>
                       )}
@@ -1489,13 +1489,13 @@ return (
               </div>
 
               {/* Quiz Submit & Reset buttons */}
-              <div className="mt-8 pt-4 border-t border-[#e7e3da] flex items-center justify-between">
+              <div className="mt-8 pt-4 border-t border-[#E5E5E5] flex items-center justify-between">
                 {!quizSubmitted ? (
                   <button
                     type="button"
                     onClick={() => setQuizSubmitted(true)}
                     disabled={Object.keys(selectedAnswers).length < quizQuestions.length}
-                    className="px-5 py-2.5 bg-[#f97316] text-white rounded-xl text-xs font-bold hover:bg-[#ea580c] transition cursor-pointer disabled:opacity-50"
+                    className="px-5 py-2.5 bg-[#FF6B2C] text-white rounded-xl text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer disabled:opacity-50"
                   >
                     Submit Assessment
                   </button>
@@ -1503,13 +1503,13 @@ return (
                   <button
                     type="button"
                     onClick={resetQuiz}
-                    className="flex items-center gap-2 px-4 py-2 border border-stone-300 bg-white rounded-xl text-xs font-bold text-stone-700 hover:bg-stone-50 transition cursor-pointer"
+                    className="flex items-center gap-2 px-4 py-2 border border-[#D4D4D8] bg-white rounded-xl text-xs font-bold text-[#555555] hover:bg-[#FAFAFA] transition cursor-pointer"
                   >
                     <RotateCcw size={14} />
                     <span>Reset Quiz</span>
                   </button>
                 )}
-                <span className="text-xs text-stone-400">
+                <span className="text-xs text-neutral-400">
                   {Object.keys(selectedAnswers).length} of {quizQuestions.length} answered
                 </span>
               </div>
@@ -1522,15 +1522,15 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "reading" && (
           <div className="space-y-6">
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-              <div className="border-b border-[#e7e3da] pb-4 mb-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="border-b border-[#E5E5E5] pb-4 mb-6">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
                   Primary References &amp; University Syllabi
                 </span>
-                <h3 className="text-xl font-extrabold text-stone-900">
+                <h3 className="text-xl font-extrabold text-[#111111]">
                   Module 7: Research and Reading List
                 </h3>
-                <p className="text-xs text-stone-500 mt-1">
+                <p className="text-xs text-[#6B6B6B] mt-1">
                   Primary documentation and academic courses exploring distributed database architecture, storage engines, and consensus protocols.
                 </p>
               </div>
@@ -1615,18 +1615,18 @@ return (
                     href={item.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="p-4 rounded-2xl border border-stone-200 bg-white hover:border-orange-300 hover:shadow-xs transition block group cursor-pointer flex flex-col justify-between"
+                    className="p-4 rounded-2xl border border-[#E5E5E5] bg-white hover:border-orange-300 hover:shadow-xs transition block group cursor-pointer flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold text-orange-600 mb-1">
                         <span>Resource {item.id}</span>
                       </div>
-                      <h4 className="font-bold text-stone-900 text-xs sm:text-sm group-hover:text-orange-600 transition">
+                      <h4 className="font-bold text-[#111111] text-xs sm:text-sm group-hover:text-orange-600 transition">
                         {item.title}
                       </h4>
-                      <p className="text-xs text-stone-600 mt-2 leading-relaxed">{item.focus}</p>
+                      <p className="text-xs text-[#555555] mt-2 leading-relaxed">{item.focus}</p>
                     </div>
-                    <div className="mt-4 pt-3 border-t border-stone-200/60 flex items-center justify-between text-xs font-bold text-orange-600">
+                    <div className="mt-4 pt-3 border-t border-[#E5E5E5]/60 flex items-center justify-between text-xs font-bold text-orange-600">
                       <span>{item.linkText}</span>
                       <ExternalLink size={13} />
                     </div>
@@ -1640,10 +1640,10 @@ return (
                   <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 block">
                     What You Mastered in Module 7
                   </span>
-                  <span className="text-sm font-bold text-stone-900 block mt-0.5">
+                  <span className="text-sm font-bold text-[#111111] block mt-0.5">
                     Module 8: Object Storage, Distributed File Systems & Data Pipelines
                   </span>
-                  <span className="text-xs text-stone-600 block mt-0.5">
+                  <span className="text-xs text-[#555555] block mt-0.5">
                     You can now scale databases with primary-replica topologies, declarative table partitioning, shard routing, and quorum consistency.
                   </span>
                 </div>
@@ -1661,7 +1661,7 @@ return (
                       await autoCompleteModule("system-design", "replication");
                       navigate("/learning/system-design/storage");
                     }}
-                    className="flex items-center gap-1.5 rounded-xl bg-[#f97316] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#ea580c] transition cursor-pointer"
+                    className="flex items-center gap-1.5 rounded-xl bg-[#FF6B2C] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#C2410C] transition cursor-pointer"
                   >
                     <span>Start Module 8 (Object Storage & Pipelines)</span>
                     <ArrowRight size={14} />

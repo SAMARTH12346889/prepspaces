@@ -42,13 +42,13 @@ export default function PracticeCTA({
           ctaTopic={topic}
           ctaRole={roleLabel}
           to={targetUrl}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-orange-200 bg-orange-50/90 hover:bg-[#f97316] hover:text-white hover:border-[#f97316] px-3 py-1.5 text-xs font-bold text-[#ea580c] transition min-h-[36px]"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-orange-200 bg-orange-50/90 hover:bg-[#FF6B2C] hover:text-white hover:border-[#FF6B2C] px-3 py-1.5 text-xs font-bold text-[#C2410C] transition min-h-[36px]"
         >
           <Mic size={13} className="shrink-0" />
           <span>{label || "Practice this question out loud with AI"}</span>
           <ArrowRight size={12} className="shrink-0" />
         </TrackedLink>
-        <span className="text-[11px] text-stone-400">Question 1 • Voice or text</span>
+        <span className="text-[11px] text-[#6B6B6B]">Question 1 • Voice or text</span>
       </div>
     );
   }
@@ -56,7 +56,7 @@ export default function PracticeCTA({
   if (variant === "module-end") {
     return (
       <div
-        className={`rounded-3xl bg-[#18181b] border border-stone-800 p-5 sm:p-7 text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${className}`}
+        className={`rounded-xl bg-[#111111] border border-[#262626] p-5 sm:p-7 text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${className}`}
       >
         <div className="space-y-1.5 max-w-xl">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-500/30 bg-orange-500/15 px-3 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-orange-300">
@@ -66,11 +66,11 @@ export default function PracticeCTA({
           <h2 className="text-lg sm:text-xl font-extrabold text-white tracking-tight">
             {label || "Take a mock interview on this module"}
           </h2>
-          <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
+          <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
             Test yourself aloud or by text on Question 1 immediately without logging in. Get an instant rubric check.
           </p>
           {showTrustCopy && (
-            <p className="text-[11px] text-stone-400">
+            <p className="text-[11px] text-[#6B6B6B]">
               Voice or text-only • Audio stays off your permanent profile
             </p>
           )}
@@ -82,7 +82,7 @@ export default function PracticeCTA({
             ctaTopic={topic}
             ctaRole={roleLabel}
             to={targetUrl}
-            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#f97316] hover:bg-[#ea580c] px-5 py-3 text-xs sm:text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition active:scale-95 min-h-[44px]"
+            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#FF6B2C] hover:bg-[#C2410C] px-5 py-3 text-xs sm:text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition active:scale-95 min-h-[44px]"
           >
             <Mic size={15} />
             <span>{label || "Take a mock interview on this module"}</span>
@@ -103,7 +103,7 @@ export default function PracticeCTA({
             ctaTopic={topic}
             ctaRole={roleLabel}
             to={targetUrl}
-            className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl bg-[#f97316] hover:bg-[#ea580c] px-4 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition active:scale-95 min-h-[44px]"
+            className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl bg-[#FF6B2C] hover:bg-[#C2410C] px-4 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition active:scale-95 min-h-[44px]"
           >
             <Mic size={15} />
             <span>{label || heroVariant.label}</span>
@@ -116,15 +116,15 @@ export default function PracticeCTA({
               ctaTopic={topic}
               ctaRole={roleLabel}
               to={secondaryTo}
-              className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-stone-300/70 bg-white/95 hover:border-orange-300 hover:text-[#ea580c] px-4 py-3 sm:px-5 sm:py-3.5 text-xs sm:text-sm font-bold text-stone-800 transition min-h-[44px]"
+              className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-[#D4D4D8] bg-white hover:border-orange-300 hover:text-[#C2410C] px-4 py-3 sm:px-5 sm:py-3.5 text-xs sm:text-sm font-bold text-[#111111] transition min-h-[44px]"
             >
-              <BookOpen size={15} className="text-[#f97316]" />
+              <BookOpen size={15} className="text-[#FF6B2C]" />
               <span>{secondaryLabel}</span>
             </TrackedLink>
           )}
         </div>
         {showTrustCopy && (
-          <p className="text-[11px] sm:text-xs text-stone-400">
+          <p className="text-[11px] sm:text-xs text-[#6B6B6B]">
             {heroVariant.trustCopy}
           </p>
         )}
@@ -135,18 +135,18 @@ export default function PracticeCTA({
   // Default: compact contextual callout card (e.g. under Direct Definition or Key Takeaways)
   return (
     <div
-      className={`rounded-2xl border border-orange-200/90 bg-gradient-to-r from-orange-50 via-[#fbf9f4] to-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 shadow-2xs ${className}`}
+      className={`rounded-2xl border border-orange-200/90 bg-gradient-to-r from-orange-50 via-[#FAFAFA] to-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 shadow-2xs ${className}`}
     >
       <div className="space-y-1 min-w-0">
-        <div className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+        <div className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C]">
           <Mic size={12} />
           <span>2-Min Mock Interview Practice</span>
         </div>
-        <p className="text-xs sm:text-sm font-bold text-[#18181b]">
+        <p className="text-xs sm:text-sm font-bold text-[#111111]">
           {label || "Ready to explain this out loud like in a real interview?"}
         </p>
         {showTrustCopy && (
-          <p className="text-[11px] text-stone-500">
+          <p className="text-[11px] text-[#6B6B6B]">
             Try Question 1 in voice or text mode before signing in
           </p>
         )}
@@ -157,7 +157,7 @@ export default function PracticeCTA({
         ctaTopic={topic}
         ctaRole={roleLabel}
         to={targetUrl}
-        className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-4 py-2.5 text-xs font-bold text-white shadow-xs transition active:scale-95 shrink-0 min-h-[44px]"
+        className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#FF6B2C] hover:bg-[#C2410C] px-4 py-2.5 text-xs font-bold text-white shadow-xs transition active:scale-95 shrink-0 min-h-[44px]"
       >
         <Mic size={14} />
         <span>Start Practice</span>
@@ -235,11 +235,11 @@ export function MobileStickyPracticeBar({
   return (
     <aside
       aria-label="Quick mock interview bar"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-stone-200 bg-white/95 backdrop-blur-md px-3 pt-2 pb-[max(0.65rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(0,0,0,0.08)] flex items-center justify-between gap-2"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-[#E5E5E5] bg-white  px-3 pt-2 pb-[max(0.65rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(0,0,0,0.08)] flex items-center justify-between gap-2"
     >
       <div className="min-w-0 flex-1">
-        <p className="text-[11px] font-bold text-[#18181b] truncate">AI Mock Interview</p>
-        <p className="text-[10px] text-stone-500 truncate">Try Question 1 in voice or text</p>
+        <p className="text-[11px] font-bold text-[#111111] truncate">AI Mock Interview</p>
+        <p className="text-[10px] text-[#6B6B6B] truncate">Try Question 1 in voice or text</p>
       </div>
 
       <TrackedLink
@@ -247,7 +247,7 @@ export function MobileStickyPracticeBar({
         ctaTopic={topic}
         ctaRole={getRoleLabelForTopic(role || topic)}
         to={targetUrl}
-        className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-3.5 py-2 text-xs font-bold text-white shadow-sm shrink-0 min-h-[44px]"
+        className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#FF6B2C] hover:bg-[#C2410C] px-3.5 py-2 text-xs font-bold text-white shadow-sm shrink-0 min-h-[44px]"
       >
         <Mic size={14} />
         <span>Practice (2 min)</span>
@@ -257,7 +257,7 @@ export function MobileStickyPracticeBar({
         type="button"
         onClick={handleDismiss}
         aria-label="Dismiss practice bar"
-        className="inline-flex items-center justify-center rounded-xl text-stone-500 hover:bg-stone-100 hover:text-stone-800 shrink-0 min-w-[44px] min-h-[44px] cursor-pointer"
+        className="inline-flex items-center justify-center rounded-xl text-[#6B6B6B] hover:bg-[#F4F4F5] hover:text-[#111111] shrink-0 min-w-[44px] min-h-[44px] cursor-pointer"
       >
         <X size={17} />
       </button>

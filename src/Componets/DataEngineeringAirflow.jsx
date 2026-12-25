@@ -615,13 +615,13 @@ export default function DataEngineeringAirflow() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-stone-900 pb-28">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] pb-28">
       {/* Top Banner Navigation */}
-      <header className="border-b border-[#e7e3da] bg-white/90 backdrop-blur-md sticky top-0 z-30">
+      <header className="border-b border-[#E5E5E5] bg-white/90  sticky top-0 z-30">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
           <button
             onClick={goBack}
-            className="inline-flex items-center gap-2 text-stone-600 hover:text-stone-900 transition-colors text-xs sm:text-sm font-semibold"
+            className="inline-flex items-center gap-2 text-[#555555] hover:text-[#111111] transition-colors text-xs sm:text-sm font-semibold"
           >
             <ArrowLeft size={16} />
             <span>Data Engineering Master Course</span>
@@ -635,18 +635,18 @@ export default function DataEngineeringAirflow() {
       </header>
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-b from-[#f2efe9] to-[#f6f4ee] border-b border-[#e7e3da] py-10 sm:py-14">
+      <section className="bg-gradient-to-b from-[#f2efe9] to-[#FAFAFA] border-b border-[#E5E5E5] py-10 sm:py-14">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="px-2.5 py-0.5 rounded-full bg-orange-500/10 text-[#f97316] text-xs font-bold uppercase tracking-wider font-mono">
+            <span className="px-2.5 py-0.5 rounded-full bg-orange-500/10 text-[#FF6B2C] text-xs font-bold uppercase tracking-wider font-mono">
               Course Module 12
             </span>
-            <span className="text-xs text-stone-500 font-mono">Workflow Automation & Pipeline Management</span>
+            <span className="text-xs text-[#6B6B6B] font-mono">Workflow Automation & Pipeline Management</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-stone-900 tracking-tight leading-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#111111] tracking-tight leading-tight">
             Workflow Orchestration with Apache Airflow
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-stone-700 max-w-3xl leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-[#555555] max-w-3xl leading-relaxed">
             Design, schedule, automate, and monitor complex production data engineering pipelines using
             Apache Airflow 3.x, DAGs, TaskFlow API, Celery & Kubernetes executors, dynamic task mapping,
             secrets management, data-aware scheduling, and Dagster Software-Defined Assets.
@@ -654,30 +654,30 @@ export default function DataEngineeringAirflow() {
 
           {/* Quick Metrics Bar */}
           <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-4xl">
-            <div className="bg-white/80 backdrop-blur-xs border border-[#e7e3da] rounded-xl p-3.5 shadow-2xs">
-              <div className="text-xs font-mono text-stone-500 uppercase">Architecture</div>
-              <div className="text-lg font-bold text-stone-900 mt-0.5 flex items-center gap-1.5">
+            <div className="bg-white/80  border border-[#E5E5E5] rounded-xl p-3.5 shadow-2xs">
+              <div className="text-xs font-mono text-[#6B6B6B] uppercase">Architecture</div>
+              <div className="text-lg font-bold text-[#111111] mt-0.5 flex items-center gap-1.5">
                 <Workflow size={18} className="text-orange-500" />
                 Airflow 3.x + Dagster
               </div>
             </div>
-            <div className="bg-white/80 backdrop-blur-xs border border-[#e7e3da] rounded-xl p-3.5 shadow-2xs">
-              <div className="text-xs font-mono text-stone-500 uppercase">Workflow Abstraction</div>
-              <div className="text-lg font-bold text-stone-900 mt-0.5 flex items-center gap-1.5">
+            <div className="bg-white/80  border border-[#E5E5E5] rounded-xl p-3.5 shadow-2xs">
+              <div className="text-xs font-mono text-[#6B6B6B] uppercase">Workflow Abstraction</div>
+              <div className="text-lg font-bold text-[#111111] mt-0.5 flex items-center gap-1.5">
                 <GitBranch size={18} className="text-orange-500" />
                 DAGs & Assets
               </div>
             </div>
-            <div className="bg-white/80 backdrop-blur-xs border border-[#e7e3da] rounded-xl p-3.5 shadow-2xs">
-              <div className="text-xs font-mono text-stone-500 uppercase">Interactive Labs</div>
-              <div className="text-lg font-bold text-stone-900 mt-0.5 flex items-center gap-1.5">
+            <div className="bg-white/80  border border-[#E5E5E5] rounded-xl p-3.5 shadow-2xs">
+              <div className="text-xs font-mono text-[#6B6B6B] uppercase">Interactive Labs</div>
+              <div className="text-lg font-bold text-[#111111] mt-0.5 flex items-center gap-1.5">
                 <Zap size={18} className="text-orange-500" />
                 6 Workbenches
               </div>
             </div>
-            <div className="bg-white/80 backdrop-blur-xs border border-[#e7e3da] rounded-xl p-3.5 shadow-2xs">
-              <div className="text-xs font-mono text-stone-500 uppercase">Mastery Check</div>
-              <div className="text-lg font-bold text-stone-900 mt-0.5 flex items-center gap-1.5">
+            <div className="bg-white/80  border border-[#E5E5E5] rounded-xl p-3.5 shadow-2xs">
+              <div className="text-xs font-mono text-[#6B6B6B] uppercase">Mastery Check</div>
+              <div className="text-lg font-bold text-[#111111] mt-0.5 flex items-center gap-1.5">
                 <CheckCircle2 size={18} className="text-orange-500" />
                 15 Quiz Questions
               </div>
@@ -685,13 +685,13 @@ export default function DataEngineeringAirflow() {
           </div>
 
           {/* Mode Switcher Tabs */}
-          <div className="mt-8 flex items-center gap-3 border-b border-stone-300">
+          <div className="mt-8 flex items-center gap-3 border-b border-[#D4D4D8]">
             <button
               onClick={() => setActiveTab("curriculum")}
               className={`pb-3 px-2 text-sm sm:text-base font-bold transition-all relative ${
                 activeTab === "curriculum"
-                  ? "text-stone-900 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-orange-500"
-                  : "text-stone-500 hover:text-stone-800"
+                  ? "text-[#111111] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-orange-500"
+                  : "text-[#6B6B6B] hover:text-[#111111]"
               }`}
             >
               <span className="flex items-center gap-2">
@@ -703,8 +703,8 @@ export default function DataEngineeringAirflow() {
               onClick={() => setActiveTab("workbench")}
               className={`pb-3 px-2 text-sm sm:text-base font-bold transition-all relative ${
                 activeTab === "workbench"
-                  ? "text-stone-900 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-orange-500"
-                  : "text-stone-500 hover:text-stone-800"
+                  ? "text-[#111111] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-orange-500"
+                  : "text-[#6B6B6B] hover:text-[#111111]"
               }`}
             >
               <span className="flex items-center gap-2">
@@ -725,7 +725,7 @@ export default function DataEngineeringAirflow() {
         ) : (
           <div className="space-y-8">
             {/* Workbench Navigation Pills */}
-            <div className="flex flex-wrap items-center gap-2 pb-2 border-b border-[#e7e3da]">
+            <div className="flex flex-wrap items-center gap-2 pb-2 border-b border-[#E5E5E5]">
               {[
                 { id: "dag_simulator", label: "1. DAG Simulator", icon: Workflow },
                 { id: "cron_scheduler", label: "2. Cron & Data Intervals", icon: Clock },
@@ -743,7 +743,7 @@ export default function DataEngineeringAirflow() {
                     className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
                       isActive
                         ? "bg-orange-500 text-white shadow-sm"
-                        : "bg-white text-stone-700 hover:bg-stone-100 border border-[#e7e3da]"
+                        : "bg-white text-[#555555] hover:bg-[#F4F4F5] border border-[#E5E5E5]"
                     }`}
                   >
                     <Icon size={14} />
@@ -757,24 +757,24 @@ export default function DataEngineeringAirflow() {
             {/* WORKBENCH 1: Airflow DAG & Dependency Graph Simulator */}
             {/* ============================================================= */}
             {activeWorkbench === "dag_simulator" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono text-orange-600 uppercase font-bold">
                     <span>Workbench 1</span>
                     <span>•</span>
                     <span>Control Flow & State Machine</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     Airflow DAG & Dependency Graph Simulator
                   </h2>
-                  <p className="text-stone-600 text-xs sm:text-sm mt-1">
+                  <p className="text-[#555555] text-xs sm:text-sm mt-1">
                     Simulate task execution flows, parallel fan-outs (`extract_orders` and `extract_customers`),
                     TaskFlow branching (`@task.branch`), and barrier trigger rules (`none_failed_min_one_success`).
                   </p>
                 </div>
 
                 {/* Control Toolbar */}
-                <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#e7e3da] flex flex-wrap items-center justify-between gap-4">
+                <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
                   <div className="flex flex-wrap items-center gap-2">
                     <button
                       onClick={handleStepNext}
@@ -786,14 +786,14 @@ export default function DataEngineeringAirflow() {
                     </button>
                     <button
                       onClick={handleRunFullDag}
-                      className="px-3.5 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-900 text-white font-semibold text-xs flex items-center gap-1.5 transition-colors"
+                      className="px-3.5 py-1.5 rounded-lg bg-[#262626] hover:bg-[#111111] text-white font-semibold text-xs flex items-center gap-1.5 transition-colors"
                     >
                       <Zap size={14} />
                       Execute Complete DAG
                     </button>
                     <button
                       onClick={handleResetDag}
-                      className="px-3.5 py-1.5 rounded-lg bg-stone-200 hover:bg-stone-300 text-stone-800 font-semibold text-xs flex items-center gap-1.5 transition-colors"
+                      className="px-3.5 py-1.5 rounded-lg bg-[#E5E5E5] hover:bg-[#D4D4D8] text-[#111111] font-semibold text-xs flex items-center gap-1.5 transition-colors"
                     >
                       <RotateCcw size={14} />
                       Reset
@@ -802,11 +802,11 @@ export default function DataEngineeringAirflow() {
 
                   <div className="flex items-center gap-4 text-xs font-mono">
                     <label className="flex items-center gap-1.5 cursor-pointer">
-                      <span className="text-stone-700">Branch Decision:</span>
+                      <span className="text-[#555555]">Branch Decision:</span>
                       <select
                         value={branchChoice}
                         onChange={(e) => setBranchChoice(e.target.value)}
-                        className="bg-white border border-[#e7e3da] rounded px-2 py-1 text-xs font-semibold text-stone-900 focus:outline-hidden"
+                        className="bg-white border border-[#E5E5E5] rounded px-2 py-1 text-xs font-semibold text-[#111111] focus:outline-hidden"
                       >
                         <option value="publish">Valid Data → publish_data</option>
                         <option value="quarantine">Corrupt Data → quarantine_data</option>
@@ -827,12 +827,12 @@ export default function DataEngineeringAirflow() {
 
                 {/* State Legend */}
                 <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
-                  <span className="text-stone-500">Task States:</span>
-                  <span className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-stone-100 text-stone-700 border border-stone-200">
-                    <span className="w-2 h-2 rounded-full bg-stone-400" /> queued
+                  <span className="text-[#6B6B6B]">Task States:</span>
+                  <span className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
+                    <span className="w-2 h-2 rounded-full bg-neutral-400" /> queued
                   </span>
-                  <span className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200">
-                    <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" /> running
+                  <span className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#FAFAFA] text-[#111111] border border-[#E5E5E5]">
+                    <span className="w-2 h-2 rounded-full bg-[#3F3F46] animate-pulse" /> running
                   </span>
                   <span className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">
                     <span className="w-2 h-2 rounded-full bg-emerald-500" /> success
@@ -840,8 +840,8 @@ export default function DataEngineeringAirflow() {
                   <span className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-rose-50 text-rose-800 border border-rose-200">
                     <span className="w-2 h-2 rounded-full bg-rose-500" /> failed
                   </span>
-                  <span className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-stone-100 text-stone-400 border border-stone-200 line-through">
-                    <span className="w-2 h-2 rounded-full bg-stone-300" /> skipped
+                  <span className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#F4F4F5] text-neutral-400 border border-[#E5E5E5] line-through">
+                    <span className="w-2 h-2 rounded-full bg-[#D4D4D8]" /> skipped
                   </span>
                   <span className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">
                     <span className="w-2 h-2 rounded-full bg-amber-500" /> upstream_failed
@@ -870,7 +870,7 @@ export default function DataEngineeringAirflow() {
                               isSelected ? "ring-2 ring-orange-500" : ""
                             } ${
                               state === "success" ? "bg-emerald-950/70 border-emerald-700 text-emerald-300"
-                              : state === "running" ? "bg-blue-950/70 border-blue-600 text-blue-200 animate-pulse"
+                              : state === "running" ? "bg-[#111111]/70 border-[#3F3F46] text-neutral-100 animate-pulse"
                               : state === "failed" ? "bg-rose-950/70 border-rose-600 text-rose-200"
                               : "bg-neutral-900 border-neutral-700 text-neutral-300"
                             }`}
@@ -901,7 +901,7 @@ export default function DataEngineeringAirflow() {
                               isSelected ? "ring-2 ring-orange-500" : ""
                             } ${
                               state === "success" ? "bg-emerald-950/70 border-emerald-700 text-emerald-300"
-                              : state === "running" ? "bg-blue-950/70 border-blue-600 text-blue-200 animate-pulse"
+                              : state === "running" ? "bg-[#111111]/70 border-[#3F3F46] text-neutral-100 animate-pulse"
                               : state === "failed" ? "bg-rose-950/70 border-rose-600 text-rose-200"
                               : "bg-neutral-900 border-neutral-700 text-neutral-300"
                             }`}
@@ -932,7 +932,7 @@ export default function DataEngineeringAirflow() {
                               isSelected ? "ring-2 ring-orange-500" : ""
                             } ${
                               state === "success" ? "bg-emerald-950/70 border-emerald-700 text-emerald-300"
-                              : state === "running" ? "bg-blue-950/70 border-blue-600 text-blue-200 animate-pulse"
+                              : state === "running" ? "bg-[#111111]/70 border-[#3F3F46] text-neutral-100 animate-pulse"
                               : "bg-neutral-900 border-neutral-700 text-neutral-300"
                             }`}
                           >
@@ -962,7 +962,7 @@ export default function DataEngineeringAirflow() {
                               isSelected ? "ring-2 ring-orange-500" : ""
                             } ${
                               state === "success" ? "bg-emerald-950/70 border-emerald-700 text-emerald-300"
-                              : state === "running" ? "bg-blue-950/70 border-blue-600 text-blue-200 animate-pulse"
+                              : state === "running" ? "bg-[#111111]/70 border-[#3F3F46] text-neutral-100 animate-pulse"
                               : state === "skipped" ? "bg-neutral-900/40 border-neutral-800 text-neutral-500 opacity-50"
                               : "bg-neutral-900 border-neutral-700 text-neutral-300"
                             }`}
@@ -993,7 +993,7 @@ export default function DataEngineeringAirflow() {
                               isSelected ? "ring-2 ring-orange-500" : ""
                             } ${
                               state === "success" ? "bg-emerald-950/70 border-emerald-700 text-emerald-300"
-                              : state === "running" ? "bg-blue-950/70 border-blue-600 text-blue-200 animate-pulse"
+                              : state === "running" ? "bg-[#111111]/70 border-[#3F3F46] text-neutral-100 animate-pulse"
                               : state === "upstream_failed" ? "bg-amber-950/50 border-amber-700 text-amber-300"
                               : "bg-neutral-900 border-neutral-700 text-neutral-300"
                             }`}
@@ -1024,7 +1024,7 @@ export default function DataEngineeringAirflow() {
                               isSelected ? "ring-2 ring-orange-500" : ""
                             } ${
                               state === "success" ? "bg-emerald-950/70 border-emerald-700 text-emerald-300"
-                              : state === "running" ? "bg-blue-950/70 border-blue-600 text-blue-200 animate-pulse"
+                              : state === "running" ? "bg-[#111111]/70 border-[#3F3F46] text-neutral-100 animate-pulse"
                               : state === "upstream_failed" ? "bg-amber-950/50 border-amber-700 text-amber-300"
                               : "bg-neutral-900 border-neutral-700 text-neutral-300"
                             }`}
@@ -1043,22 +1043,22 @@ export default function DataEngineeringAirflow() {
 
                 {/* Selected Task Inspector */}
                 {selectedTask && (
-                  <div className="p-4 rounded-xl bg-stone-50 border border-[#e7e3da] space-y-3">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-stone-900 font-mono text-sm">
+                        <span className="font-bold text-[#111111] font-mono text-sm">
                           Task Inspector: {selectedTask}
                         </span>
                         <span className={`px-2 py-0.5 rounded text-[10px] font-mono uppercase font-bold ${
                           taskStates[selectedTask] === "success" ? "bg-emerald-100 text-emerald-800"
-                          : taskStates[selectedTask] === "running" ? "bg-blue-100 text-blue-800"
+                          : taskStates[selectedTask] === "running" ? "bg-[#F4F4F5] text-[#111111]"
                           : taskStates[selectedTask] === "failed" ? "bg-rose-100 text-rose-800"
-                          : "bg-stone-200 text-stone-700"
+                          : "bg-[#E5E5E5] text-[#555555]"
                         }`}>
                           {taskStates[selectedTask]}
                         </span>
                       </div>
-                      <span className="text-xs text-stone-500 font-mono">
+                      <span className="text-xs text-[#6B6B6B] font-mono">
                         Upstream: {dagTasks.find(t => t.id === selectedTask)?.upstream.join(", ")}
                       </span>
                     </div>
@@ -1082,24 +1082,24 @@ export default function DataEngineeringAirflow() {
             {/* WORKBENCH 2: Cron & Data Intervals Visualizer */}
             {/* ============================================================= */}
             {activeWorkbench === "cron_scheduler" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono text-orange-600 uppercase font-bold">
                     <span>Workbench 2</span>
                     <span>•</span>
                     <span>Temporal Mechanics</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     Cron Expression & Data Interval Scheduler
                   </h2>
-                  <p className="text-stone-600 text-xs sm:text-sm mt-1">
+                  <p className="text-[#555555] text-xs sm:text-sm mt-1">
                     Understand the 5-field cron syntax, schedule presets, and why a daily DAG for Nov 8 actually executes at Nov 9 00:00:00!
                   </p>
                 </div>
 
                 {/* Preset Buttons */}
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-bold text-stone-500">Presets:</span>
+                  <span className="text-xs font-bold text-[#6B6B6B]">Presets:</span>
                   {[
                     { id: "hourly", label: "@hourly" },
                     { id: "daily_2am", label: "Daily at 2 AM (0 2 * * *)" },
@@ -1111,7 +1111,7 @@ export default function DataEngineeringAirflow() {
                     <button
                       key={p.id}
                       onClick={() => applyPreset(p.id)}
-                      className="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold font-mono border border-stone-200 transition-colors"
+                      className="px-2.5 py-1 rounded-lg bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#111111] text-xs font-semibold font-mono border border-[#E5E5E5] transition-colors"
                     >
                       {p.label}
                     </button>
@@ -1187,7 +1187,7 @@ export default function DataEngineeringAirflow() {
 
                 {/* Data Interval vs Execution Date Timeline */}
                 <div className="space-y-3">
-                  <h3 className="font-bold text-stone-900 text-sm flex items-center gap-2">
+                  <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
                     <Calendar size={16} className="text-orange-500" />
                     Data Interval Execution Mechanics (Airflow Paradigm)
                   </h3>
@@ -1219,12 +1219,12 @@ export default function DataEngineeringAirflow() {
                 </div>
 
                 {/* Catchup Toggle */}
-                <div className="p-4 rounded-xl bg-stone-50 border border-[#e7e3da] flex items-center justify-between">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-center justify-between">
                   <div>
-                    <span className="font-bold text-stone-900 text-xs sm:text-sm block">
+                    <span className="font-bold text-[#111111] text-xs sm:text-sm block">
                       Catchup Property: <code className="font-mono text-orange-600">{catchupEnabled ? "catchup=True" : "catchup=False"}</code>
                     </span>
-                    <span className="text-xs text-stone-500">
+                    <span className="text-xs text-[#6B6B6B]">
                       {catchupEnabled
                         ? "Airflow will trigger backfill DAG Runs for every missed historical day since start_date."
                         : "Airflow ignores historical days and only runs the single most recent completed data interval."}
@@ -1233,7 +1233,7 @@ export default function DataEngineeringAirflow() {
                   <button
                     onClick={() => setCatchupEnabled(!catchupEnabled)}
                     className={`px-3.5 py-1.5 rounded-lg text-xs font-bold font-mono transition-colors ${
-                      catchupEnabled ? "bg-orange-500 text-white" : "bg-stone-300 text-stone-800"
+                      catchupEnabled ? "bg-orange-500 text-white" : "bg-[#D4D4D8] text-[#111111]"
                     }`}
                   >
                     Toggle Catchup
@@ -1246,26 +1246,26 @@ export default function DataEngineeringAirflow() {
             {/* WORKBENCH 3: Dynamic Task Mapping (.expand()) */}
             {/* ============================================================= */}
             {activeWorkbench === "dynamic_mapping" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono text-orange-600 uppercase font-bold">
                     <span>Workbench 3</span>
                     <span>•</span>
                     <span>Runtime Parallelism</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     Dynamic Task Mapping (`.expand()`) & Map-Reduce Studio
                   </h2>
-                  <p className="text-stone-600 text-xs sm:text-sm mt-1">
+                  <p className="text-[#555555] text-xs sm:text-sm mt-1">
                     Watch an upstream task dynamically discover partitions and spawn mapped task instances at runtime,
                     respecting concurrency pool limits before reducing in a downstream task.
                   </p>
                 </div>
 
                 {/* Controls */}
-                <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#e7e3da] grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#E5E5E5] grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
-                    <label className="text-xs font-bold text-stone-700 block mb-1">
+                    <label className="text-xs font-bold text-[#555555] block mb-1">
                       Incoming Files / Partitions: {numPartitions}
                     </label>
                     <input
@@ -1280,7 +1280,7 @@ export default function DataEngineeringAirflow() {
                       }}
                       className="w-full accent-orange-500"
                     />
-                    <div className="text-[10px] text-stone-500 flex justify-between mt-0.5">
+                    <div className="text-[10px] text-[#6B6B6B] flex justify-between mt-0.5">
                       <span>4 files</span>
                       <span>8 files</span>
                       <span>12 files</span>
@@ -1289,7 +1289,7 @@ export default function DataEngineeringAirflow() {
                   </div>
 
                   <div>
-                    <label className="text-xs font-bold text-stone-700 block mb-1">
+                    <label className="text-xs font-bold text-[#555555] block mb-1">
                       Worker Slot Concurrency Limit: {poolConcurrency}
                     </label>
                     <input
@@ -1301,7 +1301,7 @@ export default function DataEngineeringAirflow() {
                       onChange={(e) => setPoolConcurrency(Number(e.target.value))}
                       className="w-full accent-orange-500"
                     />
-                    <div className="text-[10px] text-stone-500 flex justify-between mt-0.5">
+                    <div className="text-[10px] text-[#6B6B6B] flex justify-between mt-0.5">
                       <span>2 slots</span>
                       <span>4 slots</span>
                       <span>6 slots</span>
@@ -1348,10 +1348,10 @@ combine_metrics(mapped_results)`}</code></pre>
                 {/* Visual Mapped Task Grid */}
                 <div className="space-y-3">
                   <div className="flex items-center justify-between text-xs font-mono">
-                    <span className="font-bold text-stone-800">
+                    <span className="font-bold text-[#111111]">
                       Mapped Task Instances: {numPartitions} Instances
                     </span>
-                    <span className="text-stone-500">
+                    <span className="text-[#6B6B6B]">
                       Active Worker Slots: {dynamicSimStep === 2 ? Math.min(numPartitions, poolConcurrency) : 0} / {poolConcurrency}
                     </span>
                   </div>
@@ -1362,18 +1362,18 @@ combine_metrics(mapped_results)`}</code></pre>
                         key={inst.index}
                         className={`p-3 rounded-xl border font-mono text-xs transition-all ${
                           inst.status === "success" ? "bg-emerald-50 border-emerald-300 text-emerald-900"
-                          : inst.status === "running" ? "bg-blue-50 border-blue-400 text-blue-900 animate-pulse"
+                          : inst.status === "running" ? "bg-[#FAFAFA] border-[#D4D4D8] text-[#111111] animate-pulse"
                           : inst.status === "queued" ? "bg-amber-50 border-amber-300 text-amber-900"
-                          : inst.status === "discovered" ? "bg-purple-50 border-purple-300 text-purple-900"
-                          : "bg-stone-50 border-stone-200 text-stone-600"
+                          : inst.status === "discovered" ? "bg-[#FFF4EE] border-[#FFD4C0] text-[#9A3412]"
+                          : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555]"
                         }`}
                       >
                         <div className="font-bold flex items-center justify-between">
                           <span>process_file [#{inst.index}]</span>
                           <span className="text-[10px] uppercase font-bold">{inst.status}</span>
                         </div>
-                        <div className="text-[10px] text-stone-500 mt-1 truncate">{inst.filePath}</div>
-                        <div className="text-[10px] font-bold mt-1 text-stone-700">{inst.sizeMb} MB</div>
+                        <div className="text-[10px] text-[#6B6B6B] mt-1 truncate">{inst.filePath}</div>
+                        <div className="text-[10px] font-bold mt-1 text-[#555555]">{inst.sizeMb} MB</div>
                       </div>
                     ))}
                   </div>
@@ -1385,25 +1385,25 @@ combine_metrics(mapped_results)`}</code></pre>
             {/* WORKBENCH 4: Retries, Exponential Backoff & Idempotency */}
             {/* ============================================================= */}
             {activeWorkbench === "retry_idempotency" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono text-orange-600 uppercase font-bold">
                     <span>Workbench 4</span>
                     <span>•</span>
                     <span>Fault Tolerance & Data Integrity</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     Task Retries, Exponential Backoff & Idempotency Sandbox
                   </h2>
-                  <p className="text-stone-600 text-xs sm:text-sm mt-1">
+                  <p className="text-[#555555] text-xs sm:text-sm mt-1">
                     Test exponential delay formulas on transient failures, and compare non-idempotent inserts with idempotent MERGE statements.
                   </p>
                 </div>
 
                 {/* Configuration Bar */}
-                <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#e7e3da] grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#E5E5E5] grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
-                    <label className="text-xs font-bold text-stone-700 block mb-1">
+                    <label className="text-xs font-bold text-[#555555] block mb-1">
                       Max Retries: {maxRetries}
                     </label>
                     <input
@@ -1417,7 +1417,7 @@ combine_metrics(mapped_results)`}</code></pre>
                   </div>
 
                   <div>
-                    <label className="text-xs font-bold text-stone-700 block mb-1">
+                    <label className="text-xs font-bold text-[#555555] block mb-1">
                       Base Delay: {baseDelaySec} seconds
                     </label>
                     <input
@@ -1431,7 +1431,7 @@ combine_metrics(mapped_results)`}</code></pre>
                   </div>
 
                   <div className="flex items-center justify-between pt-3">
-                    <label className="flex items-center gap-2 text-xs font-bold text-stone-800 cursor-pointer">
+                    <label className="flex items-center gap-2 text-xs font-bold text-[#111111] cursor-pointer">
                       <input
                         type="checkbox"
                         checked={useExponential}
@@ -1470,7 +1470,7 @@ combine_metrics(mapped_results)`}</code></pre>
                 {/* Idempotency Comparator */}
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <h3 className="font-bold text-stone-900 text-sm">
+                    <h3 className="font-bold text-[#111111] text-sm">
                       Idempotency Test: What Happens When Task Retries?
                     </h3>
                     <div className="flex items-center gap-2">
@@ -1479,7 +1479,7 @@ combine_metrics(mapped_results)`}</code></pre>
                         className={`px-3 py-1 rounded-lg text-xs font-semibold font-mono ${
                           idempotencyMode === "non_idempotent"
                             ? "bg-rose-600 text-white"
-                            : "bg-stone-100 text-stone-700"
+                            : "bg-[#F4F4F5] text-[#555555]"
                         }`}
                       >
                         Non-Idempotent (INSERT)
@@ -1489,7 +1489,7 @@ combine_metrics(mapped_results)`}</code></pre>
                         className={`px-3 py-1 rounded-lg text-xs font-semibold font-mono ${
                           idempotencyMode === "idempotent"
                             ? "bg-emerald-600 text-white"
-                            : "bg-stone-100 text-stone-700"
+                            : "bg-[#F4F4F5] text-[#555555]"
                         }`}
                       >
                         Idempotent (MERGE INTO)
@@ -1528,29 +1528,29 @@ combine_metrics(mapped_results)`}</code></pre>
             {/* WORKBENCH 5: Data-Aware Assets (Airflow vs Dagster) */}
             {/* ============================================================= */}
             {activeWorkbench === "asset_dagster" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono text-orange-600 uppercase font-bold">
                     <span>Workbench 5</span>
                     <span>•</span>
                     <span>Asset-Aware Orchestration</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                     Data-Aware Scheduling: Airflow 3 Assets vs Dagster
                   </h2>
-                  <p className="text-stone-600 text-xs sm:text-sm mt-1">
+                  <p className="text-[#555555] text-xs sm:text-sm mt-1">
                     Compare Airflow 3 dataset/asset-triggered DAGs with Dagster's Software-Defined Assets (`@asset`) paradigm.
                   </p>
                 </div>
 
                 {/* Framework Selector */}
-                <div className="flex items-center gap-3 border-b border-stone-200 pb-3">
+                <div className="flex items-center gap-3 border-b border-[#E5E5E5] pb-3">
                   <button
                     onClick={() => setAssetFramework("airflow")}
                     className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
                       assetFramework === "airflow"
                         ? "bg-orange-500 text-white shadow-sm"
-                        : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                        : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     Airflow 3.x Asset-Aware Scheduling
@@ -1560,7 +1560,7 @@ combine_metrics(mapped_results)`}</code></pre>
                     className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
                       assetFramework === "dagster"
                         ? "bg-orange-500 text-white shadow-sm"
-                        : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                        : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     Dagster Software-Defined Assets
@@ -1588,12 +1588,12 @@ with DAG(dag_id="consume_orders", schedule=[orders_asset]):
         return "Refreshed PowerBI dashboard with new orders"`}</code></pre>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#e7e3da] flex flex-wrap items-center justify-between gap-4">
+                    <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
                       <div className="space-y-1">
-                        <div className="text-xs font-mono font-bold text-stone-900">
+                        <div className="text-xs font-mono font-bold text-[#111111]">
                           PRODUCER TRIGGERS:
                         </div>
-                        <div className="text-xs text-stone-600">
+                        <div className="text-xs text-[#555555]">
                           Click to simulate upstream producer DAGs writing data to S3.
                         </div>
                       </div>
@@ -1608,7 +1608,7 @@ with DAG(dag_id="consume_orders", schedule=[orders_asset]):
                         </button>
                         <button
                           onClick={handleEmitCustomersAsset}
-                          className="px-3.5 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-900 text-white font-semibold text-xs flex items-center gap-1.5 transition-colors"
+                          className="px-3.5 py-1.5 rounded-lg bg-[#262626] hover:bg-[#111111] text-white font-semibold text-xs flex items-center gap-1.5 transition-colors"
                         >
                           <Database size={14} />
                           Emit Customers Asset (v{customersAssetVersion})
@@ -1652,22 +1652,22 @@ def sales_summary(cleaned_orders):
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3 font-mono text-xs">
-                      <div className="p-3.5 rounded-xl bg-stone-50 border border-[#e7e3da]">
-                        <span className="text-[10px] uppercase font-bold text-stone-500">Asset 1</span>
-                        <div className="font-bold text-stone-900 mt-1">raw_orders</div>
-                        <div className="text-stone-600 text-[11px] mt-1">Extracts JSON from API</div>
+                      <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <span className="text-[10px] uppercase font-bold text-[#6B6B6B]">Asset 1</span>
+                        <div className="font-bold text-[#111111] mt-1">raw_orders</div>
+                        <div className="text-[#555555] text-[11px] mt-1">Extracts JSON from API</div>
                         <div className="mt-3 text-[10px] text-emerald-600 font-bold">Materialized: 10,000 rows</div>
                       </div>
-                      <div className="p-3.5 rounded-xl bg-stone-50 border border-[#e7e3da]">
-                        <span className="text-[10px] uppercase font-bold text-stone-500">Asset 2</span>
-                        <div className="font-bold text-stone-900 mt-1">cleaned_orders</div>
-                        <div className="text-stone-600 text-[11px] mt-1">Filters NULLs & negatives</div>
+                      <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <span className="text-[10px] uppercase font-bold text-[#6B6B6B]">Asset 2</span>
+                        <div className="font-bold text-[#111111] mt-1">cleaned_orders</div>
+                        <div className="text-[#555555] text-[11px] mt-1">Filters NULLs & negatives</div>
                         <div className="mt-3 text-[10px] text-emerald-600 font-bold">Materialized: 9,850 rows</div>
                       </div>
-                      <div className="p-3.5 rounded-xl bg-stone-50 border border-[#e7e3da]">
-                        <span className="text-[10px] uppercase font-bold text-stone-500">Asset 3</span>
-                        <div className="font-bold text-stone-900 mt-1">sales_summary</div>
-                        <div className="text-stone-600 text-[11px] mt-1">Aggregates revenue metrics</div>
+                      <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                        <span className="text-[10px] uppercase font-bold text-[#6B6B6B]">Asset 3</span>
+                        <div className="font-bold text-[#111111] mt-1">sales_summary</div>
+                        <div className="text-[#555555] text-[11px] mt-1">Aggregates revenue metrics</div>
                         <div className="mt-3 text-[10px] text-emerald-600 font-bold">Materialized: 365 days</div>
                       </div>
                     </div>
@@ -1682,17 +1682,17 @@ def sales_summary(cleaned_orders):
             {activeWorkbench === "production_mastery" && (
               <div className="space-y-8">
                 {/* Cluster Layout */}
-                <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                   <div>
                     <div className="flex items-center gap-2 text-xs font-mono text-orange-600 uppercase font-bold">
                       <span>Workbench 6</span>
                       <span>•</span>
                       <span>Production Topology</span>
                     </div>
-                    <h2 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                       Airflow 3 Production Cluster Architecture
                     </h2>
-                    <p className="text-stone-600 text-xs sm:text-sm mt-1">
+                    <p className="text-[#555555] text-xs sm:text-sm mt-1">
                       Click any component to inspect its role, High Availability (HA) setup, failure modes, and scaling strategies.
                     </p>
                   </div>
@@ -1705,8 +1705,8 @@ def sales_summary(cleaned_orders):
                         onClick={() => setSelectedClusterComponent(comp.id)}
                         className={`px-3 py-1.5 rounded-xl text-xs font-mono font-semibold transition-all ${
                           selectedClusterComponent === comp.id
-                            ? "bg-stone-900 text-white shadow-sm"
-                            : "bg-stone-100 text-stone-700 hover:bg-stone-200 border border-stone-200"
+                            ? "bg-[#111111] text-white shadow-sm"
+                            : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5] border border-[#E5E5E5]"
                         }`}
                       >
                         {comp.name}
@@ -1718,9 +1718,9 @@ def sales_summary(cleaned_orders):
                   {selectedClusterComponent && (() => {
                     const comp = clusterComponents.find(c => c.id === selectedClusterComponent);
                     return (
-                      <div className="p-5 rounded-2xl bg-[#faf8f5] border border-[#e7e3da] space-y-3">
+                      <div className="p-5 rounded-2xl bg-[#faf8f5] border border-[#E5E5E5] space-y-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <h3 className="font-black text-stone-900 text-base sm:text-lg flex items-center gap-2">
+                          <h3 className="font-black text-[#111111] text-base sm:text-lg flex items-center gap-2">
                             <Server size={18} className="text-orange-500" />
                             {comp.name}
                           </h3>
@@ -1728,15 +1728,15 @@ def sales_summary(cleaned_orders):
                             {comp.badge}
                           </span>
                         </div>
-                        <p className="text-stone-700 text-xs sm:text-sm leading-relaxed">{comp.role}</p>
+                        <p className="text-[#555555] text-xs sm:text-sm leading-relaxed">{comp.role}</p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono pt-1">
-                          <div className="p-2.5 rounded-lg bg-white border border-[#e7e3da]">
-                            <strong className="text-stone-900 block mb-0.5">SCALING STRATEGY:</strong>
-                            <span className="text-stone-600">{comp.scaling}</span>
+                          <div className="p-2.5 rounded-lg bg-white border border-[#E5E5E5]">
+                            <strong className="text-[#111111] block mb-0.5">SCALING STRATEGY:</strong>
+                            <span className="text-[#555555]">{comp.scaling}</span>
                           </div>
-                          <div className="p-2.5 rounded-lg bg-white border border-[#e7e3da]">
-                            <strong className="text-stone-900 block mb-0.5">NETWORKING & PORTS:</strong>
-                            <span className="text-stone-600">{comp.ports}</span>
+                          <div className="p-2.5 rounded-lg bg-white border border-[#E5E5E5]">
+                            <strong className="text-[#111111] block mb-0.5">NETWORKING & PORTS:</strong>
+                            <span className="text-[#555555]">{comp.ports}</span>
                           </div>
                         </div>
                       </div>
@@ -1745,13 +1745,13 @@ def sales_summary(cleaned_orders):
                 </div>
 
                 {/* 15 Comprehensive Assessment Quiz */}
-                <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <div className="text-xs font-mono text-orange-600 uppercase font-bold">
                         Curriculum Mastery Check
                       </div>
-                      <h2 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                      <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                         15-Question Airflow & Dagster Assessment
                       </h2>
                     </div>
@@ -1769,15 +1769,15 @@ def sales_summary(cleaned_orders):
                       return (
                         <div
                           key={q.id}
-                          className="p-5 rounded-xl bg-[#faf8f5] border border-[#e7e3da] space-y-3"
+                          className="p-5 rounded-xl bg-[#faf8f5] border border-[#E5E5E5] space-y-3"
                         >
-                          <div className="font-bold text-stone-900 text-sm sm:text-base">
+                          <div className="font-bold text-[#111111] text-sm sm:text-base">
                             {q.q}
                           </div>
                           <div className="space-y-2">
                             {q.options.map((opt, optIdx) => {
                               const isThisSelected = selected === optIdx;
-                              let btnStyle = "bg-white hover:bg-stone-100 text-stone-800 border-stone-200";
+                              let btnStyle = "bg-white hover:bg-[#F4F4F5] text-[#111111] border-[#E5E5E5]";
                               if (showResults) {
                                 if (optIdx === q.correct) {
                                   btnStyle = "bg-emerald-50 text-emerald-950 border-emerald-400 font-bold";
@@ -1820,8 +1820,8 @@ def sales_summary(cleaned_orders):
                     })}
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#e7e3da]">
-                    <div className="text-xs text-stone-500 font-mono">
+                  <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#E5E5E5]">
+                    <div className="text-xs text-[#6B6B6B] font-mono">
                       Answered: {Object.keys(userAnswers).length} / 15 questions
                     </div>
                     <div className="flex items-center gap-2">
@@ -1836,7 +1836,7 @@ def sales_summary(cleaned_orders):
                       ) : (
                         <button
                           onClick={handleResetQuiz}
-                          className="px-5 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-900 text-white font-bold text-sm transition-colors"
+                          className="px-5 py-2.5 rounded-xl bg-[#262626] hover:bg-[#111111] text-white font-bold text-sm transition-colors"
                         >
                           Retake Quiz
                         </button>
@@ -1850,10 +1850,10 @@ def sales_summary(cleaned_orders):
         )}
 
         {/* Course Progression Footer Navigation */}
-        <div className="mt-12 pt-8 border-t border-[#e7e3da] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-12 pt-8 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/data-engineering/spark-processing")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#e7e3da] text-stone-700 hover:text-stone-900 hover:bg-stone-50 text-xs sm:text-sm font-semibold transition-all shadow-2xs"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#E5E5E5] text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA] text-xs sm:text-sm font-semibold transition-all shadow-2xs"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 11 · Apache Spark</span>
@@ -1861,7 +1861,7 @@ def sales_summary(cleaned_orders):
 
           <button
             onClick={() => navigate("/courses/data-engineering")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-stone-900 hover:bg-black text-white text-xs sm:text-sm font-semibold transition-all shadow-sm"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-black text-white text-xs sm:text-sm font-semibold transition-all shadow-sm"
           >
             <span>Next: Module 13 · Real-Time Streaming with Apache Kafka</span>
             <ArrowRight size={16} />
@@ -1870,7 +1870,7 @@ def sales_summary(cleaned_orders):
       </main>
 
       {/* Universal Module Navigation Footer */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#e7e3da] shadow-lg">
+      <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/95  border-t border-[#E5E5E5] shadow-lg">
         <ModuleNav />
       </div>
     </div>

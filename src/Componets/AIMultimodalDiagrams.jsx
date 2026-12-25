@@ -25,14 +25,14 @@ export function VitPatchProjectionVisualizer() {
   const totalTokens = numPatches + 1; // +1 for [CLS] token
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-7 shadow-xs">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200/80 pb-4 mb-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-7 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div>
-          <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+          <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
             <Eye className="text-orange-600" size={20} />
             Vision Transformer (ViT) Patch Decomposition & Projection Explorer
           </h3>
-          <p className="text-xs text-stone-600 mt-0.5">
+          <p className="text-xs text-[#555555] mt-0.5">
             Formula: <span className="font-mono text-orange-700 font-bold">N = (H / P) × (W / P)</span> patches projected to dimension <span className="font-mono font-bold">D</span> + <span className="font-mono font-bold">[CLS]</span> token.
           </p>
         </div>
@@ -42,16 +42,16 @@ export function VitPatchProjectionVisualizer() {
       </div>
 
       {/* Control Sliders */}
-      <div className="grid sm:grid-cols-3 gap-4 p-4 rounded-xl border border-stone-200 bg-stone-50 mb-6 text-xs">
+      <div className="grid sm:grid-cols-3 gap-4 p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] mb-6 text-xs">
         <div>
-          <label htmlFor={imageSizeId} className="font-semibold text-stone-700 block mb-1">
+          <label htmlFor={imageSizeId} className="font-semibold text-[#555555] block mb-1">
             Image Resolution: <span className="text-orange-700 font-mono font-bold">{imageSize} × {imageSize}</span>
           </label>
           <select
             id={imageSizeId}
             value={imageSize}
             onChange={(e) => setImageSize(Number(e.target.value))}
-            className="w-full border border-stone-300 rounded-lg p-1.5 bg-white font-semibold text-stone-800"
+            className="w-full border border-[#D4D4D8] rounded-lg p-1.5 bg-white font-semibold text-[#111111]"
           >
             <option value={112}>112 × 112 (Low Detail)</option>
             <option value={224}>224 × 224 (Standard ViT-Base)</option>
@@ -60,14 +60,14 @@ export function VitPatchProjectionVisualizer() {
         </div>
 
         <div>
-          <label htmlFor={patchSizeId} className="font-semibold text-stone-700 block mb-1">
+          <label htmlFor={patchSizeId} className="font-semibold text-[#555555] block mb-1">
             Patch Size (P × P): <span className="text-orange-700 font-mono font-bold">{patchSize} × {patchSize}</span>
           </label>
           <select
             id={patchSizeId}
             value={patchSize}
             onChange={(e) => setPatchSize(Number(e.target.value))}
-            className="w-full border border-stone-300 rounded-lg p-1.5 bg-white font-semibold text-stone-800"
+            className="w-full border border-[#D4D4D8] rounded-lg p-1.5 bg-white font-semibold text-[#111111]"
           >
             <option value={8}>8 × 8 (Fine-grained / High Token Count)</option>
             <option value={16}>16 × 16 (Industry Standard)</option>
@@ -76,13 +76,13 @@ export function VitPatchProjectionVisualizer() {
         </div>
 
         <div>
-          <span className="font-semibold text-stone-700 block mb-1">
+          <span className="font-semibold text-[#555555] block mb-1">
             Hidden Embedding Dim (D): <span className="text-orange-700 font-mono font-bold">{embedDim}</span>
           </span>
           <select
             value={embedDim}
             onChange={(e) => setEmbedDim(Number(e.target.value))}
-            className="w-full border border-stone-300 rounded-lg p-1.5 bg-white font-semibold text-stone-800"
+            className="w-full border border-[#D4D4D8] rounded-lg p-1.5 bg-white font-semibold text-[#111111]"
           >
             <option value={384}>384 (ViT-Small)</option>
             <option value={768}>768 (ViT-Base)</option>
@@ -93,32 +93,32 @@ export function VitPatchProjectionVisualizer() {
 
       {/* Metrics Row */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 text-center">
-        <div className="p-3 rounded-lg border border-stone-200 bg-white">
-          <span className="text-[11px] text-stone-600 block">Patch Grid (H/P × W/P)</span>
-          <span className="text-lg font-extrabold text-stone-900 font-mono">{gridSide} × {gridSide}</span>
+        <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+          <span className="text-[11px] text-[#555555] block">Patch Grid (H/P × W/P)</span>
+          <span className="text-lg font-extrabold text-[#111111] font-mono">{gridSide} × {gridSide}</span>
         </div>
-        <div className="p-3 rounded-lg border border-stone-200 bg-white">
-          <span className="text-[11px] text-stone-600 block">Visual Tokens</span>
+        <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+          <span className="text-[11px] text-[#555555] block">Visual Tokens</span>
           <span className="text-lg font-extrabold text-orange-700 font-mono">{numPatches}</span>
         </div>
-        <div className="p-3 rounded-lg border border-stone-200 bg-white">
-          <span className="text-[11px] text-stone-600 block">Raw Pixels / Patch</span>
-          <span className="text-lg font-extrabold text-stone-900 font-mono">{rawPatchPixels}</span>
+        <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+          <span className="text-[11px] text-[#555555] block">Raw Pixels / Patch</span>
+          <span className="text-lg font-extrabold text-[#111111] font-mono">{rawPatchPixels}</span>
         </div>
-        <div className="p-3 rounded-lg border border-stone-200 bg-white">
-          <span className="text-[11px] text-stone-600 block">Sequence (+ [CLS])</span>
+        <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+          <span className="text-[11px] text-[#555555] block">Sequence (+ [CLS])</span>
           <span className="text-lg font-extrabold text-emerald-700 font-mono">{totalTokens}</span>
         </div>
       </div>
 
       {/* Visual Patch Grid Simulation */}
-      <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-        <div className="flex items-center justify-between text-xs font-semibold text-stone-700 mb-2">
+      <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+        <div className="flex items-center justify-between text-xs font-semibold text-[#555555] mb-2">
           <span>2D Patch Grid Simulation ({Math.min(14, gridSide)} × {Math.min(14, gridSide)} visible):</span>
-          <span className="text-stone-500 font-mono text-[11px]">Linear Projection: ℝ^{rawPatchPixels} → ℝ^{embedDim}</span>
+          <span className="text-[#6B6B6B] font-mono text-[11px]">Linear Projection: ℝ^{rawPatchPixels} → ℝ^{embedDim}</span>
         </div>
         <div
-          className="grid gap-1 bg-white p-3 rounded-lg border border-stone-300 mx-auto max-w-xs aspect-square overflow-hidden"
+          className="grid gap-1 bg-white p-3 rounded-lg border border-[#D4D4D8] mx-auto max-w-xs aspect-square overflow-hidden"
           style={{ gridTemplateColumns: `repeat(${Math.min(14, gridSide)}, minmax(0, 1fr))` }}
         >
           {Array.from({ length: Math.min(196, numPatches) }).map((_, idx) => (
@@ -131,7 +131,7 @@ export function VitPatchProjectionVisualizer() {
             </div>
           ))}
         </div>
-        <div className="text-[11px] text-stone-500 text-center mt-2">
+        <div className="text-[11px] text-[#6B6B6B] text-center mt-2">
           Each square represents one {patchSize}×{patchSize} patch vector concatenated with learnable position vector <span className="font-mono">E_pos</span>.
         </div>
       </div>
@@ -194,14 +194,14 @@ export function ClipZeroShotClassifierSandbox() {
   results.sort((a, b) => b.prob - a.prob);
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-7 shadow-xs">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200/80 pb-4 mb-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-7 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div>
-          <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+          <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
             <Scale className="text-orange-600" size={20} />
             CLIP Contrastive Zero-Shot Classification Sandbox
           </h3>
-          <p className="text-xs text-stone-600 mt-0.5">
+          <p className="text-xs text-[#555555] mt-0.5">
             Compare visual embedding vectors with natural language prompt embeddings using cosine similarity.
           </p>
         </div>
@@ -213,7 +213,7 @@ export function ClipZeroShotClassifierSandbox() {
               className={`px-3 py-1 text-xs font-semibold rounded-lg border transition ${
                 selectedImage === key
                   ? "bg-orange-600 text-white border-orange-700"
-                  : "bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100"
+                  : "bg-[#FAFAFA] text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
               }`}
             >
               {imageScenarios[key].name.split(" ")[0]}
@@ -223,10 +223,10 @@ export function ClipZeroShotClassifierSandbox() {
       </div>
 
       {/* Image Banner */}
-      <div className="p-3.5 rounded-xl border border-stone-200 bg-stone-50 mb-5 text-xs">
-        <span className="font-bold text-stone-900">Current Input Image: </span>
+      <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] mb-5 text-xs">
+        <span className="font-bold text-[#111111]">Current Input Image: </span>
         <span className="text-orange-800 font-semibold">{active.name}</span>
-        <p className="text-stone-500 mt-0.5">{active.desc}</p>
+        <p className="text-[#6B6B6B] mt-0.5">{active.desc}</p>
       </div>
 
       {/* Candidate Probabilities Table */}
@@ -237,13 +237,13 @@ export function ClipZeroShotClassifierSandbox() {
             className={`p-3.5 rounded-xl border text-xs transition ${
               idx === 0
                 ? "border-emerald-300 bg-emerald-50/50 shadow-xs ring-1 ring-emerald-400"
-                : "border-stone-200 bg-white"
+                : "border-[#E5E5E5] bg-white"
             }`}
           >
             <div className="flex justify-between items-center mb-1.5">
-              <span className="font-bold text-stone-900 flex items-center gap-2">
+              <span className="font-bold text-[#111111] flex items-center gap-2">
                 <span className={`w-5 h-5 rounded-full text-center leading-5 text-[10px] font-mono font-bold ${
-                  idx === 0 ? "bg-emerald-600 text-white" : "bg-stone-200 text-stone-700"
+                  idx === 0 ? "bg-emerald-600 text-white" : "bg-[#E5E5E5] text-[#555555]"
                 }`}>
                   #{idx + 1}
                 </span>
@@ -253,13 +253,13 @@ export function ClipZeroShotClassifierSandbox() {
                 <span className="font-mono font-bold text-emerald-700 text-sm">
                   {(item.prob * 100).toFixed(1)}%
                 </span>
-                <span className="text-[10px] text-stone-500 block">sim: {item.rawSim.toFixed(2)}</span>
+                <span className="text-[10px] text-[#6B6B6B] block">sim: {item.rawSim.toFixed(2)}</span>
               </div>
             </div>
             {/* Probability Progress Bar */}
-            <div className="h-2 w-full rounded-full bg-stone-100 overflow-hidden">
+            <div className="h-2 w-full rounded-full bg-[#F4F4F5] overflow-hidden">
               <div
-                className={`h-full rounded-full ${idx === 0 ? "bg-emerald-600" : "bg-stone-400"}`}
+                className={`h-full rounded-full ${idx === 0 ? "bg-emerald-600" : "bg-neutral-400"}`}
                 style={{ width: `${item.prob * 100}%` }}
               />
             </div>
@@ -267,8 +267,8 @@ export function ClipZeroShotClassifierSandbox() {
         ))}
       </div>
 
-      <div className="p-3 rounded-lg bg-stone-50 border border-stone-200 text-xs text-stone-600">
-        <span className="font-bold text-stone-800">Zero-Shot Mechanism: </span>
+      <div className="p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555]">
+        <span className="font-bold text-[#111111]">Zero-Shot Mechanism: </span>
         CLIP does not contain hardcoded classes; it computes dot products between the image embedding vector <span className="font-mono">f_v(I)</span> and candidate text prompt vectors <span className="font-mono">f_t(T)</span>.
       </div>
     </div>
@@ -296,14 +296,14 @@ export function AudioSpectrogramWerCalculator() {
   const nyquistFreq = sampleRate / 2;
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-7 shadow-xs">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200/80 pb-4 mb-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-7 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div>
-          <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+          <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
             <Mic className="text-orange-600" size={20} />
             Audio Signal Processing & Word Error Rate (WER) Benchmarker
           </h3>
-          <p className="text-xs text-stone-600 mt-0.5">
+          <p className="text-xs text-[#555555] mt-0.5">
             Evaluate sampling rates, Nyquist cutoffs, and ASR transcription accuracy via <span className="font-mono text-orange-700 font-bold">WER = (S + D + I) / N</span>.
           </p>
         </div>
@@ -315,15 +315,15 @@ export function AudioSpectrogramWerCalculator() {
       </div>
 
       {/* Audio Sample Rate & Nyquist */}
-      <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 mb-6">
+      <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] mb-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
-          <div className="text-xs font-semibold text-stone-800">
+          <div className="text-xs font-semibold text-[#111111]">
             <label htmlFor={sampleRateId}>Sampling Rate (f_s):</label>
             <select
               id={sampleRateId}
               value={sampleRate}
               onChange={(e) => setSampleRate(Number(e.target.value))}
-              className="ml-2 border border-stone-300 rounded-lg p-1 bg-white font-mono font-bold text-orange-800"
+              className="ml-2 border border-[#D4D4D8] rounded-lg p-1 bg-white font-mono font-bold text-orange-800"
             >
               <option value={8000}>8,000 Hz (Telephony Narrowband)</option>
               <option value={16000}>16,000 Hz (Standard Whisper / ASR)</option>
@@ -331,11 +331,11 @@ export function AudioSpectrogramWerCalculator() {
               <option value={48000}>48,000 Hz (Broadcast / WebRTC)</option>
             </select>
           </div>
-          <div className="text-xs font-mono text-stone-600">
-            Nyquist Cutoff (f_max): <span className="font-bold text-stone-900">{nyquistFreq} Hz</span>
+          <div className="text-xs font-mono text-[#555555]">
+            Nyquist Cutoff (f_max): <span className="font-bold text-[#111111]">{nyquistFreq} Hz</span>
           </div>
         </div>
-        <div className="h-12 w-full bg-stone-900 rounded-lg p-1 flex items-center gap-1 overflow-hidden">
+        <div className="h-12 w-full bg-[#111111] rounded-lg p-1 flex items-center gap-1 overflow-hidden">
           {Array.from({ length: 48 }).map((_, idx) => {
             const height = Math.abs(Math.sin((idx * sampleRate) / 10000)) * 90 + 10;
             return (
@@ -351,12 +351,12 @@ export function AudioSpectrogramWerCalculator() {
 
       {/* WER Levenshtein Calculator */}
       <div className="space-y-4">
-        <h4 className="text-xs font-bold uppercase tracking-wider text-stone-700">
+        <h4 className="text-xs font-bold uppercase tracking-wider text-[#555555]">
           Interactive Word Error Rate (WER) Simulator
         </h4>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
           <div>
-            <label htmlFor={subCountId} className="font-semibold text-stone-700 block mb-1">Substitutions (S):</label>
+            <label htmlFor={subCountId} className="font-semibold text-[#555555] block mb-1">Substitutions (S):</label>
             <input
               id={subCountId}
               type="number"
@@ -364,11 +364,11 @@ export function AudioSpectrogramWerCalculator() {
               max="10"
               value={subCount}
               onChange={(e) => setSubCount(Number(e.target.value))}
-              className="w-full border border-stone-300 rounded-lg p-1.5 bg-white font-mono font-bold text-stone-900"
+              className="w-full border border-[#D4D4D8] rounded-lg p-1.5 bg-white font-mono font-bold text-[#111111]"
             />
           </div>
           <div>
-            <label htmlFor={delCountId} className="font-semibold text-stone-700 block mb-1">Deletions (D):</label>
+            <label htmlFor={delCountId} className="font-semibold text-[#555555] block mb-1">Deletions (D):</label>
             <input
               id={delCountId}
               type="number"
@@ -376,11 +376,11 @@ export function AudioSpectrogramWerCalculator() {
               max="10"
               value={delCount}
               onChange={(e) => setDelCount(Number(e.target.value))}
-              className="w-full border border-stone-300 rounded-lg p-1.5 bg-white font-mono font-bold text-stone-900"
+              className="w-full border border-[#D4D4D8] rounded-lg p-1.5 bg-white font-mono font-bold text-[#111111]"
             />
           </div>
           <div>
-            <label htmlFor={insCountId} className="font-semibold text-stone-700 block mb-1">Insertions (I):</label>
+            <label htmlFor={insCountId} className="font-semibold text-[#555555] block mb-1">Insertions (I):</label>
             <input
               id={insCountId}
               type="number"
@@ -388,24 +388,24 @@ export function AudioSpectrogramWerCalculator() {
               max="10"
               value={insCount}
               onChange={(e) => setInsCount(Number(e.target.value))}
-              className="w-full border border-stone-300 rounded-lg p-1.5 bg-white font-mono font-bold text-stone-900"
+              className="w-full border border-[#D4D4D8] rounded-lg p-1.5 bg-white font-mono font-bold text-[#111111]"
             />
           </div>
           <div>
-            <span className="font-semibold text-stone-700 block mb-1">Reference Words (N):</span>
+            <span className="font-semibold text-[#555555] block mb-1">Reference Words (N):</span>
             <input
               type="number"
               min="5"
               max="50"
               value={refWordCount}
               onChange={(e) => setRefWordCount(Number(e.target.value))}
-              className="w-full border border-stone-300 rounded-lg p-1.5 bg-white font-mono font-bold text-stone-900"
+              className="w-full border border-[#D4D4D8] rounded-lg p-1.5 bg-white font-mono font-bold text-[#111111]"
             />
           </div>
         </div>
 
         {/* Example Alignment Box */}
-        <div className="p-3 rounded-lg border border-stone-200 bg-stone-50 text-xs font-mono space-y-1">
+        <div className="p-3 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-xs font-mono space-y-1">
           <div>Ref:  Java handles memory [S: automatically] [D: using] the garbage collector</div>
           <div>Hyp:  Java handles memory [S: manually]      [I: always] the garbage collector</div>
           <div className="text-orange-700 font-bold pt-1">
@@ -464,14 +464,14 @@ export function NeuralTtsPipelineExplorer() {
   const simulatedRtf = (0.22 / speakingRate).toFixed(3);
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-7 shadow-xs">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200/80 pb-4 mb-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-7 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div>
-          <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+          <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
             <Volume2 className="text-orange-600" size={20} />
             Neural Text-to-Speech (TTS) Architecture Explorer
           </h3>
-          <p className="text-xs text-stone-600 mt-0.5">
+          <p className="text-xs text-[#555555] mt-0.5">
             Step through the 4 stages converting raw text characters into natural audible speech waveforms.
           </p>
         </div>
@@ -489,39 +489,39 @@ export function NeuralTtsPipelineExplorer() {
             className={`p-3 rounded-xl border text-left transition cursor-pointer ${
               activeStage === idx
                 ? "border-orange-500 bg-orange-50/50 shadow-xs ring-1 ring-orange-400"
-                : "border-stone-200 bg-stone-50 hover:bg-stone-100"
+                : "border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5]"
             }`}
           >
-            <div className="text-[10px] font-mono text-stone-500 uppercase">Stage {idx + 1}</div>
-            <div className="text-xs font-bold text-stone-900 mt-0.5">{stg.title.split(". ")[1]}</div>
+            <div className="text-[10px] font-mono text-[#6B6B6B] uppercase">Stage {idx + 1}</div>
+            <div className="text-xs font-bold text-[#111111] mt-0.5">{stg.title.split(". ")[1]}</div>
           </button>
         ))}
       </div>
 
       {/* Stage Detail Card */}
-      <div className="p-4 sm:p-5 rounded-xl border border-stone-200 bg-stone-50 mb-6 text-xs">
-        <div className="flex justify-between items-center border-b border-stone-200 pb-2 mb-3">
-          <h4 className="font-bold text-stone-900 text-sm">{current.title}</h4>
-          <span className="font-mono text-stone-500">{current.subtitle}</span>
+      <div className="p-4 sm:p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] mb-6 text-xs">
+        <div className="flex justify-between items-center border-b border-[#E5E5E5] pb-2 mb-3">
+          <h4 className="font-bold text-[#111111] text-sm">{current.title}</h4>
+          <span className="font-mono text-[#6B6B6B]">{current.subtitle}</span>
         </div>
         <div className="grid sm:grid-cols-2 gap-3 mb-3">
-          <div className="p-3 rounded-lg bg-white border border-stone-200">
-            <span className="font-bold text-stone-900 block mb-1">Stage Input:</span>
-            <span className="font-mono text-stone-700">{current.input}</span>
+          <div className="p-3 rounded-lg bg-white border border-[#E5E5E5]">
+            <span className="font-bold text-[#111111] block mb-1">Stage Input:</span>
+            <span className="font-mono text-[#555555]">{current.input}</span>
           </div>
-          <div className="p-3 rounded-lg bg-white border border-stone-200">
-            <span className="font-bold text-stone-900 block mb-1">Stage Output:</span>
+          <div className="p-3 rounded-lg bg-white border border-[#E5E5E5]">
+            <span className="font-bold text-[#111111] block mb-1">Stage Output:</span>
             <span className="font-mono text-emerald-700">{current.output}</span>
           </div>
         </div>
-        <p className="text-stone-600">{current.details}</p>
+        <p className="text-[#555555]">{current.details}</p>
       </div>
 
       {/* Prosody Controls */}
-      <div className="grid sm:grid-cols-2 gap-4 p-4 rounded-xl border border-stone-200 bg-white text-xs">
+      <div className="grid sm:grid-cols-2 gap-4 p-4 rounded-xl border border-[#E5E5E5] bg-white text-xs">
         <div>
           <div className="flex justify-between items-center mb-1">
-            <label htmlFor={speakingRateId} className="font-semibold text-stone-700">Speaking Rate:</label>
+            <label htmlFor={speakingRateId} className="font-semibold text-[#555555]">Speaking Rate:</label>
             <span className="font-mono font-bold text-orange-700">{speakingRate}x</span>
           </div>
           <input
@@ -537,7 +537,7 @@ export function NeuralTtsPipelineExplorer() {
         </div>
         <div>
           <div className="flex justify-between items-center mb-1">
-            <label htmlFor={pitchShiftId} className="font-semibold text-stone-700">Pitch Variation (Semitones):</label>
+            <label htmlFor={pitchShiftId} className="font-semibold text-[#555555]">Pitch Variation (Semitones):</label>
             <span className="font-mono font-bold text-orange-700">{pitchShift > 0 ? `+${pitchShift}` : pitchShift}</span>
           </div>
           <input
@@ -586,14 +586,14 @@ export function RealtimeVoiceBargeInSimulator() {
   };
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-7 shadow-xs">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200/80 pb-4 mb-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-7 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div>
-          <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+          <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
             <Radio className="text-orange-600" size={20} />
             Real-Time Voice Assistant & Full-Duplex Barge-In Simulator
           </h3>
-          <p className="text-xs text-stone-600 mt-0.5">
+          <p className="text-xs text-[#555555] mt-0.5">
             Test conversational turn-taking, sub-1000ms latency budgets, and instant audio muting when the user interrupts.
           </p>
         </div>
@@ -603,7 +603,7 @@ export function RealtimeVoiceBargeInSimulator() {
               ? "bg-emerald-100 text-emerald-800 border-emerald-300"
               : sessionState === "BARGE_IN_TRIGGERED"
               ? "bg-red-100 text-red-800 border-red-300 animate-pulse"
-              : "bg-stone-100 text-stone-700 border-stone-200"
+              : "bg-[#F4F4F5] text-[#555555] border-[#E5E5E5]"
           }`}>
             State: {sessionState}
           </span>
@@ -628,48 +628,48 @@ export function RealtimeVoiceBargeInSimulator() {
         </button>
         <button
           onClick={resetSession}
-          className="px-3 py-2 text-xs font-semibold rounded-lg border border-stone-300 bg-stone-50 text-stone-700 hover:bg-stone-100 cursor-pointer"
+          className="px-3 py-2 text-xs font-semibold rounded-lg border border-[#D4D4D8] bg-[#FAFAFA] text-[#555555] hover:bg-[#F4F4F5] cursor-pointer"
         >
           Reset Session
         </button>
       </div>
 
       {/* Timeline Representation */}
-      <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 mb-5 space-y-3 text-xs">
-        <div className="flex justify-between items-center text-stone-700 font-semibold border-b border-stone-200 pb-2">
+      <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] mb-5 space-y-3 text-xs">
+        <div className="flex justify-between items-center text-[#555555] font-semibold border-b border-[#E5E5E5] pb-2">
           <span>Conversational Turn Timeline:</span>
           <span className="font-mono text-orange-700">Total Latency: ~{latencyMs}ms</span>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-[11px] font-mono">
-          <div className={`p-2.5 rounded-lg border ${sessionState === "USER_SPEAKING" ? "bg-orange-100 border-orange-400 font-bold" : "bg-white border-stone-200"}`}>
+          <div className={`p-2.5 rounded-lg border ${sessionState === "USER_SPEAKING" ? "bg-orange-100 border-orange-400 font-bold" : "bg-white border-[#E5E5E5]"}`}>
             <div>Client VAD</div>
-            <div className="text-[10px] text-stone-500">Endpoint: ~800ms</div>
+            <div className="text-[10px] text-[#6B6B6B]">Endpoint: ~800ms</div>
           </div>
-          <div className={`p-2.5 rounded-lg border ${sessionState === "AI_REASONING" ? "bg-orange-100 border-orange-400 font-bold" : "bg-white border-stone-200"}`}>
+          <div className={`p-2.5 rounded-lg border ${sessionState === "AI_REASONING" ? "bg-orange-100 border-orange-400 font-bold" : "bg-white border-[#E5E5E5]"}`}>
             <div>Faster-Whisper</div>
-            <div className="text-[10px] text-stone-500">ASR: ~180ms</div>
+            <div className="text-[10px] text-[#6B6B6B]">ASR: ~180ms</div>
           </div>
-          <div className={`p-2.5 rounded-lg border ${sessionState === "AI_REASONING" ? "bg-orange-100 border-orange-400 font-bold" : "bg-white border-stone-200"}`}>
+          <div className={`p-2.5 rounded-lg border ${sessionState === "AI_REASONING" ? "bg-orange-100 border-orange-400 font-bold" : "bg-white border-[#E5E5E5]"}`}>
             <div>LLM Reasoning</div>
-            <div className="text-[10px] text-stone-500">First Token: ~300ms</div>
+            <div className="text-[10px] text-[#6B6B6B]">First Token: ~300ms</div>
           </div>
-          <div className={`p-2.5 rounded-lg border ${sessionState === "AI_SPEAKING" ? "bg-emerald-100 border-emerald-400 font-bold text-emerald-900" : sessionState === "BARGE_IN_TRIGGERED" ? "bg-red-100 border-red-400 text-red-900 font-bold" : "bg-white border-stone-200"}`}>
+          <div className={`p-2.5 rounded-lg border ${sessionState === "AI_SPEAKING" ? "bg-emerald-100 border-emerald-400 font-bold text-emerald-900" : sessionState === "BARGE_IN_TRIGGERED" ? "bg-red-100 border-red-400 text-red-900 font-bold" : "bg-white border-[#E5E5E5]"}`}>
             <div>TTS Playback</div>
-            <div className="text-[10px] text-stone-500">{sessionState === "BARGE_IN_TRIGGERED" ? "MUTED (<20ms)" : "Streaming"}</div>
+            <div className="text-[10px] text-[#6B6B6B]">{sessionState === "BARGE_IN_TRIGGERED" ? "MUTED (<20ms)" : "Streaming"}</div>
           </div>
         </div>
       </div>
 
       {/* Dialogue Box */}
-      <div className="p-3.5 rounded-xl border border-stone-200 bg-white text-xs space-y-1.5">
-        <div className="text-stone-700">
-          <span className="font-bold text-stone-900">Student: </span>
+      <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-white text-xs space-y-1.5">
+        <div className="text-[#555555]">
+          <span className="font-bold text-[#111111]">Student: </span>
           "Explain the difference between heap memory and stack memory."
         </div>
         {sessionState === "AI_SPEAKING" && (
           <div className="text-emerald-800 font-medium">
-            <span className="font-bold text-stone-900">AI Tutor (Speaking): </span>
+            <span className="font-bold text-[#111111]">AI Tutor (Speaking): </span>
             "Java memory is divided into stack and heap. The stack stores local variable frames, while the heap stores runtime objects..."
           </div>
         )}

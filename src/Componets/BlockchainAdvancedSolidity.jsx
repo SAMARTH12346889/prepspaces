@@ -447,7 +447,7 @@ export default function BlockchainAdvancedSolidity() {
             slot: 0,
             bytes: "32 / 32 bytes filled",
             items: [
-              { name: "address user", type: "address (20B)", color: "bg-blue-100 text-blue-800" },
+              { name: "address user", type: "address (20B)", color: "bg-[#F4F4F5] text-[#111111]" },
               { name: "uint64 timestamp", type: "uint64 (8B)", color: "bg-amber-100 text-amber-800" },
               { name: "uint32 id", type: "uint32 (4B)", color: "bg-emerald-100 text-emerald-800" },
             ]
@@ -469,7 +469,7 @@ export default function BlockchainAdvancedSolidity() {
           {
             slot: 0,
             bytes: "20 / 32 bytes (12 bytes wasted padding)",
-            items: [{ name: "address user", type: "address (20B)", color: "bg-blue-100 text-blue-800" }]
+            items: [{ name: "address user", type: "address (20B)", color: "bg-[#F4F4F5] text-[#111111]" }]
           },
           {
             slot: 1,
@@ -789,13 +789,13 @@ export default function BlockchainAdvancedSolidity() {
   }, [checklist]);
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] antialiased selection:bg-[#f97316] selection:text-white pb-28 sm:pb-36 overflow-x-hidden">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white pb-28 sm:pb-36 overflow-x-hidden">
       {/* Top Contextual Navigation Bar */}
       <ModuleNav track="blockchain" currentModuleId="advanced-solidity" />
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 sm:mt-6">
         {/* Module Header Banner */}
-        <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm mb-6">
+        <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm mb-6">
           <div className="flex flex-wrap items-center gap-2 mb-3">
             <span className="px-2.5 py-1 bg-orange-50 border border-orange-200 text-orange-800 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
               <Diamond size={13} /> Module 8 • Advanced Systems &amp; Architecture
@@ -837,7 +837,7 @@ export default function BlockchainAdvancedSolidity() {
         </div>
 
         {/* 5-Tab Navigation Controls */}
-        <div className="bg-white border border-[#e7e3da] rounded-2xl p-2 shadow-sm mb-8 flex flex-wrap gap-2">
+        <div className="bg-white border border-[#E5E5E5] rounded-2xl p-2 shadow-sm mb-8 flex flex-wrap gap-2">
           {[
             { id: "theory", label: "1. Advanced Theory (8.1–8.17)", icon: BookOpen },
             { id: "interactive-tools", label: "2. Interactive Lab (4 Simulators)", icon: Cpu },
@@ -871,7 +871,7 @@ export default function BlockchainAdvancedSolidity() {
         {activeTab === "theory" && (
           <div className="space-y-12">
             {/* Quick Navigation Pill Bar */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-4 shadow-sm">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-4 shadow-sm">
               <span className="text-xs font-bold text-neutral-700 block mb-2 uppercase tracking-wider">
                 Jump directly to Advanced Theory Section:
               </span>
@@ -895,7 +895,7 @@ export default function BlockchainAdvancedSolidity() {
             </div>
 
             {/* 8.1 Advanced Data Structures in Solidity */}
-            <section id="adv-sec-1" className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section id="adv-sec-1" className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Section 8.1 • Data Structures &amp; Entity Modeling
@@ -920,7 +920,7 @@ export default function BlockchainAdvancedSolidity() {
 
                 <div>
                   <h3 className="text-base font-bold text-neutral-900 mb-1">Example: Struct and Mapping</h3>
-                  <div className="bg-stone-900 text-stone-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed">
+                  <div className="bg-[#111111] text-neutral-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed">
                     <pre className="overflow-x-auto [scrollbar-width:thin]"><code>{`// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
@@ -961,7 +961,7 @@ contract StudentRegistry {
             </section>
 
             {/* 8.2 Nested Mappings */}
-            <section id="adv-sec-2" className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section id="adv-sec-2" className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Section 8.2 • Multi-Dimensional Key Associations
@@ -977,7 +977,7 @@ contract StudentRegistry {
                   <p>
                     A nested mapping is a mapping whose value type is another mapping. It is essential for representing relational pairings and multidimensional permissions:
                   </p>
-                  <div className="bg-stone-900 text-stone-100 p-3 rounded-xl font-mono text-xs my-2">
+                  <div className="bg-[#111111] text-neutral-100 p-3 rounded-xl font-mono text-xs my-2">
                     <code>mapping(address =&gt; mapping(uint256 =&gt; bool)) public permissions;</code>
                   </div>
                   <p className="text-xs text-neutral-600">
@@ -987,7 +987,7 @@ contract StudentRegistry {
 
                 <div>
                   <h3 className="text-base font-bold text-neutral-900 mb-1">Practical Example: On-Chain Voting System</h3>
-                  <div className="bg-stone-900 text-stone-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed">
+                  <div className="bg-[#111111] text-neutral-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed">
                     <pre className="overflow-x-auto [scrollbar-width:thin]"><code>{`// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
@@ -1015,7 +1015,7 @@ contract VotingSystem {
             </section>
 
             {/* 8.3 Dynamic Arrays and Storage Management */}
-            <section id="adv-sec-3" className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section id="adv-sec-3" className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Section 8.3 • Dynamic Sizing &amp; Slot Allocation
@@ -1029,33 +1029,33 @@ contract VotingSystem {
                 <div>
                   <h3 className="text-base font-bold text-neutral-900 mb-1">8.3.1 Dynamic Arrays Operations</h3>
                   <div className="overflow-x-auto my-2">
-                    <table className="w-full text-xs text-left border-collapse border border-[#e7e3da]">
-                      <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#e7e3da]">
+                    <table className="w-full text-xs text-left border-collapse border border-[#E5E5E5]">
+                      <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#E5E5E5]">
                         <tr>
-                          <th className="p-3 border-r border-[#e7e3da]">Operation</th>
-                          <th className="p-3 border-r border-[#e7e3da]">Gas Mechanism</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">Operation</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">Gas Mechanism</th>
                           <th className="p-3">Description</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#ece8de] font-mono">
                         <tr>
-                          <td className="p-3 font-bold text-orange-600 border-r border-[#e7e3da]">push(value)</td>
-                          <td className="p-3 border-r border-[#e7e3da]">SSTORE slot + length++</td>
+                          <td className="p-3 font-bold text-orange-600 border-r border-[#E5E5E5]">push(value)</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">SSTORE slot + length++</td>
                           <td className="p-3 font-sans">Appends element to end of array and increments length</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600 border-r border-[#e7e3da]">pop()</td>
-                          <td className="p-3 border-r border-[#e7e3da]">SSTORE zero + refund + length--</td>
+                          <td className="p-3 font-bold text-orange-600 border-r border-[#E5E5E5]">pop()</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">SSTORE zero + refund + length--</td>
                           <td className="p-3 font-sans">Zeroes the last element and decrements length</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-neutral-800 border-r border-[#e7e3da]">length</td>
-                          <td className="p-3 border-r border-[#e7e3da]">SLOAD base slot</td>
+                          <td className="p-3 font-bold text-neutral-800 border-r border-[#E5E5E5]">length</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">SLOAD base slot</td>
                           <td className="p-3 font-sans">Returns current element count stored at array's slot</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-neutral-800 border-r border-[#e7e3da]">numbers[i]</td>
-                          <td className="p-3 border-r border-[#e7e3da]">SLOAD keccak256(slot) + i</td>
+                          <td className="p-3 font-bold text-neutral-800 border-r border-[#E5E5E5]">numbers[i]</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">SLOAD keccak256(slot) + i</td>
                           <td className="p-3 font-sans">Accesses individual item at computed hash offset</td>
                         </tr>
                       </tbody>
@@ -1068,7 +1068,7 @@ contract VotingSystem {
                   <p>
                     Executing <code>delete numbers[0]</code> resets the element at index 0 to its default zero value, but <strong>does not reduce the array length</strong> or shift elements. To remove an item and shrink length gas-efficiently without leaving gaps, the swap-and-pop idiom is standard:
                   </p>
-                  <div className="bg-stone-900 text-stone-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed mt-2">
+                  <div className="bg-[#111111] text-neutral-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed mt-2">
                     <pre className="overflow-x-auto [scrollbar-width:thin]"><code>{`function removeAtIndex(uint256 index) external {
     require(index < numbers.length, "Out of bounds");
     numbers[index] = numbers[numbers.length - 1]; // Swap with last element
@@ -1080,7 +1080,7 @@ contract VotingSystem {
             </section>
 
             {/* 8.4 Memory vs Storage vs Calldata */}
-            <section id="adv-sec-4" className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section id="adv-sec-4" className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Section 8.4 • EVM Data Locations &amp; Memory Allocation
@@ -1092,38 +1092,38 @@ contract VotingSystem {
 
               <div className="space-y-4 text-sm text-neutral-700 leading-relaxed">
                 <div className="overflow-x-auto">
-                  <table className="w-full text-xs text-left border-collapse border border-[#e7e3da]">
-                    <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#e7e3da]">
+                  <table className="w-full text-xs text-left border-collapse border border-[#E5E5E5]">
+                    <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#E5E5E5]">
                       <tr>
-                        <th className="p-3 border-r border-[#e7e3da]">Feature</th>
-                        <th className="p-3 border-r border-[#e7e3da]">Storage</th>
-                        <th className="p-3 border-r border-[#e7e3da]">Memory</th>
+                        <th className="p-3 border-r border-[#E5E5E5]">Feature</th>
+                        <th className="p-3 border-r border-[#E5E5E5]">Storage</th>
+                        <th className="p-3 border-r border-[#E5E5E5]">Memory</th>
                         <th className="p-3">Calldata</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#ece8de]">
                       <tr>
-                        <td className="p-3 font-semibold border-r border-[#e7e3da]">Persistence</td>
-                        <td className="p-3 border-r border-[#e7e3da] font-bold text-emerald-700">Permanent (Merkle Trie)</td>
-                        <td className="p-3 border-r border-[#e7e3da] text-stone-500">Temporary (Call frame)</td>
-                        <td className="p-3 text-stone-500">Temporary (Transaction payload)</td>
+                        <td className="p-3 font-semibold border-r border-[#E5E5E5]">Persistence</td>
+                        <td className="p-3 border-r border-[#E5E5E5] font-bold text-emerald-700">Permanent (Merkle Trie)</td>
+                        <td className="p-3 border-r border-[#E5E5E5] text-[#6B6B6B]">Temporary (Call frame)</td>
+                        <td className="p-3 text-[#6B6B6B]">Temporary (Transaction payload)</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-semibold border-r border-[#e7e3da]">Mutability</td>
-                        <td className="p-3 border-r border-[#e7e3da] text-emerald-600 font-bold">Yes (SSTORE)</td>
-                        <td className="p-3 border-r border-[#e7e3da] text-emerald-600 font-bold">Yes (MSTORE)</td>
+                        <td className="p-3 font-semibold border-r border-[#E5E5E5]">Mutability</td>
+                        <td className="p-3 border-r border-[#E5E5E5] text-emerald-600 font-bold">Yes (SSTORE)</td>
+                        <td className="p-3 border-r border-[#E5E5E5] text-emerald-600 font-bold">Yes (MSTORE)</td>
                         <td className="p-3 font-bold text-rose-600">No (Read-Only)</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-semibold border-r border-[#e7e3da]">Gas Cost</td>
-                        <td className="p-3 border-r border-[#e7e3da] font-bold text-rose-600">Expensive (20,000 gas write)</td>
-                        <td className="p-3 border-r border-[#e7e3da]">Cheaper (Quadratic expansion)</td>
+                        <td className="p-3 font-semibold border-r border-[#E5E5E5]">Gas Cost</td>
+                        <td className="p-3 border-r border-[#E5E5E5] font-bold text-rose-600">Expensive (20,000 gas write)</td>
+                        <td className="p-3 border-r border-[#E5E5E5]">Cheaper (Quadratic expansion)</td>
                         <td className="p-3 font-bold text-emerald-600">Cheapest (Zero memory allocation)</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-semibold border-r border-[#e7e3da]">Optimal Usage</td>
-                        <td className="p-3 border-r border-[#e7e3da]">Contract balances &amp; states</td>
-                        <td className="p-3 border-r border-[#e7e3da]">Intermediate calculations</td>
+                        <td className="p-3 font-semibold border-r border-[#E5E5E5]">Optimal Usage</td>
+                        <td className="p-3 border-r border-[#E5E5E5]">Contract balances &amp; states</td>
+                        <td className="p-3 border-r border-[#E5E5E5]">Intermediate calculations</td>
                         <td className="p-3">External function parameters</td>
                       </tr>
                     </tbody>
@@ -1143,7 +1143,7 @@ contract VotingSystem {
             </section>
 
             {/* 8.5 Function Selectors and Function Overloading */}
-            <section id="adv-sec-5" className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section id="adv-sec-5" className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Section 8.5 • ABI Encoding &amp; Polymorphism
@@ -1159,7 +1159,7 @@ contract VotingSystem {
                   <p>
                     The EVM identifies external functions by a 4-byte selector derived from the Keccak-256 hash of its canonical signature (no parameter names or spaces):
                   </p>
-                  <div className="bg-stone-900 text-stone-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed my-2">
+                  <div className="bg-[#111111] text-neutral-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed my-2">
                     <pre className="overflow-x-auto [scrollbar-width:thin]"><code>{`// Function: transfer(address to, uint256 amount)
 Canonical Signature: "transfer(address,uint256)"
 Keccak-256 Hash:     0xa9059cbb2ab09eb219583f4a59a5d0623ade346d962bcd4e46b11da047c9049b
@@ -1172,7 +1172,7 @@ Keccak-256 Hash:     0xa9059cbb2ab09eb219583f4a59a5d0623ade346d962bcd4e46b11da04
                   <p>
                     Solidity allows multiple functions to share the exact same name as long as their parameter types or parameter count differ. The compiler generates distinct 4-byte selectors for each overload:
                   </p>
-                  <div className="bg-stone-900 text-stone-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed mt-2">
+                  <div className="bg-[#111111] text-neutral-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed mt-2">
                     <pre className="overflow-x-auto [scrollbar-width:thin]"><code>{`// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
@@ -1193,7 +1193,7 @@ contract Calculator {
             </section>
 
             {/* 8.6 Inheritance and Multiple Inheritance */}
-            <section id="adv-sec-6" className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section id="adv-sec-6" className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Section 8.6 • Object-Oriented Polymorphism &amp; C3 Linearization
@@ -1209,7 +1209,7 @@ contract Calculator {
                   <p>
                     When contracts inherit from multiple parent contracts, Solidity uses <strong>C3 Linearization</strong> to determine the inheritance order and method resolution. When overriding functions implemented in multiple parents, the contract must explicitly name all parents in <code>override(A, B)</code>:
                   </p>
-                  <div className="bg-stone-900 text-stone-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed my-2">
+                  <div className="bg-[#111111] text-neutral-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed my-2">
                     <pre className="overflow-x-auto [scrollbar-width:thin]"><code>{`// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
@@ -1237,7 +1237,7 @@ contract C is A, B {
             </section>
 
             {/* 8.7 Abstract Contracts & 8.8 Interfaces */}
-            <section id="adv-sec-7" className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section id="adv-sec-7" className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Sections 8.7 &amp; 8.8 • Modular Abstractions
@@ -1254,7 +1254,7 @@ contract C is A, B {
                     <p className="text-xs text-neutral-600">
                       May contain state variables, internal methods, and functions without implementations. Serve as customizable blueprints for concrete child contracts.
                     </p>
-                    <div className="bg-stone-900 text-stone-100 p-3 rounded-lg font-mono text-[11px]">
+                    <div className="bg-[#111111] text-neutral-100 p-3 rounded-lg font-mono text-[11px]">
                       <pre className="overflow-x-auto [scrollbar-width:thin]"><code>{`abstract contract PaymentProcessor {
     function processPayment(uint256 amount)
         public virtual returns (bool);
@@ -1263,11 +1263,11 @@ contract C is A, B {
                   </div>
 
                   <div className="p-4 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-2">
-                    <span className="text-xs font-bold text-blue-600 block">Interfaces</span>
+                    <span className="text-xs font-bold text-[#111111] block">Interfaces</span>
                     <p className="text-xs text-neutral-600">
                       Cannot contain state variables or any function implementations. Define external function signatures required to interact with tokens (ERC-20, ERC-721) and DeFi protocols.
                     </p>
-                    <div className="bg-stone-900 text-stone-100 p-3 rounded-lg font-mono text-[11px]">
+                    <div className="bg-[#111111] text-neutral-100 p-3 rounded-lg font-mono text-[11px]">
                       <pre className="overflow-x-auto [scrollbar-width:thin]"><code>{`interface IToken {
     function transfer(address to, uint256 amount)
         external returns (bool);
@@ -1279,7 +1279,7 @@ contract C is A, B {
             </section>
 
             {/* 8.9 Libraries and Reusable Code */}
-            <section id="adv-sec-9" className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section id="adv-sec-9" className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Section 8.9 • Stateless Modular Utilities
@@ -1298,7 +1298,7 @@ contract C is A, B {
                   <li><strong>External Libraries:</strong> Functions marked <code>public</code> or <code>external</code> are deployed as standalone contracts once and invoked by caller contracts via <code>delegatecall</code>.</li>
                 </ul>
 
-                <div className="bg-stone-900 text-stone-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed mt-2">
+                <div className="bg-[#111111] text-neutral-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed mt-2">
                   <pre className="overflow-x-auto [scrollbar-width:thin]"><code>{`// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
@@ -1322,7 +1322,7 @@ contract Calculator {
             </section>
 
             {/* 8.10 Contract Composition & 8.11 Access Control */}
-            <section id="adv-sec-10" className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section id="adv-sec-10" className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Sections 8.10 &amp; 8.11 • Architecture &amp; Role-Based Governance
@@ -1338,7 +1338,7 @@ contract Calculator {
                   <p>
                     Rather than writing monolithic 1,000-line smart contracts, production protocols separate responsibilities into isolated, modular contracts:
                   </p>
-                  <div className="p-4 bg-stone-900 rounded-xl text-stone-200 font-mono text-xs my-2 overflow-x-auto">
+                  <div className="p-4 bg-[#111111] rounded-xl text-neutral-200 font-mono text-xs my-2 overflow-x-auto">
                     <pre className="overflow-x-auto [scrollbar-width:thin]"><code>{`Decentralized Application
           │
           ▼
@@ -1356,28 +1356,28 @@ Role Hashes & Rights   VaultMath Library`}</code></pre>
                 <div>
                   <h3 className="text-base font-bold text-neutral-900 mb-2">8.11.2 Role-Based Access Control (RBAC) Matrix</h3>
                   <div className="overflow-x-auto">
-                    <table className="w-full text-xs text-left border-collapse border border-[#e7e3da]">
-                      <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#e7e3da]">
+                    <table className="w-full text-xs text-left border-collapse border border-[#E5E5E5]">
+                      <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#E5E5E5]">
                         <tr>
-                          <th className="p-3 border-r border-[#e7e3da]">Role</th>
-                          <th className="p-3 border-r border-[#e7e3da]">Role Identifier</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">Role</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">Role Identifier</th>
                           <th className="p-3">Permissions &amp; Capabilities</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#ece8de] font-mono">
                         <tr>
-                          <td className="p-3 font-bold text-orange-600 border-r border-[#e7e3da]">ADMIN_ROLE</td>
-                          <td className="p-3 border-r border-[#e7e3da]">keccak256("ADMIN_ROLE")</td>
+                          <td className="p-3 font-bold text-orange-600 border-r border-[#E5E5E5]">ADMIN_ROLE</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">keccak256("ADMIN_ROLE")</td>
                           <td className="p-3 font-sans">Grant/revoke operational permissions, update protocol addresses</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-blue-600 border-r border-[#e7e3da]">OPERATOR_ROLE</td>
-                          <td className="p-3 border-r border-[#e7e3da]">keccak256("OPERATOR_ROLE")</td>
+                          <td className="p-3 font-bold text-[#111111] border-r border-[#E5E5E5]">OPERATOR_ROLE</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">keccak256("OPERATOR_ROLE")</td>
                           <td className="p-3 font-sans">Trigger emergency pausing, fee adjustments, and routine maintenance</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-emerald-600 border-r border-[#e7e3da]">USER</td>
-                          <td className="p-3 border-r border-[#e7e3da]">msg.sender default</td>
+                          <td className="p-3 font-bold text-emerald-600 border-r border-[#E5E5E5]">USER</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">msg.sender default</td>
                           <td className="p-3 font-sans">Execute public deposit, withdrawal, and balance view calls</td>
                         </tr>
                       </tbody>
@@ -1388,7 +1388,7 @@ Role Hashes & Rights   VaultMath Library`}</code></pre>
             </section>
 
             {/* 8.12 Reentrancy Considerations */}
-            <section id="adv-sec-12" className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section id="adv-sec-12" className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-rose-600 font-mono">
                   Section 8.12 • Critical Vulnerability Analysis
@@ -1406,7 +1406,7 @@ Role Hashes & Rights   VaultMath Library`}</code></pre>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="p-4 bg-rose-50 border border-rose-200 rounded-xl space-y-2">
                     <span className="text-xs font-bold text-rose-800 uppercase font-mono block">Vulnerable Pattern (Interaction First)</span>
-                    <div className="bg-stone-900 text-stone-100 p-3 rounded-lg font-mono text-[11px] overflow-x-auto">
+                    <div className="bg-[#111111] text-neutral-100 p-3 rounded-lg font-mono text-[11px] overflow-x-auto">
                       <pre className="overflow-x-auto [scrollbar-width:thin]"><code>{`// DANGEROUS: Interaction before Effect
 (bool success, ) = msg.sender.call{value: amount}("");
 require(success, "Transfer failed");
@@ -1417,7 +1417,7 @@ balances[msg.sender] = 0; // TOO LATE!`}</code></pre>
 
                   <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl space-y-2">
                     <span className="text-xs font-bold text-emerald-800 uppercase font-mono block">Checks-Effects-Interactions (Secure)</span>
-                    <div className="bg-stone-900 text-stone-100 p-3 rounded-lg font-mono text-[11px] overflow-x-auto">
+                    <div className="bg-[#111111] text-neutral-100 p-3 rounded-lg font-mono text-[11px] overflow-x-auto">
                       <pre className="overflow-x-auto [scrollbar-width:thin]"><code>{`// SECURE: Update State BEFORE External Call
 balances[msg.sender] = 0; // State updated!
 
@@ -1430,7 +1430,7 @@ require(success, "Transfer failed");`}</code></pre>
             </section>
 
             {/* 8.13 Low-Level Calls */}
-            <section id="adv-sec-13" className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section id="adv-sec-13" className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Section 8.13 • Low-Level EVM Invocations
@@ -1442,32 +1442,32 @@ require(success, "Transfer failed");`}</code></pre>
 
               <div className="space-y-4 text-sm text-neutral-700 leading-relaxed">
                 <div className="overflow-x-auto">
-                  <table className="w-full text-xs text-left border-collapse border border-[#e7e3da]">
-                    <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#e7e3da]">
+                  <table className="w-full text-xs text-left border-collapse border border-[#E5E5E5]">
+                    <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#E5E5E5]">
                       <tr>
-                        <th className="p-3 border-r border-[#e7e3da]">Function</th>
-                        <th className="p-3 border-r border-[#e7e3da]">Storage Context</th>
-                        <th className="p-3 border-r border-[#e7e3da]">msg.sender Preserved?</th>
+                        <th className="p-3 border-r border-[#E5E5E5]">Function</th>
+                        <th className="p-3 border-r border-[#E5E5E5]">Storage Context</th>
+                        <th className="p-3 border-r border-[#E5E5E5]">msg.sender Preserved?</th>
                         <th className="p-3">State Modification Allowed?</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#ece8de]">
                       <tr>
-                        <td className="p-3 font-mono font-bold text-neutral-900 border-r border-[#e7e3da]">target.call(data)</td>
-                        <td className="p-3 border-r border-[#e7e3da]">Target Contract's Storage</td>
-                        <td className="p-3 border-r border-[#e7e3da] text-stone-500">No (Set to caller)</td>
+                        <td className="p-3 font-mono font-bold text-neutral-900 border-r border-[#E5E5E5]">target.call(data)</td>
+                        <td className="p-3 border-r border-[#E5E5E5]">Target Contract's Storage</td>
+                        <td className="p-3 border-r border-[#E5E5E5] text-[#6B6B6B]">No (Set to caller)</td>
                         <td className="p-3 text-emerald-600 font-bold">Yes</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-mono font-bold text-blue-600 border-r border-[#e7e3da]">target.staticcall(data)</td>
-                        <td className="p-3 border-r border-[#e7e3da]">Target Contract's Storage</td>
-                        <td className="p-3 border-r border-[#e7e3da] text-stone-500">No</td>
+                        <td className="p-3 font-mono font-bold text-[#111111] border-r border-[#E5E5E5]">target.staticcall(data)</td>
+                        <td className="p-3 border-r border-[#E5E5E5]">Target Contract's Storage</td>
+                        <td className="p-3 border-r border-[#E5E5E5] text-[#6B6B6B]">No</td>
                         <td className="p-3 font-bold text-rose-600">No (Reverts on SSTORE)</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-mono font-bold text-orange-600 border-r border-[#e7e3da]">target.delegatecall(data)</td>
-                        <td className="p-3 border-r border-[#e7e3da] font-bold text-emerald-700">Calling Contract's Storage</td>
-                        <td className="p-3 border-r border-[#e7e3da] text-emerald-600 font-bold">Yes (Original caller)</td>
+                        <td className="p-3 font-mono font-bold text-orange-600 border-r border-[#E5E5E5]">target.delegatecall(data)</td>
+                        <td className="p-3 border-r border-[#E5E5E5] font-bold text-emerald-700">Calling Contract's Storage</td>
+                        <td className="p-3 border-r border-[#E5E5E5] text-emerald-600 font-bold">Yes (Original caller)</td>
                         <td className="p-3 text-emerald-600 font-bold">Yes (In caller storage)</td>
                       </tr>
                     </tbody>
@@ -1484,7 +1484,7 @@ require(success, "Transfer failed");`}</code></pre>
             </section>
 
             {/* 8.14 & 8.15 Proxy Architecture & Diamond Pattern */}
-            <section id="adv-sec-14" className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section id="adv-sec-14" className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Sections 8.14 &amp; 8.15 • Upgradeable Proxies &amp; EIP-2535
@@ -1498,38 +1498,38 @@ require(success, "Transfer failed");`}</code></pre>
                 <div>
                   <h3 className="text-base font-bold text-neutral-900 mb-2">Comparison of Proxy Architectures</h3>
                   <div className="overflow-x-auto">
-                    <table className="w-full text-xs text-left border-collapse border border-[#e7e3da]">
-                      <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#e7e3da]">
+                    <table className="w-full text-xs text-left border-collapse border border-[#E5E5E5]">
+                      <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#E5E5E5]">
                         <tr>
-                          <th className="p-3 border-r border-[#e7e3da]">Pattern</th>
-                          <th className="p-3 border-r border-[#e7e3da]">Upgrade Logic Location</th>
-                          <th className="p-3 border-r border-[#e7e3da]">Gas Characteristics</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">Pattern</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">Upgrade Logic Location</th>
+                          <th className="p-3 border-r border-[#E5E5E5]">Gas Characteristics</th>
                           <th className="p-3">Best Use Case</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#ece8de]">
                         <tr>
-                          <td className="p-3 font-bold text-neutral-900 border-r border-[#e7e3da]">Transparent Proxy</td>
-                          <td className="p-3 border-r border-[#e7e3da]">Inside Proxy contract (ProxyAdmin)</td>
-                          <td className="p-3 border-r border-[#e7e3da]">Higher deployment &amp; execution gas</td>
+                          <td className="p-3 font-bold text-neutral-900 border-r border-[#E5E5E5]">Transparent Proxy</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">Inside Proxy contract (ProxyAdmin)</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">Higher deployment &amp; execution gas</td>
                           <td className="p-3">Legacy protocols, separation of admin/user calls</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600 border-r border-[#e7e3da]">UUPS Proxy (ERC-1822)</td>
-                          <td className="p-3 border-r border-[#e7e3da]">Inside Implementation contract</td>
-                          <td className="p-3 border-r border-[#e7e3da] text-emerald-700 font-bold">Cheapest proxy deployment</td>
+                          <td className="p-3 font-bold text-orange-600 border-r border-[#E5E5E5]">UUPS Proxy (ERC-1822)</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">Inside Implementation contract</td>
+                          <td className="p-3 border-r border-[#E5E5E5] text-emerald-700 font-bold">Cheapest proxy deployment</td>
                           <td className="p-3">Modern standard for single-implementation upgrades</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-blue-600 border-r border-[#e7e3da]">Beacon Proxy</td>
-                          <td className="p-3 border-r border-[#e7e3da]">Central UpgradeableBeacon contract</td>
-                          <td className="p-3 border-r border-[#e7e3da]">Moderate</td>
+                          <td className="p-3 font-bold text-[#111111] border-r border-[#E5E5E5]">Beacon Proxy</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">Central UpgradeableBeacon contract</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">Moderate</td>
                           <td className="p-3">Deploying thousands of identical proxies (e.g. factory pools)</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-purple-600 border-r border-[#e7e3da]">Diamond Proxy (EIP-2535)</td>
-                          <td className="p-3 border-r border-[#e7e3da]">DiamondCutFacet router</td>
-                          <td className="p-3 border-r border-[#e7e3da]">Small selector routing overhead</td>
+                          <td className="p-3 font-bold text-[#C2410C] border-r border-[#E5E5E5]">Diamond Proxy (EIP-2535)</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">DiamondCutFacet router</td>
+                          <td className="p-3 border-r border-[#E5E5E5]">Small selector routing overhead</td>
                           <td className="p-3">Large protocols exceeding the 24KB limit with many facets</td>
                         </tr>
                       </tbody>
@@ -1542,7 +1542,7 @@ require(success, "Transfer failed");`}</code></pre>
                   <p>
                     A Diamond contract acts as a central router holding unified storage (AppStorage). Calls to any function selector are dynamically forwarded to specific facets:
                   </p>
-                  <div className="p-4 bg-stone-900 rounded-xl text-stone-200 font-mono text-xs my-2 overflow-x-auto">
+                  <div className="p-4 bg-[#111111] rounded-xl text-neutral-200 font-mono text-xs my-2 overflow-x-auto">
                     <pre className="overflow-x-auto [scrollbar-width:thin]"><code>{`Client Transaction
         │
         ▼
@@ -1560,7 +1560,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
             </section>
 
             {/* 8.16 Gas Optimization */}
-            <section id="adv-sec-16" className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section id="adv-sec-16" className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Section 8.16 • Production Gas Engineering
@@ -1618,7 +1618,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
             </section>
 
             {/* 8.17 Assembly and Yul Fundamentals */}
-            <section id="adv-sec-17" className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section id="adv-sec-17" className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Section 8.17 • Low-Level Intermediate Representation
@@ -1634,38 +1634,38 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
                 </p>
 
                 <div className="overflow-x-auto">
-                  <table className="w-full text-xs text-left border-collapse border border-[#e7e3da]">
-                    <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#e7e3da]">
+                  <table className="w-full text-xs text-left border-collapse border border-[#E5E5E5]">
+                    <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#E5E5E5]">
                       <tr>
-                        <th className="p-3 border-r border-[#e7e3da]">Yul Operation</th>
-                        <th className="p-3 border-r border-[#e7e3da]">Opcode</th>
+                        <th className="p-3 border-r border-[#E5E5E5]">Yul Operation</th>
+                        <th className="p-3 border-r border-[#E5E5E5]">Opcode</th>
                         <th className="p-3">Purpose &amp; Semantics</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#ece8de] font-mono">
                       <tr>
-                        <td className="p-3 font-bold text-orange-600 border-r border-[#e7e3da]">add(x, y) / sub(x, y)</td>
-                        <td className="p-3 border-r border-[#e7e3da]">ADD / SUB</td>
+                        <td className="p-3 font-bold text-orange-600 border-r border-[#E5E5E5]">add(x, y) / sub(x, y)</td>
+                        <td className="p-3 border-r border-[#E5E5E5]">ADD / SUB</td>
                         <td className="p-3 font-sans">256-bit modulo 2^256 addition and subtraction</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-orange-600 border-r border-[#e7e3da]">mstore(p, v) / mload(p)</td>
-                        <td className="p-3 border-r border-[#e7e3da]">MSTORE / MLOAD</td>
+                        <td className="p-3 font-bold text-orange-600 border-r border-[#E5E5E5]">mstore(p, v) / mload(p)</td>
+                        <td className="p-3 border-r border-[#E5E5E5]">MSTORE / MLOAD</td>
                         <td className="p-3 font-sans">Write and read 32 contiguous bytes from memory offset p</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-neutral-900 border-r border-[#e7e3da]">sstore(p, v) / sload(p)</td>
-                        <td className="p-3 border-r border-[#e7e3da]">SSTORE / SLOAD</td>
+                        <td className="p-3 font-bold text-neutral-900 border-r border-[#E5E5E5]">sstore(p, v) / sload(p)</td>
+                        <td className="p-3 border-r border-[#E5E5E5]">SSTORE / SLOAD</td>
                         <td className="p-3 font-sans">Write and read 32 bytes from persistent contract storage slot p</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-neutral-900 border-r border-[#e7e3da]">keccak256(p, n)</td>
-                        <td className="p-3 border-r border-[#e7e3da]">KECCAK256</td>
+                        <td className="p-3 font-bold text-neutral-900 border-r border-[#E5E5E5]">keccak256(p, n)</td>
+                        <td className="p-3 border-r border-[#E5E5E5]">KECCAK256</td>
                         <td className="p-3 font-sans">Compute 32-byte cryptographic hash of n bytes in memory starting at p</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-blue-600 border-r border-[#e7e3da]">call(g, a, v, in, insize, out, outsize)</td>
-                        <td className="p-3 border-r border-[#e7e3da]">CALL</td>
+                        <td className="p-3 font-bold text-[#111111] border-r border-[#E5E5E5]">call(g, a, v, in, insize, out, outsize)</td>
+                        <td className="p-3 border-r border-[#E5E5E5]">CALL</td>
                         <td className="p-3 font-sans">Execute low-level external call with custom gas, address, and memory offsets</td>
                       </tr>
                     </tbody>
@@ -1683,7 +1683,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
         {activeTab === "interactive-tools" && (
           <div className="space-y-10">
             {/* Tool 1: Interactive Proxy & Delegatecall Simulator */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 shadow-sm">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#ece8de] gap-3">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600">
@@ -1719,17 +1719,17 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
               {/* Execution Visualizer */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
                 {/* Proxy Contract Box */}
-                <div className="p-4 rounded-xl border border-blue-200 bg-blue-50/50 space-y-2">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono font-bold uppercase text-blue-700">Proxy Contract (Permanent)</span>
+                    <span className="text-[10px] font-mono font-bold uppercase text-[#111111]">Proxy Contract (Permanent)</span>
                     <span className="text-[10px] font-mono text-neutral-500">0x9999...Proxy</span>
                   </div>
                   <div className="text-xs space-y-1.5 pt-2">
-                    <div className="p-2 rounded bg-white border border-blue-100 font-mono">
+                    <div className="p-2 rounded bg-white border border-[#E5E5E5] font-mono">
                       <span className="text-neutral-500 block text-[10px]">Storage Slot 0 (stateValue)</span>
-                      <strong className="text-blue-900 text-sm">{proxyStorageVal}</strong>
+                      <strong className="text-[#111111] text-sm">{proxyStorageVal}</strong>
                     </div>
-                    <div className="p-2 rounded bg-white border border-blue-100 font-mono">
+                    <div className="p-2 rounded bg-white border border-[#E5E5E5] font-mono">
                       <span className="text-neutral-500 block text-[10px]">ERC-1967 Implementation Slot</span>
                       <strong className="text-orange-700">{proxyVersion === "v1" ? "0x1111...LogicV1" : "0x2222...LogicV2"}</strong>
                     </div>
@@ -1737,7 +1737,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
                 </div>
 
                 {/* Call Dispatcher */}
-                <div className="p-4 rounded-xl border border-[#e7e3da] bg-[#fbfaf7] space-y-3 flex flex-col justify-between">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] space-y-3 flex flex-col justify-between">
                   <div>
                     <span className="text-xs font-bold text-neutral-800 block">Execute Function via Proxy</span>
                     <p className="text-[11px] text-neutral-500 mt-1">
@@ -1749,7 +1749,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
                         type="number"
                         value={inputVal}
                         onChange={(e) => setInputVal(Number(e.target.value))}
-                        className="w-full mt-1 p-2 rounded-lg border border-[#e7e3da] bg-white text-xs font-mono"
+                        className="w-full mt-1 p-2 rounded-lg border border-[#E5E5E5] bg-white text-xs font-mono"
                       />
                     </div>
                   </div>
@@ -1776,7 +1776,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
                     </span>
                   </div>
                   <div className="text-xs space-y-1.5 pt-2">
-                    <div className="p-2 rounded bg-white border border-stone-200 font-mono text-[11px]">
+                    <div className="p-2 rounded bg-white border border-[#E5E5E5] font-mono text-[11px]">
                       <span className="text-neutral-500 block text-[10px]">Execution Logic</span>
                       {proxyVersion === "v1" ? (
                         <code className="text-neutral-800">slot0 = inputVal;</code>
@@ -1792,16 +1792,16 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
               </div>
 
               {/* Proxy Execution Log */}
-              <div className="mt-4 p-3 bg-stone-900 rounded-xl text-stone-200 font-mono text-xs space-y-1 max-h-36 overflow-y-auto">
+              <div className="mt-4 p-3 bg-[#111111] rounded-xl text-neutral-200 font-mono text-xs space-y-1 max-h-36 overflow-y-auto">
                 <span className="text-orange-400 font-bold block text-[10px] uppercase">// EVM Delegatecall Execution Trace</span>
                 {proxyCallLog.map((log, i) => (
-                  <div key={i} className="text-stone-300">&gt; {log}</div>
+                  <div key={i} className="text-neutral-300">&gt; {log}</div>
                 ))}
               </div>
             </div>
 
             {/* Tool 2: Yul & Inline Assembly Simulator */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 shadow-sm">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#ece8de] gap-3">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600">
@@ -1843,7 +1843,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
                       type="number"
                       value={yulParamA}
                       onChange={(e) => setYulParamA(Number(e.target.value))}
-                      className="w-full mt-1 p-2 rounded-lg border border-[#e7e3da] bg-white text-xs font-mono"
+                      className="w-full mt-1 p-2 rounded-lg border border-[#E5E5E5] bg-white text-xs font-mono"
                     />
                   </div>
                   {yulPreset === "add" && (
@@ -1853,7 +1853,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
                         type="number"
                         value={yulParamB}
                         onChange={(e) => setYulParamB(Number(e.target.value))}
-                        className="w-full mt-1 p-2 rounded-lg border border-[#e7e3da] bg-white text-xs font-mono"
+                        className="w-full mt-1 p-2 rounded-lg border border-[#E5E5E5] bg-white text-xs font-mono"
                       />
                     </div>
                   )}
@@ -1864,35 +1864,35 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
                 </div>
 
                 {/* Yul Code Display */}
-                <div className="p-4 bg-stone-900 rounded-xl text-stone-100 font-mono text-xs flex flex-col justify-between">
+                <div className="p-4 bg-[#111111] rounded-xl text-neutral-100 font-mono text-xs flex flex-col justify-between">
                   <div>
                     <span className="text-amber-400 font-bold block text-[10px] uppercase mb-2">// Inline Yul Block</span>
                     {yulPreset === "add" && (
-                      <pre className="text-stone-300 overflow-x-auto [scrollbar-width:thin]"><code>{`assembly {
+                      <pre className="text-neutral-300 overflow-x-auto [scrollbar-width:thin]"><code>{`assembly {
     result := add(${yulParamA}, ${yulParamB})
 }`}</code></pre>
                     )}
                     {yulPreset === "mstore" && (
-                      <pre className="text-stone-300 overflow-x-auto [scrollbar-width:thin]"><code>{`assembly {
+                      <pre className="text-neutral-300 overflow-x-auto [scrollbar-width:thin]"><code>{`assembly {
     mstore(0x00, ${yulParamA})
     result := mload(0x00)
 }`}</code></pre>
                     )}
                     {yulPreset === "sstore" && (
-                      <pre className="text-stone-300 overflow-x-auto [scrollbar-width:thin]"><code>{`assembly {
+                      <pre className="text-neutral-300 overflow-x-auto [scrollbar-width:thin]"><code>{`assembly {
     // Write directly to Slot 0x00
     sstore(0x00, ${yulParamA})
 }`}</code></pre>
                     )}
                     {yulPreset === "selector" && (
-                      <pre className="text-stone-300 overflow-x-auto [scrollbar-width:thin]"><code>{`assembly {
+                      <pre className="text-neutral-300 overflow-x-auto [scrollbar-width:thin]"><code>{`assembly {
     // 4-byte selector calculation
     let hash := keccak256(...)
     selector := shr(224, hash)
 }`}</code></pre>
                     )}
                   </div>
-                  <div className="mt-4 pt-2 border-t border-stone-800 text-[11px] text-emerald-400">
+                  <div className="mt-4 pt-2 border-t border-[#111111] text-[11px] text-emerald-400">
                     Output: {yulResult.output}
                   </div>
                 </div>
@@ -1902,7 +1902,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
                   <span className="text-xs font-bold text-neutral-800 block">EVM Stack Representation</span>
                   <div className="space-y-1.5 pt-1">
                     {yulResult.stack.map((item, idx) => (
-                      <div key={idx} className="p-2 rounded-lg bg-white border border-[#e7e3da] font-mono text-xs flex items-center justify-between">
+                      <div key={idx} className="p-2 rounded-lg bg-white border border-[#E5E5E5] font-mono text-xs flex items-center justify-between">
                         <span className="text-neutral-400 text-[10px]">Stack[top-{idx}]</span>
                         <strong className="text-neutral-900 truncate max-w-[150px]">{item}</strong>
                       </div>
@@ -1911,7 +1911,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
                   <span className="text-[10px] text-neutral-500 block pt-2">Executed Opcodes:</span>
                   <div className="flex flex-wrap gap-1">
                     {yulResult.opcodes.map((op, i) => (
-                      <span key={i} className="px-2 py-0.5 rounded bg-stone-200 text-stone-800 font-mono text-[10px]">
+                      <span key={i} className="px-2 py-0.5 rounded bg-[#E5E5E5] text-[#111111] font-mono text-[10px]">
                         {op}
                       </span>
                     ))}
@@ -1921,7 +1921,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
             </div>
 
             {/* Tool 3: Storage Packing & Gas Cost Visualizer */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 shadow-sm">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#ece8de] gap-3">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600">
@@ -1986,7 +1986,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                       {s.items.map((it, idx) => (
-                        <div key={idx} className={`p-2.5 rounded-lg border border-[#e7e3da] text-xs font-mono ${it.color}`}>
+                        <div key={idx} className={`p-2.5 rounded-lg border border-[#E5E5E5] text-xs font-mono ${it.color}`}>
                           <strong className="block text-neutral-900 font-sans">{it.name}</strong>
                           <span className="text-[10px] opacity-80">{it.type}</span>
                         </div>
@@ -1998,7 +1998,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
             </div>
 
             {/* Tool 4: Reentrancy Attack Step-Through Simulator */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 shadow-sm">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#ece8de] gap-3">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-600">
@@ -2034,7 +2034,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
                 <div className="p-3 bg-[#fbfaf7] border border-[#ece8de] rounded-xl">
                   <span className="text-[10px] text-neutral-500 uppercase font-bold">Victim Vault Balance</span>
-                  <strong className="text-lg font-bold text-blue-900 block">{victimContractBalance} ETH</strong>
+                  <strong className="text-lg font-bold text-[#111111] block">{victimContractBalance} ETH</strong>
                 </div>
                 <div className="p-3 bg-[#fbfaf7] border border-[#ece8de] rounded-xl">
                   <span className="text-[10px] text-neutral-500 uppercase font-bold">Attacker Drained Balance</span>
@@ -2057,7 +2057,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
               </div>
 
               {/* Step State Explanation Card */}
-              <div className="mt-4 p-4 rounded-xl border border-stone-200 bg-[#fbfaf7] text-xs space-y-2">
+              <div className="mt-4 p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] text-xs space-y-2">
                 <div className="flex items-center gap-2">
                   <span className="px-2 py-0.5 rounded bg-orange-100 text-orange-800 font-mono font-bold text-[10px]">
                     Step {reentrancyStep} of 5
@@ -2097,7 +2097,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
         {activeTab === "labs-code" && (
           <div className="space-y-12">
             {/* Project Overview Card */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
               <div className="border-b border-[#ece8de] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
@@ -2119,7 +2119,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
               </p>
 
               {/* Architecture Directory Tree */}
-              <div className="p-4 bg-stone-900 rounded-xl text-stone-200 font-mono text-xs overflow-x-auto">
+              <div className="p-4 bg-[#111111] rounded-xl text-neutral-200 font-mono text-xs overflow-x-auto">
                 <pre className="overflow-x-auto [scrollbar-width:thin]"><code>{`ModularVault/
 ├── contracts/
 │   ├── Vault.sol              # Core vault logic, deposits, withdrawals & CEI
@@ -2135,7 +2135,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
             </div>
 
             {/* 1. Vault.sol */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 shadow-sm space-y-4">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-sm space-y-4">
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-base font-bold text-neutral-900 font-mono">contracts/Vault.sol</h3>
@@ -2143,20 +2143,20 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
                 </div>
                 <button
                   onClick={() => copyCode("vault-sol", VAULT_SOL)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#e7e3da] bg-[#fbfaf7] text-xs font-bold text-neutral-700 hover:text-orange-600 transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E5E5] bg-[#fbfaf7] text-xs font-bold text-neutral-700 hover:text-orange-600 transition cursor-pointer"
                 >
                   {copiedSnippet === "vault-sol" ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
                   <span>{copiedSnippet === "vault-sol" ? "Copied" : "Copy Vault.sol"}</span>
                 </button>
               </div>
 
-              <div className="bg-stone-900 text-stone-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed max-h-96">
+              <div className="bg-[#111111] text-neutral-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed max-h-96">
                 <pre className="overflow-x-auto [scrollbar-width:thin]"><code>{VAULT_SOL}</code></pre>
               </div>
             </div>
 
             {/* 2. AccessManager.sol */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 shadow-sm space-y-4">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-sm space-y-4">
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-base font-bold text-neutral-900 font-mono">contracts/AccessManager.sol</h3>
@@ -2164,20 +2164,20 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
                 </div>
                 <button
                   onClick={() => copyCode("access-sol", ACCESS_MANAGER_SOL)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#e7e3da] bg-[#fbfaf7] text-xs font-bold text-neutral-700 hover:text-orange-600 transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E5E5] bg-[#fbfaf7] text-xs font-bold text-neutral-700 hover:text-orange-600 transition cursor-pointer"
                 >
                   {copiedSnippet === "access-sol" ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
                   <span>{copiedSnippet === "access-sol" ? "Copied" : "Copy AccessManager.sol"}</span>
                 </button>
               </div>
 
-              <div className="bg-stone-900 text-stone-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed max-h-80">
+              <div className="bg-[#111111] text-neutral-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed max-h-80">
                 <pre className="overflow-x-auto [scrollbar-width:thin]"><code>{ACCESS_MANAGER_SOL}</code></pre>
               </div>
             </div>
 
             {/* 3. VaultMath.sol */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 shadow-sm space-y-4">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-sm space-y-4">
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-base font-bold text-neutral-900 font-mono">contracts/libraries/VaultMath.sol</h3>
@@ -2185,20 +2185,20 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
                 </div>
                 <button
                   onClick={() => copyCode("math-sol", VAULT_MATH_SOL)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#e7e3da] bg-[#fbfaf7] text-xs font-bold text-neutral-700 hover:text-orange-600 transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E5E5] bg-[#fbfaf7] text-xs font-bold text-neutral-700 hover:text-orange-600 transition cursor-pointer"
                 >
                   {copiedSnippet === "math-sol" ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
                   <span>{copiedSnippet === "math-sol" ? "Copied" : "Copy VaultMath.sol"}</span>
                 </button>
               </div>
 
-              <div className="bg-stone-900 text-stone-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed max-h-64">
+              <div className="bg-[#111111] text-neutral-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed max-h-64">
                 <pre className="overflow-x-auto [scrollbar-width:thin]"><code>{VAULT_MATH_SOL}</code></pre>
               </div>
             </div>
 
             {/* 4. Automated Test Suite */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 shadow-sm space-y-4">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-sm space-y-4">
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-base font-bold text-neutral-900 font-mono">test/Vault.test.js</h3>
@@ -2206,20 +2206,20 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
                 </div>
                 <button
                   onClick={() => copyCode("test-js", VAULT_TEST_JS)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#e7e3da] bg-[#fbfaf7] text-xs font-bold text-neutral-700 hover:text-orange-600 transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E5E5] bg-[#fbfaf7] text-xs font-bold text-neutral-700 hover:text-orange-600 transition cursor-pointer"
                 >
                   {copiedSnippet === "test-js" ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
                   <span>{copiedSnippet === "test-js" ? "Copied" : "Copy Vault.test.js"}</span>
                 </button>
               </div>
 
-              <div className="bg-stone-900 text-stone-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed max-h-96">
+              <div className="bg-[#111111] text-neutral-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed max-h-96">
                 <pre className="overflow-x-auto [scrollbar-width:thin]"><code>{VAULT_TEST_JS}</code></pre>
               </div>
             </div>
 
             {/* 5. Testing Requirements Table */}
-            <section className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Verification Suite
@@ -2230,48 +2230,48 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
               </div>
 
               <div className="overflow-x-auto">
-                <table className="w-full text-xs text-left border-collapse border border-[#e7e3da]">
-                  <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#e7e3da]">
+                <table className="w-full text-xs text-left border-collapse border border-[#E5E5E5]">
+                  <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#E5E5E5]">
                     <tr>
-                      <th className="p-3 border-r border-[#e7e3da]">Test Case</th>
-                      <th className="p-3 border-r border-[#e7e3da]">Condition &amp; Invocations</th>
+                      <th className="p-3 border-r border-[#E5E5E5]">Test Case</th>
+                      <th className="p-3 border-r border-[#E5E5E5]">Condition &amp; Invocations</th>
                       <th className="p-3">Expected Result</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#ece8de]">
                     <tr>
-                      <td className="p-3 font-semibold text-neutral-900 border-r border-[#e7e3da]">1. Deposit Ether</td>
-                      <td className="p-3 border-r border-[#e7e3da] font-mono">vault.deposit&#123;value: 1.0 ether&#125;()</td>
+                      <td className="p-3 font-semibold text-neutral-900 border-r border-[#E5E5E5]">1. Deposit Ether</td>
+                      <td className="p-3 border-r border-[#E5E5E5] font-mono">vault.deposit&#123;value: 1.0 ether&#125;()</td>
                       <td className="p-3 text-emerald-700 font-bold">User balance increases + Deposit event emitted</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-neutral-900 border-r border-[#e7e3da]">2. Withdraw Ether</td>
-                      <td className="p-3 border-r border-[#e7e3da] font-mono">vault.withdraw(1.0 ether)</td>
+                      <td className="p-3 font-semibold text-neutral-900 border-r border-[#E5E5E5]">2. Withdraw Ether</td>
+                      <td className="p-3 border-r border-[#E5E5E5] font-mono">vault.withdraw(1.0 ether)</td>
                       <td className="p-3 text-emerald-700 font-bold">User balance decreases + Withdrawal event emitted</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-neutral-900 border-r border-[#e7e3da]">3. Withdraw without balance</td>
-                      <td className="p-3 border-r border-[#e7e3da] font-mono">vault.withdraw(1.0 ether) when balance = 0</td>
+                      <td className="p-3 font-semibold text-neutral-900 border-r border-[#E5E5E5]">3. Withdraw without balance</td>
+                      <td className="p-3 border-r border-[#E5E5E5] font-mono">vault.withdraw(1.0 ether) when balance = 0</td>
                       <td className="p-3 text-rose-700 font-bold">Transaction reverts: InsufficientBalance</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-neutral-900 border-r border-[#e7e3da]">4. Unauthorized admin operation</td>
-                      <td className="p-3 border-r border-[#e7e3da] font-mono">accessManager.connect(alice).grantRole(...)</td>
+                      <td className="p-3 font-semibold text-neutral-900 border-r border-[#E5E5E5]">4. Unauthorized admin operation</td>
+                      <td className="p-3 border-r border-[#E5E5E5] font-mono">accessManager.connect(alice).grantRole(...)</td>
                       <td className="p-3 text-rose-700 font-bold">Transaction reverts: NotAuthorized</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-neutral-900 border-r border-[#e7e3da]">5. Authorized admin operation</td>
-                      <td className="p-3 border-r border-[#e7e3da] font-mono">accessManager.connect(admin).grantRole(...)</td>
+                      <td className="p-3 font-semibold text-neutral-900 border-r border-[#E5E5E5]">5. Authorized admin operation</td>
+                      <td className="p-3 border-r border-[#E5E5E5] font-mono">accessManager.connect(admin).grantRole(...)</td>
                       <td className="p-3 text-emerald-700 font-bold">Transaction succeeds: RoleGranted emitted</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-neutral-900 border-r border-[#e7e3da]">6. Reentrant withdrawal attempt</td>
-                      <td className="p-3 border-r border-[#e7e3da] font-mono">Attacker fallback re-enters withdraw()</td>
+                      <td className="p-3 font-semibold text-neutral-900 border-r border-[#E5E5E5]">6. Reentrant withdrawal attempt</td>
+                      <td className="p-3 border-r border-[#E5E5E5] font-mono">Attacker fallback re-enters withdraw()</td>
                       <td className="p-3 text-emerald-700 font-bold">Attack prevented by Checks-Effects-Interactions &amp; mutex</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-neutral-900 border-r border-[#e7e3da]">7. Invalid role assignment</td>
-                      <td className="p-3 border-r border-[#e7e3da] font-mono">grantRole(ROLE, address(0))</td>
+                      <td className="p-3 font-semibold text-neutral-900 border-r border-[#E5E5E5]">7. Invalid role assignment</td>
+                      <td className="p-3 border-r border-[#E5E5E5] font-mono">grantRole(ROLE, address(0))</td>
                       <td className="p-3 text-rose-700 font-bold">Transaction reverts: InvalidAccount</td>
                     </tr>
                   </tbody>
@@ -2280,7 +2280,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
             </section>
 
             {/* 6. Production Security Checklist */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
               <h3 className="text-base font-bold text-neutral-900">Modular Smart Contract Security Checklist (7 Core Tenets)</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div className="p-3 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1">
@@ -2323,7 +2323,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
         {activeTab === "quiz" && (
           <div className="space-y-12">
             {/* Header & Weighting Card */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
               <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                 Sections 8.19 &amp; 8.20 • Certification &amp; Career Assessment
               </span>
@@ -2344,7 +2344,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
                   </div>
                   <div className="p-3 bg-[#fbfaf7] border border-[#ece8de] rounded-xl text-center">
                     <span className="text-neutral-500 block text-[10px]">Coding Exercises</span>
-                    <strong className="text-blue-600 text-base">20%</strong>
+                    <strong className="text-[#111111] text-base">20%</strong>
                   </div>
                   <div className="p-3 bg-[#fbfaf7] border border-[#ece8de] rounded-xl text-center">
                     <span className="text-neutral-500 block text-[10px]">Practical Vault Lab</span>
@@ -2352,7 +2352,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
                   </div>
                   <div className="p-3 bg-[#fbfaf7] border border-[#ece8de] rounded-xl text-center">
                     <span className="text-neutral-500 block text-[10px]">Security Analysis</span>
-                    <strong className="text-purple-600 text-base">15%</strong>
+                    <strong className="text-[#C2410C] text-base">15%</strong>
                   </div>
                   <div className="p-3 bg-[#fbfaf7] border border-[#ece8de] rounded-xl text-center">
                     <span className="text-neutral-500 block text-[10px]">Final Assignments</span>
@@ -2370,7 +2370,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {/* Assignment 1 */}
-                <div className="p-5 bg-white border border-[#e7e3da] rounded-xl shadow-2xs space-y-3 flex flex-col justify-between">
+                <div className="p-5 bg-white border border-[#E5E5E5] rounded-xl shadow-2xs space-y-3 flex flex-col justify-between">
                   <div>
                     <span className="text-xs font-bold text-orange-600 font-mono">Assignment 1</span>
                     <h4 className="text-sm font-bold text-neutral-900 mt-1">Modular Voting Architecture</h4>
@@ -2388,9 +2388,9 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
                 </div>
 
                 {/* Assignment 2 */}
-                <div className="p-5 bg-white border border-[#e7e3da] rounded-xl shadow-2xs space-y-3 flex flex-col justify-between">
+                <div className="p-5 bg-white border border-[#E5E5E5] rounded-xl shadow-2xs space-y-3 flex flex-col justify-between">
                   <div>
-                    <span className="text-xs font-bold text-blue-600 font-mono">Assignment 2</span>
+                    <span className="text-xs font-bold text-[#111111] font-mono">Assignment 2</span>
                     <h4 className="text-sm font-bold text-neutral-900 mt-1">Comparative Proxy Architecture</h4>
                     <p className="text-xs text-neutral-600 mt-1 leading-relaxed">
                       Author a comprehensive technical report comparing Transparent Proxies, UUPS Proxies, Beacon Proxies, and EIP-2535 Diamond Multi-Facet Proxies.
@@ -2402,11 +2402,11 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
                       <li>Architectural layout diagrams</li>
                     </ul>
                   </div>
-                  <span className="text-[10px] text-blue-600 font-bold bg-blue-50 p-2 rounded-lg block">Deliverable: Engineering Report with Diagrams</span>
+                  <span className="text-[10px] text-[#111111] font-bold bg-[#FAFAFA] p-2 rounded-lg block">Deliverable: Engineering Report with Diagrams</span>
                 </div>
 
                 {/* Assignment 3 */}
-                <div className="p-5 bg-white border border-[#e7e3da] rounded-xl shadow-2xs space-y-3 flex flex-col justify-between">
+                <div className="p-5 bg-white border border-[#E5E5E5] rounded-xl shadow-2xs space-y-3 flex flex-col justify-between">
                   <div>
                     <span className="text-xs font-bold text-emerald-600 font-mono">Assignment 3</span>
                     <h4 className="text-sm font-bold text-neutral-900 mt-1">Gas Optimization Audit</h4>
@@ -2441,7 +2441,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
                   const isCorrect = selected === q.correct;
 
                   return (
-                    <div key={q.id} className="bg-white border border-[#e7e3da] rounded-xl p-5 shadow-2xs space-y-3">
+                    <div key={q.id} className="bg-white border border-[#E5E5E5] rounded-xl p-5 shadow-2xs space-y-3">
                       <div className="flex items-start justify-between gap-3">
                         <span className="text-xs font-bold text-orange-600 font-mono">Question {idx + 1}</span>
                         {hasAnswered && (
@@ -2459,7 +2459,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                         {q.options.map((opt, optIdx) => {
-                          let btnStyle = "bg-[#fbfaf7] border-[#e7e3da] text-neutral-700 hover:bg-[#f0ede6]";
+                          let btnStyle = "bg-[#fbfaf7] border-[#E5E5E5] text-neutral-700 hover:bg-[#f0ede6]";
                           if (hasAnswered) {
                             if (optIdx === q.correct) {
                               btnStyle = "bg-emerald-50 border-emerald-300 text-emerald-900 font-bold";
@@ -2516,7 +2516,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
                 {INTERVIEW_QUESTIONS.map((iq, idx) => {
                   const isOpen = expandedInterview[iq.id];
                   return (
-                    <div key={iq.id} className="bg-white border border-[#e7e3da] rounded-xl overflow-hidden shadow-2xs">
+                    <div key={iq.id} className="bg-white border border-[#E5E5E5] rounded-xl overflow-hidden shadow-2xs">
                       <button
                         onClick={() => toggleInterview(iq.id)}
                         className="w-full p-4 text-left flex items-center justify-between gap-3 hover:bg-[#fbfaf7] transition cursor-pointer"
@@ -2549,7 +2549,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
         {activeTab === "capstone-checklist" && (
           <div className="space-y-12">
             {/* Learning Resources Card */}
-            <section className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
                   Official Literature &amp; Specifications
@@ -2564,7 +2564,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
                   href="https://docs.soliditylang.org/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-xl border border-[#e7e3da] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block"
+                  className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-orange-600 font-mono">Documentation</span>
@@ -2580,7 +2580,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
                   href="https://docs.openzeppelin.com/contracts/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-xl border border-[#e7e3da] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block"
+                  className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-orange-600 font-mono">Security Standards</span>
@@ -2596,7 +2596,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
                   href="https://eips.ethereum.org/EIPS/eip-2535"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-xl border border-[#e7e3da] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block"
+                  className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-orange-600 font-mono">Ethereum Standard</span>
@@ -2612,7 +2612,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
                   href="https://docs.soliditylang.org/en/latest/assembly.html"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-xl border border-[#e7e3da] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block"
+                  className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-orange-600 font-mono">Low-Level Reference</span>
@@ -2628,7 +2628,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
                   href="https://ethereum.org/en/developers/docs/smart-contracts/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-xl border border-[#e7e3da] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block"
+                  className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-orange-600 font-mono">Developer Portal</span>
@@ -2644,7 +2644,7 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
                   href="https://hardhat.org/docs"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-xl border border-[#e7e3da] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block"
+                  className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-orange-600 font-mono">Framework</span>
@@ -2659,20 +2659,20 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
             </section>
 
             {/* Module Completion Outcome Card */}
-            <div className="rounded-3xl border border-stone-200 bg-gradient-to-br from-stone-900 via-stone-950 to-orange-950 p-6 sm:p-8 text-white shadow-xs space-y-4">
+            <div className="rounded-xl border border-[#E5E5E5] bg-gradient-to-br from-[#111111] via-[#111111] to-orange-950 p-6 sm:p-8 text-white shadow-xs space-y-4">
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-400 block">
                 Module Completion Outcome
               </span>
               <h3 className="text-2xl font-bold tracking-tight">
                 Senior Smart Contract Systems Architect Competency
               </h3>
-              <p className="text-xs sm:text-sm text-stone-300 leading-relaxed max-w-4xl">
+              <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed max-w-4xl">
                 After completing Module 8, learners possess the technical capabilities to design production-grade modular Solidity architectures, implement role-based access control, architect upgradeable proxy systems without storage collisions, apply the Checks-Effects-Interactions pattern against reentrancy, write low-level Yul assembly, and pass rigorous smart contract security audits.
               </p>
             </div>
 
             {/* 26-Objective Student Mastery Checklist */}
-            <section className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#ece8de] pb-4">
                 <div>
                   <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
@@ -2704,20 +2704,20 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
                       onClick={() => toggleChecklistItem(idx)}
                       className={`p-3.5 rounded-xl border text-left text-xs transition cursor-pointer flex items-center gap-3 ${
                         isChecked
-                          ? "bg-orange-50/70 border-orange-200 text-stone-900 font-medium"
-                          : "bg-[#fbfaf7] border-[#e7e3da] text-stone-600 hover:bg-[#f0ede6]"
+                          ? "bg-orange-50/70 border-orange-200 text-[#111111] font-medium"
+                          : "bg-[#fbfaf7] border-[#E5E5E5] text-[#555555] hover:bg-[#f0ede6]"
                       }`}
                     >
                       <div
                         className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
                           isChecked
-                            ? "bg-[#f97316] border-[#f97316] text-white"
-                            : "bg-white border-stone-300 text-transparent"
+                            ? "bg-[#FF6B2C] border-[#FF6B2C] text-white"
+                            : "bg-white border-[#D4D4D8] text-transparent"
                         }`}
                       >
                         <Check size={12} strokeWidth={3} />
                       </div>
-                      <span className={isChecked ? "line-through text-stone-500" : ""}>{item.label}</span>
+                      <span className={isChecked ? "line-through text-[#6B6B6B]" : ""}>{item.label}</span>
                     </button>
                   );
                 })}
@@ -2725,10 +2725,10 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
             </section>
 
             {/* Bottom Track Progression Navigation */}
-            <div className="pt-6 border-t border-[#e7e3da] flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="pt-6 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-4">
               <button
                 onClick={() => navigate("/learning/blockchain/solidity")}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#e7e3da] bg-white text-xs font-bold text-neutral-800 hover:border-orange-300 hover:text-orange-600 transition cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-neutral-800 hover:border-orange-300 hover:text-orange-600 transition cursor-pointer"
               >
                 <ArrowLeft size={16} />
                 <span>Previous: 7. Solidity Fundamentals</span>

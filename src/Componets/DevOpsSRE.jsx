@@ -540,7 +540,7 @@ spec:
     return <ModuleErrorState track="devops" currentModuleId="sre" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] antialiased selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-orange-500 selection:text-white">
       {/* Background ambient lighting */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute top-10 left-1/4 w-96 h-96 bg-orange-500/[0.04] rounded-full blur-[130px]" />
@@ -555,27 +555,27 @@ return (
         />
 
         {/* HERO SECTION */}
-        <div className="rounded-3xl border border-stone-200/80 bg-white/90 backdrop-blur-md p-6 sm:p-10 shadow-sm mb-10">
+        <div className="rounded-xl border border-[#E5E5E5]/80 bg-white/90  p-6 sm:p-10 shadow-sm mb-10">
           <div className="max-w-4xl">
             <div className="inline-flex items-center gap-2 rounded-lg bg-orange-500/10 border border-orange-500/20 px-3 py-1 text-xs font-bold text-orange-700 mb-3">
               <Gauge size={14} />
               <span>Google SRE Principles · SLI/SLO/SLA · Error Budgets · Incident Command</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-stone-900 leading-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#111111] leading-tight">
               Module 9 — Site Reliability Engineering (SRE)
             </h1>
-            <p className="mt-4 text-base sm:text-lg text-stone-600 leading-relaxed font-sans">
+            <p className="mt-4 text-base sm:text-lg text-[#555555] leading-relaxed font-sans">
               SRE is the discipline of applying software engineering to operations so that production systems remain reliable as they scale.{" "}
-              <strong className="text-stone-900 font-semibold">
+              <strong className="text-[#111111] font-semibold">
                 Manage reliability as an engineering property, govern releases with error budgets, automate toil, and lead blameless incident response.
               </strong>{" "}
-              Grounded in the <span className="font-semibold text-stone-900">Google Site Reliability Engineering Book</span>, the{" "}
-              <span className="font-semibold text-stone-900">Google SRE Workbook</span>, and Kubernetes production operational patterns.
+              Grounded in the <span className="font-semibold text-[#111111]">Google Site Reliability Engineering Book</span>, the{" "}
+              <span className="font-semibold text-[#111111]">Google SRE Workbook</span>, and Kubernetes production operational patterns.
             </p>
           </div>
 
           {/* TAB BAR NAVIGATION */}
-          <div className="mt-8 flex flex-wrap gap-2 border-b border-stone-200 pb-3">
+          <div className="mt-8 flex flex-wrap gap-2 border-b border-[#E5E5E5] pb-3">
             {[
               { id: "theory", label: "Curriculum & Theory (8 Topics)", icon: BookOpen },
               { id: "slo-lab", label: "Lab 1: SLO & Burn-Rate Sandbox", icon: Gauge },
@@ -594,7 +594,7 @@ return (
                   className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition-all shadow-sm ${
                     isActive
                       ? "bg-orange-500 text-white shadow-orange-500/20 shadow-md"
-                      : "bg-stone-100 text-stone-700 hover:bg-stone-200/80 border border-stone-200"
+                      : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]/80 border border-[#E5E5E5]"
                   }`}
                 >
                   <Icon size={16} />
@@ -612,7 +612,7 @@ return (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
             {/* TOPICS SIDEBAR */}
             <div className="lg:col-span-4 space-y-2">
-              <div className="px-3 py-2 text-xs font-bold uppercase tracking-wider text-stone-600 font-mono">
+              <div className="px-3 py-2 text-xs font-bold uppercase tracking-wider text-[#555555] font-mono">
                 SRE Curriculum Topics (8)
               </div>
               {curriculumTopics.map((topic, idx) => {
@@ -624,15 +624,15 @@ return (
                     onClick={() => setSelectedTopic(idx)}
                     className={`w-full text-left p-3.5 rounded-2xl border transition-all flex items-start gap-3 ${
                       isSelected
-                        ? "bg-stone-900 text-white border-stone-900 shadow-md"
-                        : "bg-white/80 hover:bg-white border-stone-200/80 text-stone-800"
+                        ? "bg-[#111111] text-white border-[#111111] shadow-md"
+                        : "bg-white/80 hover:bg-white border-[#E5E5E5]/80 text-[#111111]"
                     }`}
                   >
                     <div
                       className={`p-2 rounded-xl shrink-0 ${
                         isSelected
                           ? "bg-orange-500 text-white"
-                          : "bg-stone-100 text-stone-600"
+                          : "bg-[#F4F4F5] text-[#555555]"
                       }`}
                     >
                       <Icon size={18} />
@@ -642,8 +642,8 @@ return (
                         <span
                           className={`text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full ${
                             isSelected
-                              ? "bg-stone-800 text-orange-400"
-                              : "bg-stone-100 text-stone-600"
+                              ? "bg-[#262626] text-orange-400"
+                              : "bg-[#F4F4F5] text-[#555555]"
                           }`}
                         >
                           {topic.badge}
@@ -651,7 +651,7 @@ return (
                       </div>
                       <h4
                         className={`text-sm font-bold mt-1 truncate ${
-                          isSelected ? "text-white" : "text-stone-900"
+                          isSelected ? "text-white" : "text-[#111111]"
                         }`}
                       >
                         {topic.title}
@@ -665,22 +665,22 @@ return (
             {/* TOPIC CONTENT DISPLAY */}
             <div className="lg:col-span-8">
               {curriculumTopics[selectedTopic] && (
-                <div className="rounded-3xl border border-stone-200/90 bg-white p-6 sm:p-10 shadow-sm space-y-8">
+                <div className="rounded-xl border border-[#E5E5E5]/90 bg-white p-6 sm:p-10 shadow-sm space-y-8">
                   <div>
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200 text-xs font-bold font-mono uppercase mb-3">
                       {curriculumTopics[selectedTopic].badge}
                     </div>
-                    <h2 className="text-2xl sm:text-3xl font-black text-stone-900 tracking-tight">
+                    <h2 className="text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
                       {curriculumTopics[selectedTopic].title}
                     </h2>
-                    <p className="mt-3 text-stone-600 text-sm sm:text-base leading-relaxed">
+                    <p className="mt-3 text-[#555555] text-sm sm:text-base leading-relaxed">
                       {curriculumTopics[selectedTopic].summary}
                     </p>
-                    <div className="mt-4 flex items-center gap-2 text-xs font-mono text-stone-600 bg-stone-50 border border-stone-200 p-2.5 rounded-xl">
+                    <div className="mt-4 flex items-center gap-2 text-xs font-mono text-[#555555] bg-[#FAFAFA] border border-[#E5E5E5] p-2.5 rounded-xl">
                       <BookOpen size={14} className="text-orange-600 shrink-0" />
                       <span>
                         Primary Source:{" "}
-                        <strong className="text-stone-800">
+                        <strong className="text-[#111111]">
                           {curriculumTopics[selectedTopic].academicSource}
                         </strong>
                       </span>
@@ -688,17 +688,17 @@ return (
                   </div>
 
                   {/* DEEP DIVE DETAILS */}
-                  <div className="space-y-6 pt-4 border-t border-stone-100">
+                  <div className="space-y-6 pt-4 border-t border-[#E5E5E5]">
                     {curriculumTopics[selectedTopic].details.map((detail, dIdx) => (
                       <div
                         key={dIdx}
-                        className="rounded-2xl border border-stone-200/70 bg-stone-50/50 p-5"
+                        className="rounded-2xl border border-[#E5E5E5]/70 bg-[#FAFAFA]/50 p-5"
                       >
-                        <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
+                        <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
                           <CheckCircle size={16} className="text-orange-600" />
                           <span>{detail.heading}</span>
                         </h3>
-                        <p className="mt-2 text-sm text-stone-700 leading-relaxed whitespace-pre-line font-sans">
+                        <p className="mt-2 text-sm text-[#555555] leading-relaxed whitespace-pre-line font-sans">
                           {detail.body}
                         </p>
                       </div>
@@ -707,8 +707,8 @@ return (
 
                   {/* CODE SNIPPET BOX */}
                   {curriculumTopics[selectedTopic].codeSnippet && (
-                    <div className="rounded-2xl border border-stone-800 bg-[#18181b] overflow-hidden shadow-lg">
-                      <div className="flex items-center justify-between px-4 py-2.5 bg-stone-900 border-b border-stone-800 text-xs font-mono text-stone-400">
+                    <div className="rounded-2xl border border-[#111111] bg-[#111111] overflow-hidden shadow-lg">
+                      <div className="flex items-center justify-between px-4 py-2.5 bg-[#111111] border-b border-[#111111] text-xs font-mono text-neutral-400">
                         <div className="flex items-center gap-2">
                           <FileCode size={14} className="text-orange-400" />
                           <span>Prometheus Rule / SRE Manifest</span>
@@ -720,7 +720,7 @@ return (
                               curriculumTopics[selectedTopic].codeSnippet
                             )
                           }
-                          className="inline-flex items-center gap-1 text-[11px] text-stone-300 hover:text-white transition"
+                          className="inline-flex items-center gap-1 text-[11px] text-neutral-300 hover:text-white transition"
                         >
                           {copiedCodeId === selectedTopic ? (
                             <>
@@ -735,7 +735,7 @@ return (
                           )}
                         </button>
                       </div>
-                      <pre className="p-5 text-xs sm:text-sm font-mono text-stone-200 overflow-x-auto leading-relaxed">
+                      <pre className="p-5 text-xs sm:text-sm font-mono text-neutral-200 overflow-x-auto leading-relaxed">
                         <code>{curriculumTopics[selectedTopic].codeSnippet}</code>
                       </pre>
                     </div>
@@ -751,23 +751,23 @@ return (
         {/* =================================================================== */}
         {activeTab === "slo-lab" && (
           <div className="space-y-8 mb-16">
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
               <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
                 Interactive SRE Simulator • Lab 1
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-stone-900 mt-1">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
                 SLI, SLO & Multi-Window Burn-Rate Calculator
               </h2>
-              <p className="text-sm text-stone-600 mt-2 max-w-3xl leading-relaxed">
+              <p className="text-sm text-[#555555] mt-2 max-w-3xl leading-relaxed">
                 Adjust request volume, failures, and SLO targets. Observe real-time <strong>Availability SLI</strong>,
                 allowed error budget in requests and time, <strong>Burn Rate</strong>, and automated{" "}
                 <strong>Release Policy gating</strong>.
               </p>
 
               {/* INPUT CONTROLS */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-6 pt-5 border-t border-stone-200 font-mono text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-6 pt-5 border-t border-[#E5E5E5] font-mono text-xs">
                 <div>
-                  <label className="font-bold text-stone-700 block mb-1">
+                  <label className="font-bold text-[#555555] block mb-1">
                     Total Eligible Requests: {totalRequests.toLocaleString()}
                   </label>
                   <input
@@ -782,7 +782,7 @@ return (
                 </div>
 
                 <div>
-                  <label className="font-bold text-stone-700 block mb-1">
+                  <label className="font-bold text-[#555555] block mb-1">
                     Failed Requests (5xx Errors): {failedRequests.toLocaleString()}
                   </label>
                   <input
@@ -797,7 +797,7 @@ return (
                 </div>
 
                 <div>
-                  <label className="font-bold text-stone-700 block mb-1">
+                  <label className="font-bold text-[#555555] block mb-1">
                     SLO Target: {sloTargetPercent}%
                   </label>
                   <div className="flex items-center gap-2">
@@ -807,8 +807,8 @@ return (
                         onClick={() => setSloTargetPercent(val)}
                         className={`px-3 py-1.5 rounded-lg border font-bold transition ${
                           sloTargetPercent === val
-                            ? "bg-stone-900 text-white border-stone-900"
-                            : "bg-stone-50 text-stone-700 border-stone-300"
+                            ? "bg-[#111111] text-white border-[#111111]"
+                            : "bg-[#FAFAFA] text-[#555555] border-[#D4D4D8]"
                         }`}
                       >
                         {val}%
@@ -821,8 +821,8 @@ return (
 
             {/* LIVE KPI METRICS */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-                <div className="text-xs font-mono font-bold text-stone-500 uppercase">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm">
+                <div className="text-xs font-mono font-bold text-[#6B6B6B] uppercase">
                   Measured Availability SLI
                 </div>
                 <div
@@ -834,37 +834,37 @@ return (
                 >
                   {calculatedSli}%
                 </div>
-                <div className="text-xs text-stone-500 mt-1">
+                <div className="text-xs text-[#6B6B6B] mt-1">
                   Target SLO: &ge; {sloTargetPercent}%
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-                <div className="text-xs font-mono font-bold text-stone-500 uppercase">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm">
+                <div className="text-xs font-mono font-bold text-[#6B6B6B] uppercase">
                   Error Budget (Requests)
                 </div>
-                <div className="text-3xl font-black text-stone-900 mt-2">
+                <div className="text-3xl font-black text-[#111111] mt-2">
                   {failedRequests} / {allowedFailures}
                 </div>
-                <div className="text-xs text-stone-500 mt-1">
+                <div className="text-xs text-[#6B6B6B] mt-1">
                   {budgetConsumedPercent}% Consumed
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-                <div className="text-xs font-mono font-bold text-stone-500 uppercase">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm">
+                <div className="text-xs font-mono font-bold text-[#6B6B6B] uppercase">
                   Error Budget (Time)
                 </div>
-                <div className="text-3xl font-black text-stone-900 mt-2">
+                <div className="text-3xl font-black text-[#111111] mt-2">
                   {allowedDowntimeMinutes} min
                 </div>
-                <div className="text-xs text-stone-500 mt-1">
+                <div className="text-xs text-[#6B6B6B] mt-1">
                   Allowed over {windowDays}-day rolling window
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-                <div className="text-xs font-mono font-bold text-stone-500 uppercase">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm">
+                <div className="text-xs font-mono font-bold text-[#6B6B6B] uppercase">
                   Burn Rate Multiplier
                 </div>
                 <div
@@ -878,17 +878,17 @@ return (
                 >
                   {burnRate}x
                 </div>
-                <div className="text-xs text-stone-500 mt-1">
+                <div className="text-xs text-[#6B6B6B] mt-1">
                   Alert Threshold: &gt; 14.4x
                 </div>
               </div>
             </div>
 
             {/* RELEASE POLICY DECISION CARD */}
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm space-y-4">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-bold text-stone-500 uppercase">
+                  <span className="font-mono text-xs font-bold text-[#6B6B6B] uppercase">
                     Automated Release Policy Action:
                   </span>
                   <span
@@ -897,11 +897,11 @@ return (
                     {policyGate.badge}
                   </span>
                 </div>
-                <span className="text-xs font-mono text-stone-400">
+                <span className="text-xs font-mono text-neutral-400">
                   Google SRE Error-Budget Policy Governance
                 </span>
               </div>
-              <p className="text-sm text-stone-700 leading-relaxed font-sans">
+              <p className="text-sm text-[#555555] leading-relaxed font-sans">
                 {policyGate.desc}
               </p>
             </div>
@@ -913,16 +913,16 @@ return (
         {/* =================================================================== */}
         {activeTab === "incident-lab" && (
           <div className="space-y-8 mb-16">
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                 <div>
                   <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
                     Interactive Incident Drill • Lab 2
                   </span>
-                  <h2 className="text-2xl sm:text-3xl font-black text-stone-900 mt-1">
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
                     Notes API Connection Leak Incident & Postmortem
                   </h2>
-                  <p className="text-sm text-stone-600 mt-2 max-w-3xl leading-relaxed">
+                  <p className="text-sm text-[#555555] mt-2 max-w-3xl leading-relaxed">
                     Walk through the 5-phase Google SRE incident sequence:{" "}
                     <strong>1. Detect</strong> (14.4x burn rate) → <strong>2. Declare & Coordinate</strong> (Incident Command roles) →{" "}
                     <strong>3. Mitigate</strong> (Rapid rollback before root-cause hunting) →{" "}
@@ -941,7 +941,7 @@ return (
                   </button>
                   <button
                     onClick={handleResetIncident}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-stone-100 px-3.5 py-2.5 text-xs font-bold text-stone-700 hover:bg-stone-200 transition"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#D4D4D8] bg-[#F4F4F5] px-3.5 py-2.5 text-xs font-bold text-[#555555] hover:bg-[#E5E5E5] transition"
                   >
                     <RotateCcw size={14} />
                     <span>Reset Drill</span>
@@ -950,7 +950,7 @@ return (
               </div>
 
               {/* 5-STAGE INCIDENT LIFECYCLE BAR */}
-              <div className="mt-6 pt-5 border-t border-stone-200 grid grid-cols-1 sm:grid-cols-5 gap-3 text-xs font-mono">
+              <div className="mt-6 pt-5 border-t border-[#E5E5E5] grid grid-cols-1 sm:grid-cols-5 gap-3 text-xs font-mono">
                 {[
                   { step: 1, name: "1. Detect", desc: "14.4x Burn Alert" },
                   { step: 2, name: "2. Coordinate", desc: "IC & Ops Leads" },
@@ -962,20 +962,20 @@ return (
                     key={s.step}
                     className={`p-3 rounded-xl border ${
                       incidentStep >= s.step
-                        ? "bg-stone-900 text-white border-stone-900 font-bold"
-                        : "bg-stone-50 text-stone-600 border-stone-200"
+                        ? "bg-[#111111] text-white border-[#111111] font-bold"
+                        : "bg-[#FAFAFA] text-[#555555] border-[#E5E5E5]"
                     }`}
                   >
                     <div>{s.name}</div>
-                    <div className="text-[10px] text-stone-400 mt-0.5">{s.desc}</div>
+                    <div className="text-[10px] text-neutral-400 mt-0.5">{s.desc}</div>
                   </div>
                 ))}
               </div>
             </div>
 
             {/* LIVE EVENT LOG & TERMINAL */}
-            <div className="rounded-3xl border border-stone-800 bg-[#18181b] p-6 text-white shadow-xl space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-stone-800 text-xs font-mono text-stone-400">
+            <div className="rounded-xl border border-[#111111] bg-[#111111] p-6 text-white shadow-xl space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-[#111111] text-xs font-mono text-neutral-400">
                 <div className="flex items-center gap-2">
                   <Terminal size={14} className="text-orange-400" />
                   <span>SRE Incident Response Log Stream & Audit Trail</span>
@@ -984,7 +984,7 @@ return (
               </div>
               <div className="space-y-2 font-mono text-xs max-h-56 overflow-y-auto pr-2">
                 {incidentLog.map((log, lIdx) => (
-                  <div key={lIdx} className="leading-relaxed text-stone-300">
+                  <div key={lIdx} className="leading-relaxed text-neutral-300">
                     {log}
                   </div>
                 ))}
@@ -993,11 +993,11 @@ return (
 
             {/* BLAMELESS POSTMORTEM TEMPLATE PREVIEW (PHASE 5) */}
             {incidentStep === 5 && (
-              <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-10 shadow-sm space-y-6">
-                <div className="flex items-center justify-between border-b border-stone-200 pb-4">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-10 shadow-sm space-y-6">
+                <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-4">
                   <div className="flex items-center gap-2">
                     <FileText size={18} className="text-orange-600" />
-                    <h3 className="text-lg font-bold text-stone-900">
+                    <h3 className="text-lg font-bold text-[#111111]">
                       Blameless Postmortem: Notes API Connection Pool Exhaustion
                     </h3>
                   </div>
@@ -1007,14 +1007,14 @@ return (
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs font-mono">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
-                    <span className="font-bold text-stone-500 uppercase">Impact Metrics:</span>
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <span className="font-bold text-[#6B6B6B] uppercase">Impact Metrics:</span>
                     <div>Total Duration: 12 minutes</div>
                     <div>Affected Requests: 84,200 requests (8.4% error rate)</div>
                     <div>Error Budget Consumed: 18.4% of 30-day budget</div>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
-                    <span className="font-bold text-stone-500 uppercase">Contributing Factors:</span>
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <span className="font-bold text-[#6B6B6B] uppercase">Contributing Factors:</span>
                     <div>1. Release v1.2.4 introduced unhandled exception skipping connection.close()</div>
                     <div>2. Staging test database lacked connection pool concurrency saturation tests</div>
                   </div>
@@ -1022,12 +1022,12 @@ return (
 
                 {/* ACTION ITEMS TABLE */}
                 <div className="space-y-2">
-                  <div className="text-xs font-mono font-bold text-stone-700 uppercase">
+                  <div className="text-xs font-mono font-bold text-[#555555] uppercase">
                     Preventive Engineering Work Items (Tracked in JIRA):
                   </div>
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left font-mono text-xs border border-stone-200 rounded-xl overflow-hidden">
-                      <thead className="bg-stone-100 text-stone-700">
+                    <table className="w-full text-left font-mono text-xs border border-[#E5E5E5] rounded-xl overflow-hidden">
+                      <thead className="bg-[#F4F4F5] text-[#555555]">
                         <tr>
                           <th className="p-3">Action Item</th>
                           <th className="p-3">Owner</th>
@@ -1035,7 +1035,7 @@ return (
                           <th className="p-3">Due Date</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-200">
+                      <tbody className="divide-y divide-[#E5E5E5]">
                         <tr>
                           <td className="p-3">Wrap all DB connections in Python context managers (with pool.get_conn())</td>
                           <td className="p-3">Alex (Backend Lead)</td>
@@ -1051,7 +1051,7 @@ return (
                         <tr>
                           <td className="p-3">Configure Prometheus pg_stat_activity alert at 80% connection capacity</td>
                           <td className="p-3">DevOps Team</td>
-                          <td className="p-3 text-stone-600 font-bold">P2</td>
+                          <td className="p-3 text-[#555555] font-bold">P2</td>
                           <td className="p-3">Oct 22</td>
                         </tr>
                       </tbody>
@@ -1068,22 +1068,22 @@ return (
         {/* =================================================================== */}
         {activeTab === "capacity-lab" && (
           <div className="space-y-8 mb-16">
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
               <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
                 Interactive SRE Simulator • Lab 3
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-stone-900 mt-1">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
                 Capacity Planning, N+1 Redundancy & Database Bottleneck Sandbox
               </h2>
-              <p className="text-sm text-stone-600 mt-2 max-w-3xl leading-relaxed">
+              <p className="text-sm text-[#555555] mt-2 max-w-3xl leading-relaxed">
                 Estimate the required replica count to survive peak traffic with <strong>N+1 redundancy</strong>:{" "}
                 <code>(n - 1) * 70 &ge; 750</code>. Discover why scaling API Pods without database capacity causes instant database crashes!
               </p>
 
               {/* INPUT SLIDERS */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-6 pt-5 border-t border-stone-200 font-mono text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-6 pt-5 border-t border-[#E5E5E5] font-mono text-xs">
                 <div>
-                  <label className="font-bold text-stone-700 block mb-1">
+                  <label className="font-bold text-[#555555] block mb-1">
                     Forecast Peak Traffic: {forecastPeakRps} req/s
                   </label>
                   <input
@@ -1098,7 +1098,7 @@ return (
                 </div>
 
                 <div>
-                  <label className="font-bold text-stone-700 block mb-1">
+                  <label className="font-bold text-[#555555] block mb-1">
                     Per-Replica Safe Limit: {perReplicaSafeRps} req/s
                   </label>
                   <input
@@ -1113,7 +1113,7 @@ return (
                 </div>
 
                 <div>
-                  <label className="font-bold text-stone-700 block mb-1">
+                  <label className="font-bold text-[#555555] block mb-1">
                     PostgreSQL max_connections: {maxDbConnections}
                   </label>
                   <input
@@ -1128,7 +1128,7 @@ return (
                 </div>
 
                 <div>
-                  <label className="font-bold text-stone-700 block mb-1">
+                  <label className="font-bold text-[#555555] block mb-1">
                     DB Pool Size per Pod: {poolSizePerPod}
                   </label>
                   <input
@@ -1146,20 +1146,20 @@ return (
 
             {/* CAPACITY CALCULATION CARDS */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
-                <div className="text-xs font-mono font-bold text-stone-500 uppercase">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-sm">
+                <div className="text-xs font-mono font-bold text-[#6B6B6B] uppercase">
                   Calculated Replicas (N+1 Redundancy)
                 </div>
-                <div className="text-4xl font-black text-stone-900 mt-2">
+                <div className="text-4xl font-black text-[#111111] mt-2">
                   {calculatedMinReplicas} Pods
                 </div>
-                <div className="text-xs text-stone-600 mt-2 font-mono">
+                <div className="text-xs text-[#555555] mt-2 font-mono">
                   Formula: ({calculatedMinReplicas} - 1) &times; {perReplicaSafeRps} = {(calculatedMinReplicas - 1) * perReplicaSafeRps} &ge; {forecastPeakRps} req/s
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
-                <div className="text-xs font-mono font-bold text-stone-500 uppercase">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-sm">
+                <div className="text-xs font-mono font-bold text-[#6B6B6B] uppercase">
                   DB Connections Demanded
                 </div>
                 <div
@@ -1169,13 +1169,13 @@ return (
                 >
                   {totalDbConnectionsDemanded} / {maxDbConnections}
                 </div>
-                <div className="text-xs text-stone-600 mt-2 font-mono">
+                <div className="text-xs text-[#555555] mt-2 font-mono">
                   {calculatedMinReplicas} Pods &times; {poolSizePerPod} connections
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
-                <div className="text-xs font-mono font-bold text-stone-500 uppercase">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-sm">
+                <div className="text-xs font-mono font-bold text-[#6B6B6B] uppercase">
                   System Health Assessment
                 </div>
                 <div
@@ -1185,7 +1185,7 @@ return (
                 >
                   {isDbBottlenecked ? "DATABASE CRASH DETECTED" : "HEALTHY HEADROOM"}
                 </div>
-                <div className="text-xs text-stone-600 mt-2">
+                <div className="text-xs text-[#555555] mt-2">
                   {isDbBottlenecked
                     ? "Scaling to 12 Pods exceeds PostgreSQL connection pool. Autoscaling will cause database collapse!"
                     : "Database connections within configured capacity."}
@@ -1200,16 +1200,16 @@ return (
         {/* =================================================================== */}
         {activeTab === "toil-lab" && (
           <div className="space-y-8 mb-16">
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                 <div>
                   <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
                     Operational Efficiency • Lab 4
                   </span>
-                  <h2 className="text-2xl sm:text-3xl font-black text-stone-900 mt-1">
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
                     SRE Toil Register & Engineering Remediation
                   </h2>
-                  <p className="text-sm text-stone-600 mt-2 max-w-3xl leading-relaxed">
+                  <p className="text-sm text-[#555555] mt-2 max-w-3xl leading-relaxed">
                     Google SRE mandates that at least 50% of an engineer's time is dedicated to pure engineering,
                     capping toil at 50%. Track repeated tasks and replace manual band-aids with software engineering.
                   </p>
@@ -1233,27 +1233,27 @@ return (
                 return (
                   <div
                     key={t.id}
-                    className="p-6 rounded-3xl border border-stone-200 bg-white shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
+                    className="p-6 rounded-xl border border-[#E5E5E5] bg-white shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">
                           {t.occurrences}x / month ({t.mins} min each)
                         </span>
-                        <h4 className="text-base font-bold text-stone-900">
+                        <h4 className="text-base font-bold text-[#111111]">
                           {t.name}
                         </h4>
                       </div>
-                      <p className="text-xs text-stone-600 font-sans mt-1">
+                      <p className="text-xs text-[#555555] font-sans mt-1">
                         <strong>Engineering Fix: </strong> {t.fix}
                       </p>
                     </div>
 
                     <div className="text-right shrink-0">
-                      <div className="text-xl font-black text-stone-900 font-mono">
+                      <div className="text-xl font-black text-[#111111] font-mono">
                         {hours} hrs / mo
                       </div>
-                      <span className="text-[10px] text-stone-500 uppercase font-mono">
+                      <span className="text-[10px] text-[#6B6B6B] uppercase font-mono">
                         Toil Reclaimable
                       </span>
                     </div>
@@ -1269,23 +1269,23 @@ return (
         {/* =================================================================== */}
         {activeTab === "prr-checklist" && (
           <div className="space-y-8 mb-16">
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                 <div>
                   <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
                     SRE Operational Gate • Lab 5
                   </span>
-                  <h2 className="text-2xl sm:text-3xl font-black text-stone-900 mt-1">
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
                     Production Readiness Review (PRR) Checklist
                   </h2>
-                  <p className="text-sm text-stone-600 mt-2 max-w-3xl leading-relaxed">
+                  <p className="text-sm text-[#555555] mt-2 max-w-3xl leading-relaxed">
                     Before an SRE team accepts on-call ownership, the service must pass 15 criteria across 5 domains.
                     A completed checklist is evidence of preparation, not an assumption of reliability.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-100 border border-stone-200 text-right font-mono">
-                  <div className="text-xs font-bold text-stone-600 uppercase">
+                <div className="p-4 rounded-2xl bg-[#F4F4F5] border border-[#E5E5E5] text-right font-mono">
+                  <div className="text-xs font-bold text-[#555555] uppercase">
                     Readiness Score
                   </div>
                   <div
@@ -1324,27 +1324,27 @@ return (
                   className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-start gap-3 ${
                     prrChecks[item.key]
                       ? "bg-white border-emerald-300 shadow-sm"
-                      : "bg-stone-50/60 border-stone-200 hover:bg-white"
+                      : "bg-[#FAFAFA]/60 border-[#E5E5E5] hover:bg-white"
                   }`}
                 >
                   <div
                     className={`h-5 w-5 rounded-md border flex items-center justify-center shrink-0 mt-0.5 transition ${
                       prrChecks[item.key]
                         ? "bg-emerald-600 border-emerald-600 text-white"
-                        : "border-stone-300 bg-white"
+                        : "border-[#D4D4D8] bg-white"
                     }`}
                   >
                     {prrChecks[item.key] && <Check size={13} />}
                   </div>
                   <div>
-                    <span className="text-[10px] font-mono font-bold uppercase text-stone-400 block">
+                    <span className="text-[10px] font-mono font-bold uppercase text-neutral-400 block">
                       {item.domain}
                     </span>
                     <span
                       className={`text-xs sm:text-sm font-sans leading-snug ${
                         prrChecks[item.key]
-                          ? "text-stone-900 font-semibold"
-                          : "text-stone-600"
+                          ? "text-[#111111] font-semibold"
+                          : "text-[#555555]"
                       }`}
                     >
                       {item.label}
@@ -1361,14 +1361,14 @@ return (
         {/* =================================================================== */}
         {activeTab === "mastery" && (
           <div className="space-y-8 mb-16">
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
               <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
                 Comprehensive Assessment • 15 Questions
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-stone-900 mt-1">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
                 Site Reliability Engineering (SRE) Mastery Certification
               </h2>
-              <p className="text-sm text-stone-600 mt-2 max-w-3xl leading-relaxed">
+              <p className="text-sm text-[#555555] mt-2 max-w-3xl leading-relaxed">
                 Test your conceptual and operational depth across SLIs, SLOs, SLAs, error-budget burn rates,
                 latency percentiles, N+1 capacity planning, toil elimination, incident command, and blameless postmortems.
               </p>
@@ -1380,27 +1380,27 @@ return (
                 return (
                   <div
                     key={mIdx}
-                    className="rounded-2xl border border-stone-200 bg-white shadow-sm overflow-hidden"
+                    className="rounded-2xl border border-[#E5E5E5] bg-white shadow-sm overflow-hidden"
                   >
                     <button
                       onClick={() => setOpenMasteryIndex(isOpen ? null : mIdx)}
-                      className="w-full text-left p-5 flex items-center justify-between gap-4 hover:bg-stone-50/80 transition"
+                      className="w-full text-left p-5 flex items-center justify-between gap-4 hover:bg-[#FAFAFA]/80 transition"
                     >
                       <div className="flex items-start gap-3">
                         <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-orange-100 text-orange-800 text-xs font-mono font-bold shrink-0 mt-0.5">
                           {mIdx + 1}
                         </span>
-                        <h4 className="text-base font-bold text-stone-900 leading-snug">
+                        <h4 className="text-base font-bold text-[#111111] leading-snug">
                           {mq.q}
                         </h4>
                       </div>
-                      <div className="p-1 rounded-lg text-stone-500 shrink-0">
+                      <div className="p-1 rounded-lg text-[#6B6B6B] shrink-0">
                         {isOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
                       </div>
                     </button>
 
                     <AccordionPanel isOpen={Boolean(isOpen)}>
-                      <div className="p-6 pt-0 border-t border-stone-100 space-y-4 mt-2">
+                      <div className="p-6 pt-0 border-t border-[#E5E5E5] space-y-4 mt-2">
                         <div className="space-y-2">
                           {mq.options.map((opt, oIdx) => (
                             <div
@@ -1408,14 +1408,14 @@ return (
                               className={`p-3.5 rounded-xl border text-xs sm:text-sm font-sans flex items-start gap-3 ${
                                 oIdx === mq.correctIndex
                                   ? "bg-emerald-50 border-emerald-300 text-emerald-950 font-semibold"
-                                  : "bg-stone-50 border-stone-200 text-stone-700"
+                                  : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555]"
                               }`}
                             >
                               <span
                                 className={`flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold shrink-0 mt-0.5 ${
                                   oIdx === mq.correctIndex
                                     ? "bg-emerald-600 text-white"
-                                    : "bg-stone-200 text-stone-600"
+                                    : "bg-[#E5E5E5] text-[#555555]"
                                 }`}
                               >
                                 {String.fromCharCode(65 + oIdx)}
@@ -1425,7 +1425,7 @@ return (
                           ))}
                         </div>
 
-                        <div className="p-4 rounded-xl bg-orange-50/80 border border-orange-200 text-xs text-stone-800 leading-relaxed font-sans">
+                        <div className="p-4 rounded-xl bg-orange-50/80 border border-orange-200 text-xs text-[#111111] leading-relaxed font-sans">
                           <strong className="text-orange-900 font-bold block mb-1">
                             Architectural Rationale:
                           </strong>
@@ -1441,7 +1441,7 @@ return (
         )}
 
         {/* BOTTOM CURRICULUM FOOTER */}
-        <div className="rounded-3xl border border-[#27272a] bg-[#18181b] p-8 md:p-12 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 mb-16">
+        <div className="rounded-xl border border-[#27272a] bg-[#111111] p-8 md:p-12 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 mb-16">
           <div>
             <span className="font-mono text-xs font-bold text-orange-400 uppercase tracking-wider">
               DevOps & SRE Track • Module 9 Complete
@@ -1449,7 +1449,7 @@ return (
             <h3 className="text-2xl font-black text-white mt-1">
               Site Reliability Engineering Completed
             </h3>
-            <p className="text-xs md:text-sm text-stone-300 mt-2 max-w-2xl leading-relaxed">
+            <p className="text-xs md:text-sm text-neutral-300 mt-2 max-w-2xl leading-relaxed">
               You understand the SRE operating model: defining user-centric SLIs/SLOs, managing error budgets
               and burn rates, capacity planning with N+1 redundancy, eliminating operational toil, leading incident
               response, writing blameless postmortems, and conducting production readiness reviews.
@@ -1458,13 +1458,13 @@ return (
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <button
               onClick={() => navigate("/learning/devops/deployment")}
-              className="rounded-xl border border-stone-700 bg-stone-800 px-4 py-2.5 text-xs font-bold text-stone-200 hover:bg-stone-700 transition"
+              className="rounded-xl border border-[#3F3F46] bg-[#262626] px-4 py-2.5 text-xs font-bold text-neutral-200 hover:bg-[#3F3F46] transition"
             >
               ← Module 7: Deployment
             </button>
             <button
               onClick={() => navigate("/learning")}
-              className="rounded-xl border border-stone-700 bg-stone-800 px-4 py-2.5 text-xs font-bold text-stone-200 hover:bg-stone-700 transition"
+              className="rounded-xl border border-[#3F3F46] bg-[#262626] px-4 py-2.5 text-xs font-bold text-neutral-200 hover:bg-[#3F3F46] transition"
             >
               Dashboard
             </button>

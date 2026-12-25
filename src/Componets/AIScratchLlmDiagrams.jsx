@@ -64,16 +64,16 @@ export const CausalSelfAttentionMatrixVisualizer = () => {
   }, [currentTokenScores]);
 
   return (
-    <div className="rounded-2xl border border-[#e7e3da] bg-white p-6 shadow-xs">
-      <div className="flex flex-col justify-between gap-3 border-b border-[#e7e3da] pb-4 md:flex-row md:items-center">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+      <div className="flex flex-col justify-between gap-3 border-b border-[#E5E5E5] pb-4 md:flex-row md:items-center">
         <div>
           <span className="rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-orange-700 font-bold">
             Self-Attention Mechanics
           </span>
-          <h3 className="mt-2 text-xl font-bold text-stone-900">
+          <h3 className="mt-2 text-xl font-bold text-[#111111]">
             Causal Self-Attention Matrix & Masking Visualizer
           </h3>
-          <p className="mt-1 text-sm text-stone-600">
+          <p className="mt-1 text-sm text-[#555555]">
             Inspect $Q K^T / \sqrt&#123;d_k&#125;$ dot products, lower-triangular causal masking ($-\infty$), and attention probability distributions.
           </p>
         </div>
@@ -93,7 +93,7 @@ export const CausalSelfAttentionMatrixVisualizer = () => {
 
       {/* Token Selector Tabs */}
       <div className="mt-6">
-        <label className="text-xs font-semibold uppercase tracking-wider text-stone-600">
+        <label className="text-xs font-semibold uppercase tracking-wider text-[#555555]">
           Select Active Query Token Position ($i$):
         </label>
         <div className="mt-2 flex flex-wrap gap-2">
@@ -103,11 +103,11 @@ export const CausalSelfAttentionMatrixVisualizer = () => {
               onClick={() => setSelectedTokenIdx(idx)}
               className={`flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold transition-all ${
                 selectedTokenIdx === idx
-                  ? "border-indigo-500 bg-indigo-600/20 text-indigo-300 shadow-lg shadow-xs"
-                  : "border-[#e7e3da] bg-[#faf8f4] text-stone-600 hover:border-stone-700 hover:text-stone-800"
+                  ? "border-[#3F3F46] bg-[#262626]/20 text-neutral-300 shadow-lg shadow-xs"
+                  : "border-[#E5E5E5] bg-[#faf8f4] text-[#555555] hover:border-[#3F3F46] hover:text-[#111111]"
               }`}
             >
-              <span className="font-mono text-xs text-stone-500">pos {idx}:</span>
+              <span className="font-mono text-xs text-[#6B6B6B]">pos {idx}:</span>
               <span>"{tok}"</span>
             </button>
           ))}
@@ -122,12 +122,12 @@ export const CausalSelfAttentionMatrixVisualizer = () => {
             className={`relative flex flex-col justify-between rounded-xl border p-4 transition-all ${
               item.isMasked
                 ? "border-red-950/40 bg-red-950/10 opacity-60"
-                : "border-[#e7e3da] bg-[#faf8f4]/80"
+                : "border-[#E5E5E5] bg-[#faf8f4]/80"
             }`}
           >
             <div>
               <div className="flex items-center justify-between text-xs">
-                <span className="font-mono text-stone-600">Key pos {colIdx}</span>
+                <span className="font-mono text-[#555555]">Key pos {colIdx}</span>
                 {item.isMasked ? (
                   <span className="rounded bg-red-500/20 px-2 py-0.5 text-[10px] font-bold text-red-400">
                     MASKED (-∞)
@@ -139,33 +139,33 @@ export const CausalSelfAttentionMatrixVisualizer = () => {
                 )}
               </div>
 
-              <div className="mt-2 text-lg font-bold text-stone-800">
+              <div className="mt-2 text-lg font-bold text-[#111111]">
                 "{item.targetToken}"
               </div>
 
-              <div className="mt-3 space-y-1 font-mono text-xs text-stone-600">
+              <div className="mt-3 space-y-1 font-mono text-xs text-[#555555]">
                 <div className="flex justify-between">
                   <span>Raw $Q_i K_j$:</span>
-                  <span className="text-stone-300">{item.rawScore.toFixed(2)}</span>
+                  <span className="text-neutral-300">{item.rawScore.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Scaled $/ \sqrt&#123;d_k&#125;$:</span>
-                  <span className="text-stone-300">{item.scaledScore.toFixed(2)}</span>
+                  <span className="text-neutral-300">{item.scaledScore.toFixed(2)}</span>
                 </div>
               </div>
             </div>
 
-            <div className="mt-4 border-t border-[#e7e3da] pt-3">
+            <div className="mt-4 border-t border-[#E5E5E5] pt-3">
               <div className="flex justify-between text-xs font-semibold">
-                <span className="text-stone-600">Softmax Weight:</span>
-                <span className={item.isMasked ? "text-red-400" : "text-indigo-400"}>
+                <span className="text-[#555555]">Softmax Weight:</span>
+                <span className={item.isMasked ? "text-red-400" : "text-neutral-300"}>
                   {item.probability}%
                 </span>
               </div>
-              <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-stone-800">
+              <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#262626]">
                 <div
                   className={`h-full transition-all duration-300 ${
-                    item.isMasked ? "bg-red-500/30" : "bg-indigo-500"
+                    item.isMasked ? "bg-red-500/30" : "bg-[#3F3F46]"
                   }`}
                   style={{ width: `${item.probability}%` }}
                 />
@@ -176,12 +176,12 @@ export const CausalSelfAttentionMatrixVisualizer = () => {
       </div>
 
       {/* Analytical Callout */}
-      <div className="mt-6 rounded-xl border border-[#e7e3da] bg-[#faf8f4] p-4 text-xs text-stone-600">
+      <div className="mt-6 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 text-xs text-[#555555]">
         <div className="flex items-start gap-2">
-          <Brain className="mt-0.5 h-4 w-4 shrink-0 text-indigo-400" />
+          <Brain className="mt-0.5 h-4 w-4 shrink-0 text-neutral-300" />
           <div>
-            <span className="font-semibold text-stone-800">Mathematical Insight: </span>
-            When predicting after token <code className="text-indigo-300">"{ATTENTION_TOKENS[selectedTokenIdx]}"</code> (position {selectedTokenIdx}),
+            <span className="font-semibold text-[#111111]">Mathematical Insight: </span>
+            When predicting after token <code className="text-neutral-300">"{ATTENTION_TOKENS[selectedTokenIdx]}"</code> (position {selectedTokenIdx}),
             {causalMaskEnabled ? (
               <span>
                 {" "}the causal lower-triangular mask ensures that positions strictly &gt; {selectedTokenIdx} receive a score of <code className="text-red-300">-infinity</code>. Because $e^&#123;-\infty&#125; = 0$, they receive exactly <strong className="text-emerald-400">0.00% probability</strong>, guaranteeing strictly autoregressive generation without future data leakage.
@@ -260,16 +260,16 @@ export const BpeMergeTokenizerVisualizer = () => {
   const totalTokens = tokenizedWords.reduce((acc, w) => acc + w.length, 0);
 
   return (
-    <div className="rounded-2xl border border-[#e7e3da] bg-white p-6 shadow-xs">
-      <div className="flex flex-col justify-between gap-3 border-b border-[#e7e3da] pb-4 md:flex-row md:items-center">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+      <div className="flex flex-col justify-between gap-3 border-b border-[#E5E5E5] pb-4 md:flex-row md:items-center">
         <div>
           <span className="rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-orange-700 font-bold">
             Tokenization Engineering
           </span>
-          <h3 className="mt-2 text-xl font-bold text-stone-900">
+          <h3 className="mt-2 text-xl font-bold text-[#111111]">
             Byte Pair Encoding (BPE) Iterative Merge Simulator
           </h3>
-          <p className="mt-1 text-sm text-stone-600">
+          <p className="mt-1 text-sm text-[#555555]">
             Watch raw character sequences calculate bigram statistics and iteratively merge into compact subwords.
           </p>
         </div>
@@ -278,14 +278,14 @@ export const BpeMergeTokenizerVisualizer = () => {
           <button
             onClick={handleMergeNext}
             disabled={bigramCounts.length === 0}
-            className="flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2 text-xs font-bold text-stone-900 shadow-lg shadow-violet-950/50 hover:bg-violet-500 disabled:opacity-40"
+            className="flex items-center gap-2 rounded-xl bg-[#C2410C] px-4 py-2 text-xs font-bold text-[#111111] shadow-lg shadow-violet-950/50 hover:bg-[#FF6B2C] disabled:opacity-40"
           >
             <Play className="h-4 w-4" />
             Merge Top Bigram
           </button>
           <button
             onClick={handleReset}
-            className="flex items-center gap-1 rounded-xl border border-[#e7e3da] bg-[#faf8f4] px-3 py-2 text-xs font-semibold text-stone-600 hover:text-stone-800"
+            className="flex items-center gap-1 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] px-3 py-2 text-xs font-semibold text-[#555555] hover:text-[#111111]"
           >
             <RotateCcw className="h-4 w-4" />
             Reset
@@ -295,7 +295,7 @@ export const BpeMergeTokenizerVisualizer = () => {
 
       {/* Corpus Input */}
       <div className="mt-6">
-        <label className="text-xs font-semibold uppercase tracking-wider text-stone-600">
+        <label className="text-xs font-semibold uppercase tracking-wider text-[#555555]">
           Training Text Corpus:
         </label>
         <input
@@ -305,32 +305,32 @@ export const BpeMergeTokenizerVisualizer = () => {
             setCorpus(e.target.value);
             setMerges([]);
           }}
-          className="mt-2 w-full rounded-xl border border-[#e7e3da] bg-[#faf8f4] px-4 py-2.5 font-mono text-sm text-stone-800 outline-none focus:border-violet-500"
+          className="mt-2 w-full rounded-xl border border-[#E5E5E5] bg-[#faf8f4] px-4 py-2.5 font-mono text-sm text-[#111111] outline-none focus:border-[#FF6B2C]"
         />
       </div>
 
       {/* Live Stats */}
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-xl border border-[#e7e3da] bg-[#faf8f4]/60 p-3">
-          <div className="text-xs text-stone-600">Total Characters</div>
-          <div className="mt-1 text-xl font-bold text-stone-800">
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4]/60 p-3">
+          <div className="text-xs text-[#555555]">Total Characters</div>
+          <div className="mt-1 text-xl font-bold text-[#111111]">
             {corpus.replace(/\s+/g, "").length}
           </div>
         </div>
-        <div className="rounded-xl border border-[#e7e3da] bg-[#faf8f4]/60 p-3">
-          <div className="text-xs text-stone-600">Current Token Count</div>
-          <div className="mt-1 text-xl font-bold text-violet-400">
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4]/60 p-3">
+          <div className="text-xs text-[#555555]">Current Token Count</div>
+          <div className="mt-1 text-xl font-bold text-[#FF8A57]">
             {totalTokens}
           </div>
         </div>
-        <div className="rounded-xl border border-[#e7e3da] bg-[#faf8f4]/60 p-3">
-          <div className="text-xs text-stone-600">Merge Steps Applied</div>
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4]/60 p-3">
+          <div className="text-xs text-[#555555]">Merge Steps Applied</div>
           <div className="mt-1 text-xl font-bold text-emerald-400">
             {merges.length}
           </div>
         </div>
-        <div className="rounded-xl border border-[#e7e3da] bg-[#faf8f4]/60 p-3">
-          <div className="text-xs text-stone-600">Compression Ratio</div>
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4]/60 p-3">
+          <div className="text-xs text-[#555555]">Compression Ratio</div>
           <div className="mt-1 text-xl font-bold text-amber-400">
             {totalTokens > 0
               ? `${(
@@ -344,19 +344,19 @@ export const BpeMergeTokenizerVisualizer = () => {
 
       {/* Token Representation Preview */}
       <div className="mt-6">
-        <label className="text-xs font-semibold uppercase tracking-wider text-stone-600">
+        <label className="text-xs font-semibold uppercase tracking-wider text-[#555555]">
           Current Tokenized Sequence:
         </label>
-        <div className="mt-2 flex flex-wrap gap-2 rounded-xl border border-[#e7e3da] bg-[#faf8f4] p-4 font-mono text-sm">
+        <div className="mt-2 flex flex-wrap gap-2 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 font-mono text-sm">
           {tokenizedWords.map((wordTokens, wIdx) => (
-            <div key={wIdx} className="flex flex-wrap items-center gap-1.5 rounded-lg border border-[#e7e3da] bg-[#faf8f4]/60 px-2.5 py-1.5">
+            <div key={wIdx} className="flex flex-wrap items-center gap-1.5 rounded-lg border border-[#E5E5E5] bg-[#faf8f4]/60 px-2.5 py-1.5">
               {wordTokens.map((t, tIdx) => (
                 <span
                   key={tIdx}
                   className={`rounded px-1.5 py-0.5 text-xs font-bold ${
                     t.length > 1
-                      ? "border border-violet-500/40 bg-violet-500/20 text-violet-200"
-                      : "border border-stone-700 bg-stone-800 text-stone-300"
+                      ? "border border-[#FF6B2C]/40 bg-[#FF6B2C]/20 text-[#FFD4C0]"
+                      : "border border-[#3F3F46] bg-[#262626] text-neutral-300"
                   }`}
                 >
                   {t}
@@ -369,17 +369,17 @@ export const BpeMergeTokenizerVisualizer = () => {
 
       {/* Bigram Frequency Ranking Table */}
       <div className="mt-6">
-        <label className="text-xs font-semibold uppercase tracking-wider text-stone-600">
+        <label className="text-xs font-semibold uppercase tracking-wider text-[#555555]">
           Ranked Bigram Pairs (Candidate Merges):
         </label>
-        <div className="mt-2 max-h-48 overflow-y-auto rounded-xl border border-[#e7e3da] bg-[#faf8f4]">
+        <div className="mt-2 max-h-48 overflow-y-auto rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
           {bigramCounts.length === 0 ? (
-            <div className="p-4 text-center text-xs text-stone-500">
+            <div className="p-4 text-center text-xs text-[#6B6B6B]">
               No further adjacent bigrams found to merge in this corpus.
             </div>
           ) : (
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#e7e3da] bg-[#faf8f4]/70 text-stone-600">
+              <thead className="border-b border-[#E5E5E5] bg-[#faf8f4]/70 text-[#555555]">
                 <tr>
                   <th className="py-2 pl-4">Rank</th>
                   <th className="py-2">Bigram Pair</th>
@@ -387,19 +387,19 @@ export const BpeMergeTokenizerVisualizer = () => {
                   <th className="py-2 pr-4 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-800/60 text-stone-300">
+              <tbody className="divide-y divide-[#111111]/60 text-neutral-300">
                 {bigramCounts.slice(0, 5).map(([pair, count], idx) => (
-                  <tr key={idx} className={idx === 0 ? "bg-violet-950/20 font-semibold text-violet-300" : ""}>
+                  <tr key={idx} className={idx === 0 ? "bg-[#9A3412]/20 font-semibold text-[#FFD4C0]" : ""}>
                     <td className="py-2 pl-4">#{idx + 1}</td>
                     <td className="py-2 font-mono">"{pair}"</td>
                     <td className="py-2 font-mono">{count}x</td>
                     <td className="py-2 pr-4 text-right">
                       {idx === 0 ? (
-                        <span className="rounded bg-violet-500/20 px-2 py-0.5 text-[10px] text-violet-300">
+                        <span className="rounded bg-[#FF6B2C]/20 px-2 py-0.5 text-[10px] text-[#FFD4C0]">
                           Next to Merge
                         </span>
                       ) : (
-                        <span className="text-[10px] text-stone-500">Queued</span>
+                        <span className="text-[10px] text-[#6B6B6B]">Queued</span>
                       )}
                     </td>
                   </tr>
@@ -456,16 +456,16 @@ export const TransformerParameterCalculator = () => {
   );
 
   return (
-    <div className="rounded-2xl border border-[#e7e3da] bg-white p-6 shadow-xs">
-      <div className="flex flex-col justify-between gap-3 border-b border-[#e7e3da] pb-4 md:flex-row md:items-center">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+      <div className="flex flex-col justify-between gap-3 border-b border-[#E5E5E5] pb-4 md:flex-row md:items-center">
         <div>
           <span className="rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-orange-700 font-bold">
             Parameter Accounting
           </span>
-          <h3 className="mt-2 text-xl font-bold text-stone-900">
+          <h3 className="mt-2 text-xl font-bold text-[#111111]">
             Transformer Parameter & Memory Sizing Calculator
           </h3>
-          <p className="mt-1 text-sm text-stone-600">
+          <p className="mt-1 text-sm text-[#555555]">
             Analytical breakdown of attention ($4C^2$), FFN ($8C^2$), and embedding tensors.
           </p>
         </div>
@@ -475,7 +475,7 @@ export const TransformerParameterCalculator = () => {
           className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-all ${
             tieWeights
               ? "border border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-              : "border border-[#e7e3da] bg-[#faf8f4] text-stone-600"
+              : "border border-[#E5E5E5] bg-[#faf8f4] text-[#555555]"
           }`}
         >
           <CheckCircle2 className="h-4 w-4" />
@@ -486,9 +486,9 @@ export const TransformerParameterCalculator = () => {
       {/* Sliders Grid */}
       <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <div>
-          <div className="flex justify-between text-xs font-medium text-stone-600">
+          <div className="flex justify-between text-xs font-medium text-[#555555]">
             <span>Layers ($L$):</span>
-            <span className="font-mono text-stone-800">{layers}</span>
+            <span className="font-mono text-[#111111]">{layers}</span>
           </div>
           <input
             type="range"
@@ -501,9 +501,9 @@ export const TransformerParameterCalculator = () => {
         </div>
 
         <div>
-          <div className="flex justify-between text-xs font-medium text-stone-600">
+          <div className="flex justify-between text-xs font-medium text-[#555555]">
             <span>Embedding Dim ($C$):</span>
-            <span className="font-mono text-stone-800">{embeddingDim}</span>
+            <span className="font-mono text-[#111111]">{embeddingDim}</span>
           </div>
           <input
             type="range"
@@ -517,9 +517,9 @@ export const TransformerParameterCalculator = () => {
         </div>
 
         <div>
-          <div className="flex justify-between text-xs font-medium text-stone-600">
+          <div className="flex justify-between text-xs font-medium text-[#555555]">
             <span>Attention Heads ($h$):</span>
-            <span className="font-mono text-stone-800">{numHeads}</span>
+            <span className="font-mono text-[#111111]">{numHeads}</span>
           </div>
           <input
             type="range"
@@ -532,9 +532,9 @@ export const TransformerParameterCalculator = () => {
         </div>
 
         <div>
-          <div className="flex justify-between text-xs font-medium text-stone-600">
+          <div className="flex justify-between text-xs font-medium text-[#555555]">
             <span>Context Length ($T$):</span>
-            <span className="font-mono text-stone-800">{contextLength}</span>
+            <span className="font-mono text-[#111111]">{contextLength}</span>
           </div>
           <input
             type="range"
@@ -548,9 +548,9 @@ export const TransformerParameterCalculator = () => {
         </div>
 
         <div>
-          <div className="flex justify-between text-xs font-medium text-stone-600">
+          <div className="flex justify-between text-xs font-medium text-[#555555]">
             <span>Vocabulary Size ($V$):</span>
-            <span className="font-mono text-stone-800">{vocabSize}</span>
+            <span className="font-mono text-[#111111]">{vocabSize}</span>
           </div>
           <input
             type="range"
@@ -564,15 +564,15 @@ export const TransformerParameterCalculator = () => {
         </div>
 
         <div>
-          <div className="flex justify-between text-xs font-medium text-stone-600">
+          <div className="flex justify-between text-xs font-medium text-[#555555]">
             <span>Head Dim ($d_k = C / h$):</span>
-            <span className="font-mono text-stone-800">
+            <span className="font-mono text-[#111111]">
               {embeddingDim % numHeads === 0
                 ? embeddingDim / numHeads
                 : `${(embeddingDim / numHeads).toFixed(1)} (Non-integer!)`}
             </span>
           </div>
-          <div className="mt-3 text-xs text-stone-500">
+          <div className="mt-3 text-xs text-[#6B6B6B]">
             {embeddingDim % numHeads === 0 ? "✓ Dimension evenly divisible" : "⚠ Dimension must divide by heads!"}
           </div>
         </div>
@@ -587,66 +587,66 @@ export const TransformerParameterCalculator = () => {
           <div className="mt-1 text-2xl font-black text-amber-200">
             {(totalParams / 1_000_000).toFixed(3)}M
           </div>
-          <div className="mt-1 text-xs text-stone-600 font-mono">
+          <div className="mt-1 text-xs text-[#555555] font-mono">
             {totalParams.toLocaleString()} parameters
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#e7e3da] bg-[#faf8f4] p-4">
-          <div className="text-xs font-semibold uppercase tracking-wider text-stone-600">
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
+          <div className="text-xs font-semibold uppercase tracking-wider text-[#555555]">
             Transformer Blocks ($L={layers}$)
           </div>
-          <div className="mt-1 text-2xl font-bold text-stone-800">
+          <div className="mt-1 text-2xl font-bold text-[#111111]">
             {((allBlocksParams / totalParams) * 100).toFixed(1)}%
           </div>
-          <div className="mt-1 text-xs text-stone-600 font-mono">
+          <div className="mt-1 text-xs text-[#555555] font-mono">
             {allBlocksParams.toLocaleString()} parameters
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#e7e3da] bg-[#faf8f4] p-4">
-          <div className="text-xs font-semibold uppercase tracking-wider text-stone-600">
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
+          <div className="text-xs font-semibold uppercase tracking-wider text-[#555555]">
             Training VRAM Footprint
           </div>
           <div className="mt-1 text-2xl font-bold text-emerald-400">
             ~{totalTrainVramMB} MB
           </div>
-          <div className="mt-1 text-xs text-stone-600 font-mono">
+          <div className="mt-1 text-xs text-[#555555] font-mono">
             FP32 weights + AdamW states
           </div>
         </div>
       </div>
 
       {/* Tensor Parameter Breakdown */}
-      <div className="mt-6 space-y-2 rounded-xl border border-[#e7e3da] bg-[#faf8f4] p-4 text-xs font-mono">
-        <div className="flex justify-between border-b border-[#e7e3da]/60 pb-2 text-stone-600">
+      <div className="mt-6 space-y-2 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 text-xs font-mono">
+        <div className="flex justify-between border-b border-[#E5E5E5]/60 pb-2 text-[#555555]">
           <span>Module Tensor</span>
           <span>Formula</span>
           <span>Count</span>
         </div>
-        <div className="flex justify-between text-stone-300">
+        <div className="flex justify-between text-neutral-300">
           <span>Token Embedding:</span>
-          <span className="text-stone-500">V × C</span>
+          <span className="text-[#6B6B6B]">V × C</span>
           <span>{tokenEmbParams.toLocaleString()}</span>
         </div>
-        <div className="flex justify-between text-stone-300">
+        <div className="flex justify-between text-neutral-300">
           <span>Positional Embedding:</span>
-          <span className="text-stone-500">T × C</span>
+          <span className="text-[#6B6B6B]">T × C</span>
           <span>{posEmbParams.toLocaleString()}</span>
         </div>
-        <div className="flex justify-between text-stone-300">
+        <div className="flex justify-between text-neutral-300">
           <span>Attention Layers ({layers}x):</span>
-          <span className="text-stone-500">L × 4C²</span>
+          <span className="text-[#6B6B6B]">L × 4C²</span>
           <span>{(layers * attnParamsPerBlock).toLocaleString()}</span>
         </div>
-        <div className="flex justify-between text-stone-300">
+        <div className="flex justify-between text-neutral-300">
           <span>FFN Layers ({layers}x):</span>
-          <span className="text-stone-500">L × (8C² + 5C)</span>
+          <span className="text-[#6B6B6B]">L × (8C² + 5C)</span>
           <span>{(layers * ffnParamsPerBlock).toLocaleString()}</span>
         </div>
-        <div className="flex justify-between text-stone-300">
+        <div className="flex justify-between text-neutral-300">
           <span>Language Head (lm_head):</span>
-          <span className="text-stone-500">{tieWeights ? "Tied (0)" : "C × V"}</span>
+          <span className="text-[#6B6B6B]">{tieWeights ? "Tied (0)" : "C × V"}</span>
           <span>{headParams.toLocaleString()}</span>
         </div>
       </div>
@@ -730,34 +730,34 @@ export const AutoregressiveGenerationSamplerVisualizer = () => {
   }, [topKFiltered, topP]);
 
   return (
-    <div className="rounded-2xl border border-[#e7e3da] bg-white p-6 shadow-xs">
-      <div className="flex flex-col justify-between gap-3 border-b border-[#e7e3da] pb-4 md:flex-row md:items-center">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+      <div className="flex flex-col justify-between gap-3 border-b border-[#E5E5E5] pb-4 md:flex-row md:items-center">
         <div>
-          <span className="rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-sky-400">
+          <span className="rounded-full border border-[#3F3F46]/30 bg-[#3F3F46]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-neutral-300">
             Decoding & Inference
           </span>
-          <h3 className="mt-2 text-xl font-bold text-stone-900">
+          <h3 className="mt-2 text-xl font-bold text-[#111111]">
             Autoregressive Generation & Sampling Simulator
           </h3>
-          <p className="mt-1 text-sm text-stone-600">
+          <p className="mt-1 text-sm text-[#555555]">
             Adjust Temperature $T$, Top-$K$, and Nucleus Top-$P$ to see candidate distributions reshape in real time.
           </p>
         </div>
       </div>
 
       {/* Input Prompt Box */}
-      <div className="mt-6 rounded-xl border border-[#e7e3da] bg-[#faf8f4] p-4 font-mono text-sm">
-        <span className="text-stone-500">Current Context: </span>
-        <span className="text-stone-800">{promptContext}</span>
-        <span className="animate-pulse font-bold text-sky-400">_</span>
+      <div className="mt-6 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 font-mono text-sm">
+        <span className="text-[#6B6B6B]">Current Context: </span>
+        <span className="text-[#111111]">{promptContext}</span>
+        <span className="animate-pulse font-bold text-neutral-300">_</span>
       </div>
 
       {/* Sliders */}
       <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div>
-          <div className="flex justify-between text-xs font-medium text-stone-600">
+          <div className="flex justify-between text-xs font-medium text-[#555555]">
             <span>Temperature ($T$):</span>
-            <span className="font-mono text-sky-400">{temperature.toFixed(2)}</span>
+            <span className="font-mono text-neutral-300">{temperature.toFixed(2)}</span>
           </div>
           <input
             type="range"
@@ -766,17 +766,17 @@ export const AutoregressiveGenerationSamplerVisualizer = () => {
             step="0.05"
             value={temperature}
             onChange={(e) => setTemperature(Number(e.target.value))}
-            className="mt-2 w-full accent-sky-500"
+            className="mt-2 w-full accent-[#555555]"
           />
-          <div className="mt-1 text-[10px] text-stone-500">
+          <div className="mt-1 text-[10px] text-[#6B6B6B]">
             {temperature < 0.5 ? "Sharp & Deterministic" : temperature > 1.2 ? "Flattened & Creative" : "Balanced"}
           </div>
         </div>
 
         <div>
-          <div className="flex justify-between text-xs font-medium text-stone-600">
+          <div className="flex justify-between text-xs font-medium text-[#555555]">
             <span>Top-$K$ Filter:</span>
-            <span className="font-mono text-sky-400">{topK} tokens</span>
+            <span className="font-mono text-neutral-300">{topK} tokens</span>
           </div>
           <input
             type="range"
@@ -784,17 +784,17 @@ export const AutoregressiveGenerationSamplerVisualizer = () => {
             max="7"
             value={topK}
             onChange={(e) => setTopK(Number(e.target.value))}
-            className="mt-2 w-full accent-sky-500"
+            className="mt-2 w-full accent-[#555555]"
           />
-          <div className="mt-1 text-[10px] text-stone-500">
+          <div className="mt-1 text-[10px] text-[#6B6B6B]">
             Restricts sampling to the top {topK} candidates
           </div>
         </div>
 
         <div>
-          <div className="flex justify-between text-xs font-medium text-stone-600">
+          <div className="flex justify-between text-xs font-medium text-[#555555]">
             <span>Top-$P$ (Nucleus):</span>
-            <span className="font-mono text-sky-400">{(topP * 100).toFixed(0)}%</span>
+            <span className="font-mono text-neutral-300">{(topP * 100).toFixed(0)}%</span>
           </div>
           <input
             type="range"
@@ -803,9 +803,9 @@ export const AutoregressiveGenerationSamplerVisualizer = () => {
             step="0.05"
             value={topP}
             onChange={(e) => setTopP(Number(e.target.value))}
-            className="mt-2 w-full accent-sky-500"
+            className="mt-2 w-full accent-[#555555]"
           />
-          <div className="mt-1 text-[10px] text-stone-500">
+          <div className="mt-1 text-[10px] text-[#6B6B6B]">
             Dynamic cumulative probability threshold
           </div>
         </div>
@@ -818,34 +818,34 @@ export const AutoregressiveGenerationSamplerVisualizer = () => {
             key={idx}
             className={`rounded-xl border p-3 transition-all ${
               c.active
-                ? "border-sky-500/40 bg-sky-950/20"
-                : "border-[#e7e3da] bg-[#faf8f4]/40 opacity-40"
+                ? "border-[#3F3F46]/40 bg-[#111111]/20"
+                : "border-[#E5E5E5] bg-[#faf8f4]/40 opacity-40"
             }`}
           >
             <div className="flex items-center justify-between text-xs">
               <div className="flex items-center gap-2">
-                <span className="font-mono font-bold text-stone-800">"{c.token}"</span>
-                <span className="text-stone-500 font-mono">
+                <span className="font-mono font-bold text-[#111111]">"{c.token}"</span>
+                <span className="text-[#6B6B6B] font-mono">
                   (logit: {c.rawLogit} → {c.scaledLogit})
                 </span>
               </div>
               <div className="flex items-center gap-2">
                 {c.active ? (
-                  <span className="rounded bg-sky-500/20 px-2 py-0.5 text-[10px] font-bold text-sky-300">
+                  <span className="rounded bg-[#3F3F46]/20 px-2 py-0.5 text-[10px] font-bold text-neutral-300">
                     ELIGIBLE: {c.finalProb}%
                   </span>
                 ) : (
-                  <span className="rounded bg-stone-800 px-2 py-0.5 text-[10px] text-stone-500">
+                  <span className="rounded bg-[#262626] px-2 py-0.5 text-[10px] text-[#6B6B6B]">
                     {!c.survivesTopK ? "Filtered by Top-K" : "Filtered by Top-P"}
                   </span>
                 )}
               </div>
             </div>
 
-            <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-stone-800">
+            <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#262626]">
               <div
                 className={`h-full transition-all duration-300 ${
-                  c.active ? "bg-sky-500" : "bg-stone-700"
+                  c.active ? "bg-[#3F3F46]" : "bg-[#3F3F46]"
                 }`}
                 style={{ width: `${c.finalProb}%` }}
               />
@@ -883,16 +883,16 @@ export const TrainingLossPerplexitySimulator = () => {
   const isOverfitting = valOverfitPenalty > 0.2;
 
   return (
-    <div className="rounded-2xl border border-[#e7e3da] bg-white p-6 shadow-xs">
-      <div className="flex flex-col justify-between gap-3 border-b border-[#e7e3da] pb-4 md:flex-row md:items-center">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+      <div className="flex flex-col justify-between gap-3 border-b border-[#E5E5E5] pb-4 md:flex-row md:items-center">
         <div>
           <span className="rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-orange-700 font-bold">
             Training Dynamics
           </span>
-          <h3 className="mt-2 text-xl font-bold text-stone-900">
+          <h3 className="mt-2 text-xl font-bold text-[#111111]">
             Training Loss & Perplexity Convergence Simulator
           </h3>
-          <p className="mt-1 text-sm text-stone-600">
+          <p className="mt-1 text-sm text-[#555555]">
             Inspect the relationship between cross-entropy loss and Perplexity ($PPL = e^L$).
           </p>
         </div>
@@ -912,7 +912,7 @@ export const TrainingLossPerplexitySimulator = () => {
 
       {/* Step Slider */}
       <div className="mt-6">
-        <div className="flex justify-between text-xs font-medium text-stone-600">
+        <div className="flex justify-between text-xs font-medium text-[#555555]">
           <span>Training Step:</span>
           <span className="font-mono text-emerald-400 font-bold">{step} / 2,000 steps</span>
         </div>
@@ -929,39 +929,39 @@ export const TrainingLossPerplexitySimulator = () => {
 
       {/* Metrics Row */}
       <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <div className="rounded-xl border border-[#e7e3da] bg-[#faf8f4] p-4">
-          <div className="text-xs text-stone-600">Training Loss</div>
-          <div className="mt-1 text-2xl font-bold text-stone-800">{trainLoss}</div>
-          <div className="mt-1 text-[10px] text-stone-500 font-mono">Cross-entropy</div>
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
+          <div className="text-xs text-[#555555]">Training Loss</div>
+          <div className="mt-1 text-2xl font-bold text-[#111111]">{trainLoss}</div>
+          <div className="mt-1 text-[10px] text-[#6B6B6B] font-mono">Cross-entropy</div>
         </div>
 
-        <div className="rounded-xl border border-[#e7e3da] bg-[#faf8f4] p-4">
-          <div className="text-xs text-stone-600">Validation Loss</div>
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
+          <div className="text-xs text-[#555555]">Validation Loss</div>
           <div className={`mt-1 text-2xl font-bold ${isOverfitting ? "text-amber-400" : "text-emerald-400"}`}>
             {valLoss}
           </div>
-          <div className="mt-1 text-[10px] text-stone-500 font-mono">Held-out tokens</div>
+          <div className="mt-1 text-[10px] text-[#6B6B6B] font-mono">Held-out tokens</div>
         </div>
 
-        <div className="rounded-xl border border-[#e7e3da] bg-[#faf8f4] p-4">
-          <div className="text-xs text-stone-600">Train Perplexity</div>
-          <div className="mt-1 text-2xl font-bold text-stone-800">{trainPpl}</div>
-          <div className="mt-1 text-[10px] text-stone-500 font-mono">PPL = e^Loss</div>
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
+          <div className="text-xs text-[#555555]">Train Perplexity</div>
+          <div className="mt-1 text-2xl font-bold text-[#111111]">{trainPpl}</div>
+          <div className="mt-1 text-[10px] text-[#6B6B6B] font-mono">PPL = e^Loss</div>
         </div>
 
-        <div className="rounded-xl border border-[#e7e3da] bg-[#faf8f4] p-4">
-          <div className="text-xs text-stone-600">Val Perplexity</div>
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
+          <div className="text-xs text-[#555555]">Val Perplexity</div>
           <div className={`mt-1 text-2xl font-bold ${isOverfitting ? "text-amber-400" : "text-emerald-400"}`}>
             {valPpl}
           </div>
-          <div className="mt-1 text-[10px] text-stone-500 font-mono">PPL = e^Loss</div>
+          <div className="mt-1 text-[10px] text-[#6B6B6B] font-mono">PPL = e^Loss</div>
         </div>
       </div>
 
       {/* Status Badge */}
       <div className="mt-6">
         {step < 300 ? (
-          <div className="flex items-center gap-2 rounded-xl border border-sky-500/30 bg-sky-500/10 p-3 text-xs text-sky-300">
+          <div className="flex items-center gap-2 rounded-xl border border-[#3F3F46]/30 bg-[#3F3F46]/10 p-3 text-xs text-neutral-300">
             <Flame className="h-4 w-4 shrink-0" />
             <span>
               <strong>Early Learning Phase:</strong> Parameters are moving rapidly from random Gaussian initialization. Gradients are high and next-token accuracy is learning basic vocabulary character frequencies.

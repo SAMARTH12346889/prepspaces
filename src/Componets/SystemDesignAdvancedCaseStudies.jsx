@@ -282,7 +282,7 @@ export default function SystemDesignAdvancedCaseStudies() {
     return <ModuleErrorState track="system-design" currentModuleId="advanced-case-studies" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-stone-900">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111]">
       
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20">
         <ModuleNav track="system-design" currentModuleId="advanced-case-studies" />
@@ -290,7 +290,7 @@ return (
         {/* =====================================================================
             MODULE HERO / HEADER
             ===================================================================== */}
-        <div className="mb-8 border-b border-stone-200 pb-6">
+        <div className="mb-8 border-b border-[#E5E5E5] pb-6">
           <div className="flex flex-wrap items-center gap-2 mb-2 text-xs font-semibold uppercase tracking-wider text-orange-600">
             <span>System Design Masterclass</span>
             <span>•</span>
@@ -298,10 +298,10 @@ return (
             <span>•</span>
             <span>Weeks 47–50</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#111111] tracking-tight">
             Module 23: Advanced System Design Case Studies — Video Platforms, Ride-Hailing, Payment Platforms, and Large-Scale AI Services
           </h1>
-          <p className="mt-3 text-base text-stone-700 max-w-4xl leading-relaxed">
+          <p className="mt-3 text-base text-[#555555] max-w-4xl leading-relaxed">
             Master the architecture of systems that coordinate millions of concurrent users, massive petabyte-scale media,
             physical geospatial logistics, strict financial transactions, and expensive AI accelerator clusters. Learn to defend
             trade-offs between media delivery, marketplace dispatch, ledger correctness, and GPU scheduling.
@@ -309,44 +309,44 @@ return (
 
           {/* Quick Metrics Bar */}
           <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="p-3 rounded-xl bg-white border border-stone-200 shadow-xs">
-              <div className="flex items-center gap-2 text-xs text-stone-700">
+            <div className="p-3 rounded-xl bg-white border border-[#E5E5E5] shadow-xs">
+              <div className="flex items-center gap-2 text-xs text-[#555555]">
                 <Video className="w-3.5 h-3.5 text-red-600" />
                 <span>Video Platform</span>
               </div>
-              <div className="text-base font-bold text-stone-900 mt-1">450 TB/day · ABR HLS</div>
+              <div className="text-base font-bold text-[#111111] mt-1">450 TB/day · ABR HLS</div>
             </div>
-            <div className="p-3 rounded-xl bg-white border border-stone-200 shadow-xs">
-              <div className="flex items-center gap-2 text-xs text-stone-700">
+            <div className="p-3 rounded-xl bg-white border border-[#E5E5E5] shadow-xs">
+              <div className="flex items-center gap-2 text-xs text-[#555555]">
                 <Navigation className="w-3.5 h-3.5 text-emerald-600" />
                 <span>Ride-Hailing</span>
               </div>
-              <div className="text-base font-bold text-stone-900 mt-1">75k GPS/s · H3 Hexagon</div>
+              <div className="text-base font-bold text-[#111111] mt-1">75k GPS/s · H3 Hexagon</div>
             </div>
-            <div className="p-3 rounded-xl bg-white border border-stone-200 shadow-xs">
-              <div className="flex items-center gap-2 text-xs text-stone-700">
-                <CreditCard className="w-3.5 h-3.5 text-blue-600" />
+            <div className="p-3 rounded-xl bg-white border border-[#E5E5E5] shadow-xs">
+              <div className="flex items-center gap-2 text-xs text-[#555555]">
+                <CreditCard className="w-3.5 h-3.5 text-[#111111]" />
                 <span>Payment Platform</span>
               </div>
-              <div className="text-base font-bold text-stone-900 mt-1">Idempotency · Ledger</div>
+              <div className="text-base font-bold text-[#111111] mt-1">Idempotency · Ledger</div>
             </div>
-            <div className="p-3 rounded-xl bg-white border border-stone-200 shadow-xs">
-              <div className="flex items-center gap-2 text-xs text-stone-700">
-                <Cpu className="w-3.5 h-3.5 text-purple-600" />
+            <div className="p-3 rounded-xl bg-white border border-[#E5E5E5] shadow-xs">
+              <div className="flex items-center gap-2 text-xs text-[#555555]">
+                <Cpu className="w-3.5 h-3.5 text-[#C2410C]" />
                 <span>AI Service</span>
               </div>
-              <div className="text-base font-bold text-stone-900 mt-1">60k t/s · Continuous Batch</div>
+              <div className="text-base font-bold text-[#111111] mt-1">60k t/s · Continuous Batch</div>
             </div>
           </div>
 
           {/* Main Navigation Tabs */}
-          <div className="mt-6 flex flex-wrap items-center gap-2 border-b border-stone-200 pb-1">
+          <div className="mt-6 flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-1">
             <button
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "curriculum"
-                  ? "bg-stone-900 text-white shadow-sm"
-                  : "bg-white text-stone-600 border border-stone-200 hover:text-stone-900"
+                  ? "bg-[#111111] text-white shadow-sm"
+                  : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
               }`}
             >
               <BookOpen className="w-3.5 h-3.5" />
@@ -356,8 +356,8 @@ return (
               onClick={() => setActiveTab("simulators")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "simulators"
-                  ? "bg-stone-900 text-white shadow-sm"
-                  : "bg-white text-stone-600 border border-stone-200 hover:text-stone-900"
+                  ? "bg-[#111111] text-white shadow-sm"
+                  : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
               }`}
             >
               <Workflow className="w-3.5 h-3.5" />
@@ -367,8 +367,8 @@ return (
               onClick={() => setActiveTab("qa")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "qa"
-                  ? "bg-stone-900 text-white shadow-sm"
-                  : "bg-white text-stone-600 border border-stone-200 hover:text-stone-900"
+                  ? "bg-[#111111] text-white shadow-sm"
+                  : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
               }`}
             >
               <HelpCircle className="w-3.5 h-3.5" />
@@ -378,8 +378,8 @@ return (
               onClick={() => setActiveTab("assignments")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "assignments"
-                  ? "bg-stone-900 text-white shadow-sm"
-                  : "bg-white text-stone-600 border border-stone-200 hover:text-stone-900"
+                  ? "bg-[#111111] text-white shadow-sm"
+                  : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
               }`}
             >
               <FileText className="w-3.5 h-3.5" />
@@ -389,8 +389,8 @@ return (
               onClick={() => setActiveTab("assessment")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "assessment"
-                  ? "bg-stone-900 text-white shadow-sm"
-                  : "bg-white text-stone-600 border border-stone-200 hover:text-stone-900"
+                  ? "bg-[#111111] text-white shadow-sm"
+                  : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
               }`}
             >
               <CheckCircle2 className="w-3.5 h-3.5" />
@@ -400,8 +400,8 @@ return (
               onClick={() => setActiveTab("reading")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "reading"
-                  ? "bg-stone-900 text-white shadow-sm"
-                  : "bg-white text-stone-600 border border-stone-200 hover:text-stone-900"
+                  ? "bg-[#111111] text-white shadow-sm"
+                  : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
               }`}
             >
               <ExternalLink className="w-3.5 h-3.5" />
@@ -422,7 +422,7 @@ return (
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   activeLesson === "23.1"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-100"
+                    : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
                 <Video className="w-3.5 h-3.5" />
@@ -433,7 +433,7 @@ return (
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   activeLesson === "23.2"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-100"
+                    : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
                 <Navigation className="w-3.5 h-3.5" />
@@ -444,7 +444,7 @@ return (
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   activeLesson === "23.3"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-100"
+                    : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
                 <CreditCard className="w-3.5 h-3.5" />
@@ -455,7 +455,7 @@ return (
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   activeLesson === "23.4"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-100"
+                    : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
                 <Cpu className="w-3.5 h-3.5" />
@@ -466,7 +466,7 @@ return (
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   activeLesson === "23.5"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-100"
+                    : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
                 <Layers className="w-3.5 h-3.5" />
@@ -477,70 +477,70 @@ return (
             {/* LESSON 23.1: VIDEO PLATFORM */}
             {activeLesson === "23.1" && (
               <div className="space-y-6">
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-800 mb-2">
                     <Video className="w-3.5 h-3.5 text-red-600" />
                     Case Study 1
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     High-Scale Video Platform (YouTube / Course Library Architecture)
                   </h2>
-                  <p className="mt-2 text-sm text-stone-700 leading-relaxed">
+                  <p className="mt-2 text-sm text-[#555555] leading-relaxed">
                     A video-on-demand platform must upload large raw video files, transcode them into multiple resolutions,
                     package them into adaptive streaming formats, and distribute them to millions of concurrent viewers globally.
                     On PrepSpaces, this powers recorded mock interviews, system design lectures, and tutorial libraries.
                   </p>
 
                   <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                      <div className="text-xs font-semibold text-stone-700 uppercase tracking-wide">Daily Viewing Volume</div>
-                      <div className="text-xl font-bold text-stone-900 mt-1">30,000,000 mins/day</div>
-                      <div className="text-xs text-stone-700 mt-1">1M viewers × 30 mins average</div>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <div className="text-xs font-semibold text-[#555555] uppercase tracking-wide">Daily Viewing Volume</div>
+                      <div className="text-xl font-bold text-[#111111] mt-1">30,000,000 mins/day</div>
+                      <div className="text-xs text-[#555555] mt-1">1M viewers × 30 mins average</div>
                     </div>
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                      <div className="text-xs font-semibold text-stone-700 uppercase tracking-wide">Daily Bandwidth Egress</div>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <div className="text-xs font-semibold text-[#555555] uppercase tracking-wide">Daily Bandwidth Egress</div>
                       <div className="text-xl font-bold text-red-600 mt-1">~450 TB / day</div>
-                      <div className="text-xs text-stone-700 mt-1">At 2 Mbps average delivered bitrate</div>
+                      <div className="text-xs text-[#555555] mt-1">At 2 Mbps average delivered bitrate</div>
                     </div>
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                      <div className="text-xs font-semibold text-stone-700 uppercase tracking-wide">Dominant Workload</div>
-                      <div className="text-xl font-bold text-stone-900 mt-1">Storage &amp; CDN Delivery</div>
-                      <div className="text-xs text-stone-700 mt-1">Decoupled from compute-heavy transcoding</div>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <div className="text-xs font-semibold text-[#555555] uppercase tracking-wide">Dominant Workload</div>
+                      <div className="text-xl font-bold text-[#111111] mt-1">Storage &amp; CDN Delivery</div>
+                      <div className="text-xs text-[#555555] mt-1">Decoupled from compute-heavy transcoding</div>
                     </div>
                   </div>
                 </div>
 
                 {/* Architecture Stages */}
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
-                  <h3 className="text-lg font-bold text-stone-900">5-Stage Video Ingestion &amp; Transcoding Pipeline</h3>
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                  <h3 className="text-lg font-bold text-[#111111]">5-Stage Video Ingestion &amp; Transcoding Pipeline</h3>
                   <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="font-bold text-stone-900 text-sm">1. S3 Pre-Signed Multipart Upload</div>
-                      <p className="text-xs text-stone-700 mt-1.5 leading-relaxed">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="font-bold text-[#111111] text-sm">1. S3 Pre-Signed Multipart Upload</div>
+                      <p className="text-xs text-[#555555] mt-1.5 leading-relaxed">
                         Clients request an upload session from the API. The API returns a signed S3 multipart upload token.
                         Clients upload 10MB chunks directly to Amazon S3 object storage, keeping application web servers completely free from heavy file upload I/O.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="font-bold text-stone-900 text-sm">2. Event-Driven Transcoding Orchestrator</div>
-                      <p className="text-xs text-stone-700 mt-1.5 leading-relaxed">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="font-bold text-[#111111] text-sm">2. Event-Driven Transcoding Orchestrator</div>
+                      <p className="text-xs text-[#555555] mt-1.5 leading-relaxed">
                         When upload finishes, S3 triggers an SQS event. Worker pods running containerized FFmpeg pull jobs from the queue.
                         Workers scale on queue backlog depth rather than CPU, ensuring burst uploads do not impact platform availability.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="font-bold text-stone-900 text-sm">3. Rendition Ladder (360p to 1080p)</div>
-                      <p className="text-xs text-stone-700 mt-1.5 leading-relaxed">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="font-bold text-[#111111] text-sm">3. Rendition Ladder (360p to 1080p)</div>
+                      <p className="text-xs text-[#555555] mt-1.5 leading-relaxed">
                         The raw video is encoded into discrete bitrates: 360p (800 kbps), 480p (1.4 Mbps), 720p (2.8 Mbps), and 1080p (5.0 Mbps).
                         This ensures mobile users in low-bandwidth regions stream smoothly without buffering stalls.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="font-bold text-stone-900 text-sm">4. HLS / MPEG-DASH Packaging</div>
-                      <p className="text-xs text-stone-700 mt-1.5 leading-relaxed">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="font-bold text-[#111111] text-sm">4. HLS / MPEG-DASH Packaging</div>
+                      <p className="text-xs text-[#555555] mt-1.5 leading-relaxed">
                         Each rendition is sliced into 6-second media segments (.ts/.m4s) alongside index playlists (.m3u8).
                         A root master.m3u8 manifest provides the player with adaptive switching coordinates.
                       </p>
@@ -556,57 +556,57 @@ return (
             {/* LESSON 23.2: RIDE-HAILING */}
             {activeLesson === "23.2" && (
               <div className="space-y-6">
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-2">
                     <Navigation className="w-3.5 h-3.5 text-emerald-600" />
                     Case Study 2
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Real-Time Ride-Hailing Marketplace (Uber / Lyft Architecture)
                   </h2>
-                  <p className="mt-2 text-sm text-stone-700 leading-relaxed">
+                  <p className="mt-2 text-sm text-[#555555] leading-relaxed">
                     A ride-hailing system connects passengers with nearby drivers in real time. It blends high-throughput
                     geospatial location ingestion (75,000 GPS updates/second) with candidate discovery, routing ETA calculation,
                     and strict concurrency control to prevent double-assignment races.
                   </p>
 
                   <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                      <div className="text-xs font-semibold text-stone-700 uppercase tracking-wide">Online Driver Fleet</div>
-                      <div className="text-xl font-bold text-stone-900 mt-1">300,000 drivers</div>
-                      <div className="text-xs text-stone-700 mt-1">Streaming GPS every 4 seconds</div>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <div className="text-xs font-semibold text-[#555555] uppercase tracking-wide">Online Driver Fleet</div>
+                      <div className="text-xl font-bold text-[#111111] mt-1">300,000 drivers</div>
+                      <div className="text-xs text-[#555555] mt-1">Streaming GPS every 4 seconds</div>
                     </div>
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                      <div className="text-xs font-semibold text-stone-700 uppercase tracking-wide">Location Ingest Throughput</div>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <div className="text-xs font-semibold text-[#555555] uppercase tracking-wide">Location Ingest Throughput</div>
                       <div className="text-xl font-bold text-emerald-600 mt-1">75,000 updates / sec</div>
-                      <div className="text-xs text-stone-700 mt-1">37.5 MB/s (~300 Mbps network payload)</div>
+                      <div className="text-xs text-[#555555] mt-1">37.5 MB/s (~300 Mbps network payload)</div>
                     </div>
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                      <div className="text-xs font-semibold text-stone-700 uppercase tracking-wide">Critical Invariant</div>
-                      <div className="text-xl font-bold text-stone-900 mt-1">Zero Double-Assignment</div>
-                      <div className="text-xs text-stone-700 mt-1">Enforced by atomic conditional reservation</div>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <div className="text-xs font-semibold text-[#555555] uppercase tracking-wide">Critical Invariant</div>
+                      <div className="text-xl font-bold text-[#111111] mt-1">Zero Double-Assignment</div>
+                      <div className="text-xs text-[#555555] mt-1">Enforced by atomic conditional reservation</div>
                     </div>
                   </div>
                 </div>
 
                 {/* Spatial Indexing & Concurrency */}
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
-                  <h3 className="text-lg font-bold text-stone-900">H3 Geospatial Indexing &amp; Concurrency Control</h3>
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                  <h3 className="text-lg font-bold text-[#111111]">H3 Geospatial Indexing &amp; Concurrency Control</h3>
                   <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="font-bold text-stone-900 text-sm">H3 Hexagonal Hierarchical Partitioning</div>
-                      <p className="text-xs text-stone-700 mt-1.5 leading-relaxed">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="font-bold text-[#111111] text-sm">H3 Hexagonal Hierarchical Partitioning</div>
+                      <p className="text-xs text-[#555555] mt-1.5 leading-relaxed">
                         Rather than scanning 300,000 drivers across a city, driver coordinates are mapped to H3 hexagonal cells.
                         Hexagons have the mathematical property that all 6 adjacent neighbors share identical center-to-center distances.
                         Nearby search executes by looking up the home cell and traversing concentric rings (k-rings) in Redis in &lt;5ms.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="font-bold text-stone-900 text-sm">Atomic Conditional Reservation (CAS)</div>
-                      <p className="text-xs text-stone-700 mt-1.5 leading-relaxed">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="font-bold text-[#111111] text-sm">Atomic Conditional Reservation (CAS)</div>
+                      <p className="text-xs text-[#555555] mt-1.5 leading-relaxed">
                         When two dispatch workers pick the same driver simultaneously, concurrency control prevents duplicate booking.
-                        The database executes: <code className="bg-stone-200 px-1 py-0.5 rounded text-[11px]">UPDATE drivers SET status=&apos;RESERVED&apos; WHERE id=$1 AND status=&apos;AVAILABLE&apos;</code>.
+                        The database executes: <code className="bg-[#E5E5E5] px-1 py-0.5 rounded text-[11px]">UPDATE drivers SET status=&apos;RESERVED&apos; WHERE id=$1 AND status=&apos;AVAILABLE&apos;</code>.
                         Only 1 worker receives &quot;1 row updated&quot;. The second worker receives &quot;0 rows updated&quot; and retries candidate #2.
                       </p>
                     </div>
@@ -621,56 +621,56 @@ return (
             {/* LESSON 23.3: PAYMENT PLATFORM */}
             {activeLesson === "23.3" && (
               <div className="space-y-6">
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 mb-2">
-                    <CreditCard className="w-3.5 h-3.5 text-blue-600" />
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#111111] mb-2">
+                    <CreditCard className="w-3.5 h-3.5 text-[#111111]" />
                     Case Study 3
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     High-Integrity Payment Platform (Stripe / Razorpay Architecture)
                   </h2>
-                  <p className="mt-2 text-sm text-stone-700 leading-relaxed">
+                  <p className="mt-2 text-sm text-[#555555] leading-relaxed">
                     Payment platforms require mathematical precision, auditability, and absolute resilience against network
                     timeouts. A network timeout does NOT mean a charge failed; it means the outcome is unknown. Architecture
                     must be built around client idempotency keys, durable payment state machines, and double-entry accounting ledgers.
                   </p>
 
                   <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                      <div className="text-xs font-semibold text-stone-700 uppercase tracking-wide">Critical Invariant</div>
-                      <div className="text-xl font-bold text-blue-600 mt-1">Zero Duplicate Charges</div>
-                      <div className="text-xs text-stone-700 mt-1">Enforced by client idempotency keys</div>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <div className="text-xs font-semibold text-[#555555] uppercase tracking-wide">Critical Invariant</div>
+                      <div className="text-xl font-bold text-[#111111] mt-1">Zero Duplicate Charges</div>
+                      <div className="text-xs text-[#555555] mt-1">Enforced by client idempotency keys</div>
                     </div>
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                      <div className="text-xs font-semibold text-stone-700 uppercase tracking-wide">Accounting Rule</div>
-                      <div className="text-xl font-bold text-stone-900 mt-1">Double-Entry Ledger</div>
-                      <div className="text-xs text-stone-700 mt-1">Sum(Debits) - Sum(Credits) === 0</div>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <div className="text-xs font-semibold text-[#555555] uppercase tracking-wide">Accounting Rule</div>
+                      <div className="text-xl font-bold text-[#111111] mt-1">Double-Entry Ledger</div>
+                      <div className="text-xs text-[#555555] mt-1">Sum(Debits) - Sum(Credits) === 0</div>
                     </div>
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                      <div className="text-xs font-semibold text-stone-700 uppercase tracking-wide">Timeout Recovery</div>
-                      <div className="text-xl font-bold text-stone-900 mt-1">Reconcile, Don&apos;t Re-Charge</div>
-                      <div className="text-xs text-stone-700 mt-1">Provider lookup &amp; signed webhooks</div>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <div className="text-xs font-semibold text-[#555555] uppercase tracking-wide">Timeout Recovery</div>
+                      <div className="text-xl font-bold text-[#111111] mt-1">Reconcile, Don&apos;t Re-Charge</div>
+                      <div className="text-xs text-[#555555] mt-1">Provider lookup &amp; signed webhooks</div>
                     </div>
                   </div>
                 </div>
 
                 {/* Idempotency & Double-Entry Ledger Principles */}
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
-                  <h3 className="text-lg font-bold text-stone-900">Idempotency &amp; Financial Ledger Architecture</h3>
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                  <h3 className="text-lg font-bold text-[#111111]">Idempotency &amp; Financial Ledger Architecture</h3>
                   <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="font-bold text-stone-900 text-sm">Idempotency Key Protocol</div>
-                      <p className="text-xs text-stone-700 mt-1.5 leading-relaxed">
-                        Clients generate a unique header: <code className="bg-stone-200 px-1 py-0.5 rounded text-[11px]">Idempotency-Key: order_1001_attempt_1</code>.
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="font-bold text-[#111111] text-sm">Idempotency Key Protocol</div>
+                      <p className="text-xs text-[#555555] mt-1.5 leading-relaxed">
+                        Clients generate a unique header: <code className="bg-[#E5E5E5] px-1 py-0.5 rounded text-[11px]">Idempotency-Key: order_1001_attempt_1</code>.
                         The payment service records the key in an ACID database with a unique constraint. If network instability causes the client to retry,
                         the server detects the duplicate key, looks up the cached original response, and returns it immediately without issuing a secondary charge.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="font-bold text-stone-900 text-sm">Double-Entry Ledger Invariant</div>
-                      <p className="text-xs text-stone-700 mt-1.5 leading-relaxed">
-                        Never mutate a user balance directly with code like <code className="bg-stone-200 px-1 py-0.5 rounded text-[11px]">balance += 2500</code>.
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="font-bold text-[#111111] text-sm">Double-Entry Ledger Invariant</div>
+                      <p className="text-xs text-[#555555] mt-1.5 leading-relaxed">
+                        Never mutate a user balance directly with code like <code className="bg-[#E5E5E5] px-1 py-0.5 rounded text-[11px]">balance += 2500</code>.
                         Every transaction produces paired, immutable journal entries (Debit Provider Clearing Asset ₹2,500 / Credit Merchant Payable Liability ₹2,500).
                         Balances are derived, verifiable, and immune to race conditions or silent data corruption.
                       </p>
@@ -686,15 +686,15 @@ return (
             {/* LESSON 23.4: LARGE-SCALE AI SERVICE */}
             {activeLesson === "23.4" && (
               <div className="space-y-6">
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-purple-100 text-purple-800 mb-2">
-                    <Cpu className="w-3.5 h-3.5 text-purple-600" />
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FFF4EE] text-[#C2410C] mb-2">
+                    <Cpu className="w-3.5 h-3.5 text-[#C2410C]" />
                     Case Study 4
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Large-Scale AI Inference Service (PrepSpaces Nova / vLLM Architecture)
                   </h2>
-                  <p className="mt-2 text-sm text-stone-700 leading-relaxed">
+                  <p className="mt-2 text-sm text-[#555555] leading-relaxed">
                     AI model serving is constrained by expensive GPU memory bandwidth, variable token generation lengths, and
                     KV-cache allocation. Unlike stateless web servers, 50 requests/second requiring 1,200 input tokens and 300
                     output tokens generates 60,000 input tokens/second and 15,000 output tokens/second, requiring continuous batching
@@ -702,40 +702,40 @@ return (
                   </p>
 
                   <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                      <div className="text-xs font-semibold text-stone-700 uppercase tracking-wide">Input Token Demand</div>
-                      <div className="text-xl font-bold text-stone-900 mt-1">60,000 tokens / sec</div>
-                      <div className="text-xs text-stone-700 mt-1">50 RPS × 1,200 avg input prompt</div>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <div className="text-xs font-semibold text-[#555555] uppercase tracking-wide">Input Token Demand</div>
+                      <div className="text-xl font-bold text-[#111111] mt-1">60,000 tokens / sec</div>
+                      <div className="text-xs text-[#555555] mt-1">50 RPS × 1,200 avg input prompt</div>
                     </div>
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                      <div className="text-xs font-semibold text-stone-700 uppercase tracking-wide">Output Token Demand</div>
-                      <div className="text-xl font-bold text-purple-600 mt-1">15,000 tokens / sec</div>
-                      <div className="text-xs text-stone-700 mt-1">50 RPS × 300 avg generated tokens</div>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <div className="text-xs font-semibold text-[#555555] uppercase tracking-wide">Output Token Demand</div>
+                      <div className="text-xl font-bold text-[#C2410C] mt-1">15,000 tokens / sec</div>
+                      <div className="text-xs text-[#555555] mt-1">50 RPS × 300 avg generated tokens</div>
                     </div>
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                      <div className="text-xs font-semibold text-stone-700 uppercase tracking-wide">Concurrency in Flight</div>
-                      <div className="text-xl font-bold text-stone-900 mt-1">~200 requests</div>
-                      <div className="text-xs text-stone-700 mt-1">Little&apos;s Law: L = 50 RPS × 4.0s latency</div>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <div className="text-xs font-semibold text-[#555555] uppercase tracking-wide">Concurrency in Flight</div>
+                      <div className="text-xl font-bold text-[#111111] mt-1">~200 requests</div>
+                      <div className="text-xs text-[#555555] mt-1">Little&apos;s Law: L = 50 RPS × 4.0s latency</div>
                     </div>
                   </div>
                 </div>
 
                 {/* Continuous Batching & Model Routing */}
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
-                  <h3 className="text-lg font-bold text-stone-900">Continuous Batching &amp; Model Routing Strategy</h3>
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                  <h3 className="text-lg font-bold text-[#111111]">Continuous Batching &amp; Model Routing Strategy</h3>
                   <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="font-bold text-stone-900 text-sm">Continuous Batching (Iteration-Level Scheduling)</div>
-                      <p className="text-xs text-stone-700 mt-1.5 leading-relaxed">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="font-bold text-[#111111] text-sm">Continuous Batching (Iteration-Level Scheduling)</div>
+                      <p className="text-xs text-[#555555] mt-1.5 leading-relaxed">
                         Static batching forces the GPU to idle while waiting for the slowest generation to complete.
                         Continuous batching (vLLM / PagedAttention) evaluates batch membership at every individual token step.
                         Completed sequences are evicted and waiting requests are admitted immediately, boosting GPU throughput 3-4x.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="font-bold text-stone-900 text-sm">Tiered Model Routing (Cost vs Quality)</div>
-                      <p className="text-xs text-stone-700 mt-1.5 leading-relaxed">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="font-bold text-[#111111] text-sm">Tiered Model Routing (Cost vs Quality)</div>
+                      <p className="text-xs text-[#555555] mt-1.5 leading-relaxed">
                         Route incoming workloads dynamically: use micro-models (1B-3B) for fast intent classification and syntax checks,
                         balanced models (8B-14B) for code explanations, and reserve large reasoning models (70B+) strictly for comprehensive
                         mock interview grading. This reduces cluster operating costs by over 65%.
@@ -752,22 +752,22 @@ return (
             {/* LESSON 23.5: SYNTHESIS & FAILURE SCENARIOS */}
             {activeLesson === "23.5" && (
               <div className="space-y-6">
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-stone-800 text-stone-100 mb-2">
-                    <Layers className="w-3.5 h-3.5 text-stone-300" />
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#262626] text-neutral-100 mb-2">
+                    <Layers className="w-3.5 h-3.5 text-neutral-300" />
                     Comparative Synthesis
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Comparing All Four Advanced Architectures
                   </h2>
-                  <p className="mt-2 text-sm text-stone-700 leading-relaxed">
+                  <p className="mt-2 text-sm text-[#555555] leading-relaxed">
                     Senior and Staff engineers are defined by their ability to recognize that no single architecture fits all workloads.
                     Each system optimizes around a different fundamental invariant and scaling dimension.
                   </p>
 
                   <div className="mt-6 overflow-x-auto">
-                    <table className="w-full text-xs text-left text-stone-700 border border-stone-200 rounded-xl overflow-hidden">
-                      <thead className="bg-stone-100 text-stone-900 font-bold uppercase tracking-wider text-[11px]">
+                    <table className="w-full text-xs text-left text-[#555555] border border-[#E5E5E5] rounded-xl overflow-hidden">
+                      <thead className="bg-[#F4F4F5] text-[#111111] font-bold uppercase tracking-wider text-[11px]">
                         <tr>
                           <th className="p-3 border-b">Design</th>
                           <th className="p-3 border-b">Dominant Workload</th>
@@ -776,7 +776,7 @@ return (
                           <th className="p-3 border-b">Main Scaling Technique</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-200 bg-white">
+                      <tbody className="divide-y divide-[#E5E5E5] bg-white">
                         <tr>
                           <td className="p-3 font-bold text-red-600">Video Platform</td>
                           <td className="p-3">Large media uploads &amp; streaming reads</td>
@@ -792,14 +792,14 @@ return (
                           <td className="p-3">H3 spatial indexing, atomic CAS assignment</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-blue-600">Payment Platform</td>
+                          <td className="p-3 font-bold text-[#111111]">Payment Platform</td>
                           <td className="p-3">Transactions &amp; async financial updates</td>
                           <td className="p-3">Provider latency, consistency, reconciliation</td>
                           <td className="p-3">Zero duplicate charges or silent money loss</td>
                           <td className="p-3">Idempotency, durable state machine, double-entry ledger</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-purple-600">Large-Scale AI Service</td>
+                          <td className="p-3 font-bold text-[#C2410C]">Large-Scale AI Service</td>
                           <td className="p-3">Token generation &amp; RAG retrieval</td>
                           <td className="p-3">GPU memory, token throughput, queueing</td>
                           <td className="p-3">Tenant isolation &amp; bounded latency SLA</td>
@@ -811,36 +811,36 @@ return (
                 </div>
 
                 {/* 4 Critical Failure Scenarios */}
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
-                  <h3 className="text-lg font-bold text-stone-900">4 Failure Scenarios Every System Designer Must Master</h3>
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                  <h3 className="text-lg font-bold text-[#111111]">4 Failure Scenarios Every System Designer Must Master</h3>
                   <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                       <div className="font-bold text-red-700">1. Video: Transcoding Worker Crashes Midway</div>
-                      <p className="text-stone-700 mt-1 leading-relaxed">
+                      <p className="text-[#555555] mt-1 leading-relaxed">
                         The video record stays in PROCESSING state. SQS visibility timeout expires, placing the job back on the queue.
                         A new worker resumes from staging. The catalog API strictly filters WHERE status = &apos;PUBLISHED&apos;, ensuring incomplete renditions never leak to viewers.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                       <div className="font-bold text-emerald-700">2. Ride-Hailing: 2 Dispatch Workers Pick Same Driver</div>
-                      <p className="text-stone-700 mt-1 leading-relaxed">
+                      <p className="text-[#555555] mt-1 leading-relaxed">
                         Both workers read driver as AVAILABLE. Both execute CAS reservation query. Database row-level locks serialize the write:
                         Worker A succeeds (1 row updated); Worker B fails (0 rows updated) and immediately retries the next best candidate. Zero double-booking.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="font-bold text-blue-700">3. Payments: Provider Succeeds but Response Drops</div>
-                      <p className="text-stone-700 mt-1 leading-relaxed">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="font-bold text-[#111111]">3. Payments: Provider Succeeds but Response Drops</div>
+                      <p className="text-[#555555] mt-1 leading-relaxed">
                         Never assume timeout === failure. Payment stays in PROCESSING. The application issues an idempotent GET query using the same Idempotency-Key
                         or awaits verified provider webhooks to confirm the debit before updating the ledger.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="font-bold text-purple-700">4. AI Service: GPU VRAM Approaches Exhaustion</div>
-                      <p className="text-stone-700 mt-1 leading-relaxed">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="font-bold text-[#C2410C]">4. AI Service: GPU VRAM Approaches Exhaustion</div>
+                      <p className="text-[#555555] mt-1 leading-relaxed">
                         The scheduler applies admission control. Class A (Live Voice/Chat) requests proceed; Class C (Offline Batch Reports) are deferred to queues.
                         PagedAttention defragments KV cache, and model router downgrades secondary tasks to lighter model tiers.
                       </p>
@@ -869,15 +869,15 @@ return (
             ===================================================================== */}
         {activeTab === "qa" && (
           <div className="space-y-6">
-            <div className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
+            <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-100 text-orange-800 mb-2">
                 <HelpCircle className="w-3.5 h-3.5 text-orange-600" />
                 Senior System Design Interview Bank
               </div>
-              <h3 className="text-xl font-bold text-stone-900">
+              <h3 className="text-xl font-bold text-[#111111]">
                 16 Senior System Design Interview Questions &amp; Architectural Model Answers
               </h3>
-              <p className="mt-1 text-xs text-stone-700 leading-relaxed">
+              <p className="mt-1 text-xs text-[#555555] leading-relaxed">
                 Learn how Principal and Staff Engineers dissect advanced interview questions across Video Streaming, Ride-Hailing, Payment Platforms, and AI Serving.
               </p>
             </div>
@@ -886,27 +886,27 @@ return (
               {interviewQuestions.map((item, idx) => {
                 const isExpanded = expandedQA[item.id];
                 return (
-                  <div key={item.id} className="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs transition-all">
+                  <div key={item.id} className="p-5 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs transition-all">
                     <button
                       onClick={() => toggleQA(item.id)}
                       className="w-full text-left flex items-start justify-between gap-4"
                     >
                       <div>
-                        <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider mb-1.5 bg-stone-100 text-stone-700">
+                        <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider mb-1.5 bg-[#F4F4F5] text-[#555555]">
                           {item.topic}
                         </div>
-                        <h4 className="text-sm sm:text-base font-bold text-stone-900 leading-snug">
+                        <h4 className="text-sm sm:text-base font-bold text-[#111111] leading-snug">
                           {idx + 1}. {item.q}
                         </h4>
                       </div>
-                      <div className="p-1 rounded-lg bg-stone-100 text-stone-600 shrink-0 mt-1">
+                      <div className="p-1 rounded-lg bg-[#F4F4F5] text-[#555555] shrink-0 mt-1">
                         {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                       </div>
                     </button>
 
                     <AccordionPanel isOpen={Boolean(isExpanded)}>
-                      <div className="mt-4 pt-4 border-t border-stone-100 text-xs sm:text-sm text-stone-700 leading-relaxed">
-                        <div className="p-4 rounded-xl bg-[#faf8f4] border border-stone-200">
+                      <div className="mt-4 pt-4 border-t border-[#E5E5E5] text-xs sm:text-sm text-[#555555] leading-relaxed">
+                        <div className="p-4 rounded-xl bg-[#faf8f4] border border-[#E5E5E5]">
                           <p className="whitespace-pre-line">{item.a}</p>
                         </div>
                       </div>
@@ -931,33 +931,33 @@ return (
             ===================================================================== */}
         {activeTab === "assignments" && (
           <div className="space-y-6">
-            <div className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
+            <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-2">
                 <FileText className="w-3.5 h-3.5 text-emerald-600" />
                 Practice Portfolio
               </div>
-              <h3 className="text-xl font-bold text-stone-900">
+              <h3 className="text-xl font-bold text-[#111111]">
                 5 Complete Hands-On System Design Assignments
               </h3>
-              <p className="mt-1 text-xs text-stone-700 leading-relaxed">
+              <p className="mt-1 text-xs text-[#555555] leading-relaxed">
                 Design and document complete enterprise-grade solutions with explicit capacity math, data schemas, API specifications, and failure runbooks.
               </p>
             </div>
 
             <div className="space-y-4">
               {assignments.map((asg) => (
-                <div key={asg.id} className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
+                <div key={asg.id} className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <h4 className="text-base font-bold text-stone-900">{asg.title}</h4>
-                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-stone-100 text-stone-700">
+                    <h4 className="text-base font-bold text-[#111111]">{asg.title}</h4>
+                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555]">
                       Deliverable Required
                     </span>
                   </div>
-                  <p className="text-xs text-stone-700 font-medium mb-3">{asg.objective}</p>
+                  <p className="text-xs text-[#555555] font-medium mb-3">{asg.objective}</p>
 
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 mb-4">
-                    <div className="text-xs font-bold text-stone-900 mb-2">Architecture Requirements:</div>
-                    <ul className="text-xs text-stone-700 space-y-1.5 list-disc list-inside">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] mb-4">
+                    <div className="text-xs font-bold text-[#111111] mb-2">Architecture Requirements:</div>
+                    <ul className="text-xs text-[#555555] space-y-1.5 list-disc list-inside">
                       {asg.requirements.map((req, rIdx) => (
                         <li key={rIdx}>{req}</li>
                       ))}
@@ -979,15 +979,15 @@ return (
             ===================================================================== */}
         {activeTab === "assessment" && (
           <div className="space-y-6">
-            <div className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
+            <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-100 text-orange-800 mb-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-orange-600" />
                 Interactive Assessment
               </div>
-              <h3 className="text-xl font-bold text-stone-900">
+              <h3 className="text-xl font-bold text-[#111111]">
                 Interactive Knowledge Check (8 Questions)
               </h3>
-              <p className="mt-1 text-xs text-stone-700">
+              <p className="mt-1 text-xs text-[#555555]">
                 Test your mastery of Video Platforms, Ride-Hailing, Payment Systems, and AI Serving.
               </p>
 
@@ -1018,7 +1018,7 @@ return (
                   </div>
                   <button
                     onClick={handleResetQuiz}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-stone-300 text-stone-700 hover:bg-stone-50"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-[#D4D4D8] text-[#555555] hover:bg-[#FAFAFA]"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     Reset Quiz
@@ -1041,11 +1041,11 @@ return (
                         ? isCorrect
                           ? "border-emerald-300 bg-emerald-50/20"
                           : "border-rose-300 bg-rose-50/20"
-                        : "border-stone-200"
+                        : "border-[#E5E5E5]"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-4">
-                      <h4 className="text-sm sm:text-base font-bold text-stone-900 leading-snug">
+                      <h4 className="text-sm sm:text-base font-bold text-[#111111] leading-snug">
                         {q.question}
                       </h4>
                       {quizSubmitted && (
@@ -1068,7 +1068,7 @@ return (
                     <div className="mt-4 space-y-2">
                       {q.options.map((option, optIdx) => {
                         const isThisSelected = selected === optIdx;
-                        let optionStyle = "border-stone-200 hover:bg-stone-50 text-stone-700";
+                        let optionStyle = "border-[#E5E5E5] hover:bg-[#FAFAFA] text-[#555555]";
 
                         if (quizSubmitted) {
                           if (optIdx === q.correctIndex) {
@@ -1076,7 +1076,7 @@ return (
                           } else if (isThisSelected && !isCorrect) {
                             optionStyle = "border-rose-500 bg-rose-50 text-rose-900";
                           } else {
-                            optionStyle = "border-stone-200 text-stone-700 opacity-60";
+                            optionStyle = "border-[#E5E5E5] text-[#555555] opacity-60";
                           }
                         } else if (isThisSelected) {
                           optionStyle = "border-orange-600 bg-orange-50 text-orange-900 font-semibold";
@@ -1094,7 +1094,7 @@ return (
                               className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ml-3 ${
                                 isThisSelected
                                   ? "border-orange-600 bg-orange-600 text-white"
-                                  : "border-stone-300"
+                                  : "border-[#D4D4D8]"
                               }`}
                             >
                               {isThisSelected && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
@@ -1105,8 +1105,8 @@ return (
                     </div>
 
                     {quizSubmitted && (
-                      <div className="mt-4 p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs text-stone-700">
-                        <strong className="text-stone-900">Explanation: </strong>
+                      <div className="mt-4 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555]">
+                        <strong className="text-[#111111]">Explanation: </strong>
                         {q.explanation}
                       </div>
                     )}
@@ -1133,64 +1133,64 @@ return (
             ===================================================================== */}
         {activeTab === "reading" && (
           <div className="space-y-6">
-            <div className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 mb-2">
-                <ExternalLink className="w-3.5 h-3.5 text-blue-600" />
+            <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#111111] mb-2">
+                <ExternalLink className="w-3.5 h-3.5 text-[#111111]" />
                 Industry Case References
               </div>
-              <h3 className="text-xl font-bold text-stone-900">
+              <h3 className="text-xl font-bold text-[#111111]">
                 Recommended Technical Reading &amp; Real-World Production References
               </h3>
-              <p className="mt-1 text-xs text-stone-700 leading-relaxed">
+              <p className="mt-1 text-xs text-[#555555] leading-relaxed">
                 Explore foundational engineering documentation published by the creators of AWS Video-on-Demand, Uber Geospatial Dispatch, Stripe Ledgers, and vLLM.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs flex flex-col justify-between">
+              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs flex flex-col justify-between">
                 <div>
                   <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-red-100 text-red-800 mb-2">
                     <Video className="w-3 h-3 text-red-600" />
                     AWS Architecture
                   </div>
-                  <h4 className="text-base font-bold text-stone-900">
+                  <h4 className="text-base font-bold text-[#111111]">
                     Video-on-Demand on AWS
                   </h4>
-                  <p className="text-xs text-stone-700 mt-2 leading-relaxed">
+                  <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                     Study ingestion, transcoding, metadata workflows, packaged media, object storage, and CloudFront CDN delivery.
                   </p>
                 </div>
-                <div className="mt-4 pt-4 border-t border-stone-100">
+                <div className="mt-4 pt-4 border-t border-[#E5E5E5]">
                   <a
                     href="https://docs.aws.amazon.com/solutions/latest/video-on-demand-on-aws/architecture-overview.html"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-900 text-white hover:bg-stone-800 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111111] text-white hover:bg-[#262626] transition-colors"
                   >
                     Read AWS Video Architecture Guide <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs flex flex-col justify-between">
+              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs flex flex-col justify-between">
                 <div>
                   <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 mb-2">
                     <Navigation className="w-3 h-3 text-emerald-600" />
                     Uber Engineering
                   </div>
-                  <h4 className="text-base font-bold text-stone-900">
+                  <h4 className="text-base font-bold text-[#111111]">
                     Routing and Geospatial Engineering
                   </h4>
-                  <p className="text-xs text-stone-700 mt-2 leading-relaxed">
+                  <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                     Explore ETA prediction, geographic data partitioning, map matching, and ride-matching algorithms using H3 hexagons.
                   </p>
                 </div>
-                <div className="mt-4 pt-4 border-t border-stone-100 flex flex-col sm:flex-row gap-2">
+                <div className="mt-4 pt-4 border-t border-[#E5E5E5] flex flex-col sm:flex-row gap-2">
                   <a
                     href="https://www.uber.com/us/en/blog/engineering-routing-engine/"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-stone-900 text-white hover:bg-stone-800 transition-colors"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#111111] text-white hover:bg-[#262626] transition-colors"
                   >
                     Routing Engine <ExternalLink className="w-3 h-3" />
                   </a>
@@ -1198,32 +1198,32 @@ return (
                     href="https://www.uber.com/in/en/blog/maps-metrics-computation/"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-stone-900 text-white hover:bg-stone-800 transition-colors"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#111111] text-white hover:bg-[#262626] transition-colors"
                   >
                     Geospatial Maps <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs flex flex-col justify-between">
+              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs flex flex-col justify-between">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-blue-100 text-blue-800 mb-2">
-                    <CreditCard className="w-3 h-3 text-blue-600" />
+                  <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#F4F4F5] text-[#111111] mb-2">
+                    <CreditCard className="w-3 h-3 text-[#111111]" />
                     Stripe Engineering
                   </div>
-                  <h4 className="text-base font-bold text-stone-900">
+                  <h4 className="text-base font-bold text-[#111111]">
                     Idempotency, PaymentIntents &amp; Ledger
                   </h4>
-                  <p className="text-xs text-stone-700 mt-2 leading-relaxed">
+                  <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                     Study safe request retries, payment-state transitions, double-entry bookkeeping, and predictable payment APIs.
                   </p>
                 </div>
-                <div className="mt-4 pt-4 border-t border-stone-100 flex flex-wrap gap-2">
+                <div className="mt-4 pt-4 border-t border-[#E5E5E5] flex flex-wrap gap-2">
                   <a
                     href="https://docs.stripe.com/api/idempotent_requests"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-stone-900 text-white hover:bg-stone-800 transition-colors"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#111111] text-white hover:bg-[#262626] transition-colors"
                   >
                     Idempotency <ExternalLink className="w-3 h-3" />
                   </a>
@@ -1231,32 +1231,32 @@ return (
                     href="https://stripe.com/blog/ledger-stripe-system-for-tracking-and-validating-money-movement"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-stone-900 text-white hover:bg-stone-800 transition-colors"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#111111] text-white hover:bg-[#262626] transition-colors"
                   >
                     Ledger Architecture <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs flex flex-col justify-between">
+              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs flex flex-col justify-between">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-purple-100 text-purple-800 mb-2">
-                    <Cpu className="w-3 h-3 text-purple-600" />
+                  <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#FFF4EE] text-[#C2410C] mb-2">
+                    <Cpu className="w-3 h-3 text-[#C2410C]" />
                     vLLM Project
                   </div>
-                  <h4 className="text-base font-bold text-stone-900">
+                  <h4 className="text-base font-bold text-[#111111]">
                     Large-Scale AI Inference Serving
                   </h4>
-                  <p className="text-xs text-stone-700 mt-2 leading-relaxed">
+                  <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                     Learn continuous batching, PagedAttention memory management, quantization, prefix caching, and high-throughput LLM deployment.
                   </p>
                 </div>
-                <div className="mt-4 pt-4 border-t border-stone-100">
+                <div className="mt-4 pt-4 border-t border-[#E5E5E5]">
                   <a
                     href="https://docs.vllm.ai/en/latest/"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-900 text-white hover:bg-stone-800 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111111] text-white hover:bg-[#262626] transition-colors"
                   >
                     Explore vLLM Documentation <ExternalLink className="w-3 h-3" />
                   </a>
@@ -1269,17 +1269,17 @@ return (
         {/* =====================================================================
             MODULE COMPLETION BANNER
             ===================================================================== */}
-        <div className="mt-12 p-6 rounded-2xl bg-[#faf8f4] border border-stone-200">
+        <div className="mt-12 p-6 rounded-2xl bg-[#faf8f4] border border-[#E5E5E5]">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                 Module 23 Completion Criteria Met
               </div>
-              <h3 className="text-lg font-bold text-stone-900">
+              <h3 className="text-lg font-bold text-[#111111]">
                 You Have Mastered Advanced System Design Case Studies
               </h3>
-              <p className="text-xs text-stone-700 mt-1 max-w-2xl leading-relaxed">
+              <p className="text-xs text-[#555555] mt-1 max-w-2xl leading-relaxed">
                 You can independently design video streaming architectures, ride-hailing geospatial dispatchers,
                 auditable double-entry payment platforms, and continuous batching AI serving schedulers.
               </p>
@@ -1287,7 +1287,7 @@ return (
             <div className="flex flex-wrap items-center gap-3">
               <button
                 onClick={() => navigate("/learning/system-design/case-studies")}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-stone-300 text-stone-700 hover:bg-stone-100 transition-colors"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-[#D4D4D8] text-[#555555] hover:bg-[#F4F4F5] transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 Previous: Module 22 (Case Studies)

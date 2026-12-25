@@ -78,24 +78,24 @@ export function CapacityEstimationDiagram() {
   }, [dau, reqsPerUser, peakMultiplier, payloadKb, storagePerUserKb, avgLatencySec]);
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
             System Design Math
           </span>
-          <h4 className="font-extrabold text-stone-900 text-sm">
+          <h4 className="font-extrabold text-[#111111] text-sm">
             Capacity Estimation &amp; Little&apos;s Law Modeler
           </h4>
         </div>
-        <span className="text-xs font-mono text-stone-500">Live Mathematical Projection</span>
+        <span className="text-xs font-mono text-[#6B6B6B]">Live Mathematical Projection</span>
       </div>
 
       {/* Sliders Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
         <div>
           <div className="flex justify-between text-xs font-bold mb-1">
-            <span className="text-stone-700">Daily Active Users:</span>
+            <span className="text-[#555555]">Daily Active Users:</span>
             <span className="font-mono text-orange-600">{dau.toLocaleString()}</span>
           </div>
           <input
@@ -111,7 +111,7 @@ export function CapacityEstimationDiagram() {
 
         <div>
           <div className="flex justify-between text-xs font-bold mb-1">
-            <span className="text-stone-700">Requests / User / Day:</span>
+            <span className="text-[#555555]">Requests / User / Day:</span>
             <span className="font-mono text-orange-600">{reqsPerUser}</span>
           </div>
           <input
@@ -127,7 +127,7 @@ export function CapacityEstimationDiagram() {
 
         <div>
           <div className="flex justify-between text-xs font-bold mb-1">
-            <span className="text-stone-700">Peak Multiplier:</span>
+            <span className="text-[#555555]">Peak Multiplier:</span>
             <span className="font-mono text-orange-600">{peakMultiplier}x Peak</span>
           </div>
           <input
@@ -144,30 +144,30 @@ export function CapacityEstimationDiagram() {
 
       {/* Computed Architecture Results */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
-        <div className="p-3.5 rounded-xl border border-stone-200 bg-white">
-          <span className="text-[10px] font-mono uppercase text-stone-500 font-bold block">Average / Peak RPS</span>
+        <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-white">
+          <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold block">Average / Peak RPS</span>
           <div className="flex items-baseline gap-1 mt-1 font-mono">
-            <span className="text-lg font-extrabold text-stone-900">{metrics.avgRps}</span>
-            <span className="text-xs text-stone-400">/</span>
+            <span className="text-lg font-extrabold text-[#111111]">{metrics.avgRps}</span>
+            <span className="text-xs text-neutral-400">/</span>
             <span className="text-lg font-extrabold text-orange-600">{metrics.peakRps} RPS</span>
           </div>
-          <span className="text-[10px] text-stone-500">{(metrics.totalDailyRequests / 1e6).toFixed(1)}M daily reqs</span>
+          <span className="text-[10px] text-[#6B6B6B]">{(metrics.totalDailyRequests / 1e6).toFixed(1)}M daily reqs</span>
         </div>
 
-        <div className="p-3.5 rounded-xl border border-stone-200 bg-white">
-          <span className="text-[10px] font-mono uppercase text-stone-500 font-bold block">Peak Bandwidth</span>
-          <span className="text-lg font-extrabold text-stone-900 font-mono mt-1 block">
+        <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-white">
+          <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold block">Peak Bandwidth</span>
+          <span className="text-lg font-extrabold text-[#111111] font-mono mt-1 block">
             {metrics.bandwidthMbPerSec} MB/s
           </span>
-          <span className="text-[10px] text-stone-500 font-mono">({metrics.bandwidthMbps} Mbps wire rate)</span>
+          <span className="text-[10px] text-[#6B6B6B] font-mono">({metrics.bandwidthMbps} Mbps wire rate)</span>
         </div>
 
-        <div className="p-3.5 rounded-xl border border-stone-200 bg-white">
-          <span className="text-[10px] font-mono uppercase text-stone-500 font-bold block">Annual Storage</span>
-          <span className="text-lg font-extrabold text-stone-900 font-mono mt-1 block">
+        <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-white">
+          <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold block">Annual Storage</span>
+          <span className="text-lg font-extrabold text-[#111111] font-mono mt-1 block">
             {metrics.annualStorageGb} GB/yr
           </span>
-          <span className="text-[10px] text-stone-500 font-mono">{metrics.dailyStorageMb} MB/day</span>
+          <span className="text-[10px] text-[#6B6B6B] font-mono">{metrics.dailyStorageMb} MB/day</span>
         </div>
 
         <div className="p-3.5 rounded-xl border border-orange-200 bg-orange-50/60">
@@ -212,17 +212,17 @@ export function QueueingHockeyStickDiagram() {
   }, [utilizationPercent]);
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
             Queueing Theory
           </span>
-          <h4 className="font-extrabold text-stone-900 text-sm">
+          <h4 className="font-extrabold text-[#111111] text-sm">
             The Utilization Knee: Why Latency Explodes Above 80% Load
           </h4>
         </div>
-        <span className="text-xs font-mono font-bold text-stone-600">
+        <span className="text-xs font-mono font-bold text-[#555555]">
           M/M/1 Model: W = S / (1 - ρ)
         </span>
       </div>
@@ -230,7 +230,7 @@ export function QueueingHockeyStickDiagram() {
       {/* Utilization Slider */}
       <div className="mb-6">
         <div className="flex justify-between text-xs font-bold mb-1">
-          <span className="text-stone-700">System Utilization (ρ = Arrival / Capacity):</span>
+          <span className="text-[#555555]">System Utilization (ρ = Arrival / Capacity):</span>
           <span className="font-mono text-orange-600 text-sm">{utilizationPercent}%</span>
         </div>
         <input
@@ -241,7 +241,7 @@ export function QueueingHockeyStickDiagram() {
           onChange={(e) => setUtilizationPercent(Number(e.target.value))}
           className="w-full accent-orange-600 cursor-pointer"
         />
-        <div className="flex justify-between text-[10px] font-mono text-stone-400 mt-1">
+        <div className="flex justify-between text-[10px] font-mono text-neutral-400 mt-1">
           <span>0% (Idle)</span>
           <span>50% (Comfortable)</span>
           <span>75% (Target Operating Knee)</span>
@@ -252,18 +252,18 @@ export function QueueingHockeyStickDiagram() {
 
       {/* Latency Comparison */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
-        <div className="p-4 rounded-xl border border-stone-200 bg-white">
-          <span className="text-[10px] font-mono uppercase text-stone-500 font-bold block">Base Service Time</span>
-          <span className="text-2xl font-extrabold text-stone-900 font-mono mt-1 block">50 ms</span>
-          <span className="text-[11px] text-stone-500">Pure CPU/DB execution time</span>
+        <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
+          <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold block">Base Service Time</span>
+          <span className="text-2xl font-extrabold text-[#111111] font-mono mt-1 block">50 ms</span>
+          <span className="text-[11px] text-[#6B6B6B]">Pure CPU/DB execution time</span>
         </div>
 
-        <div className="p-4 rounded-xl border border-stone-200 bg-white">
-          <span className="text-[10px] font-mono uppercase text-stone-500 font-bold block">Queue Waiting Time</span>
+        <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
+          <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold block">Queue Waiting Time</span>
           <span className="text-2xl font-extrabold text-amber-600 font-mono mt-1 block">
             {queueingMetrics.queueWaitTimeMs} ms
           </span>
-          <span className="text-[11px] text-stone-500">Time spent waiting in socket/OS queue</span>
+          <span className="text-[11px] text-[#6B6B6B]">Time spent waiting in socket/OS queue</span>
         </div>
 
         <div className="p-4 rounded-xl border border-orange-200 bg-orange-50/60">
@@ -341,13 +341,13 @@ export function BottleneckDiagnosticDiagram() {
   const current = diagnostics[selectedSymptom];
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
             Performance Engineering
           </span>
-          <h4 className="font-extrabold text-stone-900 text-sm">
+          <h4 className="font-extrabold text-[#111111] text-sm">
             Bottleneck Diagnostic Tree &amp; Remediation Playbook
           </h4>
         </div>
@@ -367,7 +367,7 @@ export function BottleneckDiagnosticDiagram() {
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                   selectedSymptom === tab.id
                     ? "bg-orange-600 text-white"
-                    : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-50"
+                    : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                 }`}
               >
                 <Icon size={13} />
@@ -379,21 +379,21 @@ export function BottleneckDiagnosticDiagram() {
       </div>
 
       {/* Diagnostic Card */}
-      <div className="rounded-xl border border-stone-200 bg-white p-4 space-y-3">
-        <h5 className="font-extrabold text-sm text-stone-900 flex items-center gap-2">
+      <div className="rounded-xl border border-[#E5E5E5] bg-white p-4 space-y-3">
+        <h5 className="font-extrabold text-sm text-[#111111] flex items-center gap-2">
           <AlertTriangle size={15} className="text-orange-600" />
           <span>{current.title}</span>
         </h5>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-          <div className="p-3 rounded-lg bg-stone-50 border border-stone-200">
-            <strong className="text-stone-900 block mb-1">Common Root Causes:</strong>
-            <span className="text-stone-600 leading-relaxed">{current.causes}</span>
+          <div className="p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
+            <strong className="text-[#111111] block mb-1">Common Root Causes:</strong>
+            <span className="text-[#555555] leading-relaxed">{current.causes}</span>
           </div>
 
-          <div className="p-3 rounded-lg bg-stone-50 border border-stone-200">
-            <strong className="text-stone-900 block mb-1">Observable Metrics:</strong>
-            <span className="text-stone-600 leading-relaxed font-mono text-[11px]">{current.metrics}</span>
+          <div className="p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
+            <strong className="text-[#111111] block mb-1">Observable Metrics:</strong>
+            <span className="text-[#555555] leading-relaxed font-mono text-[11px]">{current.metrics}</span>
           </div>
 
           <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-950">

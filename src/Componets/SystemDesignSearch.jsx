@@ -377,23 +377,23 @@ Mitigations:
     return <ModuleErrorState track="system-design" currentModuleId="search" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-stone-900 font-sans antialiased">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] font-sans antialiased">
       {/* Top Breadcrumb & Title Header */}
-      <div className="border-b border-stone-200 bg-[#faf8f4]">
+      <div className="border-b border-[#E5E5E5] bg-[#faf8f4]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-orange-700">
                 <span>System Design Masterclass</span>
-                <span className="text-stone-400">/</span>
+                <span className="text-neutral-400">/</span>
                 <span>Advanced Application Architecture</span>
-                <span className="text-stone-400">/</span>
+                <span className="text-neutral-400">/</span>
                 <span>Weeks 39–40</span>
               </div>
-              <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold text-stone-900">
+              <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold text-[#111111]">
                 Module 20: Search, Feeds, Recommendations, and Content Delivery
               </h1>
-              <p className="mt-1 text-sm text-stone-700 max-w-3xl">
+              <p className="mt-1 text-sm text-[#555555] max-w-3xl">
                 Architect high-performance discovery and distribution systems: inverted indexes,
                 BM25/vector hybrid search, feed fan-out-on-write vs. read, multi-stage
                 recommendations, and CDN edge security.
@@ -404,15 +404,15 @@ return (
                 <Search className="w-3.5 h-3.5 mr-1 text-orange-600" />
                 Discovery & Delivery
               </span>
-              <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-stone-100 text-stone-700 border border-stone-200">
-                <Clock className="w-3.5 h-3.5 mr-1 text-stone-500" />
+              <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
+                <Clock className="w-3.5 h-3.5 mr-1 text-[#6B6B6B]" />
                 2 Weeks · 35–45 Hours
               </span>
             </div>
           </div>
 
           {/* Module Navigation Tabs */}
-          <div className="mt-6 flex flex-wrap gap-2 border-b border-stone-200 pb-px">
+          <div className="mt-6 flex flex-wrap gap-2 border-b border-[#E5E5E5] pb-px">
             {[
               { id: "curriculum", label: "Curriculum & Lessons", icon: BookOpen },
               { id: "simulators", label: "Interactive Simulators", icon: Sliders },
@@ -428,11 +428,11 @@ return (
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-lg transition-all border-b-2 ${
                     activeTab === tab.id
-                      ? "border-orange-600 bg-white text-stone-900 shadow-sm"
-                      : "border-transparent text-stone-700 hover:text-stone-900 hover:bg-stone-100/60"
+                      ? "border-orange-600 bg-white text-[#111111] shadow-sm"
+                      : "border-transparent text-[#555555] hover:text-[#111111] hover:bg-[#F4F4F5]/60"
                   }`}
                 >
-                  <Icon className={`w-4 h-4 ${activeTab === tab.id ? "text-orange-600" : "text-stone-500"}`} />
+                  <Icon className={`w-4 h-4 ${activeTab === tab.id ? "text-orange-600" : "text-[#6B6B6B]"}`} />
                   {tab.label}
                 </button>
               );
@@ -455,8 +455,8 @@ return (
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
             {/* Sidebar Lesson Picker */}
             <div className="lg:col-span-1 space-y-4">
-              <div className="p-4 rounded-xl bg-white border border-stone-200">
-                <div className="text-xs font-bold uppercase tracking-wider text-stone-700 mb-3 flex items-center justify-between">
+              <div className="p-4 rounded-xl bg-white border border-[#E5E5E5]">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#555555] mb-3 flex items-center justify-between">
                   <span>Syllabus Breakdown</span>
                   <span className="text-orange-600 font-mono">16 Lessons</span>
                 </div>
@@ -484,8 +484,8 @@ return (
                       onClick={() => setActiveLesson(lesson.id)}
                       className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium transition-all ${
                         activeLesson === lesson.id
-                          ? "bg-stone-900 text-white font-semibold"
-                          : "text-stone-700 hover:bg-stone-100 hover:text-stone-900"
+                          ? "bg-[#111111] text-white font-semibold"
+                          : "text-[#555555] hover:bg-[#F4F4F5] hover:text-[#111111]"
                       }`}
                     >
                       {lesson.title}
@@ -512,30 +512,30 @@ return (
             <div className="lg:col-span-3 space-y-6">
               {/* LESSON 20.1 */}
               {activeLesson === "20.1" && (
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 space-y-4">
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
                     <span>Lesson 20.1</span>
                     <span>•</span>
                     <span>Overview</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Module Overview: Large-Scale Discovery & Content Delivery
                   </h2>
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     How do you design a platform that can search millions of records, generate
                     personalized feeds for thousands of users, recommend relevant content, and deliver
                     images or videos quickly around the world?
                   </p>
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     Modern applications combine indexing systems, ranking algorithms, caching layers,
                     recommendation pipelines, background workers, and content delivery networks
                     (CDNs) to power instantaneous discovery without overwhelming the primary database.
                   </p>
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#555555] mb-2">
                       Core Learning Objectives
                     </h3>
-                    <ul className="space-y-1.5 text-xs text-stone-700 list-disc list-inside">
+                    <ul className="space-y-1.5 text-xs text-[#555555] list-disc list-inside">
                       <li>Design search systems using inverted indexes, full-text search, and vector search.</li>
                       <li>Understand query analysis, relevance scoring, filtering, faceting, and autocomplete.</li>
                       <li>Compare feed fan-out-on-write, fan-out-on-read, and hybrid architectures.</li>
@@ -551,68 +551,68 @@ return (
 
               {/* LESSON 20.2 */}
               {activeLesson === "20.2" && (
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 space-y-4">
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
                     <span>Lesson 20.2</span>
                     <span>•</span>
                     <span>Systems Comparison</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Four Problems, Four Different Systems
                   </h2>
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     Discovery and delivery encompass four distinct responsibilities that should not
                     share a single implementation or datastore:
                   </p>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="text-xs font-bold text-stone-900 flex items-center gap-1.5">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="text-xs font-bold text-[#111111] flex items-center gap-1.5">
                         <Search className="w-4 h-4 text-orange-600" />
                         1. Search
                       </div>
-                      <p className="text-xs text-stone-700 mt-1">
+                      <p className="text-xs text-[#555555] mt-1">
                         <strong>Question:</strong> Which records match this query? (e.g. Find Java jobs in Pune).
                       </p>
-                      <p className="text-xs text-stone-700 mt-1">
+                      <p className="text-xs text-[#555555] mt-1">
                         <strong>Primary Concern:</strong> Relevance scoring, filtering, freshness, and query latency.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="text-xs font-bold text-stone-900 flex items-center gap-1.5">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="text-xs font-bold text-[#111111] flex items-center gap-1.5">
                         <Share2 className="w-4 h-4 text-emerald-600" />
                         2. Feeds
                       </div>
-                      <p className="text-xs text-stone-700 mt-1">
+                      <p className="text-xs text-[#555555] mt-1">
                         <strong>Question:</strong> Which items should appear in this user's stream, and in what order?
                       </p>
-                      <p className="text-xs text-stone-700 mt-1">
+                      <p className="text-xs text-[#555555] mt-1">
                         <strong>Primary Concern:</strong> Fast retrieval, ranking, freshness, and low-latency feed generation.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="text-xs font-bold text-stone-900 flex items-center gap-1.5">
-                        <Sparkles className="w-4 h-4 text-blue-600" />
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="text-xs font-bold text-[#111111] flex items-center gap-1.5">
+                        <Sparkles className="w-4 h-4 text-[#111111]" />
                         3. Recommendations
                       </div>
-                      <p className="text-xs text-stone-700 mt-1">
+                      <p className="text-xs text-[#555555] mt-1">
                         <strong>Question:</strong> Which items are most useful for this particular user?
                       </p>
-                      <p className="text-xs text-stone-700 mt-1">
+                      <p className="text-xs text-[#555555] mt-1">
                         <strong>Primary Concern:</strong> Personalization, topic affinity, diversity, feedback, and cold-start.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="text-xs font-bold text-stone-900 flex items-center gap-1.5">
-                        <Globe className="w-4 h-4 text-purple-600" />
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="text-xs font-bold text-[#111111] flex items-center gap-1.5">
+                        <Globe className="w-4 h-4 text-[#C2410C]" />
                         4. Content Delivery (CDN)
                       </div>
-                      <p className="text-xs text-stone-700 mt-1">
+                      <p className="text-xs text-[#555555] mt-1">
                         <strong>Question:</strong> How can the user download or stream this content quickly?
                       </p>
-                      <p className="text-xs text-stone-700 mt-1">
+                      <p className="text-xs text-[#555555] mt-1">
                         <strong>Primary Concern:</strong> Edge latency, throughput, caching, availability, and egress cost.
                       </p>
                     </div>
@@ -622,16 +622,16 @@ return (
 
               {/* LESSON 20.3 */}
               {activeLesson === "20.3" && (
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 space-y-4">
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
                     <span>Lesson 20.3</span>
                     <span>•</span>
                     <span>Search Pipeline</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Search System Architecture & Inverted Indexing
                   </h2>
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     A search engine separates preparing searchable data (indexing) from answering
                     queries. An inverted index maps searchable terms directly to document IDs.
                   </p>
@@ -642,47 +642,47 @@ return (
 
               {/* LESSON 20.4 */}
               {activeLesson === "20.4" && (
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 space-y-4">
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
                     <span>Lesson 20.4</span>
                     <span>•</span>
                     <span>Technology Selection</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Search Technologies and When to Use Them
                   </h2>
-                  <div className="p-4 rounded-xl bg-white border border-stone-200 overflow-x-auto">
+                  <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] overflow-x-auto">
                     <table className="w-full text-xs text-left">
                       <thead>
-                        <tr className="border-b border-stone-200 text-stone-700 font-bold uppercase tracking-wider">
+                        <tr className="border-b border-[#E5E5E5] text-[#555555] font-bold uppercase tracking-wider">
                           <th className="pb-2">Technology</th>
                           <th className="pb-2">Suitable Workload</th>
                           <th className="pb-2">Limitations to Consider</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-100 text-stone-700">
+                      <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                         <tr>
-                          <td className="py-2.5 font-bold text-stone-900">Database Indexes (B-Tree)</td>
+                          <td className="py-2.5 font-bold text-[#111111]">Database Indexes (B-Tree)</td>
                           <td className="py-2.5">Exact matching, structured filters, range scans</td>
                           <td className="py-2.5">Complex text relevance and fuzzy matching are slow</td>
                         </tr>
                         <tr>
-                          <td className="py-2.5 font-bold text-stone-900">PostgreSQL Full-Text Search</td>
+                          <td className="py-2.5 font-bold text-[#111111]">PostgreSQL Full-Text Search</td>
                           <td className="py-2.5">Text retrieval alongside relational application data (&lt; 1M rows)</td>
                           <td className="py-2.5">Less specialized for massive scale, faceting, and autocomplete</td>
                         </tr>
                         <tr>
-                          <td className="py-2.5 font-bold text-stone-900">Elasticsearch / OpenSearch</td>
+                          <td className="py-2.5 font-bold text-[#111111]">Elasticsearch / OpenSearch</td>
                           <td className="py-2.5">Rich text search, BM25 scoring, real-time facets, autocomplete</td>
                           <td className="py-2.5">Separate infrastructure, operational cost, and indexing lag</td>
                         </tr>
                         <tr>
-                          <td className="py-2.5 font-bold text-stone-900">Vector Search (HNSW / kNN)</td>
+                          <td className="py-2.5 font-bold text-[#111111]">Vector Search (HNSW / kNN)</td>
                           <td className="py-2.5">Semantic similarity and embedding-based retrieval</td>
                           <td className="py-2.5">Requires embedding models, compute cost, and relevance calibration</td>
                         </tr>
                         <tr>
-                          <td className="py-2.5 font-bold text-stone-900">Hybrid Search (RRF)</td>
+                          <td className="py-2.5 font-bold text-[#111111]">Hybrid Search (RRF)</td>
                           <td className="py-2.5">Combining lexical keywords with semantic embeddings</td>
                           <td className="py-2.5">Higher query complexity and score fusion tuning</td>
                         </tr>
@@ -694,26 +694,26 @@ return (
 
               {/* LESSON 20.5 */}
               {activeLesson === "20.5" && (
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 space-y-4">
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
                     <span>Lesson 20.5</span>
                     <span>•</span>
                     <span>Relevance</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Search Relevance: Matching Is Not Enough
                   </h2>
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     A search engine must return the most useful results first. If a candidate searches
                     for "Java backend developer", jobs with "Java Backend" in the title must score
                     significantly higher than a frontend role that merely mentions JavaScript once.
                   </p>
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 text-xs text-stone-800 space-y-2">
-                    <div className="font-bold text-stone-900">Conceptual Scoring Formula:</div>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#111111] space-y-2">
+                    <div className="font-bold text-[#111111]">Conceptual Scoring Formula:</div>
                     <div className="font-mono text-sm text-orange-700">
                       Score(d, q) = w_t * T + w_s * S + w_p * P + w_f * F
                     </div>
-                    <p className="text-stone-700">
+                    <p className="text-[#555555]">
                       Where <strong>T</strong> = title-match strength, <strong>S</strong> = skill-match,{" "}
                       <strong>P</strong> = phrase match, and <strong>F</strong> = freshness decay.
                     </p>
@@ -728,24 +728,24 @@ return (
 
               {/* LESSON 20.6 */}
               {activeLesson === "20.6" && (
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 space-y-4">
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
                     <span>Lesson 20.6</span>
                     <span>•</span>
                     <span>Pagination & Facets</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Autocomplete, Faceted Search, and Cursor Pagination
                   </h2>
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     Offset pagination degrades rapidly at scale. When requesting{" "}
                     <code className="text-orange-700">OFFSET 100000 LIMIT 20</code>, the database must
                     fetch and discard 100,000 rows. Cursor pagination solves this.
                   </p>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-3 rounded-xl bg-stone-900 text-stone-100 font-mono text-xs">
+                    <div className="p-3 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs">
                       <div className="text-rose-400 mb-1">-- Anti-pattern: Deep Offset Pagination</div>
-                      <pre className="text-stone-300">{`SELECT job_id, title 
+                      <pre className="text-neutral-300">{`SELECT job_id, title
 FROM jobs 
 WHERE status = 'published' 
 ORDER BY created_at DESC, job_id DESC 
@@ -753,9 +753,9 @@ LIMIT 20 OFFSET 100000;
 -- Scans & discards 100k rows!`}</pre>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-stone-900 text-stone-100 font-mono text-xs">
+                    <div className="p-3 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs">
                       <div className="text-emerald-400 mb-1">-- Best Practice: Cursor Pagination</div>
-                      <pre className="text-stone-300">{`SELECT job_id, title, created_at 
+                      <pre className="text-neutral-300">{`SELECT job_id, title, created_at
 FROM jobs 
 WHERE status = 'published' 
   AND (created_at, job_id) < ($lastTime, $lastId) 
@@ -769,21 +769,21 @@ LIMIT 20;
 
               {/* LESSON 20.7 */}
               {activeLesson === "20.7" && (
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 space-y-4">
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
                     <span>Lesson 20.7</span>
                     <span>•</span>
                     <span>Index Freshness</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Keeping Search Indexes Fresh & Deletion Handling
                   </h2>
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     Search indexes are derived data. If a recruiter closes a job, asynchronous indexing
                     lag could allow candidates to see stale postings.
                   </p>
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2 text-xs">
-                    <div className="font-bold text-stone-900">Reliable Indexing Pipeline:</div>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs">
+                    <div className="font-bold text-[#111111]">Reliable Indexing Pipeline:</div>
                     <div>1. <strong>Database Transaction:</strong> Update status in PostgreSQL.</div>
                     <div>2. <strong>Transactional Outbox / CDC:</strong> Debezium reads WAL and streams to Kafka.</div>
                     <div>3. <strong>Idempotent Indexing Worker:</strong> Applies upserts/deletes to Elasticsearch.</div>
@@ -794,16 +794,16 @@ LIMIT 20;
 
               {/* LESSON 20.8 */}
               {activeLesson === "20.8" && (
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 space-y-4">
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
                     <span>Lesson 20.8</span>
                     <span>•</span>
                     <span>Feed Architecture</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Feed Architecture: Fan-Out-on-Write vs. Fan-Out-on-Read
                   </h2>
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     Assembling feeds requires balancing write amplification against read-time query
                     load. For high-volume publishers, hybrid fan-out is essential.
                   </p>
@@ -814,22 +814,22 @@ LIMIT 20;
 
               {/* LESSON 20.9 */}
               {activeLesson === "20.9" && (
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 space-y-4">
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
                     <span>Lesson 20.9</span>
                     <span>•</span>
                     <span>Feed Engineering</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Building Efficient Feeds: Store References, Not Copies
                   </h2>
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     A feed entry should only store the item pointer and ranking metadata, not the full
                     entity payload.
                   </p>
-                  <div className="p-4 rounded-xl bg-stone-900 text-stone-100 font-mono text-xs">
+                  <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs">
                     <pre className="text-emerald-400 mb-1">// Lean Feed Entry Schema in Redis / DynamoDB</pre>
-                    <pre className="text-stone-300">{`{
+                    <pre className="text-neutral-300">{`{
   "userId": "user_42",
   "itemId": "job_101",
   "itemType": "job",
@@ -837,7 +837,7 @@ LIMIT 20;
   "createdAt": "2026-10-12T08:00:00Z"
 }`}</pre>
                   </div>
-                  <p className="text-xs text-stone-700">
+                  <p className="text-xs text-[#555555]">
                     Batch-hydrate titles and applicant counts from PostgreSQL/Redis at read time. If a
                     job is deleted, hydration naturally filters it out!
                   </p>
@@ -846,29 +846,29 @@ LIMIT 20;
 
               {/* LESSON 20.10 & 20.11 */}
               {(activeLesson === "20.10" || activeLesson === "20.11") && (
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 space-y-4">
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
                     <span>Lesson {activeLesson}</span>
                     <span>•</span>
                     <span>Recommendation Systems</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Multi-Stage Recommendation Pipelines & The Cold-Start Problem
                   </h2>
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     Industrial recommendation systems follow Google's 3-stage model:{" "}
                     <strong>Candidate Generation</strong> (Recall) ➔ <strong>Ranking</strong> (Precision) ➔{" "}
                     <strong>Re-Ranking & Diversity</strong> (Business Constraints).
                   </p>
 
                   {/* Interactive Recommendation Simulator */}
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
-                      <span className="text-xs font-bold text-stone-900 uppercase tracking-wider">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-2">
+                      <span className="text-xs font-bold text-[#111111] uppercase tracking-wider">
                         Interactive 3-Stage Recommender Simulator
                       </span>
                       <div className="flex items-center gap-2">
-                        <label className="text-xs text-stone-700 flex items-center gap-1 cursor-pointer">
+                        <label className="text-xs text-[#555555] flex items-center gap-1 cursor-pointer">
                           <input
                             type="checkbox"
                             checked={hideCompleted}
@@ -877,7 +877,7 @@ LIMIT 20;
                           />
                           Filter Completed Lessons
                         </label>
-                        <label className="text-xs text-stone-700 flex items-center gap-1 cursor-pointer">
+                        <label className="text-xs text-[#555555] flex items-center gap-1 cursor-pointer">
                           <input
                             type="checkbox"
                             checked={diversityFilterEnabled}
@@ -891,7 +891,7 @@ LIMIT 20;
 
                     {/* Weight Sliders */}
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                      <div className="p-2 rounded bg-white border border-stone-200">
+                      <div className="p-2 rounded bg-white border border-[#E5E5E5]">
                         <div className="flex justify-between font-semibold">
                           <span>Relevance:</span>
                           <span className="text-orange-600 font-mono">{wRelevance}</span>
@@ -906,7 +906,7 @@ LIMIT 20;
                           className="w-full accent-orange-600"
                         />
                       </div>
-                      <div className="p-2 rounded bg-white border border-stone-200">
+                      <div className="p-2 rounded bg-white border border-[#E5E5E5]">
                         <div className="flex justify-between font-semibold">
                           <span>Skill Match:</span>
                           <span className="text-orange-600 font-mono">{wSkill}</span>
@@ -921,7 +921,7 @@ LIMIT 20;
                           className="w-full accent-orange-600"
                         />
                       </div>
-                      <div className="p-2 rounded bg-white border border-stone-200">
+                      <div className="p-2 rounded bg-white border border-[#E5E5E5]">
                         <div className="flex justify-between font-semibold">
                           <span>Freshness:</span>
                           <span className="text-orange-600 font-mono">{wFreshness}</span>
@@ -936,7 +936,7 @@ LIMIT 20;
                           className="w-full accent-orange-600"
                         />
                       </div>
-                      <div className="p-2 rounded bg-white border border-stone-200">
+                      <div className="p-2 rounded bg-white border border-[#E5E5E5]">
                         <div className="flex justify-between font-semibold">
                           <span>Popularity:</span>
                           <span className="text-orange-600 font-mono">{wPopularity}</span>
@@ -958,12 +958,12 @@ LIMIT 20;
                       {rankedCandidates.map((item, idx) => (
                         <div
                           key={item.id}
-                          className="p-2 rounded bg-white border border-stone-200 flex items-center justify-between text-xs"
+                          className="p-2 rounded bg-white border border-[#E5E5E5] flex items-center justify-between text-xs"
                         >
                           <div>
-                            <span className="font-bold text-stone-900 mr-2">#{idx + 1}</span>
-                            <span className="font-semibold text-stone-800">{item.title}</span>
-                            <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] bg-stone-100 text-stone-600">
+                            <span className="font-bold text-[#111111] mr-2">#{idx + 1}</span>
+                            <span className="font-semibold text-[#111111]">{item.title}</span>
+                            <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] bg-[#F4F4F5] text-[#555555]">
                               {item.category}
                             </span>
                           </div>
@@ -979,31 +979,31 @@ LIMIT 20;
 
               {/* LESSON 20.12 */}
               {activeLesson === "20.12" && (
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 space-y-4">
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
                     <span>Lesson 20.12</span>
                     <span>•</span>
                     <span>Evaluation</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Evaluating Recommendations: Offline & Online Metrics
                   </h2>
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     Click-Through Rate (CTR) alone is a misleading metric because clickbait distorts
                     user engagement. Balance precision with downstream satisfaction:
                   </p>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                    <div className="p-3 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="font-bold text-stone-900">Offline Metrics</div>
-                      <ul className="mt-1 space-y-1 text-stone-700 list-disc list-inside">
+                    <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="font-bold text-[#111111]">Offline Metrics</div>
+                      <ul className="mt-1 space-y-1 text-[#555555] list-disc list-inside">
                         <li><strong>Precision@K & Recall@K:</strong> Ratio of top-K items that are relevant.</li>
                         <li><strong>NDCG@K:</strong> Rewards relevant items placed near the top.</li>
                         <li><strong>Catalog Coverage:</strong> Prevents recommendation bias to viral content.</li>
                       </ul>
                     </div>
-                    <div className="p-3 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="font-bold text-stone-900">Online & Guardrail Metrics</div>
-                      <ul className="mt-1 space-y-1 text-stone-700 list-disc list-inside">
+                    <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="font-bold text-[#111111]">Online & Guardrail Metrics</div>
+                      <ul className="mt-1 space-y-1 text-[#555555] list-disc list-inside">
                         <li><strong>Lesson Completion Rate:</strong> True metric of learning value.</li>
                         <li><strong>Dismissal Rate:</strong> Fraction of users clicking 'Not Interested'.</li>
                         <li><strong>Latency & Cost:</strong> p95 inference time under 30ms.</li>
@@ -1015,16 +1015,16 @@ LIMIT 20;
 
               {/* LESSON 20.13, 20.14, 20.15 */}
               {(activeLesson === "20.13" || activeLesson === "20.14" || activeLesson === "20.15") && (
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 space-y-4">
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
                     <span>Lesson {activeLesson}</span>
                     <span>•</span>
                     <span>CDN & Content Delivery</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Content Delivery Networks, Invalidation & Signed URLs
                   </h2>
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     Public assets belong on CDN edge caches. Private interview reports and candidate
                     resumes must bypass shared caches and require short-lived HMAC Signed URLs.
                   </p>
@@ -1035,20 +1035,20 @@ LIMIT 20;
 
               {/* LESSON 20.16 */}
               {activeLesson === "20.16" && (
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 space-y-4">
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
                     <span>Lesson 20.16</span>
                     <span>•</span>
                     <span>Case Study</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Integrated Discovery & Delivery Architecture for PrepSpaces
                   </h2>
-                  <p className="text-sm text-stone-700 leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     The complete end-to-end architecture coordinating search, feeds, recommendations,
                     and CDN edge delivery:
                   </p>
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2 text-xs text-stone-700">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs text-[#555555]">
                     <div>• <strong>React Client:</strong> Debounced autocomplete (300ms) + video player (HLS).</div>
                     <div>• <strong>API Gateway:</strong> Tenant authorization checks before issuing search/feed queries.</div>
                     <div>• <strong>Elasticsearch Cluster:</strong> Powers job/course search with BM25 + location filters.</div>
@@ -1077,11 +1077,11 @@ LIMIT 20;
             ===================================================================== */}
         {activeTab === "qa" && (
           <div className="space-y-4">
-            <div className="p-4 rounded-xl bg-white border border-stone-200 mb-6">
-              <h3 className="text-lg font-bold text-stone-900">
+            <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] mb-6">
+              <h3 className="text-lg font-bold text-[#111111]">
                 15 Senior System Design Interview Questions & Model Answers
               </h3>
-              <p className="text-xs text-stone-700 mt-1">
+              <p className="text-xs text-[#555555] mt-1">
                 In-depth architectural justifications covering inverted indexes, fan-out write
                 amplification, vector search, cold-start mitigation, and signed URLs.
               </p>
@@ -1091,22 +1091,22 @@ LIMIT 20;
               {interviewQuestions.map((qa) => (
                 <div
                   key={qa.id}
-                  className="rounded-xl border border-stone-200 bg-white overflow-hidden transition-all"
+                  className="rounded-xl border border-[#E5E5E5] bg-white overflow-hidden transition-all"
                 >
                   <button
                     onClick={() => toggleQA(qa.id)}
-                    className="w-full text-left p-4 flex items-center justify-between gap-3 hover:bg-stone-50 transition-colors"
+                    className="w-full text-left p-4 flex items-center justify-between gap-3 hover:bg-[#FAFAFA] transition-colors"
                   >
                     <div>
-                      <h4 className="text-sm font-bold text-stone-900">{qa.question}</h4>
-                      <p className="text-xs text-stone-700 mt-0.5">{qa.summary}</p>
+                      <h4 className="text-sm font-bold text-[#111111]">{qa.question}</h4>
+                      <p className="text-xs text-[#555555] mt-0.5">{qa.summary}</p>
                     </div>
                     <span className="text-xs font-bold text-orange-600 px-2 py-1 rounded bg-orange-50 border border-orange-200">
                       {expandedQA[qa.id] ? "Collapse" : "Expand"}
                     </span>
                   </button>
                   <AccordionPanel isOpen={Boolean(expandedQA[qa.id])}>
-                    <div className="p-4 border-t border-stone-100 bg-[#faf8f4] text-xs text-stone-800 leading-relaxed font-mono whitespace-pre-wrap">
+                    <div className="p-4 border-t border-[#E5E5E5] bg-[#faf8f4] text-xs text-[#111111] leading-relaxed font-mono whitespace-pre-wrap">
                       {qa.answer}
                     </div>
                   </AccordionPanel>
@@ -1131,9 +1131,9 @@ LIMIT 20;
             ===================================================================== */}
         {activeTab === "assignments" && (
           <div className="space-y-6">
-            <div className="p-4 rounded-xl bg-white border border-stone-200 mb-6">
-              <h3 className="text-lg font-bold text-stone-900">5 Hands-On Production Labs & Deliverables</h3>
-              <p className="text-xs text-stone-700 mt-1">
+            <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] mb-6">
+              <h3 className="text-lg font-bold text-[#111111]">5 Hands-On Production Labs & Deliverables</h3>
+              <p className="text-xs text-[#555555] mt-1">
                 Step-by-step engineering exercises testing search relevancy, indexing pipelines,
                 feed write amplification, recommendation ranking, and CDN caching.
               </p>
@@ -1141,110 +1141,110 @@ LIMIT 20;
 
             <div className="grid grid-cols-1 gap-4">
               {/* LAB 1 */}
-              <div className="p-5 rounded-2xl bg-white border border-stone-200">
+              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5]">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-bold text-orange-600 uppercase tracking-wider">
                     Lab 1 · Search
                   </span>
-                  <span className="text-xs font-mono text-stone-700">Relevance & Filters</span>
+                  <span className="text-xs font-mono text-[#555555]">Relevance & Filters</span>
                 </div>
-                <h4 className="text-base font-bold text-stone-900">
+                <h4 className="text-base font-bold text-[#111111]">
                   Build Job and Course Search Endpoints
                 </h4>
-                <p className="text-xs text-stone-700 mt-1">
+                <p className="text-xs text-[#555555] mt-1">
                   Create search endpoints for title, skills, location, experience, and publication
                   status. Implement relevance ordering with weighted field matches, structured
                   filters, and cursor-based pagination.
                 </p>
-                <div className="mt-3 p-3 rounded-lg bg-stone-50 border border-stone-200 text-xs">
-                  <strong className="text-stone-900">Deliverable:</strong> An API, test dataset, and
+                <div className="mt-3 p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                  <strong className="text-[#111111]">Deliverable:</strong> An API, test dataset, and
                   search quality evaluation containing representative queries with NDCG scoring.
                 </div>
               </div>
 
               {/* LAB 2 */}
-              <div className="p-5 rounded-2xl bg-white border border-stone-200">
+              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5]">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-bold text-orange-600 uppercase tracking-wider">
                     Lab 2 · Indexing
                   </span>
-                  <span className="text-xs font-mono text-stone-700">Transactional Outbox</span>
+                  <span className="text-xs font-mono text-[#555555]">Transactional Outbox</span>
                 </div>
-                <h4 className="text-base font-bold text-stone-900">
+                <h4 className="text-base font-bold text-[#111111]">
                   Build a Reliable Search-Index Pipeline
                 </h4>
-                <p className="text-xs text-stone-700 mt-1">
+                <p className="text-xs text-[#555555] mt-1">
                   Update source records in PostgreSQL, publish change events to a Kafka/Outbox worker,
                   handle duplicate and out-of-order events with version checks, and reconcile stale
                   documents.
                 </p>
-                <div className="mt-3 p-3 rounded-lg bg-stone-50 border border-stone-200 text-xs">
-                  <strong className="text-stone-900">Deliverable:</strong> An indexing pipeline
+                <div className="mt-3 p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                  <strong className="text-[#111111]">Deliverable:</strong> An indexing pipeline
                   demonstrating recovery from worker failures, tombstone deletion handling, and zero
                   stale documents.
                 </div>
               </div>
 
               {/* LAB 3 */}
-              <div className="p-5 rounded-2xl bg-white border border-stone-200">
+              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5]">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-bold text-orange-600 uppercase tracking-wider">
                     Lab 3 · Feeds
                   </span>
-                  <span className="text-xs font-mono text-stone-700">Write Amplification</span>
+                  <span className="text-xs font-mono text-[#555555]">Write Amplification</span>
                 </div>
-                <h4 className="text-base font-bold text-stone-900">
+                <h4 className="text-base font-bold text-[#111111]">
                   Compare Feed Generation Strategies Under Load
                 </h4>
-                <p className="text-xs text-stone-700 mt-1">
+                <p className="text-xs text-[#555555] mt-1">
                   Model fan-out-on-write, fan-out-on-read, and a hybrid system for users following
                   popular courses and enterprise job boards. Test with a simulated 200k follower blast.
                 </p>
-                <div className="mt-3 p-3 rounded-lg bg-stone-50 border border-stone-200 text-xs">
-                  <strong className="text-stone-900">Deliverable:</strong> A capacity report covering
+                <div className="mt-3 p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                  <strong className="text-[#111111]">Deliverable:</strong> A capacity report covering
                   write amplification, feed retrieval latency, Redis RAM footprint, and publication
                   backlogs.
                 </div>
               </div>
 
               {/* LAB 4 */}
-              <div className="p-5 rounded-2xl bg-white border border-stone-200">
+              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5]">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-bold text-orange-600 uppercase tracking-wider">
                     Lab 4 · Recommendations
                   </span>
-                  <span className="text-xs font-mono text-stone-700">Candidate Generation & Diversity</span>
+                  <span className="text-xs font-mono text-[#555555]">Candidate Generation & Diversity</span>
                 </div>
-                <h4 className="text-base font-bold text-stone-900">
+                <h4 className="text-base font-bold text-[#111111]">
                   Build a Rule-Based Recommendation Engine
                 </h4>
-                <p className="text-xs text-stone-700 mt-1">
+                <p className="text-xs text-[#555555] mt-1">
                   Recommend lessons from stated skill goals, completed courses, and topic
                   compatibility. Apply hard eligibility filtering and category diversity throttling.
                 </p>
-                <div className="mt-3 p-3 rounded-lg bg-stone-50 border border-stone-200 text-xs">
-                  <strong className="text-stone-900">Deliverable:</strong> A candidate-generation
+                <div className="mt-3 p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                  <strong className="text-[#111111]">Deliverable:</strong> A candidate-generation
                   pipeline, ranking formula, and offline evaluation dataset with Precision@K metrics.
                 </div>
               </div>
 
               {/* LAB 5 */}
-              <div className="p-5 rounded-2xl bg-white border border-stone-200">
+              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5]">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-bold text-orange-600 uppercase tracking-wider">
                     Lab 5 · CDN Security
                   </span>
-                  <span className="text-xs font-mono text-stone-700">Edge Caching & Signed URLs</span>
+                  <span className="text-xs font-mono text-[#555555]">Edge Caching & Signed URLs</span>
                 </div>
-                <h4 className="text-base font-bold text-stone-900">
+                <h4 className="text-base font-bold text-[#111111]">
                   Design a Safe Content-Delivery Policy
                 </h4>
-                <p className="text-xs text-stone-700 mt-1">
+                <p className="text-xs text-[#555555] mt-1">
                   Configure caching policies for public course thumbnails, versioned frontend bundles,
                   and confidential interview evaluation reports. Implement HMAC signed URL validation.
                 </p>
-                <div className="mt-3 p-3 rounded-lg bg-stone-50 border border-stone-200 text-xs">
-                  <strong className="text-stone-900">Deliverable:</strong> A cache policy table
+                <div className="mt-3 p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                  <strong className="text-[#111111]">Deliverable:</strong> A cache policy table
                   covering cache keys, TTLs, invalidation rules, and signed download verification.
                 </div>
               </div>
@@ -1256,18 +1256,18 @@ LIMIT 20;
             TAB 5: KNOWLEDGE CHECK QUIZ (7 QUESTIONS)
             ===================================================================== */}
         {activeTab === "assessment" && (
-          <div className="p-6 rounded-2xl bg-white border border-stone-200 space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
+          <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
               <div>
-                <h3 className="text-xl font-bold text-stone-900">Module 20 Knowledge Check</h3>
-                <p className="text-xs text-stone-700 mt-0.5">
+                <h3 className="text-xl font-bold text-[#111111]">Module 20 Knowledge Check</h3>
+                <p className="text-xs text-[#555555] mt-0.5">
                   7 questions assessing inverted indexes, fan-out trade-offs, candidate generation,
                   tenant eligibility, and CDN cache keys.
                 </p>
               </div>
               {quizSubmitted && (
                 <div className="flex items-center gap-3">
-                  <span className="text-sm font-bold text-stone-900">
+                  <span className="text-sm font-bold text-[#111111]">
                     Your Score:{" "}
                     <span className="text-orange-600 font-mono">
                       {calculateScore()} / {quizQuestions.length}
@@ -1275,7 +1275,7 @@ LIMIT 20;
                   </span>
                   <button
                     onClick={resetQuiz}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-stone-800 transition-colors"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#111111] transition-colors"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     Reset Quiz
@@ -1289,21 +1289,21 @@ LIMIT 20;
                 const selected = selectedAnswers[q.id];
                 const isCorrect = selected === q.correctIndex;
                 return (
-                  <div key={q.id} className="p-4 rounded-xl border border-stone-200 bg-[#faf8f4]">
-                    <h4 className="text-sm font-bold text-stone-900 mb-3">{q.question}</h4>
+                  <div key={q.id} className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                    <h4 className="text-sm font-bold text-[#111111] mb-3">{q.question}</h4>
                     <div className="space-y-2">
                       {q.options.map((opt, optIdx) => {
-                        let btnStyle = "border-stone-200 bg-white text-stone-800 hover:bg-stone-50";
+                        let btnStyle = "border-[#E5E5E5] bg-white text-[#111111] hover:bg-[#FAFAFA]";
                         if (quizSubmitted) {
                           if (optIdx === q.correctIndex) {
                             btnStyle = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
                           } else if (selected === optIdx) {
                             btnStyle = "border-rose-500 bg-rose-50 text-rose-900";
                           } else {
-                            btnStyle = "border-stone-200 bg-white text-stone-500 opacity-60";
+                            btnStyle = "border-[#E5E5E5] bg-white text-[#6B6B6B] opacity-60";
                           }
                         } else if (selected === optIdx) {
-                          btnStyle = "border-stone-900 bg-stone-900 text-white font-medium";
+                          btnStyle = "border-[#111111] bg-[#111111] text-white font-medium";
                         }
 
                         return (
@@ -1338,21 +1338,21 @@ LIMIT 20;
             </div>
 
             {!quizSubmitted ? (
-              <div className="flex justify-end pt-4 border-t border-stone-200">
+              <div className="flex justify-end pt-4 border-t border-[#E5E5E5]">
                 <button
                   onClick={() => setQuizSubmitted(true)}
                   disabled={Object.keys(selectedAnswers).length < quizQuestions.length}
                   className={`px-6 py-2.5 rounded-xl text-xs font-bold text-white transition-all shadow-sm ${
                     Object.keys(selectedAnswers).length === quizQuestions.length
                       ? "bg-orange-600 hover:bg-orange-700 cursor-pointer"
-                      : "bg-stone-300 cursor-not-allowed"
+                      : "bg-[#D4D4D8] cursor-not-allowed"
                   }`}
                 >
                   Submit Answers & View Explanations
                 </button>
               </div>
             ) : (
-              <div className="p-4 rounded-xl bg-stone-100 text-center text-xs text-stone-700 font-medium">
+              <div className="p-4 rounded-xl bg-[#F4F4F5] text-center text-xs text-[#555555] font-medium">
                 {calculateScore() === quizQuestions.length ? (
                   <span className="text-emerald-700 font-bold">
                     🎉 Outstanding! You mastered search, feeds, recommendations, and CDN delivery!
@@ -1370,19 +1370,19 @@ LIMIT 20;
             ===================================================================== */}
         {activeTab === "reading" && (
           <div className="space-y-6">
-            <div className="p-4 rounded-xl bg-white border border-stone-200 mb-6">
-              <h3 className="text-lg font-bold text-stone-900">Recommended Technical Reading</h3>
-              <p className="text-xs text-stone-700 mt-1">
+            <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] mb-6">
+              <h3 className="text-lg font-bold text-[#111111]">Recommended Technical Reading</h3>
+              <p className="text-xs text-[#555555] mt-1">
                 Official specifications and engineering guides for inverted indexing, recommendations,
                 and edge delivery.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="p-4 rounded-xl bg-white border border-stone-200 flex flex-col justify-between">
+              <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] flex flex-col justify-between">
                 <div>
-                  <h4 className="text-sm font-bold text-stone-900">Elasticsearch — Query and Filter Context</h4>
-                  <p className="text-xs text-stone-700 mt-1">
+                  <h4 className="text-sm font-bold text-[#111111]">Elasticsearch — Query and Filter Context</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Learn relevance scores, query context, filters, and the mechanics of ranking
                     searchable documents.
                   </p>
@@ -1392,17 +1392,17 @@ LIMIT 20;
                     href="https://www.elastic.co/docs/reference/query-languages/query-dsl/query-filter-context"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-900 text-white hover:bg-stone-800"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111111] text-white hover:bg-[#262626]"
                   >
                     Read Query & Filter Guide <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-white border border-stone-200 flex flex-col justify-between">
+              <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] flex flex-col justify-between">
                 <div>
-                  <h4 className="text-sm font-bold text-stone-900">Google — Recommendation Systems</h4>
-                  <p className="text-xs text-stone-700 mt-1">
+                  <h4 className="text-sm font-bold text-[#111111]">Google — Recommendation Systems</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Explore candidate generation, content-based filtering, collaborative filtering,
                     and embedding representations.
                   </p>
@@ -1412,17 +1412,17 @@ LIMIT 20;
                     href="https://developers.google.com/machine-learning/recommendation/overview/candidate-generation"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-900 text-white hover:bg-stone-800"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111111] text-white hover:bg-[#262626]"
                   >
                     Read Candidate Generation Guide <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-white border border-stone-200 flex flex-col justify-between">
+              <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] flex flex-col justify-between">
                 <div>
-                  <h4 className="text-sm font-bold text-stone-900">Cloudflare — CDN Caching Docs</h4>
-                  <p className="text-xs text-stone-700 mt-1">
+                  <h4 className="text-sm font-bold text-[#111111]">Cloudflare — CDN Caching Docs</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Study cache rules, browser and edge TTLs, cache keys, and methods for optimizing
                     origin traffic.
                   </p>
@@ -1432,17 +1432,17 @@ LIMIT 20;
                     href="https://developers.cloudflare.com/cache/"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-900 text-white hover:bg-stone-800"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111111] text-white hover:bg-[#262626]"
                   >
                     Read CDN Caching Docs <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-white border border-stone-200 flex flex-col justify-between">
+              <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] flex flex-col justify-between">
                 <div>
-                  <h4 className="text-sm font-bold text-stone-900">Redis — Sorted Sets & Leaderboards</h4>
-                  <p className="text-xs text-stone-700 mt-1">
+                  <h4 className="text-sm font-bold text-[#111111]">Redis — Sorted Sets & Leaderboards</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Understand ordered data structures that support ranked lists, top-N retrieval,
                     and frequently updated feeds.
                   </p>
@@ -1452,17 +1452,17 @@ LIMIT 20;
                     href="https://redis.io/docs/latest/develop/data-types/sorted-sets/"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-900 text-white hover:bg-stone-800"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111111] text-white hover:bg-[#262626]"
                   >
                     Read Sorted Sets Guide <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-white border border-stone-200 flex flex-col justify-between md:col-span-2">
+              <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] flex flex-col justify-between md:col-span-2">
                 <div>
-                  <h4 className="text-sm font-bold text-stone-900">PostgreSQL — Full-Text Search</h4>
-                  <p className="text-xs text-stone-700 mt-1">
+                  <h4 className="text-sm font-bold text-[#111111]">PostgreSQL — Full-Text Search</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Explore native text-search functions and operators (tsvector, tsquery, GIN
                     indexes) when search can be implemented alongside relational data.
                   </p>
@@ -1472,7 +1472,7 @@ LIMIT 20;
                     href="https://www.postgresql.org/docs/current/functions-textsearch.html"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-900 text-white hover:bg-stone-800"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111111] text-white hover:bg-[#262626]"
                   >
                     Read PostgreSQL FTS Docs <ExternalLink className="w-3 h-3" />
                   </a>
@@ -1485,17 +1485,17 @@ LIMIT 20;
         {/* =====================================================================
             MODULE COMPLETION BANNER
             ===================================================================== */}
-        <div className="mt-12 p-6 rounded-2xl bg-[#faf8f4] border border-stone-200">
+        <div className="mt-12 p-6 rounded-2xl bg-[#faf8f4] border border-[#E5E5E5]">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                 Module 20 Completion Criteria Met
               </div>
-              <h3 className="text-lg font-bold text-stone-900">
+              <h3 className="text-lg font-bold text-[#111111]">
                 You Have Mastered Search, Feeds, Recommendations & Content Delivery
               </h3>
-              <p className="text-xs text-stone-700 mt-1 max-w-2xl leading-relaxed">
+              <p className="text-xs text-[#555555] mt-1 max-w-2xl leading-relaxed">
                 You now possess the complete architecture to index millions of records with inverted
                 indexes, engineer hybrid fan-out feeds, build multi-stage recommendation pipelines,
                 and securely deliver edge-cached media and signed reports worldwide.
@@ -1504,14 +1504,14 @@ LIMIT 20;
             <div className="flex flex-wrap items-center gap-3">
               <button
                 onClick={() => navigate("/learning/system-design/realtime")}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-stone-300 text-stone-700 hover:bg-stone-100 transition-colors"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-[#D4D4D8] text-[#555555] hover:bg-[#F4F4F5] transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 Previous: Module 19 (Real-Time Systems)
               </button>
               <button
                 onClick={() => navigate("/learning/system-design/ai-systems")}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#f97316] text-white shadow-xs hover:bg-[#ea580c] transition cursor-pointer"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#FF6B2C] text-white shadow-xs hover:bg-[#C2410C] transition cursor-pointer"
               >
                 <span>Next: Module 21 (AI Systems & Inference)</span>
                 <ArrowRight className="w-3.5 h-3.5" />

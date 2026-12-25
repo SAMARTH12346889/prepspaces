@@ -368,7 +368,7 @@ Mapping Analysis:
     return <ModuleErrorState track="os" currentModuleId="virtualization" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col font-sans selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-orange-500 selection:text-white">
 
       {/* Main Container */}
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -379,7 +379,7 @@ return (
       />
 
         {/* Module Header / Hero Banner */}
-        <div className="mb-8 p-6 sm:p-8 rounded-3xl bg-white border border-[#e7e3da] shadow-xs relative overflow-hidden">
+        <div className="mb-8 p-6 sm:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs relative overflow-hidden">
           <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-orange-100/60 via-amber-50/40 to-transparent rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
 
           <div className="relative z-10">
@@ -388,8 +388,8 @@ return (
                 <BookOpen size={12} className="text-orange-600" />
                 Module 12 · Advanced Systems Engineering
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-stone-100 text-stone-700 border border-stone-200">
-                <Box size={12} className="text-stone-600" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
+                <Box size={12} className="text-[#555555]" />
                 Virtualization & Isolation
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
@@ -398,40 +398,40 @@ return (
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#18181b]">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#111111]">
               Advanced Memory, Virtual Machines and Containers
             </h1>
 
-            <p className="mt-3 text-base sm:text-lg text-stone-600 max-w-4xl leading-relaxed">
+            <p className="mt-3 text-base sm:text-lg text-[#555555] max-w-4xl leading-relaxed">
               Scale memory management from single operating systems to cloud virtualization and containerized workloads.
               Master memory-mapped I/O, huge pages, NUMA architectures, hypervisor two-stage address translation (EPT/NPT),
               Linux namespaces, cgroup v2 resource limits, and why containers OOM kill when physical host RAM is abundant.
             </p>
 
             {/* Quick Metrics Bar */}
-            <div className="mt-6 pt-6 border-t border-stone-200/80 grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div className="mt-6 pt-6 border-t border-[#E5E5E5]/80 grid grid-cols-2 sm:grid-cols-4 gap-4">
               <div>
-                <div className="text-xs font-mono text-stone-500 uppercase tracking-wider">Lessons Covered</div>
-                <div className="text-base font-bold text-stone-900 mt-0.5">8 In-Depth Topics</div>
+                <div className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">Lessons Covered</div>
+                <div className="text-base font-bold text-[#111111] mt-0.5">8 In-Depth Topics</div>
               </div>
               <div>
-                <div className="text-xs font-mono text-stone-500 uppercase tracking-wider">Isolation Models</div>
+                <div className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">Isolation Models</div>
                 <div className="text-base font-bold text-orange-600 mt-0.5">VMs vs Containers</div>
               </div>
               <div>
-                <div className="text-xs font-mono text-stone-500 uppercase tracking-wider">Interactive Engines</div>
-                <div className="text-base font-bold text-stone-900 mt-0.5">5 Visual Simulators</div>
+                <div className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">Interactive Engines</div>
+                <div className="text-base font-bold text-[#111111] mt-0.5">5 Visual Simulators</div>
               </div>
               <div>
-                <div className="text-xs font-mono text-stone-500 uppercase tracking-wider">Hands-on Lab</div>
-                <div className="text-base font-bold text-stone-900 mt-0.5">Docker cgroup OOM</div>
+                <div className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">Hands-on Lab</div>
+                <div className="text-base font-bold text-[#111111] mt-0.5">Docker cgroup OOM</div>
               </div>
             </div>
           </div>
         </div>
 
         {/* Tab Switcher Navigation */}
-        <div className="flex border-b border-[#e7e3da] mb-8 space-x-2 sm:space-x-4 overflow-x-auto">
+        <div className="flex border-b border-[#E5E5E5] mb-8 space-x-2 sm:space-x-4 overflow-x-auto">
           {[
             { id: "theory", label: "Curriculum & Lessons", icon: BookOpen },
             { id: "interactive-lab", label: "Interactive Simulators", icon: Sliders },
@@ -447,7 +447,7 @@ return (
                 className={`flex items-center gap-2 py-3 px-4 font-medium text-sm border-b-2 transition-all whitespace-nowrap ${
                   isActive
                     ? "border-orange-600 text-orange-600 font-bold"
-                    : "border-transparent text-stone-600 hover:text-stone-900 hover:border-stone-300"
+                    : "border-transparent text-[#555555] hover:text-[#111111] hover:border-[#D4D4D8]"
                 }`}
               >
                 <Icon size={16} />
@@ -455,7 +455,7 @@ return (
                 {tab.badge && (
                   <span
                     className={`ml-1.5 px-2 py-0.5 text-xs rounded-full font-mono ${
-                      isActive ? "bg-orange-100 text-orange-700" : "bg-stone-100 text-stone-600"
+                      isActive ? "bg-orange-100 text-orange-700" : "bg-[#F4F4F5] text-[#555555]"
                     }`}
                   >
                     {tab.badge}
@@ -472,22 +472,22 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-10">
             {/* Lesson 1: MMIO and Shared Memory */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 font-bold font-mono">
                   01
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Memory-Mapped I/O and Shared Memory
                   </h2>
-                  <p className="text-xs font-mono text-stone-500 uppercase tracking-wider">
+                  <p className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">
                     MMIO vs File Mappings · mmap Flags · Synchronization · SIGBUS Safety
                   </p>
                 </div>
               </div>
 
-              <div className="prose prose-stone max-w-none text-stone-700 space-y-4 text-sm sm:text-base leading-relaxed">
+              <div className="prose prose-stone max-w-none text-[#555555] space-y-4 text-sm sm:text-base leading-relaxed">
                 <p>
                   <strong>Memory-Mapped I/O (MMIO)</strong> allows the CPU to communicate with hardware device
                   registers using standard memory instructions (<code className="font-mono text-xs">MOV</code>, load,
@@ -498,34 +498,34 @@ return (
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <h3 className="text-sm font-bold text-stone-900 flex items-center gap-2 mb-1.5">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <h3 className="text-sm font-bold text-[#111111] flex items-center gap-2 mb-1.5">
                       <Share2 size={16} className="text-orange-600" />
                       MAP_SHARED
                     </h3>
-                    <p className="text-xs text-stone-600 leading-relaxed">
+                    <p className="text-xs text-[#555555] leading-relaxed">
                       Writes to memory are visible to other processes mapping the same object and are flushed back to the
                       underlying storage file. Requires process-shared mutexes or atomic operations for race-free updates.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <h3 className="text-sm font-bold text-stone-900 flex items-center gap-2 mb-1.5">
-                      <Lock size={16} className="text-blue-600" />
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <h3 className="text-sm font-bold text-[#111111] flex items-center gap-2 mb-1.5">
+                      <Lock size={16} className="text-[#111111]" />
                       MAP_PRIVATE
                     </h3>
-                    <p className="text-xs text-stone-600 leading-relaxed">
+                    <p className="text-xs text-[#555555] leading-relaxed">
                       Creates a Copy-On-Write (COW) mapping. Reads access the underlying file directly; modifications
                       create a private anonymous frame invisible to other processes and never written back to disk.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <h3 className="text-sm font-bold text-stone-900 flex items-center gap-2 mb-1.5">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <h3 className="text-sm font-bold text-[#111111] flex items-center gap-2 mb-1.5">
                       <Binary size={16} className="text-emerald-600" />
                       MAP_ANONYMOUS
                     </h3>
-                    <p className="text-xs text-stone-600 leading-relaxed">
+                    <p className="text-xs text-[#555555] leading-relaxed">
                       Memory is not backed by any filesystem file (<code className="font-mono text-xs">fd = -1</code>).
                       Used by memory allocators (<code className="font-mono text-xs">malloc</code>) for heap regions and
                       zero-filled pages on demand.
@@ -533,7 +533,7 @@ return (
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#1e1e24] text-stone-200 font-mono text-xs border border-stone-800">
+                <div className="p-4 rounded-2xl bg-[#1e1e24] text-neutral-200 font-mono text-xs border border-[#111111]">
                   <div className="text-orange-400 font-bold mb-2">// C Program: Inspecting mmap() File Mapping</div>
                   <pre>{`#define _POSIX_C_SOURCE 200809L
 #include <fcntl.h>
@@ -568,35 +568,35 @@ int main(void) {
             </section>
 
             {/* Lesson 2: Huge Pages and NUMA */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 font-bold font-mono">
                   02
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Huge Pages, NUMA and Memory Locality
                   </h2>
-                  <p className="text-xs font-mono text-stone-500 uppercase tracking-wider">
+                  <p className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">
                     TLB Reach · 2MB / 1GB Pages · Non-Uniform Memory Access · First-Touch Allocation
                   </p>
                 </div>
               </div>
 
-              <div className="prose prose-stone max-w-none text-stone-700 space-y-4 text-sm sm:text-base leading-relaxed">
+              <div className="prose prose-stone max-w-none text-[#555555] space-y-4 text-sm sm:text-base leading-relaxed">
                 <p>
                   Modern x86-64 processors default to <strong>4 KiB pages</strong>. For massive in-memory databases
                   (PostgreSQL, Redis) and virtualization hypervisors, 4 KiB pages create a severe performance bottleneck:
                 </p>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 my-4 text-xs sm:text-sm font-mono space-y-2">
-                  <div className="font-bold text-stone-900 font-sans">The TLB Reach Mathematical Calculation:</div>
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] my-4 text-xs sm:text-sm font-mono space-y-2">
+                  <div className="font-bold text-[#111111] font-sans">The TLB Reach Mathematical Calculation:</div>
                   <div>• With 1,024 L2 TLB entries and 4 KiB pages: TLB Reach = 1,024 × 4 KiB = <strong>4 MiB</strong></div>
                   <div>• With 1,024 L2 TLB entries and 2 MiB pages: TLB Reach = 1,024 × 2 MiB = <strong>2 GiB (512x increase!)</strong></div>
                   <div>• With 1,024 L2 TLB entries and 1 GiB pages: TLB Reach = 1,024 × 1 GiB = <strong>1,024 GiB (1 TiB!)</strong></div>
                 </div>
 
-                <h3 className="text-lg font-bold text-stone-900 mt-6">
+                <h3 className="text-lg font-bold text-[#111111] mt-6">
                   NUMA Architecture & First-Touch Policy
                 </h3>
                 <p>
@@ -606,18 +606,18 @@ int main(void) {
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-4">
-                  <div className="p-4 rounded-2xl bg-blue-50 border border-blue-200 text-xs sm:text-sm">
-                    <div className="font-bold text-blue-900 mb-1">First-Touch Allocation Rule</div>
-                    <p className="text-blue-800">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm">
+                    <div className="font-bold text-[#111111] mb-1">First-Touch Allocation Rule</div>
+                    <p className="text-[#111111]">
                       When <code className="font-mono">malloc()</code> is called, Linux allocates virtual address space only.
                       Physical memory is not mapped until the first thread touches (writes to) the page. By default, Linux allocates
                       the physical frame on the NUMA node where the faulting thread is currently scheduled!
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs sm:text-sm">
-                    <div className="font-bold text-stone-900 mb-1">NUMA Optimization Tools</div>
-                    <p className="text-stone-700">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm">
+                    <div className="font-bold text-[#111111] mb-1">NUMA Optimization Tools</div>
+                    <p className="text-[#555555]">
                       Use <code className="font-mono font-bold">numactl --cpunodebind=0 --membind=0 ./app</code> to pin threads and
                       memory allocations to the same socket, eliminating cross-socket interconnect thrashing.
                     </p>
@@ -627,22 +627,22 @@ int main(void) {
             </section>
 
             {/* Lesson 3: Hardware Virtualization and Hypervisors */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 font-bold font-mono">
                   03
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Hardware-Assisted Virtualization & Hypervisors
                   </h2>
-                  <p className="text-xs font-mono text-stone-500 uppercase tracking-wider">
+                  <p className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">
                     Type 1 vs Type 2 · VM Exits · Extended Page Tables (EPT) · Nested Page Tables (NPT)
                   </p>
                 </div>
               </div>
 
-              <div className="prose prose-stone max-w-none text-stone-700 space-y-4 text-sm sm:text-base leading-relaxed">
+              <div className="prose prose-stone max-w-none text-[#555555] space-y-4 text-sm sm:text-base leading-relaxed">
                 <p>
                   Hardware virtualization (Intel VT-x / AMD-V) introduces new CPU operational modes:
                   <strong>VMX Root Operation</strong> (where the hypervisor executes with full hardware control) and
@@ -650,33 +650,33 @@ int main(void) {
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <div className="font-bold text-sm text-stone-900">Type 1 Hypervisor (Bare-Metal)</div>
-                    <p className="text-xs text-stone-600 mt-1">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="font-bold text-sm text-[#111111]">Type 1 Hypervisor (Bare-Metal)</div>
+                    <p className="text-xs text-[#555555] mt-1">
                       Runs directly on physical server hardware as the primary OS/kernel (e.g. VMware ESXi, KVM, Xen).
                       Provides lowest virtualization latency and enterprise multitenancy isolation.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <div className="font-bold text-sm text-stone-900">Type 2 Hypervisor (Hosted)</div>
-                    <p className="text-xs text-stone-600 mt-1">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="font-bold text-sm text-[#111111]">Type 2 Hypervisor (Hosted)</div>
+                    <p className="text-xs text-[#555555] mt-1">
                       Runs as an application inside a host operating system (e.g. VirtualBox, VMware Workstation).
                       Subject to host OS scheduling latency, buffer double-caching, and context-switch overhead.
                     </p>
                   </div>
                 </div>
 
-                <h3 className="text-lg font-bold text-stone-900 mt-6">
+                <h3 className="text-lg font-bold text-[#111111] mt-6">
                   Two-Stage Address Translation (GVA → GPA → HPA)
                 </h3>
                 <p>
                   In a virtual machine, memory addresses must be translated twice:
                 </p>
-                <div className="p-5 rounded-2xl bg-[#1e1e24] text-stone-200 font-mono text-xs sm:text-sm space-y-2 border border-stone-800">
+                <div className="p-5 rounded-2xl bg-[#1e1e24] text-neutral-200 font-mono text-xs sm:text-sm space-y-2 border border-[#111111]">
                   <div className="text-amber-300 font-bold">1. Guest Virtual Address (GVA) → Guest Physical Address (GPA)</div>
-                  <div className="text-stone-400 pl-4">Managed by guest OS page tables referenced by Guest CR3 register.</div>
+                  <div className="text-neutral-400 pl-4">Managed by guest OS page tables referenced by Guest CR3 register.</div>
                   <div className="text-amber-300 font-bold">2. Guest Physical Address (GPA) → Host Physical Address (HPA)</div>
-                  <div className="text-stone-400 pl-4">Managed by hardware Extended Page Tables (Intel EPT / AMD NPT) referenced by EPTP register.</div>
+                  <div className="text-neutral-400 pl-4">Managed by hardware Extended Page Tables (Intel EPT / AMD NPT) referenced by EPTP register.</div>
                 </div>
                 <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900">
                   <strong>The 2D Page Walk Overhead:</strong> Without hardware TLB caching, a single guest memory access can
@@ -687,58 +687,58 @@ int main(void) {
             </section>
 
             {/* Lesson 4: Virtual Machines vs Containers */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 font-bold font-mono">
                   04
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Virtual Machines versus Containers
                   </h2>
-                  <p className="text-xs font-mono text-stone-500 uppercase tracking-wider">
+                  <p className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">
                     Separate Kernel vs Shared Kernel · Isolation Boundaries · Overhead · Attack Surfaces
                   </p>
                 </div>
               </div>
 
-              <div className="prose prose-stone max-w-none text-stone-700 space-y-4 text-sm sm:text-base leading-relaxed">
+              <div className="prose prose-stone max-w-none text-[#555555] space-y-4 text-sm sm:text-base leading-relaxed">
                 <p>
                   The fundamental architectural difference lies at the kernel boundary:
                 </p>
 
                 <div className="overflow-x-auto my-6">
-                  <table className="min-w-full text-xs sm:text-sm border border-stone-200 rounded-xl overflow-hidden">
-                    <thead className="bg-stone-100 text-stone-900 font-bold font-mono">
+                  <table className="min-w-full text-xs sm:text-sm border border-[#E5E5E5] rounded-xl overflow-hidden">
+                    <thead className="bg-[#F4F4F5] text-[#111111] font-bold font-mono">
                       <tr>
-                        <th className="py-2.5 px-3 text-left border-b border-stone-200">Dimension</th>
-                        <th className="py-2.5 px-3 text-left border-b border-stone-200">Virtual Machine (VM)</th>
-                        <th className="py-2.5 px-3 text-left border-b border-stone-200">Container (Docker / OCI)</th>
+                        <th className="py-2.5 px-3 text-left border-b border-[#E5E5E5]">Dimension</th>
+                        <th className="py-2.5 px-3 text-left border-b border-[#E5E5E5]">Virtual Machine (VM)</th>
+                        <th className="py-2.5 px-3 text-left border-b border-[#E5E5E5]">Container (Docker / OCI)</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200 text-stone-700">
-                      <tr className="hover:bg-stone-50">
-                        <td className="py-2.5 px-3 font-bold text-stone-900 font-mono">Kernel Model</td>
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
+                      <tr className="hover:bg-[#FAFAFA]">
+                        <td className="py-2.5 px-3 font-bold text-[#111111] font-mono">Kernel Model</td>
                         <td className="py-2.5 px-3">Separate guest OS kernel per instance</td>
                         <td className="py-2.5 px-3 font-semibold text-orange-600">Shared host Linux kernel</td>
                       </tr>
-                      <tr className="hover:bg-stone-50">
-                        <td className="py-2.5 px-3 font-bold text-stone-900 font-mono">Isolation Mechanism</td>
+                      <tr className="hover:bg-[#FAFAFA]">
+                        <td className="py-2.5 px-3 font-bold text-[#111111] font-mono">Isolation Mechanism</td>
                         <td className="py-2.5 px-3">Hardware virtualization (VT-x, EPT, hypervisor)</td>
                         <td className="py-2.5 px-3">Linux namespaces, cgroups v2, seccomp, AppArmor</td>
                       </tr>
-                      <tr className="hover:bg-stone-50">
-                        <td className="py-2.5 px-3 font-bold text-stone-900 font-mono">Startup Time</td>
+                      <tr className="hover:bg-[#FAFAFA]">
+                        <td className="py-2.5 px-3 font-bold text-[#111111] font-mono">Startup Time</td>
                         <td className="py-2.5 px-3">10–60 seconds (full OS boot)</td>
                         <td className="py-2.5 px-3 font-semibold text-emerald-600">50–500 milliseconds (direct process spawn)</td>
                       </tr>
-                      <tr className="hover:bg-stone-50">
-                        <td className="py-2.5 px-3 font-bold text-stone-900 font-mono">Memory Overhead</td>
+                      <tr className="hover:bg-[#FAFAFA]">
+                        <td className="py-2.5 px-3 font-bold text-[#111111] font-mono">Memory Overhead</td>
                         <td className="py-2.5 px-3">500MB – 2GB baseline for guest OS and buffers</td>
                         <td className="py-2.5 px-3">Few megabytes (only application processes)</td>
                       </tr>
-                      <tr className="hover:bg-stone-50">
-                        <td className="py-2.5 px-3 font-bold text-stone-900 font-mono">Attack Surface</td>
+                      <tr className="hover:bg-[#FAFAFA]">
+                        <td className="py-2.5 px-3 font-bold text-[#111111] font-mono">Attack Surface</td>
                         <td className="py-2.5 px-3">Hypervisor trap interface (hard to escape)</td>
                         <td className="py-2.5 px-3 font-semibold text-rose-600">300+ Linux system calls on shared host kernel</td>
                       </tr>
@@ -746,7 +746,7 @@ int main(void) {
                   </table>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs sm:text-sm text-stone-700">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm text-[#555555]">
                   <strong>Docker's Architectural Role:</strong> Docker is not a hypervisor. A container image is simply a
                   tarball of root filesystem layers with metadata. The Docker runtime uses standard Linux kernel primitives—
                   specifically <strong>namespaces</strong> and <strong>cgroups</strong>—to execute the process natively on
@@ -756,33 +756,33 @@ int main(void) {
             </section>
 
             {/* Lesson 5: Linux Namespaces and cgroups */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 font-bold font-mono">
                   05
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Linux Namespaces and Control Groups (cgroups v2)
                   </h2>
-                  <p className="text-xs font-mono text-stone-500 uppercase tracking-wider">
+                  <p className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">
                     7 Namespace Types · Resource Accounting · memory.max vs memory.high · cpu.max
                   </p>
                 </div>
               </div>
 
-              <div className="prose prose-stone max-w-none text-stone-700 space-y-4 text-sm sm:text-base leading-relaxed">
+              <div className="prose prose-stone max-w-none text-[#555555] space-y-4 text-sm sm:text-base leading-relaxed">
                 <p>
                   Containers rely on two completely independent Linux kernel subsystems:
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <h3 className="text-sm font-bold text-stone-900 flex items-center gap-2 mb-2">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <h3 className="text-sm font-bold text-[#111111] flex items-center gap-2 mb-2">
                       <Eye size={16} className="text-orange-600" />
                       Namespaces: What a Process Can SEE
                     </h3>
-                    <ul className="text-xs space-y-1 text-stone-600 list-disc list-inside">
+                    <ul className="text-xs space-y-1 text-[#555555] list-disc list-inside">
                       <li><strong>PID:</strong> Container process thinks it is PID 1 (init); host sees real PID (e.g. 48212).</li>
                       <li><strong>Mount (mnt):</strong> Private root filesystem view isolated from host storage.</li>
                       <li><strong>Network (net):</strong> Dedicated virtual network interfaces (<code className="font-mono text-xs">eth0</code>), IP address, and iptables.</li>
@@ -793,18 +793,18 @@ int main(void) {
                     </ul>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <h3 className="text-sm font-bold text-stone-900 flex items-center gap-2 mb-2">
-                      <Sliders size={16} className="text-blue-600" />
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <h3 className="text-sm font-bold text-[#111111] flex items-center gap-2 mb-2">
+                      <Sliders size={16} className="text-[#111111]" />
                       Cgroups v2: What a Process Can USE
                     </h3>
-                    <ul className="text-xs space-y-1.5 text-stone-600 font-mono">
-                      <li><strong className="text-stone-900 font-sans">memory.current:</strong> Current bytes charged to cgroup.</li>
-                      <li><strong className="text-stone-900 font-sans">memory.max:</strong> Hard ceiling. Crossing triggers OOM kill!</li>
-                      <li><strong className="text-stone-900 font-sans">memory.high:</strong> Throttle threshold for proactive reclaim.</li>
-                      <li><strong className="text-stone-900 font-sans">memory.events:</strong> Counters for oom, oom_kill, max, high.</li>
-                      <li><strong className="text-stone-900 font-sans">cpu.max:</strong> Bandwidth quota (e.g. 50000 100000 = 0.5 cores).</li>
-                      <li><strong className="text-stone-900 font-sans">pids.max:</strong> Fork bomb protection (limits thread count).</li>
+                    <ul className="text-xs space-y-1.5 text-[#555555] font-mono">
+                      <li><strong className="text-[#111111] font-sans">memory.current:</strong> Current bytes charged to cgroup.</li>
+                      <li><strong className="text-[#111111] font-sans">memory.max:</strong> Hard ceiling. Crossing triggers OOM kill!</li>
+                      <li><strong className="text-[#111111] font-sans">memory.high:</strong> Throttle threshold for proactive reclaim.</li>
+                      <li><strong className="text-[#111111] font-sans">memory.events:</strong> Counters for oom, oom_kill, max, high.</li>
+                      <li><strong className="text-[#111111] font-sans">cpu.max:</strong> Bandwidth quota (e.g. 50000 100000 = 0.5 cores).</li>
+                      <li><strong className="text-[#111111] font-sans">pids.max:</strong> Fork bomb protection (limits thread count).</li>
                     </ul>
                   </div>
                 </div>
@@ -812,23 +812,23 @@ int main(void) {
             </section>
 
             {/* Lesson 6: Memory Limits and OOM Observability */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 font-bold font-mono">
                   06
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Container Memory Limits, OOM Events & Observability
                   </h2>
-                  <p className="text-xs font-mono text-stone-500 uppercase tracking-wider">
+                  <p className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">
                     The Container OOM Mystery · Working Sets · PSI Metrics · Exit Code 137
                   </p>
                 </div>
               </div>
 
-              <div className="prose prose-stone max-w-none text-stone-700 space-y-4 text-sm sm:text-base leading-relaxed">
-                <h3 className="text-lg font-bold text-stone-900">
+              <div className="prose prose-stone max-w-none text-[#555555] space-y-4 text-sm sm:text-base leading-relaxed">
+                <h3 className="text-lg font-bold text-[#111111]">
                   Why Does a Container OOM-Kill When the Host Has Free RAM?
                 </h3>
                 <p>
@@ -844,19 +844,19 @@ int main(void) {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4 font-mono text-xs">
-                  <div className="p-4 rounded-2xl bg-[#1e1e24] text-stone-200 border border-stone-800">
+                  <div className="p-4 rounded-2xl bg-[#1e1e24] text-neutral-200 border border-[#111111]">
                     <div className="text-orange-400 font-bold mb-2">Diagnostic Command Matrix</div>
                     <div className="space-y-1">
-                      <div><span className="text-emerald-400">$</span> docker stats <span className="text-stone-400"># Live CPU & memory %</span></div>
+                      <div><span className="text-emerald-400">$</span> docker stats <span className="text-neutral-400"># Live CPU & memory %</span></div>
                       <div><span className="text-emerald-400">$</span> cat /sys/fs/cgroup/memory.events</div>
-                      <div><span className="text-emerald-400">$</span> cat /proc/pressure/memory <span className="text-stone-400"># PSI stalls</span></div>
-                      <div><span className="text-emerald-400">$</span> dmesg -T | grep -i oom <span className="text-stone-400"># Kernel logs</span></div>
+                      <div><span className="text-emerald-400">$</span> cat /proc/pressure/memory <span className="text-neutral-400"># PSI stalls</span></div>
+                      <div><span className="text-emerald-400">$</span> dmesg -T | grep -i oom <span className="text-neutral-400"># Kernel logs</span></div>
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 font-sans text-xs">
-                    <div className="font-bold text-stone-900 mb-1">Crucial Accounting Distinction:</div>
-                    <ul className="space-y-1 text-stone-600">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] font-sans text-xs">
+                    <div className="font-bold text-[#111111] mb-1">Crucial Accounting Distinction:</div>
+                    <ul className="space-y-1 text-[#555555]">
                       <li><strong>VSZ:</strong> Virtual address space reservation (can be 10+ GB with zero RAM impact).</li>
                       <li><strong>RSS:</strong> Resident Set Size (physical pages mapped in process page tables).</li>
                       <li><strong>memory.current:</strong> Includes RSS + Page Cache + Socket Buffers charged to cgroup!</li>
@@ -867,45 +867,45 @@ int main(void) {
             </section>
 
             {/* Lesson 7: Overhead, Security and Trade-offs */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 font-bold font-mono">
                   07
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Overhead, Security Boundaries and Architectural Trade-offs
                   </h2>
-                  <p className="text-xs font-mono text-stone-500 uppercase tracking-wider">
+                  <p className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">
                     Threat Models · VM Escapes vs Shared Kernel Exploits · Hardening Guidelines
                   </p>
                 </div>
               </div>
 
-              <div className="prose prose-stone max-w-none text-stone-700 space-y-4 text-sm sm:text-base leading-relaxed">
+              <div className="prose prose-stone max-w-none text-[#555555] space-y-4 text-sm sm:text-base leading-relaxed">
                 <p>
                   Security engineering requires understanding that containers and VMs have fundamentally different failure modes:
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <h3 className="text-sm font-bold text-stone-900 flex items-center gap-2 mb-2">
-                      <Shield className="text-blue-600" size={16} />
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <h3 className="text-sm font-bold text-[#111111] flex items-center gap-2 mb-2">
+                      <Shield className="text-[#111111]" size={16} />
                       VM Security Boundary
                     </h3>
-                    <p className="text-xs text-stone-600 leading-relaxed">
+                    <p className="text-xs text-[#555555] leading-relaxed">
                       A compromised guest kernel still cannot directly execute host instructions. An attacker must exploit a
                       hypervisor bug (e.g. QEMU virtual device emulation flaw, rowhammer, or nested EPT vulnerability) to achieve
                       a <em>hypervisor escape</em>. Strongest isolation for untrusted multitenancy.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <h3 className="text-sm font-bold text-stone-900 flex items-center gap-2 mb-2">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <h3 className="text-sm font-bold text-[#111111] flex items-center gap-2 mb-2">
                       <ShieldCheck className="text-emerald-600" size={16} />
                       Container Security Hardening Checklist
                     </h3>
-                    <ul className="text-xs space-y-1 text-stone-600 list-disc list-inside">
+                    <ul className="text-xs space-y-1 text-[#555555] list-disc list-inside">
                       <li>Never run containers in <code className="font-mono text-xs">--privileged</code> mode.</li>
                       <li>Drop all capabilities and add only required: <code className="font-mono text-xs">--cap-drop=ALL</code>.</li>
                       <li>Run as non-root user via user namespaces (<code className="font-mono text-xs">USER 10001</code>).</li>
@@ -918,17 +918,17 @@ int main(void) {
             </section>
 
             {/* Lesson 8: Integrated Practical Lab */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center justify-between gap-4 mb-4">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 font-bold font-mono">
                     08
                   </div>
                   <div>
-                    <h2 className="text-2xl font-bold text-stone-900">
+                    <h2 className="text-2xl font-bold text-[#111111]">
                       Integrated Practical Lab: Memory Pressure & cgroup OOM
                     </h2>
-                    <p className="text-xs font-mono text-stone-500 uppercase tracking-wider">
+                    <p className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">
                       memory_pressure.py · Constrained Container · OOM Kill Verification
                     </p>
                   </div>
@@ -959,14 +959,14 @@ finally:
     print("Workload exiting.")`
                     )
                   }
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-medium rounded-xl bg-stone-100 text-stone-700 hover:bg-stone-200 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-medium rounded-xl bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5] transition-colors"
                 >
                   {copiedCodeId === "python-lab-script" ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
                   <span>{copiedCodeId === "python-lab-script" ? "Copied" : "Copy Lab Script"}</span>
                 </button>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#1e1e24] text-stone-200 font-mono text-xs overflow-x-auto border border-stone-800">
+              <div className="p-4 rounded-2xl bg-[#1e1e24] text-neutral-200 font-mono text-xs overflow-x-auto border border-[#111111]">
                 <pre>{`import time
 
 chunks = []
@@ -987,9 +987,9 @@ finally:
     print("Workload exiting.")`}</pre>
               </div>
 
-              <div className="mt-4 p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs sm:text-sm text-stone-700">
-                <div className="font-bold text-stone-900 mb-1">Execution Command:</div>
-                <code className="font-mono text-xs block bg-stone-100 p-2 rounded-lg border border-stone-200 text-stone-900">
+              <div className="mt-4 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm text-[#555555]">
+                <div className="font-bold text-[#111111] mb-1">Execution Command:</div>
+                <code className="font-mono text-xs block bg-[#F4F4F5] p-2 rounded-lg border border-[#E5E5E5] text-[#111111]">
                   docker run --rm -it --memory=128m --memory-swap=192m -v "$PWD:/work" -w /work python:3.12-slim python memory_pressure.py
                 </code>
               </div>
@@ -1003,14 +1003,14 @@ finally:
         {activeTab === "interactive-lab" && (
           <div className="space-y-10">
             {/* Interactive Engine 1: Two-Stage Address Translation (GVA -> GPA -> HPA) */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-stone-200">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900 flex items-center gap-2">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111] flex items-center gap-2">
                     <Workflow className="text-orange-600" size={24} />
                     Two-Stage Hardware Address Translation (GVA → GPA → HPA)
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-500 mt-0.5">
+                  <p className="text-xs sm:text-sm text-[#6B6B6B] mt-0.5">
                     Trace how guest virtual addresses are translated by guest page tables into guest physical addresses, then re-translated by Intel EPT / AMD NPT into host physical RAM.
                   </p>
                 </div>
@@ -1021,7 +1021,7 @@ finally:
                     className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold border transition-colors ${
                       triggerVmExit
                         ? "bg-rose-600 text-white border-rose-600"
-                        : "bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100"
+                        : "bg-[#FAFAFA] text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                     }`}
                   >
                     {triggerVmExit ? "VM Exit Triggered!" : "Simulate VM Exit Trap"}
@@ -1032,29 +1032,29 @@ finally:
               {/* Controls */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
                 <div>
-                  <label className="block text-xs font-mono font-bold text-stone-600 mb-1.5 uppercase">
+                  <label className="block text-xs font-mono font-bold text-[#555555] mb-1.5 uppercase">
                     Guest Virtual Address (GVA):
                   </label>
                   <input
                     type="number"
                     value={guestVirtualAddr}
                     onChange={(e) => setGuestVirtualAddr(Math.max(0, parseInt(e.target.value, 10) || 0))}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 font-mono text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-orange-500"
+                    className="w-full px-3 py-2 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] font-mono text-sm text-[#111111] focus:outline-none focus:ring-2 focus:ring-orange-500"
                   />
-                  <div className="text-[11px] font-mono text-stone-500 mt-1">
+                  <div className="text-[11px] font-mono text-[#6B6B6B] mt-1">
                     Hex: {translationMetrics.gvaHex}
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono font-bold text-stone-600 mb-1.5 uppercase">
+                  <label className="block text-xs font-mono font-bold text-[#555555] mb-1.5 uppercase">
                     Page Size Mode:
                   </label>
-                  <div className="grid grid-cols-2 gap-1 bg-stone-100 p-1 rounded-xl">
+                  <div className="grid grid-cols-2 gap-1 bg-[#F4F4F5] p-1 rounded-xl">
                     <button
                       onClick={() => setGuestPageSize(4096)}
                       className={`py-1.5 text-xs font-mono font-bold rounded-lg transition-all ${
-                        guestPageSize === 4096 ? "bg-white text-orange-600 shadow-2xs" : "text-stone-600"
+                        guestPageSize === 4096 ? "bg-white text-orange-600 shadow-2xs" : "text-[#555555]"
                       }`}
                     >
                       4 KiB Standard
@@ -1062,19 +1062,19 @@ finally:
                     <button
                       onClick={() => setGuestPageSize(2097152)}
                       className={`py-1.5 text-xs font-mono font-bold rounded-lg transition-all ${
-                        guestPageSize === 2097152 ? "bg-white text-orange-600 shadow-2xs" : "text-stone-600"
+                        guestPageSize === 2097152 ? "bg-white text-orange-600 shadow-2xs" : "text-[#555555]"
                       }`}
                     >
                       2 MiB HugePage
                     </button>
                   </div>
-                  <div className="text-[11px] text-stone-500 mt-1">
+                  <div className="text-[11px] text-[#6B6B6B] mt-1">
                     Huge page reduces nested EPT page walk depth.
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono font-bold text-stone-600 mb-1.5 uppercase">
+                  <label className="block text-xs font-mono font-bold text-[#555555] mb-1.5 uppercase">
                     Extended Page Tables (EPT):
                   </label>
                   <div className="flex items-center gap-2 mt-2">
@@ -1085,28 +1085,28 @@ finally:
                       onChange={(e) => setEptEnabled(e.target.checked)}
                       className="w-4 h-4 accent-orange-600 rounded cursor-pointer"
                     />
-                    <label htmlFor="eptToggle" className="text-xs font-medium text-stone-800 cursor-pointer">
+                    <label htmlFor="eptToggle" className="text-xs font-medium text-[#111111] cursor-pointer">
                       Hardware-Assisted EPT / NPT Active
                     </label>
                   </div>
-                  <div className="text-[11px] text-stone-500 mt-1 font-mono">
+                  <div className="text-[11px] text-[#6B6B6B] mt-1 font-mono">
                     Max DRAM refs: {translationMetrics.walkMemoryAccesses} per TLB miss
                   </div>
                 </div>
               </div>
 
               {/* Translation Pipeline Diagram */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-5 rounded-2xl bg-stone-50 border border-stone-200">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
                 {/* Step 1: Guest Virtual */}
-                <div className="p-4 rounded-xl bg-white border border-stone-200">
+                <div className="p-4 rounded-xl bg-white border border-[#E5E5E5]">
                   <div className="text-xs font-mono font-bold text-orange-600 uppercase mb-2">
                     Stage 1: Guest Address
                   </div>
-                  <div className="space-y-1.5 text-xs font-mono text-stone-700">
-                    <div>GVA: <strong className="text-stone-900">{translationMetrics.gvaHex}</strong></div>
+                  <div className="space-y-1.5 text-xs font-mono text-[#555555]">
+                    <div>GVA: <strong className="text-[#111111]">{translationMetrics.gvaHex}</strong></div>
                     <div>Page Number: {translationMetrics.gPageNum}</div>
                     <div>Page Offset: {translationMetrics.gOffsetHex}</div>
-                    <div className="pt-2 border-t border-stone-100 text-[11px] text-stone-500 font-sans">
+                    <div className="pt-2 border-t border-[#E5E5E5] text-[11px] text-[#6B6B6B] font-sans">
                       Translated by Guest OS CR3 Page Table
                     </div>
                   </div>
@@ -1114,28 +1114,28 @@ finally:
 
                 {/* Step 2: Guest Physical */}
                 <div className="p-4 rounded-xl bg-white border border-orange-200 ring-1 ring-orange-100">
-                  <div className="text-xs font-mono font-bold text-blue-600 uppercase mb-2">
+                  <div className="text-xs font-mono font-bold text-[#111111] uppercase mb-2">
                     Intermediate: Guest Physical (GPA)
                   </div>
-                  <div className="space-y-1.5 text-xs font-mono text-stone-700">
+                  <div className="space-y-1.5 text-xs font-mono text-[#555555]">
                     <div>Guest PFN: {translationMetrics.gPfn}</div>
-                    <div>GPA: <strong className="text-stone-900">{translationMetrics.gpaHex}</strong></div>
+                    <div>GPA: <strong className="text-[#111111]">{translationMetrics.gpaHex}</strong></div>
                     <div>Offset Preserved: {translationMetrics.gOffsetHex}</div>
-                    <div className="pt-2 border-t border-stone-100 text-[11px] text-stone-500 font-sans">
+                    <div className="pt-2 border-t border-[#E5E5E5] text-[11px] text-[#6B6B6B] font-sans">
                       Hardware intercepts via EPTP root pointer
                     </div>
                   </div>
                 </div>
 
                 {/* Step 3: Host Physical */}
-                <div className="p-4 rounded-xl bg-white border border-stone-200">
+                <div className="p-4 rounded-xl bg-white border border-[#E5E5E5]">
                   <div className="text-xs font-mono font-bold text-emerald-600 uppercase mb-2">
                     Stage 2: Host Physical (HPA)
                   </div>
-                  <div className="space-y-1.5 text-xs font-mono text-stone-700">
+                  <div className="space-y-1.5 text-xs font-mono text-[#555555]">
                     <div>Host PFN: {translationMetrics.hPfn}</div>
-                    <div>HPA: <strong className="text-stone-900">{translationMetrics.hpaHex}</strong></div>
-                    <div className="pt-2 border-t border-stone-100 text-[11px] text-emerald-700 font-sans font-medium">
+                    <div>HPA: <strong className="text-[#111111]">{translationMetrics.hpaHex}</strong></div>
+                    <div className="pt-2 border-t border-[#E5E5E5] text-[11px] text-emerald-700 font-sans font-medium">
                       ✓ Physical RAM frame accessed by CPU bus
                     </div>
                   </div>
@@ -1150,14 +1150,14 @@ finally:
             </section>
 
             {/* Interactive Engine 2: Container vs Host Memory & cgroup v2 OOM Visualizer */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-3 mb-6 pb-4 border-b border-stone-200">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-3 mb-6 pb-4 border-b border-[#E5E5E5]">
                 <Container className="text-orange-600" size={24} />
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                     Container vs Host Memory & cgroup v2 OOM Visualizer
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-500 mt-0.5">
+                  <p className="text-xs sm:text-sm text-[#6B6B6B] mt-0.5">
                     Experience why a container triggers an OOM kill despite gigabytes of free RAM remaining on the physical host machine.
                   </p>
                 </div>
@@ -1167,7 +1167,7 @@ finally:
                 {/* Sliders */}
                 <div className="space-y-5">
                   <div>
-                    <div className="flex justify-between text-xs font-mono font-bold text-stone-700 mb-2">
+                    <div className="flex justify-between text-xs font-mono font-bold text-[#555555] mb-2">
                       <span>Container Hard Limit (memory.max):</span>
                       <span className="text-orange-600">{containerLimitMiB} MiB</span>
                     </div>
@@ -1180,15 +1180,15 @@ finally:
                       onChange={(e) => setContainerLimitMiB(parseInt(e.target.value, 10))}
                       className="w-full accent-orange-600 cursor-pointer"
                     />
-                    <div className="text-[11px] text-stone-500 mt-1">
+                    <div className="text-[11px] text-[#6B6B6B] mt-1">
                       Configured via Docker: <code className="font-mono">--memory={containerLimitMiB}m</code>
                     </div>
                   </div>
 
                   <div>
-                    <div className="flex justify-between text-xs font-mono font-bold text-stone-700 mb-2">
+                    <div className="flex justify-between text-xs font-mono font-bold text-[#555555] mb-2">
                       <span>Container Process Charged Memory (memory.current):</span>
-                      <span className="text-blue-600">{containerUsageMiB} MiB</span>
+                      <span className="text-[#111111]">{containerUsageMiB} MiB</span>
                     </div>
                     <input
                       type="range"
@@ -1197,16 +1197,16 @@ finally:
                       step={4}
                       value={containerUsageMiB}
                       onChange={(e) => setContainerUsageMiB(parseInt(e.target.value, 10))}
-                      className="w-full accent-blue-600 cursor-pointer"
+                      className="w-full accent-[#111111] cursor-pointer"
                     />
-                    <div className="text-[11px] text-stone-500 mt-1">
+                    <div className="text-[11px] text-[#6B6B6B] mt-1">
                       Drag past {containerLimitMiB} MiB to trigger an Out-Of-Memory kill!
                     </div>
                   </div>
 
                   {/* Host Context Card */}
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 text-xs font-mono text-stone-700">
-                    <div className="font-bold text-stone-900 font-sans mb-1">Physical Host Machine Status:</div>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs font-mono text-[#555555]">
+                    <div className="font-bold text-[#111111] font-sans mb-1">Physical Host Machine Status:</div>
                     <div>Total Physical RAM: 16.00 GiB</div>
                     <div>Host Other Allocations: {hostUsedRAMGiB} GiB</div>
                     <div className="text-emerald-700 font-bold">Host Free RAM Remaining: {containerCgroupState.hostFreeRAMGiB} GiB</div>
@@ -1217,7 +1217,7 @@ finally:
                 <div className={`p-6 rounded-2xl border flex flex-col justify-between transition-all ${containerCgroupState.badgeColor}`}>
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <span className="text-xs font-mono font-bold uppercase tracking-wider text-stone-700">
+                      <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#555555]">
                         Container cgroup v2 Status
                       </span>
                       <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold uppercase">
@@ -1225,26 +1225,26 @@ finally:
                       </span>
                     </div>
 
-                    <div className="text-3xl font-black font-mono text-stone-900">
+                    <div className="text-3xl font-black font-mono text-[#111111]">
                       {containerUsageMiB} / {containerLimitMiB} MiB
                     </div>
-                    <div className="text-xs font-mono text-stone-600 mt-1">
+                    <div className="text-xs font-mono text-[#555555] mt-1">
                       {containerCgroupState.percentOfLimit}% of cgroup quota charged
                     </div>
 
-                    <p className="text-xs sm:text-sm text-stone-800 mt-3 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#111111] mt-3 leading-relaxed">
                       {containerCgroupState.statusDesc}
                     </p>
                   </div>
 
                   {/* Memory Bar Visualizer */}
                   <div className="mt-4 pt-4 border-t border-black/10">
-                    <div className="flex justify-between text-xs font-mono text-stone-700 mb-1">
+                    <div className="flex justify-between text-xs font-mono text-[#555555] mb-1">
                       <span>0 MiB</span>
                       <span>Throttling: {containerCgroupState.high} MiB</span>
                       <span>Cap: {containerLimitMiB} MiB</span>
                     </div>
-                    <div className="w-full h-4 rounded-full bg-stone-200 overflow-hidden flex">
+                    <div className="w-full h-4 rounded-full bg-[#E5E5E5] overflow-hidden flex">
                       <div
                         style={{ width: `${Math.min(100, containerCgroupState.percentOfLimit)}%` }}
                         className={`transition-all duration-300 ${
@@ -1252,11 +1252,11 @@ finally:
                             ? "bg-rose-600"
                             : containerCgroupState.status === "HIGH_PRESSURE"
                             ? "bg-amber-500"
-                            : "bg-blue-600"
+                            : "bg-[#262626]"
                         }`}
                       />
                     </div>
-                    <div className="text-[11px] font-mono text-stone-500 mt-2 flex justify-between">
+                    <div className="text-[11px] font-mono text-[#6B6B6B] mt-2 flex justify-between">
                       <span>cgroup oom_kill counter: <strong>{containerCgroupState.oomEvents}</strong></span>
                       <span>Host free RAM: <strong>{containerCgroupState.hostFreeRAMGiB} GiB</strong></span>
                     </div>
@@ -1266,14 +1266,14 @@ finally:
             </section>
 
             {/* Interactive Engine 3: Huge Pages & TLB Reach Calculator */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-3 mb-6 pb-4 border-b border-stone-200">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-3 mb-6 pb-4 border-b border-[#E5E5E5]">
                 <Maximize2 className="text-orange-600" size={24} />
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                     Huge Pages & TLB Reach Calculator
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-500 mt-0.5">
+                  <p className="text-xs sm:text-sm text-[#6B6B6B] mt-0.5">
                     Compare page table overhead and hardware TLB coverage for databases, hypervisors, and large memory workloads.
                   </p>
                 </div>
@@ -1281,7 +1281,7 @@ finally:
 
               <div className="space-y-6">
                 <div>
-                  <div className="flex justify-between text-xs font-mono font-bold text-stone-700 mb-2">
+                  <div className="flex justify-between text-xs font-mono font-bold text-[#555555] mb-2">
                     <span>Workload Memory Footprint:</span>
                     <span className="text-orange-600">{workloadMemoryGiB} GiB Working Set</span>
                   </div>
@@ -1294,7 +1294,7 @@ finally:
                     onChange={(e) => setWorkloadMemoryGiB(parseInt(e.target.value, 10))}
                     className="w-full accent-orange-600 cursor-pointer"
                   />
-                  <div className="flex justify-between text-[11px] font-mono text-stone-400 mt-1">
+                  <div className="flex justify-between text-[11px] font-mono text-neutral-400 mt-1">
                     <span>1 GiB</span>
                     <span>16 GiB</span>
                     <span>32 GiB</span>
@@ -1304,21 +1304,21 @@ finally:
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {/* 4 KiB Card */}
-                  <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200 flex flex-col justify-between">
+                  <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-col justify-between">
                     <div>
-                      <div className="text-xs font-mono font-bold text-stone-500 uppercase">
+                      <div className="text-xs font-mono font-bold text-[#6B6B6B] uppercase">
                         4 KiB Base Pages
                       </div>
-                      <div className="text-2xl font-black font-mono text-stone-900 my-2">
-                        {hugePageMetrics.pages4K} <span className="text-xs font-normal text-stone-500">pages</span>
+                      <div className="text-2xl font-black font-mono text-[#111111] my-2">
+                        {hugePageMetrics.pages4K} <span className="text-xs font-normal text-[#6B6B6B]">pages</span>
                       </div>
-                      <div className="text-xs text-stone-600 space-y-1">
+                      <div className="text-xs text-[#555555] space-y-1">
                         <div>TLB Reach (1024 entries): <strong>{hugePageMetrics.tlbReach4KMiB} MiB</strong></div>
                         <div>TLB Coverage: <strong className="text-rose-600">{hugePageMetrics.tlbCoverage4KPercent}%</strong></div>
                         <div>Page Table Memory Cost: <strong>{hugePageMetrics.pageTableOverhead4KMiB} MiB</strong></div>
                       </div>
                     </div>
-                    <div className="mt-4 pt-3 border-t border-stone-200 text-[11px] text-stone-500">
+                    <div className="mt-4 pt-3 border-t border-[#E5E5E5] text-[11px] text-[#6B6B6B]">
                       Severe TLB miss rate for large memory sets.
                     </div>
                   </div>
@@ -1329,10 +1329,10 @@ finally:
                       <div className="text-xs font-mono font-bold text-orange-600 uppercase">
                         2 MiB Huge Pages (THP)
                       </div>
-                      <div className="text-2xl font-black font-mono text-stone-900 my-2">
-                        {hugePageMetrics.pages2M} <span className="text-xs font-normal text-stone-500">pages</span>
+                      <div className="text-2xl font-black font-mono text-[#111111] my-2">
+                        {hugePageMetrics.pages2M} <span className="text-xs font-normal text-[#6B6B6B]">pages</span>
                       </div>
-                      <div className="text-xs text-stone-700 space-y-1">
+                      <div className="text-xs text-[#555555] space-y-1">
                         <div>TLB Reach: <strong>{hugePageMetrics.tlbReach2MMiB} MiB (2 GiB)</strong></div>
                         <div>TLB Coverage: <strong className="text-orange-700">{hugePageMetrics.tlbCoverage2MPercent}%</strong></div>
                         <div>Page Table Memory Cost: <strong>{hugePageMetrics.pageTableOverhead2MMiB} MiB</strong></div>
@@ -1349,10 +1349,10 @@ finally:
                       <div className="text-xs font-mono font-bold text-emerald-600 uppercase">
                         1 GiB Gigantic Pages
                       </div>
-                      <div className="text-2xl font-black font-mono text-stone-900 my-2">
-                        {hugePageMetrics.pages1G} <span className="text-xs font-normal text-stone-500">pages</span>
+                      <div className="text-2xl font-black font-mono text-[#111111] my-2">
+                        {hugePageMetrics.pages1G} <span className="text-xs font-normal text-[#6B6B6B]">pages</span>
                       </div>
-                      <div className="text-xs text-stone-700 space-y-1">
+                      <div className="text-xs text-[#555555] space-y-1">
                         <div>TLB Reach: <strong>{hugePageMetrics.tlbReach1GGiB} GiB (1 TiB)</strong></div>
                         <div>TLB Coverage: <strong className="text-emerald-700">100.0%</strong></div>
                         <div>Page Table Cost: <strong>&lt; 0.001 MiB</strong></div>
@@ -1367,15 +1367,15 @@ finally:
             </section>
 
             {/* Interactive Engine 4: Terminal Simulation Sandbox */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center justify-between gap-4 mb-4 pb-4 border-b border-stone-200">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center justify-between gap-4 mb-4 pb-4 border-b border-[#E5E5E5]">
                 <div className="flex items-center gap-2">
                   <Terminal className="text-orange-600" size={22} />
-                  <h2 className="text-lg sm:text-xl font-bold text-stone-900">
+                  <h2 className="text-lg sm:text-xl font-bold text-[#111111]">
                     Linux Virtualization & Container Shell Emulation
                   </h2>
                 </div>
-                <div className="text-xs font-mono text-stone-500">Interactive Execution</div>
+                <div className="text-xs font-mono text-[#6B6B6B]">Interactive Execution</div>
               </div>
 
               {/* Command Presets */}
@@ -1392,8 +1392,8 @@ finally:
                     onClick={() => setTerminalCommand(cmd)}
                     className={`px-3 py-1.5 rounded-xl font-mono text-xs transition-colors ${
                       terminalCommand === cmd
-                        ? "bg-stone-900 text-orange-400 font-bold"
-                        : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                        ? "bg-[#111111] text-orange-400 font-bold"
+                        : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     $ {cmd.split(" ")[0]} {cmd.split(" ")[1] || ""}...
@@ -1401,15 +1401,15 @@ finally:
                 ))}
               </div>
 
-              <div className="rounded-2xl bg-[#1e1e24] text-stone-200 p-5 font-mono text-xs sm:text-sm overflow-x-auto border border-stone-800 shadow-inner">
-                <div className="flex items-center gap-2 text-stone-400 pb-3 mb-3 border-b border-stone-800">
+              <div className="rounded-2xl bg-[#1e1e24] text-neutral-200 p-5 font-mono text-xs sm:text-sm overflow-x-auto border border-[#111111] shadow-inner">
+                <div className="flex items-center gap-2 text-neutral-400 pb-3 mb-3 border-b border-[#111111]">
                   <div className="w-2.5 h-2.5 rounded-full bg-rose-500" />
                   <div className="w-2.5 h-2.5 rounded-full bg-amber-500" />
                   <div className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-                  <span className="ml-2 text-xs text-stone-300">bash — root@production-node: ~</span>
+                  <span className="ml-2 text-xs text-neutral-300">bash — root@production-node: ~</span>
                 </div>
                 <div className="text-emerald-400 font-bold mb-2">$ {terminalCommand}</div>
-                <pre className="text-stone-300 leading-relaxed whitespace-pre-wrap">{terminalOutput}</pre>
+                <pre className="text-neutral-300 leading-relaxed whitespace-pre-wrap">{terminalOutput}</pre>
               </div>
             </section>
           </div>
@@ -1419,22 +1419,22 @@ finally:
         {/* TAB 3: MASTERY CHECKLIST                                              */}
         {/* ===================================================================== */}
         {activeTab === "checklist" && (
-          <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-stone-200">
+          <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <h2 className="text-2xl font-bold text-stone-900 flex items-center gap-2">
+                <h2 className="text-2xl font-bold text-[#111111] flex items-center gap-2">
                   <CheckCircle2 className="text-emerald-600" size={24} />
                   Module 12 Competency & Mastery Checklist
                 </h2>
-                <p className="text-sm text-stone-500 mt-1">
+                <p className="text-sm text-[#6B6B6B] mt-1">
                   Verify your engineering skills across advanced memory, virtualization hypervisors, and container isolation.
                 </p>
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-sm font-mono font-bold text-stone-700">
+                <span className="text-sm font-mono font-bold text-[#555555]">
                   {completedChecklistCount} / 8 Completed
                 </span>
-                <div className="w-32 h-2.5 bg-stone-100 rounded-full overflow-hidden border border-stone-200">
+                <div className="w-32 h-2.5 bg-[#F4F4F5] rounded-full overflow-hidden border border-[#E5E5E5]">
                   <div
                     className="h-full bg-emerald-500 transition-all duration-300"
                     style={{ width: `${(completedChecklistCount / 8) * 100}%` }}
@@ -1494,19 +1494,19 @@ finally:
                     className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-start gap-3.5 ${
                       isChecked
                         ? "bg-emerald-50/60 border-emerald-300 ring-1 ring-emerald-200"
-                        : "bg-stone-50 border-stone-200 hover:bg-stone-100"
+                        : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                     }`}
                   >
                     <div
                       className={`mt-0.5 w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition-colors ${
-                        isChecked ? "bg-emerald-600 text-white" : "border border-stone-300 bg-white"
+                        isChecked ? "bg-emerald-600 text-white" : "border border-[#D4D4D8] bg-white"
                       }`}
                     >
                       {isChecked && <Check size={14} />}
                     </div>
                     <div>
-                      <div className="font-bold text-sm text-stone-900">{item.title}</div>
-                      <div className="text-xs text-stone-600 mt-1 leading-relaxed">{item.desc}</div>
+                      <div className="font-bold text-sm text-[#111111]">{item.title}</div>
+                      <div className="text-xs text-[#555555] mt-1 leading-relaxed">{item.desc}</div>
                     </div>
                   </div>
                 );
@@ -1519,21 +1519,21 @@ finally:
         {/* TAB 4: KNOWLEDGE CHECK QUIZ                                           */}
         {/* ===================================================================== */}
         {activeTab === "quiz" && (
-          <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-stone-200">
+          <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <h2 className="text-2xl font-bold text-stone-900 flex items-center gap-2">
+                <h2 className="text-2xl font-bold text-[#111111] flex items-center gap-2">
                   <HelpCircle className="text-orange-600" size={24} />
                   Module 12 Knowledge Check
                 </h2>
-                <p className="text-sm text-stone-500 mt-1">
+                <p className="text-sm text-[#6B6B6B] mt-1">
                   Official evaluation covering virtualization, containers, cgroups, namespaces, and memory architecture.
                 </p>
               </div>
 
               {showQuizResults ? (
                 <div className="flex items-center gap-3">
-                  <div className="text-sm font-mono font-bold text-stone-800">
+                  <div className="text-sm font-mono font-bold text-[#111111]">
                     Score:{" "}
                     <strong
                       className={
@@ -1552,7 +1552,7 @@ finally:
                       setQuizAnswers({});
                       setShowQuizResults(false);
                     }}
-                    className="px-3.5 py-1.5 text-xs font-mono font-bold rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 transition-colors"
+                    className="px-3.5 py-1.5 text-xs font-mono font-bold rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5] transition-colors"
                   >
                     Retake Quiz
                   </button>
@@ -1582,11 +1582,11 @@ finally:
                         ? isCorrect
                           ? "bg-emerald-50/50 border-emerald-200"
                           : "bg-rose-50/50 border-rose-200"
-                        : "bg-stone-50 border-stone-200"
+                        : "bg-[#FAFAFA] border-[#E5E5E5]"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-4 mb-3">
-                      <h3 className="text-sm sm:text-base font-bold text-stone-900">
+                      <h3 className="text-sm sm:text-base font-bold text-[#111111]">
                         {idx + 1}. {q.question}
                       </h3>
                       {isSubmitted && (
@@ -1604,7 +1604,7 @@ finally:
                       {q.options.map((option, optIdx) => {
                         const isChosen = selectedOption === optIdx;
                         let optionStyle =
-                          "bg-white border-stone-200 hover:border-stone-300 text-stone-800";
+                          "bg-white border-[#E5E5E5] hover:border-[#D4D4D8] text-[#111111]";
 
                         if (isSubmitted) {
                           if (optIdx === q.correct) {
@@ -1612,7 +1612,7 @@ finally:
                           } else if (isChosen && !isCorrect) {
                             optionStyle = "bg-rose-100/80 border-rose-400 text-rose-900";
                           } else {
-                            optionStyle = "bg-white/60 border-stone-200 text-stone-500 opacity-60";
+                            optionStyle = "bg-white/60 border-[#E5E5E5] text-[#6B6B6B] opacity-60";
                           }
                         } else if (isChosen) {
                           optionStyle = "bg-orange-50 border-orange-500 ring-2 ring-orange-200 text-orange-900 font-medium";
@@ -1634,8 +1634,8 @@ finally:
                     </div>
 
                     {isSubmitted && (
-                      <div className="mt-4 p-3 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm text-stone-700 leading-relaxed">
-                        <strong className="text-stone-900">Explanation: </strong>
+                      <div className="mt-4 p-3 rounded-xl bg-white border border-[#E5E5E5] text-xs sm:text-sm text-[#555555] leading-relaxed">
+                        <strong className="text-[#111111]">Explanation: </strong>
                         {q.explanation}
                       </div>
                     )}
@@ -1647,10 +1647,10 @@ finally:
         )}
 
         {/* Footer Navigation Bar */}
-        <div className="module-footer-nav mt-12 pt-6 border-t border-[#e7e3da] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="module-footer-nav mt-12 pt-6 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/os/demand-paging")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-stone-300 bg-white text-stone-700 hover:bg-stone-50 font-medium text-sm transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-[#D4D4D8] bg-white text-[#555555] hover:bg-[#FAFAFA] font-medium text-sm transition-colors"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 11 (Demand Paging & Page Replacement)</span>
@@ -1658,7 +1658,7 @@ finally:
 
           <button
             onClick={() => navigate("/learning/os/filesystems")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#ea580c] hover:bg-[#ea580c]/90 text-white font-medium text-sm transition-colors shadow-xs"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#C2410C] hover:bg-[#C2410C]/90 text-white font-medium text-sm transition-colors shadow-xs"
           >
             <span>Next: Module 13 (File Systems & I/O)</span>
             <ArrowRight size={16} />

@@ -42,13 +42,13 @@ export function SplitBrainHazardDiagram() {
   };
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
             Architectural Hazard Visualizer
           </span>
-          <h4 className="font-extrabold text-stone-900 text-sm">
+          <h4 className="font-extrabold text-[#111111] text-sm">
             Split-Brain Partition &amp; Dual-Leader Storage Hazard
           </h4>
         </div>
@@ -70,7 +70,7 @@ export function SplitBrainHazardDiagram() {
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition border cursor-pointer ${
               fencingEnabled
                 ? "bg-orange-50 border-orange-300 text-orange-700"
-                : "bg-stone-100 border-stone-300 text-stone-600"
+                : "bg-[#F4F4F5] border-[#D4D4D8] text-[#555555]"
             }`}
           >
             Fencing Token: {fencingEnabled ? "ENABLED (Safe)" : "DISABLED (Hazard)"}
@@ -78,7 +78,7 @@ export function SplitBrainHazardDiagram() {
           <button
             type="button"
             onClick={handleReset}
-            className="p-1.5 rounded-lg border border-stone-200 bg-white text-stone-600 hover:bg-stone-50 cursor-pointer"
+            className="p-1.5 rounded-lg border border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA] cursor-pointer"
             title="Reset write attempts"
           >
             <RotateCcw size={14} />
@@ -93,22 +93,22 @@ export function SplitBrainHazardDiagram() {
           className={`p-4 rounded-xl border flex flex-col justify-between transition ${
             partitionActive
               ? "border-red-300 bg-red-50/50 shadow-xs"
-              : "border-stone-200 bg-white"
+              : "border-[#E5E5E5] bg-white"
           }`}
         >
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="font-mono text-[11px] font-bold text-stone-500">Node A</span>
+              <span className="font-mono text-[11px] font-bold text-[#6B6B6B]">Node A</span>
               <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-amber-100 text-amber-800">
                 Old Leader (Epoch 1)
               </span>
             </div>
-            <p className="text-xs text-stone-600">
+            <p className="text-xs text-[#555555]">
               Isolated on minority side. Heartbeat to B &amp; C timed out. Still has route to Database.
             </p>
           </div>
 
-          <div className="mt-4 pt-3 border-t border-stone-200">
+          <div className="mt-4 pt-3 border-t border-[#E5E5E5]">
             <button
               type="button"
               onClick={() => setAttemptedWriteA(true)}
@@ -117,7 +117,7 @@ export function SplitBrainHazardDiagram() {
               Simulate Write from A (Token #41)
             </button>
             {attemptedWriteA && (
-              <div className="mt-2 p-2 rounded bg-white border border-stone-200 text-[11px]">
+              <div className="mt-2 p-2 rounded bg-white border border-[#E5E5E5] text-[11px]">
                 {fencingEnabled ? (
                   <span className="text-red-700 font-bold flex items-center gap-1">
                     <XCircle size={12} /> DB Rejected Token #41 (Stale)
@@ -133,15 +133,15 @@ export function SplitBrainHazardDiagram() {
         </div>
 
         {/* Partition Barrier / Network Status */}
-        <div className="flex flex-col items-center justify-center p-4 rounded-xl border border-dashed border-stone-300 bg-stone-50 text-center">
+        <div className="flex flex-col items-center justify-center p-4 rounded-xl border border-dashed border-[#D4D4D8] bg-[#FAFAFA] text-center">
           <Radio
             size={24}
             className={partitionActive ? "text-red-500 animate-pulse" : "text-emerald-500"}
           />
-          <span className="font-bold text-xs text-stone-800 mt-2">
+          <span className="font-bold text-xs text-[#111111] mt-2">
             {partitionActive ? "Network Severed" : "Network Connected"}
           </span>
-          <span className="text-[11px] text-stone-500 mt-1 max-w-[180px]">
+          <span className="text-[11px] text-[#6B6B6B] mt-1 max-w-[180px]">
             {partitionActive
               ? "A cannot reach B or C. B and C form majority (2/3) and elect B."
               : "Full mesh connectivity across all nodes."}
@@ -153,22 +153,22 @@ export function SplitBrainHazardDiagram() {
           className={`p-4 rounded-xl border flex flex-col justify-between transition ${
             partitionActive
               ? "border-emerald-300 bg-emerald-50/40 shadow-xs"
-              : "border-stone-200 bg-white"
+              : "border-[#E5E5E5] bg-white"
           }`}
         >
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="font-mono text-[11px] font-bold text-stone-500">Nodes B &amp; C</span>
+              <span className="font-mono text-[11px] font-bold text-[#6B6B6B]">Nodes B &amp; C</span>
               <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-100 text-emerald-800">
                 New Leader (Epoch 2)
               </span>
             </div>
-            <p className="text-xs text-stone-600">
+            <p className="text-xs text-[#555555]">
               Formed valid 2-node majority quorum ($Q=2$). Elected B as leader with fresh Epoch #2.
             </p>
           </div>
 
-          <div className="mt-4 pt-3 border-t border-stone-200">
+          <div className="mt-4 pt-3 border-t border-[#E5E5E5]">
             <button
               type="button"
               onClick={() => setAttemptedWriteB(true)}
@@ -177,7 +177,7 @@ export function SplitBrainHazardDiagram() {
               Simulate Write from B (Token #42)
             </button>
             {attemptedWriteB && (
-              <div className="mt-2 p-2 rounded bg-white border border-stone-200 text-[11px]">
+              <div className="mt-2 p-2 rounded bg-white border border-[#E5E5E5] text-[11px]">
                 <span className="text-emerald-700 font-bold flex items-center gap-1">
                   <CheckCircle2 size={12} /> DB Accepted Token #42 (Committed)
                 </span>
@@ -188,18 +188,18 @@ export function SplitBrainHazardDiagram() {
       </div>
 
       {/* Shared Storage / Database Target */}
-      <div className="rounded-xl border border-stone-200 bg-white p-4 flex items-center justify-between flex-wrap gap-3">
+      <div className="rounded-xl border border-[#E5E5E5] bg-white p-4 flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-3">
           <div className="p-2.5 rounded-lg bg-orange-100 text-orange-700">
             <Database size={20} />
           </div>
           <div>
-            <span className="text-xs font-bold text-stone-900 block">
+            <span className="text-xs font-bold text-[#111111] block">
               Shared PrepSpaces Database / Storage Layer
             </span>
-            <span className="text-[11px] text-stone-500">
+            <span className="text-[11px] text-[#6B6B6B]">
               Current Highest Token Accepted:{" "}
-              <strong className="text-stone-800 font-mono">
+              <strong className="text-[#111111] font-mono">
                 {attemptedWriteB ? "#42 (Epoch 2)" : "#41 (Epoch 1)"}
               </strong>
             </span>
@@ -280,15 +280,15 @@ export function RaftStateLifecycleDiagram() {
   const current = roleDetails[activeRole];
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="border-b border-[#E5E5E5] pb-3 mb-4">
         <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
           Consensus Protocol State Machine
         </span>
-        <h4 className="font-extrabold text-stone-900 text-sm">
+        <h4 className="font-extrabold text-[#111111] text-sm">
           Raft 3-Role State Transitions &amp; Term Evolution
         </h4>
-        <p className="text-xs text-stone-500 mt-0.5">
+        <p className="text-xs text-[#6B6B6B] mt-0.5">
           Select any role to inspect its lifecycle triggers, invariants, and transitions.
         </p>
       </div>
@@ -309,52 +309,52 @@ export function RaftStateLifecycleDiagram() {
               onClick={() => setActiveRole(item.id)}
               className={`p-3 rounded-xl border text-left transition cursor-pointer flex items-center justify-between ${
                 isActive
-                  ? "border-[#f97316] bg-white shadow-xs text-stone-900"
-                  : "border-stone-200 bg-white/70 text-stone-600 hover:bg-stone-50"
+                  ? "border-[#FF6B2C] bg-white shadow-xs text-[#111111]"
+                  : "border-[#E5E5E5] bg-white/70 text-[#555555] hover:bg-[#FAFAFA]"
               }`}
             >
               <div className="flex items-center gap-2">
                 <div
                   className={`p-1.5 rounded-lg ${
-                    isActive ? "bg-orange-100 text-orange-700" : "bg-stone-100 text-stone-500"
+                    isActive ? "bg-orange-100 text-orange-700" : "bg-[#F4F4F5] text-[#6B6B6B]"
                   }`}
                 >
                   <Icon size={16} />
                 </div>
                 <span className="text-xs font-bold">{item.label}</span>
               </div>
-              {isActive && <div className="h-2 w-2 rounded-full bg-[#f97316]" />}
+              {isActive && <div className="h-2 w-2 rounded-full bg-[#FF6B2C]" />}
             </button>
           );
         })}
       </div>
 
       {/* Role Deep Dive Card */}
-      <div className="rounded-xl border border-stone-200 bg-white p-5">
+      <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
         <div className="flex items-center justify-between gap-3 mb-3">
           <div className="flex items-center gap-2">
-            <h5 className="font-bold text-stone-900 text-sm">{current.title}</h5>
-            <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-stone-100 text-stone-700">
+            <h5 className="font-bold text-[#111111] text-sm">{current.title}</h5>
+            <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-[#F4F4F5] text-[#555555]">
               {current.badge}
             </span>
           </div>
-          <span className="text-xs text-stone-400 font-mono">Role: {activeRole.toUpperCase()}</span>
+          <span className="text-xs text-neutral-400 font-mono">Role: {activeRole.toUpperCase()}</span>
         </div>
 
-        <p className="text-xs text-stone-600 leading-relaxed mb-4">{current.desc}</p>
+        <p className="text-xs text-[#555555] leading-relaxed mb-4">{current.desc}</p>
 
         {/* Transition Triggers */}
         <div className="mb-4">
-          <span className="text-[11px] font-bold text-stone-700 uppercase tracking-wide block mb-2">
+          <span className="text-[11px] font-bold text-[#555555] uppercase tracking-wide block mb-2">
             State Transitions &amp; Triggers
           </span>
           <div className="space-y-2">
             {current.triggers.map((trig, idx) => (
               <div
                 key={idx}
-                className="flex items-center justify-between p-2.5 rounded-lg border border-stone-200 bg-[#faf8f4] text-xs"
+                className="flex items-center justify-between p-2.5 rounded-lg border border-[#E5E5E5] bg-[#faf8f4] text-xs"
               >
-                <span className="text-stone-700">{trig.label}</span>
+                <span className="text-[#555555]">{trig.label}</span>
                 <button
                   type="button"
                   onClick={() => setActiveRole(trig.next)}
@@ -370,10 +370,10 @@ export function RaftStateLifecycleDiagram() {
 
         {/* Key Invariants */}
         <div>
-          <span className="text-[11px] font-bold text-stone-700 uppercase tracking-wide block mb-2">
+          <span className="text-[11px] font-bold text-[#555555] uppercase tracking-wide block mb-2">
             Key Safety Invariants &amp; Rules
           </span>
-          <ul className="space-y-1.5 text-xs text-stone-600">
+          <ul className="space-y-1.5 text-xs text-[#555555]">
             {current.rules.map((rule, idx) => (
               <li key={idx} className="flex items-start gap-2">
                 <CheckCircle2 size={13} className="text-orange-500 shrink-0 mt-0.5" />
@@ -443,13 +443,13 @@ export function RaftLogReplicationDiagram() {
   const current = steps[step];
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
             Raft Replicated State Machine
           </span>
-          <h4 className="font-extrabold text-stone-900 text-sm">
+          <h4 className="font-extrabold text-[#111111] text-sm">
             Log Replication &amp; Majority Commitment Sequence
           </h4>
         </div>
@@ -458,7 +458,7 @@ export function RaftLogReplicationDiagram() {
             type="button"
             onClick={() => setStep((prev) => Math.max(0, prev - 1))}
             disabled={step === 0}
-            className="px-2.5 py-1 rounded-lg border border-stone-200 bg-white text-xs font-bold text-stone-700 disabled:opacity-40 cursor-pointer"
+            className="px-2.5 py-1 rounded-lg border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] disabled:opacity-40 cursor-pointer"
           >
             Prev
           </button>
@@ -469,14 +469,14 @@ export function RaftLogReplicationDiagram() {
             type="button"
             onClick={() => setStep((prev) => Math.min(steps.length - 1, prev + 1))}
             disabled={step === steps.length - 1}
-            className="px-2.5 py-1 rounded-lg bg-[#f97316] text-white text-xs font-bold disabled:opacity-40 cursor-pointer hover:bg-[#ea580c]"
+            className="px-2.5 py-1 rounded-lg bg-[#FF6B2C] text-white text-xs font-bold disabled:opacity-40 cursor-pointer hover:bg-[#C2410C]"
           >
             Next
           </button>
           <button
             type="button"
             onClick={() => setStep(0)}
-            className="p-1 rounded-lg border border-stone-200 bg-white text-stone-600 hover:bg-stone-50 cursor-pointer"
+            className="p-1 rounded-lg border border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA] cursor-pointer"
             title="Reset to step 1"
           >
             <RotateCcw size={14} />
@@ -485,29 +485,29 @@ export function RaftLogReplicationDiagram() {
       </div>
 
       <div className="mb-4 p-3 rounded-xl border border-orange-200 bg-orange-50/60">
-        <h5 className="font-bold text-stone-900 text-xs">{current.title}</h5>
-        <p className="text-xs text-stone-600 mt-0.5">{current.desc}</p>
+        <h5 className="font-bold text-[#111111] text-xs">{current.title}</h5>
+        <p className="text-xs text-[#555555] mt-0.5">{current.desc}</p>
       </div>
 
       {/* Cluster Nodes & Log Inspection */}
       <div className="space-y-3">
         {/* Node 1: Leader */}
-        <div className="p-3.5 rounded-xl border border-stone-200 bg-white">
+        <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-white">
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-2">
               <span className="p-1 rounded bg-orange-100 text-orange-700 font-bold text-[10px]">
                 LEADER
               </span>
-              <span className="font-bold text-xs text-stone-900">Node A (Term 2)</span>
+              <span className="font-bold text-xs text-[#111111]">Node A (Term 2)</span>
             </div>
-            <span className="text-[11px] font-mono text-stone-500">
+            <span className="text-[11px] font-mono text-[#6B6B6B]">
               CommitIndex: <strong>{current.commitIndex}</strong>
             </span>
           </div>
           <div className="flex items-center gap-2 overflow-x-auto py-1">
-            <span className="text-[10px] text-stone-400 font-mono">Log:</span>
+            <span className="text-[10px] text-neutral-400 font-mono">Log:</span>
             {current.leaderLog.length === 0 ? (
-              <span className="text-xs text-stone-400 italic">Empty log</span>
+              <span className="text-xs text-neutral-400 italic">Empty log</span>
             ) : (
               current.leaderLog.map((entry, idx) => (
                 <div
@@ -531,22 +531,22 @@ export function RaftLogReplicationDiagram() {
         </div>
 
         {/* Node 2: Follower 1 */}
-        <div className="p-3.5 rounded-xl border border-stone-200 bg-white">
+        <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-white">
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-2">
-              <span className="p-1 rounded bg-stone-100 text-stone-700 font-bold text-[10px]">
+              <span className="p-1 rounded bg-[#F4F4F5] text-[#555555] font-bold text-[10px]">
                 FOLLOWER
               </span>
-              <span className="font-bold text-xs text-stone-900">Node B (Follower 1)</span>
+              <span className="font-bold text-xs text-[#111111]">Node B (Follower 1)</span>
             </div>
-            <span className="text-[11px] font-mono text-stone-500">
+            <span className="text-[11px] font-mono text-[#6B6B6B]">
               Ack Status: {step >= 3 ? "Acknowledged" : step >= 2 ? "Received" : "Idle"}
             </span>
           </div>
           <div className="flex items-center gap-2 overflow-x-auto py-1">
-            <span className="text-[10px] text-stone-400 font-mono">Log:</span>
+            <span className="text-[10px] text-neutral-400 font-mono">Log:</span>
             {current.f1Log.length === 0 ? (
-              <span className="text-xs text-stone-400 italic">Empty log</span>
+              <span className="text-xs text-neutral-400 italic">Empty log</span>
             ) : (
               current.f1Log.map((entry, idx) => (
                 <div
@@ -570,22 +570,22 @@ export function RaftLogReplicationDiagram() {
         </div>
 
         {/* Node 3: Follower 2 */}
-        <div className="p-3.5 rounded-xl border border-stone-200 bg-white">
+        <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-white">
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-2">
-              <span className="p-1 rounded bg-stone-100 text-stone-700 font-bold text-[10px]">
+              <span className="p-1 rounded bg-[#F4F4F5] text-[#555555] font-bold text-[10px]">
                 FOLLOWER
               </span>
-              <span className="font-bold text-xs text-stone-900">Node C (Follower 2)</span>
+              <span className="font-bold text-xs text-[#111111]">Node C (Follower 2)</span>
             </div>
-            <span className="text-[11px] font-mono text-stone-500">
+            <span className="text-[11px] font-mono text-[#6B6B6B]">
               Ack Status: {step >= 4 ? "Caught Up" : "Delayed / Slow"}
             </span>
           </div>
           <div className="flex items-center gap-2 overflow-x-auto py-1">
-            <span className="text-[10px] text-stone-400 font-mono">Log:</span>
+            <span className="text-[10px] text-neutral-400 font-mono">Log:</span>
             {current.f2Log.length === 0 ? (
-              <span className="text-xs text-stone-400 italic">Empty log (pending sync)</span>
+              <span className="text-xs text-neutral-400 italic">Empty log (pending sync)</span>
             ) : (
               current.f2Log.map((entry, idx) => (
                 <div
@@ -674,13 +674,13 @@ export function FencingTokenSequenceDiagram() {
   const current = steps[activeStep - 1];
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
             Martin Kleppmann Fencing Protocol
           </span>
-          <h4 className="font-extrabold text-stone-900 text-sm">
+          <h4 className="font-extrabold text-[#111111] text-sm">
             Process Pause, Lease Expiration &amp; Fencing Token Rejection
           </h4>
         </div>
@@ -692,8 +692,8 @@ export function FencingTokenSequenceDiagram() {
               onClick={() => setActiveStep(s)}
               className={`h-7 w-7 rounded-lg text-xs font-bold transition cursor-pointer ${
                 activeStep === s
-                  ? "bg-[#f97316] text-white shadow-xs"
-                  : "bg-white border border-stone-200 text-stone-600 hover:bg-stone-50"
+                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
               }`}
             >
               {s}
@@ -702,14 +702,14 @@ export function FencingTokenSequenceDiagram() {
         </div>
       </div>
 
-      <div className="mb-4 p-3 rounded-xl border border-stone-200 bg-white">
+      <div className="mb-4 p-3 rounded-xl border border-[#E5E5E5] bg-white">
         <div className="flex items-center justify-between mb-1">
-          <span className="text-xs font-bold text-stone-900">{current.title}</span>
+          <span className="text-xs font-bold text-[#111111]">{current.title}</span>
           <span className="text-[11px] font-mono text-orange-600 font-bold">
             Step {current.num} / 5
           </span>
         </div>
-        <p className="text-xs text-stone-600 leading-relaxed">{current.desc}</p>
+        <p className="text-xs text-[#555555] leading-relaxed">{current.desc}</p>
       </div>
 
       {/* Visual Sequence Grid */}
@@ -721,18 +721,18 @@ export function FencingTokenSequenceDiagram() {
               ? "border-amber-300 bg-amber-50/50"
               : activeStep === 5
               ? "border-red-300 bg-red-50/50"
-              : "border-stone-200 bg-white"
+              : "border-[#E5E5E5] bg-white"
           }`}
         >
           <div className="flex items-center justify-between mb-2">
-            <span className="font-bold text-xs text-stone-900">Worker A (Old Owner)</span>
-            <Lock size={14} className={activeStep === 1 ? "text-orange-600" : "text-stone-400"} />
+            <span className="font-bold text-xs text-[#111111]">Worker A (Old Owner)</span>
+            <Lock size={14} className={activeStep === 1 ? "text-orange-600" : "text-neutral-400"} />
           </div>
-          <span className="text-[11px] text-stone-500 block">Status:</span>
-          <span className="font-mono text-xs font-bold text-stone-800 block">
+          <span className="text-[11px] text-[#6B6B6B] block">Status:</span>
+          <span className="font-mono text-xs font-bold text-[#111111] block">
             {current.workerAState}
           </span>
-          <div className="mt-3 pt-2 border-t border-stone-200 text-[11px] font-mono text-stone-600">
+          <div className="mt-3 pt-2 border-t border-[#E5E5E5] text-[11px] font-mono text-[#555555]">
             Held Token: <strong>#41</strong>
           </div>
         </div>
@@ -742,36 +742,36 @@ export function FencingTokenSequenceDiagram() {
           className={`p-4 rounded-xl border transition ${
             activeStep === 3 || activeStep === 4
               ? "border-emerald-300 bg-emerald-50/50"
-              : "border-stone-200 bg-white"
+              : "border-[#E5E5E5] bg-white"
           }`}
         >
           <div className="flex items-center justify-between mb-2">
-            <span className="font-bold text-xs text-stone-900">Worker B (New Owner)</span>
+            <span className="font-bold text-xs text-[#111111]">Worker B (New Owner)</span>
             <Key
               size={14}
-              className={activeStep >= 3 ? "text-emerald-600" : "text-stone-400"}
+              className={activeStep >= 3 ? "text-emerald-600" : "text-neutral-400"}
             />
           </div>
-          <span className="text-[11px] text-stone-500 block">Status:</span>
-          <span className="font-mono text-xs font-bold text-stone-800 block">
+          <span className="text-[11px] text-[#6B6B6B] block">Status:</span>
+          <span className="font-mono text-xs font-bold text-[#111111] block">
             {current.workerBState}
           </span>
-          <div className="mt-3 pt-2 border-t border-stone-200 text-[11px] font-mono text-stone-600">
+          <div className="mt-3 pt-2 border-t border-[#E5E5E5] text-[11px] font-mono text-[#555555]">
             Acquired Token: <strong>#42</strong>
           </div>
         </div>
 
         {/* Storage Service */}
-        <div className="p-4 rounded-xl border border-stone-200 bg-white">
+        <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
           <div className="flex items-center justify-between mb-2">
-            <span className="font-bold text-xs text-stone-900">Storage Service (Enforcer)</span>
+            <span className="font-bold text-xs text-[#111111]">Storage Service (Enforcer)</span>
             <Database size={14} className="text-orange-600" />
           </div>
-          <span className="text-[11px] text-stone-500 block">highestToken accepted:</span>
-          <span className="font-mono text-xs font-bold text-stone-800 block">
+          <span className="text-[11px] text-[#6B6B6B] block">highestToken accepted:</span>
+          <span className="font-mono text-xs font-bold text-[#111111] block">
             Token #{current.storageToken}
           </span>
-          <div className="mt-3 pt-2 border-t border-stone-200 text-[11px]">
+          <div className="mt-3 pt-2 border-t border-[#E5E5E5] text-[11px]">
             {current.rejected ? (
               <span className="text-red-700 font-bold flex items-center gap-1">
                 <XCircle size={12} /> Stale Token 41 REJECTED!

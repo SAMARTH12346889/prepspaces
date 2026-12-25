@@ -95,17 +95,17 @@ const result = await tenantDb.query(
   const curr = strategies[selectedStrategy];
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
             Architecture Topology Comparison
           </span>
-          <h4 className="font-extrabold text-stone-900 text-sm">
+          <h4 className="font-extrabold text-[#111111] text-sm">
             Multi-Tenant Storage Isolation Strategies
           </h4>
         </div>
-        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-white border border-stone-200 text-xs">
+        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-white border border-[#E5E5E5] text-xs">
           {[
             { id: "shared-tables", label: "Shared Tables (RLS)" },
             { id: "separate-schemas", label: "Separate Schemas" },
@@ -117,8 +117,8 @@ const result = await tenantDb.query(
               onClick={() => setSelectedStrategy(tab.id)}
               className={`px-3 py-1.5 rounded-lg font-bold transition cursor-pointer ${
                 selectedStrategy === tab.id
-                  ? "bg-stone-900 text-white shadow-xs"
-                  : "text-stone-600 hover:text-stone-950"
+                  ? "bg-[#111111] text-white shadow-xs"
+                  : "text-[#555555] hover:text-[#111111]"
               }`}
             >
               {tab.label}
@@ -128,39 +128,39 @@ const result = await tenantDb.query(
       </div>
 
       {/* Overview Card */}
-      <div className="p-4 rounded-xl bg-white border border-stone-200 mb-4 space-y-2">
+      <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] mb-4 space-y-2">
         <div className="flex items-center justify-between">
-          <h5 className="font-bold text-stone-900 text-sm">{curr.name}</h5>
+          <h5 className="font-bold text-[#111111] text-sm">{curr.name}</h5>
           <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-orange-100 text-orange-800 font-bold">
             Isolation: {curr.isolationLevel}
           </span>
         </div>
-        <p className="text-xs text-stone-600 leading-relaxed">{curr.description}</p>
+        <p className="text-xs text-[#555555] leading-relaxed">{curr.description}</p>
       </div>
 
       {/* Trade-off Matrix Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4 text-xs font-mono">
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <span className="text-[10px] text-stone-400 block uppercase">Infrastructure Cost</span>
-          <span className="text-sm font-bold text-stone-900">{curr.cost}</span>
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <span className="text-[10px] text-neutral-400 block uppercase">Infrastructure Cost</span>
+          <span className="text-sm font-bold text-[#111111]">{curr.cost}</span>
         </div>
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <span className="text-[10px] text-stone-400 block uppercase">Operational Complexity</span>
-          <span className="text-sm font-bold text-stone-900">{curr.complexity}</span>
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <span className="text-[10px] text-neutral-400 block uppercase">Operational Complexity</span>
+          <span className="text-sm font-bold text-[#111111]">{curr.complexity}</span>
         </div>
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <span className="text-[10px] text-stone-400 block uppercase">Cross-Tenant Risk</span>
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <span className="text-[10px] text-neutral-400 block uppercase">Cross-Tenant Risk</span>
           <span className="text-xs font-bold text-orange-700">{curr.risk}</span>
         </div>
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <span className="text-[10px] text-stone-400 block uppercase">Backup &amp; Restore</span>
-          <span className="text-xs font-bold text-stone-800">{curr.restoreEase}</span>
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <span className="text-[10px] text-neutral-400 block uppercase">Backup &amp; Restore</span>
+          <span className="text-xs font-bold text-[#111111]">{curr.restoreEase}</span>
         </div>
       </div>
 
       {/* Code Snippet Box */}
-      <div className="rounded-xl bg-stone-900 text-stone-200 p-4 font-mono text-xs overflow-x-auto">
-        <div className="flex items-center justify-between text-stone-400 pb-2 mb-2 border-b border-stone-800 text-[11px]">
+      <div className="rounded-xl bg-[#111111] text-neutral-200 p-4 font-mono text-xs overflow-x-auto">
+        <div className="flex items-center justify-between text-neutral-400 pb-2 mb-2 border-b border-[#111111] text-[11px]">
           <span>SQL Implementation Blueprint</span>
           <span className="text-orange-400">PostgreSQL Engine</span>
         </div>
@@ -197,13 +197,13 @@ export function PostgresRlsDiagram() {
     : rawDbTable;
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
             Database Security Simulator
           </span>
-          <h4 className="font-extrabold text-stone-900 text-sm">
+          <h4 className="font-extrabold text-[#111111] text-sm">
             PostgreSQL Row-Level Security (RLS) Runtime Policy Engine
           </h4>
         </div>
@@ -221,9 +221,9 @@ export function PostgresRlsDiagram() {
       </div>
 
       {/* Controls: Active Session Context */}
-      <div className="p-4 rounded-xl bg-white border border-stone-200 mb-4 space-y-3">
+      <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] mb-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-bold text-stone-900">
+          <span className="text-xs font-bold text-[#111111]">
             Current Authenticated Session Context (<code className="font-mono text-orange-700">SET LOCAL app.tenant_id</code>):
           </span>
           <div className="flex items-center gap-2">
@@ -239,7 +239,7 @@ export function PostgresRlsDiagram() {
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition cursor-pointer ${
                   activeSessionTenant === t.id
                     ? "bg-orange-600 text-white shadow-xs"
-                    : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                    : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                 }`}
               >
                 {t.label}
@@ -249,16 +249,16 @@ export function PostgresRlsDiagram() {
         </div>
 
         {/* Terminal Query Preview */}
-        <div className="p-3 rounded-lg bg-stone-900 text-emerald-400 font-mono text-xs">
-          <div className="text-stone-400 text-[10px]">-- Backend executes standard unqualified query without WHERE tenant_id</div>
+        <div className="p-3 rounded-lg bg-[#111111] text-emerald-400 font-mono text-xs">
+          <div className="text-neutral-400 text-[10px]">-- Backend executes standard unqualified query without WHERE tenant_id</div>
           <div>SET LOCAL app.tenant_id = &apos;{activeSessionTenant}&apos;;</div>
           <div>SELECT interview_id, candidate, score, role FROM candidate_interviews;</div>
         </div>
       </div>
 
       {/* Resulting Table Output */}
-      <div className="rounded-xl border border-stone-200 bg-white overflow-hidden mb-3">
-        <div className="p-3 bg-stone-50 border-b border-stone-200 flex items-center justify-between text-xs font-bold text-stone-700">
+      <div className="rounded-xl border border-[#E5E5E5] bg-white overflow-hidden mb-3">
+        <div className="p-3 bg-[#FAFAFA] border-b border-[#E5E5E5] flex items-center justify-between text-xs font-bold text-[#555555]">
           <span>Database Returned Rows ({visibleRows.length} rows returned)</span>
           <span
             className={`font-mono text-[11px] px-2 py-0.5 rounded ${
@@ -271,7 +271,7 @@ export function PostgresRlsDiagram() {
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs font-mono">
-            <thead className="bg-stone-100/60 text-stone-600 text-[11px] border-b border-stone-200">
+            <thead className="bg-[#F4F4F5]/60 text-[#555555] text-[11px] border-b border-[#E5E5E5]">
               <tr>
                 <th className="p-2.5">ID</th>
                 <th className="p-2.5">Tenant Owner</th>
@@ -281,18 +281,18 @@ export function PostgresRlsDiagram() {
                 <th className="p-2.5">Security Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100">
+            <tbody className="divide-y divide-[#E5E5E5]">
               {visibleRows.map((row) => {
                 const isCrossTenant = row.tenant !== activeSessionTenant;
                 return (
                   <tr
                     key={row.id}
-                    className={isCrossTenant ? "bg-red-50 text-red-950 font-bold" : "hover:bg-stone-50"}
+                    className={isCrossTenant ? "bg-red-50 text-red-950 font-bold" : "hover:bg-[#FAFAFA]"}
                   >
-                    <td className="p-2.5 text-stone-600">{row.id}</td>
+                    <td className="p-2.5 text-[#555555]">{row.id}</td>
                     <td className="p-2.5 font-bold">{row.tenant}</td>
                     <td className="p-2.5">{row.candidate}</td>
-                    <td className="p-2.5 text-stone-600">{row.role}</td>
+                    <td className="p-2.5 text-[#555555]">{row.role}</td>
                     <td className="p-2.5">{row.score} / 100</td>
                     <td className="p-2.5">
                       {isCrossTenant ? (
@@ -344,7 +344,7 @@ export function IdorDefenseDiagram() {
 
   let outcome = null;
   if (!targetReport) {
-    outcome = { status: 404, message: "Report Not Found", data: null, color: "text-stone-500" };
+    outcome = { status: 404, message: "Report Not Found", data: null, color: "text-[#6B6B6B]" };
   } else if (securityMode === "insecure") {
     outcome = {
       status: 200,
@@ -372,22 +372,22 @@ export function IdorDefenseDiagram() {
   }
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
             OWASP API Security Top 10 Defense
           </span>
-          <h4 className="font-extrabold text-stone-900 text-sm">
+          <h4 className="font-extrabold text-[#111111] text-sm">
             Broken Object-Level Authorization (BOLA / IDOR) Interactive Defense
           </h4>
         </div>
-        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-white border border-stone-200 text-xs">
+        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-white border border-[#E5E5E5] text-xs">
           <button
             type="button"
             onClick={() => setSecurityMode("insecure")}
             className={`px-3 py-1 rounded-lg font-bold transition cursor-pointer ${
-              securityMode === "insecure" ? "bg-red-600 text-white" : "text-stone-600"
+              securityMode === "insecure" ? "bg-red-600 text-white" : "text-[#555555]"
             }`}
           >
             Vulnerable Backend
@@ -396,7 +396,7 @@ export function IdorDefenseDiagram() {
             type="button"
             onClick={() => setSecurityMode("secure")}
             className={`px-3 py-1 rounded-lg font-bold transition cursor-pointer ${
-              securityMode === "secure" ? "bg-emerald-600 text-white" : "text-stone-600"
+              securityMode === "secure" ? "bg-emerald-600 text-white" : "text-[#555555]"
             }`}
           >
             Hardened Backend (Tenant-Scoped)
@@ -407,20 +407,20 @@ export function IdorDefenseDiagram() {
       {/* Exploit Scenario Simulation */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 text-xs">
         {/* Left: Attacker Request Box */}
-        <div className="p-4 rounded-xl bg-white border border-stone-200 space-y-3">
-          <span className="font-bold text-stone-900 block flex items-center gap-1.5">
+        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-3">
+          <span className="font-bold text-[#111111] block flex items-center gap-1.5">
             <User size={14} className="text-orange-600" />
             Authenticated User: Alice (Tenant: <code className="text-orange-700 font-mono">company_A</code>)
           </span>
 
           <div className="space-y-1">
-            <label className="text-[11px] font-bold text-stone-600">Simulate Modifying Report ID Parameter in HTTP GET:</label>
+            <label className="text-[11px] font-bold text-[#555555]">Simulate Modifying Report ID Parameter in HTTP GET:</label>
             <div className="flex items-center gap-2">
-              <span className="font-mono text-stone-500">GET /api/reports/</span>
+              <span className="font-mono text-[#6B6B6B]">GET /api/reports/</span>
               <select
                 value={reportIdInput}
                 onChange={(e) => setReportIdInput(e.target.value)}
-                className="font-mono p-1.5 rounded border border-stone-300 bg-stone-50 text-xs font-bold cursor-pointer"
+                className="font-mono p-1.5 rounded border border-[#D4D4D8] bg-[#FAFAFA] text-xs font-bold cursor-pointer"
               >
                 <option value="5001">5001 (Owned by company_A &bull; Legitimate)</option>
                 <option value="5002">5002 (Owned by company_B &bull; ATTACK TARGET)</option>
@@ -428,15 +428,15 @@ export function IdorDefenseDiagram() {
             </div>
           </div>
 
-          <div className="p-2.5 rounded-lg bg-stone-50 border border-stone-200 text-[11px] text-stone-600 space-y-1 font-mono">
+          <div className="p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] text-[11px] text-[#555555] space-y-1 font-mono">
             <div>Cookie: session_id=valid_session_alice</div>
             <div>Tenant Verified: company_A</div>
           </div>
         </div>
 
         {/* Right: Backend Code Execution */}
-        <div className="p-4 rounded-xl bg-stone-900 text-stone-200 font-mono text-xs space-y-2">
-          <span className="text-[10px] uppercase text-stone-400 block border-b border-stone-800 pb-1">
+        <div className="p-4 rounded-xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-2">
+          <span className="text-[10px] uppercase text-neutral-400 block border-b border-[#111111] pb-1">
             Backend Controller Handler Code
           </span>
           {securityMode === "insecure" ? (

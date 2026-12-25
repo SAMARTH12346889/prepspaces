@@ -56,21 +56,21 @@ export function UrlShortenerDiagram() {
   const collisionProbability = (1 - Math.exp(exponent)) * 100;
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-100 text-orange-800 mb-1">
             <Link className="w-3.5 h-3.5 text-orange-600" />
             Case Study 1: URL Shortener
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             Base62 Encoding, Birthday Collisions & HTTP Redirect Semantics
           </h4>
         </div>
         <div className="flex items-center gap-2">
           <button
             onClick={() => setNumericId(Math.floor(Math.random() * 100000000) + 1000000)}
-            className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-900 text-white shadow-xs"
+            className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#111111] text-white shadow-xs"
           >
             Generate Random ID
           </button>
@@ -79,8 +79,8 @@ export function UrlShortenerDiagram() {
 
       {/* Interactive Controls */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="flex justify-between text-xs font-semibold text-stone-800">
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="flex justify-between text-xs font-semibold text-[#111111]">
             <span>Database Auto-Inc ID:</span>
             <span className="font-mono text-orange-600 font-bold">{numericId.toLocaleString()}</span>
           </div>
@@ -93,13 +93,13 @@ export function UrlShortenerDiagram() {
             onChange={(e) => setNumericId(parseInt(e.target.value))}
             className="w-full accent-orange-600 mt-2"
           />
-          <div className="text-[11px] text-stone-700 mt-1">
+          <div className="text-[11px] text-[#555555] mt-1">
             Encoded: <code className="text-orange-700 font-bold text-sm">psp.example/{shortCode}</code>
           </div>
         </div>
 
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="flex justify-between text-xs font-semibold text-stone-800">
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="flex justify-between text-xs font-semibold text-[#111111]">
             <span>Code Character Length:</span>
             <span className="font-mono text-orange-600 font-bold">{codeLength} chars</span>
           </div>
@@ -112,20 +112,20 @@ export function UrlShortenerDiagram() {
             onChange={(e) => setCodeLength(parseInt(e.target.value))}
             className="w-full accent-orange-600 mt-2"
           />
-          <div className="text-[11px] text-stone-700 mt-1">
+          <div className="text-[11px] text-[#555555] mt-1">
             Capacity: 62^{codeLength} = ~{(totalCombinations / 1e12).toFixed(2)} Trillion
           </div>
         </div>
 
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <label className="text-xs font-semibold text-stone-800 block mb-1">HTTP Redirect Type</label>
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <label className="text-xs font-semibold text-[#111111] block mb-1">HTTP Redirect Type</label>
           <div className="grid grid-cols-2 gap-1.5 mt-1">
             <button
               onClick={() => setRedirectType("301")}
               className={`py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 redirectType === "301"
-                  ? "bg-stone-900 text-white"
-                  : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                  ? "bg-[#111111] text-white"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               301 Permanent
@@ -135,13 +135,13 @@ export function UrlShortenerDiagram() {
               className={`py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 redirectType === "302"
                   ? "bg-orange-600 text-white"
-                  : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               302 Temporary
             </button>
           </div>
-          <div className="text-[10px] text-stone-700 mt-1">
+          <div className="text-[10px] text-[#555555] mt-1">
             {redirectType === "301"
               ? "Browser caches redirect forever; analytics lost on subsequent visits."
               : "Browser checks server on every click; analytics accurately counted!"}
@@ -151,13 +151,13 @@ export function UrlShortenerDiagram() {
 
       {/* Collision Probability & Architecture Flow */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="p-4 rounded-xl bg-stone-900 text-stone-100 font-mono text-xs flex flex-col justify-between">
+        <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between pb-2 mb-2 border-b border-stone-800 text-stone-400 text-[11px]">
+            <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#111111] text-neutral-400 text-[11px]">
               <span>Random Code Space & Birthday Collision Math</span>
               <span className="text-orange-400">k={generatedCodesCount.toLocaleString()}</span>
             </div>
-            <div className="space-y-1 text-[11px] text-stone-300">
+            <div className="space-y-1 text-[11px] text-neutral-300">
               <div>• Total Code Space (N): 62^{codeLength} = {totalCombinations.toLocaleString()}</div>
               <div>• Generated Links (k): 10,000,000 links</div>
               <div>
@@ -168,25 +168,25 @@ export function UrlShortenerDiagram() {
               </div>
             </div>
           </div>
-          <p className="text-[10px] text-stone-400 mt-3 pt-2 border-t border-stone-800">
+          <p className="text-[10px] text-neutral-400 mt-3 pt-2 border-t border-[#111111]">
             For 7 characters (3.52 Trillion combinations), generating 10 million links has a
             negligible collision probability.
           </p>
         </div>
 
-        <div className="p-4 rounded-xl bg-white border border-stone-200 flex flex-col justify-between">
+        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] flex flex-col justify-between">
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#555555] mb-2">
               High-Throughput Redirect Flow (57,870 peak req/s)
             </div>
-            <div className="space-y-2 text-xs text-stone-700">
-              <div className="p-2 rounded bg-stone-50 border border-stone-200">
+            <div className="space-y-2 text-xs text-[#555555]">
+              <div className="p-2 rounded bg-[#FAFAFA] border border-[#E5E5E5]">
                 1. <strong>Edge Cache Lookup:</strong> Redis/Cloudflare checks key <code>url:{shortCode}</code> (99% hit rate).
               </div>
-              <div className="p-2 rounded bg-stone-50 border border-stone-200">
+              <div className="p-2 rounded bg-[#FAFAFA] border border-[#E5E5E5]">
                 2. <strong>Immediate 302 Redirect:</strong> Returns <code>Location: https://example.com/java</code>.
               </div>
-              <div className="p-2 rounded bg-stone-50 border border-stone-200">
+              <div className="p-2 rounded bg-[#FAFAFA] border border-[#E5E5E5]">
                 3. <strong>Asynchronous Kafka Event:</strong> Publishes click payload to Kafka topic <code>url.clicks</code> (zero latency impact on redirect).
               </div>
             </div>
@@ -227,14 +227,14 @@ export function ChatMessageLifecycleDiagram() {
   };
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-1">
             <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
             Case Study 2: Distributed Chat Service
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             Store-First Persistence, Monotonic Ordering & Gateway Routing
           </h4>
         </div>
@@ -254,18 +254,18 @@ export function ChatMessageLifecycleDiagram() {
 
       {/* Message Feed & Gateway Simulator */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
-        <div className="p-4 rounded-xl bg-white border border-stone-200">
-          <div className="text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="text-xs font-bold uppercase tracking-wider text-[#555555] mb-2">
             Interview Room #5001 Message Stream
           </div>
           <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
             {messages.map((m) => (
-              <div key={m.id} className="p-2.5 rounded-lg border border-stone-200 bg-stone-50 text-xs">
-                <div className="flex items-center justify-between font-semibold text-stone-900 mb-0.5">
+              <div key={m.id} className="p-2.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-xs">
+                <div className="flex items-center justify-between font-semibold text-[#111111] mb-0.5">
                   <span>{m.sender}</span>
                   <span className="font-mono text-orange-600">Seq #{m.seq}</span>
                 </div>
-                <p className="text-stone-700">{m.text}</p>
+                <p className="text-[#555555]">{m.text}</p>
                 {m.deliveredDirectly === false && (
                   <div className="text-[10px] text-amber-700 font-medium mt-1">
                     Stored in offline DB queue ➔ Awaiting recipient reconnect
@@ -282,11 +282,11 @@ export function ChatMessageLifecycleDiagram() {
               value={newMessageText}
               onChange={(e) => setNewMessageText(e.target.value)}
               placeholder="Type message to room..."
-              className="flex-1 text-xs p-2 border border-stone-300 rounded-lg bg-stone-50"
+              className="flex-1 text-xs p-2 border border-[#D4D4D8] rounded-lg bg-[#FAFAFA]"
             />
             <button
               onClick={sendMessage}
-              className="px-3 py-2 rounded-lg bg-stone-900 text-white text-xs font-bold hover:bg-stone-800 transition"
+              className="px-3 py-2 rounded-lg bg-[#111111] text-white text-xs font-bold hover:bg-[#262626] transition"
             >
               Send
             </button>
@@ -294,13 +294,13 @@ export function ChatMessageLifecycleDiagram() {
         </div>
 
         {/* Distributed Gateway Flow */}
-        <div className="p-4 rounded-xl bg-stone-900 text-stone-100 font-mono text-xs flex flex-col justify-between">
+        <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between pb-2 mb-2 border-b border-stone-800 text-stone-400 text-[11px]">
+            <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#111111] text-neutral-400 text-[11px]">
               <span>Distributed Delivery Pipeline (Slack / WhatsApp Architecture)</span>
               <span className="text-emerald-400">Store First ➔ Then Deliver</span>
             </div>
-            <div className="space-y-2 text-[11px] text-stone-300">
+            <div className="space-y-2 text-[11px] text-neutral-300">
               <div>
                 <strong>1. Ingress:</strong> Sender connected via WSS to Gateway Pod #1.
               </div>
@@ -313,14 +313,14 @@ export function ChatMessageLifecycleDiagram() {
               <div>
                 <strong>4. Registry Lookup:</strong> Redis Connection Registry queries: <em>Where is Alice?</em>
               </div>
-              <div className="p-2 rounded bg-stone-800/80 text-orange-300">
+              <div className="p-2 rounded bg-[#262626]/80 text-orange-300">
                 {candidateOnline
                   ? "➔ Alice found on Gateway Pod #2! Dispatched cross-node via Redis PubSub."
                   : "➔ Alice is offline! Message retained in DB. Client will fetch from cursor upon reconnect."}
               </div>
             </div>
           </div>
-          <div className="mt-3 pt-2 border-t border-stone-800 text-[10px] text-stone-400">
+          <div className="mt-3 pt-2 border-t border-[#111111] text-[10px] text-neutral-400">
             Per-conversation sequence numbers eliminate global coordination bottlenecks while guaranteeing strict in-room order.
           </div>
         </div>
@@ -340,14 +340,14 @@ export function NotificationLifecycleDiagram() {
   const [deliveryStatus, setDeliveryStatus] = useState("queued"); // "queued" | "sending" | "retrying" | "delivered" | "dlq"
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 mb-1">
-            <Bell className="w-3.5 h-3.5 text-blue-600" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#111111] mb-1">
+            <Bell className="w-3.5 h-3.5 text-[#111111]" />
             Case Study 3: Notification Platform
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             Transactional Outbox, Multi-Channel Delivery & Dead-Letter Queue (DLQ)
           </h4>
         </div>
@@ -358,8 +358,8 @@ export function NotificationLifecycleDiagram() {
               onClick={() => setDeliveryStatus(st)}
               className={`px-2.5 py-1 rounded text-xs font-mono uppercase transition-all ${
                 deliveryStatus === st
-                  ? "bg-stone-900 text-white font-bold"
-                  : "bg-white border border-stone-300 text-stone-700 hover:bg-stone-100"
+                  ? "bg-[#111111] text-white font-bold"
+                  : "bg-white border border-[#D4D4D8] text-[#555555] hover:bg-[#F4F4F5]"
               }`}
             >
               {st}
@@ -370,26 +370,26 @@ export function NotificationLifecycleDiagram() {
 
       {/* State Machine Steps */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-4">
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="text-xs text-stone-700 font-medium">1. Transactional Outbox</div>
-          <div className="text-sm font-bold text-stone-900 mt-1">Atomic DB Write</div>
-          <div className="text-[11px] text-stone-700 mt-1">
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="text-xs text-[#555555] font-medium">1. Transactional Outbox</div>
+          <div className="text-sm font-bold text-[#111111] mt-1">Atomic DB Write</div>
+          <div className="text-[11px] text-[#555555] mt-1">
             Interview report + outbox event committed in 1 SQL transaction. Zero dual-write loss!
           </div>
         </div>
 
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="text-xs text-stone-700 font-medium">2. Orchestration & Preferences</div>
-          <div className="text-sm font-bold text-stone-900 mt-1">Channel Router</div>
-          <div className="text-[11px] text-stone-700 mt-1">
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="text-xs text-[#555555] font-medium">2. Orchestration & Preferences</div>
+          <div className="text-sm font-bold text-[#111111] mt-1">Channel Router</div>
+          <div className="text-[11px] text-[#555555] mt-1">
             Evaluates user preferences: In-App (WebSocket), Email (SendGrid), Push (APNs).
           </div>
         </div>
 
-        <div className="p-3 rounded-xl bg-white border border-stone-200">
-          <div className="text-xs text-stone-700 font-medium">3. Worker Execution</div>
+        <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="text-xs text-[#555555] font-medium">3. Worker Execution</div>
           <div className="text-sm font-bold text-orange-600 mt-1">Bounded Retries</div>
-          <div className="text-[11px] text-stone-700 mt-1">
+          <div className="text-[11px] text-[#555555] mt-1">
             Exponential backoff with jitter on 429 provider throttling (max 3 retries).
           </div>
         </div>
@@ -400,22 +400,22 @@ export function NotificationLifecycleDiagram() {
               ? "bg-emerald-50 border-emerald-300"
               : deliveryStatus === "dlq"
               ? "bg-rose-50 border-rose-300"
-              : "bg-white border-stone-200"
+              : "bg-white border-[#E5E5E5]"
           }`}
         >
-          <div className="text-xs text-stone-700 font-medium">4. Outcome State</div>
+          <div className="text-xs text-[#555555] font-medium">4. Outcome State</div>
           <div
             className={`text-sm font-bold mt-1 uppercase ${
               deliveryStatus === "delivered"
                 ? "text-emerald-800"
                 : deliveryStatus === "dlq"
                 ? "text-rose-800"
-                : "text-stone-900"
+                : "text-[#111111]"
             }`}
           >
             {deliveryStatus === "dlq" ? "Moved to DLQ" : deliveryStatus}
           </div>
-          <div className="text-[11px] text-stone-700 mt-1">
+          <div className="text-[11px] text-[#555555] mt-1">
             {deliveryStatus === "dlq"
               ? "Permanent failure isolated to DLQ for manual triage without blocking queues."
               : "Delivery receipt recorded with idempotent event key."}
@@ -475,22 +475,22 @@ export function SocialFeedFanoutDiagram() {
   }
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 mb-1">
-            <Share2 className="w-3.5 h-3.5 text-blue-600" />
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#111111] mb-1">
+            <Share2 className="w-3.5 h-3.5 text-[#111111]" />
             Social Feed Architecture Simulator
           </div>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             Fan-out on Write vs Fan-out on Read vs Hybrid Strategy
           </h4>
         </div>
-        <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-stone-200 text-xs">
+        <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-[#E5E5E5] text-xs">
           <button
             onClick={() => setStrategy("push")}
             className={`px-3 py-1.5 rounded-lg font-semibold transition-all ${
-              strategy === "push" ? "bg-orange-600 text-white shadow-sm" : "text-stone-600 hover:text-stone-900"
+              strategy === "push" ? "bg-orange-600 text-white shadow-sm" : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             Fan-out on Write (Push)
@@ -498,7 +498,7 @@ export function SocialFeedFanoutDiagram() {
           <button
             onClick={() => setStrategy("pull")}
             className={`px-3 py-1.5 rounded-lg font-semibold transition-all ${
-              strategy === "pull" ? "bg-orange-600 text-white shadow-sm" : "text-stone-600 hover:text-stone-900"
+              strategy === "pull" ? "bg-orange-600 text-white shadow-sm" : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             Fan-out on Read (Pull)
@@ -506,7 +506,7 @@ export function SocialFeedFanoutDiagram() {
           <button
             onClick={() => setStrategy("hybrid")}
             className={`px-3 py-1.5 rounded-lg font-semibold transition-all ${
-              strategy === "hybrid" ? "bg-orange-600 text-white shadow-sm" : "text-stone-600 hover:text-stone-900"
+              strategy === "hybrid" ? "bg-orange-600 text-white shadow-sm" : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             Hybrid (Celebrity Threshold)
@@ -515,8 +515,8 @@ export function SocialFeedFanoutDiagram() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-        <div className="p-4 rounded-xl bg-white border border-stone-200">
-          <div className="flex items-center justify-between text-xs text-stone-700 font-medium mb-1.5">
+        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="flex items-center justify-between text-xs text-[#555555] font-medium mb-1.5">
             <span>Author Follower Count:</span>
             <span className="font-mono font-bold text-orange-600">{followerCount.toLocaleString()}</span>
           </div>
@@ -529,16 +529,16 @@ export function SocialFeedFanoutDiagram() {
             onChange={(e) => setFollowerCount(Number(e.target.value))}
             className="w-full accent-orange-600 cursor-pointer"
           />
-          <div className="flex justify-between text-[10px] text-stone-700 font-mono mt-1">
+          <div className="flex justify-between text-[10px] text-[#555555] font-mono mt-1">
             <span>100 followers</span>
             <span>25,000 threshold</span>
             <span>1,000,000 followers</span>
           </div>
-          <div className="mt-3 p-2.5 rounded-lg bg-stone-50 border border-stone-200 text-xs text-stone-700">
+          <div className="mt-3 p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555]">
             {strategy === "hybrid" && (
               <span
                 className={`font-semibold ${
-                  isCelebrity ? "text-purple-600" : "text-blue-600"
+                  isCelebrity ? "text-[#C2410C]" : "text-[#111111]"
                 }`}
               >
                 {isCelebrity
@@ -552,30 +552,30 @@ export function SocialFeedFanoutDiagram() {
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-white border border-stone-200">
-          <div className="text-xs font-semibold text-stone-900 mb-2">Architectural Tradeoff Metrics</div>
+        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5]">
+          <div className="text-xs font-semibold text-[#111111] mb-2">Architectural Tradeoff Metrics</div>
           <div className="grid grid-cols-2 gap-2 text-xs">
-            <div className="p-2.5 rounded-lg bg-stone-50 border border-stone-200">
-              <div className="text-stone-700 text-[11px]">Write Amplification</div>
-              <div className="text-sm font-bold text-stone-900 mt-0.5">
+            <div className="p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
+              <div className="text-[#555555] text-[11px]">Write Amplification</div>
+              <div className="text-sm font-bold text-[#111111] mt-0.5">
                 {writeOps.toLocaleString()} ops / post
               </div>
             </div>
-            <div className="p-2.5 rounded-lg bg-stone-50 border border-stone-200">
-              <div className="text-stone-700 text-[11px]">Post Creation Latency</div>
-              <div className="text-sm font-bold text-stone-900 mt-0.5">
+            <div className="p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
+              <div className="text-[#555555] text-[11px]">Post Creation Latency</div>
+              <div className="text-sm font-bold text-[#111111] mt-0.5">
                 ~{postLatencyMs} ms
               </div>
             </div>
-            <div className="p-2.5 rounded-lg bg-stone-50 border border-stone-200">
-              <div className="text-stone-700 text-[11px]">Feed Read Latency</div>
-              <div className="text-sm font-bold text-stone-900 mt-0.5">
+            <div className="p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
+              <div className="text-[#555555] text-[11px]">Feed Read Latency</div>
+              <div className="text-sm font-bold text-[#111111] mt-0.5">
                 ~{readLatencyMs} ms
               </div>
             </div>
-            <div className="p-2.5 rounded-lg bg-stone-50 border border-stone-200">
-              <div className="text-stone-700 text-[11px]">Timelines Merged</div>
-              <div className="text-sm font-bold text-stone-900 mt-0.5">
+            <div className="p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
+              <div className="text-[#555555] text-[11px]">Timelines Merged</div>
+              <div className="text-sm font-bold text-[#111111] mt-0.5">
                 {readTimelinesMerged} timeline(s)
               </div>
             </div>
@@ -583,8 +583,8 @@ export function SocialFeedFanoutDiagram() {
         </div>
       </div>
 
-      <div className="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900 flex items-start gap-2.5">
-        <Activity className="w-4 h-4 text-blue-600 mt-0.5 shrink-0" />
+      <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#111111] flex items-start gap-2.5">
+        <Activity className="w-4 h-4 text-[#111111] mt-0.5 shrink-0" />
         <p className="leading-relaxed">{explanation}</p>
       </div>
     </div>

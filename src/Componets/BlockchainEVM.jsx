@@ -688,13 +688,13 @@ export default function BlockchainEVM() {
 
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] antialiased selection:bg-[#f97316] selection:text-white pb-28 sm:pb-36 overflow-x-hidden">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white pb-28 sm:pb-36 overflow-x-hidden">
       {/* Top Contextual Navigation Bar */}
       <ModuleNav track="blockchain" currentModuleId="evm-internals" />
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 sm:mt-6">
         {/* Module Header Banner */}
-        <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-8 shadow-sm mb-6">
+        <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm mb-6">
           <div className="flex flex-wrap items-center gap-2 mb-3">
             <span className="px-2.5 py-1 bg-orange-50 border border-orange-200 text-orange-800 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
               <Cpu size={13} /> Module 6 • Advanced Core Systems
@@ -736,7 +736,7 @@ export default function BlockchainEVM() {
         </div>
 
         {/* 5-Tab Navigation Controls */}
-        <div className="bg-white border border-[#e7e3da] rounded-2xl p-2 shadow-sm mb-8 flex flex-wrap gap-2">
+        <div className="bg-white border border-[#E5E5E5] rounded-2xl p-2 shadow-sm mb-8 flex flex-wrap gap-2">
           {[
             { id: "theory", label: "1. Core Theory (6.1–6.17)", icon: BookOpen },
             { id: "interactive-tools", label: "2. Interactive Lab (4 Simulators)", icon: Cpu },
@@ -772,7 +772,7 @@ export default function BlockchainEVM() {
         {activeTab === "theory" && (
           <div className="space-y-8">
             {/* Quick Navigation Pill Bar for 17 Theory Sections */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-4 shadow-sm">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-4 shadow-sm">
               <span className="text-xs font-bold text-neutral-700 block mb-2 uppercase tracking-wider">
                 Jump directly to Core Theory Section:
               </span>
@@ -797,7 +797,7 @@ export default function BlockchainEVM() {
 
             
             {/* SECTION 1: Introduction to the Ethereum Virtual Machine */}
-            <div id="section-1" className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+            <div id="section-1" className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600 pb-2 border-b border-[#ece8de]">
                 <Cpu size={16} /> Section 1 • University Core Curriculum
               </div>
@@ -856,7 +856,7 @@ export default function BlockchainEVM() {
 <p className="text-xs leading-relaxed text-neutral-700 mb-2.5">ethereum.org+1</p>
 <h4 className="text-base font-bold text-neutral-900 mt-6 mb-2 flex items-center gap-2"><span className="text-orange-600 font-mono text-sm">6.1.5</span> EVM vs JVM</h4>
 <p className="text-xs leading-relaxed text-neutral-700 mb-2.5">Students should understand the difference between the Ethereum Virtual Machine and the Java Virtual Machine.</p>
-<div className="overflow-x-auto my-3 border border-[#e7e3da] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Feature</th><th className="p-2.5 text-orange-600 font-bold">EVM</th><th className="p-2.5 text-neutral-800">JVM</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
+<div className="overflow-x-auto my-3 border border-[#E5E5E5] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Feature</th><th className="p-2.5 text-orange-600 font-bold">EVM</th><th className="p-2.5 text-neutral-800">JVM</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
 <tr><td className="p-2.5 font-semibold text-neutral-800">Full name</td><td className="p-2.5 text-neutral-700 bg-orange-50/20">Ethereum Virtual Machine</td><td className="p-2.5 text-neutral-600">Java Virtual Machine</td></tr>
 <tr><td className="p-2.5 font-semibold text-neutral-800">Main purpose</td><td className="p-2.5 text-neutral-700 bg-orange-50/20">Blockchain smart contract execution</td><td className="p-2.5 text-neutral-600">General application execution</td></tr>
 <tr><td className="p-2.5 font-semibold text-neutral-800">Instruction system</td><td className="p-2.5 text-neutral-700 bg-orange-50/20">EVM opcodes</td><td className="p-2.5 text-neutral-600">JVM bytecode</td></tr>
@@ -879,7 +879,7 @@ export default function BlockchainEVM() {
     
 
             {/* SECTION 2: EVM Architecture */}
-            <div id="section-2" className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+            <div id="section-2" className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600 pb-2 border-b border-[#ece8de]">
                 <Cpu size={16} /> Section 2 • University Core Curriculum
               </div>
@@ -889,7 +889,7 @@ export default function BlockchainEVM() {
 <h4 className="text-base font-bold text-neutral-900 mt-6 mb-2 flex items-center gap-2"><span className="text-orange-600 font-mono text-sm">6.2</span> Internal EVM Architecture</h4>
 <h4 className="text-base font-bold text-neutral-900 mt-6 mb-2 flex items-center gap-2"><span className="text-orange-600 font-mono text-sm">6.2.1</span> Major components</h4>
 <p className="text-xs leading-relaxed text-neutral-700 mb-2.5">The EVM execution environment contains several important components.</p>
-<div className="overflow-x-auto my-3 border border-[#e7e3da] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Component</th><th className="p-2.5">Responsibility</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
+<div className="overflow-x-auto my-3 border border-[#E5E5E5] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Component</th><th className="p-2.5">Responsibility</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">Program Counter (PC)</td><td className="p-2.5 text-neutral-700 leading-relaxed">Tracks the next instruction position</td></tr>
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">Stack</td><td className="p-2.5 text-neutral-700 leading-relaxed">Holds temporary computation values</td></tr>
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">Memory</td><td className="p-2.5 text-neutral-700 leading-relaxed">Holds temporary execution data</td></tr>
@@ -958,7 +958,7 @@ export default function BlockchainEVM() {
     
 
             {/* SECTION 3: Stack-Based Virtual Machine */}
-            <div id="section-3" className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+            <div id="section-3" className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600 pb-2 border-b border-[#ece8de]">
                 <Cpu size={16} /> Section 3 • University Core Curriculum
               </div>
@@ -982,7 +982,7 @@ export default function BlockchainEVM() {
 <p className="text-xs leading-relaxed text-neutral-700 mb-2.5">ADD Stack: [30]</p>
 <p className="text-xs leading-relaxed text-neutral-700 mb-2.5">The top two values are consumed and their result is pushed.</p>
 <h4 className="text-base font-bold text-neutral-900 mt-6 mb-2 flex items-center gap-2"><span className="text-orange-600 font-mono text-sm">6.3.3</span> Stack characteristics</h4>
-<div className="overflow-x-auto my-3 border border-[#e7e3da] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Property</th><th className="p-2.5">Value</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
+<div className="overflow-x-auto my-3 border border-[#E5E5E5] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Property</th><th className="p-2.5">Value</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">Maximum depth</td><td className="p-2.5 text-neutral-700 leading-relaxed">1,024 items</td></tr>
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">Item size</td><td className="p-2.5 text-neutral-700 leading-relaxed">256 bits</td></tr>
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">Organization</td><td className="p-2.5 text-neutral-700 leading-relaxed">LIFO</td></tr>
@@ -1012,7 +1012,7 @@ export default function BlockchainEVM() {
 <p className="text-xs leading-relaxed text-neutral-700 mb-2.5">Stack operations are fundamental to compiler-generated EVM instructions.</p>
 <h4 className="text-base font-bold text-neutral-900 mt-6 mb-2 flex items-center gap-2"><span className="text-orange-600 font-mono text-sm">6.3.8</span> Arithmetic operations</h4>
 <ul className="space-y-1 my-2 list-disc list-inside text-xs text-neutral-700 leading-relaxed"><li>Important arithmetic opcodes include:</li></ul>
-<div className="overflow-x-auto my-3 border border-[#e7e3da] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Opcode</th><th className="p-2.5">Function</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
+<div className="overflow-x-auto my-3 border border-[#E5E5E5] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Opcode</th><th className="p-2.5">Function</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">ADD</td><td className="p-2.5 text-neutral-700 leading-relaxed">Addition</td></tr>
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">SUB</td><td className="p-2.5 text-neutral-700 leading-relaxed">Subtraction</td></tr>
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">MUL</td><td className="p-2.5 text-neutral-700 leading-relaxed">Multiplication</td></tr>
@@ -1032,7 +1032,7 @@ export default function BlockchainEVM() {
     
 
             {/* SECTION 4: EVM Memory, Storage, and Calldata */}
-            <div id="section-4" className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+            <div id="section-4" className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600 pb-2 border-b border-[#ece8de]">
                 <Cpu size={16} /> Section 4 • University Core Curriculum
               </div>
@@ -1046,7 +1046,7 @@ export default function BlockchainEVM() {
 <p className="text-xs leading-relaxed text-neutral-700 mb-2.5">Memory is temporary execution data.</p>
 <p className="text-xs leading-relaxed text-neutral-700 mb-2.5">It is a byte-addressed data area used during a particular EVM call frame.</p>
 <ul className="space-y-1 my-2 list-disc list-inside text-xs text-neutral-700 leading-relaxed"><li>Characteristics:</li><li>Temporary.</li><li>Expandable.</li><li>Byte-addressed.</li><li>Cleared between execution frames.</li><li>Used for intermediate calculations.</li><li>Used for encoding call data and return data.</li><li>Important memory instructions:</li></ul>
-<div className="overflow-x-auto my-3 border border-[#e7e3da] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Opcode</th><th className="p-2.5">Function</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
+<div className="overflow-x-auto my-3 border border-[#E5E5E5] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Opcode</th><th className="p-2.5">Function</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">MLOAD</td><td className="p-2.5 text-neutral-700 leading-relaxed">Reads 32 bytes from memory</td></tr>
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">MSTORE</td><td className="p-2.5 text-neutral-700 leading-relaxed">Writes 32 bytes into memory</td></tr>
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">MSTORE8</td><td className="p-2.5 text-neutral-700 leading-relaxed">Writes one byte</td></tr>
@@ -1064,7 +1064,7 @@ export default function BlockchainEVM() {
 <p className="text-xs leading-relaxed text-neutral-700 mb-2.5">When a contract updates its storage, the resulting change can become part of Ethereum's global state after successful transaction execution.</p>
 <p className="text-xs leading-relaxed text-neutral-700 mb-2.5">Storage is organized into 32-byte slots.</p>
 <ul className="space-y-1 my-2 list-disc list-inside text-xs text-neutral-700 leading-relaxed"><li>Important storage instructions:</li></ul>
-<div className="overflow-x-auto my-3 border border-[#e7e3da] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Opcode</th><th className="p-2.5">Function</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
+<div className="overflow-x-auto my-3 border border-[#E5E5E5] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Opcode</th><th className="p-2.5">Function</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">SLOAD</td><td className="p-2.5 text-neutral-700 leading-relaxed">Reads a storage slot</td></tr>
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">SSTORE</td><td className="p-2.5 text-neutral-700 leading-relaxed">Writes a storage slot</td></tr>
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">TLOAD</td><td className="p-2.5 text-neutral-700 leading-relaxed">Reads transient storage</td></tr>
@@ -1084,7 +1084,7 @@ export default function BlockchainEVM() {
 <p className="text-xs leading-relaxed text-neutral-700 mb-2.5">Transient storage is a temporary key-value storage mechanism introduced through EIP-1153.</p>
 <ul className="space-y-1 my-2 list-disc list-inside text-xs text-neutral-700 leading-relaxed"><li>It uses:</li><li>TLOAD</li><li>TSTORE</li><li>Unlike ordinary storage, transient storage does not persist into future transactions.</li><li>However, it can be shared across relevant contract calls within the same transaction, subject to call-context rules.</li><li>Potential applications:</li><li>Temporary execution flags.</li><li>Reentrancy guards.</li><li>Cross-call temporary state.</li><li>Intermediate transaction-level information.</li></ul>
 <h4 className="text-base font-bold text-neutral-900 mt-6 mb-2 flex items-center gap-2"><span className="text-orange-600 font-mono text-sm">6.4.6</span> Comparison of data locations</h4>
-<div className="overflow-x-auto my-3 border border-[#e7e3da] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Property</th><th className="p-2.5">Stack</th><th className="p-2.5">Memory</th><th className="p-2.5 text-orange-600 font-bold">Storage</th><th className="p-2.5">Calldata</th><th className="p-2.5">Transient Storage</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
+<div className="overflow-x-auto my-3 border border-[#E5E5E5] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Property</th><th className="p-2.5">Stack</th><th className="p-2.5">Memory</th><th className="p-2.5 text-orange-600 font-bold">Storage</th><th className="p-2.5">Calldata</th><th className="p-2.5">Transient Storage</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
 <tr><td className="p-2.5 font-semibold text-neutral-800">Temporary</td><td className="p-2.5 text-neutral-700 font-mono text-[11px]">Yes</td><td className="p-2.5 text-neutral-700 font-mono text-[11px]">Yes</td><td className="p-2.5 text-neutral-900 font-bold bg-orange-50/20 font-mono text-[11px]">No</td><td className="p-2.5 text-neutral-700 font-mono text-[11px]">Yes</td><td className="p-2.5 text-neutral-700 font-mono text-[11px]">Yes</td></tr>
 <tr><td className="p-2.5 font-semibold text-neutral-800">Read-only</td><td className="p-2.5 text-neutral-700 font-mono text-[11px]">No</td><td className="p-2.5 text-neutral-700 font-mono text-[11px]">No</td><td className="p-2.5 text-neutral-900 font-bold bg-orange-50/20 font-mono text-[11px]">No</td><td className="p-2.5 text-neutral-700 font-mono text-[11px]">Yes</td><td className="p-2.5 text-neutral-700 font-mono text-[11px]">No</td></tr>
 <tr><td className="p-2.5 font-semibold text-neutral-800">Persistence</td><td className="p-2.5 text-neutral-700 font-mono text-[11px]">Execution frame</td><td className="p-2.5 text-neutral-700 font-mono text-[11px]">Execution frame</td><td className="p-2.5 text-neutral-900 font-bold bg-orange-50/20 font-mono text-[11px]">Across transactions</td><td className="p-2.5 text-neutral-700 font-mono text-[11px]">Message input</td><td className="p-2.5 text-neutral-700 font-mono text-[11px]">Current transaction</td></tr>
@@ -1104,7 +1104,7 @@ export default function BlockchainEVM() {
     
 
             {/* SECTION 5: EVM Opcodes */}
-            <div id="section-5" className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+            <div id="section-5" className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600 pb-2 border-b border-[#ece8de]">
                 <Cpu size={16} /> Section 5 • University Core Curriculum
               </div>
@@ -1119,7 +1119,7 @@ export default function BlockchainEVM() {
 <h4 className="text-base font-bold text-neutral-900 mt-6 mb-2 flex items-center gap-2"><span className="text-orange-600 font-mono text-sm">6.5.2</span> Opcode format</h4>
 <p className="text-xs leading-relaxed text-neutral-700 mb-2.5">Each opcode has a byte-level identifier.</p>
 <ul className="space-y-1 my-2 list-disc list-inside text-xs text-neutral-700 leading-relaxed"><li>Example:</li></ul>
-<div className="overflow-x-auto my-3 border border-[#e7e3da] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Opcode</th><th className="p-2.5">Byte value</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
+<div className="overflow-x-auto my-3 border border-[#E5E5E5] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Opcode</th><th className="p-2.5">Byte value</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">STOP</td><td className="p-2.5 text-neutral-700 leading-relaxed">0x00</td></tr>
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">ADD</td><td className="p-2.5 text-neutral-700 leading-relaxed">0x01</td></tr>
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">MUL</td><td className="p-2.5 text-neutral-700 leading-relaxed">0x02</td></tr>
@@ -1138,7 +1138,7 @@ export default function BlockchainEVM() {
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">REVERT</td><td className="p-2.5 text-neutral-700 leading-relaxed">0xFD</td></tr>
 </tbody></table></div>
 <h4 className="text-base font-bold text-neutral-900 mt-6 mb-2 flex items-center gap-2"><span className="text-orange-600 font-mono text-sm">6.5.3</span> Arithmetic opcodes</h4>
-<div className="overflow-x-auto my-3 border border-[#e7e3da] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Opcode</th><th className="p-2.5">Description</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
+<div className="overflow-x-auto my-3 border border-[#E5E5E5] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Opcode</th><th className="p-2.5">Description</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">ADD</td><td className="p-2.5 text-neutral-700 leading-relaxed">Adds two values</td></tr>
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">SUB</td><td className="p-2.5 text-neutral-700 leading-relaxed">Subtracts two values</td></tr>
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">MUL</td><td className="p-2.5 text-neutral-700 leading-relaxed">Multiplies two values</td></tr>
@@ -1149,7 +1149,7 @@ export default function BlockchainEVM() {
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">Result:</td><td className="p-2.5 text-neutral-700 leading-relaxed">\[ 6\times4=24 \]</td></tr>
 </tbody></table></div>
 <h4 className="text-base font-bold text-neutral-900 mt-6 mb-2 flex items-center gap-2"><span className="text-orange-600 font-mono text-sm">6.5.4</span> Comparison opcodes</h4>
-<div className="overflow-x-auto my-3 border border-[#e7e3da] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Opcode</th><th className="p-2.5">Description</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
+<div className="overflow-x-auto my-3 border border-[#E5E5E5] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Opcode</th><th className="p-2.5">Description</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">LT</td><td className="p-2.5 text-neutral-700 leading-relaxed">Less than</td></tr>
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">GT</td><td className="p-2.5 text-neutral-700 leading-relaxed">Greater than</td></tr>
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">SLT</td><td className="p-2.5 text-neutral-700 leading-relaxed">Signed less than</td></tr>
@@ -1175,7 +1175,7 @@ export default function BlockchainEVM() {
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">GASPRICE</td><td className="p-2.5 text-neutral-700 leading-relaxed">Effective transaction gas price</td></tr>
 </tbody></table></div>
 <h4 className="text-base font-bold text-neutral-900 mt-6 mb-2 flex items-center gap-2"><span className="text-orange-600 font-mono text-sm">6.5.7</span> Control-flow opcodes</h4>
-<div className="overflow-x-auto my-3 border border-[#e7e3da] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Opcode</th><th className="p-2.5">Purpose</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
+<div className="overflow-x-auto my-3 border border-[#E5E5E5] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Opcode</th><th className="p-2.5">Purpose</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">JUMP</td><td className="p-2.5 text-neutral-700 leading-relaxed">Unconditional jump</td></tr>
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">JUMPI</td><td className="p-2.5 text-neutral-700 leading-relaxed">Conditional jump</td></tr>
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">JUMPDEST</td><td className="p-2.5 text-neutral-700 leading-relaxed">Valid jump destination</td></tr>
@@ -1183,7 +1183,7 @@ export default function BlockchainEVM() {
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">STOP</td><td className="p-2.5 text-neutral-700 leading-relaxed">Stops execution</td></tr>
 </tbody></table></div>
 <h4 className="text-base font-bold text-neutral-900 mt-6 mb-2 flex items-center gap-2"><span className="text-orange-600 font-mono text-sm">6.5.8</span> Data access opcodes</h4>
-<div className="overflow-x-auto my-3 border border-[#e7e3da] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Opcode</th><th className="p-2.5">Purpose</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
+<div className="overflow-x-auto my-3 border border-[#E5E5E5] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Opcode</th><th className="p-2.5">Purpose</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">CALLDATALOAD</td><td className="p-2.5 text-neutral-700 leading-relaxed">Reads calldata</td></tr>
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">CALLDATACOPY</td><td className="p-2.5 text-neutral-700 leading-relaxed">Copies calldata to memory</td></tr>
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">MLOAD</td><td className="p-2.5 text-neutral-700 leading-relaxed">Reads memory</td></tr>
@@ -1194,7 +1194,7 @@ export default function BlockchainEVM() {
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">TSTORE</td><td className="p-2.5 text-neutral-700 leading-relaxed">Writes transient storage</td></tr>
 </tbody></table></div>
 <h4 className="text-base font-bold text-neutral-900 mt-6 mb-2 flex items-center gap-2"><span className="text-orange-600 font-mono text-sm">6.5.9</span> Contract interaction opcodes</h4>
-<div className="overflow-x-auto my-3 border border-[#e7e3da] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Opcode</th><th className="p-2.5">Purpose</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
+<div className="overflow-x-auto my-3 border border-[#E5E5E5] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Opcode</th><th className="p-2.5">Purpose</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">CALL</td><td className="p-2.5 text-neutral-700 leading-relaxed">Calls another account or contract</td></tr>
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">STATICCALL</td><td className="p-2.5 text-neutral-700 leading-relaxed">Performs a static call</td></tr>
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">DELEGATECALL</td><td className="p-2.5 text-neutral-700 leading-relaxed">Executes another contract's code in the caller's storage context</td></tr>
@@ -1211,7 +1211,7 @@ export default function BlockchainEVM() {
     
 
             {/* SECTION 6: Bytecode Execution */}
-            <div id="section-6" className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+            <div id="section-6" className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600 pb-2 border-b border-[#ece8de]">
                 <Cpu size={16} /> Section 6 • University Core Curriculum
               </div>
@@ -1266,7 +1266,7 @@ export default function BlockchainEVM() {
     
 
             {/* SECTION 7: Solidity Compilation Pipeline */}
-            <div id="section-7" className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+            <div id="section-7" className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600 pb-2 border-b border-[#ece8de]">
                 <Cpu size={16} /> Section 7 • University Core Curriculum
               </div>
@@ -1321,7 +1321,7 @@ export default function BlockchainEVM() {
     
 
             {/* SECTION 8: Application Binary Interface (ABI) */}
-            <div id="section-8" className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+            <div id="section-8" className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600 pb-2 border-b border-[#ece8de]">
                 <Cpu size={16} /> Section 8 • University Core Curriculum
               </div>
@@ -1396,7 +1396,7 @@ export default function BlockchainEVM() {
     
 
             {/* SECTION 9: Smart Contract Deployment Process */}
-            <div id="section-9" className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+            <div id="section-9" className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600 pb-2 border-b border-[#ece8de]">
                 <Cpu size={16} /> Section 9 • University Core Curriculum
               </div>
@@ -1445,7 +1445,7 @@ export default function BlockchainEVM() {
     
 
             {/* SECTION 10: Runtime Bytecode and Creation Bytecode */}
-            <div id="section-10" className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+            <div id="section-10" className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600 pb-2 border-b border-[#ece8de]">
                 <Cpu size={16} /> Section 10 • University Core Curriculum
               </div>
@@ -1460,7 +1460,7 @@ export default function BlockchainEVM() {
 <p className="text-xs leading-relaxed text-neutral-700 mb-2.5">Runtime bytecode is the code stored at the deployed contract address.</p>
 <p className="text-xs leading-relaxed text-neutral-700 mb-2.5">It executes when a transaction or another contract interacts with the deployed contract.</p>
 <h4 className="text-base font-bold text-neutral-900 mt-6 mb-2 flex items-center gap-2"><span className="text-orange-600 font-mono text-sm">6.10.3</span> Comparison</h4>
-<div className="overflow-x-auto my-3 border border-[#e7e3da] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Feature</th><th className="p-2.5 text-neutral-800 font-semibold">Creation Bytecode</th><th className="p-2.5 text-orange-600 font-bold">Runtime Bytecode</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
+<div className="overflow-x-auto my-3 border border-[#E5E5E5] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Feature</th><th className="p-2.5 text-neutral-800 font-semibold">Creation Bytecode</th><th className="p-2.5 text-orange-600 font-bold">Runtime Bytecode</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
 <tr><td className="p-2.5 font-semibold text-neutral-800">Purpose</td><td className="p-2.5 text-neutral-700">Contract initialization</td><td className="p-2.5 text-neutral-900 font-medium bg-orange-50/20">Normal contract execution</td></tr>
 <tr><td className="p-2.5 font-semibold text-neutral-800">Execution</td><td className="p-2.5 text-neutral-700">During deployment</td><td className="p-2.5 text-neutral-900 font-medium bg-orange-50/20">During contract interactions</td></tr>
 <tr><td className="p-2.5 font-semibold text-neutral-800">Constructor</td><td className="p-2.5 text-neutral-700">Included in initialization logic</td><td className="p-2.5 text-neutral-900 font-medium bg-orange-50/20">Not available as a callable constructor</td></tr>
@@ -1483,7 +1483,7 @@ export default function BlockchainEVM() {
     
 
             {/* SECTION 11: Solidity Storage Layout */}
-            <div id="section-11" className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+            <div id="section-11" className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600 pb-2 border-b border-[#ece8de]">
                 <Cpu size={16} /> Section 11 • University Core Curriculum
               </div>
@@ -1541,7 +1541,7 @@ export default function BlockchainEVM() {
     
 
             {/* SECTION 12: Gas Consumption and Opcode Costs */}
-            <div id="section-12" className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+            <div id="section-12" className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600 pb-2 border-b border-[#ece8de]">
                 <Cpu size={16} /> Section 12 • University Core Curriculum
               </div>
@@ -1561,7 +1561,7 @@ export default function BlockchainEVM() {
 <h4 className="text-base font-bold text-neutral-900 mt-6 mb-2 flex items-center gap-2"><span className="text-orange-600 font-mono text-sm">6.12.3</span> Opcode costs</h4>
 <p className="text-xs leading-relaxed text-neutral-700 mb-2.5">Different instructions have different costs.</p>
 <p className="text-xs leading-relaxed text-neutral-700 mb-2.5">Illustrative examples of simple opcode costs on Ethereum's post-Shanghai execution schedule:</p>
-<div className="overflow-x-auto my-3 border border-[#e7e3da] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Opcode</th><th className="p-2.5">Base gas cost</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
+<div className="overflow-x-auto my-3 border border-[#E5E5E5] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Opcode</th><th className="p-2.5">Base gas cost</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">STOP</td><td className="p-2.5 text-neutral-700 leading-relaxed">0</td></tr>
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">ADD</td><td className="p-2.5 text-neutral-700 leading-relaxed">3</td></tr>
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">MUL</td><td className="p-2.5 text-neutral-700 leading-relaxed">5</td></tr>
@@ -1616,7 +1616,7 @@ export default function BlockchainEVM() {
     
 
             {/* SECTION 13: Gas Optimization Fundamentals */}
-            <div id="section-13" className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+            <div id="section-13" className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600 pb-2 border-b border-[#ece8de]">
                 <Cpu size={16} /> Section 13 • University Core Curriculum
               </div>
@@ -1682,7 +1682,7 @@ export default function BlockchainEVM() {
     
 
             {/* SECTION 14: EVM State Transitions */}
-            <div id="section-14" className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+            <div id="section-14" className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600 pb-2 border-b border-[#ece8de]">
                 <Cpu size={16} /> Section 14 • University Core Curriculum
               </div>
@@ -1724,7 +1724,7 @@ export default function BlockchainEVM() {
     
 
             {/* SECTION 15: Revert Behavior and Exception Handling */}
-            <div id="section-15" className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+            <div id="section-15" className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600 pb-2 border-b border-[#ece8de]">
                 <Cpu size={16} /> Section 15 • University Core Curriculum
               </div>
@@ -1780,7 +1780,7 @@ export default function BlockchainEVM() {
     
 
             {/* SECTION 16: EVM-Compatible Blockchains */}
-            <div id="section-16" className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+            <div id="section-16" className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600 pb-2 border-b border-[#ece8de]">
                 <Cpu size={16} /> Section 16 • University Core Curriculum
               </div>
@@ -1816,7 +1816,7 @@ export default function BlockchainEVM() {
 <p className="text-xs leading-relaxed text-neutral-700 mb-2.5">A network aims to reproduce Ethereum execution behavior more closely, including applicable opcode, precompile, and execution semantics.</p>
 <p className="text-xs leading-relaxed text-neutral-700 mb-2.5">Compatibility does not automatically mean identical behavior.</p>
 <h4 className="text-base font-bold text-neutral-900 mt-6 mb-2 flex items-center gap-2"><span className="text-orange-600 font-mono text-sm">6.16.5</span> Important differences between EVM networks</h4>
-<div className="overflow-x-auto my-3 border border-[#e7e3da] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Component</th><th className="p-2.5">Possible differences</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
+<div className="overflow-x-auto my-3 border border-[#E5E5E5] rounded-xl"><table className="w-full text-xs text-left"><thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold"><tr><th className="p-2.5">Component</th><th className="p-2.5">Possible differences</th></tr></thead><tbody className="divide-y divide-[#ece8de]">
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">Chain ID</td><td className="p-2.5 text-neutral-700 leading-relaxed">Each network has its own chain identifier</td></tr>
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">Gas schedule</td><td className="p-2.5 text-neutral-700 leading-relaxed">Some networks have different execution pricing</td></tr>
 <tr><td className="p-2.5 font-mono font-semibold text-orange-600">Precompiles</td><td className="p-2.5 text-neutral-700 leading-relaxed">Supported precompiled contracts can differ</td></tr>
@@ -1837,7 +1837,7 @@ export default function BlockchainEVM() {
     
 
             {/* SECTION 17: EVM Debugging and Tracing */}
-            <div id="section-17" className="bg-white border border-[#e7e3da] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+            <div id="section-17" className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600 pb-2 border-b border-[#ece8de]">
                 <Cpu size={16} /> Section 17 • University Core Curriculum
               </div>
@@ -1907,7 +1907,7 @@ export default function BlockchainEVM() {
         {activeTab === "interactive-tools" && (
           <div className="space-y-10">
             {/* Tool 1: Live EVM Stack & Bytecode Disassembler */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 shadow-sm">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#ece8de] gap-3">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600">
@@ -2040,7 +2040,7 @@ export default function BlockchainEVM() {
                       {vmStack.map((item, idx) => (
                         <div
                           key={idx}
-                          className="p-2 bg-white border border-[#e7e3da] rounded-lg shadow-2xs font-mono text-xs flex items-center justify-between"
+                          className="p-2 bg-white border border-[#E5E5E5] rounded-lg shadow-2xs font-mono text-xs flex items-center justify-between"
                         >
                           <span className="text-[10px] font-bold text-orange-600 bg-orange-50 px-1.5 py-0.5 rounded">
                             [{idx}] {idx === 0 ? "TOP" : ""}
@@ -2059,7 +2059,7 @@ export default function BlockchainEVM() {
                   {/* Memory Box */}
                   <div className="bg-[#fbfaf7] border border-[#ece8de] rounded-xl p-3">
                     <div className="text-xs font-bold text-neutral-800 mb-1 flex items-center gap-1.5 pb-1 border-b border-[#ece8de]">
-                      <FileCode size={13} className="text-blue-600" /> Volatile Memory
+                      <FileCode size={13} className="text-[#111111]" /> Volatile Memory
                     </div>
                     {Object.keys(vmMemory).length === 0 ? (
                       <div className="text-[11px] text-neutral-400 py-3 text-center">Memory is zero-initialized</div>
@@ -2067,7 +2067,7 @@ export default function BlockchainEVM() {
                       <div className="space-y-1 max-h-24 overflow-y-auto font-mono text-[10px]">
                         {Object.entries(vmMemory).map(([offset, val]) => (
                           <div key={offset} className="bg-white p-1 rounded border border-[#ece8de]">
-                            <span className="text-blue-600 font-bold">0x{Number(offset).toString(16)}:</span> {val.slice(0, 18)}...
+                            <span className="text-[#111111] font-bold">0x{Number(offset).toString(16)}:</span> {val.slice(0, 18)}...
                           </div>
                         ))}
                       </div>
@@ -2077,7 +2077,7 @@ export default function BlockchainEVM() {
                   {/* Storage Box */}
                   <div className="bg-[#fbfaf7] border border-[#ece8de] rounded-xl p-3">
                     <div className="text-xs font-bold text-neutral-800 mb-1 flex items-center gap-1.5 pb-1 border-b border-[#ece8de]">
-                      <Database size={13} className="text-purple-600" /> Persistent Storage
+                      <Database size={13} className="text-[#C2410C]" /> Persistent Storage
                     </div>
                     {Object.keys(vmStorage).length === 0 ? (
                       <div className="text-[11px] text-neutral-400 py-3 text-center">Storage empty (slot writes cost 20k gas)</div>
@@ -2085,7 +2085,7 @@ export default function BlockchainEVM() {
                       <div className="space-y-1 max-h-24 overflow-y-auto font-mono text-[10px]">
                         {Object.entries(vmStorage).map(([slot, val]) => (
                           <div key={slot} className="bg-white p-1 rounded border border-[#ece8de]">
-                            <span className="text-purple-600 font-bold">Slot #{slot}:</span> {val.slice(0, 18)}...
+                            <span className="text-[#C2410C] font-bold">Slot #{slot}:</span> {val.slice(0, 18)}...
                           </div>
                         ))}
                       </div>
@@ -2096,7 +2096,7 @@ export default function BlockchainEVM() {
             </div>
 
             {/* Tool 2: Solidity Storage Slot & Packing Visualizer */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 shadow-sm">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#ece8de] gap-3">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600">
@@ -2133,12 +2133,12 @@ export default function BlockchainEVM() {
               {/* Slot Cards Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
                 {slotAllocation.map((slot) => (
-                  <div key={slot.slotIndex} className="bg-[#fbfaf7] border border-[#e7e3da] rounded-xl p-4">
+                  <div key={slot.slotIndex} className="bg-[#fbfaf7] border border-[#E5E5E5] rounded-xl p-4">
                     <div className="flex items-center justify-between pb-2 border-b border-[#ece8de] mb-3">
                       <span className="font-bold text-sm text-neutral-900 flex items-center gap-1.5">
                         <Box size={14} className="text-orange-600" /> Slot #{slot.slotIndex}
                       </span>
-                      <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-white border border-[#e7e3da] text-neutral-600">
+                      <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-white border border-[#E5E5E5] text-neutral-600">
                         {slot.usedBytes} / 32 bytes used
                       </span>
                     </div>
@@ -2149,9 +2149,9 @@ export default function BlockchainEVM() {
                         const pct = (item.size / 32) * 100;
                         const colors = [
                           "bg-orange-500 text-white",
-                          "bg-blue-500 text-white",
+                          "bg-[#3F3F46] text-white",
                           "bg-emerald-500 text-white",
-                          "bg-purple-500 text-white",
+                          "bg-[#FF6B2C] text-white",
                           "bg-rose-500 text-white"
                         ];
                         const c = colors[idx % colors.length];
@@ -2180,7 +2180,7 @@ export default function BlockchainEVM() {
                     {/* Variable Details */}
                     <div className="space-y-1.5 text-xs">
                       {slot.items.map((item, idx) => (
-                        <div key={idx} className="bg-white p-2 rounded-lg border border-[#e7e3da] flex items-center justify-between">
+                        <div key={idx} className="bg-white p-2 rounded-lg border border-[#E5E5E5] flex items-center justify-between">
                           <div>
                             <span className="font-bold text-neutral-900">{item.name}</span>{" "}
                             <span className="font-mono text-[11px] text-neutral-500">({item.type})</span>
@@ -2197,7 +2197,7 @@ export default function BlockchainEVM() {
             </div>
 
             {/* Tool 3: Function Selector & ABI Calldata Encoder */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 shadow-sm">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#ece8de] gap-3">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600">
@@ -2274,7 +2274,7 @@ export default function BlockchainEVM() {
                   </div>
                   <div>
                     <span className="text-neutral-500">// [4..36] Word 1 (Arg 1 - Address):</span><br />
-                    <span className="text-blue-400 font-bold bg-blue-950/60 px-1 py-0.5 rounded">{calldataBreakdown.param1}</span>
+                    <span className="text-neutral-300 font-bold bg-[#111111]/60 px-1 py-0.5 rounded">{calldataBreakdown.param1}</span>
                   </div>
                   <div>
                     <span className="text-neutral-500">// [36..68] Word 2 (Arg 2 - Uint256):</span><br />
@@ -2285,7 +2285,7 @@ export default function BlockchainEVM() {
             </div>
 
             {/* Tool 4: Quadratic Memory Expansion Cost Calculator */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 shadow-sm">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#ece8de] gap-3">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600">
@@ -2354,7 +2354,7 @@ export default function BlockchainEVM() {
         {activeTab === "labs-code" && (
           <div className="space-y-8">
             {/* Lab Header Card */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 shadow-sm">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#ece8de] gap-3">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600">
@@ -2391,7 +2391,7 @@ export default function BlockchainEVM() {
             </div>
 
             {/* Solidity Source Code Card */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 shadow-sm">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-sm">
               <div className="flex items-center justify-between pb-3 border-b border-[#ece8de] mb-4">
                 <div className="flex items-center gap-2">
                   <FileCode size={18} className="text-orange-600" />
@@ -2412,7 +2412,7 @@ export default function BlockchainEVM() {
             {/* 18 Steps Walkthrough */}
             <div className="space-y-6">
               {/* Step 1 */}
-              <div className="bg-white border border-[#e7e3da] rounded-2xl p-5 shadow-sm">
+              <div className="bg-white border border-[#E5E5E5] rounded-2xl p-5 shadow-sm">
                 <div className="flex items-center gap-2 text-sm font-bold text-neutral-900 mb-2">
                   <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-bold">1</span>
                   Step 1 — Initialize Foundry Project
@@ -2426,7 +2426,7 @@ forge init evm-lab &amp;&amp; cd evm-lab
               </div>
 
               {/* Step 2 */}
-              <div className="bg-white border border-[#e7e3da] rounded-2xl p-5 shadow-sm">
+              <div className="bg-white border border-[#E5E5E5] rounded-2xl p-5 shadow-sm">
                 <div className="flex items-center gap-2 text-sm font-bold text-neutral-900 mb-2">
                   <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-bold">2</span>
                   Step 2 — Create the EVMWorkshop Contract
@@ -2437,7 +2437,7 @@ forge init evm-lab &amp;&amp; cd evm-lab
               </div>
 
               {/* Step 3 */}
-              <div className="bg-white border border-[#e7e3da] rounded-2xl p-5 shadow-sm">
+              <div className="bg-white border border-[#E5E5E5] rounded-2xl p-5 shadow-sm">
                 <div className="flex items-center gap-2 text-sm font-bold text-neutral-900 mb-2">
                   <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-bold">3</span>
                   Step 3 — Compile Contract with Forge
@@ -2451,7 +2451,7 @@ forge build
               </div>
 
               {/* Step 4 */}
-              <div className="bg-white border border-[#e7e3da] rounded-2xl p-5 shadow-sm">
+              <div className="bg-white border border-[#E5E5E5] rounded-2xl p-5 shadow-sm">
                 <div className="flex items-center gap-2 text-sm font-bold text-neutral-900 mb-2">
                   <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-bold">4</span>
                   Step 4 — Inspect Application Binary Interface (ABI)
@@ -2465,7 +2465,7 @@ forge inspect EVMWorkshop abi
               </div>
 
               {/* Step 5 */}
-              <div className="bg-white border border-[#e7e3da] rounded-2xl p-5 shadow-sm">
+              <div className="bg-white border border-[#E5E5E5] rounded-2xl p-5 shadow-sm">
                 <div className="flex items-center gap-2 text-sm font-bold text-neutral-900 mb-2">
                   <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-bold">5</span>
                   Step 5 — Inspect Creation (Initialization) Bytecode
@@ -2479,7 +2479,7 @@ forge inspect EVMWorkshop bytecode
               </div>
 
               {/* Step 6 */}
-              <div className="bg-white border border-[#e7e3da] rounded-2xl p-5 shadow-sm">
+              <div className="bg-white border border-[#E5E5E5] rounded-2xl p-5 shadow-sm">
                 <div className="flex items-center gap-2 text-sm font-bold text-neutral-900 mb-2">
                   <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-bold">6</span>
                   Step 6 — Inspect Runtime (Deployed) Bytecode
@@ -2493,7 +2493,7 @@ forge inspect EVMWorkshop deployedBytecode
               </div>
 
               {/* Step 7 */}
-              <div className="bg-white border border-[#e7e3da] rounded-2xl p-5 shadow-sm">
+              <div className="bg-white border border-[#E5E5E5] rounded-2xl p-5 shadow-sm">
                 <div className="flex items-center gap-2 text-sm font-bold text-neutral-900 mb-2">
                   <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-bold">7</span>
                   Step 7 — Inspect EVM Assembly
@@ -2507,7 +2507,7 @@ forge inspect EVMWorkshop assembly
               </div>
 
               {/* Step 8 */}
-              <div className="bg-white border border-[#e7e3da] rounded-2xl p-5 shadow-sm">
+              <div className="bg-white border border-[#E5E5E5] rounded-2xl p-5 shadow-sm">
                 <div className="flex items-center gap-2 text-sm font-bold text-neutral-900 mb-2">
                   <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-bold">8</span>
                   Step 8 — Inspect Contract Storage Layout
@@ -2521,7 +2521,7 @@ forge inspect EVMWorkshop storageLayout
               </div>
 
               {/* Step 9 */}
-              <div className="bg-white border border-[#e7e3da] rounded-2xl p-5 shadow-sm">
+              <div className="bg-white border border-[#E5E5E5] rounded-2xl p-5 shadow-sm">
                 <div className="flex items-center gap-2 text-sm font-bold text-neutral-900 mb-2">
                   <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-bold">9</span>
                   Step 9 — Inspect Yul Intermediate Representation (IR)
@@ -2536,7 +2536,7 @@ forge inspect EVMWorkshop irOptimized
               </div>
 
               {/* Step 10 */}
-              <div className="bg-white border border-[#e7e3da] rounded-2xl p-5 shadow-sm">
+              <div className="bg-white border border-[#E5E5E5] rounded-2xl p-5 shadow-sm">
                 <div className="flex items-center gap-2 text-sm font-bold text-neutral-900 mb-2">
                   <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-bold">10</span>
                   Step 10 — Launch Local Anvil Node
@@ -2550,7 +2550,7 @@ anvil
               </div>
 
               {/* Step 11 */}
-              <div className="bg-white border border-[#e7e3da] rounded-2xl p-5 shadow-sm">
+              <div className="bg-white border border-[#E5E5E5] rounded-2xl p-5 shadow-sm">
                 <div className="flex items-center gap-2 text-sm font-bold text-neutral-900 mb-2">
                   <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-bold">11</span>
                   Step 11 — Deploy Contract with Constructor Arguments
@@ -2568,7 +2568,7 @@ forge create src/EVMWorkshop.sol:EVMWorkshop \
               </div>
 
               {/* Step 12 */}
-              <div className="bg-white border border-[#e7e3da] rounded-2xl p-5 shadow-sm">
+              <div className="bg-white border border-[#E5E5E5] rounded-2xl p-5 shadow-sm">
                 <div className="flex items-center gap-2 text-sm font-bold text-neutral-900 mb-2">
                   <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-bold">12</span>
                   Step 12 — Query State via eth_call (Read-Only)
@@ -2584,7 +2584,7 @@ cast call $CONTRACT "number()(uint256)" --rpc-url http://127.0.0.1:8545
               </div>
 
               {/* Step 13 */}
-              <div className="bg-white border border-[#e7e3da] rounded-2xl p-5 shadow-sm">
+              <div className="bg-white border border-[#E5E5E5] rounded-2xl p-5 shadow-sm">
                 <div className="flex items-center gap-2 text-sm font-bold text-neutral-900 mb-2">
                   <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-bold">13</span>
                   Step 13 — Execute State-Changing Transaction (SSTORE)
@@ -2600,7 +2600,7 @@ cast send $CONTRACT "setNumber(uint256)" 42 \
               </div>
 
               {/* Step 14 */}
-              <div className="bg-white border border-[#e7e3da] rounded-2xl p-5 shadow-sm">
+              <div className="bg-white border border-[#E5E5E5] rounded-2xl p-5 shadow-sm">
                 <div className="flex items-center gap-2 text-sm font-bold text-neutral-900 mb-2">
                   <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-bold">14</span>
                   Step 14 — Dissect Calldata Stream
@@ -2615,7 +2615,7 @@ cast calldata "setNumber(uint256)" 42
               </div>
 
               {/* Step 15 */}
-              <div className="bg-white border border-[#e7e3da] rounded-2xl p-5 shadow-sm">
+              <div className="bg-white border border-[#E5E5E5] rounded-2xl p-5 shadow-sm">
                 <div className="flex items-center gap-2 text-sm font-bold text-neutral-900 mb-2">
                   <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-bold">15</span>
                   Step 15 — Inspect Transaction Receipt &amp; Gas Consumed
@@ -2629,7 +2629,7 @@ cast receipt &lt;TX_HASH&gt; --rpc-url http://127.0.0.1:8545
               </div>
 
               {/* Step 16 */}
-              <div className="bg-white border border-[#e7e3da] rounded-2xl p-5 shadow-sm">
+              <div className="bg-white border border-[#E5E5E5] rounded-2xl p-5 shadow-sm">
                 <div className="flex items-center gap-2 text-sm font-bold text-neutral-900 mb-2">
                   <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-bold">16</span>
                   Step 16 — Trace Opcode Execution with Cast
@@ -2643,7 +2643,7 @@ cast run &lt;TX_HASH&gt; --rpc-url http://127.0.0.1:8545 --debug
               </div>
 
               {/* Step 17 */}
-              <div className="bg-white border border-[#e7e3da] rounded-2xl p-5 shadow-sm">
+              <div className="bg-white border border-[#E5E5E5] rounded-2xl p-5 shadow-sm">
                 <div className="flex items-center gap-2 text-sm font-bold text-neutral-900 mb-2">
                   <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-bold">17</span>
                   Step 17 — Provoke &amp; Debug a Revert Condition
@@ -2661,7 +2661,7 @@ cast send $CONTRACT "setNumber(uint256)" 99 \
               </div>
 
               {/* Step 18 */}
-              <div className="bg-white border border-[#e7e3da] rounded-2xl p-5 shadow-sm">
+              <div className="bg-white border border-[#E5E5E5] rounded-2xl p-5 shadow-sm">
                 <div className="flex items-center gap-2 text-sm font-bold text-neutral-900 mb-2">
                   <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-bold">18</span>
                   Step 18 — Compare Successful vs Reverted Execution Traces
@@ -2669,7 +2669,7 @@ cast send $CONTRACT "setNumber(uint256)" 99 \
                 <p className="text-xs text-neutral-600 mb-3">
                   Compare the traces: observe how the failed call halts at opcode 0xfd (REVERT), discards all pending state modifications, returns the custom error selector + address, and refunds unspent gas.
                 </p>
-                <div className="overflow-x-auto border border-[#e7e3da] rounded-xl">
+                <div className="overflow-x-auto border border-[#E5E5E5] rounded-xl">
                   <table className="w-full text-xs text-left">
                     <thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold">
                       <tr>
@@ -2719,7 +2719,7 @@ cast send $CONTRACT "setNumber(uint256)" 99 \
         {activeTab === "quiz" && (
           <div className="space-y-10">
             {/* Assessment Header Banner */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 shadow-sm">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#ece8de] gap-3">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600">
@@ -2765,7 +2765,7 @@ cast send $CONTRACT "setNumber(uint256)" 99 \
                   const isCorrect = isAnswered && q.options[selectedIdx].correct;
 
                   return (
-                    <div key={q.id} className="bg-white border border-[#e7e3da] rounded-2xl p-5 shadow-sm">
+                    <div key={q.id} className="bg-white border border-[#E5E5E5] rounded-2xl p-5 shadow-sm">
                       <div className="flex items-start justify-between gap-3 mb-3">
                         <span className="font-bold text-neutral-900 text-sm">
                           {q.id}. {q.q}
@@ -2822,7 +2822,7 @@ cast send $CONTRACT "setNumber(uint256)" 99 \
             </div>
 
             {/* PART B: 18 SHORT-ANSWER CONCEPTUAL QUESTIONS */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 shadow-sm">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-sm">
               <h4 className="text-base font-bold text-neutral-900 mb-1 flex items-center gap-2">
                 <HelpCircle size={18} className="text-orange-600" /> Part B — Conceptual Short-Answer Questions (18 Questions)
               </h4>
@@ -2945,7 +2945,7 @@ cast send $CONTRACT "setNumber(uint256)" 99 \
             </div>
 
             {/* PART C: 10 ADVANCED TECHNICAL QUESTIONS */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 shadow-sm">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-sm">
               <h4 className="text-base font-bold text-neutral-900 mb-1 flex items-center gap-2">
                 <FileCode size={18} className="text-orange-600" /> Part C — Advanced Systems Engineering Questions (10 Questions)
               </h4>
@@ -3028,7 +3028,7 @@ cast send $CONTRACT "setNumber(uint256)" 99 \
             </div>
 
             {/* PART D: 100-MARK PRACTICAL EVALUATION RUBRIC */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 shadow-sm">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-sm">
               <h4 className="text-base font-bold text-neutral-900 mb-1 flex items-center gap-2">
                 <Scale size={18} className="text-orange-600" /> Part D — Practical Examination Rubric (100 Marks Total)
               </h4>
@@ -3036,7 +3036,7 @@ cast send $CONTRACT "setNumber(uint256)" 99 \
                 Recommended university practical grading standard: minimum passing score is 70/100 marks.
               </p>
 
-              <div className="overflow-x-auto border border-[#e7e3da] rounded-xl">
+              <div className="overflow-x-auto border border-[#E5E5E5] rounded-xl">
                 <table className="w-full text-xs text-left">
                   <thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold">
                     <tr>
@@ -3115,7 +3115,7 @@ cast send $CONTRACT "setNumber(uint256)" 99 \
         {activeTab === "capstone-checklist" && (
           <div className="space-y-10">
             {/* Header Banner */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 shadow-sm">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#ece8de] gap-3">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600">
@@ -3130,7 +3130,7 @@ cast send $CONTRACT "setNumber(uint256)" 99 \
             </div>
 
             {/* SECTION 21: FINAL CAPSTONE PROJECT */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 shadow-sm space-y-6">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-sm space-y-6">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600">
                 <Box size={16} /> Section 21 • Final Capstone Project
               </div>
@@ -3228,7 +3228,7 @@ cast send $CONTRACT "setNumber(uint256)" 99 \
               {/* Capstone Evaluation Rubric */}
               <div>
                 <h5 className="text-sm font-bold text-neutral-900 mb-2">Capstone Evaluation Rubric</h5>
-                <div className="overflow-x-auto border border-[#e7e3da] rounded-xl">
+                <div className="overflow-x-auto border border-[#E5E5E5] rounded-xl">
                   <table className="w-full text-xs text-left">
                     <thead className="bg-[#fbfaf7] border-b border-[#ece8de] text-neutral-600 font-semibold">
                       <tr>
@@ -3275,7 +3275,7 @@ cast send $CONTRACT "setNumber(uint256)" 99 \
             </div>
 
             {/* SECTION 19: 12 ADVANCED ASSIGNMENTS */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 shadow-sm space-y-4">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-sm space-y-4">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600">
                 <BookOpen size={16} /> Section 19 • Advanced Assignments &amp; Research
               </div>
@@ -3356,7 +3356,7 @@ cast send $CONTRACT "setNumber(uint256)" 99 \
             </div>
 
             {/* SECTION 22: RECOMMENDED LEARNING RESOURCES */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 shadow-sm space-y-4">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-sm space-y-4">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600">
                 <Globe size={16} /> Section 22 • Recommended Learning Resources
               </div>
@@ -3425,7 +3425,7 @@ cast send $CONTRACT "setNumber(uint256)" 99 \
             </div>
 
             {/* STUDENT COMPLETION CHECKLIST (20 ITEMS WITH LOCALSTORAGE) */}
-            <div className="bg-white border border-[#e7e3da] rounded-2xl p-6 shadow-sm space-y-4">
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-sm space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-[#ece8de] gap-3">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600">
@@ -3479,7 +3479,7 @@ cast send $CONTRACT "setNumber(uint256)" 99 \
             </div>
 
             {/* Bottom Module Navigation */}
-            <div className="p-6 bg-white border border-[#e7e3da] rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="p-6 bg-white border border-[#E5E5E5] rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
               <button
                 onClick={() => navigate("/learning/blockchain/ethereum-evm")}
                 className="w-full sm:w-auto px-5 py-2.5 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2"

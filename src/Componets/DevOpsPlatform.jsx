@@ -258,7 +258,7 @@ export default function DevOpsPlatform() {
       tag: "Evolution",
       content: (
         <div className="space-y-6">
-          <p className="text-sm sm:text-base leading-relaxed text-stone-700">
+          <p className="text-sm sm:text-base leading-relaxed text-[#555555]">
             <strong>Platform Engineering</strong> is not a replacement for DevOps. It is the discipline of scaling
             DevOps practices across growing engineering organizations. As cloud native architectures expanded to include
             Kubernetes, Terraform, Service Meshes, OIDC, Trivy, Cosign, and Argo CD, expecting every application developer
@@ -268,8 +268,8 @@ export default function DevOpsPlatform() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="rounded-2xl border border-rose-200 bg-rose-50/60 p-5 shadow-sm">
               <span className="font-mono text-xs font-bold text-rose-700 uppercase">The Old Way</span>
-              <h4 className="font-bold text-stone-900 text-sm mt-1 mb-2">Ticket Ops & Cognitive Saturation</h4>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <h4 className="font-bold text-[#111111] text-sm mt-1 mb-2">Ticket Ops & Cognitive Saturation</h4>
+              <p className="text-xs text-[#555555] leading-relaxed">
                 Developers file Jira tickets to specialist teams: cloud team for VPCs, DBA team for databases,
                 security team for secrets, platform team for Kubernetes namespaces. Weeks are spent waiting in queues
                 for predictable, repetitive infrastructure.
@@ -278,8 +278,8 @@ export default function DevOpsPlatform() {
 
             <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5 shadow-sm">
               <span className="font-mono text-xs font-bold text-emerald-700 uppercase">The Platform Way</span>
-              <h4 className="font-bold text-stone-900 text-sm mt-1 mb-2">Self-Service Golden Paths</h4>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <h4 className="font-bold text-[#111111] text-sm mt-1 mb-2">Self-Service Golden Paths</h4>
+              <p className="text-xs text-[#555555] leading-relaxed">
                 A dedicated platform team packages operational expertise into supported, automated self-service APIs
                 and templates. Developers provision approved infrastructure independently in minutes while organizational
                 guardrails remain strictly enforced.
@@ -287,21 +287,21 @@ export default function DevOpsPlatform() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-stone-800 bg-[#18181b] p-6 text-white shadow-xl">
+          <div className="rounded-2xl border border-[#111111] bg-[#111111] p-6 text-white shadow-xl">
             <h4 className="font-mono text-xs uppercase tracking-wider text-orange-400 font-bold mb-3">
               Team Topologies Interaction Models
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
-              <div className="p-3 rounded-xl bg-stone-900 border border-stone-800">
+              <div className="p-3 rounded-xl bg-[#111111] border border-[#111111]">
                 <strong className="text-emerald-400 block mb-1">Stream-Aligned Teams</strong>
                 Feature developers delivering user value directly. Consumers of the platform.
               </div>
-              <div className="p-3 rounded-xl bg-stone-900 border border-stone-800">
+              <div className="p-3 rounded-xl bg-[#111111] border border-[#111111]">
                 <strong className="text-orange-400 block mb-1">Platform Team</strong>
                 Treats infrastructure as an internal product. Builds golden paths and self-service APIs.
               </div>
-              <div className="p-3 rounded-xl bg-stone-900 border border-stone-800">
-                <strong className="text-blue-400 block mb-1">Enabling Teams</strong>
+              <div className="p-3 rounded-xl bg-[#111111] border border-[#111111]">
+                <strong className="text-neutral-300 block mb-1">Enabling Teams</strong>
                 Specialists (SRE, Security) upskilling stream-aligned teams on emerging standards.
               </div>
             </div>
@@ -317,25 +317,25 @@ export default function DevOpsPlatform() {
       tag: "Architecture",
       content: (
         <div className="space-y-6">
-          <p className="text-sm sm:text-base leading-relaxed text-stone-700">
+          <p className="text-sm sm:text-base leading-relaxed text-[#555555]">
             A critical misconception is equating a <strong>developer portal</strong> (such as Spotify's Backstage)
             with the entire <strong>Internal Developer Platform (IDP)</strong>.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm">
               <span className="font-mono text-xs font-bold text-orange-600 uppercase">Developer Portal (The Front Door)</span>
-              <h4 className="font-bold text-stone-900 text-sm mt-1 mb-2">Discovery, UI & Catalog</h4>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <h4 className="font-bold text-[#111111] text-sm mt-1 mb-2">Discovery, UI & Catalog</h4>
+              <p className="text-xs text-[#555555] leading-relaxed">
                 The user-facing pane of glass where developers discover existing services, view documentation (TechDocs),
                 inspect ownership, and kick off software templates. <em>Example: Backstage UI.</em>
               </p>
             </div>
 
-            <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-              <span className="font-mono text-xs font-bold text-blue-600 uppercase">Internal Developer Platform (The Building)</span>
-              <h4 className="font-bold text-stone-900 text-sm mt-1 mb-2">Engines, APIs & Reconciliation</h4>
-              <p className="text-xs text-stone-600 leading-relaxed">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm">
+              <span className="font-mono text-xs font-bold text-[#111111] uppercase">Internal Developer Platform (The Building)</span>
+              <h4 className="font-bold text-[#111111] text-sm mt-1 mb-2">Engines, APIs & Reconciliation</h4>
+              <p className="text-xs text-[#555555] leading-relaxed">
                 The comprehensive underlying machinery: Crossplane control planes, Terraform modules, GitHub Actions workflows,
                 Argo CD GitOps controllers, Vault secrets, and Kubernetes clusters.
               </p>
@@ -347,7 +347,7 @@ export default function DevOpsPlatform() {
               <AlertTriangle size={16} className="text-amber-700" />
               The Empty Portal Trap
             </h4>
-            <p className="text-xs text-stone-800 leading-relaxed">
+            <p className="text-xs text-[#111111] leading-relaxed">
               Deploying Backstage and having its buttons open Jira tickets to the DevOps team is not platform engineering.
               A portal without underlying self-service automation is merely a catalog of manual bottlenecks. Real IDPs
               execute end-to-end reconciliation autonomously.
@@ -364,38 +364,38 @@ export default function DevOpsPlatform() {
       tag: "Developer Experience",
       content: (
         <div className="space-y-6">
-          <p className="text-sm sm:text-base leading-relaxed text-stone-700">
+          <p className="text-sm sm:text-base leading-relaxed text-[#555555]">
             A <strong>Golden Path</strong> is a supported, documented, and automated workflow for completing a recurring
             engineering task. It embodies the organization's best practices by default.
           </p>
 
-          <div className="rounded-2xl border border-stone-800 bg-[#18181b] p-6 text-white shadow-xl">
+          <div className="rounded-2xl border border-[#111111] bg-[#111111] p-6 text-white shadow-xl">
             <h4 className="font-mono text-xs uppercase tracking-wider text-orange-400 font-bold mb-3">
               Standard Anatomy of a Golden Path Repository
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
-              <div className="p-3 rounded-xl bg-stone-900 border border-stone-800">
+              <div className="p-3 rounded-xl bg-[#111111] border border-[#111111]">
                 <span className="text-orange-400 font-bold block mb-1">catalog-info.yaml</span>
                 Registers service name, owning team, runbook URL, and API contracts into Backstage.
               </div>
-              <div className="p-3 rounded-xl bg-stone-900 border border-stone-800">
+              <div className="p-3 rounded-xl bg-[#111111] border border-[#111111]">
                 <span className="text-orange-400 font-bold block mb-1">.github/workflows/ci.yml</span>
                 Inherits hardened organization workflows: SAST (Bandit), Trivy, Syft SBOM, and Cosign.
               </div>
-              <div className="p-3 rounded-xl bg-stone-900 border border-stone-800">
+              <div className="p-3 rounded-xl bg-[#111111] border border-[#111111]">
                 <span className="text-orange-400 font-bold block mb-1">deploy/overlays/</span>
                 Kustomize manifests ready for Argo CD GitOps synchronization across staging and production.
               </div>
-              <div className="p-3 rounded-xl bg-stone-900 border border-stone-800">
+              <div className="p-3 rounded-xl bg-[#111111] border border-[#111111]">
                 <span className="text-orange-400 font-bold block mb-1">docs/runbook.md</span>
                 Living troubleshooting guide with Prometheus alert queries and escalation paths.
               </div>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-            <h4 className="font-bold text-stone-900 text-sm mb-2">Golden Paths as Maintained Products</h4>
-            <p className="text-xs text-stone-600 leading-relaxed">
+          <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm">
+            <h4 className="font-bold text-[#111111] text-sm mb-2">Golden Paths as Maintained Products</h4>
+            <p className="text-xs text-[#555555] leading-relaxed">
               A template is not "fire-and-forget". If an unpatched CVE emerges or Kubernetes deprecates an API version,
               the platform team must provide automated migration PRs or maintained base images. Golden paths must be treated
               with the same lifecycle rigor as customer-facing SaaS products.
@@ -412,14 +412,14 @@ export default function DevOpsPlatform() {
       tag: "Service Registry",
       content: (
         <div className="space-y-6">
-          <p className="text-sm sm:text-base leading-relaxed text-stone-700">
+          <p className="text-sm sm:text-base leading-relaxed text-[#555555]">
             During an incident at 2:00 AM, the first question is rarely "What code changed?" but rather:
             <strong> Who owns this service, where is the runbook, and what are its upstream dependencies?</strong>
             The Backstage Software Catalog answers this definitively through version-controlled <code className="font-mono text-orange-600">catalog-info.yaml</code> files.
           </p>
 
-          <div className="rounded-2xl border border-stone-800 bg-[#18181b] p-6 text-white shadow-xl">
-            <div className="flex items-center justify-between pb-3 border-b border-stone-800 text-xs font-mono text-stone-400">
+          <div className="rounded-2xl border border-[#111111] bg-[#111111] p-6 text-white shadow-xl">
+            <div className="flex items-center justify-between pb-3 border-b border-[#111111] text-xs font-mono text-neutral-400">
               <div className="flex items-center gap-2">
                 <FileCode size={14} className="text-orange-400" />
                 <span>catalog-info.yaml • Declarative Service Ownership</span>
@@ -431,13 +431,13 @@ export default function DevOpsPlatform() {
                     `apiVersion: backstage.io/v1alpha1\nkind: Component\nmetadata:\n  name: notes-api\n  description: RESTful notes management microservice\n  annotations:\n    github.com/project-slug: my-org/notes-api\n    backstage.io/techdocs-ref: dir:.\nspec:\n  type: service\n  lifecycle: production\n  owner: team-notes\n  system: notes-platform\n  providesApis:\n    - notes-api-v2\n  dependsOn:\n    - resource:postgres-cluster\n    - component:auth-gateway`
                   )
                 }
-                className="flex items-center gap-1 text-stone-400 hover:text-white transition"
+                className="flex items-center gap-1 text-neutral-400 hover:text-white transition"
               >
                 <Copy size={12} />
                 <span>{copiedCodeId === "catalog-info-code" ? "Copied!" : "Copy"}</span>
               </button>
             </div>
-            <pre className="mt-4 font-mono text-xs sm:text-sm text-stone-200 leading-relaxed overflow-x-auto">
+            <pre className="mt-4 font-mono text-xs sm:text-sm text-neutral-200 leading-relaxed overflow-x-auto">
 {`apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
@@ -469,20 +469,20 @@ spec:
       tag: "Platform APIs",
       content: (
         <div className="space-y-6">
-          <p className="text-sm sm:text-base leading-relaxed text-stone-700">
+          <p className="text-sm sm:text-base leading-relaxed text-[#555555]">
             Kubernetes is the orchestrator, not the developer interface. Asking application developers to write
             raw Kubernetes Ingress objects, NetworkPolicies, and Terraform VPC configurations exposes unnecessary complexity.
             A <strong>Platform API</strong> (built via Kubernetes CRDs or Crossplane Compositions) exposes high-level capabilities.
           </p>
 
-          <div className="rounded-2xl border border-stone-800 bg-[#18181b] p-6 text-white shadow-xl">
+          <div className="rounded-2xl border border-[#111111] bg-[#111111] p-6 text-white shadow-xl">
             <h4 className="font-mono text-xs uppercase tracking-wider text-orange-400 font-bold mb-3">
               Developer Intent vs. Underlying Platform Implementation
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
-              <div className="p-3.5 rounded-xl bg-stone-900 border border-stone-800">
+              <div className="p-3.5 rounded-xl bg-[#111111] border border-[#111111]">
                 <span className="text-emerald-400 font-bold block mb-1">Developer Writes: WebServiceRequest</span>
-                <pre className="text-stone-300 leading-relaxed overflow-x-auto">
+                <pre className="text-neutral-300 leading-relaxed overflow-x-auto">
 {`apiVersion: platform.myorg.io/v1
 kind: WebServiceRequest
 metadata:
@@ -499,9 +499,9 @@ spec:
                 </pre>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-stone-900 border border-stone-800">
+              <div className="p-3.5 rounded-xl bg-[#111111] border border-[#111111]">
                 <span className="text-orange-400 font-bold block mb-1">Platform Reconciles Automatically:</span>
-                <ul className="text-stone-400 space-y-1 mt-2">
+                <ul className="text-neutral-400 space-y-1 mt-2">
                   <li>✔ AWS RDS PostgreSQL + Private Subnet Group</li>
                   <li>✔ AWS IAM Role for ServiceAccount (IRSA)</li>
                   <li>✔ Kubernetes Deployment + HPA autoscaling/v2</li>
@@ -523,24 +523,24 @@ spec:
       tag: "Continuous Delivery",
       content: (
         <div className="space-y-6">
-          <p className="text-sm sm:text-base leading-relaxed text-stone-700">
+          <p className="text-sm sm:text-base leading-relaxed text-[#555555]">
             GitOps serves as the backbone of the platform delivery pipeline. When a developer scaffolds a new service
             or CI publishes an image digest, the platform does not execute raw <code className="font-mono">kubectl apply</code> commands.
             Instead, it submits a pull request to a central GitOps configuration repository.
           </p>
 
-          <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-            <h4 className="font-bold text-stone-900 text-sm mb-3">The Platform GitOps Loop</h4>
+          <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm">
+            <h4 className="font-bold text-[#111111] text-sm mb-3">The Platform GitOps Loop</h4>
             <div className="space-y-3 font-mono text-xs">
-              <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 flex items-start gap-3">
+              <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-start gap-3">
                 <span className="px-2 py-0.5 rounded bg-orange-600 font-bold text-white shrink-0">1. Build</span>
                 <span>GitHub Actions builds image, signs digest with Cosign, and opens PR to config repo.</span>
               </div>
-              <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 flex items-start gap-3">
+              <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-start gap-3">
                 <span className="px-2 py-0.5 rounded bg-orange-600 font-bold text-white shrink-0">2. Review</span>
                 <span>Automated policy checks verify image signature and test coverage before auto-merging.</span>
               </div>
-              <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 flex items-start gap-3">
+              <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-start gap-3">
                 <span className="px-2 py-0.5 rounded bg-emerald-600 font-bold text-white shrink-0">3. Sync</span>
                 <span>Argo CD detects Git revision change, synchronizes manifest, and verifies cluster health.</span>
               </div>
@@ -557,27 +557,27 @@ spec:
       tag: "Product Metrics",
       content: (
         <div className="space-y-6">
-          <p className="text-sm sm:text-base leading-relaxed text-stone-700">
+          <p className="text-sm sm:text-base leading-relaxed text-[#555555]">
             A platform team must treat infrastructure as a product and measure outcomes, not tool installations.
             The goal is reducing <strong>Time to Value</strong> while maintaining organizational governance.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-center">
-            <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
-              <span className="block text-2xl font-black text-stone-900">15m</span>
-              <span className="text-[11px] font-mono text-stone-500 uppercase">Time to 1st Deploy</span>
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-4 shadow-sm">
+              <span className="block text-2xl font-black text-[#111111]">15m</span>
+              <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Time to 1st Deploy</span>
             </div>
-            <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-4 shadow-sm">
               <span className="block text-2xl font-black text-emerald-600">94%</span>
-              <span className="text-[11px] font-mono text-stone-500 uppercase">Self-Service Rate</span>
+              <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Self-Service Rate</span>
             </div>
-            <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-4 shadow-sm">
               <span className="block text-2xl font-black text-orange-600">85%</span>
-              <span className="text-[11px] font-mono text-stone-500 uppercase">Golden Path Adoption</span>
+              <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Golden Path Adoption</span>
             </div>
-            <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
-              <span className="block text-2xl font-black text-stone-900">-70%</span>
-              <span className="text-[11px] font-mono text-stone-500 uppercase">Support Tickets</span>
+            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-4 shadow-sm">
+              <span className="block text-2xl font-black text-[#111111]">-70%</span>
+              <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Support Tickets</span>
             </div>
           </div>
         </div>
@@ -591,16 +591,16 @@ spec:
       tag: "Capstone Project",
       content: (
         <div className="space-y-6">
-          <p className="text-sm sm:text-base leading-relaxed text-stone-700">
+          <p className="text-sm sm:text-base leading-relaxed text-[#555555]">
             For the platform capstone project, you assemble a working mini-platform for the Notes API.
             The developer fills out one form in Backstage and receives an end-to-end working ecosystem:
           </p>
 
-          <div className="rounded-2xl border border-stone-800 bg-[#18181b] p-6 text-white shadow-xl">
+          <div className="rounded-2xl border border-[#111111] bg-[#111111] p-6 text-white shadow-xl">
             <h4 className="font-mono text-xs uppercase tracking-wider text-orange-400 font-bold mb-3">
               End-to-End Self-Service Fulfillment
             </h4>
-            <div className="space-y-2 text-xs font-mono text-stone-300">
+            <div className="space-y-2 text-xs font-mono text-neutral-300">
               <p>✔ <strong>Scaffold:</strong> Creates GitHub repo with Python code, tests, and catalog-info.yaml.</p>
               <p>✔ <strong>CI/CD:</strong> Configures GitHub Actions with SAST (Bandit), Trivy, Syft, and Cosign.</p>
               <p>✔ <strong>GitOps:</strong> Generates Argo CD Application pointing to staging cluster overlay.</p>
@@ -626,7 +626,7 @@ spec:
     return <ModuleErrorState track="devops" currentModuleId="platform" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] antialiased selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-orange-500 selection:text-white">
       {/* BACKGROUND AMBIENT GLOW */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute top-16 left-1/3 w-96 h-96 bg-orange-500/[0.04] rounded-full blur-[140px]" />
@@ -641,17 +641,17 @@ return (
         />
 
         {/* HERO SECTION */}
-        <div className="mt-8 rounded-3xl border border-stone-200/80 bg-white/90 p-6 sm:p-10 shadow-sm backdrop-blur-md">
+        <div className="mt-8 rounded-xl border border-[#E5E5E5]/80 bg-white/90 p-6 sm:p-10 shadow-sm ">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 rounded-lg bg-orange-50 border border-orange-200/60 px-3 py-1 text-xs font-mono font-bold text-orange-700 mb-4">
                 <Workflow size={14} />
                 <span>Internal Developer Platforms & Golden Paths</span>
               </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-stone-900 leading-tight">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#111111] leading-tight">
                 Module 12 — Platform Engineering
               </h1>
-              <p className="mt-4 text-sm sm:text-base leading-relaxed text-stone-600">
+              <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#555555]">
                 Connect Kubernetes, Terraform, GitOps, CI/CD, and DevSecOps into a unified Internal Developer Platform (IDP).
                 Build golden path service templates, maintain Backstage software catalogs, abstract infrastructure with Platform APIs,
                 and treat developer experience (DevEx) as an internal product.
@@ -659,28 +659,28 @@ return (
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 text-center shrink-0">
-              <div className="rounded-2xl border border-stone-200 bg-stone-50/80 p-3.5">
-                <span className="block text-2xl font-black text-stone-900">CNCF</span>
-                <span className="text-[11px] font-mono text-stone-500 uppercase">Platform Standard</span>
+              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/80 p-3.5">
+                <span className="block text-2xl font-black text-[#111111]">CNCF</span>
+                <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Platform Standard</span>
               </div>
-              <div className="rounded-2xl border border-stone-200 bg-stone-50/80 p-3.5">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/80 p-3.5">
                 <span className="block text-2xl font-black text-orange-600">IDP</span>
-                <span className="text-[11px] font-mono text-stone-500 uppercase">Self-Service</span>
+                <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Self-Service</span>
               </div>
-              <div className="rounded-2xl border border-stone-200 bg-stone-50/80 p-3.5">
-                <span className="block text-2xl font-black text-stone-900">4</span>
-                <span className="text-[11px] font-mono text-stone-500 uppercase">Interactive Labs</span>
+              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/80 p-3.5">
+                <span className="block text-2xl font-black text-[#111111]">4</span>
+                <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Interactive Labs</span>
               </div>
-              <div className="rounded-2xl border border-stone-200 bg-stone-50/80 p-3.5">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/80 p-3.5">
                 <span className="block text-2xl font-black text-emerald-600">15</span>
-                <span className="text-[11px] font-mono text-stone-500 uppercase">Mastery Qs</span>
+                <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Mastery Qs</span>
               </div>
             </div>
           </div>
         </div>
 
         {/* PRIMARY MODULE NAVIGATION TABS */}
-        <div className="mt-8 flex flex-wrap items-center gap-2 border-b border-stone-200 pb-3">
+        <div className="mt-8 flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-3">
           {[
             { id: "theory", label: "Curriculum Deep-Dive", icon: BookOpen },
             { id: "scaffold-lab", label: "Lab 1: Golden Path Scaffolder", icon: Workflow },
@@ -698,11 +698,11 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition ${
                   isActive
-                    ? "bg-[#18181b] text-white shadow-md"
-                    : "bg-white/80 text-stone-600 hover:bg-stone-100 border border-stone-200/60"
+                    ? "bg-[#111111] text-white shadow-md"
+                    : "bg-white/80 text-[#555555] hover:bg-[#F4F4F5] border border-[#E5E5E5]/60"
                 }`}
               >
-                <Icon size={14} className={isActive ? "text-orange-400" : "text-stone-400"} />
+                <Icon size={14} className={isActive ? "text-orange-400" : "text-neutral-400"} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -716,7 +716,7 @@ return (
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
             {/* LEFT SIDEBAR: TOPIC LIST */}
             <div className="lg:col-span-4 space-y-2">
-              <span className="font-mono text-xs font-bold uppercase tracking-wider text-stone-400 px-2 block mb-3">
+              <span className="font-mono text-xs font-bold uppercase tracking-wider text-neutral-400 px-2 block mb-3">
                 Curriculum Syllabus
               </span>
               {theoryTopics.map((topic, idx) => {
@@ -729,12 +729,12 @@ return (
                     className={`w-full text-left p-4 rounded-2xl border transition flex items-start gap-3.5 ${
                       isSelected
                         ? "border-orange-500 bg-white shadow-sm ring-1 ring-orange-500"
-                        : "border-stone-200/70 bg-white/70 hover:bg-white hover:border-stone-300"
+                        : "border-[#E5E5E5]/70 bg-white/70 hover:bg-white hover:border-[#D4D4D8]"
                     }`}
                   >
                     <div
                       className={`p-2.5 rounded-xl shrink-0 ${
-                        isSelected ? "bg-orange-500 text-white" : "bg-stone-100 text-stone-600"
+                        isSelected ? "bg-orange-500 text-white" : "bg-[#F4F4F5] text-[#555555]"
                       }`}
                     >
                       <Icon size={16} />
@@ -743,10 +743,10 @@ return (
                       <span className="font-mono text-[10px] font-bold uppercase text-orange-600 block">
                         {topic.tag}
                       </span>
-                      <h3 className="font-bold text-stone-900 text-xs sm:text-sm mt-0.5 leading-snug">
+                      <h3 className="font-bold text-[#111111] text-xs sm:text-sm mt-0.5 leading-snug">
                         {topic.title}
                       </h3>
-                      <p className="text-[11px] text-stone-500 mt-1 line-clamp-1">
+                      <p className="text-[11px] text-[#6B6B6B] mt-1 line-clamp-1">
                         {topic.subtitle}
                       </p>
                     </div>
@@ -757,16 +757,16 @@ return (
 
             {/* RIGHT MAIN PANEL: SELECTED TOPIC CONTENT */}
             <div className="lg:col-span-8">
-              <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-4 mb-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-4 mb-6">
                   <div>
                     <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
                       {theoryTopics[selectedTopic].tag}
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
                       {theoryTopics[selectedTopic].title}
                     </h2>
-                    <p className="text-xs sm:text-sm text-stone-500 mt-1">
+                    <p className="text-xs sm:text-sm text-[#6B6B6B] mt-1">
                       {theoryTopics[selectedTopic].subtitle}
                     </p>
                   </div>
@@ -774,14 +774,14 @@ return (
                     <button
                       disabled={selectedTopic === 0}
                       onClick={() => setSelectedTopic(selectedTopic - 1)}
-                      className="p-2 rounded-xl border border-stone-200 text-stone-600 hover:bg-stone-50 disabled:opacity-30 disabled:pointer-events-none"
+                      className="p-2 rounded-xl border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA] disabled:opacity-30 disabled:pointer-events-none"
                     >
                       <ArrowLeft size={16} />
                     </button>
                     <button
                       disabled={selectedTopic === theoryTopics.length - 1}
                       onClick={() => setSelectedTopic(selectedTopic + 1)}
-                      className="p-2 rounded-xl border border-stone-200 text-stone-600 hover:bg-stone-50 disabled:opacity-30 disabled:pointer-events-none"
+                      className="p-2 rounded-xl border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA] disabled:opacity-30 disabled:pointer-events-none"
                     >
                       <ArrowRight size={16} />
                     </button>
@@ -799,14 +799,14 @@ return (
         {/* =================================================================== */}
         {activeTab === "scaffold-lab" && (
           <div className="mt-8 space-y-8 mb-16">
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
               <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
                 Interactive Platform Lab 1
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-stone-900 mt-1">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
                 Golden Path Service Scaffolding Engine
               </h2>
-              <p className="text-sm text-stone-600 mt-2 max-w-3xl leading-relaxed">
+              <p className="text-sm text-[#555555] mt-2 max-w-3xl leading-relaxed">
                 Experience how a developer scaffolds a new microservice in 60 seconds using an approved Golden Path.
                 Configure service attributes and watch the platform generate production-grade code, CI/CD, and GitOps assets.
               </p>
@@ -814,34 +814,34 @@ return (
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               {/* FORM CONTROLS */}
-              <div className="lg:col-span-5 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm space-y-5">
-                <h3 className="font-bold text-stone-900 text-sm flex items-center gap-2">
+              <div className="lg:col-span-5 rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-sm space-y-5">
+                <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
                   <Workflow size={16} className="text-orange-600" />
                   <span>Service Template Inputs</span>
                 </h3>
 
                 <div>
-                  <span className="text-xs font-mono font-bold text-stone-700 block mb-1">Service Name:</span>
+                  <span className="text-xs font-mono font-bold text-[#555555] block mb-1">Service Name:</span>
                   <input
                     type="text"
                     value={serviceName}
                     onChange={(e) => setServiceName(e.target.value)}
-                    className="w-full text-xs font-mono p-3 rounded-xl border border-stone-300 bg-stone-50 focus:bg-white focus:border-orange-500 focus:outline-none"
+                    className="w-full text-xs font-mono p-3 rounded-xl border border-[#D4D4D8] bg-[#FAFAFA] focus:bg-white focus:border-orange-500 focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <span className="text-xs font-mono font-bold text-stone-700 block mb-1">Owning Team:</span>
+                  <span className="text-xs font-mono font-bold text-[#555555] block mb-1">Owning Team:</span>
                   <input
                     type="text"
                     value={owningTeam}
                     onChange={(e) => setOwningTeam(e.target.value)}
-                    className="w-full text-xs font-mono p-3 rounded-xl border border-stone-300 bg-stone-50 focus:bg-white focus:border-orange-500 focus:outline-none"
+                    className="w-full text-xs font-mono p-3 rounded-xl border border-[#D4D4D8] bg-[#FAFAFA] focus:bg-white focus:border-orange-500 focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <span className="text-xs font-mono font-bold text-stone-700 block mb-1">Runtime Architecture:</span>
+                  <span className="text-xs font-mono font-bold text-[#555555] block mb-1">Runtime Architecture:</span>
                   <div className="grid grid-cols-3 gap-2">
                     {[
                       { id: "python", label: "Python 3.12" },
@@ -854,7 +854,7 @@ return (
                         className={`p-2.5 rounded-xl border text-center text-xs font-bold transition ${
                           runtimeLanguage === rt.id
                             ? "border-orange-500 bg-orange-50/80 text-orange-950"
-                            : "border-stone-200 bg-white text-stone-600 hover:bg-stone-50"
+                            : "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
                         }`}
                       >
                         {rt.label}
@@ -866,20 +866,20 @@ return (
                 <div
                   onClick={() => setIncludeDatabase(!includeDatabase)}
                   className={`cursor-pointer p-3.5 rounded-2xl border transition flex items-center justify-between ${
-                    includeDatabase ? "border-emerald-500 bg-emerald-50/60" : "border-stone-200 bg-stone-50"
+                    includeDatabase ? "border-emerald-500 bg-emerald-50/60" : "border-[#E5E5E5] bg-[#FAFAFA]"
                   }`}
                 >
                   <div>
-                    <span className="text-xs font-bold text-stone-900 block">Dedicated Database</span>
-                    <span className="text-[11px] text-stone-500">Auto-provisions PostgreSQL standard cluster</span>
+                    <span className="text-xs font-bold text-[#111111] block">Dedicated Database</span>
+                    <span className="text-[11px] text-[#6B6B6B]">Auto-provisions PostgreSQL standard cluster</span>
                   </div>
-                  <div className={`w-5 h-5 rounded-md flex items-center justify-center ${includeDatabase ? "bg-emerald-600 text-white" : "border border-stone-300"}`}>
+                  <div className={`w-5 h-5 rounded-md flex items-center justify-center ${includeDatabase ? "bg-emerald-600 text-white" : "border border-[#D4D4D8]"}`}>
                     {includeDatabase && <Check size={14} />}
                   </div>
                 </div>
 
                 <div>
-                  <span className="text-xs font-mono font-bold text-stone-700 block mb-1">Target Environment:</span>
+                  <span className="text-xs font-mono font-bold text-[#555555] block mb-1">Target Environment:</span>
                   <div className="grid grid-cols-2 gap-2">
                     {["staging", "production"].map((env) => (
                       <button
@@ -888,7 +888,7 @@ return (
                         className={`p-2 rounded-xl border text-center text-xs font-mono font-bold uppercase transition ${
                           targetEnv === env
                             ? "border-orange-500 bg-orange-50/80 text-orange-950"
-                            : "border-stone-200 bg-white text-stone-600 hover:bg-stone-50"
+                            : "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
                         }`}
                       >
                         {env}
@@ -908,9 +908,9 @@ return (
               </div>
 
               {/* GENERATED REPOSITORY VIEW */}
-              <div className="lg:col-span-7 rounded-3xl border border-stone-800 bg-[#18181b] p-6 text-white shadow-xl flex flex-col justify-between">
+              <div className="lg:col-span-7 rounded-xl border border-[#111111] bg-[#111111] p-6 text-white shadow-xl flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between pb-3 border-b border-stone-800 text-xs font-mono text-stone-400">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#111111] text-xs font-mono text-neutral-400">
                     <div className="flex items-center gap-2">
                       <FolderTree size={14} className="text-orange-400" />
                       <span>{serviceName}/ • Generated Repository Manifest</span>
@@ -922,13 +922,13 @@ return (
                     {generatedFiles.map((file, idx) => (
                       <div
                         key={idx}
-                        className="p-3 rounded-xl bg-stone-900 border border-stone-800 flex items-center justify-between text-xs font-mono"
+                        className="p-3 rounded-xl bg-[#111111] border border-[#111111] flex items-center justify-between text-xs font-mono"
                       >
                         <div className="flex items-center gap-2.5">
                           <FileCode size={14} className="text-orange-400" />
-                          <span className="text-stone-200 font-bold">{file.name}</span>
+                          <span className="text-neutral-200 font-bold">{file.name}</span>
                         </div>
-                        <span className="text-stone-500 text-[11px] hidden sm:inline">{file.desc}</span>
+                        <span className="text-[#6B6B6B] text-[11px] hidden sm:inline">{file.desc}</span>
                       </div>
                     ))}
                   </div>
@@ -939,14 +939,14 @@ return (
                         <CheckCircle2 size={14} />
                         <span>Golden Path Successfully Initialized!</span>
                       </div>
-                      <p className="text-[11px] text-stone-300">
+                      <p className="text-[11px] text-neutral-300">
                         Repository created at github.com/my-org/{serviceName}. Registered in Backstage catalog. Argo CD staging sync initiated.
                       </p>
                     </div>
                   )}
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-stone-800 text-xs font-mono text-stone-500 flex justify-between">
+                <div className="mt-4 pt-3 border-t border-[#111111] text-xs font-mono text-[#6B6B6B] flex justify-between">
                   <span>Engine: Backstage Software Templates v1</span>
                   <span>Owner: {owningTeam}</span>
                 </div>
@@ -960,14 +960,14 @@ return (
         {/* =================================================================== */}
         {activeTab === "catalog-lab" && (
           <div className="mt-8 space-y-8 mb-16">
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
               <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
                 Interactive Platform Lab 2
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-stone-900 mt-1">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
                 Backstage Software Catalog Explorer
               </h2>
-              <p className="text-sm text-stone-600 mt-2 max-w-3xl leading-relaxed">
+              <p className="text-sm text-[#555555] mt-2 max-w-3xl leading-relaxed">
                 Discover registered services, ownership hierarchies, API relationships, and operational links.
                 Never wonder who is on call for a failing upstream dependency during an outage.
               </p>
@@ -975,13 +975,13 @@ return (
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               {/* CATALOG LIST */}
-              <div className="lg:col-span-5 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-stone-100">
-                  <h3 className="font-bold text-stone-900 text-sm">Registered Components</h3>
+              <div className="lg:col-span-5 rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-sm space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
+                  <h3 className="font-bold text-[#111111] text-sm">Registered Components</h3>
                   <select
                     value={catalogFilter}
                     onChange={(e) => setCatalogFilter(e.target.value)}
-                    className="text-xs font-mono p-1.5 rounded-lg border border-stone-300 bg-stone-50"
+                    className="text-xs font-mono p-1.5 rounded-lg border border-[#D4D4D8] bg-[#FAFAFA]"
                   >
                     <option value="all">All Teams</option>
                     <option value="team-notes">team-notes</option>
@@ -1000,11 +1000,11 @@ return (
                         className={`cursor-pointer p-3.5 rounded-2xl border transition ${
                           isSelected
                             ? "border-orange-500 bg-orange-50/70 shadow-sm ring-1 ring-orange-500"
-                            : "border-stone-200 bg-white hover:bg-stone-50"
+                            : "border-[#E5E5E5] bg-white hover:bg-[#FAFAFA]"
                         }`}
                       >
                         <div className="flex items-center justify-between mb-1">
-                          <span className="font-mono font-bold text-xs text-stone-900">{item.name}</span>
+                          <span className="font-mono font-bold text-xs text-[#111111]">{item.name}</span>
                           <span
                             className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${
                               item.lifecycle === "production"
@@ -1015,8 +1015,8 @@ return (
                             {item.lifecycle}
                           </span>
                         </div>
-                        <p className="text-[11px] text-stone-500 line-clamp-1">{item.description}</p>
-                        <div className="mt-2 flex items-center justify-between text-[10px] font-mono text-stone-400">
+                        <p className="text-[11px] text-[#6B6B6B] line-clamp-1">{item.description}</p>
+                        <div className="mt-2 flex items-center justify-between text-[10px] font-mono text-neutral-400">
                           <span>Owner: {item.owner}</span>
                           <span>System: {item.system}</span>
                         </div>
@@ -1027,36 +1027,36 @@ return (
               </div>
 
               {/* COMPONENT DETAIL DRAWER */}
-              <div className="lg:col-span-7 rounded-3xl border border-stone-800 bg-[#18181b] p-6 text-white shadow-xl flex flex-col justify-between">
+              <div className="lg:col-span-7 rounded-xl border border-[#111111] bg-[#111111] p-6 text-white shadow-xl flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between pb-3 border-b border-stone-800 text-xs font-mono text-stone-400">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#111111] text-xs font-mono text-neutral-400">
                     <span>Component Detail • {filteredCatalog[selectedCatalogItem]?.name}</span>
                     <span className="text-orange-400">catalog-info.yaml metadata</span>
                   </div>
 
                   <div className="mt-4 space-y-4 text-xs font-mono">
-                    <div className="p-4 rounded-2xl bg-stone-900 border border-stone-800 space-y-2">
+                    <div className="p-4 rounded-2xl bg-[#111111] border border-[#111111] space-y-2">
                       <div className="flex justify-between">
-                        <span className="text-stone-400">Component Name:</span>
+                        <span className="text-neutral-400">Component Name:</span>
                         <strong className="text-white">{filteredCatalog[selectedCatalogItem]?.name}</strong>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-stone-400">Owning Team:</span>
+                        <span className="text-neutral-400">Owning Team:</span>
                         <strong className="text-orange-400">{filteredCatalog[selectedCatalogItem]?.owner}</strong>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-stone-400">Repository:</span>
-                        <span className="text-stone-300 underline">{filteredCatalog[selectedCatalogItem]?.repo}</span>
+                        <span className="text-neutral-400">Repository:</span>
+                        <span className="text-neutral-300 underline">{filteredCatalog[selectedCatalogItem]?.repo}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-stone-400">Lifecycle Tier:</span>
+                        <span className="text-neutral-400">Lifecycle Tier:</span>
                         <span className="text-emerald-400">{filteredCatalog[selectedCatalogItem]?.lifecycle}</span>
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-stone-900 border border-stone-800">
-                      <span className="text-stone-400 block mb-2 font-bold">API Contracts & Dependencies:</span>
-                      <div className="space-y-1 text-stone-300">
+                    <div className="p-4 rounded-2xl bg-[#111111] border border-[#111111]">
+                      <span className="text-neutral-400 block mb-2 font-bold">API Contracts & Dependencies:</span>
+                      <div className="space-y-1 text-neutral-300">
                         <p>Provides: {filteredCatalog[selectedCatalogItem]?.apis.join(", ") || "None"}</p>
                         <p>Depends On: {filteredCatalog[selectedCatalogItem]?.dependsOn.join(", ") || "None"}</p>
                       </div>
@@ -1064,7 +1064,7 @@ return (
                   </div>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-stone-800 text-xs font-mono text-stone-500 flex justify-between">
+                <div className="mt-4 pt-3 border-t border-[#111111] text-xs font-mono text-[#6B6B6B] flex justify-between">
                   <span>Backstage Software Catalog v1alpha1</span>
                   <span>TechDocs: Available</span>
                 </div>
@@ -1078,14 +1078,14 @@ return (
         {/* =================================================================== */}
         {activeTab === "api-lab" && (
           <div className="mt-8 space-y-8 mb-16">
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
               <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
                 Interactive Platform Lab 3
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-stone-900 mt-1">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
                 Platform API Abstraction vs. Raw Infrastructure Sprawl
               </h2>
-              <p className="text-sm text-stone-600 mt-2 max-w-3xl leading-relaxed">
+              <p className="text-sm text-[#555555] mt-2 max-w-3xl leading-relaxed">
                 Compare the developer experience of expressing business intent via a high-level Platform API
                 versus forcing developers to manually write 380+ lines of raw Terraform and Kubernetes manifests.
               </p>
@@ -1093,8 +1093,8 @@ return (
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               {/* CONTROLS */}
-              <div className="lg:col-span-5 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm space-y-5">
-                <h3 className="font-bold text-stone-900 text-sm flex items-center gap-2">
+              <div className="lg:col-span-5 rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-sm space-y-5">
+                <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
                   <Sliders size={16} className="text-orange-600" />
                   <span>Platform Feature Toggles</span>
                 </h3>
@@ -1102,14 +1102,14 @@ return (
                 <div
                   onClick={() => setEnableCache(!enableCache)}
                   className={`cursor-pointer p-3.5 rounded-2xl border transition flex items-center justify-between ${
-                    enableCache ? "border-emerald-500 bg-emerald-50/60" : "border-stone-200 bg-stone-50"
+                    enableCache ? "border-emerald-500 bg-emerald-50/60" : "border-[#E5E5E5] bg-[#FAFAFA]"
                   }`}
                 >
                   <div>
-                    <span className="text-xs font-bold text-stone-900 block">Enable Distributed Redis Cache</span>
-                    <span className="text-[11px] text-stone-500">Adds cache.enabled: true to platform spec</span>
+                    <span className="text-xs font-bold text-[#111111] block">Enable Distributed Redis Cache</span>
+                    <span className="text-[11px] text-[#6B6B6B]">Adds cache.enabled: true to platform spec</span>
                   </div>
-                  <div className={`w-5 h-5 rounded-md flex items-center justify-center ${enableCache ? "bg-emerald-600 text-white" : "border border-stone-300"}`}>
+                  <div className={`w-5 h-5 rounded-md flex items-center justify-center ${enableCache ? "bg-emerald-600 text-white" : "border border-[#D4D4D8]"}`}>
                     {enableCache && <Check size={14} />}
                   </div>
                 </div>
@@ -1117,21 +1117,21 @@ return (
                 <div
                   onClick={() => setEnableHighAvailability(!enableHighAvailability)}
                   className={`cursor-pointer p-3.5 rounded-2xl border transition flex items-center justify-between ${
-                    enableHighAvailability ? "border-emerald-500 bg-emerald-50/60" : "border-stone-200 bg-stone-50"
+                    enableHighAvailability ? "border-emerald-500 bg-emerald-50/60" : "border-[#E5E5E5] bg-[#FAFAFA]"
                   }`}
                 >
                   <div>
-                    <span className="text-xs font-bold text-stone-900 block">Multi-AZ High Availability</span>
-                    <span className="text-[11px] text-stone-500">Adds multiAz: true + PDB minAvailable: 2</span>
+                    <span className="text-xs font-bold text-[#111111] block">Multi-AZ High Availability</span>
+                    <span className="text-[11px] text-[#6B6B6B]">Adds multiAz: true + PDB minAvailable: 2</span>
                   </div>
-                  <div className={`w-5 h-5 rounded-md flex items-center justify-center ${enableHighAvailability ? "bg-emerald-600 text-white" : "border border-stone-300"}`}>
+                  <div className={`w-5 h-5 rounded-md flex items-center justify-center ${enableHighAvailability ? "bg-emerald-600 text-white" : "border border-[#D4D4D8]"}`}>
                     {enableHighAvailability && <Check size={14} />}
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs space-y-2">
-                  <span className="font-bold text-stone-900 block">Why Platform APIs Win:</span>
-                  <p className="text-stone-600 leading-relaxed">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-2">
+                  <span className="font-bold text-[#111111] block">Why Platform APIs Win:</span>
+                  <p className="text-[#555555] leading-relaxed">
                     The developer modifies <strong>2 lines of YAML</strong>. The platform control plane translates this into
                     AWS ElastiCache subnets, Security Groups, IAM IRSA roles, Pod Disruption Budgets, and topology spread constraints automatically.
                   </p>
@@ -1139,13 +1139,13 @@ return (
               </div>
 
               {/* CODE COMPARISON */}
-              <div className="lg:col-span-7 rounded-3xl border border-stone-800 bg-[#18181b] p-6 text-white shadow-xl flex flex-col justify-between">
+              <div className="lg:col-span-7 rounded-xl border border-[#111111] bg-[#111111] p-6 text-white shadow-xl flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between pb-3 border-b border-stone-800 text-xs font-mono text-stone-400">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#111111] text-xs font-mono text-neutral-400">
                     <span>Developer Platform API Spec</span>
                     <span className="text-emerald-400">Clean Developer Intent</span>
                   </div>
-                  <pre className="mt-4 font-mono text-xs text-stone-200 leading-relaxed overflow-x-auto">
+                  <pre className="mt-4 font-mono text-xs text-neutral-200 leading-relaxed overflow-x-auto">
 {`apiVersion: platform.myorg.io/v1alpha1
 kind: WebServiceRequest
 metadata:
@@ -1167,7 +1167,7 @@ spec:
                   </pre>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-stone-800 text-xs font-mono text-stone-500 flex justify-between">
+                <div className="mt-4 pt-3 border-t border-[#111111] text-xs font-mono text-[#6B6B6B] flex justify-between">
                   <span>Reconciled by Crossplane Composition Controller</span>
                   <span>Eliminated: ~380 lines of raw HCL & K8s YAML</span>
                 </div>
@@ -1181,14 +1181,14 @@ spec:
         {/* =================================================================== */}
         {activeTab === "devex-lab" && (
           <div className="mt-8 space-y-8 mb-16">
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
               <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
                 Interactive Platform Lab 4
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-stone-900 mt-1">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
                 Developer Experience (DevEx) & Platform ROI Calculator
               </h2>
-              <p className="text-sm text-stone-600 mt-2 max-w-3xl leading-relaxed">
+              <p className="text-sm text-[#555555] mt-2 max-w-3xl leading-relaxed">
                 Quantify the business value of platform engineering. Calculate engineering hours reclaimed,
                 annual cost savings, and onboarding acceleration when migrating from Ticket Ops to self-service.
               </p>
@@ -1196,15 +1196,15 @@ spec:
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               {/* SLIDERS */}
-              <div className="lg:col-span-5 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm space-y-6">
-                <h3 className="font-bold text-stone-900 text-sm flex items-center gap-2">
+              <div className="lg:col-span-5 rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-sm space-y-6">
+                <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
                   <Sliders size={16} className="text-orange-600" />
                   <span>Organization Parameters</span>
                 </h3>
 
                 <div>
                   <div className="flex justify-between text-xs font-mono font-bold mb-1.5">
-                    <span className="text-stone-700">Engineering Team Size:</span>
+                    <span className="text-[#555555]">Engineering Team Size:</span>
                     <span className="text-orange-600">{developerCount} Engineers</span>
                   </div>
                   <input
@@ -1220,7 +1220,7 @@ spec:
 
                 <div>
                   <div className="flex justify-between text-xs font-mono font-bold mb-1.5">
-                    <span className="text-stone-700">New Services / Environments per Year:</span>
+                    <span className="text-[#555555]">New Services / Environments per Year:</span>
                     <span className="text-orange-600">{newServicesPerYear} Services</span>
                   </div>
                   <input
@@ -1236,7 +1236,7 @@ spec:
 
                 <div>
                   <div className="flex justify-between text-xs font-mono font-bold mb-1.5">
-                    <span className="text-stone-700">Average Blended Hourly Dev Rate:</span>
+                    <span className="text-[#555555]">Average Blended Hourly Dev Rate:</span>
                     <span className="text-emerald-600">${hourlyDevCost} / hour</span>
                   </div>
                   <input
@@ -1253,8 +1253,8 @@ spec:
 
               {/* IMPACT METRICS */}
               <div className="lg:col-span-7 space-y-6">
-                <div className="rounded-3xl border border-emerald-300 bg-emerald-50/60 p-6 sm:p-8 shadow-sm">
-                  <div className="flex items-center justify-between pb-3 border-b border-stone-200/60 text-xs font-mono">
+                <div className="rounded-xl border border-emerald-300 bg-emerald-50/60 p-6 sm:p-8 shadow-sm">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]/60 text-xs font-mono">
                     <span className="font-bold uppercase tracking-wider text-emerald-950">
                       Annual Economic & Efficiency ROI
                     </span>
@@ -1263,21 +1263,21 @@ spec:
                     </span>
                   </div>
 
-                  <h3 className="text-3xl font-black text-stone-900 mt-4">
+                  <h3 className="text-3xl font-black text-[#111111] mt-4">
                     ${devexMetrics.annualDollarSavings.toLocaleString()} Saved / Year
                   </h3>
 
                   <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
                     <div className="p-3.5 rounded-xl bg-white border border-emerald-200">
-                      <span className="text-stone-500 block text-[10px]">Hours Saved / Year</span>
-                      <strong className="text-stone-900 text-base">{devexMetrics.totalHoursSaved.toLocaleString()} hrs</strong>
+                      <span className="text-[#6B6B6B] block text-[10px]">Hours Saved / Year</span>
+                      <strong className="text-[#111111] text-base">{devexMetrics.totalHoursSaved.toLocaleString()} hrs</strong>
                     </div>
                     <div className="p-3.5 rounded-xl bg-white border border-emerald-200">
-                      <span className="text-stone-500 block text-[10px]">Ticket Ops Lead Time</span>
+                      <span className="text-[#6B6B6B] block text-[10px]">Ticket Ops Lead Time</span>
                       <strong className="text-rose-700 text-base">{devexMetrics.timeToFirstDeployDays.ticketOps}</strong>
                     </div>
                     <div className="p-3.5 rounded-xl bg-white border border-emerald-200">
-                      <span className="text-stone-500 block text-[10px]">Golden Path Lead Time</span>
+                      <span className="text-[#6B6B6B] block text-[10px]">Golden Path Lead Time</span>
                       <strong className="text-emerald-700 text-base">{devexMetrics.timeToFirstDeployDays.goldenPath}</strong>
                     </div>
                   </div>
@@ -1292,27 +1292,27 @@ spec:
         {/* =================================================================== */}
         {activeTab === "failure-drills" && (
           <div className="mt-8 space-y-8 mb-16">
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
                     Section 16 Audit Standard
                   </span>
-                  <h2 className="text-2xl sm:text-3xl font-black text-stone-900 mt-1">
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
                     7 Platform Design & Validation Drills
                   </h2>
-                  <p className="text-sm text-stone-600 mt-2 max-w-2xl leading-relaxed">
+                  <p className="text-sm text-[#555555] mt-2 max-w-2xl leading-relaxed">
                     Verify that your Internal Developer Platform validates requests, enforces safety guardrails,
                     and handles failures gracefully with transparent diagnostics.
                   </p>
                 </div>
-                <div className="shrink-0 flex items-center gap-3 bg-stone-50 border border-stone-200 px-4 py-3 rounded-2xl">
+                <div className="shrink-0 flex items-center gap-3 bg-[#FAFAFA] border border-[#E5E5E5] px-4 py-3 rounded-2xl">
                   <Flame size={20} className="text-orange-600" />
                   <div>
-                    <span className="block text-xs font-mono font-bold text-stone-900">
+                    <span className="block text-xs font-mono font-bold text-[#111111]">
                       Drills Completed: {drillChecksCompleted} / 7
                     </span>
-                    <div className="w-32 bg-stone-200 h-1.5 rounded-full overflow-hidden mt-1">
+                    <div className="w-32 bg-[#E5E5E5] h-1.5 rounded-full overflow-hidden mt-1">
                       <div
                         className="bg-orange-600 h-full transition-all duration-300"
                         style={{ width: `${(drillChecksCompleted / 7) * 100}%` }}
@@ -1376,24 +1376,24 @@ spec:
                     className={`cursor-pointer rounded-2xl border p-5 transition flex flex-col justify-between ${
                       isDone
                         ? "border-emerald-500 bg-emerald-50/50 shadow-sm"
-                        : "border-stone-200 bg-white hover:border-orange-300"
+                        : "border-[#E5E5E5] bg-white hover:border-orange-300"
                     }`}
                   >
                     <div>
-                      <div className="flex items-center justify-between pb-2 border-b border-stone-100">
-                        <span className="font-bold text-stone-900 text-sm">{drill.title}</span>
+                      <div className="flex items-center justify-between pb-2 border-b border-[#E5E5E5]">
+                        <span className="font-bold text-[#111111] text-sm">{drill.title}</span>
                         <div
                           className={`w-5 h-5 rounded-lg flex items-center justify-center transition ${
-                            isDone ? "bg-emerald-600 text-white" : "border border-stone-300 bg-stone-50"
+                            isDone ? "bg-emerald-600 text-white" : "border border-[#D4D4D8] bg-[#FAFAFA]"
                           }`}
                         >
                           {isDone && <Check size={14} />}
                         </div>
                       </div>
-                      <p className="text-xs text-stone-600 mt-2">
+                      <p className="text-xs text-[#555555] mt-2">
                         <strong>Scenario:</strong> {drill.scenario}
                       </p>
-                      <p className="text-xs text-stone-700 mt-1">
+                      <p className="text-xs text-[#555555] mt-1">
                         <strong>Verification:</strong> {drill.verification}
                       </p>
                     </div>
@@ -1409,14 +1409,14 @@ spec:
         {/* =================================================================== */}
         {activeTab === "mastery" && (
           <div className="mt-8 space-y-6 mb-16">
-            <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
               <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
                 Production Certification
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-stone-900 mt-1">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
                 Platform Engineering Mastery Assessment
               </h2>
-              <p className="text-sm text-stone-600 mt-2 max-w-3xl leading-relaxed">
+              <p className="text-sm text-[#555555] mt-2 max-w-3xl leading-relaxed">
                 Test your expertise across Internal Developer Platforms, Golden Paths, Backstage Catalogs,
                 Crossplane Platform APIs, DevEx measurement, and Team Topologies.
               </p>
@@ -1428,7 +1428,7 @@ spec:
                 return (
                   <div
                     key={qIdx}
-                    className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm transition"
+                    className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm transition"
                   >
                     <div
                       onClick={() => setOpenMasteryIndex(isOpen ? null : qIdx)}
@@ -1438,17 +1438,17 @@ spec:
                         <span className="font-mono text-xs font-bold text-orange-600 bg-orange-50 px-2.5 py-1 rounded-lg border border-orange-200 shrink-0">
                           Q{qIdx + 1}
                         </span>
-                        <h4 className="font-bold text-stone-900 text-sm sm:text-base leading-snug">
+                        <h4 className="font-bold text-[#111111] text-sm sm:text-base leading-snug">
                           {mq.q}
                         </h4>
                       </div>
-                      <div className="text-stone-400 hover:text-stone-700 shrink-0">
+                      <div className="text-neutral-400 hover:text-[#555555] shrink-0">
                         {isOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
                       </div>
                     </div>
 
                     <AccordionPanel isOpen={Boolean(isOpen)}>
-                      <div className="mt-5 pt-4 border-t border-stone-100 space-y-4">
+                      <div className="mt-5 pt-4 border-t border-[#E5E5E5] space-y-4">
                         <div className="space-y-2">
                           {mq.options.map((opt, oIdx) => (
                             <div
@@ -1456,14 +1456,14 @@ spec:
                               className={`p-3 rounded-xl border text-xs sm:text-sm font-mono flex items-start gap-3 ${
                                 oIdx === mq.c
                                   ? "bg-emerald-50 border-emerald-300 text-emerald-950 font-bold"
-                                  : "bg-stone-50/70 border-stone-200 text-stone-700"
+                                  : "bg-[#FAFAFA]/70 border-[#E5E5E5] text-[#555555]"
                               }`}
                             >
                               <span
                                 className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 text-xs ${
                                   oIdx === mq.c
                                     ? "bg-emerald-600 text-white font-bold"
-                                    : "bg-stone-200 text-stone-600"
+                                    : "bg-[#E5E5E5] text-[#555555]"
                                 }`}
                               >
                                 {String.fromCharCode(65 + oIdx)}
@@ -1473,7 +1473,7 @@ spec:
                           ))}
                         </div>
 
-                        <div className="p-4 rounded-xl bg-orange-50/80 border border-orange-200 text-xs text-stone-800 leading-relaxed font-sans">
+                        <div className="p-4 rounded-xl bg-orange-50/80 border border-orange-200 text-xs text-[#111111] leading-relaxed font-sans">
                           <strong className="text-orange-900 font-bold block mb-1">
                             Architectural Rationale:
                           </strong>
@@ -1489,7 +1489,7 @@ spec:
         )}
 
         {/* BOTTOM CURRICULUM FOOTER */}
-        <div className="rounded-3xl border border-[#27272a] bg-[#18181b] p-8 md:p-12 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 mb-16">
+        <div className="rounded-xl border border-[#27272a] bg-[#111111] p-8 md:p-12 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 mb-16">
           <div>
             <span className="font-mono text-xs font-bold text-orange-400 uppercase tracking-wider">
               DevOps & SRE Track • Module 12 Complete
@@ -1497,7 +1497,7 @@ spec:
             <h3 className="text-2xl font-black text-white mt-1">
               Platform Engineering Completed
             </h3>
-            <p className="text-xs md:text-sm text-stone-300 mt-2 max-w-2xl leading-relaxed">
+            <p className="text-xs md:text-sm text-neutral-300 mt-2 max-w-2xl leading-relaxed">
               You understand how to scale DevOps across enterprise organizations: building Internal Developer Platforms,
               scaffolding Golden Paths, maintaining Backstage Software Catalogs, abstracting infrastructure with Platform APIs,
               and measuring Developer Experience (DevEx) as an internal product.
@@ -1506,13 +1506,13 @@ spec:
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <button
               onClick={() => navigate("/learning/devops/devsecops")}
-              className="rounded-xl border border-stone-700 bg-stone-800 px-4 py-2.5 text-xs font-bold text-stone-200 hover:bg-stone-700 transition"
+              className="rounded-xl border border-[#3F3F46] bg-[#262626] px-4 py-2.5 text-xs font-bold text-neutral-200 hover:bg-[#3F3F46] transition"
             >
               ← Module 11: DevSecOps
             </button>
             <button
               onClick={() => navigate("/learning")}
-              className="rounded-xl border border-stone-700 bg-stone-800 px-4 py-2.5 text-xs font-bold text-stone-200 hover:bg-stone-700 transition"
+              className="rounded-xl border border-[#3F3F46] bg-[#262626] px-4 py-2.5 text-xs font-bold text-neutral-200 hover:bg-[#3F3F46] transition"
             >
               Curriculum Dashboard
             </button>

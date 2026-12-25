@@ -287,7 +287,7 @@ Spooler    Print Spooler`,
     return <ModuleErrorState track="cybersecurity" currentModuleId="systems" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] antialiased selection:bg-[#f97316] selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white">
       {/* Ambient background glows */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute top-12 left-1/4 w-[500px] h-[500px] bg-orange-500/[0.04] rounded-full blur-[140px]" />
@@ -302,16 +302,16 @@ return (
         />
 
         {/* Hero Header Card */}
-        <header className="mb-8 rounded-3xl border border-[#e7e3da] bg-white/85 p-6 sm:p-8 backdrop-blur-xl shadow-xs">
+        <header className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/85 p-6 sm:p-8  shadow-xs">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 font-mono text-[11px] font-bold text-[#ea580c] uppercase tracking-wider">
-              <Cpu size={12} className="text-[#f97316]" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 font-mono text-[11px] font-bold text-[#C2410C] uppercase tracking-wider">
+              <Cpu size={12} className="text-[#FF6B2C]" />
               Course: Cybersecurity Masterclass
             </span>
-            <span className="rounded-full bg-stone-100 border border-stone-200 px-3 py-1 text-[11px] font-mono font-medium text-stone-600">
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono font-medium text-[#555555]">
               Module 3 of 24 · Host Architecture & Administration
             </span>
-            <span className="rounded-full bg-stone-100 border border-stone-200 px-3 py-1 text-[11px] font-mono font-medium text-stone-600">
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono font-medium text-[#555555]">
               MIT 6.1810 / Windows Internals / Ubuntu Server
             </span>
             <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-mono font-bold text-emerald-700">
@@ -319,35 +319,35 @@ return (
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#18181b]">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#111111]">
             Linux Fundamentals, Windows Internals, and Command-Line Administration
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-stone-600 max-w-4xl leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-[#555555] max-w-4xl leading-relaxed">
             Master the internal mechanics of Linux and Windows operating systems. Learn how kernels mediate hardware, manage virtual memory, enforce access control lists (ACLs & octal permissions), schedule processes, supervise background services, and record security logs for first-line forensic investigation.
           </p>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-stone-200/80">
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Duration</span>
-              <span className="text-sm font-bold text-stone-900">14–18 Hours</span>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-[#E5E5E5]/80">
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Duration</span>
+              <span className="text-sm font-bold text-[#111111]">14–18 Hours</span>
             </div>
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Track</span>
-              <span className="text-sm font-bold text-stone-900">Host Administration</span>
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Track</span>
+              <span className="text-sm font-bold text-[#111111]">Host Administration</span>
             </div>
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Standards</span>
-              <span className="text-sm font-bold text-stone-900">MIT 6.1810 / Microsoft Internals</span>
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Standards</span>
+              <span className="text-sm font-bold text-[#111111]">MIT 6.1810 / Microsoft Internals</span>
             </div>
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Interactive Labs</span>
-              <span className="text-sm font-bold text-stone-900">Octal, ACLs, Sysinternals, Dual Shell</span>
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Interactive Labs</span>
+              <span className="text-sm font-bold text-[#111111]">Octal, ACLs, Sysinternals, Dual Shell</span>
             </div>
           </div>
         </header>
 
         {/* Tab Navigation Controls */}
-        <div className="mb-8 flex flex-wrap items-center gap-2 border-b border-stone-200 pb-3">
+        <div className="mb-8 flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-3">
           {[
             { id: "theory", label: "Curriculum & Deep Theory (Parts A–K)", icon: BookOpen },
             { id: "permissions-studio", label: "Octal & ACL Studio (Lab 1 & 5)", icon: KeyRound },
@@ -363,11 +363,11 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold transition shadow-xs cursor-pointer ${
                   isActive
-                    ? "bg-[#18181b] text-white shadow-stone-900/10"
-                    : "bg-white text-stone-700 hover:bg-stone-100/80 border border-stone-200/70"
+                    ? "bg-[#111111] text-white shadow-stone-900/10"
+                    : "bg-white text-[#555555] hover:bg-[#F4F4F5]/80 border border-[#E5E5E5]/70"
                 }`}
               >
-                <Icon size={14} className={isActive ? "text-[#f97316]" : "text-stone-400"} />
+                <Icon size={14} className={isActive ? "text-[#FF6B2C]" : "text-neutral-400"} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -380,18 +380,18 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-8">
             {/* Overview Card: 14 Core Objectives */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
               <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 font-mono text-[11px] font-bold text-[#ea580c]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 font-mono text-[11px] font-bold text-[#C2410C]">
                   <Sparkles size={13} />
                   Host Administration Competencies
                 </span>
-                <span className="text-xs text-stone-500 font-mono">14 Learning Milestones</span>
+                <span className="text-xs text-[#6B6B6B] font-mono">14 Learning Milestones</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 Operating System Internals & Host Security Outcomes
               </h2>
-              <p className="mt-2 text-sm text-stone-600 leading-relaxed">
+              <p className="mt-2 text-sm text-[#555555] leading-relaxed">
                 By completing this module, learners will understand how operating systems mediate access to hardware, enforce security boundaries, manage processes, and how security analysts inspect hosts:
               </p>
 
@@ -412,28 +412,28 @@ return (
                   "Perform cross-platform forensic triage using Sysinternals (Process Explorer, Autoruns).",
                   "Execute safe change management without causing unintended host downtime.",
                 ].map((obj, idx) => (
-                  <div key={idx} className="flex items-start gap-2.5 rounded-2xl border border-stone-200/70 bg-stone-50/70 p-3.5">
-                    <CheckCircle2 size={16} className="text-[#ea580c] shrink-0 mt-0.5" />
-                    <span className="text-xs text-stone-700 leading-relaxed font-medium">{obj}</span>
+                  <div key={idx} className="flex items-start gap-2.5 rounded-2xl border border-[#E5E5E5]/70 bg-[#FAFAFA]/70 p-3.5">
+                    <CheckCircle2 size={16} className="text-[#C2410C] shrink-0 mt-0.5" />
+                    <span className="text-xs text-[#555555] leading-relaxed font-medium">{obj}</span>
                   </div>
                 ))}
               </div>
             </section>
 
             {/* PART A: Operating-System Fundamentals */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Cpu size={14} />
                 <span>Part A — Operating-System Fundamentals</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 Lesson 1.1–1.5: Kernels, Privilege Rings, Virtual Memory & The Shell
               </h2>
 
               {/* Privilege Rings Visual */}
-              <div className="mt-6 rounded-2xl bg-stone-900 p-5 font-mono text-xs text-stone-200 overflow-x-auto">
+              <div className="mt-6 rounded-2xl bg-[#111111] p-5 font-mono text-xs text-neutral-200 overflow-x-auto">
                 <div className="text-orange-400 font-bold mb-3">// HARDWARE PRIVILEGE RINGS & SYSTEM CALL INTERFACES</div>
-                <pre className="text-stone-300 leading-relaxed">
+                <pre className="text-neutral-300 leading-relaxed">
 {` [RING 3: USER MODE]      --> Web Browser, Bash Shell, PowerShell, Python, Text Editors
                                   |
                                   v  (Executes System Call e.g. open(), read(), fork(), NtCreateFile)
@@ -452,23 +452,23 @@ return (
               </div>
 
               <div className="mt-6 grid gap-4 sm:grid-cols-3 text-xs">
-                <div className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4">
-                  <span className="font-bold text-[#18181b] block mb-1">Process vs. Thread</span>
-                  <p className="text-stone-600 leading-relaxed">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                  <span className="font-bold text-[#111111] block mb-1">Process vs. Thread</span>
+                  <p className="text-[#555555] leading-relaxed">
                     A <strong>process</strong> provides resource containment: virtual address space, file handles, security credentials. A <strong>thread</strong> is the basic execution unit scheduled on a CPU core. Threads inside a process share memory.
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4">
-                  <span className="font-bold text-[#18181b] block mb-1">Virtual Memory Isolation</span>
-                  <p className="text-stone-600 leading-relaxed">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                  <span className="font-bold text-[#111111] block mb-1">Virtual Memory Isolation</span>
+                  <p className="text-[#555555] leading-relaxed">
                     Each process receives a private virtual address space mapped to physical RAM via CPU page tables. Process A cannot read or write Process B's memory, preventing cross-application data corruption.
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4">
-                  <span className="font-bold text-[#ea580c] block mb-1">Terminal vs. Shell vs. Utility</span>
-                  <p className="text-stone-600 leading-relaxed">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                  <span className="font-bold text-[#C2410C] block mb-1">Terminal vs. Shell vs. Utility</span>
+                  <p className="text-[#555555] leading-relaxed">
                     <strong>Terminal:</strong> Text I/O window (Alacritty, Windows Terminal).<br />
                     <strong>Shell:</strong> Command interpreter (Bash, PowerShell).<br />
                     <strong>Utility:</strong> Standalone executable binary (grep, stat, curl).
@@ -478,12 +478,12 @@ return (
             </section>
 
             {/* PART B & C: Linux Fundamentals & Administration */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Terminal size={14} />
                 <span>Part B & C — Linux Fundamentals, Filesystem & Administration</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 Lesson 2.1–3.8: Linux Filesystem, Octal Permissions, Sudo & Systemd
               </h2>
 
@@ -499,51 +499,51 @@ return (
                   { dir: "/home", desc: "User workspaces and personal profiles (~/)" },
                   { dir: "/root", desc: "Isolated home directory for the root superuser" },
                 ].map((d, i) => (
-                  <div key={i} className="p-3 rounded-xl border border-stone-200 bg-white">
-                    <span className="font-bold text-[#ea580c]">{d.dir}</span>
-                    <p className="text-[11px] text-stone-600 font-sans mt-0.5">{d.desc}</p>
+                  <div key={i} className="p-3 rounded-xl border border-[#E5E5E5] bg-white">
+                    <span className="font-bold text-[#C2410C]">{d.dir}</span>
+                    <p className="text-[11px] text-[#555555] font-sans mt-0.5">{d.desc}</p>
                   </div>
                 ))}
               </div>
 
               {/* Linux Permissions Table */}
-              <div className="mt-6 rounded-2xl border border-stone-200 bg-stone-50/70 p-5">
-                <h3 className="text-sm font-bold text-[#18181b] mb-2">
+              <div className="mt-6 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-5">
+                <h3 className="text-sm font-bold text-[#111111] mb-2">
                   Traditional Linux Permissions & Octal Calculation
                 </h3>
-                <p className="text-xs text-stone-600 leading-relaxed mb-4">
+                <p className="text-xs text-[#555555] leading-relaxed mb-4">
                   Mode bits represent Read (4), Write (2), and Execute (1) across Owner, Group, and Others:
                 </p>
 
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse font-mono">
                     <thead>
-                      <tr className="border-b border-stone-200 bg-white text-stone-700 font-bold font-sans">
+                      <tr className="border-b border-[#E5E5E5] bg-white text-[#555555] font-bold font-sans">
                         <th className="p-2">Octal</th>
                         <th className="p-2">Symbolic</th>
                         <th className="p-2 font-sans">Security Meaning & Real-World Use Case</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200 text-[11px]">
+                    <tbody className="divide-y divide-[#E5E5E5] text-[11px]">
                       <tr>
-                        <td className="p-2 font-bold text-[#ea580c]">600</td>
+                        <td className="p-2 font-bold text-[#C2410C]">600</td>
                         <td className="p-2">rw-------</td>
-                        <td className="p-2 font-sans">Owner read/write only. Required for SSH private keys (<code className="bg-stone-100 px-1">~/.ssh/id_ed25519</code>).</td>
+                        <td className="p-2 font-sans">Owner read/write only. Required for SSH private keys (<code className="bg-[#F4F4F5] px-1">~/.ssh/id_ed25519</code>).</td>
                       </tr>
                       <tr>
-                        <td className="p-2 font-bold text-[#ea580c]">644</td>
+                        <td className="p-2 font-bold text-[#C2410C]">644</td>
                         <td className="p-2">rw-r--r--</td>
-                        <td className="p-2 font-sans">Owner read/write; group and others read. Standard for public files & <code className="bg-stone-100 px-1">/etc/passwd</code>.</td>
+                        <td className="p-2 font-sans">Owner read/write; group and others read. Standard for public files & <code className="bg-[#F4F4F5] px-1">/etc/passwd</code>.</td>
                       </tr>
                       <tr>
-                        <td className="p-2 font-bold text-[#ea580c]">700</td>
+                        <td className="p-2 font-bold text-[#C2410C]">700</td>
                         <td className="p-2">rwx------</td>
-                        <td className="p-2 font-sans">Owner read/write/traverse. Standard for private folders (<code className="bg-stone-100 px-1">~/.ssh/</code> directory).</td>
+                        <td className="p-2 font-sans">Owner read/write/traverse. Standard for private folders (<code className="bg-[#F4F4F5] px-1">~/.ssh/</code> directory).</td>
                       </tr>
                       <tr>
-                        <td className="p-2 font-bold text-[#ea580c]">755</td>
+                        <td className="p-2 font-bold text-[#C2410C]">755</td>
                         <td className="p-2">rwxr-xr-x</td>
-                        <td className="p-2 font-sans">Owner full; group and others read/execute. Standard for executables in <code className="bg-stone-100 px-1">/usr/bin</code>.</td>
+                        <td className="p-2 font-sans">Owner full; group and others read/execute. Standard for executables in <code className="bg-[#F4F4F5] px-1">/usr/bin</code>.</td>
                       </tr>
                       <tr>
                         <td className="p-2 font-bold text-red-600">777</td>
@@ -557,22 +557,22 @@ return (
             </section>
 
             {/* PART D & E: Windows Internals & PowerShell */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Monitor size={14} />
                 <span>Part D & E — Windows Internals, Security Model & PowerShell</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 Lesson 4.1–5.8: SIDs, Tokens, DACLs, The Registry & Sysinternals
               </h2>
 
               <div className="mt-6 grid gap-4 sm:grid-cols-2 text-xs">
-                <div className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4">
-                  <span className="font-bold text-[#18181b] block mb-1">Windows Security Identifiers (SIDs)</span>
-                  <p className="text-stone-600 leading-relaxed">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                  <span className="font-bold text-[#111111] block mb-1">Windows Security Identifiers (SIDs)</span>
+                  <p className="text-[#555555] leading-relaxed">
                     Windows tracks users and groups by immutable SIDs rather than account names:
                   </p>
-                  <div className="mt-2 font-mono text-[11px] space-y-1 text-stone-700">
+                  <div className="mt-2 font-mono text-[11px] space-y-1 text-[#555555]">
                     <p>• <strong>S-1-5-18:</strong> Local System (NT AUTHORITY\SYSTEM)</p>
                     <p>• <strong>S-1-5-19:</strong> Local Service / <strong>S-1-5-20:</strong> Network Service</p>
                     <p>• <strong>S-1-5-32-544:</strong> Administrators local group alias</p>
@@ -580,9 +580,9 @@ return (
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4">
-                  <span className="font-bold text-[#18181b] block mb-1">DACL vs. SACL & Access Tokens</span>
-                  <p className="text-stone-600 leading-relaxed">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                  <span className="font-bold text-[#111111] block mb-1">DACL vs. SACL & Access Tokens</span>
+                  <p className="text-[#555555] leading-relaxed">
                     <strong>Access Token:</strong> Created at logon; contains user SID, group SIDs, and privileges.<br />
                     <strong>DACL (Discretionary ACL):</strong> Defines which trustees are permitted or denied access.<br />
                     <strong>SACL (System ACL):</strong> Generates audit logs when specified actions occur.
@@ -591,21 +591,21 @@ return (
               </div>
 
               {/* Windows Registry Architecture */}
-              <div className="mt-6 rounded-2xl border border-stone-200 bg-stone-50/70 p-5">
-                <h3 className="text-sm font-bold text-[#18181b] mb-2">
+              <div className="mt-6 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-5">
+                <h3 className="text-sm font-bold text-[#111111] mb-2">
                   The Windows Registry Hives & Forensic Persistence Points
                 </h3>
                 <div className="grid gap-2 sm:grid-cols-2 text-xs">
-                  <div className="p-3 rounded-xl bg-white border border-stone-200">
-                    <span className="font-mono font-bold text-[#ea580c]">HKEY_LOCAL_MACHINE (HKLM)</span>
-                    <p className="text-stone-600 text-[11px] mt-1">
-                      System-wide settings. Key persistence location: <code className="font-mono text-stone-800">HKLM\Software\Microsoft\Windows\CurrentVersion\Run</code>
+                  <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+                    <span className="font-mono font-bold text-[#C2410C]">HKEY_LOCAL_MACHINE (HKLM)</span>
+                    <p className="text-[#555555] text-[11px] mt-1">
+                      System-wide settings. Key persistence location: <code className="font-mono text-[#111111]">HKLM\Software\Microsoft\Windows\CurrentVersion\Run</code>
                     </p>
                   </div>
-                  <div className="p-3 rounded-xl bg-white border border-stone-200">
-                    <span className="font-mono font-bold text-[#ea580c]">HKEY_CURRENT_USER (HKCU)</span>
-                    <p className="text-stone-600 text-[11px] mt-1">
-                      Settings for currently signed-in user. Key persistence location: <code className="font-mono text-stone-800">HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code>
+                  <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+                    <span className="font-mono font-bold text-[#C2410C]">HKEY_CURRENT_USER (HKCU)</span>
+                    <p className="text-[#555555] text-[11px] mt-1">
+                      Settings for currently signed-in user. Key persistence location: <code className="font-mono text-[#111111]">HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code>
                     </p>
                   </div>
                 </div>
@@ -613,62 +613,62 @@ return (
             </section>
 
             {/* PART F & G: Cross-Platform Comparison & Structured Triage */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Workflow size={14} />
                 <span>Part F & G — Cross-Platform Comparison & Forensic Triage</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 Lesson 6.1–7.4: Comparative Administration & First-Line Investigation
               </h2>
 
               <div className="mt-6 overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-stone-200 bg-stone-100/70 text-stone-700 font-bold">
+                    <tr className="border-b border-[#E5E5E5] bg-[#F4F4F5]/70 text-[#555555] font-bold">
                       <th className="p-3">Administrative Concept</th>
                       <th className="p-3">Linux Architecture</th>
                       <th className="p-3">Windows Architecture</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-200">
+                  <tbody className="divide-y divide-[#E5E5E5]">
                     <tr>
-                      <td className="p-3 font-semibold text-[#18181b]">Primary Shell</td>
-                      <td className="p-3 text-stone-600">Bash / Zsh (Text streams & byte pipelines)</td>
-                      <td className="p-3 text-stone-600">PowerShell (Rich .NET object pipeline)</td>
+                      <td className="p-3 font-semibold text-[#111111]">Primary Shell</td>
+                      <td className="p-3 text-[#555555]">Bash / Zsh (Text streams & byte pipelines)</td>
+                      <td className="p-3 text-[#555555]">PowerShell (Rich .NET object pipeline)</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-[#18181b]">Security Principals</td>
-                      <td className="p-3 text-stone-600">Numeric UID (0 = root) & GIDs</td>
-                      <td className="p-3 text-stone-600">Security Identifiers (SIDs) & Access Tokens</td>
+                      <td className="p-3 font-semibold text-[#111111]">Security Principals</td>
+                      <td className="p-3 text-[#555555]">Numeric UID (0 = root) & GIDs</td>
+                      <td className="p-3 text-[#555555]">Security Identifiers (SIDs) & Access Tokens</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-[#18181b]">Privilege Elevation</td>
-                      <td className="p-3 text-stone-600"><code className="font-mono">sudo</code> governed by <code className="font-mono">/etc/sudoers</code></td>
-                      <td className="p-3 text-stone-600">User Account Control (UAC) token filtering</td>
+                      <td className="p-3 font-semibold text-[#111111]">Privilege Elevation</td>
+                      <td className="p-3 text-[#555555]"><code className="font-mono">sudo</code> governed by <code className="font-mono">/etc/sudoers</code></td>
+                      <td className="p-3 text-[#555555]">User Account Control (UAC) token filtering</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-[#18181b]">Process Inspection</td>
-                      <td className="p-3 text-stone-600"><code className="font-mono">ps aux</code>, <code className="font-mono">top</code>, <code className="font-mono">/proc/[pid]</code></td>
-                      <td className="p-3 text-stone-600"><code className="font-mono">Get-Process</code>, Task Manager, Process Explorer</td>
+                      <td className="p-3 font-semibold text-[#111111]">Process Inspection</td>
+                      <td className="p-3 text-[#555555]"><code className="font-mono">ps aux</code>, <code className="font-mono">top</code>, <code className="font-mono">/proc/[pid]</code></td>
+                      <td className="p-3 text-[#555555]"><code className="font-mono">Get-Process</code>, Task Manager, Process Explorer</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-[#18181b]">Service Management</td>
-                      <td className="p-3 text-stone-600"><code className="font-mono">systemctl status [unit]</code></td>
-                      <td className="p-3 text-stone-600"><code className="font-mono">Get-Service</code> & Service Control Manager</td>
+                      <td className="p-3 font-semibold text-[#111111]">Service Management</td>
+                      <td className="p-3 text-[#555555]"><code className="font-mono">systemctl status [unit]</code></td>
+                      <td className="p-3 text-[#555555]"><code className="font-mono">Get-Service</code> & Service Control Manager</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-[#18181b]">System Telemetry</td>
-                      <td className="p-3 text-stone-600"><code className="font-mono">journalctl</code> & <code className="font-mono">/var/log/</code></td>
-                      <td className="p-3 text-stone-600">Windows Event Logs (<code className="font-mono">Get-WinEvent</code>)</td>
+                      <td className="p-3 font-semibold text-[#111111]">System Telemetry</td>
+                      <td className="p-3 text-[#555555]"><code className="font-mono">journalctl</code> & <code className="font-mono">/var/log/</code></td>
+                      <td className="p-3 text-[#555555]">Windows Event Logs (<code className="font-mono">Get-WinEvent</code>)</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
 
               {/* 7-Step Investigation Workflow */}
-              <div className="mt-8 pt-6 border-t border-stone-200">
-                <h3 className="text-sm font-bold text-[#18181b] mb-3">
+              <div className="mt-8 pt-6 border-t border-[#E5E5E5]">
+                <h3 className="text-sm font-bold text-[#111111] mb-3">
                   The Structured 7-Step Host Investigation Methodology
                 </h3>
                 <div className="grid gap-2 sm:grid-cols-7 text-center text-xs">
@@ -681,10 +681,10 @@ return (
                     { step: "06", name: "Contain", desc: "Isolate network or revoke token" },
                     { step: "07", name: "Remediate", desc: "Patch, retest & document" },
                   ].map((s, i) => (
-                    <div key={i} className="p-3 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="font-mono font-black text-[#ea580c]">{s.step}</div>
-                      <div className="font-bold text-[#18181b] mt-1 text-[11px]">{s.name}</div>
-                      <p className="text-[10px] text-stone-500 mt-0.5">{s.desc}</p>
+                    <div key={i} className="p-3 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="font-mono font-black text-[#C2410C]">{s.step}</div>
+                      <div className="font-bold text-[#111111] mt-1 text-[11px]">{s.name}</div>
+                      <p className="text-[10px] text-[#6B6B6B] mt-0.5">{s.desc}</p>
                     </div>
                   ))}
                 </div>
@@ -698,95 +698,95 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "permissions-studio" && (
           <div className="space-y-8">
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-1">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <KeyRound size={14} />
                 <span>Lab 1 & 5: Permissions & Access Control Studio</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mb-4">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111] mb-4">
                 Interactive Linux Octal & Symbolic Mode Bit Calculator
               </h2>
 
               <div className="grid gap-6 lg:grid-cols-2">
                 {/* Interactive Toggles */}
                 <div className="space-y-4">
-                  <div className="flex items-center gap-4 text-xs font-bold text-stone-700">
+                  <div className="flex items-center gap-4 text-xs font-bold text-[#555555]">
                     <span>Target Type:</span>
                     <button
                       onClick={() => setFileType("-")}
-                      className={`px-3 py-1 rounded-lg border transition ${fileType === "-" ? "bg-[#18181b] text-white" : "bg-white"}`}
+                      className={`px-3 py-1 rounded-lg border transition ${fileType === "-" ? "bg-[#111111] text-white" : "bg-white"}`}
                     >
                       Regular File (-)
                     </button>
                     <button
                       onClick={() => setFileType("d")}
-                      className={`px-3 py-1 rounded-lg border transition ${fileType === "d" ? "bg-[#18181b] text-white" : "bg-white"}`}
+                      className={`px-3 py-1 rounded-lg border transition ${fileType === "d" ? "bg-[#111111] text-white" : "bg-white"}`}
                     >
                       Directory (d)
                     </button>
                   </div>
 
                   {/* Owner (User) */}
-                  <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50">
+                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
                     <div className="flex justify-between items-center mb-2">
-                      <span className="font-bold text-xs text-stone-800">Owner (User) Permissions:</span>
-                      <span className="font-mono font-bold text-[#ea580c] text-xs">Octal: {permissionsCalculations.uOct}</span>
+                      <span className="font-bold text-xs text-[#111111]">Owner (User) Permissions:</span>
+                      <span className="font-mono font-bold text-[#C2410C] text-xs">Octal: {permissionsCalculations.uOct}</span>
                     </div>
                     <div className="grid grid-cols-3 gap-2 text-xs">
                       <label className="flex items-center gap-2 p-2 rounded-xl bg-white border cursor-pointer">
-                        <input type="checkbox" checked={userRead} onChange={(e) => setUserRead(e.target.checked)} className="accent-[#ea580c]" />
+                        <input type="checkbox" checked={userRead} onChange={(e) => setUserRead(e.target.checked)} className="accent-[#C2410C]" />
                         <span>Read (4)</span>
                       </label>
                       <label className="flex items-center gap-2 p-2 rounded-xl bg-white border cursor-pointer">
-                        <input type="checkbox" checked={userWrite} onChange={(e) => setUserWrite(e.target.checked)} className="accent-[#ea580c]" />
+                        <input type="checkbox" checked={userWrite} onChange={(e) => setUserWrite(e.target.checked)} className="accent-[#C2410C]" />
                         <span>Write (2)</span>
                       </label>
                       <label className="flex items-center gap-2 p-2 rounded-xl bg-white border cursor-pointer">
-                        <input type="checkbox" checked={userExec} onChange={(e) => setUserExec(e.target.checked)} className="accent-[#ea580c]" />
+                        <input type="checkbox" checked={userExec} onChange={(e) => setUserExec(e.target.checked)} className="accent-[#C2410C]" />
                         <span>Execute (1)</span>
                       </label>
                     </div>
                   </div>
 
                   {/* Group */}
-                  <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50">
+                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
                     <div className="flex justify-between items-center mb-2">
-                      <span className="font-bold text-xs text-stone-800">Group Permissions:</span>
-                      <span className="font-mono font-bold text-[#ea580c] text-xs">Octal: {permissionsCalculations.gOct}</span>
+                      <span className="font-bold text-xs text-[#111111]">Group Permissions:</span>
+                      <span className="font-mono font-bold text-[#C2410C] text-xs">Octal: {permissionsCalculations.gOct}</span>
                     </div>
                     <div className="grid grid-cols-3 gap-2 text-xs">
                       <label className="flex items-center gap-2 p-2 rounded-xl bg-white border cursor-pointer">
-                        <input type="checkbox" checked={groupRead} onChange={(e) => setGroupRead(e.target.checked)} className="accent-[#ea580c]" />
+                        <input type="checkbox" checked={groupRead} onChange={(e) => setGroupRead(e.target.checked)} className="accent-[#C2410C]" />
                         <span>Read (4)</span>
                       </label>
                       <label className="flex items-center gap-2 p-2 rounded-xl bg-white border cursor-pointer">
-                        <input type="checkbox" checked={groupWrite} onChange={(e) => setGroupWrite(e.target.checked)} className="accent-[#ea580c]" />
+                        <input type="checkbox" checked={groupWrite} onChange={(e) => setGroupWrite(e.target.checked)} className="accent-[#C2410C]" />
                         <span>Write (2)</span>
                       </label>
                       <label className="flex items-center gap-2 p-2 rounded-xl bg-white border cursor-pointer">
-                        <input type="checkbox" checked={groupExec} onChange={(e) => setGroupExec(e.target.checked)} className="accent-[#ea580c]" />
+                        <input type="checkbox" checked={groupExec} onChange={(e) => setGroupExec(e.target.checked)} className="accent-[#C2410C]" />
                         <span>Execute (1)</span>
                       </label>
                     </div>
                   </div>
 
                   {/* Others */}
-                  <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50">
+                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
                     <div className="flex justify-between items-center mb-2">
-                      <span className="font-bold text-xs text-stone-800">Others (World) Permissions:</span>
-                      <span className="font-mono font-bold text-[#ea580c] text-xs">Octal: {permissionsCalculations.oOct}</span>
+                      <span className="font-bold text-xs text-[#111111]">Others (World) Permissions:</span>
+                      <span className="font-mono font-bold text-[#C2410C] text-xs">Octal: {permissionsCalculations.oOct}</span>
                     </div>
                     <div className="grid grid-cols-3 gap-2 text-xs">
                       <label className="flex items-center gap-2 p-2 rounded-xl bg-white border cursor-pointer">
-                        <input type="checkbox" checked={otherRead} onChange={(e) => setOtherRead(e.target.checked)} className="accent-[#ea580c]" />
+                        <input type="checkbox" checked={otherRead} onChange={(e) => setOtherRead(e.target.checked)} className="accent-[#C2410C]" />
                         <span>Read (4)</span>
                       </label>
                       <label className="flex items-center gap-2 p-2 rounded-xl bg-white border cursor-pointer">
-                        <input type="checkbox" checked={otherWrite} onChange={(e) => setUserWrite ? setOtherWrite(e.target.checked) : null} className="accent-[#ea580c]" />
+                        <input type="checkbox" checked={otherWrite} onChange={(e) => setUserWrite ? setOtherWrite(e.target.checked) : null} className="accent-[#C2410C]" />
                         <span>Write (2)</span>
                       </label>
                       <label className="flex items-center gap-2 p-2 rounded-xl bg-white border cursor-pointer">
-                        <input type="checkbox" checked={otherExec} onChange={(e) => setOtherExec(e.target.checked)} className="accent-[#ea580c]" />
+                        <input type="checkbox" checked={otherExec} onChange={(e) => setOtherExec(e.target.checked)} className="accent-[#C2410C]" />
                         <span>Execute (1)</span>
                       </label>
                     </div>
@@ -795,21 +795,21 @@ return (
 
                 {/* Scorecard Output */}
                 <div className="space-y-4">
-                  <div className="p-6 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs space-y-4">
-                    <div className="flex justify-between border-b border-stone-800 pb-2">
+                  <div className="p-6 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-4">
+                    <div className="flex justify-between border-b border-[#111111] pb-2">
                       <span className="text-orange-400 font-bold">CALCULATED MODE BITS</span>
-                      <span className="text-stone-400">chmod syntax</span>
+                      <span className="text-neutral-400">chmod syntax</span>
                     </div>
 
                     <div className="text-3xl font-black text-white">
-                      chmod {permissionsCalculations.octalString} <span className="text-sm font-normal text-stone-400">target_file</span>
+                      chmod {permissionsCalculations.octalString} <span className="text-sm font-normal text-neutral-400">target_file</span>
                     </div>
 
                     <div className="text-base text-emerald-400 font-bold">
                       Symbolic String: <span className="text-white">{permissionsCalculations.symbolicString}</span>
                     </div>
 
-                    <div className="text-[11px] text-stone-400 pt-2 border-t border-stone-800">
+                    <div className="text-[11px] text-neutral-400 pt-2 border-t border-[#111111]">
                       Owner: {userRead ? "r" : "-"}{userWrite ? "w" : "-"}{userExec ? "x" : "-"} | Group: {groupRead ? "r" : "-"}{groupWrite ? "w" : "-"}{groupExec ? "x" : "-"} | Others: {otherRead ? "r" : "-"}{otherWrite ? "w" : "-"}{otherExec ? "x" : "-"}
                     </div>
                   </div>
@@ -837,26 +837,26 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "process-explorer" && (
           <div className="space-y-8">
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
               <div className="flex items-center justify-between flex-wrap gap-2 mb-4">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-1">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                     <Activity size={14} />
                     <span>Lab 2 & 6: Process Tree & Sysinternals Dissector</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                     Live Process Hierarchy & Anomalous Ancestry Analysis
                   </h2>
                 </div>
 
-                <div className="flex items-center gap-1.5 rounded-xl border border-stone-200 bg-stone-100 p-1 text-xs">
+                <div className="flex items-center gap-1.5 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-1 text-xs">
                   <button
                     onClick={() => {
                       setProcessOsView("linux");
                       setSelectedProcess(linuxProcesses[5]);
                     }}
                     className={`px-3 py-1 rounded-lg font-bold transition cursor-pointer ${
-                      processOsView === "linux" ? "bg-[#18181b] text-white shadow-2xs" : "text-stone-600"
+                      processOsView === "linux" ? "bg-[#111111] text-white shadow-2xs" : "text-[#555555]"
                     }`}
                   >
                     Linux (ps aux / htop)
@@ -867,7 +867,7 @@ return (
                       setSelectedProcess(windowsProcesses[5]);
                     }}
                     className={`px-3 py-1 rounded-lg font-bold transition cursor-pointer ${
-                      processOsView === "windows" ? "bg-[#18181b] text-white shadow-2xs" : "text-stone-600"
+                      processOsView === "windows" ? "bg-[#111111] text-white shadow-2xs" : "text-[#555555]"
                     }`}
                   >
                     Windows (Process Explorer)
@@ -876,10 +876,10 @@ return (
               </div>
 
               {/* Process Table */}
-              <div className="rounded-2xl border border-stone-200 overflow-hidden mb-6">
+              <div className="rounded-2xl border border-[#E5E5E5] overflow-hidden mb-6">
                 <div className="overflow-x-auto max-h-[300px]">
                   <table className="w-full text-left font-mono text-[11px] border-collapse">
-                    <thead className="bg-stone-100/90 text-stone-700 sticky top-0 border-b border-stone-200">
+                    <thead className="bg-[#F4F4F5]/90 text-[#555555] sticky top-0 border-b border-[#E5E5E5]">
                       <tr>
                         <th className="p-2.5">PID</th>
                         <th className="p-2.5">PPID</th>
@@ -890,7 +890,7 @@ return (
                         <th className="p-2.5">Status</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200 bg-white">
+                    <tbody className="divide-y divide-[#E5E5E5] bg-white">
                       {(processOsView === "linux" ? linuxProcesses : windowsProcesses).map((p) => {
                         const isSelected = selectedProcess.pid === p.pid;
                         return (
@@ -899,14 +899,14 @@ return (
                             onClick={() => setSelectedProcess(p)}
                             className={`cursor-pointer transition-all ${
                               isSelected
-                                ? "bg-orange-100/80 font-semibold text-[#18181b]"
-                                : "hover:bg-stone-50 text-stone-700"
+                                ? "bg-orange-100/80 font-semibold text-[#111111]"
+                                : "hover:bg-[#FAFAFA] text-[#555555]"
                             }`}
                           >
                             <td className="p-2.5">{p.pid}</td>
-                            <td className="p-2.5 text-stone-500">{p.ppid}</td>
-                            <td className="p-2.5 text-stone-600">{p.user}</td>
-                            <td className="p-2.5 font-bold text-[#18181b]">{p.name}</td>
+                            <td className="p-2.5 text-[#6B6B6B]">{p.ppid}</td>
+                            <td className="p-2.5 text-[#555555]">{p.user}</td>
+                            <td className="p-2.5 font-bold text-[#111111]">{p.name}</td>
                             <td className="p-2.5">{p.cpu}</td>
                             <td className="p-2.5">{p.mem}</td>
                             <td className="p-2.5">
@@ -927,8 +927,8 @@ return (
               </div>
 
               {/* Selected Process Forensic Detail */}
-              <div className="rounded-2xl bg-stone-900 p-5 font-mono text-xs text-stone-200 space-y-3">
-                <div className="flex items-center justify-between border-b border-stone-800 pb-2 text-[11px] text-stone-400">
+              <div className="rounded-2xl bg-[#111111] p-5 font-mono text-xs text-neutral-200 space-y-3">
+                <div className="flex items-center justify-between border-b border-[#111111] pb-2 text-[11px] text-neutral-400">
                   <span className="font-bold text-orange-400">
                     FORENSIC INSPECTION: {selectedProcess.name} (PID: {selectedProcess.pid})
                   </span>
@@ -936,11 +936,11 @@ return (
                 </div>
 
                 <div className="grid gap-2 sm:grid-cols-2 text-[11px]">
-                  <div><strong className="text-stone-400">Executable Binary Path:</strong> <span className="text-white">{selectedProcess.path}</span></div>
-                  <div><strong className="text-stone-400">Security Principal:</strong> <span className="text-emerald-400">{selectedProcess.user}</span></div>
+                  <div><strong className="text-neutral-400">Executable Binary Path:</strong> <span className="text-white">{selectedProcess.path}</span></div>
+                  <div><strong className="text-neutral-400">Security Principal:</strong> <span className="text-emerald-400">{selectedProcess.user}</span></div>
                 </div>
 
-                <div className="p-3 rounded-xl bg-stone-800/80 text-[11px] text-stone-300 leading-relaxed border border-stone-700">
+                <div className="p-3 rounded-xl bg-[#262626]/80 text-[11px] text-neutral-300 leading-relaxed border border-[#3F3F46]">
                   <strong className="text-orange-300">Security Analyst Commentary:</strong> {selectedProcess.note}
                 </div>
               </div>
@@ -953,26 +953,26 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "cli-terminal" && (
           <div className="space-y-8">
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
               <div className="flex items-center justify-between flex-wrap gap-2 mb-4">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-1">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                     <Terminal size={14} />
                     <span>Lab 4: Dual-Shell Administration Simulator</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                     Cross-Platform CLI: Bash vs. Windows PowerShell
                   </h2>
                 </div>
 
-                <div className="flex items-center gap-1.5 rounded-xl border border-stone-200 bg-stone-100 p-1 text-xs">
+                <div className="flex items-center gap-1.5 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-1 text-xs">
                   <button
                     onClick={() => {
                       setTerminalShell("bash");
                       setActiveCommandIndex(0);
                     }}
                     className={`px-3 py-1 rounded-lg font-bold transition cursor-pointer ${
-                      terminalShell === "bash" ? "bg-[#18181b] text-white shadow-2xs" : "text-stone-600"
+                      terminalShell === "bash" ? "bg-[#111111] text-white shadow-2xs" : "text-[#555555]"
                     }`}
                   >
                     Linux Bash Shell
@@ -983,7 +983,7 @@ return (
                       setActiveCommandIndex(0);
                     }}
                     className={`px-3 py-1 rounded-lg font-bold transition cursor-pointer ${
-                      terminalShell === "powershell" ? "bg-[#18181b] text-white shadow-2xs" : "text-stone-600"
+                      terminalShell === "powershell" ? "bg-[#111111] text-white shadow-2xs" : "text-[#555555]"
                     }`}
                   >
                     Windows PowerShell
@@ -992,15 +992,15 @@ return (
               </div>
 
               {/* Command Selection Buttons */}
-              <div className="flex gap-2 border-b border-stone-200 pb-3 mb-6 overflow-x-auto scrollbar-none">
+              <div className="flex gap-2 border-b border-[#E5E5E5] pb-3 mb-6 overflow-x-auto scrollbar-none">
                 {(terminalShell === "bash" ? bashCommands : powershellCommands).map((c, idx) => (
                   <button
                     key={idx}
                     onClick={() => setActiveCommandIndex(idx)}
                     className={`px-3.5 py-2 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer whitespace-nowrap ${
                       activeCommandIndex === idx
-                        ? "bg-[#ea580c] text-white"
-                        : "bg-white text-stone-600 border border-stone-200 hover:bg-stone-50"
+                        ? "bg-[#C2410C] text-white"
+                        : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                     }`}
                   >
                     {c.cmd.split(" ")[0]}
@@ -1009,16 +1009,16 @@ return (
               </div>
 
               {/* Terminal Display */}
-              <div className="rounded-2xl bg-stone-900 p-5 font-mono text-xs text-stone-200 space-y-4">
-                <div className="flex items-center justify-between text-stone-400 pb-2 border-b border-stone-800 text-[11px]">
+              <div className="rounded-2xl bg-[#111111] p-5 font-mono text-xs text-neutral-200 space-y-4">
+                <div className="flex items-center justify-between text-neutral-400 pb-2 border-b border-[#111111] text-[11px]">
                   <span className="font-bold text-orange-400">
                     {terminalShell === "bash" ? "bash (Linux Ubuntu 24.04 LTS)" : "pwsh (Windows Server / PowerShell 7.4)"}
                   </span>
                   <span>Exit Code: 0</span>
                 </div>
 
-                <div className="text-stone-300">
-                  <span className={terminalShell === "bash" ? "text-emerald-400 font-bold" : "text-blue-400 font-bold"}>
+                <div className="text-neutral-300">
+                  <span className={terminalShell === "bash" ? "text-emerald-400 font-bold" : "text-neutral-300 font-bold"}>
                     {terminalShell === "bash" ? "student@prepspaces:~$ " : "PS C:\\Users\\Administrator> "}
                   </span>
                   <span className="text-white font-bold">
@@ -1026,11 +1026,11 @@ return (
                   </span>
                 </div>
 
-                <pre className="whitespace-pre-wrap leading-relaxed text-stone-300 text-[11px] bg-stone-950 p-4 rounded-xl border border-stone-800">
+                <pre className="whitespace-pre-wrap leading-relaxed text-neutral-300 text-[11px] bg-[#111111] p-4 rounded-xl border border-[#111111]">
                   {(terminalShell === "bash" ? bashCommands : powershellCommands)[activeCommandIndex].output}
                 </pre>
 
-                <div className="pt-2 border-t border-stone-800 text-[11px] text-stone-400 font-sans">
+                <div className="pt-2 border-t border-[#111111] text-[11px] text-neutral-400 font-sans">
                   <strong>Administrative Context:</strong> {(terminalShell === "bash" ? bashCommands : powershellCommands)[activeCommandIndex].desc}
                 </div>
               </div>
@@ -1043,21 +1043,21 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "quiz" && (
           <div className="space-y-8">
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
               <div className="flex items-center justify-between flex-wrap gap-2 mb-4">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-1">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                     <Award size={14} />
                     <span>Part I — Module 3 Assessment Checkpoint</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                     Operating Systems & Administration Verification (12 Questions)
                   </h2>
                 </div>
 
                 {quizSubmitted && (
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-stone-600">Your Score:</span>
+                    <span className="text-xs font-bold text-[#555555]">Your Score:</span>
                     <span
                       className={`px-3 py-1 rounded-full text-xs font-black ${
                         calculateScore() >= 10
@@ -1086,11 +1086,11 @@ return (
                           ? userAnswer === q.correctIndex
                             ? "border-emerald-200 bg-emerald-50/40"
                             : "border-red-200 bg-red-50/40"
-                          : "border-stone-200 bg-stone-50/60"
+                          : "border-[#E5E5E5] bg-[#FAFAFA]/60"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <h3 className="text-xs sm:text-sm font-bold text-[#18181b] leading-snug">
+                        <h3 className="text-xs sm:text-sm font-bold text-[#111111] leading-snug">
                           {q.id}. {q.question}
                         </h3>
                         {quizSubmitted && (
@@ -1116,13 +1116,13 @@ return (
                             } else if (userAnswer === optIdx) {
                               optClasses += "border-red-500 bg-red-100 text-red-950 line-through";
                             } else {
-                              optClasses += "border-stone-200 bg-white/70 text-stone-500";
+                              optClasses += "border-[#E5E5E5] bg-white/70 text-[#6B6B6B]";
                             }
                           } else {
                             if (userAnswer === optIdx) {
-                              optClasses += "border-[#ea580c] bg-orange-100 text-[#ea580c] font-bold";
+                              optClasses += "border-[#C2410C] bg-orange-100 text-[#C2410C] font-bold";
                             } else {
-                              optClasses += "border-stone-200 bg-white hover:border-stone-300 text-stone-700";
+                              optClasses += "border-[#E5E5E5] bg-white hover:border-[#D4D4D8] text-[#555555]";
                             }
                           }
 
@@ -1144,8 +1144,8 @@ return (
 
                       {/* Explanation */}
                       {quizSubmitted && (
-                        <div className="mt-3 pt-3 border-t border-stone-200/80 text-xs text-stone-700 leading-relaxed bg-white/60 p-3 rounded-xl">
-                          <strong className="text-stone-900">Academic Explanation:</strong> {q.explanation}
+                        <div className="mt-3 pt-3 border-t border-[#E5E5E5]/80 text-xs text-[#555555] leading-relaxed bg-white/60 p-3 rounded-xl">
+                          <strong className="text-[#111111]">Academic Explanation:</strong> {q.explanation}
                         </div>
                       )}
                     </div>
@@ -1154,8 +1154,8 @@ return (
               </div>
 
               {/* Submit & Retake */}
-              <div className="mt-6 flex items-center justify-between border-t border-stone-200 pt-4">
-                <div className="text-xs text-stone-500">
+              <div className="mt-6 flex items-center justify-between border-t border-[#E5E5E5] pt-4">
+                <div className="text-xs text-[#6B6B6B]">
                   {Object.keys(quizAnswers).length} of {quizQuestions.length} answered
                 </div>
 
@@ -1163,7 +1163,7 @@ return (
                   <button
                     onClick={() => setQuizSubmitted(true)}
                     disabled={Object.keys(quizAnswers).length === 0}
-                    className="px-6 py-2.5 rounded-xl bg-[#ea580c] text-white font-bold text-xs hover:bg-[#c2410c] transition cursor-pointer disabled:opacity-50"
+                    className="px-6 py-2.5 rounded-xl bg-[#C2410C] text-white font-bold text-xs hover:bg-[#c2410c] transition cursor-pointer disabled:opacity-50"
                   >
                     Submit Assessment
                   </button>
@@ -1173,7 +1173,7 @@ return (
                       setQuizSubmitted(false);
                       setQuizAnswers({});
                     }}
-                    className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl border border-stone-300 bg-white text-xs font-bold text-stone-700 hover:border-orange-400 hover:text-[#ea580c] transition cursor-pointer"
+                    className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl border border-[#D4D4D8] bg-white text-xs font-bold text-[#555555] hover:border-orange-400 hover:text-[#C2410C] transition cursor-pointer"
                   >
                     <RotateCcw size={14} />
                     <span>Retake Quiz</span>
@@ -1185,10 +1185,10 @@ return (
         )}
 
         {/* Next Module Navigation Footer */}
-        <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#e7e3da] pt-6">
+        <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">
           <button
             onClick={() => navigate("/learning/cybersecurity/networking")}
-            className="flex items-center gap-2 rounded-2xl border border-stone-200 bg-white px-5 py-3 text-xs font-bold text-stone-700 hover:border-orange-300 hover:text-[#f97316] transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-2xl border border-[#E5E5E5] bg-white px-5 py-3 text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] transition shadow-xs cursor-pointer"
           >
             <ArrowLeft size={14} />
             <span>Previous: Module 2 (Networking & Protocols)</span>
@@ -1196,7 +1196,7 @@ return (
 
           <button
             onClick={() => navigate("/learning/cybersecurity/threat-modeling")}
-            className="flex items-center gap-2 rounded-2xl bg-[#ea580c] px-5 py-3 text-xs font-bold text-white hover:bg-orange-600 transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-2xl bg-[#C2410C] px-5 py-3 text-xs font-bold text-white hover:bg-orange-600 transition shadow-xs cursor-pointer"
           >
             <span>Next: Module 4 (Threat Modeling & Risk)</span>
             <ArrowRight size={14} />

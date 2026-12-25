@@ -445,43 +445,43 @@ export default function DataEngineeringIngestion() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-stone-900 font-sans selection:bg-orange-100 selection:text-orange-900">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] font-sans selection:bg-orange-100 selection:text-orange-900">
       {/* Sticky Universal Course Navigation */}
       <ModuleNav track="data-engineering" currentModuleId="ingestion-cdc" />
 
       {/* Main Container */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         {/* Module Header Card */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-sm relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-sm relative overflow-hidden">
           <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-orange-100/50 via-amber-50/30 to-transparent rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
-                <Database size={13} className="text-[#f97316]" />
+                <Database size={13} className="text-[#FF6B2C]" />
                 <span>Data Engineering Master Course · Module 9</span>
               </div>
-              <div className="text-xs font-mono text-stone-500">
+              <div className="text-xs font-mono text-[#6B6B6B]">
                 Core Data Pipelines · Intermediate to Advanced
               </div>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-extrabold text-stone-900 tracking-tight leading-tight">
+            <h1 className="text-3xl sm:text-5xl font-extrabold text-[#111111] tracking-tight leading-tight">
               Data Ingestion & Change Data Capture (CDC)
             </h1>
 
-            <p className="text-stone-600 text-base sm:text-lg max-w-4xl leading-relaxed">
+            <p className="text-[#555555] text-base sm:text-lg max-w-4xl leading-relaxed">
               Master end-to-end data ingestion architectures from batch pulls to real-time log-based CDC: MySQL Binlog & Postgres WAL decoding, Debezium, Apache Kafka transport, incremental watermarks, cursor pagination with exponential backoff, checkpointing, deduplication, idempotent upserts, Dead-Letter Queues (DLQ), and scalable backpressure management.
             </p>
 
             {/* Mode Switcher Tabs */}
-            <div className="flex items-center gap-2 pt-4 border-t border-stone-100">
+            <div className="flex items-center gap-2 pt-4 border-t border-[#E5E5E5]">
               <button
                 onClick={() => setActiveTab("curriculum")}
                 className={`px-5 py-2.5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 cursor-pointer ${
                   activeTab === "curriculum"
-                    ? "bg-[#f97316] text-white shadow-sm"
-                    : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                    ? "bg-[#FF6B2C] text-white shadow-sm"
+                    : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                 }`}
               >
                 <BookOpen size={16} />
@@ -492,8 +492,8 @@ export default function DataEngineeringIngestion() {
                 onClick={() => setActiveTab("workbench")}
                 className={`px-5 py-2.5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 cursor-pointer ${
                   activeTab === "workbench"
-                    ? "bg-[#f97316] text-white shadow-sm"
-                    : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                    ? "bg-[#FF6B2C] text-white shadow-sm"
+                    : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                 }`}
               >
                 <Sparkles size={16} />
@@ -518,16 +518,16 @@ export default function DataEngineeringIngestion() {
         {activeTab === "workbench" && (
           <div className="space-y-8">
             {/* Workbench Navigation Sub-Pills */}
-            <div className="flex flex-wrap gap-2 p-1.5 bg-stone-200/60 rounded-2xl border border-stone-200">
+            <div className="flex flex-wrap gap-2 p-1.5 bg-[#E5E5E5]/60 rounded-2xl border border-[#E5E5E5]">
               <button
                 onClick={() => setActiveWorkbench("cdc_stream")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "cdc_stream"
-                    ? "bg-white text-stone-900 shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
-                <Zap size={15} className="text-[#f97316]" />
+                <Zap size={15} className="text-[#FF6B2C]" />
                 <span>1. Log-Based CDC Stream</span>
               </button>
 
@@ -535,11 +535,11 @@ export default function DataEngineeringIngestion() {
                 onClick={() => setActiveWorkbench("extraction_modes")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "extraction_modes"
-                    ? "bg-white text-stone-900 shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
-                <Filter size={15} className="text-[#f97316]" />
+                <Filter size={15} className="text-[#FF6B2C]" />
                 <span>2. Watermarks & Extraction</span>
               </button>
 
@@ -547,11 +547,11 @@ export default function DataEngineeringIngestion() {
                 onClick={() => setActiveWorkbench("api_rate_limits")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "api_rate_limits"
-                    ? "bg-white text-stone-900 shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
-                <Globe size={15} className="text-[#f97316]" />
+                <Globe size={15} className="text-[#FF6B2C]" />
                 <span>3. REST API & Backoff</span>
               </button>
 
@@ -559,11 +559,11 @@ export default function DataEngineeringIngestion() {
                 onClick={() => setActiveWorkbench("idempotent_merge")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "idempotent_merge"
-                    ? "bg-white text-stone-900 shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
-                <RotateCw size={15} className="text-[#f97316]" />
+                <RotateCw size={15} className="text-[#FF6B2C]" />
                 <span>4. Idempotent Upsert</span>
               </button>
 
@@ -571,11 +571,11 @@ export default function DataEngineeringIngestion() {
                 onClick={() => setActiveWorkbench("dlq_manager")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "dlq_manager"
-                    ? "bg-white text-stone-900 shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
-                <AlertTriangle size={15} className="text-[#f97316]" />
+                <AlertTriangle size={15} className="text-[#FF6B2C]" />
                 <span>5. Dead-Letter Queue</span>
               </button>
 
@@ -583,27 +583,27 @@ export default function DataEngineeringIngestion() {
                 onClick={() => setActiveWorkbench("kafka_quiz")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "kafka_quiz"
-                    ? "bg-white text-stone-900 shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
-                <CheckCircle2 size={15} className="text-[#f97316]" />
+                <CheckCircle2 size={15} className="text-[#FF6B2C]" />
                 <span>6. Kafka & Quiz</span>
               </button>
             </div>
 
             {/* WORKBENCH 1: REAL-TIME LOG-BASED CDC STREAM */}
             {activeWorkbench === "cdc_stream" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
                     <span className="px-2.5 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
                       Workbench 1 · Change Data Capture
                     </span>
-                    <h2 className="text-2xl font-bold text-stone-900 mt-1">
+                    <h2 className="text-2xl font-bold text-[#111111] mt-1">
                       Log-Based CDC Stream Simulator (MySQL Binlog $\rightarrow$ Debezium $\rightarrow$ Kafka)
                     </h2>
-                    <p className="text-stone-600 text-xs sm:text-sm">
+                    <p className="text-[#555555] text-xs sm:text-sm">
                       Execute database DML transactions and observe real-time row-level change event emissions containing before/after states and metadata.
                     </p>
                   </div>
@@ -612,7 +612,7 @@ export default function DataEngineeringIngestion() {
                     <select
                       value={cdcAction}
                       onChange={(e) => setCdcAction(e.target.value)}
-                      className="px-3 py-1.5 text-xs font-bold rounded-lg border border-stone-300 bg-stone-50"
+                      className="px-3 py-1.5 text-xs font-bold rounded-lg border border-[#D4D4D8] bg-[#FAFAFA]"
                     >
                       <option value="insert">INSERT (Create Customer #103)</option>
                       <option value="update">UPDATE (Customer #101 Balance & City)</option>
@@ -629,27 +629,27 @@ export default function DataEngineeringIngestion() {
                 </div>
 
                 {/* Live CDC Stream Feed */}
-                <div className="border border-stone-200 rounded-xl overflow-hidden">
-                  <div className="p-3 bg-stone-100 border-b border-stone-200 font-bold text-xs uppercase text-stone-800 flex justify-between items-center font-mono">
+                <div className="border border-[#E5E5E5] rounded-xl overflow-hidden">
+                  <div className="p-3 bg-[#F4F4F5] border-b border-[#E5E5E5] font-bold text-xs uppercase text-[#111111] flex justify-between items-center font-mono">
                     <span>Kafka Topic: ecommerce.ecommerce.customers (Live Debezium Feed)</span>
-                    <span className="text-[11px] text-stone-500">Showing last {cdcEvents.length} events</span>
+                    <span className="text-[11px] text-[#6B6B6B]">Showing last {cdcEvents.length} events</span>
                   </div>
-                  <div className="divide-y divide-stone-100 font-mono text-xs max-h-96 overflow-y-auto">
+                  <div className="divide-y divide-[#E5E5E5] font-mono text-xs max-h-96 overflow-y-auto">
                     {cdcEvents.map((evt, idx) => (
-                      <div key={idx} className="p-3.5 hover:bg-stone-50 transition space-y-1.5">
+                      <div key={idx} className="p-3.5 hover:bg-[#FAFAFA] transition space-y-1.5">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
                             <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                               evt.op === "c" ? "bg-emerald-100 text-emerald-800" :
                               evt.op === "u" ? "bg-amber-100 text-amber-800" :
                               evt.op === "d" ? "bg-rose-100 text-rose-800" :
-                              "bg-blue-100 text-blue-800"
+                              "bg-[#F4F4F5] text-[#111111]"
                             }`}>
                               OP: {evt.op === "c" ? "INSERT (c)" : evt.op === "u" ? "UPDATE (u)" : evt.op === "d" ? "DELETE (d)" : "SNAPSHOT (r)"}
                             </span>
-                            <span className="text-stone-500">{evt.offset}</span>
+                            <span className="text-[#6B6B6B]">{evt.offset}</span>
                           </div>
-                          <span className="text-stone-400 text-[10px]">{new Date(evt.ts_ms).toLocaleTimeString()}</span>
+                          <span className="text-neutral-400 text-[10px]">{new Date(evt.ts_ms).toLocaleTimeString()}</span>
                         </div>
                         <div className="p-2.5 rounded bg-neutral-900 text-neutral-200 overflow-x-auto text-[11px]">
                           <pre>{JSON.stringify({ op: evt.op, before: evt.before, after: evt.after, ts_ms: evt.ts_ms }, null, 2)}</pre>
@@ -663,16 +663,16 @@ export default function DataEngineeringIngestion() {
 
             {/* WORKBENCH 2: EXTRACTION MODES & WATERMARKS */}
             {activeWorkbench === "extraction_modes" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
                     <span className="px-2.5 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
                       Workbench 2 · Extraction Engine
                     </span>
-                    <h2 className="text-2xl font-bold text-stone-900 mt-1">
+                    <h2 className="text-2xl font-bold text-[#111111] mt-1">
                       Full Load vs Incremental Extraction (Watermarks & Compound Cursors)
                     </h2>
-                    <p className="text-stone-600 text-xs sm:text-sm">
+                    <p className="text-[#555555] text-xs sm:text-sm">
                       Compare query execution latency, database CPU load, and network transfer volume across full loads, timestamp watermarks, and compound cursors.
                     </p>
                   </div>
@@ -691,11 +691,11 @@ export default function DataEngineeringIngestion() {
                       className={`p-4 rounded-xl border text-left transition cursor-pointer ${
                         extractionMode === m.id
                           ? "bg-orange-50 border-orange-500 shadow-xs"
-                          : "bg-stone-50 border-stone-200 hover:border-orange-300"
+                          : "bg-[#FAFAFA] border-[#E5E5E5] hover:border-orange-300"
                       }`}
                     >
-                      <h4 className="font-bold text-stone-900 text-sm">{m.label}</h4>
-                      <p className="text-stone-500 text-xs mt-1 font-mono">{m.desc}</p>
+                      <h4 className="font-bold text-[#111111] text-sm">{m.label}</h4>
+                      <p className="text-[#6B6B6B] text-xs mt-1 font-mono">{m.desc}</p>
                     </button>
                   ))}
                 </div>
@@ -710,25 +710,25 @@ export default function DataEngineeringIngestion() {
                     <span className="text-[10px] text-orange-700 block mt-0.5">{extractionMetrics.dataTransferredMb}</span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-stone-100 border border-stone-200">
-                    <span className="text-[11px] font-mono text-stone-600 font-bold uppercase block">Source Database Load</span>
-                    <span className="text-xl sm:text-2xl font-black text-stone-900 font-mono">
+                  <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+                    <span className="text-[11px] font-mono text-[#555555] font-bold uppercase block">Source Database Load</span>
+                    <span className="text-xl sm:text-2xl font-black text-[#111111] font-mono">
                       {extractionMetrics.databaseCpuLoad}
                     </span>
-                    <span className="text-[10px] text-stone-500 block mt-0.5">CPU & Memory</span>
+                    <span className="text-[10px] text-[#6B6B6B] block mt-0.5">CPU & Memory</span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-stone-100 border border-stone-200">
-                    <span className="text-[11px] font-mono text-stone-600 font-bold uppercase block">Execution Latency</span>
-                    <span className="text-xl sm:text-2xl font-black text-stone-900 font-mono">
+                  <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+                    <span className="text-[11px] font-mono text-[#555555] font-bold uppercase block">Execution Latency</span>
+                    <span className="text-xl sm:text-2xl font-black text-[#111111] font-mono">
                       {extractionMetrics.queryLatencyMs} ms
                     </span>
-                    <span className="text-[10px] text-stone-500 block mt-0.5">End-to-end pull</span>
+                    <span className="text-[10px] text-[#6B6B6B] block mt-0.5">End-to-end pull</span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-stone-100 border border-stone-200">
-                    <span className="text-[11px] font-mono text-stone-600 font-bold uppercase block">Boundary Safety</span>
-                    <span className="text-xs font-bold text-stone-900 font-mono block mt-1">
+                  <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+                    <span className="text-[11px] font-mono text-[#555555] font-bold uppercase block">Boundary Safety</span>
+                    <span className="text-xs font-bold text-[#111111] font-mono block mt-1">
                       {extractionMetrics.risk}
                     </span>
                   </div>
@@ -736,7 +736,7 @@ export default function DataEngineeringIngestion() {
 
                 {/* SQL Query Box */}
                 <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs space-y-1">
-                  <span className="text-[10px] text-stone-400 uppercase tracking-wider block">Executed SQL Extraction Query</span>
+                  <span className="text-[10px] text-neutral-400 uppercase tracking-wider block">Executed SQL Extraction Query</span>
                   <code className="text-emerald-300 block">{extractionMetrics.queryExample}</code>
                 </div>
               </div>
@@ -744,16 +744,16 @@ export default function DataEngineeringIngestion() {
 
             {/* WORKBENCH 3: REST API INGESTION & RATE LIMITS */}
             {activeWorkbench === "api_rate_limits" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
                     <span className="px-2.5 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
                       Workbench 3 · API Reliability
                     </span>
-                    <h2 className="text-2xl font-bold text-stone-900 mt-1">
+                    <h2 className="text-2xl font-bold text-[#111111] mt-1">
                       REST API Ingestion & Rate Limit Handling (HTTP 429 & Backoff)
                     </h2>
-                    <p className="text-stone-600 text-xs sm:text-sm">
+                    <p className="text-[#555555] text-xs sm:text-sm">
                       Simulate cursor-based API extraction, observe HTTP 429 rate limit triggers, and watch automatic exponential backoff with jitter restore throughput.
                     </p>
                   </div>
@@ -770,23 +770,23 @@ export default function DataEngineeringIngestion() {
                 </div>
 
                 {/* HTTP Request Log Stream */}
-                <div className="border border-stone-200 rounded-xl overflow-hidden font-mono text-xs">
-                  <div className="p-3 bg-stone-100 border-b border-stone-200 font-bold text-xs uppercase text-stone-800 flex justify-between items-center">
+                <div className="border border-[#E5E5E5] rounded-xl overflow-hidden font-mono text-xs">
+                  <div className="p-3 bg-[#F4F4F5] border-b border-[#E5E5E5] font-bold text-xs uppercase text-[#111111] flex justify-between items-center">
                     <span>HTTP Request & Response Trace</span>
-                    <span className="text-[11px] text-stone-500">Target: api.example.com/v1/orders</span>
+                    <span className="text-[11px] text-[#6B6B6B]">Target: api.example.com/v1/orders</span>
                   </div>
-                  <div className="divide-y divide-stone-100 max-h-80 overflow-y-auto">
+                  <div className="divide-y divide-[#E5E5E5] max-h-80 overflow-y-auto">
                     {apiRequests.map((req) => (
-                      <div key={req.id} className="p-3 hover:bg-stone-50 flex items-center justify-between gap-2">
+                      <div key={req.id} className="p-3 hover:bg-[#FAFAFA] flex items-center justify-between gap-2">
                         <div className="flex items-center gap-3">
                           <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                             req.status === 200 ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"
                           }`}>
                             HTTP {req.status}
                           </span>
-                          <span className="text-stone-800 font-semibold">{req.url}</span>
+                          <span className="text-[#111111] font-semibold">{req.url}</span>
                         </div>
-                        <span className="text-stone-500 text-[11px]">{req.message}</span>
+                        <span className="text-[#6B6B6B] text-[11px]">{req.message}</span>
                       </div>
                     ))}
                   </div>
@@ -796,16 +796,16 @@ export default function DataEngineeringIngestion() {
 
             {/* WORKBENCH 4: IDEMPOTENT UPSERT & DEDUPLICATION */}
             {activeWorkbench === "idempotent_merge" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
                     <span className="px-2.5 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
                       Workbench 4 · Fault Tolerance
                     </span>
-                    <h2 className="text-2xl font-bold text-stone-900 mt-1">
+                    <h2 className="text-2xl font-bold text-[#111111] mt-1">
                       Idempotent Ingestion & Deduplication Studio (MERGE INTO)
                     </h2>
-                    <p className="text-stone-600 text-xs sm:text-sm">
+                    <p className="text-[#555555] text-xs sm:text-sm">
                       Simulate network crashes and repeated event re-delivery. See how blind appending corrupts business revenue while idempotent MERGE guarantees exactly-once logical correctness.
                     </p>
                   </div>
@@ -841,17 +841,17 @@ export default function DataEngineeringIngestion() {
                     <span className="text-[10px] text-orange-700 block mt-0.5">Duplicates: {idempotentMetrics.duplicateCount}</span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-stone-100 border border-stone-200">
-                    <span className="text-[11px] font-mono text-stone-600 font-bold uppercase block">Calculated Revenue</span>
-                    <span className="text-xl sm:text-2xl font-black text-stone-900 font-mono">
+                  <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+                    <span className="text-[11px] font-mono text-[#555555] font-bold uppercase block">Calculated Revenue</span>
+                    <span className="text-xl sm:text-2xl font-black text-[#111111] font-mono">
                       ₹{idempotentMetrics.calculatedRevenue.toLocaleString()}
                     </span>
-                    <span className="text-[10px] text-stone-500 block mt-0.5">True revenue: ₹500,000</span>
+                    <span className="text-[10px] text-[#6B6B6B] block mt-0.5">True revenue: ₹500,000</span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-stone-100 border border-stone-200 col-span-2">
-                    <span className="text-[11px] font-mono text-stone-600 font-bold uppercase block">Data Integrity Status</span>
-                    <span className="text-xs font-bold text-stone-900 font-mono block mt-1">
+                  <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] col-span-2">
+                    <span className="text-[11px] font-mono text-[#555555] font-bold uppercase block">Data Integrity Status</span>
+                    <span className="text-xs font-bold text-[#111111] font-mono block mt-1">
                       {idempotentMetrics.integrityStatus}
                     </span>
                   </div>
@@ -859,7 +859,7 @@ export default function DataEngineeringIngestion() {
 
                 {/* SQL Merge Syntax */}
                 <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs space-y-1">
-                  <span className="text-[10px] text-stone-400 uppercase tracking-wider block">Production Idempotent Upsert (Delta / Iceberg)</span>
+                  <span className="text-[10px] text-neutral-400 uppercase tracking-wider block">Production Idempotent Upsert (Delta / Iceberg)</span>
                   <pre className="text-emerald-300 overflow-x-auto">
 {`MERGE INTO target_orders AS target
 USING incoming_orders AS source
@@ -873,15 +873,15 @@ WHEN NOT MATCHED THEN INSERT *;`}
 
             {/* WORKBENCH 5: DEAD-LETTER QUEUE (DLQ) MANAGER */}
             {activeWorkbench === "dlq_manager" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-                <div className="border-b border-stone-200 pb-4">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="border-b border-[#E5E5E5] pb-4">
                   <span className="px-2.5 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
                     Workbench 5 · Error Isolation
                   </span>
-                  <h2 className="text-2xl font-bold text-stone-900 mt-1">
+                  <h2 className="text-2xl font-bold text-[#111111] mt-1">
                     Dead-Letter Queue (DLQ) & Quarantine Inspector
                   </h2>
-                  <p className="text-stone-600 text-xs sm:text-sm">
+                  <p className="text-[#555555] text-xs sm:text-sm">
                     Isolate invalid, unparseable, or schema-violating events into quarantine without stopping the pipeline. Inspect errors, fix schemas, and safely replay.
                   </p>
                 </div>
@@ -889,7 +889,7 @@ WHEN NOT MATCHED THEN INSERT *;`}
                 {/* DLQ List */}
                 <div className="space-y-3">
                   {dlqItems.length === 0 ? (
-                    <div className="p-8 text-center rounded-xl bg-stone-50 border border-stone-200 text-stone-500 font-mono text-xs">
+                    <div className="p-8 text-center rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-[#6B6B6B] font-mono text-xs">
                       All DLQ records resolved and successfully replayed into production.
                     </div>
                   ) : (
@@ -898,10 +898,10 @@ WHEN NOT MATCHED THEN INSERT *;`}
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
                             <span className="px-2 py-0.5 rounded bg-rose-200 text-rose-900 font-bold">{item.id}</span>
-                            <span className="text-stone-800 font-bold">{item.error_type}</span>
-                            <span className="text-stone-500">Source: {item.source}</span>
+                            <span className="text-[#111111] font-bold">{item.error_type}</span>
+                            <span className="text-[#6B6B6B]">Source: {item.source}</span>
                           </div>
-                          <span className="text-stone-400 text-[10px]">{item.failed_at}</span>
+                          <span className="text-neutral-400 text-[10px]">{item.failed_at}</span>
                         </div>
                         <p className="text-rose-900 font-sans text-xs">{item.error_message}</p>
                         <div className="p-2.5 rounded bg-neutral-900 text-neutral-200 text-[11px] overflow-x-auto">
@@ -927,20 +927,20 @@ WHEN NOT MATCHED THEN INSERT *;`}
             {activeWorkbench === "kafka_quiz" && (
               <div className="space-y-8">
                 {/* Part A: Kafka Partitioning & Backpressure Tuner */}
-                <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-                  <div className="border-b border-stone-200 pb-4">
+                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                       Part A · Scalability Engine
                     </div>
-                    <h2 className="text-2xl font-bold text-stone-900">Kafka Partitioning & Backpressure Tuner</h2>
-                    <p className="text-stone-600 text-sm mt-1">
+                    <h2 className="text-2xl font-bold text-[#111111]">Kafka Partitioning & Backpressure Tuner</h2>
+                    <p className="text-[#555555] text-sm mt-1">
                       Configure producer rates, topic partitions, and consumer workers to observe consumer lag and backpressure.
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 p-4 rounded-xl bg-stone-50 border border-stone-200">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <div>
-                      <div className="flex justify-between text-xs font-mono font-bold text-stone-700 mb-2">
+                      <div className="flex justify-between text-xs font-mono font-bold text-[#555555] mb-2">
                         <span>Producer Throughput</span>
                         <span className="text-orange-600">{producerThroughput.toLocaleString()} evt/sec</span>
                       </div>
@@ -956,7 +956,7 @@ WHEN NOT MATCHED THEN INSERT *;`}
                     </div>
 
                     <div>
-                      <div className="flex justify-between text-xs font-mono font-bold text-stone-700 mb-2">
+                      <div className="flex justify-between text-xs font-mono font-bold text-[#555555] mb-2">
                         <span>Topic Partitions</span>
                         <span className="text-orange-600">{topicPartitions} partitions</span>
                       </div>
@@ -971,7 +971,7 @@ WHEN NOT MATCHED THEN INSERT *;`}
                     </div>
 
                     <div>
-                      <div className="flex justify-between text-xs font-mono font-bold text-stone-700 mb-2">
+                      <div className="flex justify-between text-xs font-mono font-bold text-[#555555] mb-2">
                         <span>Consumer Workers</span>
                         <span className="text-orange-600">{consumerWorkers} workers</span>
                       </div>
@@ -1009,20 +1009,20 @@ WHEN NOT MATCHED THEN INSERT *;`}
                 </div>
 
                 {/* Part B: 12-Question Mastery Assessment */}
-                <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
+                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                     <div>
                       <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                         Part B · Mastery Assessment
                       </div>
-                      <h2 className="text-2xl font-bold text-stone-900">Module 9 Knowledge Test (12 Questions)</h2>
-                      <p className="text-stone-600 text-sm mt-1">
+                      <h2 className="text-2xl font-bold text-[#111111]">Module 9 Knowledge Test (12 Questions)</h2>
+                      <p className="text-[#555555] text-sm mt-1">
                         Verify your deep understanding of data ingestion, log-based CDC, watermarks, offsets, idempotency, and error handling.
                       </p>
                     </div>
                     <div className="text-right">
-                      <span className="text-xs font-mono text-stone-400 uppercase">Score Progress</span>
-                      <div className="text-2xl font-black text-stone-900 font-mono">
+                      <span className="text-xs font-mono text-neutral-400 uppercase">Score Progress</span>
+                      <div className="text-2xl font-black text-[#111111] font-mono">
                         {quizScore} / {QUIZ_QUESTIONS.length}
                       </div>
                     </div>
@@ -1036,12 +1036,12 @@ WHEN NOT MATCHED THEN INSERT *;`}
                       const isCorrect = userChoice === q.correct;
 
                       return (
-                        <div key={q.id} className="p-5 rounded-xl border border-stone-200 bg-stone-50/60 space-y-3">
+                        <div key={q.id} className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60 space-y-3">
                           <div className="flex items-start gap-3">
-                            <span className="w-6 h-6 rounded-full bg-stone-200 text-stone-700 flex items-center justify-center text-xs font-bold shrink-0">
+                            <span className="w-6 h-6 rounded-full bg-[#E5E5E5] text-[#555555] flex items-center justify-center text-xs font-bold shrink-0">
                               {idx + 1}
                             </span>
-                            <h4 className="text-sm sm:text-base font-bold text-stone-900 leading-snug">
+                            <h4 className="text-sm sm:text-base font-bold text-[#111111] leading-snug">
                               {q.q}
                             </h4>
                           </div>
@@ -1049,7 +1049,7 @@ WHEN NOT MATCHED THEN INSERT *;`}
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
                             {q.options.map((opt, optIdx) => {
                               const isSelected = userChoice === optIdx;
-                              let btnClass = "border-stone-200 bg-white text-stone-800 hover:border-orange-300";
+                              let btnClass = "border-[#E5E5E5] bg-white text-[#111111] hover:border-orange-300";
 
                               if (isAnswered) {
                                 if (optIdx === q.correct) {
@@ -1057,7 +1057,7 @@ WHEN NOT MATCHED THEN INSERT *;`}
                                 } else if (isSelected) {
                                   btnClass = "border-rose-500 bg-rose-50 text-rose-950";
                                 } else {
-                                  btnClass = "border-stone-200 bg-stone-100 text-stone-400";
+                                  btnClass = "border-[#E5E5E5] bg-[#F4F4F5] text-neutral-400";
                                 }
                               }
 

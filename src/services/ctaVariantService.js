@@ -15,7 +15,7 @@ export const HERO_CTA_VARIANTS = {
     id: "A",
     label: "Start Mock Interview",
     shortLabel: "Start Mock Interview",
-    trustCopy: "Answer Question 1 before signing in",
+    trustCopy: "Try your first question free—no sign-up required",
   },
   B: {
     id: "B",

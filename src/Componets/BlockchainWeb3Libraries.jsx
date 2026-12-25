@@ -560,17 +560,17 @@ export default function BlockchainWeb3Libraries() {
   }, [totalFeeEth, ethPriceUsd]);
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] pb-28 sm:pb-36 overflow-x-hidden">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] pb-28 sm:pb-36 overflow-x-hidden">
       {/* TOP HEADER */}
-      <div className="bg-white border-b border-[#e7e3da] sticky top-0 z-30 shadow-xs">
+      <div className="bg-white border-b border-[#E5E5E5] sticky top-0 z-30 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#ea580c] mb-1">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#C2410C] mb-1">
                 <Code className="w-4 h-4" />
                 <span>BLOCKCHAIN TECHNOLOGY • UNIVERSITY-LEVEL CURRICULUM</span>
               </div>
-              <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#18181b]">
+              <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#111111]">
                 Module 13: Web3.js, Ethers.js &amp; Viem
               </h1>
               <p className="text-xs sm:text-sm text-[#52525b] mt-0.5">
@@ -579,13 +579,13 @@ export default function BlockchainWeb3Libraries() {
             </div>
 
             {/* TAB BUTTONS */}
-            <div className="flex flex-wrap items-center gap-1.5 p-1 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
+            <div className="flex flex-wrap items-center gap-1.5 p-1 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
               <button
                 onClick={() => setActiveTab("interactive")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                   activeTab === "interactive"
-                    ? "bg-[#ea580c] text-white shadow-xs"
-                    : "text-[#27272a] hover:text-[#ea580c] hover:bg-white/60"
+                    ? "bg-[#C2410C] text-white shadow-xs"
+                    : "text-[#27272a] hover:text-[#C2410C] hover:bg-white/60"
                 }`}
               >
                 <Cpu className="w-3.5 h-3.5" />
@@ -595,8 +595,8 @@ export default function BlockchainWeb3Libraries() {
                 onClick={() => setActiveTab("theory")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                   activeTab === "theory"
-                    ? "bg-[#ea580c] text-white shadow-xs"
-                    : "text-[#27272a] hover:text-[#ea580c] hover:bg-white/60"
+                    ? "bg-[#C2410C] text-white shadow-xs"
+                    : "text-[#27272a] hover:text-[#C2410C] hover:bg-white/60"
                 }`}
               >
                 <BookOpen className="w-3.5 h-3.5" />
@@ -606,8 +606,8 @@ export default function BlockchainWeb3Libraries() {
                 onClick={() => setActiveTab("lab")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                   activeTab === "lab"
-                    ? "bg-[#ea580c] text-white shadow-xs"
-                    : "text-[#27272a] hover:text-[#ea580c] hover:bg-white/60"
+                    ? "bg-[#C2410C] text-white shadow-xs"
+                    : "text-[#27272a] hover:text-[#C2410C] hover:bg-white/60"
                 }`}
               >
                 <Terminal className="w-3.5 h-3.5" />
@@ -617,8 +617,8 @@ export default function BlockchainWeb3Libraries() {
                 onClick={() => setActiveTab("assessment")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                   activeTab === "assessment"
-                    ? "bg-[#ea580c] text-white shadow-xs"
-                    : "text-[#27272a] hover:text-[#ea580c] hover:bg-white/60"
+                    ? "bg-[#C2410C] text-white shadow-xs"
+                    : "text-[#27272a] hover:text-[#C2410C] hover:bg-white/60"
                 }`}
               >
                 <Award className="w-3.5 h-3.5" />
@@ -628,8 +628,8 @@ export default function BlockchainWeb3Libraries() {
                 onClick={() => setActiveTab("tracker")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                   activeTab === "tracker"
-                    ? "bg-[#ea580c] text-white shadow-xs"
-                    : "text-[#27272a] hover:text-[#ea580c] hover:bg-white/60"
+                    ? "bg-[#C2410C] text-white shadow-xs"
+                    : "text-[#27272a] hover:text-[#C2410C] hover:bg-white/60"
                 }`}
               >
                 <ListChecks className="w-3.5 h-3.5" />
@@ -651,16 +651,16 @@ export default function BlockchainWeb3Libraries() {
           {/* TAB 2: INTERACTIVE SIMULATORS */}
           {activeTab === "interactive" && (
             <div className="space-y-10">
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stone-200 pb-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-6">
                   <div>
-                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] block mb-1">
+                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
                       Web3 Engineering Playground
                     </span>
-                    <h2 className="text-2xl font-bold text-[#18181b]">
+                    <h2 className="text-2xl font-bold text-[#111111]">
                       Web3 Libraries &amp; RPC Live Simulators
                     </h2>
-                    <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                    <p className="text-xs sm:text-sm text-[#555555] mt-1">
                       Inspect function selectors, compare Ethers.js and Viem syntax, simulate EIP-1193 MetaMask events, and calculate EIP-1559 gas fees.
                     </p>
                   </div>
@@ -669,8 +669,8 @@ export default function BlockchainWeb3Libraries() {
                       onClick={() => setSimulatorTab("selector")}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                         simulatorTab === "selector"
-                          ? "bg-[#ea580c] text-white shadow-xs"
-                          : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                          ? "bg-[#C2410C] text-white shadow-xs"
+                          : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
                       1. ABI &amp; Selectors
@@ -679,8 +679,8 @@ export default function BlockchainWeb3Libraries() {
                       onClick={() => setSimulatorTab("playground")}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                         simulatorTab === "playground"
-                          ? "bg-[#ea580c] text-white shadow-xs"
-                          : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                          ? "bg-[#C2410C] text-white shadow-xs"
+                          : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
                       2. Ethers vs Viem
@@ -689,8 +689,8 @@ export default function BlockchainWeb3Libraries() {
                       onClick={() => setSimulatorTab("wallet")}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                         simulatorTab === "wallet"
-                          ? "bg-[#ea580c] text-white shadow-xs"
-                          : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                          ? "bg-[#C2410C] text-white shadow-xs"
+                          : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
                       3. MetaMask EIP-1193
@@ -699,8 +699,8 @@ export default function BlockchainWeb3Libraries() {
                       onClick={() => setSimulatorTab("gas")}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                         simulatorTab === "gas"
-                          ? "bg-[#ea580c] text-white shadow-xs"
-                          : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                          ? "bg-[#C2410C] text-white shadow-xs"
+                          : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
                       4. EIP-1559 Gas Calculator
@@ -711,27 +711,27 @@ export default function BlockchainWeb3Libraries() {
                 {/* SIMULATOR 1: ABI & FUNCTION SELECTOR EXPLORER */}
                 {simulatorTab === "selector" && (
                   <div className="mt-6 space-y-6">
-                    <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs">
-                      <strong className="block text-stone-900 font-bold mb-1">
+                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                      <strong className="block text-[#111111] font-bold mb-1">
                         EVM Calldata Construction &amp; Dispatcher Mechanics
                       </strong>
-                      <p className="text-stone-600 leading-relaxed">
+                      <p className="text-[#555555] leading-relaxed">
                         The Ethereum Virtual Machine reads the first 4 bytes of calldata to match against compiled function jump tables. The remaining bytes contain 32-byte zero-padded parameters.
                       </p>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <div className="rounded-2xl border border-stone-200 bg-white p-5 space-y-4">
-                        <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-stone-700">
+                      <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 space-y-4">
+                        <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#555555]">
                           Function Signature Configuration
                         </h3>
 
                         <div>
-                          <label className="block text-xs font-semibold text-stone-700 mb-1">Common Presets:</label>
+                          <label className="block text-xs font-semibold text-[#555555] mb-1">Common Presets:</label>
                           <select
                             value={selectedPreset}
                             onChange={(e) => handlePresetChange(e.target.value)}
-                            className="w-full rounded-xl bg-stone-50 border border-stone-300 p-2.5 text-xs font-mono"
+                            className="w-full rounded-xl bg-[#FAFAFA] border border-[#D4D4D8] p-2.5 text-xs font-mono"
                           >
                             <option value="transfer(address,uint256)">transfer(address,uint256) — ERC-20 Transfer</option>
                             <option value="balanceOf(address)">balanceOf(address) — ERC-20 / ERC-721 Balance</option>
@@ -742,73 +742,73 @@ export default function BlockchainWeb3Libraries() {
                         </div>
 
                         <div>
-                          <label className="block text-xs font-semibold text-stone-700 mb-1">Canonical Signature:</label>
+                          <label className="block text-xs font-semibold text-[#555555] mb-1">Canonical Signature:</label>
                           <input
                             type="text"
                             value={customSignature}
                             onChange={(e) => setCustomSignature(e.target.value)}
-                            className="w-full rounded-xl bg-stone-50 border border-stone-300 p-2.5 text-xs font-mono"
+                            className="w-full rounded-xl bg-[#FAFAFA] border border-[#D4D4D8] p-2.5 text-xs font-mono"
                             placeholder="e.g. transfer(address,uint256)"
                           />
-                          <span className="text-[10px] text-stone-400 mt-1 block">
+                          <span className="text-[10px] text-neutral-400 mt-1 block">
                             * Note: Do not include spaces between parameter types (e.g., uint256, not uint256 )
                           </span>
                         </div>
 
                         {customSignature.includes("address") && (
                           <div>
-                            <label className="block text-xs font-semibold text-stone-700 mb-1">Recipient Address (Param 1):</label>
+                            <label className="block text-xs font-semibold text-[#555555] mb-1">Recipient Address (Param 1):</label>
                             <input
                               type="text"
                               value={calldataParamAddress}
                               onChange={(e) => setCalldataParamAddress(e.target.value)}
-                              className="w-full rounded-xl bg-stone-50 border border-stone-300 p-2 text-xs font-mono"
+                              className="w-full rounded-xl bg-[#FAFAFA] border border-[#D4D4D8] p-2 text-xs font-mono"
                             />
                           </div>
                         )}
 
                         {customSignature.includes("uint256") && (
                           <div>
-                            <label className="block text-xs font-semibold text-stone-700 mb-1">Token Amount / ID (Param 2):</label>
+                            <label className="block text-xs font-semibold text-[#555555] mb-1">Token Amount / ID (Param 2):</label>
                             <input
                               type="text"
                               value={calldataParamAmount}
                               onChange={(e) => setCalldataParamAmount(e.target.value)}
-                              className="w-full rounded-xl bg-stone-50 border border-stone-300 p-2 text-xs font-mono"
+                              className="w-full rounded-xl bg-[#FAFAFA] border border-[#D4D4D8] p-2 text-xs font-mono"
                             />
                           </div>
                         )}
                       </div>
 
                       {/* Calldata & JSON-RPC Output */}
-                      <div className="rounded-2xl border border-stone-800 bg-stone-950 p-5 text-stone-200 font-mono text-xs space-y-4">
-                        <div className="flex items-center justify-between border-b border-stone-800 pb-2">
+                      <div className="rounded-2xl border border-[#111111] bg-[#111111] p-5 text-neutral-200 font-mono text-xs space-y-4">
+                        <div className="flex items-center justify-between border-b border-[#111111] pb-2">
                           <span className="text-amber-400 font-bold">// Computed 4-Byte Function Selector</span>
-                          <span className="text-stone-400 text-[10px]">bytes4(keccak256(sig))</span>
+                          <span className="text-neutral-400 text-[10px]">bytes4(keccak256(sig))</span>
                         </div>
 
-                        <div className="p-3 rounded-xl bg-stone-900 border border-stone-800">
-                          <span className="text-stone-400 block text-[11px] mb-1">Selector Hash:</span>
+                        <div className="p-3 rounded-xl bg-[#111111] border border-[#111111]">
+                          <span className="text-neutral-400 block text-[11px] mb-1">Selector Hash:</span>
                           <span className="text-lg font-bold text-orange-400">{calculatedSelector}</span>
                         </div>
 
                         <div>
-                          <span className="text-stone-400 block text-[11px] mb-1">Assembled Calldata Payload:</span>
-                          <div className="p-3 rounded-xl bg-stone-900 border border-stone-800 text-[11px] break-all leading-relaxed">
+                          <span className="text-neutral-400 block text-[11px] mb-1">Assembled Calldata Payload:</span>
+                          <div className="p-3 rounded-xl bg-[#111111] border border-[#111111] text-[11px] break-all leading-relaxed">
                             <span className="text-orange-400 font-bold">{calculatedSelector}</span>
-                            <span className="text-purple-400">{paddedAddress}</span>
-                            <span className="text-blue-400">{paddedAmount}</span>
+                            <span className="text-[#FF8A57]">{paddedAddress}</span>
+                            <span className="text-neutral-300">{paddedAmount}</span>
                           </div>
-                          <div className="flex gap-4 text-[10px] text-stone-400 mt-1">
+                          <div className="flex gap-4 text-[10px] text-neutral-400 mt-1">
                             <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-orange-400" /> Selector (4B)</span>
-                            <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-purple-400" /> Address (32B)</span>
-                            <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-blue-400" /> Amount (32B)</span>
+                            <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[#FF6B2C]" /> Address (32B)</span>
+                            <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[#3F3F46]" /> Amount (32B)</span>
                           </div>
                         </div>
 
-                        <div className="pt-2 border-t border-stone-800">
-                          <span className="text-stone-400 block text-[11px] mb-1">Generated eth_call JSON-RPC Message:</span>
-                          <pre className="p-3 rounded-xl bg-stone-900 border border-stone-800 text-[10px] text-stone-300 overflow-x-auto">
+                        <div className="pt-2 border-t border-[#111111]">
+                          <span className="text-neutral-400 block text-[11px] mb-1">Generated eth_call JSON-RPC Message:</span>
+                          <pre className="p-3 rounded-xl bg-[#111111] border border-[#111111] text-[10px] text-neutral-300 overflow-x-auto">
 {JSON.stringify({
   jsonrpc: "2.0",
   method: "eth_call",
@@ -831,13 +831,13 @@ export default function BlockchainWeb3Libraries() {
                 {/* SIMULATOR 2: ETHERS.JS VS VIEM PLAYGROUND */}
                 {simulatorTab === "playground" && (
                   <div className="mt-6 space-y-6">
-                    <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-stone-50 border border-stone-200">
+                    <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold text-stone-800">Select Operation:</span>
+                        <span className="text-xs font-bold text-[#111111]">Select Operation:</span>
                         <select
                           value={playgroundAction}
                           onChange={(e) => setPlaygroundAction(e.target.value)}
-                          className="rounded-xl bg-white border border-stone-300 p-2 text-xs font-mono"
+                          className="rounded-xl bg-white border border-[#D4D4D8] p-2 text-xs font-mono"
                         >
                           <option value="blockNumber">1. Query Latest Block Number (eth_blockNumber)</option>
                           <option value="balance">2. Query ETH Balance (eth_getBalance)</option>
@@ -848,7 +848,7 @@ export default function BlockchainWeb3Libraries() {
 
                       <button
                         onClick={executePlaygroundQuery}
-                        className="px-4 py-2 rounded-xl bg-[#ea580c] hover:bg-[#c2410c] text-white text-xs font-bold transition cursor-pointer shadow-xs flex items-center gap-1.5"
+                        className="px-4 py-2 rounded-xl bg-[#C2410C] hover:bg-[#c2410c] text-white text-xs font-bold transition cursor-pointer shadow-xs flex items-center gap-1.5"
                       >
                         <span>Execute Simulated Query</span>
                         <ArrowRight size={13} />
@@ -857,13 +857,13 @@ export default function BlockchainWeb3Libraries() {
 
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                       {/* Ethers.js v6 Box */}
-                      <div className="rounded-2xl border border-stone-200 bg-white p-5 space-y-3">
-                        <div className="flex items-center justify-between border-b border-stone-200 pb-2">
-                          <span className="text-xs font-mono font-bold text-[#ea580c]">Ethers.js v6 Implementation</span>
+                      <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 space-y-3">
+                        <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-2">
+                          <span className="text-xs font-mono font-bold text-[#C2410C]">Ethers.js v6 Implementation</span>
                           <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-orange-100 text-orange-800">Class &amp; Provider Pattern</span>
                         </div>
 
-                        <pre className="p-3 rounded-xl bg-stone-900 text-stone-200 font-mono text-[11px] overflow-x-auto leading-relaxed">
+                        <pre className="p-3 rounded-xl bg-[#111111] text-neutral-200 font-mono text-[11px] overflow-x-auto leading-relaxed">
 {playgroundAction === "blockNumber" && `import { ethers } from "ethers";
 
 const provider = new ethers.JsonRpcProvider("https://eth.llamarpc.com");
@@ -887,13 +887,13 @@ console.log(gasLimit.toString()); // returns BigInt 52400n`}
                       </div>
 
                       {/* Viem Box */}
-                      <div className="rounded-2xl border border-stone-200 bg-white p-5 space-y-3">
-                        <div className="flex items-center justify-between border-b border-stone-200 pb-2">
-                          <span className="text-xs font-mono font-bold text-blue-600">Viem Implementation</span>
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">TypeScript-First Client Action</span>
+                      <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 space-y-3">
+                        <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-2">
+                          <span className="text-xs font-mono font-bold text-[#111111]">Viem Implementation</span>
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111]">TypeScript-First Client Action</span>
                         </div>
 
-                        <pre className="p-3 rounded-xl bg-stone-900 text-stone-200 font-mono text-[11px] overflow-x-auto leading-relaxed">
+                        <pre className="p-3 rounded-xl bg-[#111111] text-neutral-200 font-mono text-[11px] overflow-x-auto leading-relaxed">
 {playgroundAction === "blockNumber" && `import { createPublicClient, http } from "viem";
 import { mainnet } from "viem/chains";
 
@@ -922,12 +922,12 @@ console.log(formatEther(balance)); // returns string "142.84"`}
 
                     {/* Simulated Response Box */}
                     {playgroundResult && (
-                      <div className="p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs space-y-2 border border-stone-800">
+                      <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-2 border border-[#111111]">
                         <div className="flex items-center justify-between text-amber-400">
                           <span className="font-bold">// RPC Response Payload Received ({playgroundLatency}ms)</span>
-                          <span className="text-[10px] text-stone-400">Status: 200 OK</span>
+                          <span className="text-[10px] text-neutral-400">Status: 200 OK</span>
                         </div>
-                        <div className="p-3 rounded-xl bg-stone-950 text-emerald-400 text-xs">
+                        <div className="p-3 rounded-xl bg-[#111111] text-emerald-400 text-xs">
                           {playgroundResult}
                         </div>
                       </div>
@@ -938,13 +938,13 @@ console.log(formatEther(balance)); // returns string "142.84"`}
                 {/* SIMULATOR 3: METAMASK EIP-1193 SIMULATOR */}
                 {simulatorTab === "wallet" && (
                   <div className="mt-6 space-y-6">
-                    <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
+                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                          <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-stone-800">
+                          <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#111111]">
                             EIP-1193 Browser Wallet Interface (window.ethereum)
                           </h3>
-                          <p className="text-xs text-stone-600 mt-0.5">
+                          <p className="text-xs text-[#555555] mt-0.5">
                             Simulate account authorization, network switching, and standard error handling in real time.
                           </p>
                         </div>
@@ -956,15 +956,15 @@ console.log(formatEther(balance)); // returns string "142.84"`}
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       {/* Left: Wallet State Simulator */}
-                      <div className="rounded-2xl border border-stone-200 bg-white p-5 space-y-4">
-                        <div className="flex items-center justify-between border-b border-stone-100 pb-3">
-                          <span className="text-xs font-bold text-stone-800">Wallet State:</span>
+                      <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 space-y-4">
+                        <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
+                          <span className="text-xs font-bold text-[#111111]">Wallet State:</span>
                           <button
                             onClick={handleWalletConnectToggle}
                             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                               isWalletConnected
                                 ? "bg-red-50 text-red-600 border border-red-200 hover:bg-red-100"
-                                : "bg-[#ea580c] text-white hover:bg-[#c2410c]"
+                                : "bg-[#C2410C] text-white hover:bg-[#c2410c]"
                             }`}
                           >
                             {isWalletConnected ? "Disconnect Wallet" : "Connect MetaMask (eth_requestAccounts)"}
@@ -974,13 +974,13 @@ console.log(formatEther(balance)); // returns string "142.84"`}
                         {isWalletConnected && (
                           <div className="space-y-3 text-xs">
                             <div>
-                              <label className="block text-stone-500 font-mono text-[11px] mb-1">
+                              <label className="block text-[#6B6B6B] font-mono text-[11px] mb-1">
                                 Connected Account (accountsChanged event):
                               </label>
                               <select
                                 value={connectedWalletAccount}
                                 onChange={(e) => handleAccountSwitch(e.target.value)}
-                                className="w-full rounded-xl bg-stone-50 border border-stone-300 p-2 font-mono text-xs"
+                                className="w-full rounded-xl bg-[#FAFAFA] border border-[#D4D4D8] p-2 font-mono text-xs"
                               >
                                 <option value="0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045">Vitalik (0xd8dA6...6045)</option>
                                 <option value="0x70997970C51812dc3A010C7d01b50e0d17dc79C8">Alice (0x7099...79C8)</option>
@@ -989,13 +989,13 @@ console.log(formatEther(balance)); // returns string "142.84"`}
                             </div>
 
                             <div>
-                              <label className="block text-stone-500 font-mono text-[11px] mb-1">
+                              <label className="block text-[#6B6B6B] font-mono text-[11px] mb-1">
                                 Connected Chain (chainChanged event):
                               </label>
                               <select
                                 value={connectedChainId}
                                 onChange={(e) => handleChainSwitch(e.target.value)}
-                                className="w-full rounded-xl bg-stone-50 border border-stone-300 p-2 font-mono text-xs"
+                                className="w-full rounded-xl bg-[#FAFAFA] border border-[#D4D4D8] p-2 font-mono text-xs"
                               >
                                 <option value="11155111">Ethereum Sepolia (Chain ID: 11155111 / 0xaa36a7)</option>
                                 <option value="1">Ethereum Mainnet (Chain ID: 1 / 0x1)</option>
@@ -1006,18 +1006,18 @@ console.log(formatEther(balance)); // returns string "142.84"`}
 
                             <div className="p-3 rounded-xl bg-orange-50 border border-orange-200">
                               <span className="text-[10px] font-mono text-orange-800 uppercase block font-bold">ETH Balance:</span>
-                              <span className="text-base font-bold font-mono text-[#ea580c]">142.845 ETH</span>
+                              <span className="text-base font-bold font-mono text-[#C2410C]">142.845 ETH</span>
                             </div>
                           </div>
                         )}
                       </div>
 
                       {/* Right: Error Simulation Box */}
-                      <div className="rounded-2xl border border-stone-200 bg-stone-50 p-5 space-y-3">
-                        <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-stone-700">
+                      <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 space-y-3">
+                        <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#555555]">
                           EIP-1193 Error Simulation Triggers
                         </h3>
-                        <p className="text-xs text-stone-600">
+                        <p className="text-xs text-[#555555]">
                           Click below to test how your frontend handles standard RPC rejection exceptions:
                         </p>
 
@@ -1038,14 +1038,14 @@ console.log(formatEther(balance)); // returns string "142.84"`}
 
                           <button
                             onClick={() => triggerWalletError("INSUFFICIENT_FUNDS", "Account lacks sufficient funds to cover gas fees.")}
-                            className="w-full text-left p-3 rounded-xl border border-stone-300 bg-white hover:bg-stone-100 text-stone-800 text-xs font-mono transition cursor-pointer"
+                            className="w-full text-left p-3 rounded-xl border border-[#D4D4D8] bg-white hover:bg-[#F4F4F5] text-[#111111] text-xs font-mono transition cursor-pointer"
                           >
                             <strong>Simulate Error:</strong> Insufficient Gas Balance
                           </button>
                         </div>
 
                         {simulatedWalletError && (
-                          <div className="mt-3 p-3 rounded-xl bg-stone-900 border border-red-500 text-red-300 font-mono text-[11px] leading-relaxed">
+                          <div className="mt-3 p-3 rounded-xl bg-[#111111] border border-red-500 text-red-300 font-mono text-[11px] leading-relaxed">
                             <span className="text-amber-400 font-bold block mb-1">
                               [EIP-1193 Exception Captured]:
                             </span>
@@ -1062,15 +1062,15 @@ console.log(formatEther(balance)); // returns string "142.84"`}
                 {/* SIMULATOR 4: EIP-1559 GAS CALCULATOR */}
                 {simulatorTab === "gas" && (
                   <div className="mt-6 space-y-6">
-                    <div className="rounded-2xl border border-stone-200 bg-stone-50 p-6 space-y-6">
-                      <div className="border-b border-stone-200 pb-4">
-                        <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+                    <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-6 space-y-6">
+                      <div className="border-b border-[#E5E5E5] pb-4">
+                        <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                           EIP-1559 Fee Dynamics
                         </span>
-                        <h3 className="text-lg font-bold text-stone-900 mt-1">
+                        <h3 className="text-lg font-bold text-[#111111] mt-1">
                           Interactive EIP-1559 Gas Estimator &amp; Fee Calculator
                         </h3>
-                        <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                        <p className="text-xs sm:text-sm text-[#555555] mt-1">
                           Adjust Base Fee, Priority Tip, and Gas Limits to calculate exact transaction execution expenses in Gwei, ETH, and USD.
                         </p>
                       </div>
@@ -1079,8 +1079,8 @@ console.log(formatEther(balance)); // returns string "142.84"`}
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <div>
                           <div className="flex justify-between text-xs font-mono mb-1">
-                            <span className="font-bold text-stone-700">Gas Limit (Units):</span>
-                            <span className="text-[#ea580c] font-bold">{gasLimitVal.toLocaleString()}</span>
+                            <span className="font-bold text-[#555555]">Gas Limit (Units):</span>
+                            <span className="text-[#C2410C] font-bold">{gasLimitVal.toLocaleString()}</span>
                           </div>
                           <input
                             type="range"
@@ -1089,9 +1089,9 @@ console.log(formatEther(balance)); // returns string "142.84"`}
                             step="1000"
                             value={gasLimitVal}
                             onChange={(e) => setGasLimitVal(Number(e.target.value))}
-                            className="w-full h-2 bg-stone-300 rounded-lg appearance-none cursor-pointer accent-[#ea580c]"
+                            className="w-full h-2 bg-[#D4D4D8] rounded-lg appearance-none cursor-pointer accent-[#C2410C]"
                           />
-                          <div className="flex justify-between text-[10px] text-stone-400 font-mono mt-1">
+                          <div className="flex justify-between text-[10px] text-neutral-400 font-mono mt-1">
                             <span>21k (ETH)</span>
                             <span>65k (ERC-20)</span>
                             <span>150k+ (DEX)</span>
@@ -1100,8 +1100,8 @@ console.log(formatEther(balance)); // returns string "142.84"`}
 
                         <div>
                           <div className="flex justify-between text-xs font-mono mb-1">
-                            <span className="font-bold text-stone-700">Base Fee:</span>
-                            <span className="text-[#ea580c] font-bold">{baseFeeGwei} Gwei</span>
+                            <span className="font-bold text-[#555555]">Base Fee:</span>
+                            <span className="text-[#C2410C] font-bold">{baseFeeGwei} Gwei</span>
                           </div>
                           <input
                             type="range"
@@ -1109,9 +1109,9 @@ console.log(formatEther(balance)); // returns string "142.84"`}
                             max="150"
                             value={baseFeeGwei}
                             onChange={(e) => setBaseFeeGwei(Number(e.target.value))}
-                            className="w-full h-2 bg-stone-300 rounded-lg appearance-none cursor-pointer accent-[#ea580c]"
+                            className="w-full h-2 bg-[#D4D4D8] rounded-lg appearance-none cursor-pointer accent-[#C2410C]"
                           />
-                          <div className="flex justify-between text-[10px] text-stone-400 font-mono mt-1">
+                          <div className="flex justify-between text-[10px] text-neutral-400 font-mono mt-1">
                             <span>5 (Calm)</span>
                             <span>40 (Normal)</span>
                             <span>150 (Spike)</span>
@@ -1120,8 +1120,8 @@ console.log(formatEther(balance)); // returns string "142.84"`}
 
                         <div>
                           <div className="flex justify-between text-xs font-mono mb-1">
-                            <span className="font-bold text-stone-700">Priority Fee (Tip):</span>
-                            <span className="text-[#ea580c] font-bold">{priorityFeeGwei} Gwei</span>
+                            <span className="font-bold text-[#555555]">Priority Fee (Tip):</span>
+                            <span className="text-[#C2410C] font-bold">{priorityFeeGwei} Gwei</span>
                           </div>
                           <input
                             type="range"
@@ -1129,9 +1129,9 @@ console.log(formatEther(balance)); // returns string "142.84"`}
                             max="30"
                             value={priorityFeeGwei}
                             onChange={(e) => setPriorityFeeGwei(Number(e.target.value))}
-                            className="w-full h-2 bg-stone-300 rounded-lg appearance-none cursor-pointer accent-[#ea580c]"
+                            className="w-full h-2 bg-[#D4D4D8] rounded-lg appearance-none cursor-pointer accent-[#C2410C]"
                           />
-                          <div className="flex justify-between text-[10px] text-stone-400 font-mono mt-1">
+                          <div className="flex justify-between text-[10px] text-neutral-400 font-mono mt-1">
                             <span>1 Gwei</span>
                             <span>5 Gwei</span>
                             <span>30 Gwei (Urgent)</span>
@@ -1141,46 +1141,46 @@ console.log(formatEther(balance)); // returns string "142.84"`}
 
                       {/* Calculations Output */}
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div className="p-4 rounded-xl bg-white border border-stone-200 text-center">
-                          <span className="text-xs font-mono text-stone-500 uppercase block">Effective Gas Price</span>
-                          <span className="text-xl font-bold font-mono text-stone-900 mt-1 block">
+                        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] text-center">
+                          <span className="text-xs font-mono text-[#6B6B6B] uppercase block">Effective Gas Price</span>
+                          <span className="text-xl font-bold font-mono text-[#111111] mt-1 block">
                             {effectiveGasPrice} Gwei
                           </span>
-                          <span className="text-[11px] text-stone-400 font-mono">
+                          <span className="text-[11px] text-neutral-400 font-mono">
                             Base ({baseFeeGwei}) + Tip ({priorityFeeGwei})
                           </span>
                         </div>
 
-                        <div className="p-4 rounded-xl bg-white border border-stone-200 text-center">
-                          <span className="text-xs font-mono text-stone-500 uppercase block">Total Fee (ETH)</span>
+                        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] text-center">
+                          <span className="text-xs font-mono text-[#6B6B6B] uppercase block">Total Fee (ETH)</span>
                           <span className="text-xl font-bold font-mono text-emerald-600 mt-1 block">
                             {totalFeeEth} ETH
                           </span>
-                          <span className="text-[11px] text-stone-400 font-mono">
+                          <span className="text-[11px] text-neutral-400 font-mono">
                             {gasLimitVal.toLocaleString()} &times; {effectiveGasPrice} Gwei
                           </span>
                         </div>
 
-                        <div className="p-4 rounded-xl bg-white border border-stone-200 text-center">
-                          <span className="text-xs font-mono text-stone-500 uppercase block">Fiat Equivalent</span>
-                          <span className="text-xl font-bold font-mono text-[#ea580c] mt-1 block">
+                        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] text-center">
+                          <span className="text-xs font-mono text-[#6B6B6B] uppercase block">Fiat Equivalent</span>
+                          <span className="text-xl font-bold font-mono text-[#C2410C] mt-1 block">
                             ${totalFeeUsd} USD
                           </span>
-                          <span className="text-[11px] text-stone-400 font-mono">
+                          <span className="text-[11px] text-neutral-400 font-mono">
                             Assumes ETH @ $2,800
                           </span>
                         </div>
                       </div>
 
                       {/* Simulated Receipt Preview */}
-                      <div className="p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs space-y-2">
+                      <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-2">
                         <div className="flex items-center justify-between text-amber-400">
                           <span className="font-bold">// Simulated Transaction Receipt (eth_getTransactionReceipt)</span>
                           <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 text-[10px]">
                             Status: 1 (SUCCESS)
                           </span>
                         </div>
-                        <pre className="text-stone-300 text-[10px] leading-relaxed overflow-x-auto">
+                        <pre className="text-neutral-300 text-[10px] leading-relaxed overflow-x-auto">
 {`{
   "transactionHash": "0x4a9b...c821",
   "blockNumber": 21154832,
@@ -1206,15 +1206,15 @@ console.log(formatEther(balance)); // returns string "142.84"`}
   {/* THEORY SECTION: PARTS 1 - 16 */}
 
   {/* PART 1: BLOCKCHAIN INTERACTION FROM JAVASCRIPT */}
-  <div id="part-1" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-1" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 1</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Blockchain Interaction from JavaScript</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 1</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Blockchain Interaction from JavaScript</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">1.1 Why JavaScript Is Used in Blockchain Development</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">1.1 Why JavaScript Is Used in Blockchain Development</h3>
         <p>
           JavaScript is the lingua franca of decentralized applications (dApps) because the vast majority of end-user Web3 interactions take place through web browsers. Modern web frontends connect decentralized cryptographic backend networks with intuitive graphical user interfaces.
         </p>
@@ -1222,28 +1222,28 @@ console.log(formatEther(balance)); // returns string "142.84"`}
           A typical decentralized application stack comprises six interconnected tiers:
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 my-4">
-          <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-            <span className="font-bold text-[#ea580c] block text-xs uppercase mb-1">Tier 1: Frontend UI</span>
+          <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+            <span className="font-bold text-[#C2410C] block text-xs uppercase mb-1">Tier 1: Frontend UI</span>
             <span className="text-sm font-medium">React, Next.js, Vue, or Svelte component hierarchy</span>
           </div>
-          <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-            <span className="font-bold text-[#ea580c] block text-xs uppercase mb-1">Tier 2: Logic Layer</span>
+          <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+            <span className="font-bold text-[#C2410C] block text-xs uppercase mb-1">Tier 2: Logic Layer</span>
             <span className="text-sm font-medium">JavaScript or TypeScript application state &amp; async hooks</span>
           </div>
-          <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-            <span className="font-bold text-[#ea580c] block text-xs uppercase mb-1">Tier 3: User Wallet</span>
+          <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+            <span className="font-bold text-[#C2410C] block text-xs uppercase mb-1">Tier 3: User Wallet</span>
             <span className="text-sm font-medium">MetaMask, Rainbow, Coinbase Wallet (EIP-1193 signer)</span>
           </div>
-          <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-            <span className="font-bold text-[#ea580c] block text-xs uppercase mb-1">Tier 4: Smart Contracts</span>
+          <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+            <span className="font-bold text-[#C2410C] block text-xs uppercase mb-1">Tier 4: Smart Contracts</span>
             <span className="text-sm font-medium">Solidity / Vyper contracts deployed to EVM addresses</span>
           </div>
-          <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-            <span className="font-bold text-[#ea580c] block text-xs uppercase mb-1">Tier 5: Ethereum RPC Node</span>
+          <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+            <span className="font-bold text-[#C2410C] block text-xs uppercase mb-1">Tier 5: Ethereum RPC Node</span>
             <span className="text-sm font-medium">Alchemy, Infura, QuickNode, or local Anvil/Geth node</span>
           </div>
-          <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-            <span className="font-bold text-[#ea580c] block text-xs uppercase mb-1">Tier 6: Canonical Network</span>
+          <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+            <span className="font-bold text-[#C2410C] block text-xs uppercase mb-1">Tier 6: Canonical Network</span>
             <span className="text-sm font-medium">Ethereum Mainnet, Sepolia testnet, Arbitrum, Optimism</span>
           </div>
         </div>
@@ -1251,36 +1251,36 @@ console.log(formatEther(balance)); // returns string "142.84"`}
 
       {/* Comparison: Traditional Web2 vs Web3 */}
       <div className="mt-6">
-        <h4 className="font-bold text-[#18181b] mb-3">Traditional Web Application vs Web3 Application Architecture</h4>
+        <h4 className="font-bold text-[#111111] mb-3">Traditional Web Application vs Web3 Application Architecture</h4>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#e7e3da]">
+          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#E5E5E5]">
             <thead>
-              <tr className="bg-[#f6f4ee] text-[#18181b]">
-                <th className="p-3 border border-[#e7e3da] font-bold">Dimension</th>
-                <th className="p-3 border border-[#e7e3da] font-bold text-blue-700">Traditional Web2 Architecture</th>
-                <th className="p-3 border border-[#e7e3da] font-bold text-[#ea580c]">Decentralized Web3 Architecture</th>
+              <tr className="bg-[#FAFAFA] text-[#111111]">
+                <th className="p-3 border border-[#E5E5E5] font-bold">Dimension</th>
+                <th className="p-3 border border-[#E5E5E5] font-bold text-[#111111]">Traditional Web2 Architecture</th>
+                <th className="p-3 border border-[#E5E5E5] font-bold text-[#C2410C]">Decentralized Web3 Architecture</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-[#e7e3da] font-semibold">Data &amp; State Flow</td>
-                <td className="p-3 border border-[#e7e3da]">Frontend &rarr; REST / GraphQL API &rarr; Centralized DB (PostgreSQL, Mongo)</td>
-                <td className="p-3 border border-[#e7e3da]">Frontend &rarr; Wallet / RPC Node &rarr; Smart Contract &rarr; Blockchain State</td>
+                <td className="p-3 border border-[#E5E5E5] font-semibold">Data &amp; State Flow</td>
+                <td className="p-3 border border-[#E5E5E5]">Frontend &rarr; REST / GraphQL API &rarr; Centralized DB (PostgreSQL, Mongo)</td>
+                <td className="p-3 border border-[#E5E5E5]">Frontend &rarr; Wallet / RPC Node &rarr; Smart Contract &rarr; Blockchain State</td>
               </tr>
               <tr className="bg-[#fbfaf8]">
-                <td className="p-3 border border-[#e7e3da] font-semibold">User Authentication</td>
-                <td className="p-3 border border-[#e7e3da]">Username / Password, OAuth2 (Google/GitHub), JWT Session Cookies</td>
-                <td className="p-3 border border-[#e7e3da]">Public-Key Cryptography (ECDSA secp256k1 signature via EIP-1193 / EIP-4361 SIWE)</td>
+                <td className="p-3 border border-[#E5E5E5] font-semibold">User Authentication</td>
+                <td className="p-3 border border-[#E5E5E5]">Username / Password, OAuth2 (Google/GitHub), JWT Session Cookies</td>
+                <td className="p-3 border border-[#E5E5E5]">Public-Key Cryptography (ECDSA secp256k1 signature via EIP-1193 / EIP-4361 SIWE)</td>
               </tr>
               <tr>
-                <td className="p-3 border border-[#e7e3da] font-semibold">State Mutation Authorization</td>
-                <td className="p-3 border border-[#e7e3da]">Centralized backend server verifies session, mutates SQL database rows directly</td>
-                <td className="p-3 border border-[#e7e3da]">User signs cryptographic transaction with private key; consensus network verifies validity</td>
+                <td className="p-3 border border-[#E5E5E5] font-semibold">State Mutation Authorization</td>
+                <td className="p-3 border border-[#E5E5E5]">Centralized backend server verifies session, mutates SQL database rows directly</td>
+                <td className="p-3 border border-[#E5E5E5]">User signs cryptographic transaction with private key; consensus network verifies validity</td>
               </tr>
               <tr className="bg-[#fbfaf8]">
-                <td className="p-3 border border-[#e7e3da] font-semibold">Trust &amp; Verification Model</td>
-                <td className="p-3 border border-[#e7e3da]">Users must trust the service operator with data integrity and custody</td>
-                <td className="p-3 border border-[#e7e3da]">Trustless execution: smart contract code is deterministic, audited, and immutable</td>
+                <td className="p-3 border border-[#E5E5E5] font-semibold">Trust &amp; Verification Model</td>
+                <td className="p-3 border border-[#E5E5E5]">Users must trust the service operator with data integrity and custody</td>
+                <td className="p-3 border border-[#E5E5E5]">Trustless execution: smart contract code is deterministic, audited, and immutable</td>
               </tr>
             </tbody>
           </table>
@@ -1297,7 +1297,7 @@ console.log(formatEther(balance)); // returns string "142.84"`}
       </div>
 
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">1.2 Web3 Application Architecture Breakdown</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">1.2 Web3 Application Architecture Breakdown</h3>
         <p>
           Every JavaScript library (Web3.js, Ethers.js, Viem) acts as an <em>orchestrator</em> between the user, the wallet signer, and the blockchain RPC node:
         </p>
@@ -1305,29 +1305,29 @@ console.log(formatEther(balance)); // returns string "142.84"`}
           <li><strong>Frontend Application:</strong> Collects user input (e.g. transfer recipient and amount) and renders real-time state.</li>
           <li><strong>JavaScript Blockchain Library:</strong> Encodes function calls into EVM bytecode, formats JSON-RPC requests, parses receipts, and decodes returned values.</li>
           <li><strong>Wallet Provider (Signer):</strong> Securely stores the user&apos;s private key in a browser extension or hardware device. Prompts user for explicit signature approval.</li>
-          <li><strong>JSON-RPC Node:</strong> Relays signed transactions to the mempool and serves read-only contract state via <code className="bg-[#f6f4ee] px-1 py-0.5 rounded text-xs font-mono">eth_call</code>.</li>
+          <li><strong>JSON-RPC Node:</strong> Relays signed transactions to the mempool and serves read-only contract state via <code className="bg-[#FAFAFA] px-1 py-0.5 rounded text-xs font-mono">eth_call</code>.</li>
         </ul>
       </div>
     </div>
   </div>
 
   {/* PART 2: JSON-RPC FUNDAMENTALS */}
-  <div id="part-2" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-2" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 2</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">JSON-RPC Fundamentals</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 2</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">JSON-RPC Fundamentals</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">2.1 What Is JSON-RPC?</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">2.1 What Is JSON-RPC?</h3>
         <p>
           JSON-RPC 2.0 is a stateless, lightweight remote procedure call protocol defined in specification RFC 4627. Ethereum execution clients (Geth, Nethermind, Besu, Reth) expose their internal APIs over HTTP and WebSocket protocols using JSON-RPC.
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs">
+        <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs">
           <div className="text-emerald-400 font-bold mb-2">// JSON-RPC Request Example (eth_blockNumber)</div>
           <pre className="whitespace-pre-wrap">{`{
   "jsonrpc": "2.0",
@@ -1336,7 +1336,7 @@ console.log(formatEther(balance)); // returns string "142.84"`}
   "id": 1
 }`}</pre>
         </div>
-        <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs">
+        <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs">
           <div className="text-cyan-400 font-bold mb-2">// JSON-RPC Response Example (Hexadecimal)</div>
           <pre className="whitespace-pre-wrap">{`{
   "jsonrpc": "2.0",
@@ -1351,23 +1351,23 @@ console.log(blockNum); // 1193046`}</pre>
 
       {/* JSON-RPC Fields Table */}
       <div>
-        <h4 className="font-bold text-[#18181b] mb-2">JSON-RPC 2.0 Message Structure</h4>
+        <h4 className="font-bold text-[#111111] mb-2">JSON-RPC 2.0 Message Structure</h4>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#e7e3da]">
+          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#E5E5E5]">
             <thead>
-              <tr className="bg-[#f6f4ee] text-[#18181b]">
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Field</th>
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Type</th>
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Description</th>
+              <tr className="bg-[#FAFAFA] text-[#111111]">
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Field</th>
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Type</th>
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Description</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td className="p-2 border border-[#e7e3da] font-mono font-semibold">jsonrpc</td><td className="p-2 border border-[#e7e3da]">string</td><td className="p-2 border border-[#e7e3da]">Must be exactly <code className="text-xs font-mono">&quot;2.0&quot;</code>.</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-mono font-semibold">method</td><td className="p-2 border border-[#e7e3da]">string</td><td className="p-2 border border-[#e7e3da]">Name of the Ethereum RPC method (e.g. <code className="text-xs font-mono">&quot;eth_getBalance&quot;</code>).</td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-mono font-semibold">params</td><td className="p-2 border border-[#e7e3da]">array / object</td><td className="p-2 border border-[#e7e3da]">Arguments passed to the RPC method. Hex strings must start with <code className="text-xs font-mono">0x</code>.</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-mono font-semibold">id</td><td className="p-2 border border-[#e7e3da]">number / string</td><td className="p-2 border border-[#e7e3da]">Unique identifier used to match async responses to their originating requests.</td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-mono font-semibold">result</td><td className="p-2 border border-[#e7e3da]">any</td><td className="p-2 border border-[#e7e3da]">Returned on success. Hex-encoded numbers, hashes, or arrays of log objects.</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-mono font-semibold">error</td><td className="p-2 border border-[#e7e3da]">object</td><td className="p-2 border border-[#e7e3da]">Returned on failure containing an integer <code className="text-xs font-mono">code</code> and descriptive <code className="text-xs font-mono">message</code>.</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-mono font-semibold">jsonrpc</td><td className="p-2 border border-[#E5E5E5]">string</td><td className="p-2 border border-[#E5E5E5]">Must be exactly <code className="text-xs font-mono">&quot;2.0&quot;</code>.</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-mono font-semibold">method</td><td className="p-2 border border-[#E5E5E5]">string</td><td className="p-2 border border-[#E5E5E5]">Name of the Ethereum RPC method (e.g. <code className="text-xs font-mono">&quot;eth_getBalance&quot;</code>).</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-mono font-semibold">params</td><td className="p-2 border border-[#E5E5E5]">array / object</td><td className="p-2 border border-[#E5E5E5]">Arguments passed to the RPC method. Hex strings must start with <code className="text-xs font-mono">0x</code>.</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-mono font-semibold">id</td><td className="p-2 border border-[#E5E5E5]">number / string</td><td className="p-2 border border-[#E5E5E5]">Unique identifier used to match async responses to their originating requests.</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-mono font-semibold">result</td><td className="p-2 border border-[#E5E5E5]">any</td><td className="p-2 border border-[#E5E5E5]">Returned on success. Hex-encoded numbers, hashes, or arrays of log objects.</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-mono font-semibold">error</td><td className="p-2 border border-[#E5E5E5]">object</td><td className="p-2 border border-[#E5E5E5]">Returned on failure containing an integer <code className="text-xs font-mono">code</code> and descriptive <code className="text-xs font-mono">message</code>.</td></tr>
             </tbody>
           </table>
         </div>
@@ -1375,32 +1375,32 @@ console.log(blockNum); // 1193046`}</pre>
 
       {/* 13 Core RPC Methods */}
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">2.2 Core Ethereum JSON-RPC Methods</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">2.2 Core Ethereum JSON-RPC Methods</h3>
         <p className="text-sm mb-3">All high-level libraries (Web3.js, Ethers, Viem) compile down to these canonical RPC calls under the hood:</p>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#e7e3da]">
+          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#E5E5E5]">
             <thead>
-              <tr className="bg-[#f6f4ee] text-[#18181b]">
-                <th className="p-2.5 border border-[#e7e3da] font-bold">RPC Method</th>
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Category</th>
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Standard Parameters</th>
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Description</th>
+              <tr className="bg-[#FAFAFA] text-[#111111]">
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">RPC Method</th>
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Category</th>
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Standard Parameters</th>
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Description</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e7e3da]">
-              <tr><td className="p-2 font-mono font-semibold text-[#ea580c]">eth_chainId</td><td>Chain</td><td className="font-mono text-xs">[]</td><td>Returns the chain ID as a hex string (e.g. 0x1 = Mainnet, 0xaa36a7 = Sepolia).</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 font-mono font-semibold text-[#ea580c]">eth_blockNumber</td><td>Chain</td><td className="font-mono text-xs">[]</td><td>Returns current head block number of the chain.</td></tr>
-              <tr><td className="p-2 font-mono font-semibold text-[#ea580c]">eth_getBalance</td><td>Account</td><td className="font-mono text-xs">[address, &quot;latest&quot;]</td><td>Returns the balance of the given address in Wei.</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 font-mono font-semibold text-[#ea580c]">eth_getCode</td><td>Contract</td><td className="font-mono text-xs">[address, &quot;latest&quot;]</td><td>Returns runtime bytecode at the address (0x if an EOA).</td></tr>
-              <tr><td className="p-2 font-mono font-semibold text-[#ea580c]">eth_getTransactionCount</td><td>Account</td><td className="font-mono text-xs">[address, &quot;latest&quot;]</td><td>Returns account nonce (total outbound transactions).</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 font-mono font-semibold text-[#ea580c]">eth_call</td><td>Execution</td><td className="font-mono text-xs">[txObject, &quot;latest&quot;]</td><td>Executes a read-only message call in the EVM without creating a transaction on-chain.</td></tr>
-              <tr><td className="p-2 font-mono font-semibold text-[#ea580c]">eth_estimateGas</td><td>Gas</td><td className="font-mono text-xs">[txObject]</td><td>Simulates transaction execution and returns estimated gas units needed.</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 font-mono font-semibold text-[#ea580c]">eth_sendTransaction</td><td>Signing</td><td className="font-mono text-xs">[txObject]</td><td>Requests an injected node/wallet to sign and broadcast a transaction.</td></tr>
-              <tr><td className="p-2 font-mono font-semibold text-[#ea580c]">eth_sendRawTransaction</td><td>Broadcast</td><td className="font-mono text-xs">[signedTxHex]</td><td>Submits a pre-signed, RLP-encoded transaction to the network mempool.</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 font-mono font-semibold text-[#ea580c]">eth_getTransactionByHash</td><td>Tx</td><td className="font-mono text-xs">[txHash]</td><td>Returns transaction details for the given 32-byte transaction hash.</td></tr>
-              <tr><td className="p-2 font-mono font-semibold text-[#ea580c]">eth_getTransactionReceipt</td><td>Receipt</td><td className="font-mono text-xs">[txHash]</td><td>Returns the execution receipt once the transaction has been included in a block.</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 font-mono font-semibold text-[#ea580c]">eth_getLogs</td><td>Logs</td><td className="font-mono text-xs">[filterObject]</td><td>Returns an array of all event logs matching a specified filter address and topics.</td></tr>
-              <tr><td className="p-2 font-mono font-semibold text-[#ea580c]">eth_getBlockByNumber</td><td>Block</td><td className="font-mono text-xs">[blockTag, includeTxs]</td><td>Returns information about a block by number (or &quot;latest&quot;, &quot;finalized&quot;).</td></tr>
+            <tbody className="divide-y divide-[#E5E5E5]">
+              <tr><td className="p-2 font-mono font-semibold text-[#C2410C]">eth_chainId</td><td>Chain</td><td className="font-mono text-xs">[]</td><td>Returns the chain ID as a hex string (e.g. 0x1 = Mainnet, 0xaa36a7 = Sepolia).</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 font-mono font-semibold text-[#C2410C]">eth_blockNumber</td><td>Chain</td><td className="font-mono text-xs">[]</td><td>Returns current head block number of the chain.</td></tr>
+              <tr><td className="p-2 font-mono font-semibold text-[#C2410C]">eth_getBalance</td><td>Account</td><td className="font-mono text-xs">[address, &quot;latest&quot;]</td><td>Returns the balance of the given address in Wei.</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 font-mono font-semibold text-[#C2410C]">eth_getCode</td><td>Contract</td><td className="font-mono text-xs">[address, &quot;latest&quot;]</td><td>Returns runtime bytecode at the address (0x if an EOA).</td></tr>
+              <tr><td className="p-2 font-mono font-semibold text-[#C2410C]">eth_getTransactionCount</td><td>Account</td><td className="font-mono text-xs">[address, &quot;latest&quot;]</td><td>Returns account nonce (total outbound transactions).</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 font-mono font-semibold text-[#C2410C]">eth_call</td><td>Execution</td><td className="font-mono text-xs">[txObject, &quot;latest&quot;]</td><td>Executes a read-only message call in the EVM without creating a transaction on-chain.</td></tr>
+              <tr><td className="p-2 font-mono font-semibold text-[#C2410C]">eth_estimateGas</td><td>Gas</td><td className="font-mono text-xs">[txObject]</td><td>Simulates transaction execution and returns estimated gas units needed.</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 font-mono font-semibold text-[#C2410C]">eth_sendTransaction</td><td>Signing</td><td className="font-mono text-xs">[txObject]</td><td>Requests an injected node/wallet to sign and broadcast a transaction.</td></tr>
+              <tr><td className="p-2 font-mono font-semibold text-[#C2410C]">eth_sendRawTransaction</td><td>Broadcast</td><td className="font-mono text-xs">[signedTxHex]</td><td>Submits a pre-signed, RLP-encoded transaction to the network mempool.</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 font-mono font-semibold text-[#C2410C]">eth_getTransactionByHash</td><td>Tx</td><td className="font-mono text-xs">[txHash]</td><td>Returns transaction details for the given 32-byte transaction hash.</td></tr>
+              <tr><td className="p-2 font-mono font-semibold text-[#C2410C]">eth_getTransactionReceipt</td><td>Receipt</td><td className="font-mono text-xs">[txHash]</td><td>Returns the execution receipt once the transaction has been included in a block.</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 font-mono font-semibold text-[#C2410C]">eth_getLogs</td><td>Logs</td><td className="font-mono text-xs">[filterObject]</td><td>Returns an array of all event logs matching a specified filter address and topics.</td></tr>
+              <tr><td className="p-2 font-mono font-semibold text-[#C2410C]">eth_getBlockByNumber</td><td>Block</td><td className="font-mono text-xs">[blockTag, includeTxs]</td><td>Returns information about a block by number (or &quot;latest&quot;, &quot;finalized&quot;).</td></tr>
             </tbody>
           </table>
         </div>
@@ -1408,8 +1408,8 @@ console.log(blockNum); // 1193046`}</pre>
 
       {/* Raw Fetch Code Sample */}
       <div>
-        <h4 className="font-bold text-[#18181b] mb-2">Example: Raw JSON-RPC Fetch Call from Vanilla JavaScript</h4>
-        <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
+        <h4 className="font-bold text-[#111111] mb-2">Example: Raw JSON-RPC Fetch Call from Vanilla JavaScript</h4>
+        <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
           <pre className="whitespace-pre-wrap">{`// Directly calling Ethereum RPC via standard fetch without external dependencies:
 async function getEthBalance(address) {
   const response = await fetch("https://eth.llamarpc.com", {
@@ -1439,15 +1439,15 @@ getEthBalance("0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045").then(console.log);`}
   </div>
 
   {/* PART 3: WEB3.JS ARCHITECTURE */}
-  <div id="part-3" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-3" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 3</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Web3.js Architecture &amp; Migration</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 3</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Web3.js Architecture &amp; Migration</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">3.1 What Is Web3.js?</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">3.1 What Is Web3.js?</h3>
         <p>
           Originally developed by the Ethereum Foundation in 2014, <strong>Web3.js</strong> is the historic foundation of JavaScript Ethereum development. It pioneered the concept of providing object-oriented JavaScript interfaces for Ethereum accounts, smart contracts, ABI encoding, transactions, and event subscriptions.
         </p>
@@ -1464,23 +1464,23 @@ getEthBalance("0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045").then(console.log);`}
 
       {/* Web3.js Packages Table */}
       <div>
-        <h4 className="font-bold text-[#18181b] mb-2">Web3.js Modular Packages (v4.x)</h4>
+        <h4 className="font-bold text-[#111111] mb-2">Web3.js Modular Packages (v4.x)</h4>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#e7e3da]">
+          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#E5E5E5]">
             <thead>
-              <tr className="bg-[#f6f4ee] text-[#18181b]">
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Package Name</th>
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Responsibility</th>
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Typical Use Case</th>
+              <tr className="bg-[#FAFAFA] text-[#111111]">
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Package Name</th>
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Responsibility</th>
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Typical Use Case</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td className="p-2 border border-[#e7e3da] font-mono font-semibold">web3</td><td className="p-2 border border-[#e7e3da]">Umbrella package</td><td className="p-2 border border-[#e7e3da]">Bundles all sub-packages into a single import.</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-mono font-semibold">web3-eth</td><td className="p-2 border border-[#e7e3da]">Core Ethereum interaction</td><td className="p-2 border border-[#e7e3da]">Block queries, gas estimation, balance lookups, and tx broadcast.</td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-mono font-semibold">web3-eth-accounts</td><td className="p-2 border border-[#e7e3da]">Local keystores &amp; signing</td><td className="p-2 border border-[#e7e3da]">Generating private keys, signing messages, decrypting V3 keystores.</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-mono font-semibold">web3-eth-contract</td><td className="p-2 border border-[#e7e3da]">Contract abstractions</td><td className="p-2 border border-[#e7e3da]">Calling ABI methods and listening to contract events.</td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-mono font-semibold">web3-eth-abi</td><td className="p-2 border border-[#e7e3da]">ABI encoding/decoding</td><td className="p-2 border border-[#e7e3da]">Encoding function signatures and decoding return hex strings.</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-mono font-semibold">web3-utils</td><td className="p-2 border border-[#e7e3da]">Data conversion utilities</td><td className="p-2 border border-[#e7e3da]"><code className="text-xs font-mono">fromWei</code>, <code className="text-xs font-mono">toWei</code>, <code className="text-xs font-mono">keccak256</code>, hex formatting.</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-mono font-semibold">web3</td><td className="p-2 border border-[#E5E5E5]">Umbrella package</td><td className="p-2 border border-[#E5E5E5]">Bundles all sub-packages into a single import.</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-mono font-semibold">web3-eth</td><td className="p-2 border border-[#E5E5E5]">Core Ethereum interaction</td><td className="p-2 border border-[#E5E5E5]">Block queries, gas estimation, balance lookups, and tx broadcast.</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-mono font-semibold">web3-eth-accounts</td><td className="p-2 border border-[#E5E5E5]">Local keystores &amp; signing</td><td className="p-2 border border-[#E5E5E5]">Generating private keys, signing messages, decrypting V3 keystores.</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-mono font-semibold">web3-eth-contract</td><td className="p-2 border border-[#E5E5E5]">Contract abstractions</td><td className="p-2 border border-[#E5E5E5]">Calling ABI methods and listening to contract events.</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-mono font-semibold">web3-eth-abi</td><td className="p-2 border border-[#E5E5E5]">ABI encoding/decoding</td><td className="p-2 border border-[#E5E5E5]">Encoding function signatures and decoding return hex strings.</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-mono font-semibold">web3-utils</td><td className="p-2 border border-[#E5E5E5]">Data conversion utilities</td><td className="p-2 border border-[#E5E5E5]"><code className="text-xs font-mono">fromWei</code>, <code className="text-xs font-mono">toWei</code>, <code className="text-xs font-mono">keccak256</code>, hex formatting.</td></tr>
             </tbody>
           </table>
         </div>
@@ -1488,8 +1488,8 @@ getEthBalance("0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045").then(console.log);`}
 
       {/* Web3.js Code Samples */}
       <div>
-        <h4 className="font-bold text-[#18181b] mb-2">Web3.js Code Patterns (Reference &amp; Migration)</h4>
-        <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
+        <h4 className="font-bold text-[#111111] mb-2">Web3.js Code Patterns (Reference &amp; Migration)</h4>
+        <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
           <pre className="whitespace-pre-wrap">{`import { Web3 } from "web3";
 
 // 1. Initialize client:
@@ -1513,45 +1513,45 @@ console.log("Total Supply:", supply);`}</pre>
   </div>
 
   {/* PART 4: ETHERS.JS ARCHITECTURE */}
-  <div id="part-4" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-4" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 4</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Ethers.js Architecture</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 4</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Ethers.js Architecture</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">4.1 What Is Ethers.js?</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">4.1 What Is Ethers.js?</h3>
         <p>
-          <strong>Ethers.js</strong> is a compact, complete, and battle-tested JavaScript/TypeScript library designed by Richard Moore. In <strong>v6</strong>, Ethers replaced its custom <code className="bg-[#f6f4ee] px-1 py-0.5 rounded text-xs font-mono">BigNumber</code> class with native JavaScript <code className="bg-[#f6f4ee] px-1 py-0.5 rounded text-xs font-mono">BigInt</code> and introduced a clean, modular class hierarchy.
+          <strong>Ethers.js</strong> is a compact, complete, and battle-tested JavaScript/TypeScript library designed by Richard Moore. In <strong>v6</strong>, Ethers replaced its custom <code className="bg-[#FAFAFA] px-1 py-0.5 rounded text-xs font-mono">BigNumber</code> class with native JavaScript <code className="bg-[#FAFAFA] px-1 py-0.5 rounded text-xs font-mono">BigInt</code> and introduced a clean, modular class hierarchy.
         </p>
       </div>
 
       <div>
-        <h4 className="font-bold text-[#18181b] mb-2">4.2 The Six Pillars of Ethers.js</h4>
+        <h4 className="font-bold text-[#111111] mb-2">4.2 The Six Pillars of Ethers.js</h4>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-          <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-            <span className="font-bold text-[#ea580c] block text-xs">1. Provider</span>
+          <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+            <span className="font-bold text-[#C2410C] block text-xs">1. Provider</span>
             <span className="text-xs text-[#52525b]">Read-only connection to an Ethereum node. Fetches state, blocks, and receipts.</span>
           </div>
-          <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-            <span className="font-bold text-[#ea580c] block text-xs">2. Signer</span>
+          <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+            <span className="font-bold text-[#C2410C] block text-xs">2. Signer</span>
             <span className="text-xs text-[#52525b]">Cryptographic account interface. Signs transactions and EIP-712 messages.</span>
           </div>
-          <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-            <span className="font-bold text-[#ea580c] block text-xs">3. Contract</span>
+          <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+            <span className="font-bold text-[#C2410C] block text-xs">3. Contract</span>
             <span className="text-xs text-[#52525b]">Object abstraction wrapping an address, ABI, and Provider/Signer runner.</span>
           </div>
-          <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-            <span className="font-bold text-[#ea580c] block text-xs">4. Interface</span>
+          <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+            <span className="font-bold text-[#C2410C] block text-xs">4. Interface</span>
             <span className="text-xs text-[#52525b]">Low-level ABI encoding, decoding, selector calculation, and error parsing.</span>
           </div>
-          <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-            <span className="font-bold text-[#ea580c] block text-xs">5. TransactionResponse</span>
+          <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+            <span className="font-bold text-[#C2410C] block text-xs">5. TransactionResponse</span>
             <span className="text-xs text-[#52525b]">Submitted transaction in flight. Provides <code className="font-mono">tx.hash</code> and <code className="font-mono">tx.wait()</code>.</span>
           </div>
-          <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-            <span className="font-bold text-[#ea580c] block text-xs">6. TransactionReceipt</span>
+          <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+            <span className="font-bold text-[#C2410C] block text-xs">6. TransactionReceipt</span>
             <span className="text-xs text-[#52525b]">Execution record after block inclusion: gas used, logs, and status (1 or 0).</span>
           </div>
         </div>
@@ -1559,42 +1559,42 @@ console.log("Total Supply:", supply);`}</pre>
 
       {/* Provider vs Signer Table */}
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">4.3 Provider vs. Signer Deep Dive</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">4.3 Provider vs. Signer Deep Dive</h3>
         <p className="text-sm mb-3">Understanding the strict architectural boundary between a Provider and a Signer is essential in Web3:</p>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#e7e3da]">
+          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#E5E5E5]">
             <thead>
-              <tr className="bg-[#f6f4ee] text-[#18181b]">
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Property</th>
-                <th className="p-2.5 border border-[#e7e3da] font-bold text-blue-700">Provider (Read-Only)</th>
-                <th className="p-2.5 border border-[#e7e3da] font-bold text-[#ea580c]">Signer (Write &amp; Authorize)</th>
+              <tr className="bg-[#FAFAFA] text-[#111111]">
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Property</th>
+                <th className="p-2.5 border border-[#E5E5E5] font-bold text-[#111111]">Provider (Read-Only)</th>
+                <th className="p-2.5 border border-[#E5E5E5] font-bold text-[#C2410C]">Signer (Write &amp; Authorize)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-2 border border-[#e7e3da] font-semibold">Primary Purpose</td>
-                <td className="p-2 border border-[#e7e3da]">Read canonical state from blockchain nodes</td>
-                <td className="p-2 border border-[#e7e3da]">Authorize transactions &amp; sign cryptographic payloads</td>
+                <td className="p-2 border border-[#E5E5E5] font-semibold">Primary Purpose</td>
+                <td className="p-2 border border-[#E5E5E5]">Read canonical state from blockchain nodes</td>
+                <td className="p-2 border border-[#E5E5E5]">Authorize transactions &amp; sign cryptographic payloads</td>
               </tr>
               <tr className="bg-[#fbfaf8]">
-                <td className="p-2 border border-[#e7e3da] font-semibold">Private Key Access</td>
-                <td className="p-2 border border-[#e7e3da]">No access to any private key</td>
-                <td className="p-2 border border-[#e7e3da]">Holds private key or delegates to wallet (MetaMask)</td>
+                <td className="p-2 border border-[#E5E5E5] font-semibold">Private Key Access</td>
+                <td className="p-2 border border-[#E5E5E5]">No access to any private key</td>
+                <td className="p-2 border border-[#E5E5E5]">Holds private key or delegates to wallet (MetaMask)</td>
               </tr>
               <tr>
-                <td className="p-2 border border-[#e7e3da] font-semibold">Gas Cost to User</td>
-                <td className="p-2 border border-[#e7e3da]">Zero gas (executed locally via <code className="font-mono text-xs">eth_call</code>)</td>
-                <td className="p-2 border border-[#e7e3da]">Consumes gas (mined into blocks)</td>
+                <td className="p-2 border border-[#E5E5E5] font-semibold">Gas Cost to User</td>
+                <td className="p-2 border border-[#E5E5E5]">Zero gas (executed locally via <code className="font-mono text-xs">eth_call</code>)</td>
+                <td className="p-2 border border-[#E5E5E5]">Consumes gas (mined into blocks)</td>
               </tr>
               <tr className="bg-[#fbfaf8]">
-                <td className="p-2 border border-[#e7e3da] font-semibold">Key Methods</td>
-                <td className="p-2 border border-[#e7e3da] font-mono text-xs">getBlockNumber(), getBalance(), call()</td>
-                <td className="p-2 border border-[#e7e3da] font-mono text-xs">sendTransaction(), signMessage(), getAddress()</td>
+                <td className="p-2 border border-[#E5E5E5] font-semibold">Key Methods</td>
+                <td className="p-2 border border-[#E5E5E5] font-mono text-xs">getBlockNumber(), getBalance(), call()</td>
+                <td className="p-2 border border-[#E5E5E5] font-mono text-xs">sendTransaction(), signMessage(), getAddress()</td>
               </tr>
               <tr>
-                <td className="p-2 border border-[#e7e3da] font-semibold">Initialization</td>
-                <td className="p-2 border border-[#e7e3da] font-mono text-xs">new ethers.JsonRpcProvider(rpcUrl)</td>
-                <td className="p-2 border border-[#e7e3da] font-mono text-xs">await browserProvider.getSigner()</td>
+                <td className="p-2 border border-[#E5E5E5] font-semibold">Initialization</td>
+                <td className="p-2 border border-[#E5E5E5] font-mono text-xs">new ethers.JsonRpcProvider(rpcUrl)</td>
+                <td className="p-2 border border-[#E5E5E5] font-mono text-xs">await browserProvider.getSigner()</td>
               </tr>
             </tbody>
           </table>
@@ -1602,7 +1602,7 @@ console.log("Total Supply:", supply);`}</pre>
       </div>
 
       {/* Code Sample */}
-      <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
+      <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
         <pre className="whitespace-pre-wrap">{`import { ethers } from "ethers";
 
 // 1. Read-only Provider (JSON-RPC):
@@ -1621,27 +1621,27 @@ if (window.ethereum) {
   </div>
 
   {/* PART 5: ABI ENCODING AND DECODING */}
-  <div id="part-5" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-5" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 5</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">ABI Encoding &amp; Decoding</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 5</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">ABI Encoding &amp; Decoding</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">5.1 What Is an ABI?</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">5.1 What Is an ABI?</h3>
         <p>
-          The <strong>Application Binary Interface (ABI)</strong> is the standardized specification defining how binary data is passed to and from EVM smart contracts. Because the EVM only understands raw bytecode, JavaScript libraries use the ABI to serialize structured arguments into hexadecimal <code className="bg-[#f6f4ee] px-1 py-0.5 rounded text-xs font-mono">calldata</code> and deserialize raw return bytes into high-level types.
+          The <strong>Application Binary Interface (ABI)</strong> is the standardized specification defining how binary data is passed to and from EVM smart contracts. Because the EVM only understands raw bytecode, JavaScript libraries use the ABI to serialize structured arguments into hexadecimal <code className="bg-[#FAFAFA] px-1 py-0.5 rounded text-xs font-mono">calldata</code> and deserialize raw return bytes into high-level types.
         </p>
       </div>
 
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">5.2 Function Selectors and Calldata Structure</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">5.2 Function Selectors and Calldata Structure</h3>
         <p>
           When calling a contract method, the first 4 bytes of calldata is the <strong>Function Selector</strong>, calculated as:
         </p>
-        <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da] font-mono text-xs sm:text-sm my-2">
-          Function Selector = keccak256(&quot;transfer(address,uint256)&quot;).slice(0, 10) &rarr; <span className="text-[#ea580c] font-bold">0xa9059cbb</span>
+        <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] font-mono text-xs sm:text-sm my-2">
+          Function Selector = keccak256(&quot;transfer(address,uint256)&quot;).slice(0, 10) &rarr; <span className="text-[#C2410C] font-bold">0xa9059cbb</span>
         </div>
         <p className="text-xs text-[#52525b] mt-1">
           <strong>Crucial Rule:</strong> Notice there are <em>no spaces</em> between argument types in the canonical signature string! <code className="text-red-500 font-mono">&quot;transfer(address, uint256)&quot;</code> produces a completely wrong selector hash.
@@ -1649,10 +1649,10 @@ if (window.ethereum) {
       </div>
 
       {/* Calldata Visual Breakdown */}
-      <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto space-y-2">
+      <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto space-y-2">
         <div className="text-amber-400 font-bold">// Anatomy of an ERC-20 transfer(0xDead..., 100 * 1e18) Calldata:</div>
         <div>
-          <span className="text-[#ea580c] font-bold">0xa9059cbb</span>
+          <span className="text-[#C2410C] font-bold">0xa9059cbb</span>
           <span className="text-gray-400"> // [Bytes 0..3] 4-Byte Function Selector for transfer(address,uint256)</span>
         </div>
         <div>
@@ -1666,8 +1666,8 @@ if (window.ethereum) {
       </div>
 
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">5.3 Ethers.js Interface Encoding &amp; Decoding</h3>
-        <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
+        <h3 className="text-lg font-bold text-[#111111] mb-2">5.3 Ethers.js Interface Encoding &amp; Decoding</h3>
+        <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
           <pre className="whitespace-pre-wrap">{`import { ethers } from "ethers";
 
 const iface = new ethers.Interface([
@@ -1687,42 +1687,42 @@ console.log("Decoded Amount:", ethers.formatUnits(decoded[1], 18));`}</pre>
         </div>
       </div>
 
-      <div className="p-3 bg-blue-50 border-l-4 border-blue-500 rounded-r-xl text-xs sm:text-sm text-blue-900">
+      <div className="p-3 bg-[#FAFAFA] border-l-4 border-[#3F3F46] rounded-r-xl text-xs sm:text-sm text-[#111111]">
         <strong>Important Distinction:</strong> ABI encoding is <em>serialization</em>, <strong>not encryption</strong>. Anyone inspecting the mempool or a block explorer can read all parameters, addresses, and transferred values in plaintext.
       </div>
     </div>
   </div>
 
   {/* PART 6: CONTRACT INSTANCES */}
-  <div id="part-6" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-6" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 6</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Contract Instances</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 6</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Contract Instances</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">6.1 What Is a Contract Instance?</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">6.1 What Is a Contract Instance?</h3>
         <p>
           A contract instance is a JavaScript abstraction that maps Solidity function signatures to callable JavaScript methods. Every contract instance is built upon a fundamental triad:
         </p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 my-4">
-          <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da] text-center">
-            <span className="font-bold text-[#ea580c] block text-sm mb-1">1. Contract Address</span>
+          <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] text-center">
+            <span className="font-bold text-[#C2410C] block text-sm mb-1">1. Contract Address</span>
             <span className="text-xs text-[#52525b]">20-byte target on-chain address (<code className="font-mono">0x...</code>)</span>
           </div>
-          <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da] text-center">
-            <span className="font-bold text-[#ea580c] block text-sm mb-1">2. Contract ABI</span>
+          <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] text-center">
+            <span className="font-bold text-[#C2410C] block text-sm mb-1">2. Contract ABI</span>
             <span className="text-xs text-[#52525b]">Human-readable or JSON definition of all functions &amp; events</span>
           </div>
-          <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da] text-center">
-            <span className="font-bold text-[#ea580c] block text-sm mb-1">3. Runner</span>
+          <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] text-center">
+            <span className="font-bold text-[#C2410C] block text-sm mb-1">3. Runner</span>
             <span className="text-xs text-[#52525b]">Provider for read-only calls OR Signer for state writes</span>
           </div>
         </div>
       </div>
 
-      <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
+      <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
         <pre className="whitespace-pre-wrap">{`import { ethers } from "ethers";
 
 // Human-Readable ABI format in Ethers.js:
@@ -1748,41 +1748,41 @@ const tokenReadWrite = new ethers.Contract(contractAddress, abi, signer);`}</pre
   </div>
 
   {/* PART 7: READING SMART CONTRACT STATE */}
-  <div id="part-7" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-7" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 7</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Reading Smart Contract State</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 7</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Reading Smart Contract State</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">7.1 What Is a Read Operation?</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">7.1 What Is a Read Operation?</h3>
         <p>
-          A read operation executes smart contract logic locally against a node&apos;s current state trie using the <code className="bg-[#f6f4ee] px-1 py-0.5 rounded text-xs font-mono">eth_call</code> RPC method. It incurs <strong>zero gas cost</strong> to the caller, creates no on-chain transaction hash, and does not require wallet signature popups.
+          A read operation executes smart contract logic locally against a node&apos;s current state trie using the <code className="bg-[#FAFAFA] px-1 py-0.5 rounded text-xs font-mono">eth_call</code> RPC method. It incurs <strong>zero gas cost</strong> to the caller, creates no on-chain transaction hash, and does not require wallet signature popups.
         </p>
       </div>
 
       {/* Read vs Write Table */}
       <div className="overflow-x-auto">
-        <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#e7e3da]">
+        <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#E5E5E5]">
           <thead>
-            <tr className="bg-[#f6f4ee] text-[#18181b]">
-              <th className="p-2.5 border border-[#e7e3da] font-bold">Dimension</th>
-              <th className="p-2.5 border border-[#e7e3da] font-bold text-emerald-700">Read Operation (eth_call)</th>
-              <th className="p-2.5 border border-[#e7e3da] font-bold text-amber-700">Write Transaction (eth_sendRawTransaction)</th>
+            <tr className="bg-[#FAFAFA] text-[#111111]">
+              <th className="p-2.5 border border-[#E5E5E5] font-bold">Dimension</th>
+              <th className="p-2.5 border border-[#E5E5E5] font-bold text-emerald-700">Read Operation (eth_call)</th>
+              <th className="p-2.5 border border-[#E5E5E5] font-bold text-amber-700">Write Transaction (eth_sendRawTransaction)</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td className="p-2 border border-[#e7e3da] font-semibold">State Mutation</td><td className="p-2 border border-[#e7e3da]">Purely read-only; no state changes persisted</td><td className="p-2 border border-[#e7e3da]">Mutates persistent storage slots in Ethereum state</td></tr>
-            <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold">Gas Cost</td><td className="p-2 border border-[#e7e3da]">Free (costs zero ETH to user)</td><td className="p-2 border border-[#e7e3da]">Requires ETH to pay Base Fee + Priority Fee</td></tr>
-            <tr><td className="p-2 border border-[#e7e3da] font-semibold">Wallet Approval</td><td className="p-2 border border-[#e7e3da]">None; executed silently by RPC node</td><td className="p-2 border border-[#e7e3da]">User must confirm transaction in wallet modal</td></tr>
-            <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold">Latency</td><td className="p-2 border border-[#e7e3da]">Instant (~100-300ms network round-trip)</td><td className="p-2 border border-[#e7e3da]">Block inclusion time (approx. 12 seconds on L1)</td></tr>
-            <tr><td className="p-2 border border-[#e7e3da] font-semibold">Solidity Modifiers</td><td className="p-2 border border-[#e7e3da] font-mono text-xs">view, pure</td><td className="p-2 border border-[#e7e3da] font-mono text-xs">nonpayable, payable</td></tr>
+            <tr><td className="p-2 border border-[#E5E5E5] font-semibold">State Mutation</td><td className="p-2 border border-[#E5E5E5]">Purely read-only; no state changes persisted</td><td className="p-2 border border-[#E5E5E5]">Mutates persistent storage slots in Ethereum state</td></tr>
+            <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold">Gas Cost</td><td className="p-2 border border-[#E5E5E5]">Free (costs zero ETH to user)</td><td className="p-2 border border-[#E5E5E5]">Requires ETH to pay Base Fee + Priority Fee</td></tr>
+            <tr><td className="p-2 border border-[#E5E5E5] font-semibold">Wallet Approval</td><td className="p-2 border border-[#E5E5E5]">None; executed silently by RPC node</td><td className="p-2 border border-[#E5E5E5]">User must confirm transaction in wallet modal</td></tr>
+            <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold">Latency</td><td className="p-2 border border-[#E5E5E5]">Instant (~100-300ms network round-trip)</td><td className="p-2 border border-[#E5E5E5]">Block inclusion time (approx. 12 seconds on L1)</td></tr>
+            <tr><td className="p-2 border border-[#E5E5E5] font-semibold">Solidity Modifiers</td><td className="p-2 border border-[#E5E5E5] font-mono text-xs">view, pure</td><td className="p-2 border border-[#E5E5E5] font-mono text-xs">nonpayable, payable</td></tr>
           </tbody>
         </table>
       </div>
 
-      <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
+      <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
         <pre className="whitespace-pre-wrap">{`// Read Operations in Ethers.js:
 const supply = await token.totalSupply();
 console.log("Total Supply:", ethers.formatUnits(supply, 18));
@@ -1799,21 +1799,21 @@ console.log("Token #42 Owner:", owner);`}</pre>
   </div>
 
   {/* PART 8: WRITING SMART CONTRACT TRANSACTIONS */}
-  <div id="part-8" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-8" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 8</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Writing Smart Contract Transactions</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 8</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Writing Smart Contract Transactions</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">8.1 What Is a Write Operation?</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">8.1 What Is a Write Operation?</h3>
         <p>
           A write operation invokes state-modifying smart contract logic (e.g. transfers, approvals, minting, or DAO voting). Write calls require an active Signer to construct, sign, and broadcast an Ethereum transaction to the mempool.
         </p>
       </div>
 
-      <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
+      <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
         <pre className="whitespace-pre-wrap">{`// Write Transaction Lifecycle with Ethers.js v6:
 const provider = new ethers.BrowserProvider(window.ethereum);
 const signer = await provider.getSigner();
@@ -1844,51 +1844,51 @@ console.log("Status:", receipt.status === 1 ? "SUCCESS" : "REVERTED");`}</pre>
       </div>
 
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">8.2 EIP-1559 Transaction Anatomy</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">8.2 EIP-1559 Transaction Anatomy</h3>
         <p className="text-sm">Modern Ethereum transactions contain nine fundamental fields:</p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-2 font-mono text-xs">
-          <div className="p-2 bg-[#f6f4ee] rounded border border-[#e7e3da]"><span className="font-bold text-[#ea580c]">from:</span> Sender address</div>
-          <div className="p-2 bg-[#f6f4ee] rounded border border-[#e7e3da]"><span className="font-bold text-[#ea580c]">to:</span> Contract address</div>
-          <div className="p-2 bg-[#f6f4ee] rounded border border-[#e7e3da]"><span className="font-bold text-[#ea580c]">value:</span> ETH sent in Wei</div>
-          <div className="p-2 bg-[#f6f4ee] rounded border border-[#e7e3da]"><span className="font-bold text-[#ea580c]">nonce:</span> Outbound tx count</div>
-          <div className="p-2 bg-[#f6f4ee] rounded border border-[#e7e3da]"><span className="font-bold text-[#ea580c]">gasLimit:</span> Max gas units allowed</div>
-          <div className="p-2 bg-[#f6f4ee] rounded border border-[#e7e3da]"><span className="font-bold text-[#ea580c]">maxFeePerGas:</span> Max fee cap (Wei)</div>
-          <div className="p-2 bg-[#f6f4ee] rounded border border-[#e7e3da]"><span className="font-bold text-[#ea580c]">maxPriorityFee:</span> Tip for validator</div>
-          <div className="p-2 bg-[#f6f4ee] rounded border border-[#e7e3da]"><span className="font-bold text-[#ea580c]">chainId:</span> EIP-155 replay guard</div>
-          <div className="p-2 bg-[#f6f4ee] rounded border border-[#e7e3da]"><span className="font-bold text-[#ea580c]">data:</span> Encoded ABI calldata</div>
+          <div className="p-2 bg-[#FAFAFA] rounded border border-[#E5E5E5]"><span className="font-bold text-[#C2410C]">from:</span> Sender address</div>
+          <div className="p-2 bg-[#FAFAFA] rounded border border-[#E5E5E5]"><span className="font-bold text-[#C2410C]">to:</span> Contract address</div>
+          <div className="p-2 bg-[#FAFAFA] rounded border border-[#E5E5E5]"><span className="font-bold text-[#C2410C]">value:</span> ETH sent in Wei</div>
+          <div className="p-2 bg-[#FAFAFA] rounded border border-[#E5E5E5]"><span className="font-bold text-[#C2410C]">nonce:</span> Outbound tx count</div>
+          <div className="p-2 bg-[#FAFAFA] rounded border border-[#E5E5E5]"><span className="font-bold text-[#C2410C]">gasLimit:</span> Max gas units allowed</div>
+          <div className="p-2 bg-[#FAFAFA] rounded border border-[#E5E5E5]"><span className="font-bold text-[#C2410C]">maxFeePerGas:</span> Max fee cap (Wei)</div>
+          <div className="p-2 bg-[#FAFAFA] rounded border border-[#E5E5E5]"><span className="font-bold text-[#C2410C]">maxPriorityFee:</span> Tip for validator</div>
+          <div className="p-2 bg-[#FAFAFA] rounded border border-[#E5E5E5]"><span className="font-bold text-[#C2410C]">chainId:</span> EIP-155 replay guard</div>
+          <div className="p-2 bg-[#FAFAFA] rounded border border-[#E5E5E5]"><span className="font-bold text-[#C2410C]">data:</span> Encoded ABI calldata</div>
         </div>
       </div>
     </div>
   </div>
 
   {/* PART 9: EVENT SUBSCRIPTIONS & LISTENING */}
-  <div id="part-9" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-9" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 9</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Event Subscriptions &amp; Blockchain Logs</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 9</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Event Subscriptions &amp; Blockchain Logs</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">9.1 What Is a Smart Contract Event?</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">9.1 What Is a Smart Contract Event?</h3>
         <p>
-          Events in Solidity write data into the EVM&apos;s transaction logs. Smart contracts cannot read logs (they have no EVM opcode for inspecting historical logs), but external frontends, indexers (The Graph), and RPC clients read them via <code className="bg-[#f6f4ee] px-1 py-0.5 rounded text-xs font-mono">eth_getLogs</code>.
+          Events in Solidity write data into the EVM&apos;s transaction logs. Smart contracts cannot read logs (they have no EVM opcode for inspecting historical logs), but external frontends, indexers (The Graph), and RPC clients read them via <code className="bg-[#FAFAFA] px-1 py-0.5 rounded text-xs font-mono">eth_getLogs</code>.
         </p>
       </div>
 
       <div>
-        <h4 className="font-bold text-[#18181b] mb-2">9.2 Event Topics vs. Data</h4>
-        <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da] font-mono text-xs mb-3">
+        <h4 className="font-bold text-[#111111] mb-2">9.2 Event Topics vs. Data</h4>
+        <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] font-mono text-xs mb-3">
           event Transfer(address indexed from, address indexed to, uint256 value);
         </div>
         <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm">
           <li><strong>Topic 0:</strong> Keccak-256 hash of the event signature: <code className="font-mono">keccak256(&quot;Transfer(address,address,uint256)&quot;)</code>.</li>
-          <li><strong>Topic 1 &amp; Topic 2:</strong> Up to 3 parameters marked <code className="font-mono text-[#ea580c]">indexed</code> are stored directly in topics, allowing instant hash-based indexing and filtering.</li>
+          <li><strong>Topic 1 &amp; Topic 2:</strong> Up to 3 parameters marked <code className="font-mono text-[#C2410C]">indexed</code> are stored directly in topics, allowing instant hash-based indexing and filtering.</li>
           <li><strong>Data Field:</strong> Non-indexed parameters (e.g. <code className="font-mono">uint256 value</code>) are concatenated and stored in the log data section.</li>
         </ul>
       </div>
 
-      <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
+      <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
         <pre className="whitespace-pre-wrap">{`// Listening to Events with Ethers.js in React:
 useEffect(() => {
   const token = new ethers.Contract(tokenAddress, [
@@ -1916,21 +1916,21 @@ useEffect(() => {
 
       {/* HTTP vs WebSocket RPC Table */}
       <div>
-        <h4 className="font-bold text-[#18181b] mb-2">Transport Comparison: HTTP vs. WebSocket RPC</h4>
+        <h4 className="font-bold text-[#111111] mb-2">Transport Comparison: HTTP vs. WebSocket RPC</h4>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#e7e3da]">
+          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#E5E5E5]">
             <thead>
-              <tr className="bg-[#f6f4ee] text-[#18181b]">
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Feature</th>
-                <th className="p-2.5 border border-[#e7e3da] font-bold">HTTP RPC</th>
-                <th className="p-2.5 border border-[#e7e3da] font-bold text-[#ea580c]">WebSocket RPC (WSS)</th>
+              <tr className="bg-[#FAFAFA] text-[#111111]">
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Feature</th>
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">HTTP RPC</th>
+                <th className="p-2.5 border border-[#E5E5E5] font-bold text-[#C2410C]">WebSocket RPC (WSS)</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td className="p-2 border border-[#e7e3da] font-semibold">Connection Lifecycle</td><td className="p-2 border border-[#e7e3da]">Stateless, per-request TCP handshakes</td><td className="p-2 border border-[#e7e3da]">Persistent, bi-directional socket</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold">Event Streaming</td><td className="p-2 border border-[#e7e3da]">Requires frequent polling via <code className="font-mono text-xs">eth_getLogs</code></td><td className="p-2 border border-[#e7e3da]">Instant push notifications via <code className="font-mono text-xs">eth_subscribe</code></td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-semibold">Reconnection Handling</td><td className="p-2 border border-[#e7e3da]">Simple standard HTTP retries</td><td className="p-2 border border-[#e7e3da]">Requires socket heartbeats and historical backfills</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold">Infrastructure Cost</td><td className="p-2 border border-[#e7e3da]">Easily cached by CDNs and load balancers</td><td className="p-2 border border-[#e7e3da]">Stateful; higher provider costs and socket quotas</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-semibold">Connection Lifecycle</td><td className="p-2 border border-[#E5E5E5]">Stateless, per-request TCP handshakes</td><td className="p-2 border border-[#E5E5E5]">Persistent, bi-directional socket</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold">Event Streaming</td><td className="p-2 border border-[#E5E5E5]">Requires frequent polling via <code className="font-mono text-xs">eth_getLogs</code></td><td className="p-2 border border-[#E5E5E5]">Instant push notifications via <code className="font-mono text-xs">eth_subscribe</code></td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-semibold">Reconnection Handling</td><td className="p-2 border border-[#E5E5E5]">Simple standard HTTP retries</td><td className="p-2 border border-[#E5E5E5]">Requires socket heartbeats and historical backfills</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold">Infrastructure Cost</td><td className="p-2 border border-[#E5E5E5]">Easily cached by CDNs and load balancers</td><td className="p-2 border border-[#E5E5E5]">Stateful; higher provider costs and socket quotas</td></tr>
             </tbody>
           </table>
         </div>
@@ -1939,47 +1939,47 @@ useEffect(() => {
   </div>
 
   {/* PART 10: VIEM ARCHITECTURE */}
-  <div id="part-10" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-10" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 10</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Viem Architecture &amp; TypeScript Integration</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 10</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Viem Architecture &amp; TypeScript Integration</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">10.1 What Is Viem?</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">10.1 What Is Viem?</h3>
         <p>
           <strong>Viem</strong> is a next-generation TypeScript interface for Ethereum developed by Awmoo (wevm team, creators of Wagmi). It delivers unmatched developer experience through modular functional clients, lightweight tree-shakeable bundles, and compile-time ABI type inference.
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="p-4 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-          <h4 className="font-bold text-[#18181b] text-sm mb-2">Viem Clients</h4>
+        <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+          <h4 className="font-bold text-[#111111] text-sm mb-2">Viem Clients</h4>
           <ul className="text-xs space-y-2">
             <li><strong>Public Client:</strong> Exposes read-only JSON-RPC actions (<code className="font-mono">getBlockNumber</code>, <code className="font-mono">readContract</code>, <code className="font-mono">getLogs</code>).</li>
             <li><strong>Wallet Client:</strong> Wraps accounts to sign data and broadcast transactions (<code className="font-mono">sendTransaction</code>, <code className="font-mono">writeContract</code>).</li>
             <li><strong>Test Client:</strong> Controls local testnets (Anvil/Hardhat) with mining control and state impersonation.</li>
           </ul>
         </div>
-        <div className="p-4 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-          <h4 className="font-bold text-[#18181b] text-sm mb-2">Viem Transports</h4>
+        <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+          <h4 className="font-bold text-[#111111] text-sm mb-2">Viem Transports</h4>
           <ul className="text-xs space-y-2">
-            <li><code className="font-mono font-bold text-[#ea580c]">http()</code>: Standard HTTP JSON-RPC endpoint.</li>
-            <li><code className="font-mono font-bold text-[#ea580c]">webSocket()</code>: Persistent WebSocket connection for instant subscriptions.</li>
-            <li><code className="font-mono font-bold text-[#ea580c]">custom(window.ethereum)</code>: EIP-1193 browser wallet bridge.</li>
+            <li><code className="font-mono font-bold text-[#C2410C]">http()</code>: Standard HTTP JSON-RPC endpoint.</li>
+            <li><code className="font-mono font-bold text-[#C2410C]">webSocket()</code>: Persistent WebSocket connection for instant subscriptions.</li>
+            <li><code className="font-mono font-bold text-[#C2410C]">custom(window.ethereum)</code>: EIP-1193 browser wallet bridge.</li>
           </ul>
         </div>
       </div>
 
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">10.4 The Power of &quot;as const&quot; ABI Type Inference</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">10.4 The Power of &quot;as const&quot; ABI Type Inference</h3>
         <p>
-          In Viem, appending <code className="bg-[#f6f4ee] px-1 py-0.5 rounded text-xs font-mono font-bold text-[#ea580c]">as const</code> to your ABI definition allows TypeScript to infer exact parameter types and return types:
+          In Viem, appending <code className="bg-[#FAFAFA] px-1 py-0.5 rounded text-xs font-mono font-bold text-[#C2410C]">as const</code> to your ABI definition allows TypeScript to infer exact parameter types and return types:
         </p>
       </div>
 
-      <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
+      <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
         <pre className="whitespace-pre-wrap">{`import { createPublicClient, createWalletClient, http, custom, parseEther } from "viem";
 import { sepolia } from "viem/chains";
 
@@ -2030,43 +2030,43 @@ const txHash = await walletClient.writeContract({
   </div>
 
   {/* PART 11: WEB3.JS VS ETHERS.JS VS VIEM */}
-  <div id="part-11" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-11" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 11</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Comprehensive Library Comparison</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 11</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Comprehensive Library Comparison</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">11.1 Nine-Dimension Architecture Matrix</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">11.1 Nine-Dimension Architecture Matrix</h3>
         <p className="text-sm mb-3">Compare the three major Ethereum JavaScript ecosystems across every production criterion:</p>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#e7e3da]">
+          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#E5E5E5]">
             <thead>
-              <tr className="bg-[#f6f4ee] text-[#18181b]">
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Criterion</th>
-                <th className="p-2.5 border border-[#e7e3da] font-bold text-gray-500">Web3.js (Legacy)</th>
-                <th className="p-2.5 border border-[#e7e3da] font-bold text-blue-700">Ethers.js (v6)</th>
-                <th className="p-2.5 border border-[#e7e3da] font-bold text-[#ea580c]">Viem (Modern Standard)</th>
+              <tr className="bg-[#FAFAFA] text-[#111111]">
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Criterion</th>
+                <th className="p-2.5 border border-[#E5E5E5] font-bold text-gray-500">Web3.js (Legacy)</th>
+                <th className="p-2.5 border border-[#E5E5E5] font-bold text-[#111111]">Ethers.js (v6)</th>
+                <th className="p-2.5 border border-[#E5E5E5] font-bold text-[#C2410C]">Viem (Modern Standard)</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td className="p-2 border border-[#e7e3da] font-semibold">Primary Paradigm</td><td className="p-2 border border-[#e7e3da]">Monolithic OOP with sub-packages</td><td className="p-2 border border-[#e7e3da]">Class hierarchy (Provider, Signer, Contract)</td><td className="p-2 border border-[#e7e3da]">Functional, composable clients &amp; actions</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold">TypeScript Integration</td><td className="p-2 border border-[#e7e3da]">Added post-hoc in v4</td><td className="p-2 border border-[#e7e3da]">Built-in strong typing</td><td className="p-2 border border-[#e7e3da]">TypeScript-first; native <code className="font-mono text-xs">as const</code> ABI inference</td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-semibold">Bundle Size &amp; Tree Shaking</td><td className="p-2 border border-[#e7e3da] text-red-600">Heavy (&gt;300 KB gzipped)</td><td className="p-2 border border-[#e7e3da]">Moderate (~80-120 KB)</td><td className="p-2 border border-[#e7e3da] text-emerald-600 font-semibold">Ultra-lean (~35 KB modular tree-shaken)</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold">Big Integer Handling</td><td className="p-2 border border-[#e7e3da]">BN.js / BigInt in v4</td><td className="p-2 border border-[#e7e3da]">Native JavaScript <code className="font-mono text-xs">BigInt</code></td><td className="p-2 border border-[#e7e3da]">Native JavaScript <code className="font-mono text-xs">BigInt</code></td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-semibold">React Hook Ecosystem</td><td className="p-2 border border-[#e7e3da]">None official</td><td className="p-2 border border-[#e7e3da]">Community hooks (use-ethers)</td><td className="p-2 border border-[#e7e3da] text-[#ea580c] font-semibold">Official engine behind Wagmi &amp; RainbowKit</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold">Contract Execution Style</td><td className="p-2 border border-[#e7e3da] font-mono text-xs">contract.methods.foo().call()</td><td className="p-2 border border-[#e7e3da] font-mono text-xs">contract.foo()</td><td className="p-2 border border-[#e7e3da] font-mono text-xs">publicClient.readContract(...)</td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-semibold">Wallet Delegation</td><td className="p-2 border border-[#e7e3da]">Direct window.ethereum provider</td><td className="p-2 border border-[#e7e3da]">BrowserProvider / Signer abstraction</td><td className="p-2 border border-[#e7e3da]">custom(window.ethereum) transport</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold">Execution Speed</td><td className="p-2 border border-[#e7e3da]">Baseline</td><td className="p-2 border border-[#e7e3da]">Fast</td><td className="p-2 border border-[#e7e3da] text-emerald-600 font-semibold">Fastest (optimized micro-serializers)</td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-semibold">2026 Production Recommendation</td><td className="p-2 border border-[#e7e3da] text-red-600 font-bold">Sunset (Migration only)</td><td className="p-2 border border-[#e7e3da] text-blue-700 font-bold">Production Mature</td><td className="p-2 border border-[#e7e3da] text-[#ea580c] font-bold">Recommended Standard</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-semibold">Primary Paradigm</td><td className="p-2 border border-[#E5E5E5]">Monolithic OOP with sub-packages</td><td className="p-2 border border-[#E5E5E5]">Class hierarchy (Provider, Signer, Contract)</td><td className="p-2 border border-[#E5E5E5]">Functional, composable clients &amp; actions</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold">TypeScript Integration</td><td className="p-2 border border-[#E5E5E5]">Added post-hoc in v4</td><td className="p-2 border border-[#E5E5E5]">Built-in strong typing</td><td className="p-2 border border-[#E5E5E5]">TypeScript-first; native <code className="font-mono text-xs">as const</code> ABI inference</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-semibold">Bundle Size &amp; Tree Shaking</td><td className="p-2 border border-[#E5E5E5] text-red-600">Heavy (&gt;300 KB gzipped)</td><td className="p-2 border border-[#E5E5E5]">Moderate (~80-120 KB)</td><td className="p-2 border border-[#E5E5E5] text-emerald-600 font-semibold">Ultra-lean (~35 KB modular tree-shaken)</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold">Big Integer Handling</td><td className="p-2 border border-[#E5E5E5]">BN.js / BigInt in v4</td><td className="p-2 border border-[#E5E5E5]">Native JavaScript <code className="font-mono text-xs">BigInt</code></td><td className="p-2 border border-[#E5E5E5]">Native JavaScript <code className="font-mono text-xs">BigInt</code></td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-semibold">React Hook Ecosystem</td><td className="p-2 border border-[#E5E5E5]">None official</td><td className="p-2 border border-[#E5E5E5]">Community hooks (use-ethers)</td><td className="p-2 border border-[#E5E5E5] text-[#C2410C] font-semibold">Official engine behind Wagmi &amp; RainbowKit</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold">Contract Execution Style</td><td className="p-2 border border-[#E5E5E5] font-mono text-xs">contract.methods.foo().call()</td><td className="p-2 border border-[#E5E5E5] font-mono text-xs">contract.foo()</td><td className="p-2 border border-[#E5E5E5] font-mono text-xs">publicClient.readContract(...)</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-semibold">Wallet Delegation</td><td className="p-2 border border-[#E5E5E5]">Direct window.ethereum provider</td><td className="p-2 border border-[#E5E5E5]">BrowserProvider / Signer abstraction</td><td className="p-2 border border-[#E5E5E5]">custom(window.ethereum) transport</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold">Execution Speed</td><td className="p-2 border border-[#E5E5E5]">Baseline</td><td className="p-2 border border-[#E5E5E5]">Fast</td><td className="p-2 border border-[#E5E5E5] text-emerald-600 font-semibold">Fastest (optimized micro-serializers)</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-semibold">2026 Production Recommendation</td><td className="p-2 border border-[#E5E5E5] text-red-600 font-bold">Sunset (Migration only)</td><td className="p-2 border border-[#E5E5E5] text-[#111111] font-bold">Production Mature</td><td className="p-2 border border-[#E5E5E5] text-[#C2410C] font-bold">Recommended Standard</td></tr>
             </tbody>
           </table>
         </div>
       </div>
 
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">11.2 Architectural Decision Framework</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">11.2 Architectural Decision Framework</h3>
         <p className="text-sm">When architecting new blockchain software, follow this concrete rule of thumb:</p>
         <ul className="list-disc pl-5 space-y-1.5 mt-2 text-sm">
           <li><strong>Choose Viem:</strong> For greenfield React / Next.js applications, TypeScript-first stacks, and when using Wagmi or RainbowKit.</li>
@@ -2078,21 +2078,21 @@ const txHash = await walletClient.writeContract({
   </div>
 
   {/* PART 12: WALLET INTEGRATION */}
-  <div id="part-12" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-12" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 12</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Wallet Integration &amp; EIP-1193</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 12</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Wallet Integration &amp; EIP-1193</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">12.1 EIP-1193 Ethereum Provider Standard</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">12.1 EIP-1193 Ethereum Provider Standard</h3>
         <p>
-          Browser extensions like MetaMask inject a global JavaScript object at <code className="bg-[#f6f4ee] px-1 py-0.5 rounded text-xs font-mono">window.ethereum</code> complying with the <strong>EIP-1193</strong> standard. It provides a single universal interface method: <code className="bg-[#f6f4ee] px-1 py-0.5 rounded text-xs font-mono">ethereum.request({`{ method, params }`})</code>.
+          Browser extensions like MetaMask inject a global JavaScript object at <code className="bg-[#FAFAFA] px-1 py-0.5 rounded text-xs font-mono">window.ethereum</code> complying with the <strong>EIP-1193</strong> standard. It provides a single universal interface method: <code className="bg-[#FAFAFA] px-1 py-0.5 rounded text-xs font-mono">ethereum.request({`{ method, params }`})</code>.
         </p>
       </div>
 
-      <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
+      <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
         <pre className="whitespace-pre-wrap">{`// Robust MetaMask Connection with Event Listeners:
 async function connectWallet() {
   if (!window.ethereum) {
@@ -2145,19 +2145,19 @@ useEffect(() => {
   </div>
 
   {/* PART 13: GAS ESTIMATION */}
-  <div id="part-13" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-13" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 13</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Gas Estimation &amp; EIP-1559 Economics</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 13</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Gas Estimation &amp; EIP-1559 Economics</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">13.1 EIP-1559 Fee Calculation Formula</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">13.1 EIP-1559 Fee Calculation Formula</h3>
         <p>
           Since the London Hardfork (EIP-1559), transaction fees are calculated dynamically based on network congestion:
         </p>
-        <div className="p-4 bg-[#f6f4ee] rounded-xl border border-[#e7e3da] font-mono text-xs sm:text-sm my-3 space-y-1">
+        <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] font-mono text-xs sm:text-sm my-3 space-y-1">
           <div>Transaction Fee = Gas Used &times; Effective Gas Price</div>
           <div className="text-[#52525b]">Effective Gas Price = min(baseFee + priorityFee, maxFeePerGas)</div>
         </div>
@@ -2168,8 +2168,8 @@ useEffect(() => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs">
-          <div className="text-blue-400 font-bold mb-2">// Ethers.js v6 Gas Estimation</div>
+        <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs">
+          <div className="text-neutral-300 font-bold mb-2">// Ethers.js v6 Gas Estimation</div>
           <pre className="whitespace-pre-wrap">{`const estimatedGas = await contract
   .transfer
   .estimateGas(recipient, amount);
@@ -2177,8 +2177,8 @@ useEffect(() => {
 // Add 20% safety margin for fluctuating contract state:
 const safeGasLimit = (estimatedGas * 120n) / 100n;`}</pre>
         </div>
-        <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs">
-          <div className="text-[#ea580c] font-bold mb-2">// Viem Gas Estimation</div>
+        <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs">
+          <div className="text-[#C2410C] font-bold mb-2">// Viem Gas Estimation</div>
           <pre className="whitespace-pre-wrap">{`const estimatedGas = await publicClient
   .estimateContractGas({
     address: tokenAddress,
@@ -2197,41 +2197,41 @@ const safeGasLimit = (estimatedGas * 120n) / 100n;`}</pre>
   </div>
 
   {/* PART 14: TRANSACTION RECEIPT HANDLING */}
-  <div id="part-14" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-14" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 14</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Transaction Receipt Handling</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 14</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Transaction Receipt Handling</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">14.1 Anatomy of a Transaction Receipt</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">14.1 Anatomy of a Transaction Receipt</h3>
         <p>
           A transaction receipt is generated only after a transaction has been successfully included in an execution block. Receipts provide conclusive diagnostic data:
         </p>
         <div className="overflow-x-auto mt-3">
-          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#e7e3da]">
+          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#E5E5E5]">
             <thead>
-              <tr className="bg-[#f6f4ee] text-[#18181b]">
-                <th className="p-2 border border-[#e7e3da] font-bold">Field</th>
-                <th className="p-2 border border-[#e7e3da] font-bold">Meaning</th>
-                <th className="p-2 border border-[#e7e3da] font-bold">Significance</th>
+              <tr className="bg-[#FAFAFA] text-[#111111]">
+                <th className="p-2 border border-[#E5E5E5] font-bold">Field</th>
+                <th className="p-2 border border-[#E5E5E5] font-bold">Meaning</th>
+                <th className="p-2 border border-[#E5E5E5] font-bold">Significance</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td className="p-2 border border-[#e7e3da] font-mono font-semibold">status</td><td className="p-2 border border-[#e7e3da]">1 (Success) or 0 (Reverted)</td><td className="p-2 border border-[#e7e3da] font-semibold text-emerald-700">1 = execution succeeded; 0 = state reverted</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-mono font-semibold">blockNumber</td><td className="p-2 border border-[#e7e3da]">Block index</td><td className="p-2 border border-[#e7e3da]">Used to calculate current confirmation count</td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-mono font-semibold">gasUsed</td><td className="p-2 border border-[#e7e3da]">Actual gas units consumed</td><td className="p-2 border border-[#e7e3da]">Multiply by effectiveGasPrice to get total ETH paid</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-mono font-semibold">logs</td><td className="p-2 border border-[#e7e3da]">Array of emitted event logs</td><td className="p-2 border border-[#e7e3da]">Contains token transfers, mint IDs, and internal events</td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-mono font-semibold">contractAddress</td><td className="p-2 border border-[#e7e3da]">Deployed contract address</td><td className="p-2 border border-[#e7e3da]">Present only if the transaction was a contract deployment</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-mono font-semibold">status</td><td className="p-2 border border-[#E5E5E5]">1 (Success) or 0 (Reverted)</td><td className="p-2 border border-[#E5E5E5] font-semibold text-emerald-700">1 = execution succeeded; 0 = state reverted</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-mono font-semibold">blockNumber</td><td className="p-2 border border-[#E5E5E5]">Block index</td><td className="p-2 border border-[#E5E5E5]">Used to calculate current confirmation count</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-mono font-semibold">gasUsed</td><td className="p-2 border border-[#E5E5E5]">Actual gas units consumed</td><td className="p-2 border border-[#E5E5E5]">Multiply by effectiveGasPrice to get total ETH paid</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-mono font-semibold">logs</td><td className="p-2 border border-[#E5E5E5]">Array of emitted event logs</td><td className="p-2 border border-[#E5E5E5]">Contains token transfers, mint IDs, and internal events</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-mono font-semibold">contractAddress</td><td className="p-2 border border-[#E5E5E5]">Deployed contract address</td><td className="p-2 border border-[#E5E5E5]">Present only if the transaction was a contract deployment</td></tr>
             </tbody>
           </table>
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs">
-          <div className="text-blue-400 font-bold mb-2">// Ethers.js v6 Receipt Handling</div>
+        <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs">
+          <div className="text-neutral-300 font-bold mb-2">// Ethers.js v6 Receipt Handling</div>
           <pre className="whitespace-pre-wrap">{`const tx = await contract.transfer(to, amt);
 const receipt = await tx.wait(1); // wait for 1 confirmation
 if (receipt.status === 1) {
@@ -2240,8 +2240,8 @@ if (receipt.status === 1) {
   console.error("Transaction reverted on-chain");
 }`}</pre>
         </div>
-        <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs">
-          <div className="text-[#ea580c] font-bold mb-2">// Viem Receipt Handling</div>
+        <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs">
+          <div className="text-[#C2410C] font-bold mb-2">// Viem Receipt Handling</div>
           <pre className="whitespace-pre-wrap">{`const hash = await walletClient.writeContract(...);
 const receipt = await publicClient
   .waitForTransactionReceipt({ hash });
@@ -2254,15 +2254,15 @@ if (receipt.status === "success") {
   </div>
 
   {/* PART 15: RPC PROVIDER CONFIGURATION */}
-  <div id="part-15" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-15" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 15</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">RPC Provider Configuration &amp; Security</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 15</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">RPC Provider Configuration &amp; Security</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">15.1 Choosing an Infrastructure Provider</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">15.1 Choosing an Infrastructure Provider</h3>
         <p>
           RPC providers run scalable, globally distributed clusters of Ethereum execution and consensus clients. Without an RPC provider, web browsers cannot query blockchain data.
         </p>
@@ -2270,33 +2270,33 @@ if (receipt.status === "success") {
 
       {/* Provider Matrix */}
       <div className="overflow-x-auto">
-        <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#e7e3da]">
+        <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#E5E5E5]">
           <thead>
-            <tr className="bg-[#f6f4ee] text-[#18181b]">
-              <th className="p-2.5 border border-[#e7e3da] font-bold">Provider Tier</th>
-              <th className="p-2.5 border border-[#e7e3da] font-bold">Examples</th>
-              <th className="p-2.5 border border-[#e7e3da] font-bold">Pros</th>
-              <th className="p-2.5 border border-[#e7e3da] font-bold">Cons</th>
+            <tr className="bg-[#FAFAFA] text-[#111111]">
+              <th className="p-2.5 border border-[#E5E5E5] font-bold">Provider Tier</th>
+              <th className="p-2.5 border border-[#E5E5E5] font-bold">Examples</th>
+              <th className="p-2.5 border border-[#E5E5E5] font-bold">Pros</th>
+              <th className="p-2.5 border border-[#E5E5E5] font-bold">Cons</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td className="p-2 border border-[#e7e3da] font-semibold">Public Community RPCs</td>
-              <td className="p-2 border border-[#e7e3da]">LlamaNodes, Cloudflare, Ankr Public</td>
-              <td className="p-2 border border-[#e7e3da]">Zero sign-up, free, ideal for quick testing</td>
-              <td className="p-2 border border-[#e7e3da] text-red-600">Strict rate limits, frequent 429 errors, no SLA</td>
+              <td className="p-2 border border-[#E5E5E5] font-semibold">Public Community RPCs</td>
+              <td className="p-2 border border-[#E5E5E5]">LlamaNodes, Cloudflare, Ankr Public</td>
+              <td className="p-2 border border-[#E5E5E5]">Zero sign-up, free, ideal for quick testing</td>
+              <td className="p-2 border border-[#E5E5E5] text-red-600">Strict rate limits, frequent 429 errors, no SLA</td>
             </tr>
             <tr className="bg-[#fbfaf8]">
-              <td className="p-2 border border-[#e7e3da] font-semibold">Commercial Hosted Nodes</td>
-              <td className="p-2 border border-[#e7e3da]">Alchemy, Infura, QuickNode</td>
-              <td className="p-2 border border-[#e7e3da]">High throughput, WebSocket streams, archive state</td>
-              <td className="p-2 border border-[#e7e3da]">Usage-based fees, centralized infrastructure risk</td>
+              <td className="p-2 border border-[#E5E5E5] font-semibold">Commercial Hosted Nodes</td>
+              <td className="p-2 border border-[#E5E5E5]">Alchemy, Infura, QuickNode</td>
+              <td className="p-2 border border-[#E5E5E5]">High throughput, WebSocket streams, archive state</td>
+              <td className="p-2 border border-[#E5E5E5]">Usage-based fees, centralized infrastructure risk</td>
             </tr>
             <tr>
-              <td className="p-2 border border-[#e7e3da] font-semibold">Self-Hosted Dedicated Nodes</td>
-              <td className="p-2 border border-[#e7e3da]">Geth + Lighthouse on AWS / Bare Metal</td>
-              <td className="p-2 border border-[#e7e3da]">Complete sovereign privacy, zero rate limits</td>
-              <td className="p-2 border border-[#e7e3da]">Requires 2TB+ NVMe SSD, DevOps maintenance</td>
+              <td className="p-2 border border-[#E5E5E5] font-semibold">Self-Hosted Dedicated Nodes</td>
+              <td className="p-2 border border-[#E5E5E5]">Geth + Lighthouse on AWS / Bare Metal</td>
+              <td className="p-2 border border-[#E5E5E5]">Complete sovereign privacy, zero rate limits</td>
+              <td className="p-2 border border-[#E5E5E5]">Requires 2TB+ NVMe SSD, DevOps maintenance</td>
             </tr>
           </tbody>
         </table>
@@ -2318,38 +2318,38 @@ if (receipt.status === "success") {
   </div>
 
   {/* PART 16: ERROR HANDLING */}
-  <div id="part-16" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-16" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 16</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Error Handling in Production</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 16</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Error Handling in Production</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">16.1 Canonical EIP-1193 &amp; EVM Error Codes</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">16.1 Canonical EIP-1193 &amp; EVM Error Codes</h3>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#e7e3da]">
+          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#E5E5E5]">
             <thead>
-              <tr className="bg-[#f6f4ee] text-[#18181b]">
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Error Code</th>
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Category</th>
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Meaning</th>
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Recommended UX Remediation</th>
+              <tr className="bg-[#FAFAFA] text-[#111111]">
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Error Code</th>
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Category</th>
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Meaning</th>
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Recommended UX Remediation</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td className="p-2 border border-[#e7e3da] font-mono font-bold text-red-600">4001</td><td>User Rejection</td><td>User clicked &quot;Reject&quot; in MetaMask popup</td><td>Show friendly banner: &quot;Transaction canceled by user.&quot;</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-mono font-bold text-red-600">4900</td><td>Provider</td><td>Wallet is disconnected from all blockchain networks</td><td>Prompt user to unlock and reconnect MetaMask.</td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-mono font-bold text-red-600">4901</td><td>Chain Disconnect</td><td>Wallet is disconnected from the requested chain</td><td>Trigger <code className="font-mono text-xs">wallet_switchEthereumChain</code> modal.</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-mono font-bold text-amber-600">INSUFFICIENT_FUNDS</td><td>Balance</td><td>Account lacks enough ETH for amount + gas fee</td><td>Display current ETH deficit and testnet faucet link.</td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-mono font-bold text-amber-600">CALL_EXCEPTION</td><td>Contract Revert</td><td>Solidity <code className="font-mono text-xs">require()</code> or custom error reverted</td><td>Decode revert string from error data and show reason.</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-mono font-bold text-gray-600">NONCE_EXPIRED</td><td>Mempool</td><td>A transaction with the same nonce was already mined</td><td>Refetch latest nonce via <code className="font-mono text-xs">getTransactionCount</code>.</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-mono font-bold text-red-600">4001</td><td>User Rejection</td><td>User clicked &quot;Reject&quot; in MetaMask popup</td><td>Show friendly banner: &quot;Transaction canceled by user.&quot;</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-mono font-bold text-red-600">4900</td><td>Provider</td><td>Wallet is disconnected from all blockchain networks</td><td>Prompt user to unlock and reconnect MetaMask.</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-mono font-bold text-red-600">4901</td><td>Chain Disconnect</td><td>Wallet is disconnected from the requested chain</td><td>Trigger <code className="font-mono text-xs">wallet_switchEthereumChain</code> modal.</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-mono font-bold text-amber-600">INSUFFICIENT_FUNDS</td><td>Balance</td><td>Account lacks enough ETH for amount + gas fee</td><td>Display current ETH deficit and testnet faucet link.</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-mono font-bold text-amber-600">CALL_EXCEPTION</td><td>Contract Revert</td><td>Solidity <code className="font-mono text-xs">require()</code> or custom error reverted</td><td>Decode revert string from error data and show reason.</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-mono font-bold text-gray-600">NONCE_EXPIRED</td><td>Mempool</td><td>A transaction with the same nonce was already mined</td><td>Refetch latest nonce via <code className="font-mono text-xs">getTransactionCount</code>.</td></tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
+      <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
         <pre className="whitespace-pre-wrap">{`// Defensive Production Transaction Handler:
 async function handleSafeTransaction(contractAction) {
   try {
@@ -2384,30 +2384,30 @@ async function handleSafeTransaction(contractAction) {
   {/* PRACTICAL LAB & PROJECT ASSIGNMENT: PARTS 17 - 18 */}
 
   {/* PART 17: PRACTICAL LAB */}
-  <div id="part-17" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-17" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 17</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Practical Lab: Build a React + TypeScript + Viem dApp</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 17</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Practical Lab: Build a React + TypeScript + Viem dApp</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">Hands-on Web3 Engineering: Sepolia Token Dashboard</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">Hands-on Web3 Engineering: Sepolia Token Dashboard</h3>
         <p>
           In this end-to-end laboratory, you will build a production-grade React application using <strong>TypeScript</strong> and <strong>Viem</strong> that communicates with an ERC-20 token contract deployed on the Sepolia Ethereum testnet.
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 my-3 text-xs font-semibold">
-          <div className="p-2 bg-[#f6f4ee] rounded-lg border border-[#e7e3da] text-center">&#10003; MetaMask EIP-1193 Connect</div>
-          <div className="p-2 bg-[#f6f4ee] rounded-lg border border-[#e7e3da] text-center">&#10003; Read Token Supply &amp; Balance</div>
-          <div className="p-2 bg-[#f6f4ee] rounded-lg border border-[#e7e3da] text-center">&#10003; Write Token Transfers</div>
-          <div className="p-2 bg-[#f6f4ee] rounded-lg border border-[#e7e3da] text-center">&#10003; Query Event Logs (getLogs)</div>
+          <div className="p-2 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5] text-center">&#10003; MetaMask EIP-1193 Connect</div>
+          <div className="p-2 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5] text-center">&#10003; Read Token Supply &amp; Balance</div>
+          <div className="p-2 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5] text-center">&#10003; Write Token Transfers</div>
+          <div className="p-2 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5] text-center">&#10003; Query Event Logs (getLogs)</div>
         </div>
       </div>
 
       {/* Step 1: Project Setup */}
       <div>
-        <h4 className="font-bold text-[#18181b] mb-2 text-sm sm:text-base">Step 1 — Project Initialization &amp; Dependency Installation</h4>
-        <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
+        <h4 className="font-bold text-[#111111] mb-2 text-sm sm:text-base">Step 1 — Project Initialization &amp; Dependency Installation</h4>
+        <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
           <pre className="whitespace-pre-wrap">{`# Initialize React + TypeScript application with Vite:
 npm create vite@latest web3-token-dashboard -- --template react-ts
 cd web3-token-dashboard
@@ -2419,11 +2419,11 @@ npm install viem`}</pre>
 
       {/* Step 2: Contract ABI Definition */}
       <div>
-        <h4 className="font-bold text-[#18181b] mb-2 text-sm sm:text-base">Step 2 — Define Typed Contract ABI (<code className="font-mono text-xs">src/abi.ts</code>)</h4>
+        <h4 className="font-bold text-[#111111] mb-2 text-sm sm:text-base">Step 2 — Define Typed Contract ABI (<code className="font-mono text-xs">src/abi.ts</code>)</h4>
         <p className="text-xs text-[#52525b] mb-2">
-          Notice the <code className="font-mono font-bold text-[#ea580c]">as const</code> assertion at the end of the array. This enables compile-time type inference for function names, parameter lists, and return types in Viem:
+          Notice the <code className="font-mono font-bold text-[#C2410C]">as const</code> assertion at the end of the array. This enables compile-time type inference for function names, parameter lists, and return types in Viem:
         </p>
-        <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
+        <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
           <pre className="whitespace-pre-wrap">{`// src/abi.ts
 export const TOKEN_ABI = [
   {
@@ -2486,8 +2486,8 @@ export const TOKEN_ABI = [
 
       {/* Step 3: Viem Clients */}
       <div>
-        <h4 className="font-bold text-[#18181b] mb-2 text-sm sm:text-base">Step 3 — Viem Client Setup (<code className="font-mono text-xs">src/client.ts</code>)</h4>
-        <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
+        <h4 className="font-bold text-[#111111] mb-2 text-sm sm:text-base">Step 3 — Viem Client Setup (<code className="font-mono text-xs">src/client.ts</code>)</h4>
+        <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
           <pre className="whitespace-pre-wrap">{`// src/client.ts
 import { createPublicClient, createWalletClient, http, custom } from "viem";
 import { sepolia } from "viem/chains";
@@ -2510,8 +2510,8 @@ export const walletClient = typeof window !== "undefined" && window.ethereum
 
       {/* Step 4: React App Implementation */}
       <div>
-        <h4 className="font-bold text-[#18181b] mb-2 text-sm sm:text-base">Step 4 — Complete React Application (<code className="font-mono text-xs">src/App.tsx</code>)</h4>
-        <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto max-h-[550px]">
+        <h4 className="font-bold text-[#111111] mb-2 text-sm sm:text-base">Step 4 — Complete React Application (<code className="font-mono text-xs">src/App.tsx</code>)</h4>
+        <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto max-h-[550px]">
           <pre className="whitespace-pre-wrap">{`// src/App.tsx
 import React, { useState } from "react";
 import { parseUnits, formatUnits } from "viem";
@@ -2669,9 +2669,9 @@ export default function App() {
 
       {/* Step 5 & 6: Verification & Event Logs */}
       <div>
-        <h4 className="font-bold text-[#18181b] mb-2 text-sm sm:text-base">Step 6 — Query Historical Event Logs (<code className="font-mono text-xs">getLogs</code>)</h4>
+        <h4 className="font-bold text-[#111111] mb-2 text-sm sm:text-base">Step 6 — Query Historical Event Logs (<code className="font-mono text-xs">getLogs</code>)</h4>
         <p className="text-xs text-[#52525b] mb-2">Extend the dashboard to index and display incoming and outgoing transfers:</p>
-        <div className="bg-[#18181b] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
+        <div className="bg-[#111111] text-gray-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
           <pre className="whitespace-pre-wrap">{`// Querying Transfer events with Viem:
 const logs = await publicClient.getLogs({
   address: TOKEN_ADDRESS,
@@ -2698,23 +2698,23 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
   </div>
 
   {/* PART 18: ADVANCED PROJECT ASSIGNMENT */}
-  <div id="part-18" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div id="part-18" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 18</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Advanced Project Assignment: Complete Web3 Token Dashboard</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 18</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Advanced Project Assignment: Complete Web3 Token Dashboard</h2>
     </div>
 
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div>
-        <h3 className="text-lg font-bold text-[#18181b] mb-2">Project Specification &amp; Deliverables</h3>
+        <h3 className="text-lg font-bold text-[#111111] mb-2">Project Specification &amp; Deliverables</h3>
         <p>
           Students will build, deploy, and document a complete, professional-grade <strong>Decentralized Token &amp; NFT Management Dashboard</strong> connected to Ethereum Sepolia.
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="p-4 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-          <h4 className="font-bold text-[#18181b] text-sm mb-2 text-[#ea580c]">Mandatory Core Features (12)</h4>
+        <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+          <h4 className="font-bold text-[#111111] text-sm mb-2 text-[#C2410C]">Mandatory Core Features (12)</h4>
           <ul className="text-xs space-y-1.5 list-disc pl-4 text-[#52525b]">
             <li>EIP-1193 MetaMask integration with graceful error fallback</li>
             <li>Chain ID validation (must enforce Sepolia 11155111)</li>
@@ -2731,8 +2731,8 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
           </ul>
         </div>
 
-        <div className="p-4 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-          <h4 className="font-bold text-[#18181b] text-sm mb-2 text-blue-700">Advanced Extension Features (11)</h4>
+        <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+          <h4 className="font-bold text-[#111111] text-sm mb-2 text-[#111111]">Advanced Extension Features (11)</h4>
           <ul className="text-xs space-y-1.5 list-disc pl-4 text-[#52525b]">
             <li>ERC-721 NFT gallery with IPFS metadata resolution</li>
             <li>Multi-token portfolio tracking (LINK, USDC, DAI)</li>
@@ -2751,28 +2751,28 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
 
       {/* 100-Mark Rubric */}
       <div>
-        <h4 className="font-bold text-[#18181b] mb-3">Project Evaluation Rubric (100 Marks Total)</h4>
+        <h4 className="font-bold text-[#111111] mb-3">Project Evaluation Rubric (100 Marks Total)</h4>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#e7e3da]">
+          <table className="w-full text-left text-xs sm:text-sm border-collapse border border-[#E5E5E5]">
             <thead>
-              <tr className="bg-[#f6f4ee] text-[#18181b]">
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Grading Criteria</th>
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Marks</th>
-                <th className="p-2.5 border border-[#e7e3da] font-bold">Expected Demonstration</th>
+              <tr className="bg-[#FAFAFA] text-[#111111]">
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Grading Criteria</th>
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Marks</th>
+                <th className="p-2.5 border border-[#E5E5E5] font-bold">Expected Demonstration</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td className="p-2 border border-[#e7e3da] font-semibold">1. Wallet Connection &amp; EIP-1193</td><td className="p-2 border border-[#e7e3da] font-bold text-[#ea580c]">10</td><td className="p-2 border border-[#e7e3da]">Connect modal, chain ID check, accountsChanged/chainChanged lifecycle cleanup.</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold">2. RPC Integration &amp; Security</td><td className="p-2 border border-[#e7e3da] font-bold text-[#ea580c]">10</td><td className="p-2 border border-[#e7e3da]">Correct transport setup, environment variables, no leaked private credentials.</td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-semibold">3. Contract Read Operations</td><td className="p-2 border border-[#e7e3da] font-bold text-[#ea580c]">15</td><td className="p-2 border border-[#e7e3da]">Accurate multicall or batch read of balance, name, symbol, decimals, and supply.</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold">4. Contract Write Operations</td><td className="p-2 border border-[#e7e3da] font-bold text-[#ea580c]">15</td><td className="p-2 border border-[#e7e3da]">State-modifying transfer calls with proper parseUnits and account authorization.</td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-semibold">5. ABI Interaction &amp; Type Safety</td><td className="p-2 border border-[#e7e3da] font-bold text-[#ea580c]">10</td><td className="p-2 border border-[#e7e3da]">Flawless function selector usage, valid type assertions, clean error interfaces.</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold">6. Transaction Handling &amp; Receipts</td><td className="p-2 border border-[#e7e3da] font-bold text-[#ea580c]">10</td><td className="p-2 border border-[#e7e3da]">Hash display, receipt polling, and status validation (1 vs 0).</td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-semibold">7. Event Integration (Subscriptions/Logs)</td><td className="p-2 border border-[#e7e3da] font-bold text-[#ea580c]">10</td><td className="p-2 border border-[#e7e3da]">Querying historical Transfer logs and live event listening with unmount cleanup.</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold">8. Gas Estimation &amp; Economics</td><td className="p-2 border border-[#e7e3da] font-bold text-[#ea580c]">10</td><td className="p-2 border border-[#e7e3da]">Accurate pre-flight estimateGas calls with safety margins and fee displays.</td></tr>
-              <tr><td className="p-2 border border-[#e7e3da] font-semibold">9. Defensive Error Handling</td><td className="p-2 border border-[#e7e3da] font-bold text-[#ea580c]">10</td><td className="p-2 border border-[#e7e3da]">Comprehensive catch blocks for 4001 user rejections, funds deficits, and reverts.</td></tr>
-              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#e7e3da] font-semibold">10. Code Architecture &amp; UI Polish</td><td className="p-2 border border-[#e7e3da] font-bold text-[#ea580c]">10</td><td className="p-2 border border-[#e7e3da]">Modular component architecture, clean README setup instructions, and mobile responsiveness.</td></tr>
-              <tr className="bg-[#f6f4ee] font-bold"><td className="p-2.5 border border-[#e7e3da]">Total Marks</td><td className="p-2.5 border border-[#e7e3da] text-[#ea580c]">100</td><td className="p-2.5 border border-[#e7e3da]">Passing Grade: 75% or higher</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-semibold">1. Wallet Connection &amp; EIP-1193</td><td className="p-2 border border-[#E5E5E5] font-bold text-[#C2410C]">10</td><td className="p-2 border border-[#E5E5E5]">Connect modal, chain ID check, accountsChanged/chainChanged lifecycle cleanup.</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold">2. RPC Integration &amp; Security</td><td className="p-2 border border-[#E5E5E5] font-bold text-[#C2410C]">10</td><td className="p-2 border border-[#E5E5E5]">Correct transport setup, environment variables, no leaked private credentials.</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-semibold">3. Contract Read Operations</td><td className="p-2 border border-[#E5E5E5] font-bold text-[#C2410C]">15</td><td className="p-2 border border-[#E5E5E5]">Accurate multicall or batch read of balance, name, symbol, decimals, and supply.</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold">4. Contract Write Operations</td><td className="p-2 border border-[#E5E5E5] font-bold text-[#C2410C]">15</td><td className="p-2 border border-[#E5E5E5]">State-modifying transfer calls with proper parseUnits and account authorization.</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-semibold">5. ABI Interaction &amp; Type Safety</td><td className="p-2 border border-[#E5E5E5] font-bold text-[#C2410C]">10</td><td className="p-2 border border-[#E5E5E5]">Flawless function selector usage, valid type assertions, clean error interfaces.</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold">6. Transaction Handling &amp; Receipts</td><td className="p-2 border border-[#E5E5E5] font-bold text-[#C2410C]">10</td><td className="p-2 border border-[#E5E5E5]">Hash display, receipt polling, and status validation (1 vs 0).</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-semibold">7. Event Integration (Subscriptions/Logs)</td><td className="p-2 border border-[#E5E5E5] font-bold text-[#C2410C]">10</td><td className="p-2 border border-[#E5E5E5]">Querying historical Transfer logs and live event listening with unmount cleanup.</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold">8. Gas Estimation &amp; Economics</td><td className="p-2 border border-[#E5E5E5] font-bold text-[#C2410C]">10</td><td className="p-2 border border-[#E5E5E5]">Accurate pre-flight estimateGas calls with safety margins and fee displays.</td></tr>
+              <tr><td className="p-2 border border-[#E5E5E5] font-semibold">9. Defensive Error Handling</td><td className="p-2 border border-[#E5E5E5] font-bold text-[#C2410C]">10</td><td className="p-2 border border-[#E5E5E5]">Comprehensive catch blocks for 4001 user rejections, funds deficits, and reverts.</td></tr>
+              <tr className="bg-[#fbfaf8]"><td className="p-2 border border-[#E5E5E5] font-semibold">10. Code Architecture &amp; UI Polish</td><td className="p-2 border border-[#E5E5E5] font-bold text-[#C2410C]">10</td><td className="p-2 border border-[#E5E5E5]">Modular component architecture, clean README setup instructions, and mobile responsiveness.</td></tr>
+              <tr className="bg-[#FAFAFA] font-bold"><td className="p-2.5 border border-[#E5E5E5]">Total Marks</td><td className="p-2.5 border border-[#E5E5E5] text-[#C2410C]">100</td><td className="p-2.5 border border-[#E5E5E5]">Passing Grade: 75% or higher</td></tr>
             </tbody>
           </table>
         </div>
@@ -2790,10 +2790,10 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
   {/* PART 19: KNOWLEDGE ASSESSMENT & INTERVIEW SCENARIOS */}
 
   {/* SECTION HEADER */}
-  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 19</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Knowledge Assessment &amp; Senior Architect Scenarios</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 19</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Knowledge Assessment &amp; Senior Architect Scenarios</h2>
     </div>
     <p className="text-[#27272a] text-sm sm:text-base leading-relaxed">
       Test your mastery across Ethereum JSON-RPC communication, Web3.js migration, Ethers.js v6, Viem type inference, transaction lifecycles, and wallet security. Complete the 20 conceptual questions and analyze the 15 senior-level architectural scenarios.
@@ -2801,10 +2801,10 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
   </div>
 
   {/* 20 MULTIPLE CHOICE QUESTIONS */}
-  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-6 border-b border-[#e7e3da]">
+  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
       <div>
-        <h3 className="text-lg sm:text-xl font-bold text-[#18181b]">Part 19.1: Conceptual Knowledge Quiz (20 Questions)</h3>
+        <h3 className="text-lg sm:text-xl font-bold text-[#111111]">Part 19.1: Conceptual Knowledge Quiz (20 Questions)</h3>
         <p className="text-xs sm:text-sm text-[#52525b] mt-1">
           Select the correct option for each question. Instant feedback and explanations will appear immediately.
         </p>
@@ -2812,11 +2812,11 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
       <div className="flex items-center gap-4">
         <div className="text-right">
           <span className="text-xs text-[#52525b] block font-medium">Your Score</span>
-          <span className="text-lg font-bold text-[#ea580c]">{quizScore} / {QUIZ_QUESTIONS.length}</span>
+          <span className="text-lg font-bold text-[#C2410C]">{quizScore} / {QUIZ_QUESTIONS.length}</span>
         </div>
         <button
           onClick={resetQuiz}
-          className="px-3 py-1.5 text-xs font-medium text-[#27272a] bg-[#f6f4ee] hover:bg-[#e7e3da] rounded-lg border border-[#e7e3da] transition-colors"
+          className="px-3 py-1.5 text-xs font-medium text-[#27272a] bg-[#FAFAFA] hover:bg-[#E5E5E5] rounded-lg border border-[#E5E5E5] transition-colors"
         >
           Reset Quiz
         </button>
@@ -2831,9 +2831,9 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
         const isCorrect = userAnswer === q.answer;
 
         return (
-          <div key={q.id} className="p-4 sm:p-5 rounded-xl border border-[#e7e3da] bg-[#fbfaf8]">
+          <div key={q.id} className="p-4 sm:p-5 rounded-xl border border-[#E5E5E5] bg-[#fbfaf8]">
             <div className="flex items-start justify-between gap-3 mb-3">
-              <span className="text-xs font-bold text-[#ea580c] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                 Question {idx + 1} of {QUIZ_QUESTIONS.length}
               </span>
               {isSelected && (
@@ -2843,20 +2843,20 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
               )}
             </div>
 
-            <p className="font-semibold text-sm sm:text-base text-[#18181b] mb-4">
+            <p className="font-semibold text-sm sm:text-base text-[#111111] mb-4">
               {q.question}
             </p>
 
             <div className="space-y-2">
               {q.options.map((opt, optIdx) => {
-                let btnStyle = "border-[#e7e3da] bg-white hover:bg-[#f6f4ee] text-[#27272a]";
+                let btnStyle = "border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] text-[#27272a]";
                 if (isSelected) {
                   if (optIdx === q.answer) {
                     btnStyle = "border-emerald-500 bg-emerald-50 text-emerald-900 font-medium";
                   } else if (optIdx === userAnswer && !isCorrect) {
                     btnStyle = "border-red-500 bg-red-50 text-red-900";
                   } else {
-                    btnStyle = "border-[#e7e3da] bg-white opacity-50 text-gray-500";
+                    btnStyle = "border-[#E5E5E5] bg-white opacity-50 text-gray-500";
                   }
                 }
 
@@ -2880,7 +2880,7 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
             </div>
 
             {isSelected && (
-              <div className="mt-4 p-3 rounded-lg bg-blue-50 border-l-4 border-blue-500 text-xs sm:text-sm text-blue-900">
+              <div className="mt-4 p-3 rounded-lg bg-[#FAFAFA] border-l-4 border-[#3F3F46] text-xs sm:text-sm text-[#111111]">
                 <span className="font-bold block mb-1">Architect Explanation:</span>
                 {q.explanation}
               </div>
@@ -2892,9 +2892,9 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
   </div>
 
   {/* 15 SENIOR WEB3 ARCHITECT INTERVIEW SCENARIOS */}
-  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-    <div className="mb-6 pb-6 border-b border-[#e7e3da]">
-      <h3 className="text-lg sm:text-xl font-bold text-[#18181b]">
+  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+    <div className="mb-6 pb-6 border-b border-[#E5E5E5]">
+      <h3 className="text-lg sm:text-xl font-bold text-[#111111]">
         Part 19.2: Senior Web3 Architect Interview Scenarios (15 Real-World Case Studies)
       </h3>
       <p className="text-xs sm:text-sm text-[#52525b] mt-1">
@@ -2906,38 +2906,38 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
       {INTERVIEW_QUESTIONS.map((item, idx) => {
         const isOpen = expandedInterview === item.id;
         return (
-          <div key={item.id} className="border border-[#e7e3da] rounded-xl overflow-hidden transition-all">
+          <div key={item.id} className="border border-[#E5E5E5] rounded-xl overflow-hidden transition-all">
             <button
               onClick={() => toggleInterview(item.id)}
-              className="w-full text-left p-4 sm:p-5 bg-[#fbfaf8] hover:bg-[#f6f4ee] flex items-center justify-between gap-4 transition-colors"
+              className="w-full text-left p-4 sm:p-5 bg-[#fbfaf8] hover:bg-[#FAFAFA] flex items-center justify-between gap-4 transition-colors"
             >
               <div className="flex items-center gap-3">
-                <span className="w-7 h-7 rounded-full bg-[#ea580c]/10 text-[#ea580c] font-bold text-xs flex items-center justify-center flex-shrink-0">
+                <span className="w-7 h-7 rounded-full bg-[#C2410C]/10 text-[#C2410C] font-bold text-xs flex items-center justify-center flex-shrink-0">
                   {idx + 1}
                 </span>
-                <span className="font-bold text-sm sm:text-base text-[#18181b]">
+                <span className="font-bold text-sm sm:text-base text-[#111111]">
                   {item.q}
                 </span>
               </div>
-              <span className="text-[#ea580c] font-bold text-sm">
+              <span className="text-[#C2410C] font-bold text-sm">
                 {isOpen ? "−" : "+"}
               </span>
             </button>
 
             <AccordionPanel isOpen={Boolean(isOpen)}>
-              <div className="p-4 sm:p-6 bg-white border-t border-[#e7e3da] space-y-4 text-xs sm:text-sm text-[#27272a] leading-relaxed">
+              <div className="p-4 sm:p-6 bg-white border-t border-[#E5E5E5] space-y-4 text-xs sm:text-sm text-[#27272a] leading-relaxed">
                 <div className="p-3 bg-amber-50 rounded-lg border-l-4 border-amber-500 text-amber-900">
                   <span className="font-bold block text-xs uppercase mb-1">Production Interview Scenario</span>
                   {item.scenario}
                 </div>
 
                 <div>
-                  <h4 className="font-bold text-[#18181b] mb-2 text-sm sm:text-base">Architectural Resolution &amp; Implementation Strategy</h4>
+                  <h4 className="font-bold text-[#111111] mb-2 text-sm sm:text-base">Architectural Resolution &amp; Implementation Strategy</h4>
                   <div className="whitespace-pre-line text-[#27272a]">{item.answer}</div>
                 </div>
 
                 <div>
-                  <h5 className="font-bold text-[#18181b] mb-2 text-xs uppercase tracking-wider text-[#ea580c]">Key Architectural Takeaways:</h5>
+                  <h5 className="font-bold text-[#111111] mb-2 text-xs uppercase tracking-wider text-[#C2410C]">Key Architectural Takeaways:</h5>
                   <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm">
                     {item.keyTakeaways.map((takeaway, tIdx) => (
                       <li key={tIdx}><strong>{takeaway}</strong></li>
@@ -2962,57 +2962,57 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
   {/* PART 20: MODULE SUMMARY, 26-OBJECTIVE TRACKER & OFFICIAL RESOURCES */}
 
   {/* PART 20: KEY CONCEPTS SUMMARY */}
-  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
     <div className="flex items-center gap-3 mb-4">
-      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#ea580c]/10 text-[#ea580c]">Part 20</span>
-      <h2 className="text-xl sm:text-2xl font-bold text-[#18181b]">Module Summary &amp; Key Architectural Takeaways</h2>
+      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 20</span>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Module Summary &amp; Key Architectural Takeaways</h2>
     </div>
 
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs sm:text-sm">
-      <div className="p-4 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-        <span className="font-bold text-[#ea580c] block text-sm mb-1">JSON-RPC</span>
+      <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+        <span className="font-bold text-[#C2410C] block text-sm mb-1">JSON-RPC</span>
         The universal remote procedure call protocol connecting dApp frontends to Ethereum client execution nodes.
       </div>
-      <div className="p-4 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-        <span className="font-bold text-[#ea580c] block text-sm mb-1">Web3.js (Sunset)</span>
+      <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+        <span className="font-bold text-[#C2410C] block text-sm mb-1">Web3.js (Sunset)</span>
         The historic 2014-era Ethereum library; officially sunset on March 4, 2025. Maintained solely for legacy migration.
       </div>
-      <div className="p-4 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-        <span className="font-bold text-[#ea580c] block text-sm mb-1">Ethers.js v6</span>
+      <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+        <span className="font-bold text-[#C2410C] block text-sm mb-1">Ethers.js v6</span>
         Compact, battle-tested library featuring native BigInt, modular classes, and clean Provider/Signer separation.
       </div>
-      <div className="p-4 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-        <span className="font-bold text-[#ea580c] block text-sm mb-1">Viem (Modern Standard)</span>
+      <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+        <span className="font-bold text-[#C2410C] block text-sm mb-1">Viem (Modern Standard)</span>
         Ultra-fast, modular TypeScript interface providing compile-time ABI type inference with <code className="font-mono text-xs">as const</code>.
       </div>
-      <div className="p-4 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-        <span className="font-bold text-[#ea580c] block text-sm mb-1">Provider vs Signer</span>
+      <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+        <span className="font-bold text-[#C2410C] block text-sm mb-1">Provider vs Signer</span>
         Providers read blockchain state via free <code className="font-mono text-xs">eth_call</code>; Signers authorize state writes via cryptographic wallets.
       </div>
-      <div className="p-4 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-        <span className="font-bold text-[#ea580c] block text-sm mb-1">ABI &amp; Function Selector</span>
+      <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+        <span className="font-bold text-[#C2410C] block text-sm mb-1">ABI &amp; Function Selector</span>
         4-byte keccak256 hash prefix + 32-byte padded arguments serialize JavaScript calls into raw EVM calldata.
       </div>
-      <div className="p-4 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-        <span className="font-bold text-[#ea580c] block text-sm mb-1">Tx Hash != Success</span>
+      <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+        <span className="font-bold text-[#C2410C] block text-sm mb-1">Tx Hash != Success</span>
         Broadcasted hashes only prove mempool acceptance. Always verify the Transaction Receipt (<code className="font-mono text-xs">status === 1</code>).
       </div>
-      <div className="p-4 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-        <span className="font-bold text-[#ea580c] block text-sm mb-1">Event Logs &amp; Topics</span>
+      <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+        <span className="font-bold text-[#C2410C] block text-sm mb-1">Event Logs &amp; Topics</span>
         Events store logs off smart contract state. Indexed parameters become searchable topics; non-indexed remain in data.
       </div>
-      <div className="p-4 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
-        <span className="font-bold text-[#ea580c] block text-sm mb-1">EIP-1193 &amp; Error 4001</span>
+      <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
+        <span className="font-bold text-[#C2410C] block text-sm mb-1">EIP-1193 &amp; Error 4001</span>
         Universal wallet standard (<code className="font-mono text-xs">window.ethereum</code>); gracefully handle 4001 user rejections without crashes.
       </div>
     </div>
   </div>
 
   {/* 26-OBJECTIVE COMPLETION TRACKER */}
-  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-6 border-b border-[#e7e3da]">
+  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
       <div>
-        <h3 className="text-lg sm:text-xl font-bold text-[#18181b]">Module 13 Mastery Checklist (26 Core Objectives)</h3>
+        <h3 className="text-lg sm:text-xl font-bold text-[#111111]">Module 13 Mastery Checklist (26 Core Objectives)</h3>
         <p className="text-xs sm:text-sm text-[#52525b] mt-1">
           Track your personal progress through every concept. Check off completed items to persist progress locally.
         </p>
@@ -3020,18 +3020,18 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
       <div className="flex items-center gap-4">
         <div className="text-right">
           <span className="text-xs text-[#52525b] block font-medium">Completion</span>
-          <span className="text-lg font-bold text-[#ea580c]">{completedCount} / {CHECKLIST_ITEMS.length} ({progressPercent}%)</span>
+          <span className="text-lg font-bold text-[#C2410C]">{completedCount} / {CHECKLIST_ITEMS.length} ({progressPercent}%)</span>
         </div>
         <div className="flex gap-2">
           <button
             onClick={selectAllChecklist}
-            className="px-2.5 py-1 text-xs font-medium text-[#27272a] bg-[#f6f4ee] hover:bg-[#e7e3da] rounded-lg border border-[#e7e3da] transition-colors"
+            className="px-2.5 py-1 text-xs font-medium text-[#27272a] bg-[#FAFAFA] hover:bg-[#E5E5E5] rounded-lg border border-[#E5E5E5] transition-colors"
           >
             Check All
           </button>
           <button
             onClick={resetChecklist}
-            className="px-2.5 py-1 text-xs font-medium text-[#27272a] bg-[#f6f4ee] hover:bg-[#e7e3da] rounded-lg border border-[#e7e3da] transition-colors"
+            className="px-2.5 py-1 text-xs font-medium text-[#27272a] bg-[#FAFAFA] hover:bg-[#E5E5E5] rounded-lg border border-[#E5E5E5] transition-colors"
           >
             Reset
           </button>
@@ -3040,9 +3040,9 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
     </div>
 
     {/* Progress Bar */}
-    <div className="w-full bg-[#f6f4ee] rounded-full h-3 mb-6 overflow-hidden border border-[#e7e3da]">
+    <div className="w-full bg-[#FAFAFA] rounded-full h-3 mb-6 overflow-hidden border border-[#E5E5E5]">
       <div
-        className="bg-[#ea580c] h-full transition-all duration-300 rounded-full"
+        className="bg-[#C2410C] h-full transition-all duration-300 rounded-full"
         style={{ width: `${progressPercent}%` }}
       />
     </div>
@@ -3057,14 +3057,14 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
             className={`p-3 rounded-xl border flex items-start gap-3 cursor-pointer transition-all ${
               isChecked
                 ? "bg-emerald-50/60 border-emerald-300 text-emerald-950"
-                : "bg-[#fbfaf8] border-[#e7e3da] text-[#27272a] hover:bg-[#f6f4ee]"
+                : "bg-[#fbfaf8] border-[#E5E5E5] text-[#27272a] hover:bg-[#FAFAFA]"
             }`}
           >
             <input
               type="checkbox"
               checked={isChecked}
               onChange={() => toggleChecklistItem(idx)}
-              className="mt-1 rounded border-[#e7e3da] text-[#ea580c] focus:ring-[#ea580c] h-4 w-4"
+              className="mt-1 rounded border-[#E5E5E5] text-[#C2410C] focus:ring-[#C2410C] h-4 w-4"
             />
             <span className="text-xs sm:text-sm font-medium leading-relaxed">
               {item}
@@ -3076,8 +3076,8 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
   </div>
 
   {/* OFFICIAL DOCUMENTATION & LEARNING RESOURCES */}
-  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-    <h3 className="text-lg sm:text-xl font-bold text-[#18181b] mb-4">Official Documentation &amp; Learning Resources</h3>
+  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+    <h3 className="text-lg sm:text-xl font-bold text-[#111111] mb-4">Official Documentation &amp; Learning Resources</h3>
     <p className="text-xs sm:text-sm text-[#52525b] mb-6">
       Continue your studies with official references, documentation, and protocol specifications:
     </p>
@@ -3087,9 +3087,9 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
         href="https://viem.sh"
         target="_blank"
         rel="noopener noreferrer"
-        className="p-4 rounded-xl border border-[#e7e3da] bg-[#fbfaf8] hover:border-[#ea580c] transition-all group"
+        className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf8] hover:border-[#C2410C] transition-all group"
       >
-        <span className="font-bold text-sm text-[#18181b] group-hover:text-[#ea580c] flex items-center justify-between">
+        <span className="font-bold text-sm text-[#111111] group-hover:text-[#C2410C] flex items-center justify-between">
           Viem Documentation
           <span className="text-xs">&#8599;</span>
         </span>
@@ -3100,9 +3100,9 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
         href="https://docs.ethers.org/v6/"
         target="_blank"
         rel="noopener noreferrer"
-        className="p-4 rounded-xl border border-[#e7e3da] bg-[#fbfaf8] hover:border-[#ea580c] transition-all group"
+        className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf8] hover:border-[#C2410C] transition-all group"
       >
-        <span className="font-bold text-sm text-[#18181b] group-hover:text-[#ea580c] flex items-center justify-between">
+        <span className="font-bold text-sm text-[#111111] group-hover:text-[#C2410C] flex items-center justify-between">
           Ethers.js v6 Documentation
           <span className="text-xs">&#8599;</span>
         </span>
@@ -3113,9 +3113,9 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
         href="https://ethereum.org/developers/docs/apis/json-rpc/"
         target="_blank"
         rel="noopener noreferrer"
-        className="p-4 rounded-xl border border-[#e7e3da] bg-[#fbfaf8] hover:border-[#ea580c] transition-all group"
+        className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf8] hover:border-[#C2410C] transition-all group"
       >
-        <span className="font-bold text-sm text-[#18181b] group-hover:text-[#ea580c] flex items-center justify-between">
+        <span className="font-bold text-sm text-[#111111] group-hover:text-[#C2410C] flex items-center justify-between">
           Ethereum JSON-RPC Specification
           <span className="text-xs">&#8599;</span>
         </span>
@@ -3126,9 +3126,9 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
         href="https://eips.ethereum.org/EIPS/eip-1193"
         target="_blank"
         rel="noopener noreferrer"
-        className="p-4 rounded-xl border border-[#e7e3da] bg-[#fbfaf8] hover:border-[#ea580c] transition-all group"
+        className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf8] hover:border-[#C2410C] transition-all group"
       >
-        <span className="font-bold text-sm text-[#18181b] group-hover:text-[#ea580c] flex items-center justify-between">
+        <span className="font-bold text-sm text-[#111111] group-hover:text-[#C2410C] flex items-center justify-between">
           EIP-1193 Provider Standard
           <span className="text-xs">&#8599;</span>
         </span>
@@ -3139,9 +3139,9 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
         href="https://docs.metamask.io/"
         target="_blank"
         rel="noopener noreferrer"
-        className="p-4 rounded-xl border border-[#e7e3da] bg-[#fbfaf8] hover:border-[#ea580c] transition-all group"
+        className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf8] hover:border-[#C2410C] transition-all group"
       >
-        <span className="font-bold text-sm text-[#18181b] group-hover:text-[#ea580c] flex items-center justify-between">
+        <span className="font-bold text-sm text-[#111111] group-hover:text-[#C2410C] flex items-center justify-between">
           MetaMask Developer Docs
           <span className="text-xs">&#8599;</span>
         </span>
@@ -3152,9 +3152,9 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
         href="https://docs.alchemy.com/"
         target="_blank"
         rel="noopener noreferrer"
-        className="p-4 rounded-xl border border-[#e7e3da] bg-[#fbfaf8] hover:border-[#ea580c] transition-all group"
+        className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf8] hover:border-[#C2410C] transition-all group"
       >
-        <span className="font-bold text-sm text-[#18181b] group-hover:text-[#ea580c] flex items-center justify-between">
+        <span className="font-bold text-sm text-[#111111] group-hover:text-[#C2410C] flex items-center justify-between">
           Alchemy &amp; Infura Docs
           <span className="text-xs">&#8599;</span>
         </span>
@@ -3169,19 +3169,19 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
       </main>
 
       {/* BOTTOM PREV / NEXT NAVIGATION BAR */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-[#e7e3da]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-[#E5E5E5]">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/blockchain/tokens")}
-            className="w-full sm:w-auto px-5 py-3 rounded-xl border border-[#e7e3da] bg-white hover:bg-[#f6f4ee] font-bold text-sm text-[#27272a] flex items-center justify-center gap-2 shadow-xs transition-colors"
+            className="w-full sm:w-auto px-5 py-3 rounded-xl border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] font-bold text-sm text-[#27272a] flex items-center justify-center gap-2 shadow-xs transition-colors"
           >
-            <ArrowLeft className="w-4 h-4 text-[#ea580c]" />
+            <ArrowLeft className="w-4 h-4 text-[#C2410C]" />
             <span>Previous: Module 12 — ERC Token Standards</span>
           </button>
 
           <button
             onClick={() => navigate("/learning/blockchain/dapp-development")}
-            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#ea580c] hover:bg-[#c2410c] font-bold text-sm text-white flex items-center justify-center gap-2 shadow-sm transition-colors"
+            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#C2410C] hover:bg-[#c2410c] font-bold text-sm text-white flex items-center justify-center gap-2 shadow-sm transition-colors"
           >
             <span>Next: Module 14 — Full-Stack DApp Development</span>
             <ArrowRight className="w-4 h-4" />

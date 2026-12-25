@@ -342,7 +342,7 @@ sysretq            ; Atomically drops back to Ring 3`,
     return <ModuleErrorState track="os" currentModuleId="kernel-architecture" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans">
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Top Navigation & Track Bar */}
@@ -352,59 +352,59 @@ return (
       />
 
         {/* Breadcrumb Navigation */}
-        <div className="flex items-center gap-2 text-xs sm:text-sm text-stone-500 mb-6">
+        <div className="flex items-center gap-2 text-xs sm:text-sm text-[#6B6B6B] mb-6">
           <span
             onClick={() => navigate("/learning")}
-            className="cursor-pointer hover:text-stone-800 transition-colors"
+            className="cursor-pointer hover:text-[#111111] transition-colors"
           >
             Learning Center
           </span>
           <span>/</span>
           <span
             onClick={() => navigate("/learning/os")}
-            className="cursor-pointer hover:text-stone-800 transition-colors"
+            className="cursor-pointer hover:text-[#111111] transition-colors"
           >
             Operating Systems
           </span>
           <span>/</span>
-          <span className="text-stone-800 font-medium">Module 17: Kernel Architecture & xv6</span>
+          <span className="text-[#111111] font-medium">Module 17: Kernel Architecture & xv6</span>
         </div>
 
         {/* Module Header Hero */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-[#e7e3da] shadow-xs mb-8">
+        <div className="bg-white rounded-xl p-6 sm:p-8 lg:p-10 border border-[#E5E5E5] shadow-xs mb-8">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#ea580c]/10 text-[#ea580c] font-semibold text-xs tracking-wide uppercase mb-3">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#C2410C]/10 text-[#C2410C] font-semibold text-xs tracking-wide uppercase mb-3">
                 <Cpu size={14} />
                 <span>Operating Systems Engineering · Module 17</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-stone-900 tracking-tight">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#111111] tracking-tight">
                 Kernel Architecture & System Implementation
               </h1>
-              <p className="mt-3 text-stone-600 text-sm sm:text-base leading-relaxed">
+              <p className="mt-3 text-[#555555] text-sm sm:text-base leading-relaxed">
                 Dive beneath the application interface into how an operating system is constructed. Explore the boot flow from firmware to PID 1, hardware privilege transitions, system-call dispatch tables, kernel stacks, spinlock interrupt safety, and compare production Linux with MIT’s educational xv6 kernel.
               </p>
             </div>
 
             {/* Quick Metrics Badge Card */}
             <div className="flex flex-col sm:flex-row lg:flex-col gap-3 min-w-[240px]">
-              <div className="bg-stone-50 p-3.5 rounded-2xl border border-stone-200 flex items-center justify-between">
-                <span className="text-xs text-stone-500 font-medium">Privilege Rings:</span>
-                <span className="text-xs font-bold text-stone-800">Ring 3 (User) & Ring 0 (Kernel)</span>
+              <div className="bg-[#FAFAFA] p-3.5 rounded-2xl border border-[#E5E5E5] flex items-center justify-between">
+                <span className="text-xs text-[#6B6B6B] font-medium">Privilege Rings:</span>
+                <span className="text-xs font-bold text-[#111111]">Ring 3 (User) & Ring 0 (Kernel)</span>
               </div>
-              <div className="bg-stone-50 p-3.5 rounded-2xl border border-stone-200 flex items-center justify-between">
-                <span className="text-xs text-stone-500 font-medium">Teaching Kernel:</span>
-                <span className="text-xs font-bold text-[#ea580c]">MIT xv6-riscv</span>
+              <div className="bg-[#FAFAFA] p-3.5 rounded-2xl border border-[#E5E5E5] flex items-center justify-between">
+                <span className="text-xs text-[#6B6B6B] font-medium">Teaching Kernel:</span>
+                <span className="text-xs font-bold text-[#C2410C]">MIT xv6-riscv</span>
               </div>
-              <div className="bg-stone-50 p-3.5 rounded-2xl border border-stone-200 flex items-center justify-between">
-                <span className="text-xs text-stone-500 font-medium">Lab Focus:</span>
-                <span className="text-xs font-bold text-stone-800">End-to-End Syscall Tracing</span>
+              <div className="bg-[#FAFAFA] p-3.5 rounded-2xl border border-[#E5E5E5] flex items-center justify-between">
+                <span className="text-xs text-[#6B6B6B] font-medium">Lab Focus:</span>
+                <span className="text-xs font-bold text-[#111111]">End-to-End Syscall Tracing</span>
               </div>
             </div>
           </div>
 
           {/* Lesson Selector Tabs */}
-          <div className="mt-8 pt-6 border-t border-stone-100 flex flex-wrap gap-2">
+          <div className="mt-8 pt-6 border-t border-[#E5E5E5] flex flex-wrap gap-2">
             {[
               { id: "responsibilities", label: "1. Kernel Responsibilities", icon: Layers },
               { id: "boot", label: "2. Boot Flow & Init", icon: Power },
@@ -423,8 +423,8 @@ return (
                   onClick={() => setActiveLesson(tab.id)}
                   className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${
                     isActive
-                      ? "bg-[#ea580c] text-white shadow-xs"
-                      : "bg-stone-100 hover:bg-stone-200/70 text-stone-700"
+                      ? "bg-[#C2410C] text-white shadow-xs"
+                      : "bg-[#F4F4F5] hover:bg-[#E5E5E5]/70 text-[#555555]"
                   }`}
                 >
                   <Icon size={15} />
@@ -440,46 +440,46 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "responsibilities" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#ea580c]">
+                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
                   <Layers size={22} />
                 </div>
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                     1. Kernel Responsibilities and Subsystem Boundaries
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-500">
+                  <p className="text-xs sm:text-sm text-[#6B6B6B]">
                     The privileged core · Subsystem contracts · Monolithic address spaces · Hardware coordination
                   </p>
                 </div>
               </div>
 
-              <div className="prose max-w-none text-stone-700 text-sm sm:text-base space-y-4 leading-relaxed">
+              <div className="prose max-w-none text-[#555555] text-sm sm:text-base space-y-4 leading-relaxed">
                 <p>
                   The kernel is the <strong>privileged core</strong> of an operating system. While user-space applications are strictly isolated inside virtual address spaces, the kernel executes with unrestricted hardware access, managing CPU registers, page table roots, physical memory, and device controllers.
                 </p>
 
-                <h3 className="text-lg font-bold text-stone-900 mt-6">Core Subsystem Responsibilities</h3>
+                <h3 className="text-lg font-bold text-[#111111] mt-6">Core Subsystem Responsibilities</h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 not-prose my-4">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-bold text-[#ea580c] uppercase">Subsystem 1</span>
-                    <h4 className="font-bold text-stone-900 text-sm mt-1">Process & Scheduling</h4>
-                    <p className="text-xs text-stone-600 mt-2">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-bold text-[#C2410C] uppercase">Subsystem 1</span>
+                    <h4 className="font-bold text-[#111111] text-sm mt-1">Process & Scheduling</h4>
+                    <p className="text-xs text-[#555555] mt-2">
                       Maintains PCB / <code>task_struct</code> records, per-core runqueues, context switching, CPU affinity, and preemption.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-bold text-[#ea580c] uppercase">Subsystem 2</span>
-                    <h4 className="font-bold text-stone-900 text-sm mt-1">Virtual Memory (MM)</h4>
-                    <p className="text-xs text-stone-600 mt-2">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-bold text-[#C2410C] uppercase">Subsystem 2</span>
+                    <h4 className="font-bold text-[#111111] text-sm mt-1">Virtual Memory (MM)</h4>
+                    <p className="text-xs text-[#555555] mt-2">
                       Constructs hierarchical page tables, handles demand page faults, manages buddy physical allocators and slab/slub caches.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-bold text-[#ea580c] uppercase">Subsystem 3</span>
-                    <h4 className="font-bold text-stone-900 text-sm mt-1">VFS & Block Storage</h4>
-                    <p className="text-xs text-stone-600 mt-2">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-bold text-[#C2410C] uppercase">Subsystem 3</span>
+                    <h4 className="font-bold text-[#111111] text-sm mt-1">VFS & Block Storage</h4>
+                    <p className="text-xs text-[#555555] mt-2">
                       Translates file paths via inodes and dentries, manages dirty page writeback, and queues I/O through <code>blk-mq</code>.
                     </p>
                   </div>
@@ -504,37 +504,37 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "boot" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#ea580c]">
+                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
                   <Power size={22} />
                 </div>
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                     2. Boot Flow and Kernel Initialization
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-500">
+                  <p className="text-xs sm:text-sm text-[#6B6B6B]">
                     UEFI & BIOS · GRUB Bootloader · head_64.S · start_kernel() · initramfs · Spawning PID 1
                   </p>
                 </div>
               </div>
 
-              <div className="prose max-w-none text-stone-700 text-sm sm:text-base space-y-4 leading-relaxed">
+              <div className="prose max-w-none text-[#555555] text-sm sm:text-base space-y-4 leading-relaxed">
                 <p>
                   Before an application can execute, modern computer hardware and the kernel execute a coordinated sequence of transitions from bare silicon up to the first user-space init daemon.
                 </p>
 
-                <h3 className="text-lg font-bold text-stone-900 mt-6">Linux Boot Inspection Commands</h3>
+                <h3 className="text-lg font-bold text-[#111111] mt-6">Linux Boot Inspection Commands</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 not-prose">
-                  <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-mono font-bold text-[#ea580c]">cat /proc/cmdline</span>
-                    <p className="text-xs text-stone-700 mt-1">
+                  <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-mono font-bold text-[#C2410C]">cat /proc/cmdline</span>
+                    <p className="text-xs text-[#555555] mt-1">
                       Displays the exact boot parameters passed from GRUB to the kernel (e.g. root partition UUID, quiet, ro, console).
                     </p>
                   </div>
-                  <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-mono font-bold text-[#ea580c]">ps -p 1 -o pid,comm,args</span>
-                    <p className="text-xs text-stone-700 mt-1">
+                  <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-mono font-bold text-[#C2410C]">ps -p 1 -o pid,comm,args</span>
+                    <p className="text-xs text-[#555555] mt-1">
                       Verifies the ancestor of all user-space processes (PID 1), typically <code>/sbin/init</code> symlinked to <code>systemd</code>.
                     </p>
                   </div>
@@ -543,12 +543,12 @@ return (
             </div>
 
             {/* SIMULATOR 3: Boot Flow & Subsystem Initialization Timeline */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-xs">
-              <h3 className="text-lg font-bold text-stone-900 mb-2 flex items-center gap-2">
-                <Clock size={20} className="text-[#ea580c]" />
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+              <h3 className="text-lg font-bold text-[#111111] mb-2 flex items-center gap-2">
+                <Clock size={20} className="text-[#C2410C]" />
                 Interactive Boot Sequence & Initialization Timeline
               </h3>
-              <p className="text-xs sm:text-sm text-stone-600 mb-6">
+              <p className="text-xs sm:text-sm text-[#555555] mb-6">
                 Step through the 7 boot milestones from CPU reset to user-space systemd execution.
               </p>
 
@@ -560,8 +560,8 @@ return (
                     onClick={() => setBootMilestone(m.id)}
                     className={`p-2.5 rounded-2xl text-left border transition-all ${
                       bootMilestone === m.id
-                        ? "bg-[#ea580c] text-white border-[#ea580c] shadow-xs"
-                        : "bg-stone-50 hover:bg-stone-100 text-stone-700 border-stone-200"
+                        ? "bg-[#C2410C] text-white border-[#C2410C] shadow-xs"
+                        : "bg-[#FAFAFA] hover:bg-[#F4F4F5] text-[#555555] border-[#E5E5E5]"
                     }`}
                   >
                     <span className="text-[10px] font-mono block opacity-80">{m.time}</span>
@@ -574,17 +574,17 @@ return (
               {(() => {
                 const cur = bootMilestones[bootMilestone];
                 return (
-                  <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-200 pb-3">
+                  <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                       <div>
-                        <span className="text-xs font-mono text-[#ea580c] font-bold">{cur.phase} (t = {cur.time})</span>
-                        <h4 className="text-base font-bold text-stone-900">{cur.event}</h4>
+                        <span className="text-xs font-mono text-[#C2410C] font-bold">{cur.phase} (t = {cur.time})</span>
+                        <h4 className="text-base font-bold text-[#111111]">{cur.event}</h4>
                       </div>
-                      <span className="px-3 py-1 rounded-full bg-white border border-stone-300 text-xs font-bold text-stone-800">
+                      <span className="px-3 py-1 rounded-full bg-white border border-[#D4D4D8] text-xs font-bold text-[#111111]">
                         {cur.status}
                       </span>
                     </div>
-                    <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">{cur.details}</p>
+                    <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">{cur.details}</p>
                   </div>
                 );
               })()}
@@ -597,51 +597,51 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "interrupts" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#ea580c]">
+                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
                   <Zap size={22} />
                 </div>
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                     3. Interrupts, Exceptions, and Privilege Transitions
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-500">
+                  <p className="text-xs sm:text-sm text-[#6B6B6B]">
                     Traps vs Syscalls vs IRQs · x86 Ring 0/Ring 3 · ARM EL0/EL1 · Top-half vs Bottom-half (softirqs)
                   </p>
                 </div>
               </div>
 
-              <div className="prose max-w-none text-stone-700 text-sm sm:text-base space-y-4 leading-relaxed">
+              <div className="prose max-w-none text-[#555555] text-sm sm:text-base space-y-4 leading-relaxed">
                 <p>
                   Execution transitions into privileged kernel space via three distinct architectural events:
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 not-prose my-4">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-bold text-[#ea580c] uppercase">Type 1</span>
-                    <h4 className="font-bold text-stone-900 text-sm mt-1">System Calls (Software Traps)</h4>
-                    <p className="text-xs text-stone-600 mt-2">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-bold text-[#C2410C] uppercase">Type 1</span>
+                    <h4 className="font-bold text-[#111111] text-sm mt-1">System Calls (Software Traps)</h4>
+                    <p className="text-xs text-[#555555] mt-2">
                       Synchronous, intentional software requests (<code>syscall</code>, <code>ecall</code>). Application deliberately requests an OS service.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-bold text-[#ea580c] uppercase">Type 2</span>
-                    <h4 className="font-bold text-stone-900 text-sm mt-1">CPU Exceptions</h4>
-                    <p className="text-xs text-stone-600 mt-2">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-bold text-[#C2410C] uppercase">Type 2</span>
+                    <h4 className="font-bold text-[#111111] text-sm mt-1">CPU Exceptions</h4>
+                    <p className="text-xs text-[#555555] mt-2">
                       Synchronous, instruction-generated faults (e.g. Page Fault #14, Division by Zero #0). Can be recoverable or fatal (SIGSEGV).
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-bold text-[#ea580c] uppercase">Type 3</span>
-                    <h4 className="font-bold text-stone-900 text-sm mt-1">Hardware Interrupts (IRQs)</h4>
-                    <p className="text-xs text-stone-600 mt-2">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-bold text-[#C2410C] uppercase">Type 3</span>
+                    <h4 className="font-bold text-[#111111] text-sm mt-1">Hardware Interrupts (IRQs)</h4>
+                    <p className="text-xs text-[#555555] mt-2">
                       Asynchronous electrical signals from peripherals (network packet arrival, NVMe completion, timer tick). Unrelated to current instruction.
                     </p>
                   </div>
                 </div>
 
-                <h3 className="text-lg font-bold text-stone-900 mt-6">Top-Half vs Bottom-Half (Deferred Work)</h3>
+                <h3 className="text-lg font-bold text-[#111111] mt-6">Top-Half vs Bottom-Half (Deferred Work)</h3>
                 <p>
                   Hardware interrupts preempt arbitrary code and must execute in microseconds with local CPU interrupts disabled. Therefore, Linux splits interrupt processing:
                 </p>
@@ -659,22 +659,22 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "dispatch" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#ea580c]">
+                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
                   <Workflow size={22} />
                 </div>
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                     4. System-Call Dispatch and User Memory Validation
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-500">
+                  <p className="text-xs sm:text-sm text-[#6B6B6B]">
                     sys_call_table · Trapframe preservation · copy_from_user · Error conventions (-errno vs -1)
                   </p>
                 </div>
               </div>
 
-              <div className="prose max-w-none text-stone-700 text-sm sm:text-base space-y-4 leading-relaxed">
+              <div className="prose max-w-none text-[#555555] text-sm sm:text-base space-y-4 leading-relaxed">
                 <p>
                   When user code calls <code>write(1, "Kernel", 6)</code>, how does the CPU jump into the kernel, execute the right C function, and safely return?
                 </p>
@@ -682,12 +682,12 @@ return (
             </div>
 
             {/* SIMULATOR 1: System Call Dispatch Engine */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-xs">
-              <h3 className="text-lg font-bold text-stone-900 mb-2 flex items-center gap-2">
-                <Terminal size={20} className="text-[#ea580c]" />
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+              <h3 className="text-lg font-bold text-[#111111] mb-2 flex items-center gap-2">
+                <Terminal size={20} className="text-[#C2410C]" />
                 Interactive System-Call Dispatch & Trapframe Simulator
               </h3>
-              <p className="text-xs sm:text-sm text-stone-600 mb-6">
+              <p className="text-xs sm:text-sm text-[#555555] mb-6">
                 Step through the 6 stages of a <code>write()</code> syscall from user space registers through Ring 0 dispatch and return.
               </p>
 
@@ -699,8 +699,8 @@ return (
                     onClick={() => setSyscallStep(idx)}
                     className={`p-2.5 rounded-2xl text-left border transition-all ${
                       syscallStep === idx
-                        ? "bg-[#ea580c] text-white border-[#ea580c] shadow-xs"
-                        : "bg-stone-50 hover:bg-stone-100 text-stone-700 border-stone-200"
+                        ? "bg-[#C2410C] text-white border-[#C2410C] shadow-xs"
+                        : "bg-[#FAFAFA] hover:bg-[#F4F4F5] text-[#555555] border-[#E5E5E5]"
                     }`}
                   >
                     <span className="text-[10px] font-mono block opacity-80">Stage {st.step}</span>
@@ -713,11 +713,11 @@ return (
               {(() => {
                 const cur = syscallStages[syscallStep];
                 return (
-                  <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-4">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-200 pb-3">
+                  <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                       <div>
-                        <span className="text-xs text-stone-500 font-mono">EXECUTION STAGE {cur.step} OF 6</span>
-                        <h4 className="text-base font-bold text-stone-900">{cur.title}</h4>
+                        <span className="text-xs text-[#6B6B6B] font-mono">EXECUTION STAGE {cur.step} OF 6</span>
+                        <h4 className="text-base font-bold text-[#111111]">{cur.title}</h4>
                       </div>
                       <span
                         className={`px-3 py-1 rounded-full text-xs font-bold border ${
@@ -725,22 +725,22 @@ return (
                             ? "bg-red-50 text-red-700 border-red-200"
                             : cur.ring.includes("Hardware")
                             ? "bg-amber-50 text-amber-700 border-amber-200"
-                            : "bg-blue-50 text-blue-700 border-blue-200"
+                            : "bg-[#FAFAFA] text-[#111111] border-[#E5E5E5]"
                         }`}
                       >
                         {cur.ring}
                       </span>
                     </div>
 
-                    <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">{cur.explanation}</p>
+                    <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">{cur.explanation}</p>
 
-                    <div className="p-4 rounded-xl bg-stone-900 text-stone-100 font-mono text-xs overflow-x-auto">
+                    <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
                       <pre>{cur.codeSnippet}</pre>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-white border border-stone-200 text-xs">
-                      <span className="text-stone-500 font-medium">CPU & Stack State: </span>
-                      <span className="font-mono font-semibold text-stone-800">{cur.cpuState}</span>
+                    <div className="p-3 rounded-xl bg-white border border-[#E5E5E5] text-xs">
+                      <span className="text-[#6B6B6B] font-medium">CPU & Stack State: </span>
+                      <span className="font-mono font-semibold text-[#111111]">{cur.cpuState}</span>
                     </div>
                   </div>
                 );
@@ -750,14 +750,14 @@ return (
                 <button
                   onClick={() => setSyscallStep((prev) => Math.max(0, prev - 1))}
                   disabled={syscallStep === 0}
-                  className="px-4 py-2 rounded-xl border border-stone-300 bg-white text-stone-700 hover:bg-stone-50 text-xs font-medium disabled:opacity-40 transition-colors"
+                  className="px-4 py-2 rounded-xl border border-[#D4D4D8] bg-white text-[#555555] hover:bg-[#FAFAFA] text-xs font-medium disabled:opacity-40 transition-colors"
                 >
                   &larr; Previous Stage
                 </button>
                 <button
                   onClick={() => setSyscallStep((prev) => Math.min(syscallStages.length - 1, prev + 1))}
                   disabled={syscallStep === syscallStages.length - 1}
-                  className="px-4 py-2 rounded-xl bg-[#ea580c] hover:bg-[#ea580c]/90 text-white text-xs font-medium disabled:opacity-40 transition-colors shadow-xs"
+                  className="px-4 py-2 rounded-xl bg-[#C2410C] hover:bg-[#C2410C]/90 text-white text-xs font-medium disabled:opacity-40 transition-colors shadow-xs"
                 >
                   Next Stage &rarr;
                 </button>
@@ -771,37 +771,37 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "stacks" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#ea580c]">
+                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
                   <Lock size={22} />
                 </div>
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                     5. Kernel Stacks, Synchronization, and Scheduling
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-500">
+                  <p className="text-xs sm:text-sm text-[#6B6B6B]">
                     Kernel stack boundaries · Spinlocks vs Mutexes · Interrupt-safety (spin_lock_irqsave) · Context switching
                   </p>
                 </div>
               </div>
 
-              <div className="prose max-w-none text-stone-700 text-sm sm:text-base space-y-4 leading-relaxed">
+              <div className="prose max-w-none text-[#555555] text-sm sm:text-base space-y-4 leading-relaxed">
                 <p>
                   Every running process in Linux has two stacks: a large user-space stack (typically 8MB limit) and a small, fixed-size <strong>per-thread kernel stack</strong> (typically 8KB or 16KB). Because kernel stack space is precious, kernel code must never allocate large local arrays or use deep recursion.
                 </p>
 
-                <h3 className="text-lg font-bold text-stone-900 mt-6">Kernel Locking Primitives</h3>
+                <h3 className="text-lg font-bold text-[#111111] mt-6">Kernel Locking Primitives</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 not-prose my-4">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <h4 className="font-bold text-stone-900 text-sm">Spinlocks (spinlock_t)</h4>
-                    <p className="text-xs text-stone-600 mt-1 leading-relaxed">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <h4 className="font-bold text-[#111111] text-sm">Spinlocks (spinlock_t)</h4>
+                    <p className="text-xs text-[#555555] mt-1 leading-relaxed">
                       Busy-waits in a tight CPU loop until the lock is freed. <strong>Never sleeps!</strong> Can be held in interrupt context. Critical sections must be as short as possible.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <h4 className="font-bold text-stone-900 text-sm">Mutexes (struct mutex)</h4>
-                    <p className="text-xs text-stone-600 mt-1 leading-relaxed">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <h4 className="font-bold text-[#111111] text-sm">Mutexes (struct mutex)</h4>
+                    <p className="text-xs text-[#555555] mt-1 leading-relaxed">
                       Sleeping lock. If the lock is held, the calling thread is placed on a wait queue and yields the CPU via <code>schedule()</code>. <strong>Strictly illegal in interrupt context!</strong>
                     </p>
                   </div>
@@ -810,18 +810,18 @@ return (
             </div>
 
             {/* SIMULATOR 4: Kernel Spinlock & Interrupt Self-Deadlock Demonstrator */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-xs">
-              <h3 className="text-lg font-bold text-stone-900 mb-2 flex items-center gap-2">
-                <AlertOctagon size={20} className="text-[#ea580c]" />
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+              <h3 className="text-lg font-bold text-[#111111] mb-2 flex items-center gap-2">
+                <AlertOctagon size={20} className="text-[#C2410C]" />
                 Kernel Spinlock & Interrupt Self-Deadlock Demonstrator
               </h3>
-              <p className="text-xs sm:text-sm text-stone-600 mb-6">
+              <p className="text-xs sm:text-sm text-[#555555] mb-6">
                 Understand why raw <code>spin_lock</code> can trigger an unrecoverable kernel deadlock when interrupted by a hardware timer, and how <code>spin_lock_irqsave</code> prevents it.
               </p>
 
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-stone-50 border border-stone-200 mb-6">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] mb-6">
                 <div className="flex items-center gap-3">
-                  <span className="text-xs sm:text-sm font-semibold text-stone-800">Locking Method:</span>
+                  <span className="text-xs sm:text-sm font-semibold text-[#111111]">Locking Method:</span>
                   <button
                     onClick={() => {
                       setIrqDisabled(!irqDisabled);
@@ -840,7 +840,7 @@ return (
 
                 <button
                   onClick={triggerInterruptTest}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#ea580c] hover:bg-[#ea580c]/90 text-white font-medium text-xs sm:text-sm transition-colors shadow-xs"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#C2410C] hover:bg-[#C2410C]/90 text-white font-medium text-xs sm:text-sm transition-colors shadow-xs"
                 >
                   <Zap size={15} />
                   <span>Fire Hardware Interrupt During Critical Section</span>
@@ -862,8 +862,8 @@ return (
               </div>
 
               {/* Execution Log */}
-              <div className="p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs space-y-1.5 border border-stone-800">
-                <span className="text-stone-400 text-[11px] font-sans font-semibold uppercase tracking-wider block mb-2">
+              <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-1.5 border border-[#111111]">
+                <span className="text-neutral-400 text-[11px] font-sans font-semibold uppercase tracking-wider block mb-2">
                   CPU Execution Sequence:
                 </span>
                 {lockLog.map((line, idx) => (
@@ -874,7 +874,7 @@ return (
                         ? "text-red-400 font-bold"
                         : line.includes("STATUS: SUCCESS")
                         ? "text-emerald-400 font-bold"
-                        : "text-stone-300"
+                        : "text-neutral-300"
                     }
                   >
                     {line}
@@ -890,38 +890,38 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "models" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#ea580c]">
+                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
                   <Boxes size={22} />
                 </div>
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                     6. Kernel Architecture Models: Monolithic, Microkernel & Hybrid
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-500">
+                  <p className="text-xs sm:text-sm text-[#6B6B6B]">
                     Linux vs seL4 / Mach · Fault isolation blast radius · Loadable Kernel Modules (LKMs) · Security risks
                   </p>
                 </div>
               </div>
 
-              <div className="prose max-w-none text-stone-700 text-sm sm:text-base space-y-4 leading-relaxed">
+              <div className="prose max-w-none text-[#555555] text-sm sm:text-base space-y-4 leading-relaxed">
                 <p>
                   How should the boundary between privileged and unprivileged code be drawn?
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6 not-prose">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-bold text-[#ea580c] uppercase">Architecture A</span>
-                    <h4 className="font-bold text-stone-900 mt-1">Modular Monolithic (Linux)</h4>
-                    <p className="text-xs text-stone-600 mt-2 leading-relaxed">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-bold text-[#C2410C] uppercase">Architecture A</span>
+                    <h4 className="font-bold text-[#111111] mt-1">Modular Monolithic (Linux)</h4>
+                    <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                       All core services (Scheduler, MM, Filesystems, Network Stacks, Device Drivers) share one Ring 0 address space. Direct C function calls make it blisteringly fast, but a single driver crash can panic the whole OS.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-bold text-[#ea580c] uppercase">Architecture B</span>
-                    <h4 className="font-bold text-stone-900 mt-1">Microkernel (seL4, MINIX 3)</h4>
-                    <p className="text-xs text-stone-600 mt-2 leading-relaxed">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-bold text-[#C2410C] uppercase">Architecture B</span>
+                    <h4 className="font-bold text-[#111111] mt-1">Microkernel (seL4, MINIX 3)</h4>
+                    <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                       Ring 0 contains only IPC, basic scheduling, and hardware traps (typically &lt;10K lines of code). Filesystems, network stacks, and device drivers run as isolated user processes. A crashed driver is simply restarted.
                     </p>
                   </div>
@@ -930,16 +930,16 @@ return (
             </div>
 
             {/* SIMULATOR 2: Monolithic vs Microkernel Architecture & Fault Isolation */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-xs">
-              <h3 className="text-lg font-bold text-stone-900 mb-2 flex items-center gap-2">
-                <Shield size={20} className="text-[#ea580c]" />
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+              <h3 className="text-lg font-bold text-[#111111] mb-2 flex items-center gap-2">
+                <Shield size={20} className="text-[#C2410C]" />
                 Fault Isolation & Architecture Comparator
               </h3>
-              <p className="text-xs sm:text-sm text-stone-600 mb-6">
+              <p className="text-xs sm:text-sm text-[#555555] mb-6">
                 Switch between Monolithic and Microkernel models. Click "Inject Driver Crash" to observe the difference between an OS-wide Kernel Panic and isolated user process recovery.
               </p>
 
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-stone-50 border border-stone-200 mb-6">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] mb-6">
                 <div className="flex gap-2">
                   <button
                     onClick={() => {
@@ -947,7 +947,7 @@ return (
                       setDriverCrashed(false);
                     }}
                     className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-                      archModel === "monolithic" ? "bg-[#ea580c] text-white shadow-xs" : "bg-stone-200 text-stone-700"
+                      archModel === "monolithic" ? "bg-[#C2410C] text-white shadow-xs" : "bg-[#E5E5E5] text-[#555555]"
                     }`}
                   >
                     Modular Monolithic (Linux)
@@ -958,7 +958,7 @@ return (
                       setDriverCrashed(false);
                     }}
                     className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-                      archModel === "microkernel" ? "bg-[#ea580c] text-white shadow-xs" : "bg-stone-200 text-stone-700"
+                      archModel === "microkernel" ? "bg-[#C2410C] text-white shadow-xs" : "bg-[#E5E5E5] text-[#555555]"
                     }`}
                   >
                     Microkernel (seL4 / Mach)
@@ -976,20 +976,20 @@ return (
 
               {/* Memory Layout Visualizer */}
               <div className="space-y-4 mb-6">
-                <div className="p-4 rounded-2xl bg-stone-900 text-white">
-                  <div className="flex justify-between items-center text-xs text-stone-400 mb-2 border-b border-stone-800 pb-2">
+                <div className="p-4 rounded-2xl bg-[#111111] text-white">
+                  <div className="flex justify-between items-center text-xs text-neutral-400 mb-2 border-b border-[#111111] pb-2">
                     <span className="font-bold text-red-400">KERNEL SPACE (RING 0 / PRIVILEGED)</span>
                     <span className="font-mono">Direct Hardware Access</span>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
-                    <div className="p-2 rounded-lg bg-stone-800 text-stone-200">CPU Scheduler</div>
-                    <div className="p-2 rounded-lg bg-stone-800 text-stone-200">Virtual Memory (MMU)</div>
+                    <div className="p-2 rounded-lg bg-[#262626] text-neutral-200">CPU Scheduler</div>
+                    <div className="p-2 rounded-lg bg-[#262626] text-neutral-200">Virtual Memory (MMU)</div>
                     {archModel === "monolithic" ? (
                       <>
-                        <div className="p-2 rounded-lg bg-stone-800 text-stone-200">VFS Filesystem</div>
+                        <div className="p-2 rounded-lg bg-[#262626] text-neutral-200">VFS Filesystem</div>
                         <div
                           className={`p-2 rounded-lg font-bold border transition-colors ${
-                            driverCrashed ? "bg-red-900 text-red-200 border-red-500 animate-pulse" : "bg-stone-800 text-stone-200 border-stone-700"
+                            driverCrashed ? "bg-red-900 text-red-200 border-red-500 animate-pulse" : "bg-[#262626] text-neutral-200 border-[#3F3F46]"
                           }`}
                         >
                           NVMe Device Driver {driverCrashed && "(CRASHED!)"}
@@ -1008,22 +1008,22 @@ return (
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-100 border border-stone-300">
-                  <div className="flex justify-between items-center text-xs text-stone-600 mb-2 border-b border-stone-200 pb-2">
-                    <span className="font-bold text-blue-600">USER SPACE (RING 3 / UNPRIVILEGED PROCESSES)</span>
+                <div className="p-4 rounded-2xl bg-[#F4F4F5] border border-[#D4D4D8]">
+                  <div className="flex justify-between items-center text-xs text-[#555555] mb-2 border-b border-[#E5E5E5] pb-2">
+                    <span className="font-bold text-[#111111]">USER SPACE (RING 3 / UNPRIVILEGED PROCESSES)</span>
                     <span className="font-mono">Isolated Virtual Address Spaces</span>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
-                    <div className="p-2 rounded-lg bg-white border border-stone-200 text-stone-800">Web Browser</div>
-                    <div className="p-2 rounded-lg bg-white border border-stone-200 text-stone-800">Database Engine</div>
+                    <div className="p-2 rounded-lg bg-white border border-[#E5E5E5] text-[#111111]">Web Browser</div>
+                    <div className="p-2 rounded-lg bg-white border border-[#E5E5E5] text-[#111111]">Database Engine</div>
                     {archModel === "microkernel" && (
                       <>
-                        <div className="p-2 rounded-lg bg-blue-50 border border-blue-300 text-blue-800 font-medium">
+                        <div className="p-2 rounded-lg bg-[#FAFAFA] border border-[#D4D4D8] text-[#111111] font-medium">
                           Filesystem Daemon
                         </div>
                         <div
                           className={`p-2 rounded-lg font-bold border transition-colors ${
-                            driverCrashed ? "bg-amber-100 text-amber-800 border-amber-400" : "bg-blue-50 border border-blue-300 text-blue-800"
+                            driverCrashed ? "bg-amber-100 text-amber-800 border-amber-400" : "bg-[#FAFAFA] border border-[#D4D4D8] text-[#111111]"
                           }`}
                         >
                           NVMe Driver Process {driverCrashed && "(Restarting...)"}
@@ -1065,54 +1065,54 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "xv6" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#ea580c]">
+                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
                   <FileCode size={22} />
                 </div>
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                     7. MIT xv6 Source-Code Exploration & Linux Tracing Lab
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-500">
+                  <p className="text-xs sm:text-sm text-[#6B6B6B]">
                     user/usys.pl · kernel/syscall.c · kernel/sysfile.c · kernel/trap.c · strace & objdump tracing
                   </p>
                 </div>
               </div>
 
-              <div className="prose max-w-none text-stone-700 text-sm sm:text-base space-y-4 leading-relaxed">
+              <div className="prose max-w-none text-[#555555] text-sm sm:text-base space-y-4 leading-relaxed">
                 <p>
                   MIT’s <strong>xv6-riscv</strong> teaching operating system implements the complete Unix interface in under 10,000 lines of readable C.
                 </p>
 
-                <h3 className="text-lg font-bold text-stone-900 mt-6">xv6 vs Linux Implementation Comparison</h3>
+                <h3 className="text-lg font-bold text-[#111111] mt-6">xv6 vs Linux Implementation Comparison</h3>
                 <div className="overflow-x-auto not-prose my-4">
                   <table className="w-full text-left text-xs sm:text-sm border-collapse">
                     <thead>
-                      <tr className="border-b border-stone-200 bg-stone-50 text-stone-700">
+                      <tr className="border-b border-[#E5E5E5] bg-[#FAFAFA] text-[#555555]">
                         <th className="py-2.5 px-3 font-semibold">Subsystem</th>
                         <th className="py-2.5 px-3 font-semibold">MIT xv6 Implementation</th>
                         <th className="py-2.5 px-3 font-semibold">Linux Kernel Implementation</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-100 text-stone-600">
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                       <tr>
-                        <td className="py-2.5 px-3 font-bold text-stone-900">Syscall Stubs</td>
+                        <td className="py-2.5 px-3 font-bold text-[#111111]">Syscall Stubs</td>
                         <td className="py-2.5 px-3 font-mono">user/usys.pl (generates ecall asm)</td>
                         <td className="py-2.5 px-3 font-mono">glibc sysdeps / vDSO acceleration</td>
                       </tr>
                       <tr>
-                        <td className="py-2.5 px-3 font-bold text-stone-900">Trap Entry</td>
+                        <td className="py-2.5 px-3 font-bold text-[#111111]">Trap Entry</td>
                         <td className="py-2.5 px-3 font-mono">kernel/trampoline.S & kernel/trap.c</td>
                         <td className="py-2.5 px-3 font-mono">arch/x86/entry/entry_64.S</td>
                       </tr>
                       <tr>
-                        <td className="py-2.5 px-3 font-bold text-stone-900">Dispatch Table</td>
+                        <td className="py-2.5 px-3 font-bold text-[#111111]">Dispatch Table</td>
                         <td className="py-2.5 px-3 font-mono">static uint64 (*syscalls[])(void)</td>
                         <td className="py-2.5 px-3 font-mono">const sys_call_ptr_t sys_call_table[]</td>
                       </tr>
                       <tr>
-                        <td className="py-2.5 px-3 font-bold text-stone-900">Process Table</td>
+                        <td className="py-2.5 px-3 font-bold text-[#111111]">Process Table</td>
                         <td className="py-2.5 px-3 font-mono">struct proc proc[NPROC] (Fixed 64)</td>
                         <td className="py-2.5 px-3 font-mono">Dynamically allocated task_struct tree</td>
                       </tr>
@@ -1120,8 +1120,8 @@ return (
                   </table>
                 </div>
 
-                <h3 className="text-lg font-bold text-stone-900 mt-6">Lab Exercise: <code>trace_write.c</code></h3>
-                <div className="p-4 rounded-2xl bg-stone-900 text-stone-100 font-mono text-xs overflow-x-auto relative not-prose">
+                <h3 className="text-lg font-bold text-[#111111] mt-6">Lab Exercise: <code>trace_write.c</code></h3>
+                <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto relative not-prose">
                   <button
                     onClick={() =>
                       copyToClipboard(
@@ -1151,7 +1151,7 @@ int main(void) {
                         "trace_write_c"
                       )
                     }
-                    className="absolute top-3 right-3 p-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 transition-colors"
+                    className="absolute top-3 right-3 p-1.5 rounded-lg bg-[#262626] hover:bg-[#3F3F46] text-neutral-300 transition-colors"
                     title="Copy C Code"
                   >
                     {copiedSnippet === "trace_write_c" ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
@@ -1190,17 +1190,17 @@ int main(void) {
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "quiz" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-2xl bg-orange-50 text-[#ea580c]">
+                  <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
                     <Award size={22} />
                   </div>
                   <div>
-                    <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                       Module 17 Knowledge Check
                     </h2>
-                    <p className="text-xs sm:text-sm text-stone-500">
+                    <p className="text-xs sm:text-sm text-[#6B6B6B]">
                       Verify your mastery of kernel boot flow, syscall dispatch, interrupts, spinlocks, and microkernels
                     </p>
                   </div>
@@ -1208,7 +1208,7 @@ int main(void) {
 
                 <div className="flex items-center gap-3">
                   {isSubmitted && (
-                    <div className="px-4 py-2 rounded-2xl bg-orange-50 border border-orange-200 text-[#ea580c] font-bold text-sm">
+                    <div className="px-4 py-2 rounded-2xl bg-orange-50 border border-orange-200 text-[#C2410C] font-bold text-sm">
                       Score: {calculateScore()} / {quizQuestions.length} ({Math.round((calculateScore() / quizQuestions.length) * 100)}%)
                     </div>
                   )}
@@ -1221,7 +1221,7 @@ int main(void) {
                         setIsSubmitted(true);
                       }
                     }}
-                    className="px-5 py-2.5 rounded-2xl bg-[#ea580c] hover:bg-[#ea580c]/90 text-white font-medium text-xs sm:text-sm transition-colors shadow-xs"
+                    className="px-5 py-2.5 rounded-2xl bg-[#C2410C] hover:bg-[#C2410C]/90 text-white font-medium text-xs sm:text-sm transition-colors shadow-xs"
                   >
                     {isSubmitted ? "Retake Quiz" : "Submit Answers"}
                   </button>
@@ -1235,17 +1235,17 @@ int main(void) {
                   return (
                     <div
                       key={q.id}
-                      className="p-5 rounded-2xl bg-stone-50 border border-stone-200"
+                      className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]"
                     >
-                      <h3 className="font-semibold text-stone-900 text-sm sm:text-base mb-3">
+                      <h3 className="font-semibold text-[#111111] text-sm sm:text-base mb-3">
                         {idx + 1}. {q.question}
                       </h3>
 
                       <div className="space-y-2">
                         {q.options.map((opt, optIdx) => {
-                          let optionClass = "bg-white border-stone-200 text-stone-700 hover:bg-stone-100";
+                          let optionClass = "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]";
                           if (selectedIdx === optIdx) {
-                            optionClass = "bg-orange-50 border-[#ea580c] text-[#ea580c] font-semibold";
+                            optionClass = "bg-orange-50 border-[#C2410C] text-[#C2410C] font-semibold";
                           }
                           if (isSubmitted) {
                             if (optIdx === q.correctIndex) {
@@ -1253,7 +1253,7 @@ int main(void) {
                             } else if (selectedIdx === optIdx && selectedIdx !== q.correctIndex) {
                               optionClass = "bg-red-50 border-red-500 text-red-800";
                             } else {
-                              optionClass = "bg-white border-stone-200 text-stone-400 opacity-60";
+                              optionClass = "bg-white border-[#E5E5E5] text-neutral-400 opacity-60";
                             }
                           }
 
@@ -1273,8 +1273,8 @@ int main(void) {
                       </div>
 
                       {isSubmitted && (
-                        <div className="mt-4 p-3 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm text-stone-700 leading-relaxed">
-                          <strong className="text-stone-900">Explanation: </strong>
+                        <div className="mt-4 p-3 rounded-xl bg-white border border-[#E5E5E5] text-xs sm:text-sm text-[#555555] leading-relaxed">
+                          <strong className="text-[#111111]">Explanation: </strong>
                           {q.explanation}
                         </div>
                       )}
@@ -1285,25 +1285,25 @@ int main(void) {
             </div>
 
             {/* Mastery Checklist */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
                 <div>
-                  <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+                  <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
                     <CheckCircle2 size={20} className="text-emerald-600" />
                     Module 17 Mastery Checklist
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-500">
+                  <p className="text-xs sm:text-sm text-[#6B6B6B]">
                     Track your engineering competence across kernel internals, system calls, and synchronization
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="w-24 bg-stone-200 h-2 rounded-full overflow-hidden">
+                  <div className="w-24 bg-[#E5E5E5] h-2 rounded-full overflow-hidden">
                     <div
                       className="bg-emerald-600 h-full transition-all duration-300"
                       style={{ width: `${checklistCompletion}%` }}
                     />
                   </div>
-                  <span className="text-xs font-mono font-bold text-stone-700">{checklistCompletion}%</span>
+                  <span className="text-xs font-mono font-bold text-[#555555]">{checklistCompletion}%</span>
                 </div>
               </div>
 
@@ -1321,15 +1321,15 @@ int main(void) {
                   <div
                     key={item.key}
                     onClick={() => toggleChecklistItem(item.key)}
-                    className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200 flex items-center gap-3 cursor-pointer hover:bg-stone-100 transition-colors"
+                    className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-center gap-3 cursor-pointer hover:bg-[#F4F4F5] transition-colors"
                   >
                     <input
                       type="checkbox"
                       checked={checklist[item.key]}
                       onChange={() => {}}
-                      className="w-4 h-4 text-[#ea580c] rounded-md focus:ring-orange-500 cursor-pointer"
+                      className="w-4 h-4 text-[#C2410C] rounded-md focus:ring-orange-500 cursor-pointer"
                     />
-                    <span className={`text-xs sm:text-sm ${checklist[item.key] ? "text-stone-900 font-medium" : "text-stone-500 line-through"}`}>
+                    <span className={`text-xs sm:text-sm ${checklist[item.key] ? "text-[#111111] font-medium" : "text-[#6B6B6B] line-through"}`}>
                       {item.label}
                     </span>
                   </div>
@@ -1340,10 +1340,10 @@ int main(void) {
         )}
 
         {/* Footer Navigation Bar */}
-        <div className="module-footer-nav mt-12 pt-6 border-t border-[#e7e3da] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="module-footer-nav mt-12 pt-6 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/os/crash-consistency")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-stone-300 bg-white text-stone-700 hover:bg-stone-50 font-medium text-sm transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-[#D4D4D8] bg-white text-[#555555] hover:bg-[#FAFAFA] font-medium text-sm transition-colors"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 16 (Crash Consistency & Durability)</span>
@@ -1351,7 +1351,7 @@ int main(void) {
 
           <button
             onClick={() => navigate("/learning/os/diagnostics")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#ea580c] hover:bg-[#ea580c]/90 text-white font-medium text-sm transition-colors shadow-xs"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#C2410C] hover:bg-[#C2410C]/90 text-white font-medium text-sm transition-colors shadow-xs"
           >
             <span>Next: Module 18 (Linux Internals & Performance Diagnostics)</span>
             <ArrowRight size={16} />

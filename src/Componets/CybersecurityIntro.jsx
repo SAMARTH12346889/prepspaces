@@ -217,7 +217,7 @@ export default function CybersecurityIntro() {
       letter: "R",
       title: "Repudiation",
       concern: "Accountability & Auditability",
-      color: "bg-purple-50 text-purple-700 border-purple-200",
+      color: "bg-[#FFF4EE] text-[#C2410C] border-[#FFD4C0]",
       description: "An actor performs an unauthorized action and later denies having done so.",
       example: "Admin publishes altered exam grades and claims the system malfunctioned or a hacker did it.",
       mitigation: "Append-only cryptographic audit logs, central SIEM ingestion, NTP time synchronization.",
@@ -226,7 +226,7 @@ export default function CybersecurityIntro() {
       letter: "I",
       title: "Information Disclosure",
       concern: "Confidentiality & Privacy",
-      color: "bg-blue-50 text-blue-700 border-blue-200",
+      color: "bg-[#FAFAFA] text-[#111111] border-[#E5E5E5]",
       description: "Exposing private records, secrets, or architecture details to unauthorized parties.",
       example: "API endpoint /api/reports/104 returns another student's full resume and interviewer notes.",
       mitigation: "Server-side ownership verification (IDOR checks), field-level redaction, encrypted backups.",
@@ -451,7 +451,7 @@ router.post('/admin/users/promote', authenticateJWT, requireRole('super_admin'),
     return <ModuleErrorState track="cybersecurity" currentModuleId="intro" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] antialiased selection:bg-[#f97316] selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white">
       {/* Ambient background glows */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute top-12 left-1/4 w-[500px] h-[500px] bg-orange-500/[0.04] rounded-full blur-[140px]" />
@@ -466,16 +466,16 @@ return (
         />
 
         {/* Hero Header Card */}
-        <header className="mb-8 rounded-3xl border border-[#e7e3da] bg-white/85 p-6 sm:p-8 backdrop-blur-xl shadow-xs">
+        <header className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/85 p-6 sm:p-8  shadow-xs">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 font-mono text-[11px] font-bold text-[#ea580c] uppercase tracking-wider">
-              <Shield size={12} className="text-[#f97316]" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 font-mono text-[11px] font-bold text-[#C2410C] uppercase tracking-wider">
+              <Shield size={12} className="text-[#FF6B2C]" />
               Course: Cybersecurity Masterclass
             </span>
-            <span className="rounded-full bg-stone-100 border border-stone-200 px-3 py-1 text-[11px] font-mono font-medium text-stone-600">
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono font-medium text-[#555555]">
               Module 1 of 24 · Foundation Module
             </span>
-            <span className="rounded-full bg-stone-100 border border-stone-200 px-3 py-1 text-[11px] font-mono font-medium text-stone-600">
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono font-medium text-[#555555]">
               MIT / Stanford / CMU / Berkeley / Cambridge / ETH
             </span>
             <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-mono font-bold text-emerald-700">
@@ -483,35 +483,35 @@ return (
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#18181b]">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#111111]">
             Introduction to Cybersecurity and Ethical Hacking
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-stone-600 max-w-4xl leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-[#555555] max-w-4xl leading-relaxed">
             Establish the core foundation for professional security engineering. Learn why systems fail, how defenders evaluate adversarial risk, how ethical hackers conduct authorized assessments, and how organizations protect information, infrastructure, and privacy.
           </p>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-stone-200/80">
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Duration</span>
-              <span className="text-sm font-bold text-stone-900">10–12 Hours</span>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-[#E5E5E5]/80">
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Duration</span>
+              <span className="text-sm font-bold text-[#111111]">10–12 Hours</span>
             </div>
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Track</span>
-              <span className="text-sm font-bold text-stone-900">Foundations</span>
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Track</span>
+              <span className="text-sm font-bold text-[#111111]">Foundations</span>
             </div>
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Curriculum</span>
-              <span className="text-sm font-bold text-stone-900">MIT / Stanford Standard</span>
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Curriculum</span>
+              <span className="text-sm font-bold text-[#111111]">MIT / Stanford Standard</span>
             </div>
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Interactive Labs</span>
-              <span className="text-sm font-bold text-stone-900">4 Simulation Sandboxes</span>
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Interactive Labs</span>
+              <span className="text-sm font-bold text-[#111111]">4 Simulation Sandboxes</span>
             </div>
           </div>
         </header>
 
         {/* Tab Navigation Controls */}
-        <div className="mb-8 flex flex-wrap items-center gap-2 border-b border-stone-200 pb-3">
+        <div className="mb-8 flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-3">
           {[
             { id: "theory", label: "Curriculum & Deep Theory (Parts A–P)", icon: BookOpen },
             { id: "interactive-labs", label: "Interactive Labs (Asset, STRIDE & RoE)", icon: Workflow },
@@ -528,11 +528,11 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold transition shadow-xs cursor-pointer ${
                   isActive
-                    ? "bg-[#18181b] text-white shadow-stone-900/10"
-                    : "bg-white text-stone-700 hover:bg-stone-100/80 border border-stone-200/70"
+                    ? "bg-[#111111] text-white shadow-stone-900/10"
+                    : "bg-white text-[#555555] hover:bg-[#F4F4F5]/80 border border-[#E5E5E5]/70"
                 }`}
               >
-                <Icon size={15} className={isActive ? "text-[#f97316]" : "text-stone-400"} />
+                <Icon size={15} className={isActive ? "text-[#FF6B2C]" : "text-neutral-400"} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -545,8 +545,8 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-8">
             {/* Quick In-Page Subtopic Navigation Bar */}
-            <div className="p-3 rounded-2xl bg-white border border-[#e7e3da] shadow-2xs flex items-center gap-2 overflow-x-auto scrollbar-none">
-              <span className="text-[11px] font-bold text-stone-500 uppercase font-mono px-2 shrink-0">
+            <div className="p-3 rounded-2xl bg-white border border-[#E5E5E5] shadow-2xs flex items-center gap-2 overflow-x-auto scrollbar-none">
+              <span className="text-[11px] font-bold text-[#6B6B6B] uppercase font-mono px-2 shrink-0">
                 Jump to Part:
               </span>
               {[
@@ -565,25 +565,25 @@ return (
                 <a
                   key={sub.id}
                   href={`#${sub.id}`}
-                  className="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-stone-600 hover:bg-orange-50 hover:text-[#ea580c] transition whitespace-nowrap border border-transparent hover:border-orange-200"
+                  className="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-[#555555] hover:bg-orange-50 hover:text-[#C2410C] transition whitespace-nowrap border border-transparent hover:border-orange-200"
                 >
                   {sub.label}
                 </a>
               ))}
             </div>
             {/* Overview Card: Learning Objectives */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
               <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 font-mono text-[11px] font-bold text-[#ea580c]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 font-mono text-[11px] font-bold text-[#C2410C]">
                   <Sparkles size={13} />
                   Foundational Competencies
                 </span>
-                <span className="text-xs text-stone-500 font-mono">12 Core Objectives</span>
+                <span className="text-xs text-[#6B6B6B] font-mono">12 Core Objectives</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 Module Learning Objectives & Academic Outcomes
               </h2>
-              <p className="mt-2 text-sm text-stone-600 leading-relaxed">
+              <p className="mt-2 text-sm text-[#555555] leading-relaxed">
                 By the conclusion of this foundational module, learners will be able to systematically analyze security scenarios using university-standard methods rather than tool-centric guesswork:
               </p>
 
@@ -602,58 +602,58 @@ return (
                   "Conduct safe, non-destructive security observations in isolated lab environments.",
                   "Formulate structured vulnerability reports with actionable defensive mitigations.",
                 ].map((obj, idx) => (
-                  <div key={idx} className="flex items-start gap-2.5 rounded-2xl border border-stone-200/70 bg-stone-50/70 p-3.5">
-                    <CheckCircle2 size={16} className="text-[#ea580c] shrink-0 mt-0.5" />
-                    <span className="text-xs text-stone-700 leading-relaxed font-medium">{obj}</span>
+                  <div key={idx} className="flex items-start gap-2.5 rounded-2xl border border-[#E5E5E5]/70 bg-[#FAFAFA]/70 p-3.5">
+                    <CheckCircle2 size={16} className="text-[#C2410C] shrink-0 mt-0.5" />
+                    <span className="text-xs text-[#555555] leading-relaxed font-medium">{obj}</span>
                   </div>
                 ))}
               </div>
             </section>
 
             {/* PART A: Understanding Cybersecurity */}
-            <section id="part-a" className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section id="part-a" className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Shield size={14} />
                 <span>Part A — Understanding Cybersecurity</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 Lesson 1.1: What is Cybersecurity?
               </h2>
-              <p className="mt-3 text-sm text-stone-600 leading-relaxed">
+              <p className="mt-3 text-sm text-[#555555] leading-relaxed">
                 <strong>Cybersecurity</strong> is the discipline of protecting digital systems, networks, applications, cloud infrastructure, hardware devices, and sensitive data from unauthorized access, misuse, modification, disruption, disclosure, or destruction. It is not merely a technical layer—it encompasses people, engineering processes, formal security policies, cryptography, and systemic risk governance.
               </p>
 
-              <div className="mt-6 rounded-2xl border border-stone-200/80 bg-stone-50/70 p-5">
-                <h3 className="text-sm font-bold text-[#18181b] flex items-center gap-2">
-                  <Database size={16} className="text-[#ea580c]" />
+              <div className="mt-6 rounded-2xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-5">
+                <h3 className="text-sm font-bold text-[#111111] flex items-center gap-2">
+                  <Database size={16} className="text-[#C2410C]" />
                   <span>The Holistic Banking Application Analogy</span>
                 </h3>
-                <p className="mt-2 text-xs text-stone-600 leading-relaxed">
+                <p className="mt-2 text-xs text-[#555555] leading-relaxed">
                   A common beginner mistake is assuming a banking application is "secure" because its login page enforces HTTPS and requires a password. A professional security engineer recognizes that cybersecurity must defend the entire interconnected lifecycle:
                 </p>
-                <div className="mt-3 grid gap-2 sm:grid-cols-2 text-xs text-stone-600">
+                <div className="mt-3 grid gap-2 sm:grid-cols-2 text-xs text-[#555555]">
                   <div className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#ea580c]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#C2410C]" />
                     <span>Customer identities, biometric passkeys, and account balances</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#ea580c]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#C2410C]" />
                     <span>Payment transaction integrity and double-spend prevention</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#ea580c]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#C2410C]" />
                     <span>Backend microservice APIs, database queries, and caching tiers</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#ea580c]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#C2410C]" />
                     <span>Employee administrative access, VPN portals, and privileged IAM roles</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#ea580c]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#C2410C]" />
                     <span>Cloud VPC subnets, automated immutable backups, and SIEM audit logs</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#ea580c]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#C2410C]" />
                     <span>Business continuity and transaction availability during active incidents</span>
                   </div>
                 </div>
@@ -661,67 +661,67 @@ return (
 
               {/* Table: Infosec vs Cybersec */}
               <div className="mt-6 overflow-x-auto">
-                <h3 className="text-sm font-bold text-[#18181b] mb-3">
+                <h3 className="text-sm font-bold text-[#111111] mb-3">
                   1.1.2 Information Security vs. Cybersecurity vs. Specialized Disciplines
                 </h3>
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-stone-200 bg-stone-100/70 text-stone-700 font-bold">
+                    <tr className="border-b border-[#E5E5E5] bg-[#F4F4F5]/70 text-[#555555] font-bold">
                       <th className="p-3">Discipline</th>
                       <th className="p-3">Primary Concern</th>
                       <th className="p-3">Concrete Enterprise Example</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-200">
+                  <tbody className="divide-y divide-[#E5E5E5]">
                     <tr>
-                      <td className="p-3 font-semibold text-[#18181b]">Information Security (InfoSec)</td>
-                      <td className="p-3 text-stone-600">Protecting information in any form (digital, physical paper, spoken)</td>
-                      <td className="p-3 text-stone-600">Enforcing shredding policies for paper resumes alongside encrypted digital archives</td>
+                      <td className="p-3 font-semibold text-[#111111]">Information Security (InfoSec)</td>
+                      <td className="p-3 text-[#555555]">Protecting information in any form (digital, physical paper, spoken)</td>
+                      <td className="p-3 text-[#555555]">Enforcing shredding policies for paper resumes alongside encrypted digital archives</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-[#18181b]">Cybersecurity</td>
-                      <td className="p-3 text-stone-600">Defending interconnected digital systems, networks, communications, and data</td>
-                      <td className="p-3 text-stone-600">Defending an online education platform from API abuse, DDoS, and account takeover</td>
+                      <td className="p-3 font-semibold text-[#111111]">Cybersecurity</td>
+                      <td className="p-3 text-[#555555]">Defending interconnected digital systems, networks, communications, and data</td>
+                      <td className="p-3 text-[#555555]">Defending an online education platform from API abuse, DDoS, and account takeover</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-[#18181b]">Computer Security</td>
-                      <td className="p-3 text-stone-600">Protecting operating systems, software runtimes, memory, and physical hardware</td>
-                      <td className="p-3 text-stone-600">Hardware ring isolation, kernel syscall validation, and OS access control lists</td>
+                      <td className="p-3 font-semibold text-[#111111]">Computer Security</td>
+                      <td className="p-3 text-[#555555]">Protecting operating systems, software runtimes, memory, and physical hardware</td>
+                      <td className="p-3 text-[#555555]">Hardware ring isolation, kernel syscall validation, and OS access control lists</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-[#18181b]">Network Security</td>
-                      <td className="p-3 text-stone-600">Securing transmission channels, packet routing, and perimeter boundaries</td>
-                      <td className="p-3 text-stone-600">Firewall packet filtering, VLAN segmentation, TLS encryption, and WireGuard VPNs</td>
+                      <td className="p-3 font-semibold text-[#111111]">Network Security</td>
+                      <td className="p-3 text-[#555555]">Securing transmission channels, packet routing, and perimeter boundaries</td>
+                      <td className="p-3 text-[#555555]">Firewall packet filtering, VLAN segmentation, TLS encryption, and WireGuard VPNs</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-[#18181b]">Application Security (AppSec)</td>
-                      <td className="p-3 text-stone-600">Eliminating design and coding vulnerabilities in software and APIs</td>
-                      <td className="p-3 text-stone-600">Parameterized SQL queries, output encoding, CSRF protection, and JWT validation</td>
+                      <td className="p-3 font-semibold text-[#111111]">Application Security (AppSec)</td>
+                      <td className="p-3 text-[#555555]">Eliminating design and coding vulnerabilities in software and APIs</td>
+                      <td className="p-3 text-[#555555]">Parameterized SQL queries, output encoding, CSRF protection, and JWT validation</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-[#18181b]">Cloud Security</td>
-                      <td className="p-3 text-stone-600">Securing cloud virtualization, IAM policies, serverless, and object storage</td>
-                      <td className="p-3 text-stone-600">Restricting S3 bucket policies from public read, auditing IAM roles, and VPC peering</td>
+                      <td className="p-3 font-semibold text-[#111111]">Cloud Security</td>
+                      <td className="p-3 text-[#555555]">Securing cloud virtualization, IAM policies, serverless, and object storage</td>
+                      <td className="p-3 text-[#555555]">Restricting S3 bucket policies from public read, auditing IAM roles, and VPC peering</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-[#18181b]">Operational Security (OPSEC)</td>
-                      <td className="p-3 text-stone-600">Protecting critical organizational processes and unclassified critical information</td>
-                      <td className="p-3 text-stone-600">Restricting dissemination of internal architecture diagrams and incident runbooks</td>
+                      <td className="p-3 font-semibold text-[#111111]">Operational Security (OPSEC)</td>
+                      <td className="p-3 text-[#555555]">Protecting critical organizational processes and unclassified critical information</td>
+                      <td className="p-3 text-[#555555]">Restricting dissemination of internal architecture diagrams and incident runbooks</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
 
               {/* Lesson 1.2: Adversarial Mindset */}
-              <div className="mt-8 pt-6 border-t border-stone-200">
-                <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+              <div className="mt-8 pt-6 border-t border-[#E5E5E5]">
+                <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                   <Eye size={14} />
                   <span>Lesson 1.2 — The Cybersecurity Mindset: Adversarial Engineering</span>
                 </div>
-                <h3 className="text-lg font-bold text-[#18181b]">
+                <h3 className="text-lg font-bold text-[#111111]">
                   Ordinary Software Engineering vs. Adversarial Security Engineering
                 </h3>
-                <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
+                <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                   In traditional software engineering, developers verify functional correctness: <em>"Does this feature work as intended when a legitimate user enters valid data?"</em> Security engineering requires a fundamentally adversarial mindset: <em>"How can an adversary deliberately violate the implicit assumptions of this system to gain unauthorized advantage?"</em>
                 </p>
 
@@ -744,9 +744,9 @@ return (
                       desc: "Architect defense-in-depth, configure complete mediation, ingest logs, and test recovery backups.",
                     },
                   ].map((card, i) => (
-                    <div key={i} className="rounded-2xl border border-stone-200 bg-stone-50/80 p-4">
-                      <h4 className="text-xs font-bold text-[#ea580c]">{card.q}</h4>
-                      <p className="mt-1 text-xs text-stone-600 leading-normal">{card.desc}</p>
+                    <div key={i} className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/80 p-4">
+                      <h4 className="text-xs font-bold text-[#C2410C]">{card.q}</h4>
+                      <p className="mt-1 text-xs text-[#555555] leading-normal">{card.desc}</p>
                     </div>
                   ))}
                 </div>
@@ -754,29 +754,29 @@ return (
             </section>
 
             {/* PART B: Core Security Principles (CIA Triad & Beyond) */}
-            <section id="part-b" className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section id="part-b" className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Lock size={14} />
                 <span>Part B — Core Security Principles & The CIA Triad</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 Lesson 2.1: The CIA Triad (Confidentiality, Integrity, Availability)
               </h2>
-              <p className="mt-3 text-sm text-stone-600 leading-relaxed">
+              <p className="mt-3 text-sm text-[#555555] leading-relaxed">
                 As emphasized in computer systems curricula at MIT (6.858) and UC Berkeley, the <strong>CIA Triad</strong> forms the core mental model for defining security requirements and assessing incident impact.
               </p>
 
               <div className="mt-6 grid gap-6 sm:grid-cols-3">
-                <div className="rounded-2xl border border-blue-200 bg-blue-50/60 p-5">
-                  <div className="flex items-center gap-2 text-blue-800 font-bold text-sm mb-2">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60 p-5">
+                  <div className="flex items-center gap-2 text-[#111111] font-bold text-sm mb-2">
                     <Lock size={16} />
                     <span>1. Confidentiality</span>
                   </div>
-                  <p className="text-xs text-blue-950 font-semibold mb-2">Prevent Unauthorized Disclosure</p>
-                  <p className="text-xs text-stone-600 leading-relaxed">
+                  <p className="text-xs text-[#111111] font-semibold mb-2">Prevent Unauthorized Disclosure</p>
+                  <p className="text-xs text-[#555555] leading-relaxed">
                     Information is accessible only to authorized entities. If a student can view another student's private resume or interview feedback, confidentiality is broken.
                   </p>
-                  <div className="mt-3 pt-3 border-t border-blue-200/80 text-[11px] text-stone-600 space-y-1">
+                  <div className="mt-3 pt-3 border-t border-[#E5E5E5]/80 text-[11px] text-[#555555] space-y-1">
                     <p><strong>Threats:</strong> IDOR, data leaks, eavesdropping, weak permissions.</p>
                     <p><strong>Defenses:</strong> TLS 1.3, AES-256, RBAC, data minimization.</p>
                   </div>
@@ -788,10 +788,10 @@ return (
                     <span>2. Integrity</span>
                   </div>
                   <p className="text-xs text-amber-950 font-semibold mb-2">Prevent Unauthorized Modification</p>
-                  <p className="text-xs text-stone-600 leading-relaxed">
+                  <p className="text-xs text-[#555555] leading-relaxed">
                     Data and systems remain accurate, complete, and protected against unauthorized changes. A student must never be able to alter their verified exam score via an API request.
                   </p>
-                  <div className="mt-3 pt-3 border-t border-amber-200/80 text-[11px] text-stone-600 space-y-1">
+                  <div className="mt-3 pt-3 border-t border-amber-200/80 text-[11px] text-[#555555] space-y-1">
                     <p><strong>Threats:</strong> Parameter tampering, SQLi, MITM attacks, unauthorized updates.</p>
                     <p><strong>Defenses:</strong> Cryptographic hashes (SHA-256), HMACs, digital signatures, audit trails.</p>
                   </div>
@@ -803,10 +803,10 @@ return (
                     <span>3. Availability</span>
                   </div>
                   <p className="text-xs text-emerald-950 font-semibold mb-2">Ensure Authorized Access When Needed</p>
-                  <p className="text-xs text-stone-600 leading-relaxed">
+                  <p className="text-xs text-[#555555] leading-relaxed">
                     Authorized users can access systems, services, and data reliably. If a DDoS attack or ransomware knocks out the learning platform during an exam window, availability is lost.
                   </p>
-                  <div className="mt-3 pt-3 border-t border-emerald-200/80 text-[11px] text-stone-600 space-y-1">
+                  <div className="mt-3 pt-3 border-t border-emerald-200/80 text-[11px] text-[#555555] space-y-1">
                     <p><strong>Threats:</strong> SYN floods, resource exhaustion, ransomware, server crashes.</p>
                     <p><strong>Defenses:</strong> Redundancy, auto-scaling, CDN caching, rate limiting, disaster recovery.</p>
                   </div>
@@ -814,8 +814,8 @@ return (
               </div>
 
               {/* Lesson 2.2: Extended Security Properties */}
-              <div className="mt-8 pt-6 border-t border-stone-200">
-                <h3 className="text-sm sm:text-base font-bold text-[#18181b] mb-3">
+              <div className="mt-8 pt-6 border-t border-[#E5E5E5]">
+                <h3 className="text-sm sm:text-base font-bold text-[#111111] mb-3">
                   Lesson 2.2: Extended Security Properties Beyond CIA
                 </h3>
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -851,134 +851,134 @@ return (
                       desc: "Ensuring an executable binary, firmware image, or API response has not been forged or swapped by an adversary.",
                     },
                   ].map((prop, idx) => (
-                    <div key={idx} className="rounded-2xl border border-stone-200/80 bg-stone-50/70 p-4">
-                      <h4 className="text-xs font-bold text-[#18181b]">{prop.title}</h4>
-                      <p className="text-[11px] text-[#ea580c] font-semibold">{prop.sub}</p>
-                      <p className="mt-1.5 text-xs text-stone-600 leading-normal">{prop.desc}</p>
+                    <div key={idx} className="rounded-2xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-4">
+                      <h4 className="text-xs font-bold text-[#111111]">{prop.title}</h4>
+                      <p className="text-[11px] text-[#C2410C] font-semibold">{prop.sub}</p>
+                      <p className="mt-1.5 text-xs text-[#555555] leading-normal">{prop.desc}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
               {/* Lesson 2.3: Controls Taxonomy */}
-              <div className="mt-8 pt-6 border-t border-stone-200">
-                <h3 className="text-sm sm:text-base font-bold text-[#18181b] mb-3">
+              <div className="mt-8 pt-6 border-t border-[#E5E5E5]">
+                <h3 className="text-sm sm:text-base font-bold text-[#111111] mb-3">
                   Lesson 2.3: Security Policies, Mechanisms & Controls Taxonomy
                 </h3>
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 text-xs">
-                  <div className="rounded-xl border border-stone-200 p-3 bg-white">
-                    <span className="font-bold text-[#ea580c]">Preventive Controls</span>
-                    <p className="text-stone-600 mt-1">Stop an unwanted event before it occurs (e.g., input validation, MFA, least-privilege IAM policies, firewalls).</p>
+                  <div className="rounded-xl border border-[#E5E5E5] p-3 bg-white">
+                    <span className="font-bold text-[#C2410C]">Preventive Controls</span>
+                    <p className="text-[#555555] mt-1">Stop an unwanted event before it occurs (e.g., input validation, MFA, least-privilege IAM policies, firewalls).</p>
                   </div>
-                  <div className="rounded-xl border border-stone-200 p-3 bg-white">
-                    <span className="font-bold text-[#ea580c]">Detective Controls</span>
-                    <p className="text-stone-600 mt-1">Identify and alert on suspicious activity as it happens (e.g., SIEM alerts, IDS/IPS sensors, integrity monitors).</p>
+                  <div className="rounded-xl border border-[#E5E5E5] p-3 bg-white">
+                    <span className="font-bold text-[#C2410C]">Detective Controls</span>
+                    <p className="text-[#555555] mt-1">Identify and alert on suspicious activity as it happens (e.g., SIEM alerts, IDS/IPS sensors, integrity monitors).</p>
                   </div>
-                  <div className="rounded-xl border border-stone-200 p-3 bg-white">
-                    <span className="font-bold text-[#ea580c]">Corrective Controls</span>
-                    <p className="text-stone-600 mt-1">Remediate problems and mitigate damage after an event (e.g., automated patching, isolating infected pods, revoking tokens).</p>
+                  <div className="rounded-xl border border-[#E5E5E5] p-3 bg-white">
+                    <span className="font-bold text-[#C2410C]">Corrective Controls</span>
+                    <p className="text-[#555555] mt-1">Remediate problems and mitigate damage after an event (e.g., automated patching, isolating infected pods, revoking tokens).</p>
                   </div>
-                  <div className="rounded-xl border border-stone-200 p-3 bg-white">
-                    <span className="font-bold text-[#ea580c]">Deterrent Controls</span>
-                    <p className="text-stone-600 mt-1">Discourage malicious behavior (e.g., login warning banners, legal notices, visible audit tracking).</p>
+                  <div className="rounded-xl border border-[#E5E5E5] p-3 bg-white">
+                    <span className="font-bold text-[#C2410C]">Deterrent Controls</span>
+                    <p className="text-[#555555] mt-1">Discourage malicious behavior (e.g., login warning banners, legal notices, visible audit tracking).</p>
                   </div>
-                  <div className="rounded-xl border border-stone-200 p-3 bg-white">
-                    <span className="font-bold text-[#ea580c]">Recovery Controls</span>
-                    <p className="text-stone-600 mt-1">Restore systems and business operations back to normal (e.g., immutable offline backups, disaster recovery sites).</p>
+                  <div className="rounded-xl border border-[#E5E5E5] p-3 bg-white">
+                    <span className="font-bold text-[#C2410C]">Recovery Controls</span>
+                    <p className="text-[#555555] mt-1">Restore systems and business operations back to normal (e.g., immutable offline backups, disaster recovery sites).</p>
                   </div>
-                  <div className="rounded-xl border border-stone-200 p-3 bg-white">
-                    <span className="font-bold text-[#ea580c]">Compensating Controls</span>
-                    <p className="text-stone-600 mt-1">Alternative safeguards deployed when primary controls cannot be immediately implemented (e.g., WAF virtual patching).</p>
+                  <div className="rounded-xl border border-[#E5E5E5] p-3 bg-white">
+                    <span className="font-bold text-[#C2410C]">Compensating Controls</span>
+                    <p className="text-[#555555] mt-1">Alternative safeguards deployed when primary controls cannot be immediately implemented (e.g., WAF virtual patching).</p>
                   </div>
                 </div>
               </div>
             </section>
 
             {/* PART C: Assets, Threats, Vulnerabilities, and Risk */}
-            <section id="part-c" className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section id="part-c" className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <AlertTriangle size={14} />
                 <span>Part C — Assets, Threats, Vulnerabilities & Risk</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 Lesson 3.1: The Security Risk Relationship Chain
               </h2>
-              <p className="mt-3 text-sm text-stone-600 leading-relaxed">
+              <p className="mt-3 text-sm text-[#555555] leading-relaxed">
                 Security professionals never use the terms <em>vulnerability</em>, <em>threat</em>, and <em>risk</em> interchangeably. They represent distinct links in an analytical chain:
               </p>
 
               {/* Risk Chain Visual */}
               <div className="mt-6 grid gap-2 sm:grid-cols-5 text-center">
-                <div className="rounded-2xl border border-stone-200 bg-stone-50 p-3">
-                  <div className="text-[11px] font-bold uppercase text-stone-500 font-mono">1. Asset</div>
-                  <div className="text-xs font-bold text-[#18181b] mt-1">Valuable Target</div>
-                  <p className="text-[11px] text-stone-500 mt-1">Student interview reports</p>
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-3">
+                  <div className="text-[11px] font-bold uppercase text-[#6B6B6B] font-mono">1. Asset</div>
+                  <div className="text-xs font-bold text-[#111111] mt-1">Valuable Target</div>
+                  <p className="text-[11px] text-[#6B6B6B] mt-1">Student interview reports</p>
                 </div>
-                <div className="rounded-2xl border border-stone-200 bg-stone-50 p-3">
-                  <div className="text-[11px] font-bold uppercase text-stone-500 font-mono">2. Threat</div>
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-3">
+                  <div className="text-[11px] font-bold uppercase text-[#6B6B6B] font-mono">2. Threat</div>
                   <div className="text-xs font-bold text-red-600 mt-1">Potential Harm</div>
-                  <p className="text-[11px] text-stone-500 mt-1">Adversary accessing data</p>
+                  <p className="text-[11px] text-[#6B6B6B] mt-1">Adversary accessing data</p>
                 </div>
-                <div className="rounded-2xl border border-stone-200 bg-stone-50 p-3">
-                  <div className="text-[11px] font-bold uppercase text-stone-500 font-mono">3. Vulnerability</div>
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-3">
+                  <div className="text-[11px] font-bold uppercase text-[#6B6B6B] font-mono">3. Vulnerability</div>
                   <div className="text-xs font-bold text-amber-600 mt-1">System Flaw</div>
-                  <p className="text-[11px] text-stone-500 mt-1">API lacks ownership check</p>
+                  <p className="text-[11px] text-[#6B6B6B] mt-1">API lacks ownership check</p>
                 </div>
-                <div className="rounded-2xl border border-stone-200 bg-stone-50 p-3">
-                  <div className="text-[11px] font-bold uppercase text-stone-500 font-mono">4. Risk Scenario</div>
-                  <div className="text-xs font-bold text-purple-600 mt-1">Threat Exploits Flaw</div>
-                  <p className="text-[11px] text-stone-500 mt-1">Competitor views PII</p>
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-3">
+                  <div className="text-[11px] font-bold uppercase text-[#6B6B6B] font-mono">4. Risk Scenario</div>
+                  <div className="text-xs font-bold text-[#C2410C] mt-1">Threat Exploits Flaw</div>
+                  <p className="text-[11px] text-[#6B6B6B] mt-1">Competitor views PII</p>
                 </div>
-                <div className="rounded-2xl border border-stone-200 bg-stone-50 p-3">
-                  <div className="text-[11px] font-bold uppercase text-stone-500 font-mono">5. Defense Control</div>
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-3">
+                  <div className="text-[11px] font-bold uppercase text-[#6B6B6B] font-mono">5. Defense Control</div>
                   <div className="text-xs font-bold text-emerald-600 mt-1">Reduces Risk</div>
-                  <p className="text-[11px] text-stone-500 mt-1">Server-side authorization</p>
+                  <p className="text-[11px] text-[#6B6B6B] mt-1">Server-side authorization</p>
                 </div>
               </div>
 
               {/* Lesson 3.2: Qualitative Risk Assessment */}
-              <div className="mt-8 pt-6 border-t border-stone-200">
-                <h3 className="text-sm sm:text-base font-bold text-[#18181b] mb-2">
+              <div className="mt-8 pt-6 border-t border-[#E5E5E5]">
+                <h3 className="text-sm sm:text-base font-bold text-[#111111] mb-2">
                   Lesson 3.2: Qualitative Security Risk Modeling
                 </h3>
                 <div className="rounded-2xl border border-orange-200/80 bg-orange-50/50 p-4 font-mono text-xs text-orange-950">
                   <p className="font-bold">Risk Priority ≈ Likelihood × Impact</p>
-                  <p className="text-[11px] text-stone-600 mt-1 font-sans">
+                  <p className="text-[11px] text-[#555555] mt-1 font-sans">
                     Risk is evaluated in business context. A critical vulnerability in a disposable sandbox with zero sensitive data carries much lower risk than an identical vulnerability on an internet-facing payment or student records database.
                   </p>
                 </div>
 
                 <div className="mt-4 grid gap-3 sm:grid-cols-4 text-xs">
-                  <div className="rounded-xl border border-stone-200 p-3 bg-white">
-                    <span className="font-bold text-[#ea580c]">1. Mitigate</span>
-                    <p className="text-stone-600 mt-1">Deploy safeguards (code fixes, rate limits, firewalls) to reduce likelihood or impact.</p>
+                  <div className="rounded-xl border border-[#E5E5E5] p-3 bg-white">
+                    <span className="font-bold text-[#C2410C]">1. Mitigate</span>
+                    <p className="text-[#555555] mt-1">Deploy safeguards (code fixes, rate limits, firewalls) to reduce likelihood or impact.</p>
                   </div>
-                  <div className="rounded-xl border border-stone-200 p-3 bg-white">
-                    <span className="font-bold text-[#ea580c]">2. Avoid</span>
-                    <p className="text-stone-600 mt-1">Decommission or eliminate the high-risk feature or activity entirely.</p>
+                  <div className="rounded-xl border border-[#E5E5E5] p-3 bg-white">
+                    <span className="font-bold text-[#C2410C]">2. Avoid</span>
+                    <p className="text-[#555555] mt-1">Decommission or eliminate the high-risk feature or activity entirely.</p>
                   </div>
-                  <div className="rounded-xl border border-stone-200 p-3 bg-white">
-                    <span className="font-bold text-[#ea580c]">3. Transfer / Share</span>
-                    <p className="text-stone-600 mt-1">Shift financial liability (e.g., cyber insurance or outsourcing to a compliant vendor).</p>
+                  <div className="rounded-xl border border-[#E5E5E5] p-3 bg-white">
+                    <span className="font-bold text-[#C2410C]">3. Transfer / Share</span>
+                    <p className="text-[#555555] mt-1">Shift financial liability (e.g., cyber insurance or outsourcing to a compliant vendor).</p>
                   </div>
-                  <div className="rounded-xl border border-stone-200 p-3 bg-white">
-                    <span className="font-bold text-[#ea580c]">4. Accept</span>
-                    <p className="text-stone-600 mt-1">Formally acknowledge and sign off on residual risk by an authorized executive owner.</p>
+                  <div className="rounded-xl border border-[#E5E5E5] p-3 bg-white">
+                    <span className="font-bold text-[#C2410C]">4. Accept</span>
+                    <p className="text-[#555555] mt-1">Formally acknowledge and sign off on residual risk by an authorized executive owner.</p>
                   </div>
                 </div>
               </div>
             </section>
 
             {/* PART D: Threat Actors and the Threat Landscape */}
-            <section id="part-d" className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section id="part-d" className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <UserCheck size={14} />
                 <span>Part D — Threat Actors and the Threat Landscape</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 Lesson 4.1 & 4.2: Threat Actor Profiles & Capabilities
               </h2>
-              <p className="mt-3 text-sm text-stone-600 leading-relaxed">
+              <p className="mt-3 text-sm text-[#555555] leading-relaxed">
                 Adversaries possess varying levels of capability, resources, motivation, and time constraints. Threat modeling requires assessing whether a threat scenario is plausible given the actor's real-world profile:
               </p>
 
@@ -1015,32 +1015,32 @@ return (
                     ex: "Automated scripts scanning the IPv4 internet for default admin passwords or exposed phpMyAdmin.",
                   },
                 ].map((actor, i) => (
-                  <div key={i} className="rounded-2xl border border-stone-200/80 bg-stone-50/70 p-4">
-                    <h4 className="text-xs font-bold text-[#18181b]">{actor.type}</h4>
-                    <p className="text-[11px] text-[#ea580c] font-semibold mt-0.5">Motivation: {actor.mot}</p>
-                    <p className="mt-1.5 text-xs text-stone-600 leading-normal">{actor.ex}</p>
+                  <div key={i} className="rounded-2xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-4">
+                    <h4 className="text-xs font-bold text-[#111111]">{actor.type}</h4>
+                    <p className="text-[11px] text-[#C2410C] font-semibold mt-0.5">Motivation: {actor.mot}</p>
+                    <p className="mt-1.5 text-xs text-[#555555] leading-normal">{actor.ex}</p>
                   </div>
                 ))}
               </div>
             </section>
 
             {/* PART E: Attack Surfaces & Trust Boundaries */}
-            <section id="part-e" className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section id="part-e" className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Layers size={14} />
                 <span>Part E — Attack Surfaces, Entry Points & Trust Boundaries</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 Lesson 5.1 & 5.2: Mapping Trust Boundaries
               </h2>
-              <p className="mt-3 text-sm text-stone-600 leading-relaxed">
+              <p className="mt-3 text-sm text-[#555555] leading-relaxed">
                 An <strong>attack surface</strong> is the totality of accessible pathways into a system. A <strong>trust boundary</strong> is an architectural perimeter where code on one side operates under different privileges or security assumptions from code on the other.
               </p>
 
               {/* Architecture Diagram */}
-              <div className="mt-6 rounded-2xl border border-stone-300 bg-stone-900 p-5 text-white font-mono text-xs overflow-x-auto">
+              <div className="mt-6 rounded-2xl border border-[#D4D4D8] bg-[#111111] p-5 text-white font-mono text-xs overflow-x-auto">
                 <div className="text-orange-400 font-bold mb-2">// ARCHITECTURAL TRUST BOUNDARIES (LearnSphere Example)</div>
-                <pre className="text-stone-300 leading-relaxed">
+                <pre className="text-neutral-300 leading-relaxed">
 {` [UNTRUSTED ZONE]                    [DMZ / EDGE TIER]                     [TRUSTED INTERNAL TIER]
  +------------------+                +-------------------+                 +----------------------+
  | User Web Browser | --- HTTPS ---> | Cloudflare / WAF  | ---> TLS 1.3 -> | Next.js API Gateway  |
@@ -1064,25 +1064,25 @@ return (
 
               <div className="mt-6 rounded-2xl border border-orange-200/80 bg-orange-50/50 p-4">
                 <h4 className="text-xs font-bold text-orange-950 flex items-center gap-1.5">
-                  <Info size={14} className="text-[#ea580c]" />
+                  <Info size={14} className="text-[#C2410C]" />
                   <span>The Fundamental Principle of Trust Boundaries</span>
                 </h4>
-                <p className="mt-1 text-xs text-stone-700 leading-relaxed">
+                <p className="mt-1 text-xs text-[#555555] leading-relaxed">
                   Never trust input merely because it originates from an internal microservice, a logged-in user, or a client application. <strong>Client-side checks are usability conveniences, not security controls.</strong> All authorization, input validation, and business logic enforcement must be completely mediated on the server side of the trust boundary.
                 </p>
               </div>
             </section>
 
             {/* PART F: Threat Modeling & STRIDE */}
-            <section id="part-f" className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section id="part-f" className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Workflow size={14} />
                 <span>Part F — Threat Modeling with the STRIDE Framework</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 Lesson 6.1–6.3: Proactive Threat Modeling & STRIDE
               </h2>
-              <p className="mt-3 text-sm text-stone-600 leading-relaxed">
+              <p className="mt-3 text-sm text-[#555555] leading-relaxed">
                 As taught in MIT 6.858 and Carnegie Mellon 15-330, threat modeling enables engineers to identify design flaws <em>before</em> code is deployed. The 10-step threat modeling lifecycle guides systematic analysis:
               </p>
 
@@ -1106,78 +1106,78 @@ return (
             </section>
 
             {/* PART G: Fundamental Defensive Principles (Saltzer & Schroeder) */}
-            <section id="part-g" className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section id="part-g" className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <ShieldCheck size={14} />
                 <span>Part G — Fundamental Defensive Principles</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 Lesson 7.1–7.9: Architectural Principles of Secure Systems
               </h2>
-              <p className="mt-3 text-sm text-stone-600 leading-relaxed">
+              <p className="mt-3 text-sm text-[#555555] leading-relaxed">
                 Derived from the landmark Saltzer and Schroeder (1975) security design principles and modern Zero Trust architecture:
               </p>
 
               <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 text-xs">
-                <div className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4">
-                  <h4 className="font-bold text-[#18181b]">7.1 Least Privilege</h4>
-                  <p className="text-stone-600 mt-1 leading-relaxed">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                  <h4 className="font-bold text-[#111111]">7.1 Least Privilege</h4>
+                  <p className="text-[#555555] mt-1 leading-relaxed">
                     Every user, process, and microservice must possess only the minimum permissions required to perform authorized duties. Database services should not run as root.
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4">
-                  <h4 className="font-bold text-[#18181b]">7.2 Defense in Depth</h4>
-                  <p className="text-stone-600 mt-1 leading-relaxed">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                  <h4 className="font-bold text-[#111111]">7.2 Defense in Depth</h4>
+                  <p className="text-[#555555] mt-1 leading-relaxed">
                     Deploy layered, overlapping safeguards so that the failure of any single control (e.g. WAF bypass) is mitigated by subsequent layers (e.g. server-side checks, DB encryption).
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4">
-                  <h4 className="font-bold text-[#18181b]">7.3 Secure by Default</h4>
-                  <p className="text-stone-600 mt-1 leading-relaxed">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                  <h4 className="font-bold text-[#111111]">7.3 Secure by Default</h4>
+                  <p className="text-[#555555] mt-1 leading-relaxed">
                     Systems must ship in the most secure configuration out of the box. Users should not be required to manually discover and disable dangerous default settings.
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4">
-                  <h4 className="font-bold text-[#18181b]">7.4 Fail-Safe Defaults</h4>
-                  <p className="text-stone-600 mt-1 leading-relaxed">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                  <h4 className="font-bold text-[#111111]">7.4 Fail-Safe Defaults</h4>
+                  <p className="text-[#555555] mt-1 leading-relaxed">
                     When an authorization or authentication check encounters an exception or fails, access must default to DENY, rather than defaulting to ALLOW.
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4">
-                  <h4 className="font-bold text-[#18181b]">7.5 Complete Mediation</h4>
-                  <p className="text-stone-600 mt-1 leading-relaxed">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                  <h4 className="font-bold text-[#111111]">7.5 Complete Mediation</h4>
+                  <p className="text-[#555555] mt-1 leading-relaxed">
                     Every access attempt to every resource must be checked every time. Prior authentication must not be implicitly trusted across subsequent resource requests.
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4">
-                  <h4 className="font-bold text-[#18181b]">7.6 Separation of Duties</h4>
-                  <p className="text-stone-600 mt-1 leading-relaxed">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                  <h4 className="font-bold text-[#111111]">7.6 Separation of Duties</h4>
+                  <p className="text-[#555555] mt-1 leading-relaxed">
                     High-impact administrative actions (such as publishing official exam certifications or transferring funds) require multiple distinct authorizations to prevent single-account abuse.
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4">
-                  <h4 className="font-bold text-[#18181b]">7.7 Attack Surface Minimization</h4>
-                  <p className="text-stone-600 mt-1 leading-relaxed">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                  <h4 className="font-bold text-[#111111]">7.7 Attack Surface Minimization</h4>
+                  <p className="text-[#555555] mt-1 leading-relaxed">
                     Disable unused network ports, decommission legacy API versions, strip unnecessary debugging endpoints, and uninstall unneeded dependencies.
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4">
-                  <h4 className="font-bold text-[#18181b]">7.8 Zero Trust Architecture</h4>
-                  <p className="text-stone-600 mt-1 leading-relaxed">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                  <h4 className="font-bold text-[#111111]">7.8 Zero Trust Architecture</h4>
+                  <p className="text-[#555555] mt-1 leading-relaxed">
                     <em>"Never trust, always verify."</em> Network location (e.g. being inside the corporate office or VPN) confers zero implicit trust. Every request must be authenticated, authorized, and encrypted.
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4">
-                  <h4 className="font-bold text-[#18181b]">7.9 Security vs. Usability</h4>
-                  <p className="text-stone-600 mt-1 leading-relaxed">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                  <h4 className="font-bold text-[#111111]">7.9 Security vs. Usability</h4>
+                  <p className="text-[#555555] mt-1 leading-relaxed">
                     Security controls that introduce impossible friction lead users to seek insecure workarounds. Good engineering designs intuitive controls (e.g. WebAuthn biometric passkeys).
                   </p>
                 </div>
@@ -1185,28 +1185,28 @@ return (
             </section>
 
             {/* PART H: Industry Frameworks (NIST CSF 2.0, OWASP Top 10, MITRE ATT&CK) */}
-            <section id="part-h" className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section id="part-h" className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Compass size={14} />
                 <span>Part H — Industry Security Frameworks</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 Lesson 8.1–8.3: NIST CSF 2.0, OWASP Top 10:2025 & MITRE ATT&CK
               </h2>
-              <p className="mt-3 text-sm text-stone-600 leading-relaxed">
+              <p className="mt-3 text-sm text-[#555555] leading-relaxed">
                 Professional cybersecurity engineering relies on standardized global frameworks to structure governance, defensive engineering, and adversarial modeling:
               </p>
 
               {/* NIST CSF 2.0 */}
               <div className="mt-6">
-                <h3 className="text-sm font-bold text-[#18181b] mb-3 flex items-center gap-2">
-                  <Award size={16} className="text-[#ea580c]" />
+                <h3 className="text-sm font-bold text-[#111111] mb-3 flex items-center gap-2">
+                  <Award size={16} className="text-[#C2410C]" />
                   <span>NIST Cybersecurity Framework 2.0 (The Six Core Functions)</span>
                 </h3>
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6 text-xs">
                   {[
-                    { fn: "GOVERN", color: "border-purple-200 bg-purple-50 text-purple-900", desc: "Policies, roles, risk governance, oversight, and organizational strategy." },
-                    { fn: "IDENTIFY", color: "border-blue-200 bg-blue-50 text-blue-900", desc: "Asset inventories, business dependencies, risk assessments, and vulnerability tracking." },
+                    { fn: "GOVERN", color: "border-[#FFD4C0] bg-[#FFF4EE] text-[#9A3412]", desc: "Policies, roles, risk governance, oversight, and organizational strategy." },
+                    { fn: "IDENTIFY", color: "border-[#E5E5E5] bg-[#FAFAFA] text-[#111111]", desc: "Asset inventories, business dependencies, risk assessments, and vulnerability tracking." },
                     { fn: "PROTECT", color: "border-emerald-200 bg-emerald-50 text-emerald-900", desc: "Access control, identity management, encryption, training, and secure configuration." },
                     { fn: "DETECT", color: "border-amber-200 bg-amber-50 text-amber-900", desc: "Continuous monitoring, SIEM log analysis, and anomaly detection." },
                     { fn: "RESPOND", color: "border-red-200 bg-red-50 text-red-900", desc: "Incident analysis, containment, mitigation, and stakeholder communication." },
@@ -1221,9 +1221,9 @@ return (
               </div>
 
               {/* OWASP Top 10:2025 Table */}
-              <div className="mt-8 pt-6 border-t border-stone-200">
-                <h3 className="text-sm font-bold text-[#18181b] mb-3 flex items-center gap-2">
-                  <Globe size={16} className="text-[#ea580c]" />
+              <div className="mt-8 pt-6 border-t border-[#E5E5E5]">
+                <h3 className="text-sm font-bold text-[#111111] mb-3 flex items-center gap-2">
+                  <Globe size={16} className="text-[#C2410C]" />
                   <span>OWASP Top 10:2025 — Essential Web Application Risks</span>
                 </h3>
                 <div className="grid gap-2 sm:grid-cols-2 text-xs">
@@ -1239,11 +1239,11 @@ return (
                     { id: "A09:2025", name: "Security Logging and Alerting Failures", desc: "Failures to record critical security events, lack of real-time SOC alerting." },
                     { id: "A10:2025", name: "Mishandling of Exceptional Conditions", desc: "Improper exception handling, unhandled edge conditions leading to bypasses." },
                   ].map((owasp, idx) => (
-                    <div key={idx} className="flex items-start gap-2 rounded-xl border border-stone-200 bg-white p-3">
-                      <span className="font-mono font-bold text-[#ea580c] shrink-0">{owasp.id}</span>
+                    <div key={idx} className="flex items-start gap-2 rounded-xl border border-[#E5E5E5] bg-white p-3">
+                      <span className="font-mono font-bold text-[#C2410C] shrink-0">{owasp.id}</span>
                       <div>
-                        <div className="font-bold text-[#18181b]">{owasp.name}</div>
-                        <div className="text-[11px] text-stone-500 mt-0.5">{owasp.desc}</div>
+                        <div className="font-bold text-[#111111]">{owasp.name}</div>
+                        <div className="text-[11px] text-[#6B6B6B] mt-0.5">{owasp.desc}</div>
                       </div>
                     </div>
                   ))}
@@ -1252,15 +1252,15 @@ return (
             </section>
 
             {/* PART I & J: Ethical Hacking, Law, & Ethics in India */}
-            <section id="part-i-j" className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section id="part-i-j" className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <FileCode size={14} />
                 <span>Part I & J — Ethical Hacking, Law & Responsible Disclosure</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 Lesson 9.1–10.3: The Ethical Hacking Lifecycle & Legal Framework
               </h2>
-              <p className="mt-3 text-sm text-stone-600 leading-relaxed">
+              <p className="mt-3 text-sm text-[#555555] leading-relaxed">
                 Hacking simply means making a computer system behave in ways its creators did not anticipate. <strong>The presence or absence of explicit authorization is what determines legality and ethics:</strong>
               </p>
 
@@ -1275,10 +1275,10 @@ return (
                   { step: "06", name: "Reporting", desc: "Actionable remediation steps" },
                   { step: "07", name: "Retest & Close", desc: "Validating fixes & closure" },
                 ].map((st, i) => (
-                  <div key={i} className="rounded-2xl border border-stone-200 bg-stone-50 p-3">
-                    <div className="text-sm font-black text-[#ea580c] font-mono">{st.step}</div>
-                    <div className="text-xs font-bold text-[#18181b] mt-1">{st.name}</div>
-                    <p className="text-[10px] text-stone-500 mt-0.5">{st.desc}</p>
+                  <div key={i} className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-3">
+                    <div className="text-sm font-black text-[#C2410C] font-mono">{st.step}</div>
+                    <div className="text-xs font-bold text-[#111111] mt-1">{st.name}</div>
+                    <p className="text-[10px] text-[#6B6B6B] mt-0.5">{st.desc}</p>
                   </div>
                 ))}
               </div>
@@ -1289,7 +1289,7 @@ return (
                   <AlertOctagon size={16} className="text-red-600" />
                   <span>Mandatory Legal Awareness for Learners in India</span>
                 </h3>
-                <div className="mt-3 space-y-2 text-xs text-stone-700 leading-relaxed">
+                <div className="mt-3 space-y-2 text-xs text-[#555555] leading-relaxed">
                   <p>
                     <strong>1. Information Technology Act, 2000 (as amended):</strong> Sections 43, 66, and 66B strictly criminalize unauthorized access, data copying, introduction of malware, and system disruption. Accessing a computer system without prior written authorization constitutes a cognizable offense carrying heavy fines and imprisonment.
                   </p>
@@ -1307,15 +1307,15 @@ return (
             </section>
 
             {/* PART K: Security Tools: Purpose Before Operation */}
-            <section id="part-k" className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section id="part-k" className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Terminal size={14} />
                 <span>Part K — Security Tools: Purpose Before Operation</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 Lesson 11.1 & 11.2: The Core Security Toolkit & Safe Sandboxes
               </h2>
-              <p className="mt-3 text-sm text-stone-600 leading-relaxed">
+              <p className="mt-3 text-sm text-[#555555] leading-relaxed">
                 A dangerous beginner anti-pattern is downloading automated tools (like Burp Suite or Nmap) and running them blindly without understanding underlying protocols or application states. <strong>Students must learn each tool's diagnostic purpose, input requirements, output interpretation, and fundamental limitations before running commands:</strong>
               </p>
 
@@ -1323,55 +1323,55 @@ return (
               <div className="mt-6 overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-stone-200 bg-stone-100/70 text-stone-700 font-bold">
+                    <tr className="border-b border-[#E5E5E5] bg-[#F4F4F5]/70 text-[#555555] font-bold">
                       <th className="p-3">Tool</th>
                       <th className="p-3">Core Purpose</th>
                       <th className="p-3">Primary Inputs & Outputs</th>
                       <th className="p-3">Critical Limitation</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-200">
+                  <tbody className="divide-y divide-[#E5E5E5]">
                     <tr>
-                      <td className="p-3 font-semibold text-[#18181b]">Linux CLI (Bash)</td>
-                      <td className="p-3 text-stone-600">File inspection, permission audits, process monitoring, grep text extraction</td>
-                      <td className="p-3 text-stone-600">Shell commands, piping, grep, awk → Structured console streams</td>
-                      <td className="p-3 text-stone-600">Requires understanding UNIX permissions, process states, and filesystem hierarchy</td>
+                      <td className="p-3 font-semibold text-[#111111]">Linux CLI (Bash)</td>
+                      <td className="p-3 text-[#555555]">File inspection, permission audits, process monitoring, grep text extraction</td>
+                      <td className="p-3 text-[#555555]">Shell commands, piping, grep, awk → Structured console streams</td>
+                      <td className="p-3 text-[#555555]">Requires understanding UNIX permissions, process states, and filesystem hierarchy</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-[#18181b]">Browser DevTools</td>
-                      <td className="p-3 text-stone-600">Inspecting DOM structure, cookies, storage, client JS, and HTTP request headers</td>
-                      <td className="p-3 text-stone-600">Live web page → Network waterfall, headers, cookies, console logs</td>
-                      <td className="p-3 text-stone-600">Restricted to client execution; cannot view backend code or server logic</td>
+                      <td className="p-3 font-semibold text-[#111111]">Browser DevTools</td>
+                      <td className="p-3 text-[#555555]">Inspecting DOM structure, cookies, storage, client JS, and HTTP request headers</td>
+                      <td className="p-3 text-[#555555]">Live web page → Network waterfall, headers, cookies, console logs</td>
+                      <td className="p-3 text-[#555555]">Restricted to client execution; cannot view backend code or server logic</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-[#18181b]">Wireshark</td>
-                      <td className="p-3 text-stone-600">Deep packet analysis, decapsulation, protocol dissection, timing analysis</td>
-                      <td className="p-3 text-stone-600">Live NIC traffic or PCAP capture file → Frame decapsulation tree</td>
-                      <td className="p-3 text-stone-600">Cannot inspect encrypted TLS payloads without premaster session secret keys</td>
+                      <td className="p-3 font-semibold text-[#111111]">Wireshark</td>
+                      <td className="p-3 text-[#555555]">Deep packet analysis, decapsulation, protocol dissection, timing analysis</td>
+                      <td className="p-3 text-[#555555]">Live NIC traffic or PCAP capture file → Frame decapsulation tree</td>
+                      <td className="p-3 text-[#555555]">Cannot inspect encrypted TLS payloads without premaster session secret keys</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-[#18181b]">Nmap</td>
-                      <td className="p-3 text-stone-600">Network exploration, host discovery, open port enumeration, service fingerprinting</td>
-                      <td className="p-3 text-stone-600">Target IP or CIDR block → Open TCP/UDP ports, service banners</td>
-                      <td className="p-3 text-stone-600">Active SYN probes can trigger IDS alarms or be dropped by stateful firewalls</td>
+                      <td className="p-3 font-semibold text-[#111111]">Nmap</td>
+                      <td className="p-3 text-[#555555]">Network exploration, host discovery, open port enumeration, service fingerprinting</td>
+                      <td className="p-3 text-[#555555]">Target IP or CIDR block → Open TCP/UDP ports, service banners</td>
+                      <td className="p-3 text-[#555555]">Active SYN probes can trigger IDS alarms or be dropped by stateful firewalls</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-[#18181b]">Burp Suite / OWASP ZAP</td>
-                      <td className="p-3 text-stone-600">Intercepting HTTP proxy, parameter tampering, session token modification, API analysis</td>
-                      <td className="p-3 text-stone-600">Client HTTP/S traffic → Intercepted requests, payloads, response diffs</td>
-                      <td className="p-3 text-stone-600">Requires root CA certificate installation in browser to inspect HTTPS traffic</td>
+                      <td className="p-3 font-semibold text-[#111111]">Burp Suite / OWASP ZAP</td>
+                      <td className="p-3 text-[#555555]">Intercepting HTTP proxy, parameter tampering, session token modification, API analysis</td>
+                      <td className="p-3 text-[#555555]">Client HTTP/S traffic → Intercepted requests, payloads, response diffs</td>
+                      <td className="p-3 text-[#555555]">Requires root CA certificate installation in browser to inspect HTTPS traffic</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-[#18181b]">Docker Sandboxes</td>
-                      <td className="p-3 text-stone-600">Isolated, ephemeral, reproducible security lab environments and targets</td>
-                      <td className="p-3 text-stone-600">Dockerfile / Compose YAML → Isolated container sandbox with synthetic data</td>
-                      <td className="p-3 text-stone-600">Containers share host kernel; requires correct network bridge configuration</td>
+                      <td className="p-3 font-semibold text-[#111111]">Docker Sandboxes</td>
+                      <td className="p-3 text-[#555555]">Isolated, ephemeral, reproducible security lab environments and targets</td>
+                      <td className="p-3 text-[#555555]">Dockerfile / Compose YAML → Isolated container sandbox with synthetic data</td>
+                      <td className="p-3 text-[#555555]">Containers share host kernel; requires correct network bridge configuration</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-[#18181b]">Git & Version Control</td>
-                      <td className="p-3 text-stone-600">Auditing code diffs, tracking commits, detecting committed credentials or API keys</td>
-                      <td className="p-3 text-stone-600">Repository commits, diffs → Change history, commit authorship, secret flags</td>
-                      <td className="p-3 text-stone-600">Cannot prevent secrets from being pushed unless pre-commit hooks are enforced</td>
+                      <td className="p-3 font-semibold text-[#111111]">Git & Version Control</td>
+                      <td className="p-3 text-[#555555]">Auditing code diffs, tracking commits, detecting committed credentials or API keys</td>
+                      <td className="p-3 text-[#555555]">Repository commits, diffs → Change history, commit authorship, secret flags</td>
+                      <td className="p-3 text-[#555555]">Cannot prevent secrets from being pushed unless pre-commit hooks are enforced</td>
                     </tr>
                   </tbody>
                 </table>
@@ -1389,37 +1389,37 @@ return (
               </div>
 
               {/* Lesson 11.2: The First Practical Environment */}
-              <div className="mt-8 pt-6 border-t border-stone-200">
-                <h3 className="text-lg font-extrabold text-[#18181b] mb-2 flex items-center gap-2">
-                  <Play size={18} className="text-[#ea580c]" />
+              <div className="mt-8 pt-6 border-t border-[#E5E5E5]">
+                <h3 className="text-lg font-extrabold text-[#111111] mb-2 flex items-center gap-2">
+                  <Play size={18} className="text-[#C2410C]" />
                   <span>Lesson 11.2: The First Practical Environment: OWASP Juice Shop on Localhost</span>
                 </h3>
-                <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">
                   The internationally recognized gold standard for ethical web security learning is the <strong>OWASP Juice Shop</strong>. It simulates a modern e-commerce application with realistic architectural weaknesses in an authorized, instructor-guided sandbox:
                 </p>
 
-                <div className="mt-4 p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs border border-stone-800">
-                  <div className="flex items-center justify-between text-stone-400 pb-2 border-b border-stone-800 mb-2">
+                <div className="mt-4 p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs border border-[#111111]">
+                  <div className="flex items-center justify-between text-neutral-400 pb-2 border-b border-[#111111] mb-2">
                     <span className="font-bold text-emerald-400">SAFE LOCALHOST DOCKER DEPLOYMENT</span>
                     <button
                       onClick={() => copyCode("docker run --rm -p 3000:3000 bkimminich/juice-shop", "docker-cmd")}
-                      className="text-stone-400 hover:text-white flex items-center gap-1 cursor-pointer"
+                      className="text-neutral-400 hover:text-white flex items-center gap-1 cursor-pointer"
                     >
                       {copiedCodeId === "docker-cmd" ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
                       <span>{copiedCodeId === "docker-cmd" ? "Copied" : "Copy"}</span>
                     </button>
                   </div>
-                  <pre className="text-stone-300">docker run --rm -p 3000:3000 bkimminich/juice-shop</pre>
-                  <div className="mt-2 text-[11px] text-stone-400">
+                  <pre className="text-neutral-300">docker run --rm -p 3000:3000 bkimminich/juice-shop</pre>
+                  <div className="mt-2 text-[11px] text-neutral-400">
                     Runs locally on http://localhost:3000. Completely isolated from external networks with zero route to production data.
                   </div>
                 </div>
 
-                <div className="mt-4 rounded-2xl border border-stone-200 bg-stone-50 p-4">
-                  <span className="text-xs font-bold text-[#18181b] block mb-2">
+                <div className="mt-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-4">
+                  <span className="text-xs font-bold text-[#111111] block mb-2">
                     Prepspaces 7-Point Lab Safety Checklist (Before Any Exercise):
                   </span>
-                  <div className="grid gap-2 sm:grid-cols-2 text-[11px] text-stone-600">
+                  <div className="grid gap-2 sm:grid-cols-2 text-[11px] text-[#555555]">
                     <div className="flex items-center gap-1.5">
                       <CheckCircle2 size={13} className="text-emerald-600 shrink-0" />
                       <span>1. Confirm target is owned or explicitly authorized in writing.</span>
@@ -1454,15 +1454,15 @@ return (
             </section>
 
             {/* PART P: Recommended Learning Resources & Academic Citations */}
-            <section id="part-p" className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section id="part-p" className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <BookOpen size={14} />
                 <span>Part P — Recommended University Resources & Standard Citations</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 Academic Foundations & Official Standards
               </h2>
-              <p className="mt-3 text-sm text-stone-600 leading-relaxed">
+              <p className="mt-3 text-sm text-[#555555] leading-relaxed">
                 The curriculum of this foundational module is synthesized from publicly available university materials and international standards bodies:
               </p>
 
@@ -1511,18 +1511,18 @@ return (
                     url: "https://www.cert-in.org.in/RVDCP.jsp",
                   },
                 ].map((res, idx) => (
-                  <div key={idx} className="p-4 rounded-2xl border border-stone-200 bg-stone-50/70 flex flex-col justify-between">
+                  <div key={idx} className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 flex flex-col justify-between">
                     <div>
-                      <span className="text-[11px] font-mono font-bold text-[#ea580c] uppercase">{res.inst}</span>
-                      <h3 className="text-xs font-extrabold text-[#18181b] mt-1">{res.course}</h3>
-                      <p className="text-[11px] text-stone-600 mt-2 leading-relaxed">{res.focus}</p>
+                      <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">{res.inst}</span>
+                      <h3 className="text-xs font-extrabold text-[#111111] mt-1">{res.course}</h3>
+                      <p className="text-[11px] text-[#555555] mt-2 leading-relaxed">{res.focus}</p>
                     </div>
-                    <div className="mt-4 pt-3 border-t border-stone-200">
+                    <div className="mt-4 pt-3 border-t border-[#E5E5E5]">
                       <a
                         href={res.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-[11px] font-bold text-stone-800 hover:text-[#ea580c] transition"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-[#111111] hover:text-[#C2410C] transition"
                       >
                         <span>Explore Syllabus</span>
                         <ExternalLink size={12} />
@@ -1541,24 +1541,24 @@ return (
         {activeTab === "interactive-labs" && (
           <div className="space-y-8">
             {/* Lab 1: Asset Inventory Studio */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
               <div className="flex items-center justify-between flex-wrap gap-2 mb-4">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-1">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                     <Database size={14} />
                     <span>Lab 1: Asset Inventory & Sensitivity Matrix Builder</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                     Enterprise Asset Catalog & Criticality Scoring
                   </h2>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold text-stone-500">Filter Classification:</span>
+                  <span className="text-xs font-semibold text-[#6B6B6B]">Filter Classification:</span>
                   <select
                     value={filterClass}
                     onChange={(e) => setFilterClass(e.target.value)}
-                    className="rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-800"
+                    className="rounded-xl border border-[#D4D4D8] bg-white px-3 py-1.5 text-xs font-semibold text-[#111111]"
                   >
                     <option value="All">All Categories ({assetList.length})</option>
                     <option value="Public">Public</option>
@@ -1580,12 +1580,12 @@ return (
                         onClick={() => setSelectedAsset(asset)}
                         className={`p-3 rounded-2xl border transition-all cursor-pointer ${
                           isSelected
-                            ? "border-[#ea580c] bg-orange-50/70 shadow-xs"
-                            : "border-stone-200 bg-stone-50/50 hover:bg-stone-100/60"
+                            ? "border-[#C2410C] bg-orange-50/70 shadow-xs"
+                            : "border-[#E5E5E5] bg-[#FAFAFA]/50 hover:bg-[#F4F4F5]/60"
                         }`}
                       >
                         <div className="flex items-center justify-between text-xs font-bold">
-                          <span className="text-[#18181b]">{asset.id}</span>
+                          <span className="text-[#111111]">{asset.id}</span>
                           <span
                             className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                               asset.classification === "Highly restricted"
@@ -1593,57 +1593,57 @@ return (
                                 : asset.classification === "Confidential"
                                 ? "bg-amber-100 text-amber-700"
                                 : asset.classification === "Internal"
-                                ? "bg-blue-100 text-blue-700"
+                                ? "bg-[#F4F4F5] text-[#111111]"
                                 : "bg-emerald-100 text-emerald-700"
                             }`}
                           >
                             {asset.classification}
                           </span>
                         </div>
-                        <div className="text-xs font-semibold text-stone-800 mt-1 line-clamp-1">
+                        <div className="text-xs font-semibold text-[#111111] mt-1 line-clamp-1">
                           {asset.name}
                         </div>
-                        <div className="text-[11px] text-stone-500 mt-0.5">Owner: {asset.owner}</div>
+                        <div className="text-[11px] text-[#6B6B6B] mt-0.5">Owner: {asset.owner}</div>
                       </div>
                     );
                   })}
                 </div>
 
                 {/* Selected Asset Details */}
-                <div className="rounded-2xl border border-stone-200 bg-stone-50/80 p-5 lg:col-span-2">
-                  <div className="flex items-center justify-between pb-3 border-b border-stone-200">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/80 p-5 lg:col-span-2">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
                     <div>
-                      <span className="font-mono text-xs font-bold text-[#ea580c]">{selectedAsset.id}</span>
-                      <h3 className="text-base font-bold text-[#18181b]">{selectedAsset.name}</h3>
+                      <span className="font-mono text-xs font-bold text-[#C2410C]">{selectedAsset.id}</span>
+                      <h3 className="text-base font-bold text-[#111111]">{selectedAsset.name}</h3>
                     </div>
-                    <span className="px-3 py-1 rounded-full text-xs font-bold bg-stone-900 text-white">
+                    <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#111111] text-white">
                       Criticality: {selectedAsset.criticality}
                     </span>
                   </div>
 
                   <div className="mt-4 grid gap-4 sm:grid-cols-2 text-xs">
                     <div>
-                      <span className="text-stone-500 font-semibold">Asset Custodian / Owner:</span>
-                      <p className="font-bold text-stone-900 mt-0.5">{selectedAsset.owner}</p>
+                      <span className="text-[#6B6B6B] font-semibold">Asset Custodian / Owner:</span>
+                      <p className="font-bold text-[#111111] mt-0.5">{selectedAsset.owner}</p>
                     </div>
                     <div>
-                      <span className="text-stone-500 font-semibold">Data Classification Tier:</span>
-                      <p className="font-bold text-stone-900 mt-0.5">{selectedAsset.classification}</p>
+                      <span className="text-[#6B6B6B] font-semibold">Data Classification Tier:</span>
+                      <p className="font-bold text-[#111111] mt-0.5">{selectedAsset.classification}</p>
                     </div>
                   </div>
 
                   <div className="mt-4 text-xs">
-                    <span className="text-stone-500 font-semibold">Business Purpose & Function:</span>
-                    <p className="text-stone-700 mt-0.5 leading-relaxed">{selectedAsset.businessPurpose}</p>
+                    <span className="text-[#6B6B6B] font-semibold">Business Purpose & Function:</span>
+                    <p className="text-[#555555] mt-0.5 leading-relaxed">{selectedAsset.businessPurpose}</p>
                   </div>
 
                   {/* CIA Impact Rating */}
-                  <div className="mt-4 pt-4 border-t border-stone-200">
-                    <span className="text-xs font-bold text-stone-800">CIA Triad Protection Priorities:</span>
+                  <div className="mt-4 pt-4 border-t border-[#E5E5E5]">
+                    <span className="text-xs font-bold text-[#111111]">CIA Triad Protection Priorities:</span>
                     <div className="mt-2 grid grid-cols-3 gap-2 text-center text-xs">
-                      <div className="p-2.5 rounded-xl border border-blue-200 bg-blue-50/70">
-                        <span className="text-[10px] font-bold text-blue-800 uppercase block">Confidentiality</span>
-                        <span className="font-black text-blue-950 text-sm mt-0.5 block">{selectedAsset.c}</span>
+                      <div className="p-2.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
+                        <span className="text-[10px] font-bold text-[#111111] uppercase block">Confidentiality</span>
+                        <span className="font-black text-[#111111] text-sm mt-0.5 block">{selectedAsset.c}</span>
                       </div>
                       <div className="p-2.5 rounded-xl border border-amber-200 bg-amber-50/70">
                         <span className="text-[10px] font-bold text-amber-800 uppercase block">Integrity</span>
@@ -1656,9 +1656,9 @@ return (
                     </div>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-stone-200 text-xs">
-                    <span className="text-stone-500 font-semibold">Mandatory Security Controls:</span>
-                    <p className="font-mono text-xs text-stone-800 bg-white p-2.5 rounded-xl border border-stone-200 mt-1 leading-relaxed">
+                  <div className="mt-4 pt-3 border-t border-[#E5E5E5] text-xs">
+                    <span className="text-[#6B6B6B] font-semibold">Mandatory Security Controls:</span>
+                    <p className="font-mono text-xs text-[#111111] bg-white p-2.5 rounded-xl border border-[#E5E5E5] mt-1 leading-relaxed">
                       {selectedAsset.controls}
                     </p>
                   </div>
@@ -1667,12 +1667,12 @@ return (
             </section>
 
             {/* Lab 2: STRIDE Matrix Studio */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-1">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <Workflow size={14} />
                 <span>Lab 2: STRIDE Threat Modeling Matrix</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mb-4">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111] mb-4">
                 Interactive STRIDE Scenario Analyzer
               </h2>
 
@@ -1683,8 +1683,8 @@ return (
                     onClick={() => setActiveStride(c)}
                     className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                       activeStride.letter === c.letter
-                        ? "bg-[#18181b] text-white shadow-xs"
-                        : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                        ? "bg-[#111111] text-white shadow-xs"
+                        : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     {c.letter} — {c.title}
@@ -1706,42 +1706,42 @@ return (
                 <div className="mt-4 grid gap-4 sm:grid-cols-2 text-xs">
                   <div className="p-4 rounded-xl bg-white/80 border border-black/10">
                     <span className="font-bold text-red-700 block mb-1">Plausible Exploitation Scenario:</span>
-                    <p className="text-stone-700 leading-relaxed">{activeStride.example}</p>
+                    <p className="text-[#555555] leading-relaxed">{activeStride.example}</p>
                   </div>
                   <div className="p-4 rounded-xl bg-white/80 border border-black/10">
                     <span className="font-bold text-emerald-800 block mb-1">Architectural Mitigation:</span>
-                    <p className="text-stone-700 leading-relaxed">{activeStride.mitigation}</p>
+                    <p className="text-[#555555] leading-relaxed">{activeStride.mitigation}</p>
                   </div>
                 </div>
               </div>
             </section>
 
             {/* Lab 3: Qualitative Risk Matrix & CVSS Calculator */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-1">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <Gauge size={14} />
                 <span>Lab 3: Qualitative Risk Matrix & Treatment Engine</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mb-4">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111] mb-4">
                 Risk Priority = Likelihood × Impact
               </h2>
 
               <div className="grid gap-6 lg:grid-cols-2">
                 <div className="space-y-4">
                   <div>
-                    <label className="text-xs font-bold text-stone-700 block mb-1">Scenario Under Review:</label>
+                    <label className="text-xs font-bold text-[#555555] block mb-1">Scenario Under Review:</label>
                     <input
                       type="text"
                       value={scenarioName}
                       onChange={(e) => setScenarioName(e.target.value)}
-                      className="w-full rounded-xl border border-stone-300 bg-white p-2.5 text-xs text-stone-800 font-medium"
+                      className="w-full rounded-xl border border-[#D4D4D8] bg-white p-2.5 text-xs text-[#111111] font-medium"
                     />
                   </div>
 
                   <div>
-                    <div className="flex justify-between text-xs font-bold text-stone-700 mb-1">
+                    <div className="flex justify-between text-xs font-bold text-[#555555] mb-1">
                       <span>Likelihood (Feasibility & Reachability):</span>
-                      <span className="text-[#ea580c]">{likelihood} / 5</span>
+                      <span className="text-[#C2410C]">{likelihood} / 5</span>
                     </div>
                     <input
                       type="range"
@@ -1749,9 +1749,9 @@ return (
                       max="5"
                       value={likelihood}
                       onChange={(e) => setLikelihood(parseInt(e.target.value))}
-                      className="w-full accent-[#ea580c]"
+                      className="w-full accent-[#C2410C]"
                     />
-                    <div className="flex justify-between text-[10px] text-stone-400 mt-0.5">
+                    <div className="flex justify-between text-[10px] text-neutral-400 mt-0.5">
                       <span>1: Rare / Airgapped</span>
                       <span>3: Feasible Authenticated</span>
                       <span>5: Unauthenticated Internet</span>
@@ -1759,9 +1759,9 @@ return (
                   </div>
 
                   <div>
-                    <div className="flex justify-between text-xs font-bold text-stone-700 mb-1">
+                    <div className="flex justify-between text-xs font-bold text-[#555555] mb-1">
                       <span>Impact (Data Loss, Legal & Reputational):</span>
-                      <span className="text-[#ea580c]">{impact} / 5</span>
+                      <span className="text-[#C2410C]">{impact} / 5</span>
                     </div>
                     <input
                       type="range"
@@ -1769,9 +1769,9 @@ return (
                       max="5"
                       value={impact}
                       onChange={(e) => setImpact(parseInt(e.target.value))}
-                      className="w-full accent-[#ea580c]"
+                      className="w-full accent-[#C2410C]"
                     />
-                    <div className="flex justify-between text-[10px] text-stone-400 mt-0.5">
+                    <div className="flex justify-between text-[10px] text-neutral-400 mt-0.5">
                       <span>1: Minimal Internal</span>
                       <span>3: Moderate Downtime</span>
                       <span>5: Catastrophic PII Breach</span>
@@ -1780,41 +1780,41 @@ return (
                 </div>
 
                 {/* Risk Calculation Scorecard */}
-                <div className={`p-6 rounded-2xl border ${riskTier.border} bg-stone-50/80 flex flex-col justify-between`}>
+                <div className={`p-6 rounded-2xl border ${riskTier.border} bg-[#FAFAFA]/80 flex flex-col justify-between`}>
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold uppercase tracking-wider text-stone-500 font-mono">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B] font-mono">
                         Composite Risk Rating
                       </span>
                       <span className={`px-3 py-1 rounded-full text-xs font-black uppercase ${riskTier.color}`}>
                         {riskTier.label} Risk
                       </span>
                     </div>
-                    <div className="mt-3 text-4xl font-black text-[#18181b]">
-                      Score: {riskScore} <span className="text-lg text-stone-400 font-normal">/ 25</span>
+                    <div className="mt-3 text-4xl font-black text-[#111111]">
+                      Score: {riskScore} <span className="text-lg text-neutral-400 font-normal">/ 25</span>
                     </div>
-                    <p className="mt-2 text-xs text-stone-600 font-medium leading-relaxed">
+                    <p className="mt-2 text-xs text-[#555555] font-medium leading-relaxed">
                       Evaluated for: <em>"{scenarioName}"</em>
                     </p>
                   </div>
 
-                  <div className="mt-4 pt-4 border-t border-stone-200">
-                    <span className="text-xs font-bold text-stone-800 block mb-1">Recommended Treatment:</span>
-                    <p className="text-xs text-[#ea580c] font-bold">{riskTier.action}</p>
+                  <div className="mt-4 pt-4 border-t border-[#E5E5E5]">
+                    <span className="text-xs font-bold text-[#111111] block mb-1">Recommended Treatment:</span>
+                    <p className="text-xs text-[#C2410C] font-bold">{riskTier.action}</p>
                   </div>
                 </div>
               </div>
             </section>
 
             {/* Lab 4: Rules of Engagement Drafter */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
               <div className="flex items-center justify-between flex-wrap gap-2 mb-4">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-1">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                     <FileText size={14} />
                     <span>Lab 4: Ethical Rules of Engagement (RoE) Drafter</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                     Authorization Charter & Scoping Generator
                   </h2>
                 </div>
@@ -1825,7 +1825,7 @@ return (
                     setRoeCopied(true);
                     setTimeout(() => setRoeCopied(false), 2000);
                   }}
-                  className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-stone-300 bg-white text-xs font-bold text-stone-700 hover:border-orange-400 hover:text-[#ea580c] transition cursor-pointer"
+                  className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-[#D4D4D8] bg-white text-xs font-bold text-[#555555] hover:border-orange-400 hover:text-[#C2410C] transition cursor-pointer"
                 >
                   {roeCopied ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
                   <span>{roeCopied ? "Copied RoE" : "Copy RoE Contract"}</span>
@@ -1835,51 +1835,51 @@ return (
               <div className="grid gap-6 lg:grid-cols-3">
                 <div className="space-y-3 text-xs lg:col-span-1">
                   <div>
-                    <label className="font-bold text-stone-700 block mb-1">Target Host / FQDN:</label>
+                    <label className="font-bold text-[#555555] block mb-1">Target Host / FQDN:</label>
                     <input
                       type="text"
                       value={roeTargetDomain}
                       onChange={(e) => setRoeTargetDomain(e.target.value)}
-                      className="w-full rounded-xl border border-stone-300 p-2 text-stone-800 bg-white"
+                      className="w-full rounded-xl border border-[#D4D4D8] p-2 text-[#111111] bg-white"
                     />
                   </div>
                   <div>
-                    <label className="font-bold text-stone-700 block mb-1">Authorized Subnet:</label>
+                    <label className="font-bold text-[#555555] block mb-1">Authorized Subnet:</label>
                     <input
                       type="text"
                       value={roeIpRange}
                       onChange={(e) => setRoeIpRange(e.target.value)}
-                      className="w-full rounded-xl border border-stone-300 p-2 text-stone-800 bg-white"
+                      className="w-full rounded-xl border border-[#D4D4D8] p-2 text-[#111111] bg-white"
                     />
                   </div>
                   <div>
-                    <label className="font-bold text-stone-700 block mb-1">Authorized Time Window:</label>
+                    <label className="font-bold text-[#555555] block mb-1">Authorized Time Window:</label>
                     <input
                       type="text"
                       value={roeWindowStart}
                       onChange={(e) => setRoeWindowStart(e.target.value)}
-                      className="w-full rounded-xl border border-stone-300 p-2 text-stone-800 bg-white mb-1"
+                      className="w-full rounded-xl border border-[#D4D4D8] p-2 text-[#111111] bg-white mb-1"
                     />
                     <input
                       type="text"
                       value={roeWindowEnd}
                       onChange={(e) => setRoeWindowEnd(e.target.value)}
-                      className="w-full rounded-xl border border-stone-300 p-2 text-stone-800 bg-white"
+                      className="w-full rounded-xl border border-[#D4D4D8] p-2 text-[#111111] bg-white"
                     />
                   </div>
                   <div>
-                    <label className="font-bold text-stone-700 block mb-1">Emergency Operations Desk:</label>
+                    <label className="font-bold text-[#555555] block mb-1">Emergency Operations Desk:</label>
                     <input
                       type="text"
                       value={roeEmergencyPhone}
                       onChange={(e) => setRoeEmergencyPhone(e.target.value)}
-                      className="w-full rounded-xl border border-stone-300 p-2 text-stone-800 bg-white"
+                      className="w-full rounded-xl border border-[#D4D4D8] p-2 text-[#111111] bg-white"
                     />
                   </div>
                 </div>
 
                 {/* Formatted RoE Output */}
-                <div className="lg:col-span-2 rounded-2xl bg-stone-900 p-4 text-stone-200 font-mono text-xs overflow-x-auto max-h-[380px]">
+                <div className="lg:col-span-2 rounded-2xl bg-[#111111] p-4 text-neutral-200 font-mono text-xs overflow-x-auto max-h-[380px]">
                   <pre className="leading-relaxed whitespace-pre-wrap">{roeDocumentText}</pre>
                 </div>
               </div>
@@ -1892,26 +1892,26 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "observation-lab" && (
           <div className="space-y-8">
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-1">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <Terminal size={14} />
                 <span>Lab 3: Security Observation in a Controlled Lab</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 Safe HTTP Traffic & Access Control Inspection
               </h2>
-              <p className="mt-2 text-sm text-stone-600 leading-relaxed">
+              <p className="mt-2 text-sm text-[#555555] leading-relaxed">
                 In this safe learning environment, students observe raw HTTP requests and responses to understand why authorization flaws occur. <strong>No real exploits are performed; this demonstrates how to formulate security observations from evidence.</strong>
               </p>
 
               {/* Endpoint Selector */}
-              <div className="mt-6 flex gap-2 border-b border-stone-200 pb-3">
+              <div className="mt-6 flex gap-2 border-b border-[#E5E5E5] pb-3">
                 <button
                   onClick={() => setSimulatedEndpoint("report_idor")}
                   className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     simulatedEndpoint === "report_idor"
-                      ? "bg-[#18181b] text-white"
-                      : "bg-white text-stone-600 border border-stone-200"
+                      ? "bg-[#111111] text-white"
+                      : "bg-white text-[#555555] border border-[#E5E5E5]"
                   }`}
                 >
                   Test 1: Student Private Report Access (IDOR)
@@ -1920,8 +1920,8 @@ return (
                   onClick={() => setSimulatedEndpoint("admin_exposure")}
                   className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     simulatedEndpoint === "admin_exposure"
-                      ? "bg-[#18181b] text-white"
-                      : "bg-white text-stone-600 border border-stone-200"
+                      ? "bg-[#111111] text-white"
+                      : "bg-white text-[#555555] border border-[#E5E5E5]"
                   }`}
                 >
                   Test 2: Administrative Privilege Endpoint Check
@@ -1930,16 +1930,16 @@ return (
 
               {/* Simulation Mode Toggle (Vulnerable vs Patched) */}
               <div className="mt-4 flex items-center justify-between flex-wrap gap-2">
-                <div className="text-xs font-semibold text-stone-600">
+                <div className="text-xs font-semibold text-[#555555]">
                   Inspecting: <strong>{observationEndpoints[simulatedEndpoint].name}</strong>
                 </div>
-                <div className="flex items-center gap-1.5 rounded-xl border border-stone-200 bg-stone-100 p-1 text-xs">
+                <div className="flex items-center gap-1.5 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-1 text-xs">
                   <button
                     onClick={() => setActiveSimulationMode("vulnerable")}
                     className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
                       activeSimulationMode === "vulnerable"
                         ? "bg-red-600 text-white shadow-2xs"
-                        : "text-stone-600 hover:text-stone-900"
+                        : "text-[#555555] hover:text-[#111111]"
                     }`}
                   >
                     Vulnerable Server Response
@@ -1949,7 +1949,7 @@ return (
                     className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
                       activeSimulationMode === "patched"
                         ? "bg-emerald-600 text-white shadow-2xs"
-                        : "text-stone-600 hover:text-stone-900"
+                        : "text-[#555555] hover:text-[#111111]"
                     }`}
                   >
                     Remediated Server Response
@@ -1960,25 +1960,25 @@ return (
               {/* HTTP Request & Response Viewer */}
               <div className="mt-4 grid gap-4 lg:grid-cols-2 font-mono text-xs">
                 {/* Outgoing HTTP Request */}
-                <div className="rounded-2xl bg-stone-900 p-4 text-stone-200 border border-stone-800">
-                  <div className="flex items-center justify-between text-[11px] text-stone-400 pb-2 border-b border-stone-800 mb-2">
+                <div className="rounded-2xl bg-[#111111] p-4 text-neutral-200 border border-[#111111]">
+                  <div className="flex items-center justify-between text-[11px] text-neutral-400 pb-2 border-b border-[#111111] mb-2">
                     <span className="font-bold text-orange-400">OUTGOING HTTP REQUEST (DevTools / Proxy)</span>
                     <span>Client: Bob (#1052)</span>
                   </div>
-                  <pre className="whitespace-pre-wrap leading-relaxed text-stone-300">
+                  <pre className="whitespace-pre-wrap leading-relaxed text-neutral-300">
                     {observationEndpoints[simulatedEndpoint].reqHeader}
                   </pre>
                 </div>
 
                 {/* Incoming HTTP Response */}
-                <div className="rounded-2xl bg-stone-900 p-4 text-stone-200 border border-stone-800">
-                  <div className="flex items-center justify-between text-[11px] text-stone-400 pb-2 border-b border-stone-800 mb-2">
+                <div className="rounded-2xl bg-[#111111] p-4 text-neutral-200 border border-[#111111]">
+                  <div className="flex items-center justify-between text-[11px] text-neutral-400 pb-2 border-b border-[#111111] mb-2">
                     <span className={`font-bold ${activeSimulationMode === "vulnerable" ? "text-red-400" : "text-emerald-400"}`}>
                       {activeSimulationMode === "vulnerable" ? "VULNERABLE RESPONSE (Flawed)" : "PATCHED RESPONSE (Secure)"}
                     </span>
                     <span>Server Status</span>
                   </div>
-                  <pre className="whitespace-pre-wrap leading-relaxed text-stone-300">
+                  <pre className="whitespace-pre-wrap leading-relaxed text-neutral-300">
                     {activeSimulationMode === "vulnerable"
                       ? observationEndpoints[simulatedEndpoint].vulnerableRes
                       : observationEndpoints[simulatedEndpoint].patchedRes}
@@ -1993,18 +1993,18 @@ return (
                   <p className="leading-relaxed">{observationEndpoints[simulatedEndpoint].flawAnalysis}</p>
                 </div>
 
-                <div className="rounded-2xl border border-stone-200 bg-stone-900 p-4 text-stone-200 font-mono text-xs">
-                  <div className="flex items-center justify-between text-stone-400 pb-2 border-b border-stone-800 mb-2">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#111111] p-4 text-neutral-200 font-mono text-xs">
+                  <div className="flex items-center justify-between text-neutral-400 pb-2 border-b border-[#111111] mb-2">
                     <span className="font-bold text-emerald-400">DEFENSIVE REMEDIATION (Node.js / Express Example)</span>
                     <button
                       onClick={() => copyCode(observationEndpoints[simulatedEndpoint].mitigationCode, "remedy-code")}
-                      className="text-stone-400 hover:text-white flex items-center gap-1 cursor-pointer"
+                      className="text-neutral-400 hover:text-white flex items-center gap-1 cursor-pointer"
                     >
                       <Copy size={12} />
                       <span>Copy Fix</span>
                     </button>
                   </div>
-                  <pre className="whitespace-pre-wrap leading-relaxed text-stone-300">
+                  <pre className="whitespace-pre-wrap leading-relaxed text-neutral-300">
                     {observationEndpoints[simulatedEndpoint].mitigationCode}
                   </pre>
                 </div>
@@ -2018,15 +2018,15 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "case-study" && (
           <div className="space-y-8">
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-1">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <FileText size={14} />
                 <span>Part L — Comprehensive Applied Case Study</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 LearnSphere Fictional Educational Platform Security Review
               </h2>
-              <p className="mt-2 text-sm text-stone-600 leading-relaxed">
+              <p className="mt-2 text-sm text-[#555555] leading-relaxed">
                 <strong>Context:</strong> LearnSphere is a fictional online platform providing mock interviews, resume feedback, and personalized assessment reports. Recently, a student reported that changing an ID parameter in the URL revealed another student's private interview report. Internal audits also revealed exposed administrative endpoints.
               </p>
 
@@ -2062,9 +2062,9 @@ return (
                     desc: "1. Contain: Temporarily disable report sharing endpoint. 2. Preserve: Snapshot API access logs for forensic review. 3. Scope: Identify all report IDs accessed by unauthorized user IDs. 4. Remediate & Retest. 5. Notify affected data principals in compliance with DPDP Act 2023.",
                   },
                 ].map((item, idx) => (
-                  <div key={idx} className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4">
-                    <h3 className="text-xs font-bold text-[#ea580c] uppercase font-mono">{item.task}</h3>
-                    <p className="mt-1 text-xs text-stone-700 leading-relaxed font-medium">{item.desc}</p>
+                  <div key={idx} className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                    <h3 className="text-xs font-bold text-[#C2410C] uppercase font-mono">{item.task}</h3>
+                    <p className="mt-1 text-xs text-[#555555] leading-relaxed font-medium">{item.desc}</p>
                   </div>
                 ))}
               </div>
@@ -2077,21 +2077,21 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "quiz" && (
           <div className="space-y-8">
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
               <div className="flex items-center justify-between flex-wrap gap-2 mb-4">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-1">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                     <Award size={14} />
                     <span>Part N — Module 1 Assessment Checkpoint</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                     University-Informed Knowledge Verification (10 Questions)
                   </h2>
                 </div>
 
                 {quizSubmitted && (
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-stone-600">Your Score:</span>
+                    <span className="text-xs font-bold text-[#555555]">Your Score:</span>
                     <span
                       className={`px-3 py-1 rounded-full text-xs font-black ${
                         calculateScore() >= 8
@@ -2108,30 +2108,30 @@ return (
               </div>
 
               {/* Assessment Weighting Table */}
-              <div className="mb-6 p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs">
-                <span className="font-bold text-stone-800 block mb-2 font-mono uppercase text-[11px]">
+              <div className="mb-6 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                <span className="font-bold text-[#111111] block mb-2 font-mono uppercase text-[11px]">
                   Suggested Module 1 Evaluation Weighting
                 </span>
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-[11px]">
-                  <div className="bg-white p-2 rounded-xl border border-stone-200">
-                    <span className="text-stone-500 block">Theory & Terms</span>
-                    <strong className="text-stone-900 font-mono">20%</strong>
+                  <div className="bg-white p-2 rounded-xl border border-[#E5E5E5]">
+                    <span className="text-[#6B6B6B] block">Theory & Terms</span>
+                    <strong className="text-[#111111] font-mono">20%</strong>
                   </div>
-                  <div className="bg-white p-2 rounded-xl border border-stone-200">
-                    <span className="text-stone-500 block">CIA & Risk</span>
-                    <strong className="text-stone-900 font-mono">20%</strong>
+                  <div className="bg-white p-2 rounded-xl border border-[#E5E5E5]">
+                    <span className="text-[#6B6B6B] block">CIA & Risk</span>
+                    <strong className="text-[#111111] font-mono">20%</strong>
                   </div>
-                  <div className="bg-white p-2 rounded-xl border border-stone-200">
-                    <span className="text-stone-500 block">Threat Modeling</span>
-                    <strong className="text-[#ea580c] font-mono">25%</strong>
+                  <div className="bg-white p-2 rounded-xl border border-[#E5E5E5]">
+                    <span className="text-[#6B6B6B] block">Threat Modeling</span>
+                    <strong className="text-[#C2410C] font-mono">25%</strong>
                   </div>
-                  <div className="bg-white p-2 rounded-xl border border-stone-200">
-                    <span className="text-stone-500 block">Ethical RoE</span>
-                    <strong className="text-stone-900 font-mono">15%</strong>
+                  <div className="bg-white p-2 rounded-xl border border-[#E5E5E5]">
+                    <span className="text-[#6B6B6B] block">Ethical RoE</span>
+                    <strong className="text-[#111111] font-mono">15%</strong>
                   </div>
-                  <div className="bg-white p-2 rounded-xl border border-stone-200 col-span-2 sm:col-span-1">
-                    <span className="text-stone-500 block">Case Study</span>
-                    <strong className="text-stone-900 font-mono">20%</strong>
+                  <div className="bg-white p-2 rounded-xl border border-[#E5E5E5] col-span-2 sm:col-span-1">
+                    <span className="text-[#6B6B6B] block">Case Study</span>
+                    <strong className="text-[#111111] font-mono">20%</strong>
                   </div>
                 </div>
               </div>
@@ -2150,11 +2150,11 @@ return (
                           ? userAnswer === q.correctIndex
                             ? "border-emerald-200 bg-emerald-50/40"
                             : "border-red-200 bg-red-50/40"
-                          : "border-stone-200 bg-stone-50/60"
+                          : "border-[#E5E5E5] bg-[#FAFAFA]/60"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <h3 className="text-xs sm:text-sm font-bold text-[#18181b] leading-snug">
+                        <h3 className="text-xs sm:text-sm font-bold text-[#111111] leading-snug">
                           {q.id}. {q.question}
                         </h3>
                         {quizSubmitted && (
@@ -2180,13 +2180,13 @@ return (
                             } else if (userAnswer === optIdx) {
                               optClasses += "border-red-500 bg-red-100 text-red-950 line-through";
                             } else {
-                              optClasses += "border-stone-200 bg-white/70 text-stone-500";
+                              optClasses += "border-[#E5E5E5] bg-white/70 text-[#6B6B6B]";
                             }
                           } else {
                             if (userAnswer === optIdx) {
-                              optClasses += "border-[#ea580c] bg-orange-100 text-[#ea580c] font-bold";
+                              optClasses += "border-[#C2410C] bg-orange-100 text-[#C2410C] font-bold";
                             } else {
-                              optClasses += "border-stone-200 bg-white hover:border-stone-300 text-stone-700";
+                              optClasses += "border-[#E5E5E5] bg-white hover:border-[#D4D4D8] text-[#555555]";
                             }
                           }
 
@@ -2208,8 +2208,8 @@ return (
 
                       {/* Explanation */}
                       {quizSubmitted && (
-                        <div className="mt-3 pt-3 border-t border-stone-200/80 text-xs text-stone-700 leading-relaxed bg-white/60 p-3 rounded-xl">
-                          <strong className="text-stone-900">Academic Explanation:</strong> {q.explanation}
+                        <div className="mt-3 pt-3 border-t border-[#E5E5E5]/80 text-xs text-[#555555] leading-relaxed bg-white/60 p-3 rounded-xl">
+                          <strong className="text-[#111111]">Academic Explanation:</strong> {q.explanation}
                         </div>
                       )}
                     </div>
@@ -2218,8 +2218,8 @@ return (
               </div>
 
               {/* Submission & Retake Buttons */}
-              <div className="mt-6 flex items-center justify-between border-t border-stone-200 pt-4">
-                <div className="text-xs text-stone-500">
+              <div className="mt-6 flex items-center justify-between border-t border-[#E5E5E5] pt-4">
+                <div className="text-xs text-[#6B6B6B]">
                   {Object.keys(quizAnswers).length} of {quizQuestions.length} answered
                 </div>
 
@@ -2227,7 +2227,7 @@ return (
                   <button
                     onClick={() => setQuizSubmitted(true)}
                     disabled={Object.keys(quizAnswers).length === 0}
-                    className="px-6 py-2.5 rounded-xl bg-[#ea580c] text-white font-bold text-xs hover:bg-[#c2410c] transition cursor-pointer disabled:opacity-50"
+                    className="px-6 py-2.5 rounded-xl bg-[#C2410C] text-white font-bold text-xs hover:bg-[#C2410C] transition cursor-pointer disabled:opacity-50"
                   >
                     Submit Assessment
                   </button>
@@ -2237,7 +2237,7 @@ return (
                       setQuizSubmitted(false);
                       setQuizAnswers({});
                     }}
-                    className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl border border-stone-300 bg-white text-xs font-bold text-stone-700 hover:border-orange-400 hover:text-[#ea580c] transition cursor-pointer"
+                    className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl border border-[#D4D4D8] bg-white text-xs font-bold text-[#555555] hover:border-orange-400 hover:text-[#C2410C] transition cursor-pointer"
                   >
                     <RotateCcw size={14} />
                     <span>Retake Quiz</span>
@@ -2253,63 +2253,63 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "assignment" && (
           <div className="space-y-8">
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-1">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <ListChecks size={14} />
                 <span>Part O — Final Assignment & Completion Criteria</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 Foundation Security Assessment Deliverable
               </h2>
-              <p className="mt-2 text-sm text-stone-600 leading-relaxed">
+              <p className="mt-2 text-sm text-[#555555] leading-relaxed">
                 Students receive a fictional web application architecture and business specification. Before any active or offensive testing is permitted, they must produce a professional, formal Preliminary Security Assessment Report.
               </p>
 
               {/* Required Deliverables Checklist */}
-              <div className="mt-6 rounded-2xl border border-stone-200 bg-stone-50/70 p-5">
-                <h3 className="text-sm font-bold text-[#18181b] mb-3 flex items-center gap-2">
-                  <CheckCircle2 size={16} className="text-[#ea580c]" />
+              <div className="mt-6 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-5">
+                <h3 className="text-sm font-bold text-[#111111] mb-3 flex items-center gap-2">
+                  <CheckCircle2 size={16} className="text-[#C2410C]" />
                   <span>The Ten Required Assessment Deliverables:</span>
                 </h3>
-                <div className="grid gap-2 sm:grid-cols-2 text-xs text-stone-700">
-                  <div className="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-stone-200">
-                    <span className="font-bold text-[#ea580c] font-mono">1.</span>
+                <div className="grid gap-2 sm:grid-cols-2 text-xs text-[#555555]">
+                  <div className="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-[#E5E5E5]">
+                    <span className="font-bold text-[#C2410C] font-mono">1.</span>
                     <span>Executive Summary explaining business context, scope, and key risks.</span>
                   </div>
-                  <div className="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-stone-200">
-                    <span className="font-bold text-[#ea580c] font-mono">2.</span>
+                  <div className="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-[#E5E5E5]">
+                    <span className="font-bold text-[#C2410C] font-mono">2.</span>
                     <span>Asset Inventory with 4-tier data classification and owner mapping.</span>
                   </div>
-                  <div className="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-stone-200">
-                    <span className="font-bold text-[#ea580c] font-mono">3.</span>
+                  <div className="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-[#E5E5E5]">
+                    <span className="font-bold text-[#C2410C] font-mono">3.</span>
                     <span>System Architecture Diagram clearly labeling all trust boundaries.</span>
                   </div>
-                  <div className="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-stone-200">
-                    <span className="font-bold text-[#ea580c] font-mono">4.</span>
+                  <div className="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-[#E5E5E5]">
+                    <span className="font-bold text-[#C2410C] font-mono">4.</span>
                     <span>STRIDE Threat Register containing at least 5 plausible attack scenarios.</span>
                   </div>
-                  <div className="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-stone-200">
-                    <span className="font-bold text-[#ea580c] font-mono">5.</span>
+                  <div className="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-[#E5E5E5]">
+                    <span className="font-bold text-[#C2410C] font-mono">5.</span>
                     <span>Quantitative / Qualitative Risk Matrix with justified ratings.</span>
                   </div>
-                  <div className="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-stone-200">
-                    <span className="font-bold text-[#ea580c] font-mono">6.</span>
+                  <div className="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-[#E5E5E5]">
+                    <span className="font-bold text-[#C2410C] font-mono">6.</span>
                     <span>Actionable Defensive Controls mapped to individual threat scenarios.</span>
                   </div>
-                  <div className="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-stone-200">
-                    <span className="font-bold text-[#ea580c] font-mono">7.</span>
+                  <div className="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-[#E5E5E5]">
+                    <span className="font-bold text-[#C2410C] font-mono">7.</span>
                     <span>Proposed Verification & Retesting Plan with expected defensive outcomes.</span>
                   </div>
-                  <div className="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-stone-200">
-                    <span className="font-bold text-[#ea580c] font-mono">8.</span>
+                  <div className="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-[#E5E5E5]">
+                    <span className="font-bold text-[#C2410C] font-mono">8.</span>
                     <span>Signed Authorization and Rules of Engagement (RoE) charter document.</span>
                   </div>
-                  <div className="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-stone-200">
-                    <span className="font-bold text-[#ea580c] font-mono">9.</span>
+                  <div className="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-[#E5E5E5]">
+                    <span className="font-bold text-[#C2410C] font-mono">9.</span>
                     <span>Coordinated Responsible Vulnerability Disclosure & incident triage plan.</span>
                   </div>
-                  <div className="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-stone-200">
-                    <span className="font-bold text-[#ea580c] font-mono">10.</span>
+                  <div className="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-[#E5E5E5]">
+                    <span className="font-bold text-[#C2410C] font-mono">10.</span>
                     <span>Explicit Statement of Assumptions, testing boundaries, and limitations.</span>
                   </div>
                 </div>
@@ -2317,61 +2317,61 @@ return (
 
               {/* Grading Rubric Table */}
               <div className="mt-8">
-                <h3 className="text-sm font-bold text-[#18181b] mb-3">
+                <h3 className="text-sm font-bold text-[#111111] mb-3">
                   Formal Academic Grading Rubric (100% Total)
                 </h3>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
-                      <tr className="border-b border-stone-200 bg-stone-100/70 text-stone-700 font-bold">
+                      <tr className="border-b border-[#E5E5E5] bg-[#F4F4F5]/70 text-[#555555] font-bold">
                         <th className="p-3">Criterion</th>
                         <th className="p-3 text-center">Weight</th>
                         <th className="p-3">Distinction Standard (85–100%)</th>
                         <th className="p-3">Pass Standard (50–69%)</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200">
+                    <tbody className="divide-y divide-[#E5E5E5]">
                       <tr>
-                        <td className="p-3 font-semibold text-[#18181b]">Security Concepts & Terminology</td>
-                        <td className="p-3 text-center font-mono font-bold text-[#ea580c]">15%</td>
-                        <td className="p-3 text-stone-600">Flawless precision distinguishing assets, threats, vulnerabilities, and CIA properties with zero conflation.</td>
-                        <td className="p-3 text-stone-500">Correctly uses common terms but occasionally confuses threat vectors with vulnerabilities.</td>
+                        <td className="p-3 font-semibold text-[#111111]">Security Concepts & Terminology</td>
+                        <td className="p-3 text-center font-mono font-bold text-[#C2410C]">15%</td>
+                        <td className="p-3 text-[#555555]">Flawless precision distinguishing assets, threats, vulnerabilities, and CIA properties with zero conflation.</td>
+                        <td className="p-3 text-[#6B6B6B]">Correctly uses common terms but occasionally confuses threat vectors with vulnerabilities.</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-semibold text-[#18181b]">Asset Identification & Classification</td>
-                        <td className="p-3 text-center font-mono font-bold text-[#ea580c]">15%</td>
-                        <td className="p-3 text-stone-600">Comprehensive catalog of 8+ assets with rigorous business justifications and 4-tier data classification.</td>
-                        <td className="p-3 text-stone-500">Lists basic database and credentials with generic classification rationale.</td>
+                        <td className="p-3 font-semibold text-[#111111]">Asset Identification & Classification</td>
+                        <td className="p-3 text-center font-mono font-bold text-[#C2410C]">15%</td>
+                        <td className="p-3 text-[#555555]">Comprehensive catalog of 8+ assets with rigorous business justifications and 4-tier data classification.</td>
+                        <td className="p-3 text-[#6B6B6B]">Lists basic database and credentials with generic classification rationale.</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-semibold text-[#18181b]">Threat Model & Architecture</td>
-                        <td className="p-3 text-center font-mono font-bold text-[#ea580c]">20%</td>
-                        <td className="p-3 text-stone-600">Complete architectural diagram with clearly defined trust boundaries and all 6 STRIDE threat categories analyzed.</td>
-                        <td className="p-3 text-stone-500">Architecture is partially diagrammed; STRIDE analysis misses 2 or more threat categories.</td>
+                        <td className="p-3 font-semibold text-[#111111]">Threat Model & Architecture</td>
+                        <td className="p-3 text-center font-mono font-bold text-[#C2410C]">20%</td>
+                        <td className="p-3 text-[#555555]">Complete architectural diagram with clearly defined trust boundaries and all 6 STRIDE threat categories analyzed.</td>
+                        <td className="p-3 text-[#6B6B6B]">Architecture is partially diagrammed; STRIDE analysis misses 2 or more threat categories.</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-semibold text-[#18181b]">Risk Prioritization</td>
-                        <td className="p-3 text-center font-mono font-bold text-[#ea580c]">15%</td>
-                        <td className="p-3 text-stone-600">Likelihood and impact scores are quantitatively justified with realistic exploitation and financial harm context.</td>
-                        <td className="p-3 text-stone-500">Scores assigned subjectively without clear distinction between impact and exploitability.</td>
+                        <td className="p-3 font-semibold text-[#111111]">Risk Prioritization</td>
+                        <td className="p-3 text-center font-mono font-bold text-[#C2410C]">15%</td>
+                        <td className="p-3 text-[#555555]">Likelihood and impact scores are quantitatively justified with realistic exploitation and financial harm context.</td>
+                        <td className="p-3 text-[#6B6B6B]">Scores assigned subjectively without clear distinction between impact and exploitability.</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-semibold text-[#18181b]">Mitigation Quality</td>
-                        <td className="p-3 text-center font-mono font-bold text-[#ea580c]">15%</td>
-                        <td className="p-3 text-stone-600">Concrete, implementable defensive recommendations (Saltzer-Schroeder principles, code snippets, WAF rules).</td>
-                        <td className="p-3 text-stone-500">Recommends generic high-level fixes (e.g. "make it secure") without implementation detail.</td>
+                        <td className="p-3 font-semibold text-[#111111]">Mitigation Quality</td>
+                        <td className="p-3 text-center font-mono font-bold text-[#C2410C]">15%</td>
+                        <td className="p-3 text-[#555555]">Concrete, implementable defensive recommendations (Saltzer-Schroeder principles, code snippets, WAF rules).</td>
+                        <td className="p-3 text-[#6B6B6B]">Recommends generic high-level fixes (e.g. "make it secure") without implementation detail.</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-semibold text-[#18181b]">Ethics, RoE & Data Handling</td>
-                        <td className="p-3 text-center font-mono font-bold text-[#ea580c]">10%</td>
-                        <td className="p-3 text-stone-600">Strict adherence to Indian IT Act 2000, DPDP Act 2023, clear stop conditions, and synthetic data guidelines.</td>
-                        <td className="p-3 text-stone-500">Mentions ethics but omits stop conditions or Indian legal compliance nuances.</td>
+                        <td className="p-3 font-semibold text-[#111111]">Ethics, RoE & Data Handling</td>
+                        <td className="p-3 text-center font-mono font-bold text-[#C2410C]">10%</td>
+                        <td className="p-3 text-[#555555]">Strict adherence to Indian IT Act 2000, DPDP Act 2023, clear stop conditions, and synthetic data guidelines.</td>
+                        <td className="p-3 text-[#6B6B6B]">Mentions ethics but omits stop conditions or Indian legal compliance nuances.</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-semibold text-[#18181b]">Documentation & Reporting</td>
-                        <td className="p-3 text-center font-mono font-bold text-[#ea580c]">10%</td>
-                        <td className="p-3 text-stone-600">Professional, executive-ready formatting, concise executive summary, and clear verification steps.</td>
-                        <td className="p-3 text-stone-500">Informal report structure lacking clear executive summary or verification criteria.</td>
+                        <td className="p-3 font-semibold text-[#111111]">Documentation & Reporting</td>
+                        <td className="p-3 text-center font-mono font-bold text-[#C2410C]">10%</td>
+                        <td className="p-3 text-[#555555]">Professional, executive-ready formatting, concise executive summary, and clear verification steps.</td>
+                        <td className="p-3 text-[#6B6B6B]">Informal report structure lacking clear executive summary or verification criteria.</td>
                       </tr>
                     </tbody>
                   </table>
@@ -2379,7 +2379,7 @@ return (
               </div>
 
               {/* Completion Standard */}
-              <div className="mt-6 rounded-2xl border border-stone-200 bg-stone-100/70 p-4 text-xs text-stone-700 leading-relaxed">
+              <div className="mt-6 rounded-2xl border border-[#E5E5E5] bg-[#F4F4F5]/70 p-4 text-xs text-[#555555] leading-relaxed">
                 <strong>Completion Standard:</strong> A learner must demonstrate that they can reason like a defensive security engineer before they act like a penetration tester. Merely knowing the names of automated tools without being able to connect a finding to an asset, assess business risk, and formulate a verifiable mitigation will not earn a passing practical grade.
               </div>
             </section>
@@ -2387,11 +2387,11 @@ return (
         )}
 
         {/* Next Module Navigation Footer */}
-        <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#e7e3da] pt-6">
+        <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">
           <div />
           <button
             onClick={() => navigate("/learning/cybersecurity/networking")}
-            className="flex items-center gap-2 rounded-2xl bg-[#ea580c] px-5 py-3 text-xs font-bold text-white hover:bg-orange-600 transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-2xl bg-[#C2410C] px-5 py-3 text-xs font-bold text-white hover:bg-orange-600 transition shadow-xs cursor-pointer"
           >
             <span>Next: Module 2 (Networking for Cybersecurity)</span>
             <ArrowRight size={14} />

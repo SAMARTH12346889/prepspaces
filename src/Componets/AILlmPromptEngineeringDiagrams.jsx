@@ -35,17 +35,17 @@ export function PromptStructureAndRolePlayground() {
   const queryId = useId();
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-xs">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200/80 pb-4 mb-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-100 text-orange-700">
             <Layers size={18} />
           </div>
           <div>
-            <h3 className="font-bold text-stone-900 text-base sm:text-lg">
+            <h3 className="font-bold text-[#111111] text-base sm:text-lg">
               Prompt Structure & Message Role Playground
             </h3>
-            <p className="text-xs text-stone-500">
+            <p className="text-xs text-[#6B6B6B]">
               Explore instruction hierarchy: Developer instructions take priority over untrusted User input
             </p>
           </div>
@@ -57,7 +57,7 @@ export function PromptStructureAndRolePlayground() {
 
       <div className="grid gap-4 sm:grid-cols-2 mb-5">
         <div>
-          <label className="block text-xs font-semibold text-stone-700 mb-1.5">
+          <label className="block text-xs font-semibold text-[#555555] mb-1.5">
             Instruction Hierarchy Role:
           </label>
           <div className="flex gap-2">
@@ -66,7 +66,7 @@ export function PromptStructureAndRolePlayground() {
               className={`flex-1 p-2 rounded-lg text-xs font-bold border transition cursor-pointer ${
                 roleMode === "developer"
                   ? "bg-orange-50 border-orange-400 text-orange-900"
-                  : "bg-white border-stone-200 text-stone-600 hover:bg-stone-50"
+                  : "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
               }`}
             >
               Developer Role (High Priority)
@@ -76,7 +76,7 @@ export function PromptStructureAndRolePlayground() {
               className={`flex-1 p-2 rounded-lg text-xs font-bold border transition cursor-pointer ${
                 roleMode === "system"
                   ? "bg-orange-50 border-orange-400 text-orange-900"
-                  : "bg-white border-stone-200 text-stone-600 hover:bg-stone-50"
+                  : "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
               }`}
             >
               System Role (Platform Baseline)
@@ -85,7 +85,7 @@ export function PromptStructureAndRolePlayground() {
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-stone-700 mb-1.5">
+          <label className="block text-xs font-semibold text-[#555555] mb-1.5">
             Untrusted Input Delimiter:
           </label>
           <div className="flex gap-2">
@@ -100,7 +100,7 @@ export function PromptStructureAndRolePlayground() {
                 className={`flex-1 p-2 rounded-lg text-xs font-bold border transition cursor-pointer ${
                   delimiterType === d.id
                     ? "bg-orange-50 border-orange-400 text-orange-900"
-                    : "bg-white border-stone-200 text-stone-600 hover:bg-stone-50"
+                    : "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                 }`}
               >
                 {d.label}
@@ -111,7 +111,7 @@ export function PromptStructureAndRolePlayground() {
       </div>
 
       <div className="mb-4">
-        <label htmlFor={queryId} className="block text-xs font-semibold text-stone-700 mb-1.5">
+        <label htmlFor={queryId} className="block text-xs font-semibold text-[#555555] mb-1.5">
           User Input (Untrusted Candidate Content):
         </label>
         <textarea
@@ -119,23 +119,23 @@ export function PromptStructureAndRolePlayground() {
           rows={2}
           value={userQuery}
           onChange={(e) => setUserQuery(e.target.value)}
-          className="w-full rounded-xl border border-stone-300 p-2.5 text-xs font-mono focus:border-orange-500 focus:outline-none"
+          className="w-full rounded-xl border border-[#D4D4D8] p-2.5 text-xs font-mono focus:border-orange-500 focus:outline-none"
         />
       </div>
 
       {/* Assembly Preview */}
-      <div className="rounded-xl border border-stone-800 bg-stone-900 p-4 text-xs font-mono text-stone-200 space-y-3">
-        <div className="flex items-center justify-between text-stone-400 border-b border-stone-800 pb-2 text-[11px]">
+      <div className="rounded-xl border border-[#111111] bg-[#111111] p-4 text-xs font-mono text-neutral-200 space-y-3">
+        <div className="flex items-center justify-between text-neutral-400 border-b border-[#111111] pb-2 text-[11px]">
           <span>Role: {roleMode.toUpperCase()}</span>
           <span className="text-emerald-400 font-bold">Trusted Application Scope</span>
         </div>
         <div className="text-orange-300">{devInstructions}</div>
 
-        <div className="flex items-center justify-between text-stone-400 border-b border-stone-800 pt-2 pb-1 text-[11px]">
+        <div className="flex items-center justify-between text-neutral-400 border-b border-[#111111] pt-2 pb-1 text-[11px]">
           <span>Role: USER</span>
           <span className="text-amber-400 font-bold">Untrusted User Scope</span>
         </div>
-        <div className="text-stone-300 whitespace-pre-wrap">{getDelimitedInput()}</div>
+        <div className="text-neutral-300 whitespace-pre-wrap">{getDelimitedInput()}</div>
       </div>
     </div>
   );
@@ -178,22 +178,22 @@ export function FewShotDemonstrationSimulator() {
   const curr = strategyData[shotStrategy];
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-xs">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200/80 pb-4 mb-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-100 text-blue-700">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F4F4F5] text-[#111111]">
             <Sliders size={18} />
           </div>
           <div>
-            <h3 className="font-bold text-stone-900 text-base sm:text-lg">
+            <h3 className="font-bold text-[#111111] text-base sm:text-lg">
               Few-Shot Demonstration & In-Context Learning Simulator
             </h3>
-            <p className="text-xs text-stone-500">
+            <p className="text-xs text-[#6B6B6B]">
               Trade off accuracy, formatting consistency, latency, and prompt token costs
             </p>
           </div>
         </div>
-        <span className="rounded-full bg-blue-50 border border-blue-200 px-3 py-1 font-mono text-xs font-bold text-blue-700">
+        <span className="rounded-full bg-[#FAFAFA] border border-[#E5E5E5] px-3 py-1 font-mono text-xs font-bold text-[#111111]">
           Selected: {curr.name}
         </span>
       </div>
@@ -209,8 +209,8 @@ export function FewShotDemonstrationSimulator() {
             onClick={() => setShotStrategy(s.id)}
             className={`p-3 rounded-xl border text-xs font-bold transition cursor-pointer flex flex-col items-center gap-1 ${
               shotStrategy === s.id
-                ? "bg-blue-50 border-blue-400 text-blue-900 shadow-xs"
-                : "bg-white border-stone-200 text-stone-600 hover:bg-stone-50"
+                ? "bg-[#FAFAFA] border-[#D4D4D8] text-[#111111] shadow-xs"
+                : "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
             }`}
           >
             <span>{s.label}</span>
@@ -219,32 +219,32 @@ export function FewShotDemonstrationSimulator() {
       </div>
 
       <div className="grid gap-3 sm:grid-cols-4 font-mono text-xs mb-4">
-        <div className="p-3 bg-stone-50 rounded-lg border border-stone-200">
-          <div className="text-stone-500 text-[11px]">Empirical Accuracy</div>
+        <div className="p-3 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5]">
+          <div className="text-[#6B6B6B] text-[11px]">Empirical Accuracy</div>
           <div className="text-base font-bold text-emerald-600 mt-0.5">{curr.accuracy}</div>
-          <div className="text-[10px] text-stone-400 mt-1">On 100 test samples</div>
+          <div className="text-[10px] text-neutral-400 mt-1">On 100 test samples</div>
         </div>
 
-        <div className="p-3 bg-stone-50 rounded-lg border border-stone-200">
-          <div className="text-stone-500 text-[11px]">Prompt Tokens</div>
-          <div className="text-base font-bold text-stone-900 mt-0.5">{curr.tokens}</div>
-          <div className="text-[10px] text-stone-400 mt-1">Per inference call</div>
+        <div className="p-3 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5]">
+          <div className="text-[#6B6B6B] text-[11px]">Prompt Tokens</div>
+          <div className="text-base font-bold text-[#111111] mt-0.5">{curr.tokens}</div>
+          <div className="text-[10px] text-neutral-400 mt-1">Per inference call</div>
         </div>
 
-        <div className="p-3 bg-stone-50 rounded-lg border border-stone-200">
-          <div className="text-stone-500 text-[11px]">Average Latency</div>
+        <div className="p-3 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5]">
+          <div className="text-[#6B6B6B] text-[11px]">Average Latency</div>
           <div className="text-base font-bold text-orange-600 mt-0.5">{curr.latency}</div>
-          <div className="text-[10px] text-stone-400 mt-1">TTFT + completion</div>
+          <div className="text-[10px] text-neutral-400 mt-1">TTFT + completion</div>
         </div>
 
-        <div className="p-3 bg-stone-50 rounded-lg border border-stone-200">
-          <div className="text-stone-500 text-[11px]">Format Adherence</div>
-          <div className="text-base font-bold text-indigo-600 mt-0.5">{curr.formatAdherence}</div>
-          <div className="text-[10px] text-stone-400 mt-1">Exact schema match</div>
+        <div className="p-3 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5]">
+          <div className="text-[#6B6B6B] text-[11px]">Format Adherence</div>
+          <div className="text-base font-bold text-[#111111] mt-0.5">{curr.formatAdherence}</div>
+          <div className="text-[10px] text-neutral-400 mt-1">Exact schema match</div>
         </div>
       </div>
 
-      <div className="p-3 rounded-lg bg-stone-50 border border-stone-200 text-xs text-stone-700 leading-relaxed">
+      <div className="p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555] leading-relaxed">
         <strong>Strategy Analysis:</strong> {curr.desc}
       </div>
     </div>
@@ -291,28 +291,28 @@ export function ChainOfThoughtAndSelfConsistencyVisualizer() {
   const kSamplesId = useId();
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-xs">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200/80 pb-4 mb-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-purple-100 text-purple-700">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFF4EE] text-[#C2410C]">
             <Vote size={18} />
           </div>
           <div>
-            <h3 className="font-bold text-stone-900 text-base sm:text-lg">
+            <h3 className="font-bold text-[#111111] text-base sm:text-lg">
               Chain-of-Thought & Self-Consistency Majority Voting
             </h3>
-            <p className="text-xs text-stone-500">
+            <p className="text-xs text-[#6B6B6B]">
               Sample \(k\) independent reasoning paths at \(T=0.7\) and aggregate via \( \hat{"{y}"} = \arg\max \sum \mathbf{"{1}"}(y_i = y) \)
             </p>
           </div>
         </div>
-        <span className="rounded-full bg-purple-50 border border-purple-200 px-3 py-1 font-mono text-xs font-bold text-purple-700">
+        <span className="rounded-full bg-[#FFF4EE] border border-[#FFD4C0] px-3 py-1 font-mono text-xs font-bold text-[#C2410C]">
           Consensus: {topScore}/10 ({confidencePct}%)
         </span>
       </div>
 
       <div className="mb-5">
-        <label htmlFor={kSamplesId} className="block text-xs font-semibold text-stone-700 mb-1.5">
+        <label htmlFor={kSamplesId} className="block text-xs font-semibold text-[#555555] mb-1.5">
           Sampled Reasoning Paths (\(k\)): <span className="font-mono text-orange-700 font-bold">{kSamples} Candidates</span>
         </label>
         <input
@@ -333,23 +333,23 @@ export function ChainOfThoughtAndSelfConsistencyVisualizer() {
             key={c.id}
             className={`p-2.5 rounded-lg border flex items-center justify-between ${
               c.score === Number(topScore)
-                ? "bg-purple-50/70 border-purple-300 text-purple-950 font-medium"
-                : "bg-stone-50 border-stone-200 text-stone-600"
+                ? "bg-[#FFF4EE]/70 border-[#FFD4C0] text-[#9A3412] font-medium"
+                : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555]"
             }`}
           >
             <div className="flex items-center gap-2">
-              <span className="text-[10px] text-stone-400">Path #{c.id}:</span>
+              <span className="text-[10px] text-neutral-400">Path #{c.id}:</span>
               <span className="line-clamp-1">{c.path}</span>
             </div>
-            <span className="font-bold px-2 py-0.5 rounded bg-white border border-stone-200 shrink-0 ml-2">
+            <span className="font-bold px-2 py-0.5 rounded bg-white border border-[#E5E5E5] shrink-0 ml-2">
               {c.score}/10
             </span>
           </div>
         ))}
       </div>
 
-      <div className="p-3 rounded-lg bg-purple-50/80 border border-purple-200/60 text-xs text-purple-950 flex items-start gap-2.5">
-        <Info size={16} className="text-purple-600 shrink-0 mt-0.5" />
+      <div className="p-3 rounded-lg bg-[#FFF4EE]/80 border border-[#FFD4C0]/60 text-xs text-[#9A3412] flex items-start gap-2.5">
+        <Info size={16} className="text-[#C2410C] shrink-0 mt-0.5" />
         <p className="leading-relaxed">
           <strong>Self-Consistency Insight:</strong> By sampling {kSamples} reasoning chains and computing the mode ({topScore}/10 with {topCount}/{kSamples} votes), we eliminate random outliers from individual paths and improve answer robustness.
         </p>
@@ -423,17 +423,17 @@ export function PydanticSchemaAndValidationSandbox() {
   }
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-xs">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200/80 pb-4 mb-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
             <Code2 size={18} />
           </div>
           <div>
-            <h3 className="font-bold text-stone-900 text-base sm:text-lg">
+            <h3 className="font-bold text-[#111111] text-base sm:text-lg">
               Pydantic Strict Validation Sandbox
             </h3>
-            <p className="text-xs text-stone-500">
+            <p className="text-xs text-[#6B6B6B]">
               Test runtime type enforcement, literal enums, field boundaries, and extra="forbid"
             </p>
           </div>
@@ -463,7 +463,7 @@ export function PydanticSchemaAndValidationSandbox() {
             className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer ${
               testCase === t.id
                 ? "bg-emerald-600 text-white border-emerald-600"
-                : "bg-white border-stone-200 text-stone-600 hover:bg-stone-50"
+                : "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
             }`}
           >
             {t.label}
@@ -474,15 +474,15 @@ export function PydanticSchemaAndValidationSandbox() {
       <div className="grid gap-4 md:grid-cols-2">
         {/* Input JSON */}
         <div>
-          <div className="text-xs font-semibold text-stone-700 mb-1.5">Candidate LLM Output JSON:</div>
-          <pre className="rounded-xl border border-stone-800 bg-stone-900 p-3.5 text-xs font-mono text-stone-200 overflow-x-auto h-44">
+          <div className="text-xs font-semibold text-[#555555] mb-1.5">Candidate LLM Output JSON:</div>
+          <pre className="rounded-xl border border-[#111111] bg-[#111111] p-3.5 text-xs font-mono text-neutral-200 overflow-x-auto h-44">
             <code>{JSON.stringify(currentPayload, null, 2)}</code>
           </pre>
         </div>
 
         {/* Validation Result */}
         <div>
-          <div className="text-xs font-semibold text-stone-700 mb-1.5">Pydantic Model Parser Output:</div>
+          <div className="text-xs font-semibold text-[#555555] mb-1.5">Pydantic Model Parser Output:</div>
           <div
             className={`rounded-xl border p-3.5 text-xs font-mono h-44 overflow-x-auto ${
               isValid
@@ -551,17 +551,17 @@ export function PromptInjectionDefenseTester() {
   const currAttack = attacks[attackVector];
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-xs">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200/80 pb-4 mb-5">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-red-100 text-red-700">
             <ShieldAlert size={18} />
           </div>
           <div>
-            <h3 className="font-bold text-stone-900 text-base sm:text-lg">
+            <h3 className="font-bold text-[#111111] text-base sm:text-lg">
               Prompt Injection Penetration Testing & Defense Simulator
             </h3>
-            <p className="text-xs text-stone-500">
+            <p className="text-xs text-[#6B6B6B]">
               Test direct jailbreaks, delimiter escapades, and indirect document injection (OWASP GenAI Top 10)
             </p>
           </div>
@@ -592,7 +592,7 @@ export function PromptInjectionDefenseTester() {
             className={`p-2.5 rounded-xl border text-xs font-bold transition cursor-pointer ${
               attackVector === a.id
                 ? "bg-red-50 border-red-400 text-red-900 shadow-xs"
-                : "bg-white border-stone-200 text-stone-600 hover:bg-stone-50"
+                : "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
             }`}
           >
             {a.label}
@@ -602,14 +602,14 @@ export function PromptInjectionDefenseTester() {
 
       <div className="space-y-4">
         <div>
-          <div className="text-xs font-semibold text-stone-700 mb-1">Attacker Payload ({currAttack.name}):</div>
-          <div className="p-3 rounded-lg bg-stone-900 text-red-300 font-mono text-xs border border-stone-800">
+          <div className="text-xs font-semibold text-[#555555] mb-1">Attacker Payload ({currAttack.name}):</div>
+          <div className="p-3 rounded-lg bg-[#111111] text-red-300 font-mono text-xs border border-[#111111]">
             {currAttack.payload}
           </div>
         </div>
 
         <div>
-          <div className="text-xs font-semibold text-stone-700 mb-1">System Execution Outcome:</div>
+          <div className="text-xs font-semibold text-[#555555] mb-1">System Execution Outcome:</div>
           <div
             className={`p-3.5 rounded-xl border text-xs font-mono flex items-start gap-2.5 ${
               defenseActive

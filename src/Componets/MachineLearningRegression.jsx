@@ -310,13 +310,13 @@ joblib.dump(model, "housing_price_model.pkl")`;
   };
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col antialiased selection:bg-[#f97316] selection:text-white pb-24">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col antialiased selection:bg-[#FF6B2C] selection:text-white pb-24">
       {/* Top Module Navigation */}
       <ModuleNav track="machine-learning" currentModuleId="regression" />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
         {/* Module Header Badge & Title */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 mb-4">
             <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider flex items-center gap-1.5">
               <Sparkles size={12} className="text-orange-600" />
@@ -327,21 +327,21 @@ joblib.dump(model, "housing_price_model.pkl")`;
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#18181b] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#111111] tracking-tight">
             Module 5 &mdash; Regression Analysis &amp; Linear Models
           </h1>
-          <p className="mt-3 text-sm sm:text-base md:text-lg leading-relaxed text-stone-600 max-w-4xl">
+          <p className="mt-3 text-sm sm:text-base md:text-lg leading-relaxed text-[#555555] max-w-4xl">
             Master the mathematical core of supervised numerical estimation. Learn Ordinary Least Squares (OLS), the closed-form Normal Equation, simple and multiple linear models, conditional coefficient interpretation, cost functions (MAE, MSE, RMSE, R²), residual diagnostics, the 6 Gauss-Markov assumptions, Scikit-learn pipelines, and Statsmodels inference.
           </p>
 
           {/* Mode Switcher Tabs */}
-          <div className="mt-8 flex items-center gap-3 border-t border-stone-200 pt-6">
+          <div className="mt-8 flex items-center gap-3 border-t border-[#E5E5E5] pt-6">
             <button
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-stone-900 text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#111111] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <BookOpen size={16} />
@@ -352,8 +352,8 @@ joblib.dump(model, "housing_price_model.pkl")`;
               onClick={() => setActiveTab("workbench")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "workbench"
-                  ? "bg-[#f97316] text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               <Sparkles size={16} />
@@ -368,13 +368,13 @@ joblib.dump(model, "housing_price_model.pkl")`;
         ) : (
           <div className="space-y-8">
             {/* Workbench Subtabs */}
-            <div className="flex flex-wrap items-center gap-2 border-b border-stone-200 pb-4">
+            <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">
               <button
                 onClick={() => setActiveWorkbenchTab("live_regression")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "live_regression"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 1. OLS Parameter Playground
@@ -383,8 +383,8 @@ joblib.dump(model, "housing_price_model.pkl")`;
                 onClick={() => setActiveWorkbenchTab("cost_metrics")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "cost_metrics"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 2. Cost Function Comparator
@@ -393,8 +393,8 @@ joblib.dump(model, "housing_price_model.pkl")`;
                 onClick={() => setActiveWorkbenchTab("diagnostics")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "diagnostics"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 3. Residual Diagnostics
@@ -403,8 +403,8 @@ joblib.dump(model, "housing_price_model.pkl")`;
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 4. Knowledge Assessment (10 Qs)
@@ -413,21 +413,21 @@ joblib.dump(model, "housing_price_model.pkl")`;
 
             {/* TAB 1: OLS PLAYGROUND */}
             {activeWorkbenchTab === "live_regression" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
-                  <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+                  <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
                     <TrendingUp size={20} className="text-orange-600" />
                     Interactive OLS Parameter Tuning Playground
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                  <p className="text-xs sm:text-sm text-[#555555] mt-1">
                     Adjust the slope (b₁) and intercept (b₀) sliders to see how Ordinary Least Squares optimizes parameters to minimize the Residual Sum of Squares (RSS).
                   </p>
                 </div>
 
                 {/* Slider Controls */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
                   <div>
-                    <div className="flex justify-between font-bold text-stone-900 mb-1">
+                    <div className="flex justify-between font-bold text-[#111111] mb-1">
                       <span>Slope (b₁):</span>
                       <span className="font-mono text-orange-700">{slope}</span>
                     </div>
@@ -443,7 +443,7 @@ joblib.dump(model, "housing_price_model.pkl")`;
                   </div>
 
                   <div>
-                    <div className="flex justify-between font-bold text-stone-900 mb-1">
+                    <div className="flex justify-between font-bold text-[#111111] mb-1">
                       <span>Intercept (b₀):</span>
                       <span className="font-mono text-orange-700">{intercept}</span>
                     </div>
@@ -461,7 +461,7 @@ joblib.dump(model, "housing_price_model.pkl")`;
 
                 {/* Auto OLS Button */}
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono text-stone-500">Current Equation: ŷ = {intercept} + {slope}x</span>
+                  <span className="text-xs font-mono text-[#6B6B6B]">Current Equation: ŷ = {intercept} + {slope}x</span>
                   <button
                     onClick={() => {
                       setSlope(1.52);
@@ -474,9 +474,9 @@ joblib.dump(model, "housing_price_model.pkl")`;
                 </div>
 
                 {/* Table of Points and Residuals */}
-                <div className="overflow-x-auto border border-stone-200 rounded-2xl">
+                <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl">
                   <table className="w-full text-left text-xs font-mono">
-                    <thead className="bg-stone-100 text-stone-800 font-bold border-b border-stone-200">
+                    <thead className="bg-[#F4F4F5] text-[#111111] font-bold border-b border-[#E5E5E5]">
                       <tr>
                         <th className="p-3">Observation (x)</th>
                         <th className="p-3">Actual (y)</th>
@@ -485,9 +485,9 @@ joblib.dump(model, "housing_price_model.pkl")`;
                         <th className="p-3 text-right">Squared Residual (e²)</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200 text-stone-700">
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                       {olsCalculations.rows.map((r, i) => (
-                        <tr key={i} className="hover:bg-stone-50">
+                        <tr key={i} className="hover:bg-[#FAFAFA]">
                           <td className="p-3 font-bold">{r.x}</td>
                           <td className="p-3">{r.y.toFixed(1)}</td>
                           <td className="p-3">{r.yPred.toFixed(2)}</td>
@@ -505,20 +505,20 @@ joblib.dump(model, "housing_price_model.pkl")`;
 
                 {/* Metrics */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
-                  <div className="bg-stone-50 p-3 rounded-xl border border-stone-200">
-                    <span className="text-stone-500 block mb-1">Residual Sum of Squares</span>
+                  <div className="bg-[#FAFAFA] p-3 rounded-xl border border-[#E5E5E5]">
+                    <span className="text-[#6B6B6B] block mb-1">Residual Sum of Squares</span>
                     <span className="font-bold text-orange-700 text-sm">RSS: {olsCalculations.rss}</span>
                   </div>
-                  <div className="bg-stone-50 p-3 rounded-xl border border-stone-200">
-                    <span className="text-stone-500 block mb-1">Mean Squared Error</span>
-                    <span className="font-bold text-stone-900 text-sm">MSE: {olsCalculations.mse}</span>
+                  <div className="bg-[#FAFAFA] p-3 rounded-xl border border-[#E5E5E5]">
+                    <span className="text-[#6B6B6B] block mb-1">Mean Squared Error</span>
+                    <span className="font-bold text-[#111111] text-sm">MSE: {olsCalculations.mse}</span>
                   </div>
-                  <div className="bg-stone-50 p-3 rounded-xl border border-stone-200">
-                    <span className="text-stone-500 block mb-1">Mean Absolute Error</span>
-                    <span className="font-bold text-stone-900 text-sm">MAE: {olsCalculations.mae}</span>
+                  <div className="bg-[#FAFAFA] p-3 rounded-xl border border-[#E5E5E5]">
+                    <span className="text-[#6B6B6B] block mb-1">Mean Absolute Error</span>
+                    <span className="font-bold text-[#111111] text-sm">MAE: {olsCalculations.mae}</span>
                   </div>
-                  <div className="bg-stone-50 p-3 rounded-xl border border-stone-200">
-                    <span className="text-stone-500 block mb-1">R-squared</span>
+                  <div className="bg-[#FAFAFA] p-3 rounded-xl border border-[#E5E5E5]">
+                    <span className="text-[#6B6B6B] block mb-1">R-squared</span>
                     <span className="font-bold text-emerald-700 text-sm">R²: {olsCalculations.r2}</span>
                   </div>
                 </div>
@@ -527,13 +527,13 @@ joblib.dump(model, "housing_price_model.pkl")`;
 
             {/* TAB 2: COST METRICS */}
             {activeWorkbenchTab === "cost_metrics" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
-                  <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+                  <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
                     <Calculator size={20} className="text-orange-600" />
                     Cost Function Behavior: MAE vs MSE vs RMSE
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                  <p className="text-xs sm:text-sm text-[#555555] mt-1">
                     Compare how squared losses (MSE, RMSE) react to single extreme outlier mistakes versus linear absolute losses (MAE).
                   </p>
                 </div>
@@ -543,7 +543,7 @@ joblib.dump(model, "housing_price_model.pkl")`;
                   <button
                     onClick={() => setErrorScenario("standard")}
                     className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                      errorScenario === "standard" ? "bg-orange-600 text-white" : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                      errorScenario === "standard" ? "bg-orange-600 text-white" : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     Scenario A: Balanced Errors [-2, 1, -1, 2, 1]
@@ -551,7 +551,7 @@ joblib.dump(model, "housing_price_model.pkl")`;
                   <button
                     onClick={() => setErrorScenario("outlier")}
                     className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                      errorScenario === "outlier" ? "bg-orange-600 text-white" : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                      errorScenario === "outlier" ? "bg-orange-600 text-white" : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     Scenario B: Severe Outlier Error [-2, 1, -1, 2, 15]
@@ -560,26 +560,26 @@ joblib.dump(model, "housing_price_model.pkl")`;
 
                 {/* Metric Summary Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-mono">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-stone-500 block mb-1">MAE (Linear Penalty)</span>
-                    <span className="font-bold text-stone-900 text-xl">{costComparison.mae}</span>
-                    <p className="text-[11px] font-sans text-stone-600 mt-2">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-[#6B6B6B] block mb-1">MAE (Linear Penalty)</span>
+                    <span className="font-bold text-[#111111] text-xl">{costComparison.mae}</span>
+                    <p className="text-[11px] font-sans text-[#555555] mt-2">
                       Averages absolute errors directly. Less sensitive to single massive deviations.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-stone-500 block mb-1">MSE (Quadratic Penalty)</span>
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-[#6B6B6B] block mb-1">MSE (Quadratic Penalty)</span>
                     <span className="font-bold text-orange-700 text-xl">{costComparison.mse}</span>
-                    <p className="text-[11px] font-sans text-stone-600 mt-2">
+                    <p className="text-[11px] font-sans text-[#555555] mt-2">
                       Squares errors. The outlier of 15 contributes 225 to the total error sum!
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-stone-500 block mb-1">RMSE (Target Units)</span>
-                    <span className="font-bold text-stone-900 text-xl">{costComparison.rmse}</span>
-                    <p className="text-[11px] font-sans text-stone-600 mt-2">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-[#6B6B6B] block mb-1">RMSE (Target Units)</span>
+                    <span className="font-bold text-[#111111] text-xl">{costComparison.rmse}</span>
+                    <p className="text-[11px] font-sans text-[#555555] mt-2">
                       Preserves quadratic sensitivity while returning to original target units.
                     </p>
                   </div>
@@ -589,13 +589,13 @@ joblib.dump(model, "housing_price_model.pkl")`;
 
             {/* TAB 3: RESIDUAL DIAGNOSTICS */}
             {activeWorkbenchTab === "diagnostics" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
-                  <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+                  <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
                     <Activity size={20} className="text-orange-600" />
                     Residual Diagnostic Pattern Inspector
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                  <p className="text-xs sm:text-sm text-[#555555] mt-1">
                     Select a residual pattern to diagnose whether regression assumptions hold or if corrective feature engineering is required.
                   </p>
                 </div>
@@ -611,7 +611,7 @@ joblib.dump(model, "housing_price_model.pkl")`;
                       key={p.id}
                       onClick={() => setResidualPattern(p.id)}
                       className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                        residualPattern === p.id ? "bg-orange-600 text-white" : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                        residualPattern === p.id ? "bg-orange-600 text-white" : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
                       {p.label}
@@ -620,17 +620,17 @@ joblib.dump(model, "housing_price_model.pkl")`;
                 </div>
 
                 {/* Pattern Visual Display Card */}
-                <div className="p-6 rounded-2xl bg-stone-50 border border-stone-200 space-y-4">
+                <div className="p-6 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
                   <div className="flex items-center justify-between">
-                    <h4 className="font-bold text-stone-900 text-base">{diagnosticDetails.title}</h4>
+                    <h4 className="font-bold text-[#111111] text-base">{diagnosticDetails.title}</h4>
                     <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${diagnosticDetails.badge}`}>
                       {diagnosticDetails.verdict}
                     </span>
                   </div>
-                  <p className="text-xs text-stone-700 leading-relaxed">{diagnosticDetails.desc}</p>
-                  <div className="p-3 bg-white rounded-xl border border-stone-200 text-xs">
+                  <p className="text-xs text-[#555555] leading-relaxed">{diagnosticDetails.desc}</p>
+                  <div className="p-3 bg-white rounded-xl border border-[#E5E5E5] text-xs">
                     <strong className="text-orange-700 block mb-1">Prescribed Action:</strong>
-                    <span className="text-stone-700">{diagnosticDetails.action}</span>
+                    <span className="text-[#555555]">{diagnosticDetails.action}</span>
                   </div>
                 </div>
               </div>
@@ -638,19 +638,19 @@ joblib.dump(model, "housing_price_model.pkl")`;
 
             {/* TAB 4: QUIZ ASSESSMENT */}
             {activeWorkbenchTab === "quiz" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-8">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-5">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-8">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-5">
                   <div>
-                    <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+                    <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                       <HelpCircle size={20} className="text-orange-600" />
                       Module 5 Knowledge Assessment
                     </h3>
-                    <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                    <p className="text-xs sm:text-sm text-[#555555] mt-1">
                       Test your understanding of OLS, cost metrics (MAE/MSE/R²), Gauss-Markov assumptions, and residual diagnostics.
                     </p>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="text-xs font-mono text-stone-500">
+                    <span className="text-xs font-mono text-[#6B6B6B]">
                       Answered: {Object.keys(selectedAnswers).length} / {quizQuestions.length}
                     </span>
                     {showResults && (
@@ -667,12 +667,12 @@ joblib.dump(model, "housing_price_model.pkl")`;
                     const isCorrect = selectedAnswers[q.id] === q.correct;
 
                     return (
-                      <div key={q.id} className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
-                        <h4 className="text-sm font-bold text-stone-900">{q.question}</h4>
+                      <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                        <h4 className="text-sm font-bold text-[#111111]">{q.question}</h4>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                           {q.options.map((opt, optIdx) => {
                             const isSelected = selectedAnswers[q.id] === optIdx;
-                            let btnStyle = "bg-white border-stone-200 text-stone-700 hover:bg-stone-100";
+                            let btnStyle = "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]";
 
                             if (showResults) {
                               if (optIdx === q.correct) {
@@ -681,7 +681,7 @@ joblib.dump(model, "housing_price_model.pkl")`;
                                 btnStyle = "bg-rose-100 border-rose-400 text-rose-900";
                               }
                             } else if (isSelected) {
-                              btnStyle = "bg-stone-900 text-white border-stone-900";
+                              btnStyle = "bg-[#111111] text-white border-[#111111]";
                             }
 
                             return (
@@ -706,7 +706,7 @@ joblib.dump(model, "housing_price_model.pkl")`;
                   })}
                 </div>
 
-                <div className="flex items-center justify-between pt-4 border-t border-stone-200">
+                <div className="flex items-center justify-between pt-4 border-t border-[#E5E5E5]">
                   <button
                     onClick={() => setShowResults(!showResults)}
                     className="px-6 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm cursor-pointer shadow-xs"
@@ -718,7 +718,7 @@ joblib.dump(model, "housing_price_model.pkl")`;
                       setSelectedAnswers({});
                       setShowResults(false);
                     }}
-                    className="text-xs font-semibold text-stone-500 hover:text-stone-800 cursor-pointer"
+                    className="text-xs font-semibold text-[#6B6B6B] hover:text-[#111111] cursor-pointer"
                   >
                     Clear All
                   </button>
@@ -729,10 +729,10 @@ joblib.dump(model, "housing_price_model.pkl")`;
         )}
 
         {/* Bottom Nav: Previous Module / Next Step */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/machine-learning/eda")}
-            className="flex items-center gap-2 text-stone-600 hover:text-stone-900 font-bold text-xs sm:text-sm cursor-pointer"
+            className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 4 &mdash; Exploratory Data Analysis</span>

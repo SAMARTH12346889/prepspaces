@@ -783,14 +783,14 @@ export default function BlockchainSecurityAuditing() {
   }, [checkedCount, checklistItems.length]);
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-neutral-900 pb-28 sm:pb-36 selection:bg-amber-200 overflow-x-hidden">
+    <div className="min-h-screen bg-[#FAFAFA] text-neutral-900 pb-28 sm:pb-36 selection:bg-amber-200 overflow-x-hidden">
       <ModuleNav track="blockchain" currentModuleId="security-auditing" />
       {/* Module Mode & Tabs Bar */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 mt-1 sm:mt-2">
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#e7e3da] rounded-2xl p-2.5 sm:p-3 shadow-2xs backdrop-blur-md">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#E5E5E5] rounded-2xl p-2.5 sm:p-3 shadow-2xs ">
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 pl-1 hidden sm:inline">View Mode:</span>
-            <div className="flex items-center gap-1 bg-[#f6f4ee] p-1 rounded-xl border border-[#e7e3da] text-xs font-bold">
+            <div className="flex items-center gap-1 bg-[#FAFAFA] p-1 rounded-xl border border-[#E5E5E5] text-xs font-bold">
               <button
                 type="button"
                 onClick={() => setActiveTab("theory")}
@@ -846,7 +846,7 @@ export default function BlockchainSecurityAuditing() {
       {/* 4 LIVE INTERACTIVE SECURITY SIMULATORS                         */}
       {/* ============================================================== */}
       <section className="mt-14 space-y-12">
-        <div className="border-b border-[#e7e3da] pb-4">
+        <div className="border-b border-[#E5E5E5] pb-4">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-700">
             <Activity className="w-4 h-4" />
             <span>Interactive Security Laboratory</span>
@@ -860,8 +860,8 @@ export default function BlockchainSecurityAuditing() {
         </div>
 
         {/* SIMULATOR 1: REENTRANCY CALL STACK SANDBOX */}
-        <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-sm">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e7e3da] pb-4 mb-6">
+        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4 mb-6">
             <div>
               <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
                 Simulator 01
@@ -873,7 +873,7 @@ export default function BlockchainSecurityAuditing() {
                 Visualize recursive EVM execution frames and compare vulnerable execution against CEI and ReentrancyGuard defenses.
               </p>
             </div>
-            <div className="flex items-center bg-[#f6f4ee] p-1 rounded-xl border border-[#e7e3da] text-xs font-bold">
+            <div className="flex items-center bg-[#FAFAFA] p-1 rounded-xl border border-[#E5E5E5] text-xs font-bold">
               <button
                 onClick={() => { setReentrancyMode("vulnerable"); setReentrancyStep(0); }}
                 className={`px-3 py-1.5 rounded-lg transition ${
@@ -901,14 +901,14 @@ export default function BlockchainSecurityAuditing() {
             {/* Left Controls & Balances */}
             <div className="lg:col-span-5 space-y-4">
               <div className="grid grid-cols-2 gap-3">
-                <div className="p-3 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+                <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <span className="text-xs text-neutral-500 font-medium">Vault ETH Balance</span>
                   <div className="mt-1 text-lg font-mono font-bold text-neutral-900">
                     {simVaultBalance.toFixed(1)} ETH
                   </div>
                   <span className="text-[10px] text-neutral-400">Victim Contract</span>
                 </div>
-                <div className="p-3 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+                <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <span className="text-xs text-neutral-500 font-medium">Attacker Wallet</span>
                   <div className="mt-1 text-lg font-mono font-bold text-rose-700">
                     {simAttackerBalance.toFixed(1)} ETH
@@ -917,7 +917,7 @@ export default function BlockchainSecurityAuditing() {
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#f6f4ee] border border-[#e7e3da] text-xs space-y-2">
+              <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-2">
                 <div className="flex justify-between items-center">
                   <span className="font-bold text-neutral-900">Recorded Attacker Balance:</span>
                   <span className="font-mono font-bold text-neutral-800">{simAttackerRecordedBalance.toFixed(1)} ETH</span>
@@ -952,7 +952,7 @@ export default function BlockchainSecurityAuditing() {
                 </button>
                 <button
                   onClick={handleResetReentrancy}
-                  className="py-2.5 px-3 rounded-xl border border-[#e7e3da] bg-white hover:bg-[#f6f4ee] text-xs font-bold text-neutral-700"
+                  className="py-2.5 px-3 rounded-xl border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] text-xs font-bold text-neutral-700"
                 >
                   Reset
                 </button>
@@ -960,9 +960,9 @@ export default function BlockchainSecurityAuditing() {
             </div>
 
             {/* Right Execution Frames Trace */}
-            <div className="lg:col-span-7 bg-[#f6f4ee] p-5 rounded-xl border border-[#e7e3da] flex flex-col justify-between">
+            <div className="lg:col-span-7 bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5] flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between border-b border-[#e7e3da] pb-3">
+                <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
                   <span className="text-xs font-bold text-neutral-700 uppercase tracking-wide">
                     EVM Recursive Call Stack Trace
                   </span>
@@ -985,7 +985,7 @@ export default function BlockchainSecurityAuditing() {
                             ? "bg-emerald-100/70 border-emerald-300 text-emerald-950 font-bold"
                             : frame.type === "exploit"
                             ? "bg-rose-100/70 border-rose-300 text-rose-950"
-                            : "bg-white border-[#e7e3da] text-neutral-800"
+                            : "bg-white border-[#E5E5E5] text-neutral-800"
                         }`}
                       >
                         <div className="flex justify-between items-center font-bold">
@@ -1003,7 +1003,7 @@ export default function BlockchainSecurityAuditing() {
                 </div>
               </div>
 
-              <div className="mt-4 p-2.5 bg-white rounded-lg border border-[#e7e3da] text-[11px] text-neutral-600">
+              <div className="mt-4 p-2.5 bg-white rounded-lg border border-[#E5E5E5] text-[11px] text-neutral-600">
                 <strong>EVM Principle:</strong> In the vulnerable pattern, external call returns control to attacker fallback function while <code>balances[attacker]</code> is still positive, enabling recursive drain.
               </div>
             </div>
@@ -1011,8 +1011,8 @@ export default function BlockchainSecurityAuditing() {
         </div>
 
         {/* SIMULATOR 2: FLASH LOAN PRICE MANIPULATION */}
-        <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-sm">
-          <div className="border-b border-[#e7e3da] pb-4 mb-6">
+        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+          <div className="border-b border-[#E5E5E5] pb-4 mb-6">
             <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
               Simulator 02
             </span>
@@ -1050,7 +1050,7 @@ export default function BlockchainSecurityAuditing() {
                   <select
                     value={ammDepth}
                     onChange={(e) => setAmmDepth(parseFloat(e.target.value))}
-                    className="w-full mt-1 p-2 rounded-lg border border-[#e7e3da] bg-[#f6f4ee] text-xs font-semibold font-mono"
+                    className="w-full mt-1 p-2 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-xs font-semibold font-mono"
                   >
                     <option value="2000000">Shallow ($2M Reserves)</option>
                     <option value="10000000">Medium ($10M Reserves)</option>
@@ -1062,7 +1062,7 @@ export default function BlockchainSecurityAuditing() {
                   <select
                     value={oracleType}
                     onChange={(e) => setOracleType(e.target.value)}
-                    className="w-full mt-1 p-2 rounded-lg border border-[#e7e3da] bg-[#f6f4ee] text-xs font-semibold font-mono"
+                    className="w-full mt-1 p-2 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-xs font-semibold font-mono"
                   >
                     <option value="spot">Vulnerable: Spot AMM Price</option>
                     <option value="twap">Secure: 1-Hour Chainlink TWAP</option>
@@ -1070,7 +1070,7 @@ export default function BlockchainSecurityAuditing() {
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#f6f4ee] border border-[#e7e3da] text-xs space-y-2">
+              <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-2">
                 <div className="flex justify-between items-center">
                   <span className="text-neutral-600">Flash Loan Protocol Fee (0.05%):</span>
                   <span className="font-mono font-bold text-neutral-800">${(flashLoanAmount * 0.0005).toLocaleString()} USDC</span>
@@ -1085,7 +1085,7 @@ export default function BlockchainSecurityAuditing() {
             </div>
 
             {/* Results */}
-            <div className="lg:col-span-6 bg-[#f6f4ee] p-5 rounded-xl border border-[#e7e3da] flex flex-col justify-between">
+            <div className="lg:col-span-6 bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5] flex flex-col justify-between">
               <div>
                 <span className="text-xs font-bold text-neutral-700 uppercase tracking-wide">
                   Economic Exploit Breakdown
@@ -1107,7 +1107,7 @@ export default function BlockchainSecurityAuditing() {
                       ${calculatedFlashAttack.debtExtracted.toLocaleString(undefined, {maximumFractionDigits: 0})} USDC
                     </span>
                   </div>
-                  <div className="flex justify-between items-center pt-2 border-t border-[#e7e3da]">
+                  <div className="flex justify-between items-center pt-2 border-t border-[#E5E5E5]">
                     <span className="text-neutral-700 font-bold">Net Attacker Profit:</span>
                     <span className={`text-base font-extrabold ${calculatedFlashAttack.netProfit > 0 ? "text-rose-700" : "text-emerald-700"}`}>
                       ${calculatedFlashAttack.netProfit.toLocaleString(undefined, {maximumFractionDigits: 0})} USDC
@@ -1132,8 +1132,8 @@ export default function BlockchainSecurityAuditing() {
         </div>
 
         {/* SIMULATOR 3: PROXY STORAGE COLLISION VISUALIZER */}
-        <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-sm">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e7e3da] pb-4 mb-6">
+        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4 mb-6">
             <div>
               <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
                 Simulator 03
@@ -1145,7 +1145,7 @@ export default function BlockchainSecurityAuditing() {
                 Observe how unaligned storage layouts cause delegatecall to overwrite critical administrative proxy state.
               </p>
             </div>
-            <div className="flex items-center bg-[#f6f4ee] p-1 rounded-xl border border-[#e7e3da] text-xs font-bold">
+            <div className="flex items-center bg-[#FAFAFA] p-1 rounded-xl border border-[#E5E5E5] text-xs font-bold">
               <button
                 onClick={() => setProxyStorageMode("unstructured")}
                 className={`px-3 py-1.5 rounded-lg transition ${
@@ -1174,14 +1174,14 @@ export default function BlockchainSecurityAuditing() {
                     type="number"
                     value={simLogicVariable}
                     onChange={(e) => setSimLogicVariable(parseInt(e.target.value) || 0)}
-                    className="p-2 rounded-lg border border-[#e7e3da] font-mono text-xs w-full"
+                    className="p-2 rounded-lg border border-[#E5E5E5] font-mono text-xs w-full"
                     placeholder="uint256 feePercentage"
                   />
                   <span className="text-xs font-mono self-center text-neutral-500">uint256</span>
                 </div>
               </div>
 
-              <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da] text-xs space-y-2">
+              <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] text-xs space-y-2">
                 <div className="font-bold text-neutral-900">Storage Collision Mechanics:</div>
                 <p className="text-neutral-600 leading-relaxed text-[11px]">
                   When a proxy uses <code>delegatecall</code>, the implementation code writes to the storage of the <strong>Proxy contract</strong>.
@@ -1199,7 +1199,7 @@ export default function BlockchainSecurityAuditing() {
             </div>
 
             {/* Storage Layout Grid */}
-            <div className="md:col-span-6 bg-[#f6f4ee] p-4 rounded-xl border border-[#e7e3da] space-y-3 font-mono text-xs">
+            <div className="md:col-span-6 bg-[#FAFAFA] p-4 rounded-xl border border-[#E5E5E5] space-y-3 font-mono text-xs">
               <div className="font-bold text-neutral-700 uppercase tracking-wide">Proxy Physical Storage Slots</div>
 
               {proxyStorageMode === "unstructured" ? (
@@ -1216,14 +1216,14 @@ export default function BlockchainSecurityAuditing() {
                       </span>
                     </div>
                   </div>
-                  <div className="p-2.5 rounded-lg border bg-white border-[#e7e3da]">
+                  <div className="p-2.5 rounded-lg border bg-white border-[#E5E5E5]">
                     <div className="font-bold text-neutral-800">Slot 0x01</div>
                     <div className="text-[11px] text-neutral-600">userBalances mapping root</div>
                   </div>
                 </div>
               ) : (
                 <div className="space-y-2">
-                  <div className="p-2.5 rounded-lg border bg-white border-[#e7e3da]">
+                  <div className="p-2.5 rounded-lg border bg-white border-[#E5E5E5]">
                     <div className="font-bold text-neutral-800">Slot 0x00 (Logic Variable)</div>
                     <div className="text-[11px] text-neutral-600">
                       feePercentage: <span className="font-bold text-emerald-700">{simLogicVariable}</span>
@@ -1245,8 +1245,8 @@ export default function BlockchainSecurityAuditing() {
         </div>
 
         {/* SIMULATOR 4: SLITHER STATIC ANALYSIS & INVARIANT TERMINAL */}
-        <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-sm">
-          <div className="border-b border-[#e7e3da] pb-4 mb-6">
+        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+          <div className="border-b border-[#E5E5E5] pb-4 mb-6">
             <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
               Simulator 04
             </span>
@@ -1269,7 +1269,7 @@ export default function BlockchainSecurityAuditing() {
                     setAuditScanExecuted(false);
                     setAuditRemediationApplied(false);
                   }}
-                  className="w-full mt-1 p-2 rounded-lg border border-[#e7e3da] bg-[#f6f4ee] text-xs font-semibold font-mono"
+                  className="w-full mt-1 p-2 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-xs font-semibold font-mono"
                 >
                   <option value="VulnerableVault.sol">VulnerableVault.sol (Access Control)</option>
                   <option value="VulnerableReentrancyVault.sol">VulnerableReentrancyVault.sol (Reentrancy)</option>
@@ -1293,7 +1293,7 @@ export default function BlockchainSecurityAuditing() {
                       ? "opacity-50 cursor-not-allowed bg-neutral-100"
                       : auditRemediationApplied
                       ? "bg-emerald-600 text-white border-emerald-600"
-                      : "bg-white text-neutral-900 border-[#e7e3da] hover:bg-[#f6f4ee]"
+                      : "bg-white text-neutral-900 border-[#E5E5E5] hover:bg-[#FAFAFA]"
                   }`}
                 >
                   {auditRemediationApplied ? "Fix Applied ✓" : "Apply Patch Diff"}
@@ -1374,7 +1374,7 @@ export default function BlockchainSecurityAuditing() {
       {/* PART 1: BLOCKCHAIN SECURITY FUNDAMENTALS                       */}
       {/* ============================================================== */}
       <section className="space-y-6">
-        <div className="border-b border-[#e7e3da] pb-3">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <span className="text-xs font-mono font-bold uppercase text-amber-700 tracking-wider">
             Part 01
           </span>
@@ -1394,21 +1394,21 @@ export default function BlockchainSecurityAuditing() {
 
           {/* 7-Layer Security Table */}
           <div className="overflow-x-auto">
-            <table className="w-full text-xs text-left border border-[#e7e3da] rounded-xl overflow-hidden">
-              <thead className="bg-[#f6f4ee] font-bold text-neutral-700 border-b border-[#e7e3da]">
+            <table className="w-full text-xs text-left border border-[#E5E5E5] rounded-xl overflow-hidden">
+              <thead className="bg-[#FAFAFA] font-bold text-neutral-700 border-b border-[#E5E5E5]">
                 <tr>
                   <th className="p-3">Security Layer</th>
                   <th className="p-3">Description</th>
                   <th className="p-3">Example Risk / Exploit Vector</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e7e3da]">
+              <tbody className="divide-y divide-[#E5E5E5]">
                 <tr className="bg-white">
                   <td className="p-3 font-bold text-neutral-900">Consensus Layer</td>
                   <td className="p-3 text-neutral-600">Protects decentralized state agreement among blockchain validator nodes.</td>
                   <td className="p-3 text-rose-700 font-mono">51% attack, selfish mining, long-range reorganization</td>
                 </tr>
-                <tr className="bg-[#f6f4ee]/50">
+                <tr className="bg-[#FAFAFA]/50">
                   <td className="p-3 font-bold text-neutral-900">Network Layer</td>
                   <td className="p-3 text-neutral-600">Protects peer-to-peer (P2P) gossip communication and mempool propagation.</td>
                   <td className="p-3 text-rose-700 font-mono">Eclipse attack, Sybil attack, DDoS of validator RPCs</td>
@@ -1418,7 +1418,7 @@ export default function BlockchainSecurityAuditing() {
                   <td className="p-3 text-neutral-600">Protects private keys, hardware signing environments, and seed phrases.</td>
                   <td className="p-3 text-rose-700 font-mono">Private key theft, blind signing, malicious approval phishing</td>
                 </tr>
-                <tr className="bg-[#f6f4ee]/50">
+                <tr className="bg-[#FAFAFA]/50">
                   <td className="p-3 font-bold text-neutral-900">Smart Contract Layer</td>
                   <td className="p-3 text-neutral-600">Protects byte-level EVM program execution, financial state, and assets.</td>
                   <td className="p-3 text-rose-700 font-mono">Reentrancy, access control bypass, integer truncation</td>
@@ -1428,7 +1428,7 @@ export default function BlockchainSecurityAuditing() {
                   <td className="p-3 text-neutral-600">Protects user-facing client frontends, SDKs, and DNS infrastructures.</td>
                   <td className="p-3 text-rose-700 font-mono">DNS hijacking, supply-chain npm package compromise, XSS</td>
                 </tr>
-                <tr className="bg-[#f6f4ee]/50">
+                <tr className="bg-[#FAFAFA]/50">
                   <td className="p-3 font-bold text-neutral-900">Oracle Layer</td>
                   <td className="p-3 text-neutral-600">Protects external real-world market data feeds feeding smart contracts.</td>
                   <td className="p-3 text-rose-700 font-mono">Flash loan price manipulation, stale rounds, sequencer outage</td>
@@ -1456,25 +1456,25 @@ export default function BlockchainSecurityAuditing() {
 
           <h3 className="text-base font-bold text-neutral-900 mt-6">1.2 Core Security Properties</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-            <div className="p-3.5 rounded-xl bg-white border border-[#e7e3da] space-y-1">
+            <div className="p-3.5 rounded-xl bg-white border border-[#E5E5E5] space-y-1">
               <span className="font-bold text-neutral-900 uppercase">Confidentiality (Transparency Caveat)</span>
               <p className="text-neutral-600">
                 Public blockchain state is transparent. Solidity variables declared <code>private</code> are not cryptographically private; any external observer can read raw 32-byte storage slots via JSON-RPC.
               </p>
             </div>
-            <div className="p-3.5 rounded-xl bg-white border border-[#e7e3da] space-y-1">
+            <div className="p-3.5 rounded-xl bg-white border border-[#E5E5E5] space-y-1">
               <span className="font-bold text-neutral-900 uppercase">Integrity</span>
               <p className="text-neutral-600">
                 State must only transition according to authorized mathematical and protocol rules. Internal balances must accurately reflect deposited liabilities.
               </p>
             </div>
-            <div className="p-3.5 rounded-xl bg-white border border-[#e7e3da] space-y-1">
+            <div className="p-3.5 rounded-xl bg-white border border-[#E5E5E5] space-y-1">
               <span className="font-bold text-neutral-900 uppercase">Availability</span>
               <p className="text-neutral-600">
                 Critical protocol operations (especially withdrawals and repayments) must never become permanently bricked or locked by gas limits or failed external calls.
               </p>
             </div>
-            <div className="p-3.5 rounded-xl bg-white border border-[#e7e3da] space-y-1">
+            <div className="p-3.5 rounded-xl bg-white border border-[#E5E5E5] space-y-1">
               <span className="font-bold text-neutral-900 uppercase">Financial Correctness & Invariants</span>
               <p className="text-neutral-600">
                 Core mathematical formulas must hold universally: AMM constant product <code>x · y = k</code>, and lending solvency <code>Total Debt ≤ Borrowing Capacity</code>.
@@ -1488,7 +1488,7 @@ export default function BlockchainSecurityAuditing() {
       {/* PART 2: SMART CONTRACT THREAT MODELING                         */}
       {/* ============================================================== */}
       <section className="space-y-6">
-        <div className="border-b border-[#e7e3da] pb-3">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <span className="text-xs font-mono font-bold uppercase text-amber-700 tracking-wider">
             Part 02
           </span>
@@ -1507,24 +1507,24 @@ export default function BlockchainSecurityAuditing() {
 
           <h3 className="text-base font-bold text-neutral-900 mt-4">2.2 Asset Catalog (Decentralized Lending Protocol)</h3>
           <div className="overflow-x-auto">
-            <table className="w-full text-xs text-left border border-[#e7e3da] rounded-xl overflow-hidden">
-              <thead className="bg-[#f6f4ee] font-bold text-neutral-700 border-b border-[#e7e3da]">
+            <table className="w-full text-xs text-left border border-[#E5E5E5] rounded-xl overflow-hidden">
+              <thead className="bg-[#FAFAFA] font-bold text-neutral-700 border-b border-[#E5E5E5]">
                 <tr><th className="p-2.5">Protocol Asset</th><th className="p-2.5">Security & Financial Concern</th></tr>
               </thead>
-              <tbody className="divide-y divide-[#e7e3da]">
+              <tbody className="divide-y divide-[#E5E5E5]">
                 <tr className="bg-white"><td className="p-2.5 font-bold">User Collateral</td><td className="p-2.5 text-neutral-600">Unauthorized withdrawal, reentrancy drain, unfair liquidation</td></tr>
-                <tr className="bg-[#f6f4ee]/50"><td className="p-2.5 font-bold">Borrowed Tokens</td><td className="p-2.5 text-neutral-600">Uncollateralized borrowing, pool liquidity exhaustion</td></tr>
+                <tr className="bg-[#FAFAFA]/50"><td className="p-2.5 font-bold">Borrowed Tokens</td><td className="p-2.5 text-neutral-600">Uncollateralized borrowing, pool liquidity exhaustion</td></tr>
                 <tr className="bg-white"><td className="p-2.5 font-bold">Protocol Reserves</td><td className="p-2.5 text-neutral-600">Accounting manipulation, fee skimming, reserve drain</td></tr>
-                <tr className="bg-[#f6f4ee]/50"><td className="p-2.5 font-bold">Admin Privileges</td><td className="p-2.5 text-neutral-600">Compromised private keys, malicious parameter updates, backdoor upgrades</td></tr>
+                <tr className="bg-[#FAFAFA]/50"><td className="p-2.5 font-bold">Admin Privileges</td><td className="p-2.5 text-neutral-600">Compromised private keys, malicious parameter updates, backdoor upgrades</td></tr>
                 <tr className="bg-white"><td className="p-2.5 font-bold">Oracle Price Data</td><td className="p-2.5 text-neutral-600">Flash loan price manipulation, stale rounds, zero-price exploit</td></tr>
-                <tr className="bg-[#f6f4ee]/50"><td className="p-2.5 font-bold">User Signatures</td><td className="p-2.5 text-neutral-600">Signature replay across contracts or chains, front-running meta-transactions</td></tr>
+                <tr className="bg-[#FAFAFA]/50"><td className="p-2.5 font-bold">User Signatures</td><td className="p-2.5 text-neutral-600">Signature replay across contracts or chains, front-running meta-transactions</td></tr>
                 <tr className="bg-white"><td className="p-2.5 font-bold">Contract Implementation</td><td className="p-2.5 text-neutral-600">Malicious upgrade execution, storage layout collision</td></tr>
               </tbody>
             </table>
           </div>
 
           <h3 className="text-base font-bold text-neutral-900 mt-6">2.3 Threat Actors & Attack Surfaces</h3>
-          <pre className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da] text-xs font-mono text-neutral-800 overflow-x-auto">
+          <pre className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs font-mono text-neutral-800 overflow-x-auto">
 {`External Functions (Entry Points)            External Dependencies (Trust Boundaries)
 ├── deposit() / withdraw()                   ├── Underlying ERC-20 Tokens (USDC, USDT, WETH)
 ├── borrow() / repay()                       ├── Price Oracles (Chainlink Aggregators)
@@ -1535,17 +1535,17 @@ export default function BlockchainSecurityAuditing() {
 
           <h3 className="text-base font-bold text-neutral-900 mt-6">STRIDE Threat Modeling Matrix</h3>
           <div className="overflow-x-auto">
-            <table className="w-full text-xs text-left border border-[#e7e3da] rounded-xl overflow-hidden">
-              <thead className="bg-[#f6f4ee] font-bold text-neutral-700 border-b border-[#e7e3da]">
+            <table className="w-full text-xs text-left border border-[#E5E5E5] rounded-xl overflow-hidden">
+              <thead className="bg-[#FAFAFA] font-bold text-neutral-700 border-b border-[#E5E5E5]">
                 <tr><th className="p-2.5">STRIDE Threat</th><th className="p-2.5">Meaning</th><th className="p-2.5">Smart Contract Attack Scenario</th></tr>
               </thead>
-              <tbody className="divide-y divide-[#e7e3da]">
+              <tbody className="divide-y divide-[#E5E5E5]">
                 <tr className="bg-white"><td className="p-2.5 font-bold">Spoofing</td><td className="p-2.5">Pretending to be another identity</td><td className="p-2.5 text-neutral-600">Exploiting tx.origin or forged EIP-712 signatures</td></tr>
-                <tr className="bg-[#f6f4ee]/50"><td className="p-2.5 font-bold">Tampering</td><td className="p-2.5">Unauthorized data modification</td><td className="p-2.5 text-neutral-600">Manipulating unvalidated storage slots via delegatecall</td></tr>
+                <tr className="bg-[#FAFAFA]/50"><td className="p-2.5 font-bold">Tampering</td><td className="p-2.5">Unauthorized data modification</td><td className="p-2.5 text-neutral-600">Manipulating unvalidated storage slots via delegatecall</td></tr>
                 <tr className="bg-white"><td className="p-2.5 font-bold">Repudiation</td><td className="p-2.5">Denying an action occurred</td><td className="p-2.5 text-neutral-600">Absence of emitted events for critical financial state changes</td></tr>
-                <tr className="bg-[#f6f4ee]/50"><td className="p-2.5 font-bold">Information Disclosure</td><td className="p-2.5">Exposing sensitive information</td><td className="p-2.5 text-neutral-600">Relying on 'private' state variables for lottery seeds</td></tr>
+                <tr className="bg-[#FAFAFA]/50"><td className="p-2.5 font-bold">Information Disclosure</td><td className="p-2.5">Exposing sensitive information</td><td className="p-2.5 text-neutral-600">Relying on 'private' state variables for lottery seeds</td></tr>
                 <tr className="bg-white"><td className="p-2.5 font-bold">Denial of Service</td><td className="p-2.5">Preventing legitimate use</td><td className="p-2.5 text-neutral-600">Unbounded array iteration exceeding 30M block gas limit</td></tr>
-                <tr className="bg-[#f6f4ee]/50"><td className="p-2.5 font-bold">Elevation of Privilege</td><td className="p-2.5">Obtaining unauthorized permissions</td><td className="p-2.5 text-neutral-600">Missing onlyOwner modifier on changeOwner() or initialize()</td></tr>
+                <tr className="bg-[#FAFAFA]/50"><td className="p-2.5 font-bold">Elevation of Privilege</td><td className="p-2.5">Obtaining unauthorized permissions</td><td className="p-2.5 text-neutral-600">Missing onlyOwner modifier on changeOwner() or initialize()</td></tr>
               </tbody>
             </table>
           </div>
@@ -1556,7 +1556,7 @@ export default function BlockchainSecurityAuditing() {
       {/* PART 3: SECURITY AUDIT METHODOLOGY                             */}
       {/* ============================================================== */}
       <section className="space-y-6">
-        <div className="border-b border-[#e7e3da] pb-3">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <span className="text-xs font-mono font-bold uppercase text-amber-700 tracking-wider">
             Part 03
           </span>
@@ -1573,28 +1573,28 @@ export default function BlockchainSecurityAuditing() {
             An audit is a comprehensive, adversarial security review. It provides rigorous evidence that discovered risks have been remediated according to industry best practices.
           </p>
 
-          <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da] space-y-3 font-mono text-xs">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3 font-mono text-xs">
             <span className="font-bold text-neutral-900 uppercase">Professional 7-Step Audit Workflow</span>
             <div className="space-y-2 text-neutral-800">
-              <div className="p-2 bg-white rounded border border-[#e7e3da]">
+              <div className="p-2 bg-white rounded border border-[#E5E5E5]">
                 <strong>Step 1 — Define Scope:</strong> Pin exact git commit hash; specify in-scope smart contracts and exclude out-of-scope layers (e.g. frontend, consensus).
               </div>
-              <div className="p-2 bg-white rounded border border-[#e7e3da]">
+              <div className="p-2 bg-white rounded border border-[#E5E5E5]">
                 <strong>Step 2 — Understand Architecture:</strong> Review whitepapers, deployment scripts, oracle feeds, and trust models.
               </div>
-              <div className="p-2 bg-white rounded border border-[#e7e3da]">
+              <div className="p-2 bg-white rounded border border-[#E5E5E5]">
                 <strong>Step 3 — Identify Core Invariants:</strong> Define properties that must never be broken (e.g. user cannot withdraw more than deposited).
               </div>
-              <div className="p-2 bg-white rounded border border-[#e7e3da]">
+              <div className="p-2 bg-white rounded border border-[#E5E5E5]">
                 <strong>Step 4 — Manual Line-by-Line Review:</strong> Inspect critical functions (deposit, withdraw, borrow, repay, liquidate, swap, mint, burn, upgrade).
               </div>
-              <div className="p-2 bg-white rounded border border-[#e7e3da]">
+              <div className="p-2 bg-white rounded border border-[#E5E5E5]">
                 <strong>Step 5 — Automated Analysis:</strong> Run Slither static analyzers, Mythril symbolic executors, and Foundry fuzz testing suites.
               </div>
-              <div className="p-2 bg-white rounded border border-[#e7e3da]">
+              <div className="p-2 bg-white rounded border border-[#E5E5E5]">
                 <strong>Step 6 — Validate Findings with PoCs:</strong> Write reproducible Foundry reproduction tests for every confirmed security issue.
               </div>
-              <div className="p-2 bg-white rounded border border-[#e7e3da]">
+              <div className="p-2 bg-white rounded border border-[#E5E5E5]">
                 <strong>Step 7 — Remediation & Retesting:</strong> Developers deploy code patches; auditors verify fixes and certify absence of regressions.
               </div>
             </div>
@@ -1606,7 +1606,7 @@ export default function BlockchainSecurityAuditing() {
       {/* PARTS 4 - 8: ACCESS CONTROL, REENTRANCY, ARITHMETIC, DOS & MEV */}
       {/* ============================================================== */}
       <section className="space-y-6">
-        <div className="border-b border-[#e7e3da] pb-3">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <span className="text-xs font-mono font-bold uppercase text-amber-700 tracking-wider">
             Parts 04 – 08
           </span>
@@ -1711,7 +1711,7 @@ function changeOwner(address newOwner) external onlyOwner {
       {/* PARTS 9 - 15: ORACLES, FLASH LOANS, UPGRADEABILITY & PROXIES  */}
       {/* ============================================================== */}
       <section className="space-y-6">
-        <div className="border-b border-[#e7e3da] pb-3">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <span className="text-xs font-mono font-bold uppercase text-amber-700 tracking-wider">
             Parts 09 – 15
           </span>
@@ -1725,7 +1725,7 @@ function changeOwner(address newOwner) external onlyOwner {
           <p className="text-xs text-neutral-600">
             Using an instantaneous AMM spot price as a lending oracle allows attackers to borrow millions in a flash loan, skew pool reserves, inflate collateral value, borrow liquid funds, and repay the loan in one atomic block.
           </p>
-          <pre className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da] text-xs font-mono text-neutral-800 overflow-x-auto">
+          <pre className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs font-mono text-neutral-800 overflow-x-auto">
 {`function getLatestPrice() external view returns (int256) {
     (
         uint80 roundId,
@@ -1746,7 +1746,7 @@ function changeOwner(address newOwner) external onlyOwner {
           <p className="text-xs text-neutral-600">
             <code>delegatecall</code> executes code from another contract while preserving the caller's storage context. If the proxy and implementation contracts do not align their storage layouts identically, writing to an implementation variable overwrites critical proxy state (such as the admin or implementation address).
           </p>
-          <div className="p-3 bg-white rounded-lg border border-[#e7e3da] text-xs text-neutral-600">
+          <div className="p-3 bg-white rounded-lg border border-[#E5E5E5] text-xs text-neutral-600">
             <strong>EIP-1967 Standard Slots:</strong> EIP-1967 stores implementation addresses in pseudorandom slots: <code>bytes32(uint256(keccak256('eip1967.proxy.implementation')) - 1)</code>, ensuring logic variables in Slot 0 never collide with proxy administrative pointers.
           </div>
         </div>
@@ -1756,7 +1756,7 @@ function changeOwner(address newOwner) external onlyOwner {
       {/* PARTS 19 - 21: STATIC ANALYSIS, FUZZING & FORMAL METHODS       */}
       {/* ============================================================== */}
       <section className="space-y-6">
-        <div className="border-b border-[#e7e3da] pb-3">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <span className="text-xs font-mono font-bold uppercase text-amber-700 tracking-wider">
             Parts 19 – 21
           </span>
@@ -1770,7 +1770,7 @@ function changeOwner(address newOwner) external onlyOwner {
           <p className="text-xs text-neutral-600">
             Slither parses Solidity Abstract Syntax Trees (ASTs) and Control Flow Graphs without executing code, identifying reentrancy, unprotected initializers, and unchecked external calls.
           </p>
-          <pre className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da] text-xs font-mono text-neutral-800 overflow-x-auto">
+          <pre className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] text-xs font-mono text-neutral-800 overflow-x-auto">
 {`pip install slither-analyzer
 slither . --json slither-report.json`}
           </pre>
@@ -1779,7 +1779,7 @@ slither . --json slither-report.json`}
           <p className="text-xs text-neutral-600">
             Fuzz testing automatically injects thousands of pseudo-random inputs into contract functions to discover edge-case reverts and broken invariants.
           </p>
-          <pre className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da] text-xs font-mono text-neutral-800 overflow-x-auto">
+          <pre className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs font-mono text-neutral-800 overflow-x-auto">
 {`contract SimpleVaultTest is Test {
     SimpleVault vault;
 
@@ -1800,7 +1800,7 @@ slither . --json slither-report.json`}
           <p className="text-xs text-neutral-600">
             Formal verification uses automated theorem provers (SMT solvers) to mathematically prove that a contract satisfies formal specifications across all possible reachable states. Represented in Hoare logic triples:
           </p>
-          <div className="p-3 bg-[#f6f4ee] rounded-lg border border-[#e7e3da] text-xs font-mono text-center font-bold text-neutral-900">
+          <div className="p-3 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5] text-xs font-mono text-center font-bold text-neutral-900">
             &#123; balance ≥ amount &#125; &nbsp; withdraw(amount) &nbsp; &#123; balance' = balance - amount &#125;
           </div>
         </div>
@@ -1811,7 +1811,7 @@ slither . --json slither-report.json`}
       {/* 4 LIVE INTERACTIVE SECURITY SIMULATORS                         */}
       {/* ============================================================== */}
       <section className="mt-14 space-y-12">
-        <div className="border-b border-[#e7e3da] pb-4">
+        <div className="border-b border-[#E5E5E5] pb-4">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-700">
             <Activity className="w-4 h-4" />
             <span>Interactive Security Laboratory</span>
@@ -1825,8 +1825,8 @@ slither . --json slither-report.json`}
         </div>
 
         {/* SIMULATOR 1: REENTRANCY CALL STACK SANDBOX */}
-        <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-sm">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e7e3da] pb-4 mb-6">
+        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4 mb-6">
             <div>
               <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
                 Simulator 01
@@ -1838,7 +1838,7 @@ slither . --json slither-report.json`}
                 Visualize recursive EVM execution frames and compare vulnerable execution against CEI and ReentrancyGuard defenses.
               </p>
             </div>
-            <div className="flex items-center bg-[#f6f4ee] p-1 rounded-xl border border-[#e7e3da] text-xs font-bold">
+            <div className="flex items-center bg-[#FAFAFA] p-1 rounded-xl border border-[#E5E5E5] text-xs font-bold">
               <button
                 onClick={() => { setReentrancyMode("vulnerable"); setReentrancyStep(0); }}
                 className={`px-3 py-1.5 rounded-lg transition ${
@@ -1866,14 +1866,14 @@ slither . --json slither-report.json`}
             {/* Left Controls & Balances */}
             <div className="lg:col-span-5 space-y-4">
               <div className="grid grid-cols-2 gap-3">
-                <div className="p-3 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+                <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <span className="text-xs text-neutral-500 font-medium">Vault ETH Balance</span>
                   <div className="mt-1 text-lg font-mono font-bold text-neutral-900">
                     {simVaultBalance.toFixed(1)} ETH
                   </div>
                   <span className="text-[10px] text-neutral-400">Victim Contract</span>
                 </div>
-                <div className="p-3 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+                <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <span className="text-xs text-neutral-500 font-medium">Attacker Wallet</span>
                   <div className="mt-1 text-lg font-mono font-bold text-rose-700">
                     {simAttackerBalance.toFixed(1)} ETH
@@ -1882,7 +1882,7 @@ slither . --json slither-report.json`}
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#f6f4ee] border border-[#e7e3da] text-xs space-y-2">
+              <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-2">
                 <div className="flex justify-between items-center">
                   <span className="font-bold text-neutral-900">Recorded Attacker Balance:</span>
                   <span className="font-mono font-bold text-neutral-800">{simAttackerRecordedBalance.toFixed(1)} ETH</span>
@@ -1917,7 +1917,7 @@ slither . --json slither-report.json`}
                 </button>
                 <button
                   onClick={handleResetReentrancy}
-                  className="py-2.5 px-3 rounded-xl border border-[#e7e3da] bg-white hover:bg-[#f6f4ee] text-xs font-bold text-neutral-700"
+                  className="py-2.5 px-3 rounded-xl border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] text-xs font-bold text-neutral-700"
                 >
                   Reset
                 </button>
@@ -1925,9 +1925,9 @@ slither . --json slither-report.json`}
             </div>
 
             {/* Right Execution Frames Trace */}
-            <div className="lg:col-span-7 bg-[#f6f4ee] p-5 rounded-xl border border-[#e7e3da] flex flex-col justify-between">
+            <div className="lg:col-span-7 bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5] flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between border-b border-[#e7e3da] pb-3">
+                <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
                   <span className="text-xs font-bold text-neutral-700 uppercase tracking-wide">
                     EVM Recursive Call Stack Trace
                   </span>
@@ -1950,7 +1950,7 @@ slither . --json slither-report.json`}
                             ? "bg-emerald-100/70 border-emerald-300 text-emerald-950 font-bold"
                             : frame.type === "exploit"
                             ? "bg-rose-100/70 border-rose-300 text-rose-950"
-                            : "bg-white border-[#e7e3da] text-neutral-800"
+                            : "bg-white border-[#E5E5E5] text-neutral-800"
                         }`}
                       >
                         <div className="flex justify-between items-center font-bold">
@@ -1968,7 +1968,7 @@ slither . --json slither-report.json`}
                 </div>
               </div>
 
-              <div className="mt-4 p-2.5 bg-white rounded-lg border border-[#e7e3da] text-[11px] text-neutral-600">
+              <div className="mt-4 p-2.5 bg-white rounded-lg border border-[#E5E5E5] text-[11px] text-neutral-600">
                 <strong>EVM Principle:</strong> In the vulnerable pattern, external call returns control to attacker fallback function while <code>balances[attacker]</code> is still positive, enabling recursive drain.
               </div>
             </div>
@@ -1976,8 +1976,8 @@ slither . --json slither-report.json`}
         </div>
 
         {/* SIMULATOR 2: FLASH LOAN PRICE MANIPULATION */}
-        <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-sm">
-          <div className="border-b border-[#e7e3da] pb-4 mb-6">
+        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+          <div className="border-b border-[#E5E5E5] pb-4 mb-6">
             <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
               Simulator 02
             </span>
@@ -2015,7 +2015,7 @@ slither . --json slither-report.json`}
                   <select
                     value={ammDepth}
                     onChange={(e) => setAmmDepth(parseFloat(e.target.value))}
-                    className="w-full mt-1 p-2 rounded-lg border border-[#e7e3da] bg-[#f6f4ee] text-xs font-semibold font-mono"
+                    className="w-full mt-1 p-2 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-xs font-semibold font-mono"
                   >
                     <option value="2000000">Shallow ($2M Reserves)</option>
                     <option value="10000000">Medium ($10M Reserves)</option>
@@ -2027,7 +2027,7 @@ slither . --json slither-report.json`}
                   <select
                     value={oracleType}
                     onChange={(e) => setOracleType(e.target.value)}
-                    className="w-full mt-1 p-2 rounded-lg border border-[#e7e3da] bg-[#f6f4ee] text-xs font-semibold font-mono"
+                    className="w-full mt-1 p-2 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-xs font-semibold font-mono"
                   >
                     <option value="spot">Vulnerable: Spot AMM Price</option>
                     <option value="twap">Secure: 1-Hour Chainlink TWAP</option>
@@ -2035,7 +2035,7 @@ slither . --json slither-report.json`}
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#f6f4ee] border border-[#e7e3da] text-xs space-y-2">
+              <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-2">
                 <div className="flex justify-between items-center">
                   <span className="text-neutral-600">Flash Loan Protocol Fee (0.05%):</span>
                   <span className="font-mono font-bold text-neutral-800">${(flashLoanAmount * 0.0005).toLocaleString()} USDC</span>
@@ -2050,7 +2050,7 @@ slither . --json slither-report.json`}
             </div>
 
             {/* Results */}
-            <div className="lg:col-span-6 bg-[#f6f4ee] p-5 rounded-xl border border-[#e7e3da] flex flex-col justify-between">
+            <div className="lg:col-span-6 bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5] flex flex-col justify-between">
               <div>
                 <span className="text-xs font-bold text-neutral-700 uppercase tracking-wide">
                   Economic Exploit Breakdown
@@ -2072,7 +2072,7 @@ slither . --json slither-report.json`}
                       ${calculatedFlashAttack.debtExtracted.toLocaleString(undefined, {maximumFractionDigits: 0})} USDC
                     </span>
                   </div>
-                  <div className="flex justify-between items-center pt-2 border-t border-[#e7e3da]">
+                  <div className="flex justify-between items-center pt-2 border-t border-[#E5E5E5]">
                     <span className="text-neutral-700 font-bold">Net Attacker Profit:</span>
                     <span className={`text-base font-extrabold ${calculatedFlashAttack.netProfit > 0 ? "text-rose-700" : "text-emerald-700"}`}>
                       ${calculatedFlashAttack.netProfit.toLocaleString(undefined, {maximumFractionDigits: 0})} USDC
@@ -2097,8 +2097,8 @@ slither . --json slither-report.json`}
         </div>
 
         {/* SIMULATOR 3: PROXY STORAGE COLLISION VISUALIZER */}
-        <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-sm">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e7e3da] pb-4 mb-6">
+        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4 mb-6">
             <div>
               <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
                 Simulator 03
@@ -2110,7 +2110,7 @@ slither . --json slither-report.json`}
                 Observe how unaligned storage layouts cause delegatecall to overwrite critical administrative proxy state.
               </p>
             </div>
-            <div className="flex items-center bg-[#f6f4ee] p-1 rounded-xl border border-[#e7e3da] text-xs font-bold">
+            <div className="flex items-center bg-[#FAFAFA] p-1 rounded-xl border border-[#E5E5E5] text-xs font-bold">
               <button
                 onClick={() => setProxyStorageMode("unstructured")}
                 className={`px-3 py-1.5 rounded-lg transition ${
@@ -2139,14 +2139,14 @@ slither . --json slither-report.json`}
                     type="number"
                     value={simLogicVariable}
                     onChange={(e) => setSimLogicVariable(parseInt(e.target.value) || 0)}
-                    className="p-2 rounded-lg border border-[#e7e3da] font-mono text-xs w-full"
+                    className="p-2 rounded-lg border border-[#E5E5E5] font-mono text-xs w-full"
                     placeholder="uint256 feePercentage"
                   />
                   <span className="text-xs font-mono self-center text-neutral-500">uint256</span>
                 </div>
               </div>
 
-              <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da] text-xs space-y-2">
+              <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] text-xs space-y-2">
                 <div className="font-bold text-neutral-900">Storage Collision Mechanics:</div>
                 <p className="text-neutral-600 leading-relaxed text-[11px]">
                   When a proxy uses <code>delegatecall</code>, the implementation code writes to the storage of the <strong>Proxy contract</strong>.
@@ -2164,7 +2164,7 @@ slither . --json slither-report.json`}
             </div>
 
             {/* Storage Layout Grid */}
-            <div className="md:col-span-6 bg-[#f6f4ee] p-4 rounded-xl border border-[#e7e3da] space-y-3 font-mono text-xs">
+            <div className="md:col-span-6 bg-[#FAFAFA] p-4 rounded-xl border border-[#E5E5E5] space-y-3 font-mono text-xs">
               <div className="font-bold text-neutral-700 uppercase tracking-wide">Proxy Physical Storage Slots</div>
 
               {proxyStorageMode === "unstructured" ? (
@@ -2181,14 +2181,14 @@ slither . --json slither-report.json`}
                       </span>
                     </div>
                   </div>
-                  <div className="p-2.5 rounded-lg border bg-white border-[#e7e3da]">
+                  <div className="p-2.5 rounded-lg border bg-white border-[#E5E5E5]">
                     <div className="font-bold text-neutral-800">Slot 0x01</div>
                     <div className="text-[11px] text-neutral-600">userBalances mapping root</div>
                   </div>
                 </div>
               ) : (
                 <div className="space-y-2">
-                  <div className="p-2.5 rounded-lg border bg-white border-[#e7e3da]">
+                  <div className="p-2.5 rounded-lg border bg-white border-[#E5E5E5]">
                     <div className="font-bold text-neutral-800">Slot 0x00 (Logic Variable)</div>
                     <div className="text-[11px] text-neutral-600">
                       feePercentage: <span className="font-bold text-emerald-700">{simLogicVariable}</span>
@@ -2210,8 +2210,8 @@ slither . --json slither-report.json`}
         </div>
 
         {/* SIMULATOR 4: SLITHER STATIC ANALYSIS & INVARIANT TERMINAL */}
-        <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-sm">
-          <div className="border-b border-[#e7e3da] pb-4 mb-6">
+        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+          <div className="border-b border-[#E5E5E5] pb-4 mb-6">
             <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
               Simulator 04
             </span>
@@ -2234,7 +2234,7 @@ slither . --json slither-report.json`}
                     setAuditScanExecuted(false);
                     setAuditRemediationApplied(false);
                   }}
-                  className="w-full mt-1 p-2 rounded-lg border border-[#e7e3da] bg-[#f6f4ee] text-xs font-semibold font-mono"
+                  className="w-full mt-1 p-2 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-xs font-semibold font-mono"
                 >
                   <option value="VulnerableVault.sol">VulnerableVault.sol (Access Control)</option>
                   <option value="VulnerableReentrancyVault.sol">VulnerableReentrancyVault.sol (Reentrancy)</option>
@@ -2258,7 +2258,7 @@ slither . --json slither-report.json`}
                       ? "opacity-50 cursor-not-allowed bg-neutral-100"
                       : auditRemediationApplied
                       ? "bg-emerald-600 text-white border-emerald-600"
-                      : "bg-white text-neutral-900 border-[#e7e3da] hover:bg-[#f6f4ee]"
+                      : "bg-white text-neutral-900 border-[#E5E5E5] hover:bg-[#FAFAFA]"
                   }`}
                 >
                   {auditRemediationApplied ? "Fix Applied ✓" : "Apply Patch Diff"}
@@ -2336,7 +2336,7 @@ slither . --json slither-report.json`}
       {/* PART 22: AUDIT REPORT PREPARATION & SEVERITY CLASSIFICATION   */}
       {/* ============================================================== */}
       <section className="space-y-6">
-        <div className="border-b border-[#e7e3da] pb-3">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <span className="text-xs font-mono font-bold uppercase text-amber-700 tracking-wider">
             Part 22
           </span>
@@ -2350,19 +2350,19 @@ slither . --json slither-report.json`}
 
         <div className="space-y-4 text-sm text-neutral-700 leading-relaxed">
           <div className="overflow-x-auto">
-            <table className="w-full text-xs text-left border border-[#e7e3da] rounded-xl overflow-hidden">
-              <thead className="bg-[#f6f4ee] font-bold text-neutral-700 border-b border-[#e7e3da]">
+            <table className="w-full text-xs text-left border border-[#E5E5E5] rounded-xl overflow-hidden">
+              <thead className="bg-[#FAFAFA] font-bold text-neutral-700 border-b border-[#E5E5E5]">
                 <tr>
                   <th className="p-3">Severity Rating</th>
                   <th className="p-3">Impact & Exploitability Definition</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e7e3da]">
+              <tbody className="divide-y divide-[#E5E5E5]">
                 <tr className="bg-white">
                   <td className="p-3 font-bold text-rose-700">Critical</td>
                   <td className="p-3 text-neutral-600">Direct, unconstrained compromise of protocol assets, total treasury draining, or irreversible permanent lockup of user funds with zero preconditions.</td>
                 </tr>
-                <tr className="bg-[#f6f4ee]/50">
+                <tr className="bg-[#FAFAFA]/50">
                   <td className="p-3 font-bold text-rose-600">High</td>
                   <td className="p-3 text-neutral-600">Significant exploit with substantial financial or operational loss, requiring limited or plausible attacker capital/timing.</td>
                 </tr>
@@ -2370,8 +2370,8 @@ slither . --json slither-report.json`}
                   <td className="p-3 font-bold text-amber-700">Medium</td>
                   <td className="p-3 text-neutral-600">Meaningful security defect where impact is constrained to a subset of users, requires rare preconditions, or causes temporary denial of service.</td>
                 </tr>
-                <tr className="bg-[#f6f4ee]/50">
-                  <td className="p-3 font-bold text-blue-700">Low</td>
+                <tr className="bg-[#FAFAFA]/50">
+                  <td className="p-3 font-bold text-[#111111]">Low</td>
                   <td className="p-3 text-neutral-600">Minor issue, theoretical attack vector, edge-case rounding error with negligible financial damage, or missing event emission.</td>
                 </tr>
                 <tr className="bg-white">
@@ -2388,7 +2388,7 @@ slither . --json slither-report.json`}
       {/* PART 24: PRACTICAL LAB - AUDIT VULNERABLE SMART CONTRACTS      */}
       {/* ============================================================== */}
       <section className="space-y-6">
-        <div className="border-b border-[#e7e3da] pb-3">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <span className="text-xs font-mono font-bold uppercase text-amber-700 tracking-wider">
             Part 24
           </span>
@@ -2402,7 +2402,7 @@ slither . --json slither-report.json`}
 
         <div className="space-y-4 text-sm text-neutral-700 leading-relaxed">
           <h3 className="text-base font-bold text-neutral-900">24.1 Lab Environment Setup</h3>
-          <pre className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da] text-xs font-mono text-neutral-800 overflow-x-auto">
+          <pre className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] text-xs font-mono text-neutral-800 overflow-x-auto">
 {`forge init blockchain-security-lab && cd blockchain-security-lab
 forge install OpenZeppelin/openzeppelin-contracts --no-commit
 # Configure foundry.toml with solc_version = "0.8.24" and optimizer = true`}
@@ -2410,7 +2410,7 @@ forge install OpenZeppelin/openzeppelin-contracts --no-commit
 
           {/* Vulnerable Contract A */}
           <h3 className="text-base font-bold text-neutral-900 mt-6">24.2 Vulnerable Contract A — Access Control (src/VulnerableVault.sol)</h3>
-          <pre className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da] text-xs font-mono text-neutral-800 overflow-x-auto">
+          <pre className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs font-mono text-neutral-800 overflow-x-auto">
 {`// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
@@ -2446,7 +2446,7 @@ contract VulnerableVault {
 
           {/* Vulnerable Contract B */}
           <h3 className="text-base font-bold text-neutral-900 mt-6">24.3 Vulnerable Contract B — Reentrancy (src/VulnerableReentrancyVault.sol)</h3>
-          <pre className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da] text-xs font-mono text-neutral-800 overflow-x-auto">
+          <pre className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs font-mono text-neutral-800 overflow-x-auto">
 {`// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
@@ -2472,7 +2472,7 @@ contract VulnerableReentrancyVault {
 
           {/* Vulnerable Contract C */}
           <h3 className="text-base font-bold text-neutral-900 mt-6">24.4 Vulnerable Contract C — Lending Accounting (src/VulnerableLending.sol)</h3>
-          <pre className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da] text-xs font-mono text-neutral-800 overflow-x-auto">
+          <pre className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs font-mono text-neutral-800 overflow-x-auto">
 {`// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
@@ -2501,7 +2501,7 @@ contract VulnerableLending {
 
           {/* Foundry Reproduction Test */}
           <h3 className="text-base font-bold text-neutral-900 mt-6">24.5 Foundry Reproduction Test (test/VulnerableVault.t.sol)</h3>
-          <pre className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da] text-xs font-mono text-neutral-800 overflow-x-auto">
+          <pre className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs font-mono text-neutral-800 overflow-x-auto">
 {`// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
@@ -2540,7 +2540,7 @@ contract VulnerableVaultTest is Test {
       {/* PART 25: COMPLETE AUDIT REPORT TEMPLATE                        */}
       {/* ============================================================== */}
       <section className="space-y-6">
-        <div className="border-b border-[#e7e3da] pb-3">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <span className="text-xs font-mono font-bold uppercase text-amber-700 tracking-wider">
             Part 25
           </span>
@@ -2554,8 +2554,8 @@ contract VulnerableVaultTest is Test {
 
         <div className="space-y-4">
           {auditFindings.map((finding) => (
-            <div key={finding.id} className="bg-white rounded-xl border border-[#e7e3da] p-5 shadow-sm space-y-3">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#e7e3da] pb-3">
+            <div key={finding.id} className="bg-white rounded-xl border border-[#E5E5E5] p-5 shadow-sm space-y-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-rose-100 text-rose-900 border border-rose-300">
                     {finding.id}
@@ -2572,7 +2572,7 @@ contract VulnerableVaultTest is Test {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono bg-[#f6f4ee] p-3 rounded-lg border border-[#e7e3da]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono bg-[#FAFAFA] p-3 rounded-lg border border-[#E5E5E5]">
                 <div><span className="text-neutral-500">Contract:</span> <span className="font-bold text-neutral-900">{finding.contract}</span></div>
                 <div><span className="text-neutral-500">Function:</span> <span className="font-bold text-neutral-900">{finding.function}</span></div>
               </div>
@@ -2597,7 +2597,7 @@ contract VulnerableVaultTest is Test {
       {/* PART 26: ADVANCED AUDIT CHALLENGES                             */}
       {/* ============================================================== */}
       <section className="space-y-6">
-        <div className="border-b border-[#e7e3da] pb-3">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <span className="text-xs font-mono font-bold uppercase text-amber-700 tracking-wider">
             Part 26
           </span>
@@ -2607,25 +2607,25 @@ contract VulnerableVaultTest is Test {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="p-4 bg-white rounded-xl border border-[#e7e3da] space-y-2">
+          <div className="p-4 bg-white rounded-xl border border-[#E5E5E5] space-y-2">
             <span className="font-bold text-amber-800 uppercase">Challenge 1 — Cross-Function Reentrancy</span>
             <p className="text-neutral-600 leading-relaxed">
               Create a vault with separate <code>withdraw()</code> and <code>borrow()</code> functions. Investigate whether an external call in <code>withdraw()</code> can reenter into <code>borrow()</code> to bypass collateralization limits.
             </p>
           </div>
-          <div className="p-4 bg-white rounded-xl border border-[#e7e3da] space-y-2">
+          <div className="p-4 bg-white rounded-xl border border-[#E5E5E5] space-y-2">
             <span className="font-bold text-amber-800 uppercase">Challenge 2 — Flash Loan Oracle Manipulation</span>
             <p className="text-neutral-600 leading-relaxed">
               Build a mock lending market relying on an AMM spot price. Simulate an atomic flash loan swap that doubles the apparent collateral valuation and drains pool liquidity.
             </p>
           </div>
-          <div className="p-4 bg-white rounded-xl border border-[#e7e3da] space-y-2">
+          <div className="p-4 bg-white rounded-xl border border-[#E5E5E5] space-y-2">
             <span className="font-bold text-amber-800 uppercase">Challenge 3 — Upgradeability Storage Collision</span>
             <p className="text-neutral-600 leading-relaxed">
               Deploy an unaligned proxy and implementation contract. Demonstrate how setting a variable in the logic contract corrupts the proxy's administrative address.
             </p>
           </div>
-          <div className="p-4 bg-white rounded-xl border border-[#e7e3da] space-y-2">
+          <div className="p-4 bg-white rounded-xl border border-[#E5E5E5] space-y-2">
             <span className="font-bold text-amber-800 uppercase">Challenge 4 — Fuzzing Protocol Invariants</span>
             <p className="text-neutral-600 leading-relaxed">
               Formulate 5 mathematical invariants for a lending protocol and run a 50,000-run Foundry invariant campaign to identify subtle edge-case reverts.
@@ -2638,7 +2638,7 @@ contract VulnerableVaultTest is Test {
       {/* PART 27: PRACTICAL ASSIGNMENT & GRADING RUBRIC                 */}
       {/* ============================================================== */}
       <section className="space-y-6">
-        <div className="border-b border-[#e7e3da] pb-3">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <span className="text-xs font-mono font-bold uppercase text-amber-700 tracking-wider">
             Part 27
           </span>
@@ -2653,17 +2653,17 @@ contract VulnerableVaultTest is Test {
           </p>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-xs text-left border border-[#e7e3da] rounded-xl overflow-hidden">
-              <thead className="bg-[#f6f4ee] font-bold text-neutral-700 border-b border-[#e7e3da]">
+            <table className="w-full text-xs text-left border border-[#E5E5E5] rounded-xl overflow-hidden">
+              <thead className="bg-[#FAFAFA] font-bold text-neutral-700 border-b border-[#E5E5E5]">
                 <tr><th className="p-2.5">Grading Component</th><th className="p-2.5">Weight</th><th className="p-2.5">Evaluation Focus</th></tr>
               </thead>
-              <tbody className="divide-y divide-[#e7e3da]">
+              <tbody className="divide-y divide-[#E5E5E5]">
                 <tr className="bg-white"><td className="p-2.5 font-bold">Threat Modeling</td><td className="p-2.5 font-bold text-amber-800">10%</td><td className="p-2.5">Asset identification, STRIDE analysis, and trust boundary mapping.</td></tr>
-                <tr className="bg-[#f6f4ee]/50"><td className="p-2.5 font-bold">Manual Code Review</td><td className="p-2.5 font-bold text-amber-800">20%</td><td className="p-2.5">Line-by-line inspection of access controls, CEI, and precision arithmetic.</td></tr>
+                <tr className="bg-[#FAFAFA]/50"><td className="p-2.5 font-bold">Manual Code Review</td><td className="p-2.5 font-bold text-amber-800">20%</td><td className="p-2.5">Line-by-line inspection of access controls, CEI, and precision arithmetic.</td></tr>
                 <tr className="bg-white"><td className="p-2.5 font-bold">Vulnerability Reproduction</td><td className="p-2.5 font-bold text-amber-800">20%</td><td className="p-2.5">Working Foundry tests reproducing each confirmed exploit locally.</td></tr>
-                <tr className="bg-[#f6f4ee]/50"><td className="p-2.5 font-bold">Secure Remediation</td><td className="p-2.5 font-bold text-amber-800">20%</td><td className="p-2.5">Robust, regression-tested patches eliminating root vulnerability causes.</td></tr>
+                <tr className="bg-[#FAFAFA]/50"><td className="p-2.5 font-bold">Secure Remediation</td><td className="p-2.5 font-bold text-amber-800">20%</td><td className="p-2.5">Robust, regression-tested patches eliminating root vulnerability causes.</td></tr>
                 <tr className="bg-white"><td className="p-2.5 font-bold">Static & Fuzz Testing</td><td className="p-2.5 font-bold text-amber-800">15%</td><td className="p-2.5">Configuring Slither and executing Foundry property-based invariant test suites.</td></tr>
-                <tr className="bg-[#f6f4ee]/50"><td className="p-2.5 font-bold">Audit Report Quality</td><td className="p-2.5 font-bold text-amber-800">15%</td><td className="p-2.5">Structured Markdown report with severity classifications and disclosures.</td></tr>
+                <tr className="bg-[#FAFAFA]/50"><td className="p-2.5 font-bold">Audit Report Quality</td><td className="p-2.5 font-bold text-amber-800">15%</td><td className="p-2.5">Structured Markdown report with severity classifications and disclosures.</td></tr>
                 <tr className="bg-amber-50 font-bold"><td className="p-2.5 text-amber-950">Total Final Grade</td><td className="p-2.5 text-amber-900 font-extrabold">100%</td><td className="p-2.5 text-amber-950">Comprehensive evaluation across professional audit lifecycle.</td></tr>
               </tbody>
             </table>
@@ -2676,7 +2676,7 @@ contract VulnerableVaultTest is Test {
       {/* SECTION 27.A: 25 SENIOR SECURITY AUDITOR INTERVIEWS            */}
       {/* ============================================================== */}
       <section className="space-y-6">
-        <div className="border-b border-[#e7e3da] pb-3">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <span className="text-xs font-mono font-bold uppercase text-amber-700 tracking-wider">
             Technical Assessment
           </span>
@@ -2694,11 +2694,11 @@ contract VulnerableVaultTest is Test {
             return (
               <div
                 key={iq.id}
-                className="bg-white rounded-xl border border-[#e7e3da] overflow-hidden shadow-sm transition"
+                className="bg-white rounded-xl border border-[#E5E5E5] overflow-hidden shadow-sm transition"
               >
                 <button
                   onClick={() => toggleInterviewExpand(iq.id)}
-                  className="w-full p-4 text-left flex items-start justify-between gap-3 hover:bg-[#f6f4ee]/50 transition"
+                  className="w-full p-4 text-left flex items-start justify-between gap-3 hover:bg-[#FAFAFA]/50 transition"
                 >
                   <div className="flex items-start gap-2.5">
                     <span className="text-xs font-mono font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 mt-0.5">
@@ -2716,7 +2716,7 @@ contract VulnerableVaultTest is Test {
                 </button>
 
                 <AccordionPanel isOpen={Boolean(isExpanded)}>
-                  <div className="p-4 pt-0 border-t border-[#e7e3da] bg-[#f6f4ee]/30 space-y-3">
+                  <div className="p-4 pt-0 border-t border-[#E5E5E5] bg-[#FAFAFA]/30 space-y-3">
                     <div className="text-xs text-neutral-700 leading-relaxed whitespace-pre-line font-sans mt-3">
                       {iq.answer}
                     </div>
@@ -2745,7 +2745,7 @@ contract VulnerableVaultTest is Test {
       {/* SECTION: 20 MULTIPLE-CHOICE QUIZ ASSESSMENT                    */}
       {/* ============================================================== */}
       <section className="space-y-6">
-        <div className="border-b border-[#e7e3da] pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="border-b border-[#E5E5E5] pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <span className="text-xs font-mono font-bold uppercase text-amber-700 tracking-wider">
               Self-Assessment Quiz
@@ -2784,7 +2784,7 @@ contract VulnerableVaultTest is Test {
                     ? isCorrect
                       ? "border-emerald-300 bg-emerald-50/20"
                       : "border-rose-300 bg-rose-50/20"
-                    : "border-[#e7e3da]"
+                    : "border-[#E5E5E5]"
                 }`}
               >
                 <div className="flex items-start gap-2.5">
@@ -2798,14 +2798,14 @@ contract VulnerableVaultTest is Test {
 
                 <div className="mt-4 space-y-2">
                   {q.options.map((opt, oIdx) => {
-                    let optStyle = "border-[#e7e3da] bg-white text-neutral-700 hover:bg-[#f6f4ee]";
+                    let optStyle = "border-[#E5E5E5] bg-white text-neutral-700 hover:bg-[#FAFAFA]";
                     if (isAnswered) {
                       if (oIdx === q.answer) {
                         optStyle = "border-emerald-400 bg-emerald-100/70 text-emerald-950 font-bold";
                       } else if (selectedOpt === oIdx) {
                         optStyle = "border-rose-400 bg-rose-100/70 text-rose-950 font-bold";
                       } else {
-                        optStyle = "border-[#e7e3da] bg-white/50 text-neutral-400";
+                        optStyle = "border-[#E5E5E5] bg-white/50 text-neutral-400";
                       }
                     }
 
@@ -2846,7 +2846,7 @@ contract VulnerableVaultTest is Test {
       {/* PART 28: RECOMMENDED LEARNING RESOURCES                       */}
       {/* ============================================================== */}
       <section className="space-y-6">
-        <div className="border-b border-[#e7e3da] pb-3">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <span className="text-xs font-mono font-bold uppercase text-amber-700 tracking-wider">
             Part 28
           </span>
@@ -2902,7 +2902,7 @@ contract VulnerableVaultTest is Test {
               href={res.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-4 bg-white rounded-xl border border-[#e7e3da] hover:border-amber-500 hover:shadow-sm transition flex flex-col justify-between group"
+              className="p-4 bg-white rounded-xl border border-[#E5E5E5] hover:border-amber-500 hover:shadow-sm transition flex flex-col justify-between group"
             >
               <div>
                 <span className="text-[10px] font-mono font-bold uppercase text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
@@ -2927,7 +2927,7 @@ contract VulnerableVaultTest is Test {
       {/* ============================================================== */}
       {/* FINAL SUMMARY & CENTRAL ENGINEERING TAKEAWAY                   */}
       {/* ============================================================== */}
-      <section className="p-6 rounded-2xl bg-[#f6f4ee] border border-[#e7e3da] space-y-4">
+      <section className="p-6 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
         <h3 className="text-lg font-bold text-neutral-900 flex items-center gap-2">
           <CheckCircle2 className="w-5 h-5 text-amber-700" />
           <span>Module 18 Final Summary & Core Security Principle</span>
@@ -2948,8 +2948,8 @@ contract VulnerableVaultTest is Test {
       {/* ============================================================== */}
       {/* INTERACTIVE 28-OBJECTIVE COMPLETION CHECKLIST                  */}
       {/* ============================================================== */}
-      <section className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-sm space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#e7e3da] pb-4">
+      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4">
           <div>
             <div className="flex items-center gap-2">
               <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
@@ -2989,7 +2989,7 @@ contract VulnerableVaultTest is Test {
                 className={`p-3 rounded-xl border text-left text-xs transition flex items-start gap-3 ${
                   isChecked
                     ? "bg-amber-50/60 border-amber-300 text-amber-950 font-medium"
-                    : "bg-white border-[#e7e3da] text-neutral-700 hover:bg-[#f6f4ee]"
+                    : "bg-white border-[#E5E5E5] text-neutral-700 hover:bg-[#FAFAFA]"
                 }`}
               >
                 <div className={`w-4 h-4 rounded mt-0.5 flex items-center justify-center shrink-0 border ${
@@ -3007,10 +3007,10 @@ contract VulnerableVaultTest is Test {
       {/* ============================================================== */}
       {/* BOTTOM NAVIGATION: PREVIOUS & NEXT MODULE LINKS                 */}
       {/* ============================================================== */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-[#e7e3da]">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-[#E5E5E5]">
         <Link
           to="/learning/blockchain/dex-lending"
-          className="w-full sm:w-auto p-4 rounded-xl border border-[#e7e3da] bg-white hover:border-amber-500 hover:bg-amber-50/20 transition group flex flex-col text-left"
+          className="w-full sm:w-auto p-4 rounded-xl border border-[#E5E5E5] bg-white hover:border-amber-500 hover:bg-amber-50/20 transition group flex flex-col text-left"
         >
           <span className="text-[11px] uppercase font-bold text-neutral-400 group-hover:text-amber-700">
             &larr; Previous Module
@@ -3022,7 +3022,7 @@ contract VulnerableVaultTest is Test {
 
         <Link
           to="/learning/blockchain/layer-2-scaling"
-          className="w-full sm:w-auto p-4 rounded-xl border border-[#e7e3da] bg-white hover:border-amber-500 hover:bg-amber-50/20 transition group flex flex-col items-end text-right"
+          className="w-full sm:w-auto p-4 rounded-xl border border-[#E5E5E5] bg-white hover:border-amber-500 hover:bg-amber-50/20 transition group flex flex-col items-end text-right"
         >
           <span className="text-[11px] uppercase font-bold text-neutral-400 group-hover:text-amber-700">
             Next Module &rarr;

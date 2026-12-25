@@ -12,13 +12,13 @@ import { SectionHeader } from "./ReportSharedUI";
 function QuestionJumpBadges({ questionNumbers = [], onJumpToQuestion }) {
   if (!Array.isArray(questionNumbers) || questionNumbers.length === 0) return null;
   return (
-    <div className="flex flex-wrap items-center gap-1.5">
+    <div className="flex flex-wrap items-center gap-1.5 shrink-0">
       {questionNumbers.map((qNum) => (
         <button
           key={qNum}
           type="button"
           onClick={() => onJumpToQuestion?.(qNum)}
-          className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md bg-white border border-[#e7e3da] hover:border-[#f97316] text-[11px] font-semibold text-zinc-700 hover:text-[#ea580c] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md bg-white border border-[#E5E5E5] hover:border-[#111111] text-[11px] font-semibold text-[#555555] hover:text-[#111111] transition-colors cursor-pointer tabular-nums"
           title={`View Question Q${qNum} analysis`}
         >
           <span>Q{qNum}</span>
@@ -66,7 +66,7 @@ export default function SectionSkillGapAnalysis({
     <section
       id="section-03-skill-gaps"
       aria-labelledby="heading-section-03"
-      className="bg-white rounded-2xl border border-[#e7e3da] shadow-sm p-5 sm:p-7 space-y-6"
+      className="bg-white rounded-xl border border-[#E5E5E5] shadow-[0_1px_2px_rgba(17,17,17,0.03)] p-5 sm:p-7 space-y-6"
     >
       <div id="heading-section-03">
         <SectionHeader
@@ -74,15 +74,15 @@ export default function SectionSkillGapAnalysis({
           title="SKILL GAP ANALYSIS"
           subtitle="Discover what you need to improve"
           rightSlot={
-            <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 font-semibold text-emerald-700">
+            <div className="flex flex-wrap items-center gap-2 text-[12px] tabular-nums">
+              <span className="px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200 font-semibold text-emerald-700">
                 {strong.length} Strong
               </span>
-              <span className="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 font-semibold text-amber-800">
+              <span className="px-2.5 py-1 rounded-md bg-[#FFF4EE] border border-[#FFD4C0] font-semibold text-[#C2410C]">
                 {partial.length} Partial
               </span>
-              <span className="px-2.5 py-1 rounded-full bg-rose-50 border border-rose-200 font-semibold text-rose-700">
-                {gaps.length} Gaps
+              <span className="px-2.5 py-1 rounded-md bg-red-50 border border-red-200 font-semibold text-red-700">
+                {gaps.length} {gaps.length === 1 ? "Gap" : "Gaps"}
               </span>
             </div>
           }
@@ -92,54 +92,54 @@ export default function SectionSkillGapAnalysis({
       {evidenceNotice && (
         <div
           role="note"
-          className="rounded-xl bg-[#faf8f4] border border-[#e7e3da] p-4 flex items-start gap-3 text-xs sm:text-sm text-zinc-700"
+          className="rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] p-4 flex items-start gap-3 text-[13px] text-[#555555]"
         >
-          <Info className="w-4 h-4 text-[#ea580c] shrink-0 mt-0.5" aria-hidden="true" />
-          <p>{evidenceNotice}</p>
+          <Info className="w-4 h-4 text-[#FF6B2C] shrink-0 mt-0.5" aria-hidden="true" />
+          <p className="leading-relaxed">{evidenceNotice}</p>
         </div>
       )}
 
       {/* Three Approved Concept Categories */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
         {/* 1. Strong Concepts */}
-        <div className="rounded-2xl bg-emerald-50/40 border border-emerald-200/80 p-5 flex flex-col gap-4">
-          <div>
-            <h3 className="text-base font-bold text-zinc-900 flex items-center gap-2">
-              <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" aria-hidden="true" />
+        <div className="rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] p-5 flex flex-col gap-4">
+          <div className="space-y-1">
+            <h3 className="text-[15px] font-bold text-[#111111] flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true" />
               <span>Strong Concepts</span>
             </h3>
-            <p className="text-xs text-zinc-600 mt-0.5">
+            <p className="text-[12px] text-[#555555] leading-snug">
               Topics demonstrated accurately with solid response evidence.
             </p>
           </div>
 
           {strong.length === 0 ? (
-            <p className="text-xs sm:text-sm text-zinc-500 bg-white/80 border border-emerald-200/60 rounded-xl p-3.5">
-              No evaluated responses reached high-mastery threshold yet. Review partial areas and practice key depth points below.
+            <p className="text-[13px] text-[#6B6B6B] bg-white border border-[#E5E5E5] rounded-lg p-3.5 leading-relaxed">
+              No evaluated responses reached high-mastery threshold yet. Review partial areas and practice key depth points next.
             </p>
           ) : (
             <div className="space-y-3">
               {strong.map((item, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl bg-white border border-emerald-200/70 p-3.5 space-y-2 shadow-2xs"
+                  className="rounded-lg bg-white border border-[#E5E5E5] p-3.5 space-y-2"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <h4 className="text-sm font-bold text-zinc-900 leading-snug">{item.concept}</h4>
+                    <h4 className="text-[14px] font-semibold text-[#111111] leading-snug">{item.concept}</h4>
                     <QuestionJumpBadges
                       questionNumbers={item.question_numbers}
                       onJumpToQuestion={jumpByNumber}
                     />
                   </div>
                   {item.evidence && (
-                    <p className="text-xs text-zinc-700 leading-relaxed">{item.evidence}</p>
+                    <p className="text-[13px] text-[#555555] leading-relaxed">{item.evidence}</p>
                   )}
                   {Array.isArray(item.competencies) && item.competencies.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5 pt-1">
+                    <div className="flex flex-wrap gap-1.5 pt-0.5">
                       {item.competencies.slice(0, 3).map((comp, cIdx) => (
                         <span
                           key={cIdx}
-                          className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200/80 text-[11px] font-medium"
+                          className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-medium"
                         >
                           {comp}
                         </span>
@@ -153,19 +153,19 @@ export default function SectionSkillGapAnalysis({
         </div>
 
         {/* 2. Partially Understood Concepts */}
-        <div className="rounded-2xl bg-amber-50/40 border border-amber-200/80 p-5 flex flex-col gap-4">
-          <div>
-            <h3 className="text-base font-bold text-zinc-900 flex items-center gap-2">
-              <AlertCircle className="w-5 h-5 text-amber-600 shrink-0" aria-hidden="true" />
-              <span>Partially Understood Concepts</span>
+        <div className="rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] p-5 flex flex-col gap-4">
+          <div className="space-y-1">
+            <h3 className="text-[15px] font-bold text-[#111111] flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 text-[#C2410C] shrink-0" aria-hidden="true" />
+              <span>Partially Understood</span>
             </h3>
-            <p className="text-xs text-zinc-600 mt-0.5">
-              Core familiarity shown, but depth, precision, or practical trade-offs are incomplete.
+            <p className="text-[12px] text-[#555555] leading-snug">
+              Core familiarity shown, with incomplete depth or trade-offs.
             </p>
           </div>
 
           {partial.length === 0 ? (
-            <p className="text-xs sm:text-sm text-zinc-500 bg-white/80 border border-amber-200/60 rounded-xl p-3.5">
+            <p className="text-[13px] text-[#6B6B6B] bg-white border border-[#E5E5E5] rounded-lg p-3.5 leading-relaxed">
               No partially understood concepts recorded in this session.
             </p>
           ) : (
@@ -173,31 +173,31 @@ export default function SectionSkillGapAnalysis({
               {partial.map((item, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl bg-white border border-amber-200/80 p-3.5 space-y-2 shadow-2xs"
+                  className="rounded-lg bg-white border border-[#E5E5E5] p-3.5 space-y-2"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <h4 className="text-sm font-bold text-zinc-900 leading-snug">{item.concept}</h4>
+                    <h4 className="text-[14px] font-semibold text-[#111111] leading-snug">{item.concept}</h4>
                     <QuestionJumpBadges
                       questionNumbers={item.question_numbers}
                       onJumpToQuestion={jumpByNumber}
                     />
                   </div>
                   {item.evidence && (
-                    <p className="text-xs text-zinc-700 leading-relaxed">{item.evidence}</p>
+                    <p className="text-[13px] text-[#555555] leading-relaxed">{item.evidence}</p>
                   )}
                   {item.missing_detail && (
-                    <p className="text-xs text-amber-900 bg-amber-50/80 border border-amber-200/70 rounded-lg px-2.5 py-1.5">
-                      <strong>Missing depth:</strong> {item.missing_detail}
+                    <p className="text-[12px] text-[#111111] bg-[#FFF4EE] border border-[#FFD4C0] rounded-md px-2.5 py-1.5 leading-snug">
+                      <strong className="font-semibold">Missing depth:</strong> {item.missing_detail}
                     </p>
                   )}
                   {item.question_numbers?.[0] && typeof onSelectQuestionNumberForStudio === "function" && (
                     <button
                       type="button"
                       onClick={() => practiceByNumber(item.question_numbers[0])}
-                      className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#ea580c] hover:text-zinc-900 cursor-pointer pt-0.5"
+                      className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#C2410C] hover:text-[#111111] transition-colors cursor-pointer pt-0.5"
                     >
                       <Wrench className="w-3 h-3" aria-hidden="true" />
-                      Strengthen Q{item.question_numbers[0]} in Studio
+                      <span>Strengthen Q{item.question_numbers[0]} in Studio</span>
                     </button>
                   )}
                 </div>
@@ -207,19 +207,19 @@ export default function SectionSkillGapAnalysis({
         </div>
 
         {/* 3. Knowledge Gaps */}
-        <div className="rounded-2xl bg-rose-50/40 border border-rose-200/80 p-5 flex flex-col gap-4">
-          <div>
-            <h3 className="text-base font-bold text-zinc-900 flex items-center gap-2">
-              <XCircle className="w-5 h-5 text-rose-600 shrink-0" aria-hidden="true" />
+        <div className="rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] p-5 flex flex-col gap-4">
+          <div className="space-y-1">
+            <h3 className="text-[15px] font-bold text-[#111111] flex items-center gap-2">
+              <XCircle className="w-4 h-4 text-red-600 shrink-0" aria-hidden="true" />
               <span>Knowledge Gaps</span>
             </h3>
-            <p className="text-xs text-zinc-600 mt-0.5">
-              Missed fundamentals, incorrect assumptions, or unanswered topics to study next.
+            <p className="text-[12px] text-[#555555] leading-snug">
+              Missed fundamentals or unanswered topics to study next.
             </p>
           </div>
 
           {gaps.length === 0 ? (
-            <p className="text-xs sm:text-sm text-zinc-500 bg-white/80 border border-rose-200/60 rounded-xl p-3.5">
+            <p className="text-[13px] text-[#6B6B6B] bg-white border border-[#E5E5E5] rounded-lg p-3.5 leading-relaxed">
               No major knowledge gaps detected across your evaluated responses.
             </p>
           ) : (
@@ -227,20 +227,20 @@ export default function SectionSkillGapAnalysis({
               {gaps.map((item, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl bg-white border border-rose-200/80 p-3.5 space-y-2 shadow-2xs"
+                  className="rounded-lg bg-white border border-[#E5E5E5] p-3.5 space-y-2"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <h4 className="text-sm font-bold text-zinc-900 leading-snug">{item.concept}</h4>
+                    <h4 className="text-[14px] font-semibold text-[#111111] leading-snug">{item.concept}</h4>
                     <QuestionJumpBadges
                       questionNumbers={item.question_numbers}
                       onJumpToQuestion={jumpByNumber}
                     />
                   </div>
                   {item.missing_detail && (
-                    <p className="text-xs text-zinc-700 leading-relaxed">{item.missing_detail}</p>
+                    <p className="text-[13px] text-[#555555] leading-relaxed">{item.missing_detail}</p>
                   )}
                   {item.recommended_topic && (
-                    <p className="text-[11px] font-medium text-rose-800 bg-rose-50 border border-rose-200/70 rounded-lg px-2.5 py-1.5">
+                    <p className="text-[12px] font-medium text-red-800 bg-red-50 border border-red-200 rounded-md px-2.5 py-1.5 leading-snug">
                       Study focus: {item.recommended_topic}
                     </p>
                   )}
@@ -248,10 +248,10 @@ export default function SectionSkillGapAnalysis({
                     <button
                       type="button"
                       onClick={() => practiceByNumber(item.question_numbers[0])}
-                      className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#ea580c] hover:text-zinc-900 cursor-pointer pt-0.5"
+                      className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#C2410C] hover:text-[#111111] transition-colors cursor-pointer pt-0.5"
                     >
                       <Wrench className="w-3 h-3" aria-hidden="true" />
-                      Re-attempt Q{item.question_numbers[0]} in Studio
+                      <span>Re-attempt Q{item.question_numbers[0]} in Studio</span>
                     </button>
                   )}
                 </div>
@@ -263,14 +263,14 @@ export default function SectionSkillGapAnalysis({
 
       {/* Unverified due to technical capture failures */}
       {unverified.length > 0 && (
-        <div className="rounded-xl bg-amber-50 border border-amber-200 p-4 space-y-2">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-amber-900">
+        <div className="rounded-xl bg-[#FAFAFA] border border-[#FFD4C0] p-4 space-y-2">
+          <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#C2410C]">
             Unverified Topics (Excluded Technical Interruptions)
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {unverified.map((u, idx) => (
-              <div key={idx} className="rounded-lg bg-white border border-amber-200 p-3 text-xs text-zinc-700">
-                <span className="font-bold text-zinc-900">{u.concept}</span>
+              <div key={idx} className="rounded-lg bg-white border border-[#E5E5E5] p-3 text-[13px] text-[#555555]">
+                <span className="font-semibold text-[#111111]">{u.concept}</span>
                 {u.question_numbers?.length ? ` (Q${u.question_numbers.join(", Q")})` : ""}: {u.reason}
               </div>
             ))}

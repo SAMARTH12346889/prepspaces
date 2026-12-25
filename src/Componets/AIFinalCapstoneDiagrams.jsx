@@ -81,18 +81,18 @@ export function CapstoneArchitectureExplorer() {
   const current = architectureTiers[selectedTier];
 
   return (
-    <div className="rounded-2xl border border-[#e7e3da] bg-white p-6 shadow-xs backdrop-blur-sm">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e7e3da] pb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs ">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
         <div>
-          <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
-            <Layers className="h-5 w-5 text-indigo-400" />
+          <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
+            <Layers className="h-5 w-5 text-neutral-300" />
             Interactive C4 High-Level Architecture Explorer
           </h3>
-          <p className="text-xs text-stone-600">
+          <p className="text-xs text-[#555555]">
             Click any architecture layer to inspect its component stack, data protocols, failure modes, and SLOs.
           </p>
         </div>
-        <span className="rounded-full bg-indigo-500/10 border border-indigo-500/30 px-3 py-1 text-xs font-semibold text-indigo-400">
+        <span className="rounded-full bg-[#3F3F46]/10 border border-[#3F3F46]/30 px-3 py-1 text-xs font-semibold text-neutral-300">
           7 Decoupled Tiers
         </span>
       </div>
@@ -107,22 +107,22 @@ export function CapstoneArchitectureExplorer() {
               onClick={() => setSelectedTier(key)}
               className={`rounded-xl border p-2.5 text-left transition-all ${
                 isActive
-                  ? "border-indigo-500 bg-indigo-500/20 text-stone-900 shadow-md shadow-indigo-950/40"
-                  : "border-[#e7e3da] bg-[#faf8f4]/60 text-stone-600 hover:border-[#e7e3da] hover:text-stone-800"
+                  ? "border-[#3F3F46] bg-[#3F3F46]/20 text-[#111111] shadow-md shadow-indigo-950/40"
+                  : "border-[#E5E5E5] bg-[#faf8f4]/60 text-[#555555] hover:border-[#E5E5E5] hover:text-[#111111]"
               }`}
             >
               <div className="text-[11px] font-bold uppercase tracking-wider">{key}</div>
-              <div className="text-xs font-semibold truncate text-stone-800">{item.title.split(" ")[1]}</div>
+              <div className="text-xs font-semibold truncate text-[#111111]">{item.title.split(" ")[1]}</div>
             </button>
           );
         })}
       </div>
 
       {/* Detailed Tier Display Card */}
-      <div className="mt-6 rounded-xl border border-[#e7e3da] bg-[#faf8f4]/80 p-5">
+      <div className="mt-6 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]/80 p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h4 className="text-base font-bold text-stone-900">{current.title}</h4>
-          <span className="rounded-md bg-stone-100 px-2 py-0.5 text-xs font-mono text-emerald-400">
+          <h4 className="text-base font-bold text-[#111111]">{current.title}</h4>
+          <span className="rounded-md bg-[#F4F4F5] px-2 py-0.5 text-xs font-mono text-emerald-400">
             {current.protocol}
           </span>
         </div>
@@ -130,14 +130,14 @@ export function CapstoneArchitectureExplorer() {
         <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
           <div className="space-y-3">
             <div>
-              <div className="text-xs font-medium text-stone-600">Technologies & Frameworks:</div>
-              <div className="mt-1 text-xs font-mono text-indigo-300 bg-[#faf8f4] p-2 rounded-lg border border-[#e7e3da]">
+              <div className="text-xs font-medium text-[#555555]">Technologies & Frameworks:</div>
+              <div className="mt-1 text-xs font-mono text-neutral-300 bg-[#faf8f4] p-2 rounded-lg border border-[#E5E5E5]">
                 {current.tech}
               </div>
             </div>
             <div>
-              <div className="text-xs font-medium text-stone-600">Core Engineering Responsibilities:</div>
-              <p className="mt-1 text-xs leading-relaxed text-stone-300">{current.role}</p>
+              <div className="text-xs font-medium text-[#555555]">Core Engineering Responsibilities:</div>
+              <p className="mt-1 text-xs leading-relaxed text-neutral-300">{current.role}</p>
             </div>
           </div>
 
@@ -147,7 +147,7 @@ export function CapstoneArchitectureExplorer() {
                 <AlertTriangle className="h-3.5 w-3.5" />
                 Failure Mode & Resilience Policy:
               </div>
-              <p className="mt-1 text-xs leading-relaxed text-stone-300 bg-amber-500/5 p-2 rounded-lg border border-amber-500/20">
+              <p className="mt-1 text-xs leading-relaxed text-neutral-300 bg-amber-500/5 p-2 rounded-lg border border-amber-500/20">
                 {current.failureMode}
               </p>
             </div>
@@ -261,20 +261,20 @@ export function InterviewStateMachineSimulator() {
   ];
 
   return (
-    <div className="rounded-2xl border border-[#e7e3da] bg-white p-6 shadow-xs backdrop-blur-sm">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e7e3da] pb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs ">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
         <div>
-          <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+          <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
             <Activity className="h-5 w-5 text-emerald-400" />
             Server-Authoritative 7-State FSM & Failure Recovery Simulator
           </h3>
-          <p className="text-xs text-stone-600">
+          <p className="text-xs text-[#555555]">
             Simulate normal interview progressions, upstream LLM 503 outages, and idempotent background recoveries.
           </p>
         </div>
         <button
           onClick={handleReset}
-          className="flex items-center gap-1.5 rounded-lg border border-[#e7e3da] bg-stone-100 px-3 py-1.5 text-xs font-semibold text-stone-300 hover:bg-stone-700"
+          className="flex items-center gap-1.5 rounded-lg border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1.5 text-xs font-semibold text-neutral-300 hover:bg-[#3F3F46]"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           Reset Simulator
@@ -282,7 +282,7 @@ export function InterviewStateMachineSimulator() {
       </div>
 
       {/* Visual State Pipeline */}
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-2 overflow-x-auto rounded-xl border border-[#e7e3da] bg-[#faf8f4]/70 p-3">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-2 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-[#faf8f4]/70 p-3">
         {statesList.map((state, idx) => {
           const isCurrent = currentState === state;
           const isPast = statesList.indexOf(currentState) > idx;
@@ -291,17 +291,17 @@ export function InterviewStateMachineSimulator() {
               <div
                 className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition-all ${
                   isCurrent
-                    ? "bg-emerald-500 text-stone-950 ring-2 ring-emerald-400 shadow-md shadow-xs"
+                    ? "bg-emerald-500 text-[#111111] ring-2 ring-emerald-400 shadow-md shadow-xs"
                     : isPast
-                    ? "bg-stone-100 text-stone-300"
-                    : "bg-[#faf8f4]/60 text-stone-600"
+                    ? "bg-[#F4F4F5] text-neutral-300"
+                    : "bg-[#faf8f4]/60 text-[#555555]"
                 }`}
               >
                 {isPast ? <CheckCircle2 className="h-3 w-3" /> : <div className="h-2 w-2 rounded-full bg-current" />}
                 {state}
               </div>
               {idx < statesList.length - 1 && (
-                <ArrowRight className="h-3 w-3 text-stone-700 hidden sm:block" />
+                <ArrowRight className="h-3 w-3 text-[#555555] hidden sm:block" />
               )}
             </React.Fragment>
           );
@@ -313,28 +313,28 @@ export function InterviewStateMachineSimulator() {
         <button
           disabled={currentState !== "CREATED"}
           onClick={handleStartInterview}
-          className="rounded-xl border border-[#e7e3da] bg-stone-100/80 p-3 text-left transition-all hover:border-emerald-500 disabled:opacity-30"
+          className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5]/80 p-3 text-left transition-all hover:border-emerald-500 disabled:opacity-30"
         >
-          <div className="text-xs font-bold text-stone-900">1. Start Interview</div>
-          <div className="text-[11px] text-stone-600">CREATED &rarr; ACTIVE</div>
+          <div className="text-xs font-bold text-[#111111]">1. Start Interview</div>
+          <div className="text-[11px] text-[#555555]">CREATED &rarr; ACTIVE</div>
         </button>
 
         <button
           disabled={currentState !== "ACTIVE" && currentState !== "QUESTION_PENDING"}
           onClick={handleRequestQuestion}
-          className="rounded-xl border border-[#e7e3da] bg-stone-100/80 p-3 text-left transition-all hover:border-indigo-500 disabled:opacity-30"
+          className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5]/80 p-3 text-left transition-all hover:border-[#3F3F46] disabled:opacity-30"
         >
-          <div className="text-xs font-bold text-stone-900">2. Fetch Question ({questionCount}/{maxQuestions})</div>
-          <div className="text-[11px] text-stone-600">&rarr; AWAITING_ANSWER</div>
+          <div className="text-xs font-bold text-[#111111]">2. Fetch Question ({questionCount}/{maxQuestions})</div>
+          <div className="text-[11px] text-[#555555]">&rarr; AWAITING_ANSWER</div>
         </button>
 
         <button
           disabled={currentState !== "AWAITING_ANSWER"}
           onClick={() => handleSubmitAnswer(false)}
-          className="rounded-xl border border-[#e7e3da] bg-stone-100/80 p-3 text-left transition-all hover:border-emerald-500 disabled:opacity-30"
+          className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5]/80 p-3 text-left transition-all hover:border-emerald-500 disabled:opacity-30"
         >
-          <div className="text-xs font-bold text-stone-900">3. Submit Valid Answer</div>
-          <div className="text-[11px] text-stone-600">&rarr; EVALUATING (Normal)</div>
+          <div className="text-xs font-bold text-[#111111]">3. Submit Valid Answer</div>
+          <div className="text-[11px] text-[#555555]">&rarr; EVALUATING (Normal)</div>
         </button>
 
         <button
@@ -362,7 +362,7 @@ export function InterviewStateMachineSimulator() {
         <button
           disabled={currentState !== "COMPLETED"}
           onClick={handleGenerateReport}
-          className="flex items-center gap-1.5 rounded-lg border border-indigo-500/50 bg-indigo-500/20 px-4 py-2 text-xs font-bold text-indigo-300 hover:bg-indigo-500/30 disabled:opacity-30"
+          className="flex items-center gap-1.5 rounded-lg border border-[#3F3F46]/50 bg-[#3F3F46]/20 px-4 py-2 text-xs font-bold text-neutral-300 hover:bg-[#3F3F46]/30 disabled:opacity-30"
         >
           <Sparkles className="h-3.5 w-3.5" />
           Compile Final Report & Skill Gap Roadmap
@@ -370,12 +370,12 @@ export function InterviewStateMachineSimulator() {
       </div>
 
       {/* Real-time State Log Console */}
-      <div className="mt-5 rounded-xl border border-[#e7e3da] bg-[#faf8f4] p-4 font-mono text-xs">
-        <div className="flex items-center justify-between border-b border-[#e7e3da] pb-2 text-[11px] text-stone-500">
+      <div className="mt-5 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 font-mono text-xs">
+        <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-2 text-[11px] text-[#6B6B6B]">
           <span>SERVER TRANSACTION & AUDIT LOG</span>
           <span className="text-emerald-400">STATUS: {currentState}</span>
         </div>
-        <div className="mt-2 space-y-1 text-stone-300 max-h-36 overflow-y-auto">
+        <div className="mt-2 space-y-1 text-neutral-300 max-h-36 overflow-y-auto">
           {logs.map((log, i) => (
             <div key={i} className={log.includes("CRASH") ? "text-rose-400 font-bold" : ""}>
               {log}
@@ -433,23 +433,23 @@ export function GoldenDatasetEvaluatorTool() {
   const passedGate = passedSchemaGate && passedAgreementGate;
 
   return (
-    <div className="rounded-2xl border border-[#e7e3da] bg-white p-6 shadow-xs backdrop-blur-sm">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e7e3da] pb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs ">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
         <div>
-          <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
-            <ShieldCheck className="h-5 w-5 text-indigo-400" />
+          <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
+            <ShieldCheck className="h-5 w-5 text-neutral-300" />
             Golden Dataset Evaluation & CI/CD Release Gate
           </h3>
-          <p className="text-xs text-stone-600">
+          <p className="text-xs text-[#555555]">
             Compare model pipeline configurations against a curated 200-question technical benchmark.
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-xs text-stone-600">Test Cases:</span>
+          <span className="text-xs text-[#555555]">Test Cases:</span>
           <select
             value={testCasesCount}
             onChange={(e) => setTestCasesCount(Number(e.target.value))}
-            className="rounded-lg border border-[#e7e3da] bg-stone-100 px-2.5 py-1 text-xs text-stone-900"
+            className="rounded-lg border border-[#E5E5E5] bg-[#F4F4F5] px-2.5 py-1 text-xs text-[#111111]"
           >
             <option value={50}>50 Quick Benchmark</option>
             <option value={100}>100 Standard Suite</option>
@@ -468,12 +468,12 @@ export function GoldenDatasetEvaluatorTool() {
               onClick={() => setSelectedConfig(key)}
               className={`rounded-xl border p-4 text-left transition-all ${
                 isSelected
-                  ? "border-indigo-500 bg-indigo-500/20 text-stone-900 shadow-md shadow-indigo-950/40"
-                  : "border-[#e7e3da] bg-[#faf8f4]/60 text-stone-600 hover:border-[#e7e3da] hover:text-stone-800"
+                  ? "border-[#3F3F46] bg-[#3F3F46]/20 text-[#111111] shadow-md shadow-indigo-950/40"
+                  : "border-[#E5E5E5] bg-[#faf8f4]/60 text-[#555555] hover:border-[#E5E5E5] hover:text-[#111111]"
               }`}
             >
-              <div className="text-xs font-bold text-stone-900">{config.name}</div>
-              <div className="mt-1 text-[11px] font-mono text-indigo-300">{config.model}</div>
+              <div className="text-xs font-bold text-[#111111]">{config.name}</div>
+              <div className="mt-1 text-[11px] font-mono text-neutral-300">{config.model}</div>
               <div className="mt-3 flex items-center justify-between text-xs">
                 <span>Rubric Agree:</span>
                 <span className="font-bold text-emerald-400">{config.rubricAgreement}%</span>
@@ -485,38 +485,38 @@ export function GoldenDatasetEvaluatorTool() {
 
       {/* Benchmark Metric Cards */}
       <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-5">
-        <div className="rounded-xl border border-[#e7e3da] bg-[#faf8f4] p-3">
-          <div className="text-[11px] text-stone-500">Technical Accuracy</div>
-          <div className="mt-1 text-xl font-bold text-stone-900">{current.accuracy}%</div>
-          <div className="text-[10px] text-stone-600">Target: &ge; 90%</div>
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3">
+          <div className="text-[11px] text-[#6B6B6B]">Technical Accuracy</div>
+          <div className="mt-1 text-xl font-bold text-[#111111]">{current.accuracy}%</div>
+          <div className="text-[10px] text-[#555555]">Target: &ge; 90%</div>
         </div>
 
-        <div className="rounded-xl border border-[#e7e3da] bg-[#faf8f4] p-3">
-          <div className="text-[11px] text-stone-500">JSON Schema Validity</div>
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3">
+          <div className="text-[11px] text-[#6B6B6B]">JSON Schema Validity</div>
           <div className={`mt-1 text-xl font-bold ${passedSchemaGate ? "text-emerald-400" : "text-rose-400"}`}>
             {current.schemaValidity}%
           </div>
-          <div className="text-[10px] text-stone-600">Gate: &ge; 98.0%</div>
+          <div className="text-[10px] text-[#555555]">Gate: &ge; 98.0%</div>
         </div>
 
-        <div className="rounded-xl border border-[#e7e3da] bg-[#faf8f4] p-3">
-          <div className="text-[11px] text-stone-500">Rubric Agreement</div>
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3">
+          <div className="text-[11px] text-[#6B6B6B]">Rubric Agreement</div>
           <div className={`mt-1 text-xl font-bold ${passedAgreementGate ? "text-emerald-400" : "text-rose-400"}`}>
             {current.rubricAgreement}%
           </div>
-          <div className="text-[10px] text-stone-600">Gate: &ge; 85.0%</div>
+          <div className="text-[10px] text-[#555555]">Gate: &ge; 85.0%</div>
         </div>
 
-        <div className="rounded-xl border border-[#e7e3da] bg-[#faf8f4] p-3">
-          <div className="text-[11px] text-stone-500">p95 Latency</div>
-          <div className="mt-1 text-xl font-bold text-sky-400">{current.p95Latency}s</div>
-          <div className="text-[10px] text-stone-600">Target: &lt; 10.0s</div>
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3">
+          <div className="text-[11px] text-[#6B6B6B]">p95 Latency</div>
+          <div className="mt-1 text-xl font-bold text-neutral-300">{current.p95Latency}s</div>
+          <div className="text-[10px] text-[#555555]">Target: &lt; 10.0s</div>
         </div>
 
-        <div className="rounded-xl border border-[#e7e3da] bg-[#faf8f4] p-3">
-          <div className="text-[11px] text-stone-500">Cost / Interview</div>
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3">
+          <div className="text-[11px] text-[#6B6B6B]">Cost / Interview</div>
           <div className="mt-1 text-xl font-bold text-amber-400">${current.tokenCostPerInterview}</div>
-          <div className="text-[10px] text-stone-600">10k DAU: ${(current.tokenCostPerInterview * 10000).toLocaleString()}/day</div>
+          <div className="text-[10px] text-[#555555]">10k DAU: ${(current.tokenCostPerInterview * 10000).toLocaleString()}/day</div>
         </div>
       </div>
 
@@ -537,7 +537,7 @@ export function GoldenDatasetEvaluatorTool() {
             </div>
           </div>
         </div>
-        <span className="rounded-lg bg-[#faf8f4]/80 px-3 py-1 font-mono text-xs font-bold border border-[#e7e3da]">
+        <span className="rounded-lg bg-[#faf8f4]/80 px-3 py-1 font-mono text-xs font-bold border border-[#E5E5E5]">
           {current.status}
         </span>
       </div>
@@ -575,8 +575,8 @@ export function CapstoneRubricEvaluationCalculator() {
 
   const getGrade = (score) => {
     if (score >= 90) return { label: "Exceptional (A+)", color: "text-emerald-400", desc: "Production-grade platform with measurable validation" };
-    if (score >= 80) return { label: "Excellent (A)", color: "text-indigo-400", desc: "Complete capstone with clean architecture" };
-    if (score >= 70) return { label: "Good (B)", color: "text-sky-400", desc: "Functional system with minor testing gaps" };
+    if (score >= 80) return { label: "Excellent (A)", color: "text-neutral-300", desc: "Complete capstone with clean architecture" };
+    if (score >= 70) return { label: "Good (B)", color: "text-neutral-300", desc: "Functional system with minor testing gaps" };
     if (score >= 60) return { label: "Satisfactory (C)", color: "text-amber-400", desc: "Basic requirements satisfied" };
     return { label: "Needs Improvement (F)", color: "text-rose-400", desc: "Significant architecture or testing deficiencies" };
   };
@@ -588,24 +588,24 @@ export function CapstoneRubricEvaluationCalculator() {
   };
 
   return (
-    <div className="rounded-2xl border border-[#e7e3da] bg-white p-6 shadow-xs backdrop-blur-sm">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e7e3da] pb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs ">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
         <div>
-          <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+          <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
             <Calculator className="h-5 w-5 text-amber-400" />
             100-Mark Capstone Evaluation Rubric & Defense Calculator
           </h3>
-          <p className="text-xs text-stone-600">
+          <p className="text-xs text-[#555555]">
             Interactive academic and industry assessment rubric matching the official university capstone syllabus.
           </p>
         </div>
         <div className="flex items-center gap-3">
           <div className="text-right">
-            <div className="text-xs text-stone-500">Overall Score</div>
-            <div className="text-2xl font-extrabold text-stone-900">{totalScore} / 100</div>
+            <div className="text-xs text-[#6B6B6B]">Overall Score</div>
+            <div className="text-2xl font-extrabold text-[#111111]">{totalScore} / 100</div>
           </div>
-          <div className="rounded-xl border border-[#e7e3da] bg-stone-100 px-3 py-1.5 text-center">
-            <div className="text-[10px] text-stone-600">Grade Tier</div>
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1.5 text-center">
+            <div className="text-[10px] text-[#555555]">Grade Tier</div>
             <div className={`text-xs font-bold ${grade.color}`}>{grade.label}</div>
           </div>
         </div>
@@ -614,14 +614,14 @@ export function CapstoneRubricEvaluationCalculator() {
       {/* Sliders Grid */}
       <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
         {categories.map((cat) => (
-          <div key={cat.key} className="rounded-xl border border-[#e7e3da] bg-[#faf8f4]/70 p-4">
+          <div key={cat.key} className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4]/70 p-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-stone-900">{cat.label}</span>
+              <span className="text-xs font-bold text-[#111111]">{cat.label}</span>
               <span className="font-mono text-xs font-bold text-amber-400">
                 {scores[cat.key]} / {cat.max} pts
               </span>
             </div>
-            <p className="mt-1 text-[11px] text-stone-600">{cat.desc}</p>
+            <p className="mt-1 text-[11px] text-[#555555]">{cat.desc}</p>
             <input
               type="range"
               min={0}
@@ -635,10 +635,10 @@ export function CapstoneRubricEvaluationCalculator() {
       </div>
 
       {/* Summary Interpretation Box */}
-      <div className="mt-6 rounded-xl border border-[#e7e3da] bg-[#faf8f4] p-4">
-        <div className="text-xs font-bold text-stone-300">Examiner Feedback & Readiness Verdict:</div>
-        <p className="mt-1 text-xs text-stone-600 leading-relaxed">
-          {grade.desc}. Total score of <strong className="text-stone-900">{totalScore}/100</strong> qualifies this project for the{" "}
+      <div className="mt-6 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
+        <div className="text-xs font-bold text-neutral-300">Examiner Feedback & Readiness Verdict:</div>
+        <p className="mt-1 text-xs text-[#555555] leading-relaxed">
+          {grade.desc}. Total score of <strong className="text-[#111111]">{totalScore}/100</strong> qualifies this project for the{" "}
           <strong className={grade.color}>{grade.label}</strong> tier. Ensure all 16 mandatory submission artifacts are attached before technical viva defense.
         </p>
       </div>
@@ -690,22 +690,22 @@ export function LiveVoiceTurnTakingSimulator() {
   };
 
   const stages = [
-    { id: "USER_SPEAKING", label: "1. Candidate Speaking", time: "1800ms", color: "bg-indigo-500" },
+    { id: "USER_SPEAKING", label: "1. Candidate Speaking", time: "1800ms", color: "bg-[#3F3F46]" },
     { id: "SILENCE_ENDPOINTING", label: "2. VAD Silence Detection", time: `${silenceThreshold}ms`, color: "bg-amber-500" },
-    { id: "WHISPER_STT", label: "3. Streaming Whisper STT", time: "380ms", color: "bg-sky-500" },
-    { id: "LLM_TTFT", label: "4. LLM Generation (TTFT)", time: "650ms", color: "bg-violet-500" },
+    { id: "WHISPER_STT", label: "3. Streaming Whisper STT", time: "380ms", color: "bg-[#3F3F46]" },
+    { id: "LLM_TTFT", label: "4. LLM Generation (TTFT)", time: "650ms", color: "bg-[#FF6B2C]" },
     { id: "TTS_AUDIO_STREAMING", label: "5. TTS Audio Playback", time: "2500ms", color: "bg-emerald-500" }
   ];
 
   return (
-    <div className="rounded-2xl border border-[#e7e3da] bg-white p-6 shadow-xs backdrop-blur-sm">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e7e3da] pb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs ">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
         <div>
-          <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
-            <Mic className="h-5 w-5 text-sky-400" />
+          <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
+            <Mic className="h-5 w-5 text-neutral-300" />
             Real-Time Conversational Turn-Taking & Barge-In Timeline
           </h3>
-          <p className="text-xs text-stone-600">
+          <p className="text-xs text-[#555555]">
             Simulate human-like conversational turn transitions from candidate speech to audio playback.
           </p>
         </div>
@@ -713,7 +713,7 @@ export function LiveVoiceTurnTakingSimulator() {
           <button
             disabled={isSimulating}
             onClick={runTurnTakingSimulation}
-            className="flex items-center gap-1.5 rounded-xl bg-sky-600 px-4 py-2 text-xs font-bold text-stone-900 hover:bg-sky-500 disabled:opacity-40"
+            className="flex items-center gap-1.5 rounded-xl bg-[#262626] px-4 py-2 text-xs font-bold text-[#111111] hover:bg-[#3F3F46] disabled:opacity-40"
           >
             <Play className="h-3.5 w-3.5" />
             Start Voice Turn Simulation
@@ -722,10 +722,10 @@ export function LiveVoiceTurnTakingSimulator() {
       </div>
 
       {/* Silence Threshold Slider */}
-      <div className="mt-5 rounded-xl border border-[#e7e3da] bg-[#faf8f4] p-4">
+      <div className="mt-5 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-medium text-stone-300">VAD Silence Endpointing Threshold:</span>
-          <span className="font-mono text-xs font-bold text-sky-400">{silenceThreshold}ms</span>
+          <span className="text-xs font-medium text-neutral-300">VAD Silence Endpointing Threshold:</span>
+          <span className="font-mono text-xs font-bold text-neutral-300">{silenceThreshold}ms</span>
         </div>
         <input
           type="range"
@@ -735,9 +735,9 @@ export function LiveVoiceTurnTakingSimulator() {
           disabled={isSimulating}
           value={silenceThreshold}
           onChange={(e) => setSilenceThreshold(Number(e.target.value))}
-          className="mt-2 w-full accent-sky-500"
+          className="mt-2 w-full accent-[#555555]"
         />
-        <div className="mt-1 flex justify-between text-[10px] text-stone-500">
+        <div className="mt-1 flex justify-between text-[10px] text-[#6B6B6B]">
           <span>800ms (Aggressive / Cuts Off Thinking)</span>
           <span>1500ms (Optimal for Technical Interviews)</span>
           <span>2500ms (High Latency)</span>
@@ -753,8 +753,8 @@ export function LiveVoiceTurnTakingSimulator() {
               key={stage.id}
               className={`rounded-xl border p-3.5 text-center transition-all ${
                 isActive
-                  ? `${stage.color} text-stone-900 shadow-lg ring-2 ring-white scale-105`
-                  : "border-[#e7e3da] bg-[#faf8f4] text-stone-500"
+                  ? `${stage.color} text-[#111111] shadow-lg ring-2 ring-white scale-105`
+                  : "border-[#E5E5E5] bg-[#faf8f4] text-[#6B6B6B]"
               }`}
             >
               <div className="text-[11px] font-bold">{stage.label}</div>
@@ -765,10 +765,10 @@ export function LiveVoiceTurnTakingSimulator() {
       </div>
 
       {/* Barge-In Trigger Control */}
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#e7e3da] bg-[#faf8f4] p-4">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
         <div>
-          <div className="text-xs font-bold text-stone-900">Conversational Barge-In Interruption:</div>
-          <div className="text-[11px] text-stone-600">
+          <div className="text-xs font-bold text-[#111111]">Conversational Barge-In Interruption:</div>
+          <div className="text-[11px] text-[#555555]">
             Interrupt the AI during audio playback (Stage 5) to test sub-15ms cancellation.
           </div>
         </div>

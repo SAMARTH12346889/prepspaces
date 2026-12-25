@@ -819,14 +819,14 @@ export default function BlockchainDEXLending() {
   }, [checkedCount, checklistItems.length]);
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-neutral-900 pb-28 sm:pb-36 selection:bg-amber-200 overflow-x-hidden">
+    <div className="min-h-screen bg-[#FAFAFA] text-neutral-900 pb-28 sm:pb-36 selection:bg-amber-200 overflow-x-hidden">
       <ModuleNav track="blockchain" currentModuleId="dex-lending" />
       {/* Module Mode & Tabs Bar */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 mt-1 sm:mt-2">
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#e7e3da] rounded-2xl p-2.5 sm:p-3 shadow-2xs backdrop-blur-md">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#E5E5E5] rounded-2xl p-2.5 sm:p-3 shadow-2xs ">
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 pl-1 hidden sm:inline">View Mode:</span>
-            <div className="flex items-center gap-1 bg-[#f6f4ee] p-1 rounded-xl border border-[#e7e3da] text-xs font-bold">
+            <div className="flex items-center gap-1 bg-[#FAFAFA] p-1 rounded-xl border border-[#E5E5E5] text-xs font-bold">
               <button
                 type="button"
                 onClick={() => setActiveTab("theory")}
@@ -882,7 +882,7 @@ export default function BlockchainDEXLending() {
       {/* 4 LIVE INTERACTIVE PROTOCOL SIMULATORS                         */}
       {/* ============================================================== */}
       <section className="mt-14 space-y-12">
-        <div className="border-b border-[#e7e3da] pb-4">
+        <div className="border-b border-[#E5E5E5] pb-4">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-700">
             <Activity className="w-4 h-4" />
             <span>Interactive Protocol Lab</span>
@@ -896,8 +896,8 @@ export default function BlockchainDEXLending() {
         </div>
 
         {/* SIMULATOR 1: DUAL DEX ENGINE (ORDER BOOK VS AMM) */}
-        <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-sm">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e7e3da] pb-4 mb-6">
+        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4 mb-6">
             <div>
               <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
                 Simulator 01
@@ -909,7 +909,7 @@ export default function BlockchainDEXLending() {
                 Compare discrete bid-ask limit order matching against algorithmic pooled liquidity (x · y = k).
               </p>
             </div>
-            <div className="flex items-center bg-[#f6f4ee] p-1 rounded-xl border border-[#e7e3da] text-xs font-bold">
+            <div className="flex items-center bg-[#FAFAFA] p-1 rounded-xl border border-[#E5E5E5] text-xs font-bold">
               <button
                 onClick={() => setDexModel("amm")}
                 className={`px-3 py-1.5 rounded-lg transition ${
@@ -934,7 +934,7 @@ export default function BlockchainDEXLending() {
               {/* Controls */}
               <div className="lg:col-span-6 space-y-4">
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="p-3 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+                  <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="text-xs text-neutral-500 font-medium">Pool Reserve A (ETH)</span>
                     <div className="flex items-center justify-between mt-1">
                       <span className="text-base font-bold text-neutral-900 font-mono">{ammReserveETH.toFixed(2)} ETH</span>
@@ -946,7 +946,7 @@ export default function BlockchainDEXLending() {
                       </button>
                     </div>
                   </div>
-                  <div className="p-3 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+                  <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="text-xs text-neutral-500 font-medium">Pool Reserve B (USDC)</span>
                     <div className="flex items-center justify-between mt-1">
                       <span className="text-base font-bold text-neutral-900 font-mono">${ammReserveUSDC.toLocaleString(undefined, {maximumFractionDigits: 0})}</span>
@@ -982,7 +982,7 @@ export default function BlockchainDEXLending() {
                     <select
                       value={ammFeeTier}
                       onChange={(e) => setAmmFeeTier(parseFloat(e.target.value))}
-                      className="w-full mt-1 p-2 rounded-lg border border-[#e7e3da] bg-[#f6f4ee] text-xs font-semibold font-mono"
+                      className="w-full mt-1 p-2 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-xs font-semibold font-mono"
                     >
                       <option value="0.0005">0.05% (Stable / Bluechip)</option>
                       <option value="0.003">0.30% (Standard Uniswap V2)</option>
@@ -994,7 +994,7 @@ export default function BlockchainDEXLending() {
                     <select
                       value={ammSlippage}
                       onChange={(e) => setAmmSlippage(parseFloat(e.target.value))}
-                      className="w-full mt-1 p-2 rounded-lg border border-[#e7e3da] bg-[#f6f4ee] text-xs font-semibold font-mono"
+                      className="w-full mt-1 p-2 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-xs font-semibold font-mono"
                     >
                       <option value="0.001">0.1% (Strict)</option>
                       <option value="0.005">0.5% (Default)</option>
@@ -1014,9 +1014,9 @@ export default function BlockchainDEXLending() {
               </div>
 
               {/* Real-time Math Output */}
-              <div className="lg:col-span-6 bg-[#f6f4ee] p-5 rounded-xl border border-[#e7e3da] flex flex-col justify-between">
+              <div className="lg:col-span-6 bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5] flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between border-b border-[#e7e3da] pb-3">
+                  <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
                     <span className="text-xs font-bold text-neutral-700 uppercase tracking-wide">Swap Execution Metrics</span>
                     <span className="text-xs font-mono font-semibold text-neutral-500">
                       k = {(ammReserveETH * ammReserveUSDC).toLocaleString(undefined, {maximumFractionDigits: 0})}
@@ -1048,7 +1048,7 @@ export default function BlockchainDEXLending() {
                       <span className="text-neutral-600">Trading Fee (LP cut):</span>
                       <span className="text-neutral-700">${calculatedAmmOut.feePaid.toFixed(2)} USDC</span>
                     </div>
-                    <div className="flex justify-between items-center pt-2 border-t border-[#e7e3da]">
+                    <div className="flex justify-between items-center pt-2 border-t border-[#E5E5E5]">
                       <span className="text-neutral-700 font-semibold">Guaranteed Minimum (Slippage):</span>
                       <span className="font-bold text-amber-900">
                         ${calculatedAmmOut.minReceived.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})} USDC
@@ -1057,7 +1057,7 @@ export default function BlockchainDEXLending() {
                   </div>
                 </div>
 
-                <div className="mt-4 p-3 bg-white rounded-lg border border-[#e7e3da] text-[11px] text-neutral-600">
+                <div className="mt-4 p-3 bg-white rounded-lg border border-[#E5E5E5] text-[11px] text-neutral-600">
                   <span className="font-bold text-neutral-900">Solidity Equation:</span>
                   <div className="font-mono text-amber-800 mt-0.5">
                     Δy = (y · Δx · {((1 - ammFeeTier) * 1000).toFixed(0)}) / (x · 1000 + Δx · {((1 - ammFeeTier) * 1000).toFixed(0)})
@@ -1068,8 +1068,8 @@ export default function BlockchainDEXLending() {
           ) : (
             /* Order Book View */
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-              <div className="md:col-span-7 bg-[#f6f4ee] p-4 rounded-xl border border-[#e7e3da]">
-                <div className="flex justify-between items-center border-b border-[#e7e3da] pb-2 mb-3">
+              <div className="md:col-span-7 bg-[#FAFAFA] p-4 rounded-xl border border-[#E5E5E5]">
+                <div className="flex justify-between items-center border-b border-[#E5E5E5] pb-2 mb-3">
                   <span className="text-xs font-bold text-neutral-700 uppercase tracking-wide">Live ETH/USDC Order Ladder</span>
                   <span className="text-xs font-mono font-bold text-amber-800">
                     Spread: ${obSpread.toFixed(2)} ({((obSpread / 2000) * 100).toFixed(2)}%)
@@ -1092,7 +1092,7 @@ export default function BlockchainDEXLending() {
                   ))}
 
                   {/* Spread indicator */}
-                  <div className="py-2 text-center text-xs font-bold text-neutral-500 bg-white border-y border-dashed border-[#e7e3da] my-2">
+                  <div className="py-2 text-center text-xs font-bold text-neutral-500 bg-white border-y border-dashed border-[#E5E5E5] my-2">
                     --- Mid Market Spread: $2,000.00 ---
                   </div>
 
@@ -1113,12 +1113,12 @@ export default function BlockchainDEXLending() {
               </div>
 
               <div className="md:col-span-5 space-y-4">
-                <div className="p-4 bg-[#f6f4ee] rounded-xl border border-[#e7e3da] space-y-3">
+                <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-3">
                   <h4 className="text-xs font-bold text-neutral-900 uppercase tracking-wide">Order Book Mechanics</h4>
                   <p className="text-xs text-neutral-600 leading-relaxed">
                     Unlike AMMs, order books match orders between active buyers and sellers. Best Ask is <strong>$2,002</strong>, Best Bid is <strong>$1,998</strong>.
                   </p>
-                  <div className="p-2.5 bg-white rounded-lg border border-[#e7e3da] text-xs font-mono">
+                  <div className="p-2.5 bg-white rounded-lg border border-[#E5E5E5] text-xs font-mono">
                     <span className="text-neutral-500">Spread Formula:</span>
                     <div className="font-bold text-neutral-900 mt-0.5">Spread = Lowest Ask - Highest Bid</div>
                     <div className="text-amber-800 font-bold mt-0.5">$2,002 - $1,998 = $4.00</div>
@@ -1133,8 +1133,8 @@ export default function BlockchainDEXLending() {
         </div>
 
         {/* SIMULATOR 2: UNISWAP V3 CONCENTRATED LIQUIDITY */}
-        <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-sm">
-          <div className="border-b border-[#e7e3da] pb-4 mb-6">
+        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+          <div className="border-b border-[#E5E5E5] pb-4 mb-6">
             <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
               Simulator 02
             </span>
@@ -1235,7 +1235,7 @@ export default function BlockchainDEXLending() {
             </div>
 
             {/* V3 Metrics Breakdown */}
-            <div className="lg:col-span-6 bg-[#f6f4ee] p-5 rounded-xl border border-[#e7e3da] flex flex-col justify-between">
+            <div className="lg:col-span-6 bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5] flex flex-col justify-between">
               <div>
                 <span className="text-xs font-bold text-neutral-700 uppercase tracking-wide">Liquidity Composition & Efficiency</span>
                 <div className="mt-4 space-y-3 font-mono text-xs">
@@ -1265,18 +1265,18 @@ export default function BlockchainDEXLending() {
                     ></div>
                     <div
                       style={{ width: `${calculatedV3.usdcRatio}%` }}
-                      className="bg-blue-600 h-full transition-all duration-300"
+                      className="bg-[#262626] h-full transition-all duration-300"
                       title="USDC"
                     ></div>
                   </div>
                   <div className="flex justify-between text-[10px] text-neutral-500 font-mono mt-1">
                     <span className="text-amber-800 font-bold">ETH: {calculatedV3.ethRatio.toFixed(0)}%</span>
-                    <span className="text-blue-800 font-bold">USDC: {calculatedV3.usdcRatio.toFixed(0)}%</span>
+                    <span className="text-[#111111] font-bold">USDC: {calculatedV3.usdcRatio.toFixed(0)}%</span>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-4 p-3 bg-white rounded-lg border border-[#e7e3da] text-[11px] text-neutral-600">
+              <div className="mt-4 p-3 bg-white rounded-lg border border-[#E5E5E5] text-[11px] text-neutral-600">
                 <span className="font-bold text-neutral-900">Tick Formula:</span>
                 <span className="font-mono text-amber-800 ml-1">P(i) = 1.0001^tick</span>
                 <div className="text-[10px] text-neutral-500 mt-1">
@@ -1288,8 +1288,8 @@ export default function BlockchainDEXLending() {
         </div>
 
         {/* SIMULATOR 3: MULTI-HOP ROUTE OPTIMIZER */}
-        <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-sm">
-          <div className="border-b border-[#e7e3da] pb-4 mb-6">
+        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+          <div className="border-b border-[#E5E5E5] pb-4 mb-6">
             <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
               Simulator 03
             </span>
@@ -1319,20 +1319,20 @@ export default function BlockchainDEXLending() {
                 />
               </div>
 
-              <div className="p-4 bg-[#f6f4ee] rounded-xl border border-[#e7e3da] space-y-3">
+              <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-3">
                 <div className="text-xs font-bold text-neutral-800 uppercase">Available DEX Liquidity Pools</div>
                 <div className="grid grid-cols-3 gap-2 font-mono text-[11px]">
-                  <div className="p-2 bg-white rounded border border-[#e7e3da]">
+                  <div className="p-2 bg-white rounded border border-[#E5E5E5]">
                     <div className="font-bold text-neutral-900">Pool A/B (WBTC/ETH)</div>
                     <div className="text-neutral-500 text-[10px]">Deep Liquidity</div>
                     <div className="text-emerald-700 font-semibold mt-1">1 WBTC = 30 ETH</div>
                   </div>
-                  <div className="p-2 bg-white rounded border border-[#e7e3da]">
+                  <div className="p-2 bg-white rounded border border-[#E5E5E5]">
                     <div className="font-bold text-neutral-900">Pool B/C (ETH/DAI)</div>
                     <div className="text-neutral-500 text-[10px]">Deep Liquidity</div>
                     <div className="text-emerald-700 font-semibold mt-1">1 ETH = 2,000 DAI</div>
                   </div>
-                  <div className="p-2 bg-white rounded border border-[#e7e3da]">
+                  <div className="p-2 bg-white rounded border border-[#E5E5E5]">
                     <div className="font-bold text-neutral-900">Pool A/C (WBTC/DAI)</div>
                     <div className="text-rose-600 text-[10px]">Thin / High Impact</div>
                     <div className="text-amber-700 font-semibold mt-1">Direct Pool</div>
@@ -1347,7 +1347,7 @@ export default function BlockchainDEXLending() {
               <div className={`p-4 rounded-xl border transition ${
                 calculatedRoute.bestRoute === "direct"
                   ? "bg-emerald-50/60 border-emerald-300 ring-1 ring-emerald-400"
-                  : "bg-white border-[#e7e3da]"
+                  : "bg-white border-[#E5E5E5]"
               }`}>
                 <div className="flex justify-between items-center">
                   <div className="flex items-center gap-2">
@@ -1375,7 +1375,7 @@ export default function BlockchainDEXLending() {
               <div className={`p-4 rounded-xl border transition ${
                 calculatedRoute.bestRoute === "multihop"
                   ? "bg-emerald-50/60 border-emerald-300 ring-1 ring-emerald-400"
-                  : "bg-white border-[#e7e3da]"
+                  : "bg-white border-[#E5E5E5]"
               }`}>
                 <div className="flex justify-between items-center">
                   <div className="flex items-center gap-2">
@@ -1403,8 +1403,8 @@ export default function BlockchainDEXLending() {
         </div>
 
         {/* SIMULATOR 4: LENDING, COLLATERAL & LIQUIDATION ENGINE */}
-        <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-sm">
-          <div className="border-b border-[#e7e3da] pb-4 mb-6">
+        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+          <div className="border-b border-[#E5E5E5] pb-4 mb-6">
             <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
               Simulator 04
             </span>
@@ -1429,7 +1429,7 @@ export default function BlockchainDEXLending() {
                       max="50"
                       value={lendingEthCollateral}
                       onChange={(e) => setLendingEthCollateral(Math.max(1, parseFloat(e.target.value) || 0))}
-                      className="w-full p-2 rounded-lg border border-[#e7e3da] font-mono text-xs font-bold"
+                      className="w-full p-2 rounded-lg border border-[#E5E5E5] font-mono text-xs font-bold"
                     />
                     <span className="text-xs font-mono text-neutral-500">ETH</span>
                   </div>
@@ -1445,7 +1445,7 @@ export default function BlockchainDEXLending() {
                       step="500"
                       value={lendingUsdcDebt}
                       onChange={(e) => setLendingUsdcDebt(Math.max(0, parseFloat(e.target.value) || 0))}
-                      className="w-full p-2 rounded-lg border border-[#e7e3da] font-mono text-xs font-bold"
+                      className="w-full p-2 rounded-lg border border-[#E5E5E5] font-mono text-xs font-bold"
                     />
                     <span className="text-xs font-mono text-neutral-500">USDC</span>
                   </div>
@@ -1496,9 +1496,9 @@ export default function BlockchainDEXLending() {
             </div>
 
             {/* Real-time Health Factor & Risk Dashboard */}
-            <div className="lg:col-span-6 bg-[#f6f4ee] p-5 rounded-xl border border-[#e7e3da] flex flex-col justify-between">
+            <div className="lg:col-span-6 bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5] flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between border-b border-[#e7e3da] pb-3">
+                <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
                   <span className="text-xs font-bold text-neutral-700 uppercase tracking-wide">Position Solvency Risk</span>
                   <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded ${
                     calculatedLending.healthFactor < 1.0
@@ -1550,7 +1550,7 @@ export default function BlockchainDEXLending() {
                     </span>
                   </div>
 
-                  <div className="flex justify-between items-center pt-2 border-t border-[#e7e3da]">
+                  <div className="flex justify-between items-center pt-2 border-t border-[#E5E5E5]">
                     <span className="text-neutral-700 font-semibold">Liquidation Boundary Price:</span>
                     <span className="font-bold text-amber-900 font-mono">
                       ${calculatedLending.liquidationPriceBoundary.toFixed(2)} / ETH
@@ -1560,7 +1560,7 @@ export default function BlockchainDEXLending() {
               </div>
 
               {/* Compound vs Aave Accounting Insight */}
-              <div className="mt-4 grid grid-cols-2 gap-2 text-[10px] font-mono bg-white p-3 rounded-lg border border-[#e7e3da]">
+              <div className="mt-4 grid grid-cols-2 gap-2 text-[10px] font-mono bg-white p-3 rounded-lg border border-[#E5E5E5]">
                 <div>
                   <span className="font-bold text-neutral-900">Compound V2 cTokens:</span>
                   <div className="text-neutral-500 mt-0.5">Static balance, exchange rate increases:</div>
@@ -1585,7 +1585,7 @@ export default function BlockchainDEXLending() {
       {/* SECTION 1: DEX ARCHITECTURE                                     */}
       {/* ============================================================== */}
       <section className="space-y-6">
-        <div className="border-b border-[#e7e3da] pb-3">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <span className="text-xs font-mono font-bold uppercase text-amber-700 tracking-wider">
             Section 01
           </span>
@@ -1613,7 +1613,7 @@ export default function BlockchainDEXLending() {
             <li><strong>Transaction Execution Logic:</strong> Reentrancy-guarded execution routines transferring tokens and enforcing invariants.</li>
           </ul>
 
-          <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da] space-y-2">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <h4 className="text-xs font-bold text-neutral-900 uppercase">Worked Example: 100 USDC for ETH Swap Lifecycle</h4>
             <p className="text-xs text-neutral-700">When a user executes a swap of 100 USDC for ETH, the DEX executes a 10-step sequence:</p>
             <ol className="list-decimal pl-5 space-y-1 text-xs font-mono text-neutral-800">
@@ -1632,12 +1632,12 @@ export default function BlockchainDEXLending() {
 
           <h3 className="text-base font-bold text-neutral-900 mt-6">1.2 DEX Architectural Components</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-4 rounded-xl bg-white border border-[#e7e3da] space-y-2">
+            <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-2">
               <span className="text-xs font-bold text-amber-800 uppercase">A. Factory Contract</span>
               <p className="text-xs text-neutral-600">
                 The authoritative registry of all deployed trading pairs. Uses deterministic deployment via CREATE2 to allow clients to compute pair addresses off-chain without state queries.
               </p>
-              <pre className="p-2.5 bg-[#f6f4ee] rounded-lg text-[11px] font-mono text-neutral-800 overflow-x-auto border border-[#e7e3da]">
+              <pre className="p-2.5 bg-[#FAFAFA] rounded-lg text-[11px] font-mono text-neutral-800 overflow-x-auto border border-[#E5E5E5]">
 {`function createPair(
   address tokenA, 
   address tokenB
@@ -1648,12 +1648,12 @@ export default function BlockchainDEXLending() {
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-white border border-[#e7e3da] space-y-2">
+            <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-2">
               <span className="text-xs font-bold text-amber-800 uppercase">B. Pair Contract</span>
               <p className="text-xs text-neutral-600">
                 Custodies actual ERC-20 reserves for a specific two-token pool. Enforces mathematical invariants, executes flash swaps, collects LP fees, and mints/burns LP receipt tokens.
               </p>
-              <div className="p-2.5 bg-[#f6f4ee] rounded-lg text-[11px] font-mono text-neutral-800 border border-[#e7e3da]">
+              <div className="p-2.5 bg-[#FAFAFA] rounded-lg text-[11px] font-mono text-neutral-800 border border-[#E5E5E5]">
                 ETH / USDC Pair Contract<br/>
                 ├── ETH Reserve (uint112)<br/>
                 ├── USDC Reserve (uint112)<br/>
@@ -1662,7 +1662,7 @@ export default function BlockchainDEXLending() {
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-white border border-[#e7e3da] space-y-2">
+            <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-2">
               <span className="text-xs font-bold text-amber-800 uppercase">C. Router Contract</span>
               <p className="text-xs text-neutral-600">
                 Stateless coordinator for user interactions. Pulls tokens via transferFrom, wraps native ETH to WETH, performs multi-hop path execution, and enforces slippage (amountOutMin) and deadline checks.
@@ -1672,7 +1672,7 @@ export default function BlockchainDEXLending() {
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-white border border-[#e7e3da] space-y-2">
+            <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-2">
               <span className="text-xs font-bold text-amber-800 uppercase">D. Frontend DApp</span>
               <p className="text-xs text-neutral-600">
                 Client interface built with React, Ethers.js, or Viem. Computes local quotes, tracks user token approvals, listens to WebSocket block updates, and estimates network gas fees.
@@ -1681,7 +1681,7 @@ export default function BlockchainDEXLending() {
           </div>
 
           <h3 className="text-base font-bold text-neutral-900 mt-6">1.3 Complete DEX Execution Architecture</h3>
-          <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <pre className="text-[11px] sm:text-xs font-mono text-neutral-800 overflow-x-auto leading-relaxed">
 {`+-------------------------------------------------------+
 |                    React Frontend                     |
@@ -1728,7 +1728,7 @@ export default function BlockchainDEXLending() {
       {/* SECTION 2: ORDER BOOK VS AMM MODELS                            */}
       {/* ============================================================== */}
       <section className="space-y-6">
-        <div className="border-b border-[#e7e3da] pb-3">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <span className="text-xs font-mono font-bold uppercase text-amber-700 tracking-wider">
             Section 02
           </span>
@@ -1748,8 +1748,8 @@ export default function BlockchainDEXLending() {
 
           {/* Spread Table */}
           <div className="overflow-x-auto">
-            <table className="w-full text-xs text-left border border-[#e7e3da] rounded-xl overflow-hidden">
-              <thead className="bg-[#f6f4ee] text-neutral-700 font-bold border-b border-[#e7e3da]">
+            <table className="w-full text-xs text-left border border-[#E5E5E5] rounded-xl overflow-hidden">
+              <thead className="bg-[#FAFAFA] text-neutral-700 font-bold border-b border-[#E5E5E5]">
                 <tr>
                   <th className="p-3">Bid Quantity</th>
                   <th className="p-3">Bid Price (Bids)</th>
@@ -1757,14 +1757,14 @@ export default function BlockchainDEXLending() {
                   <th className="p-3">Ask Quantity</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e7e3da] font-mono">
+              <tbody className="divide-y divide-[#E5E5E5] font-mono">
                 <tr className="bg-white">
                   <td className="p-3 text-emerald-700">5 ETH</td>
                   <td className="p-3 text-emerald-800 font-bold">$1,998</td>
                   <td className="p-3 text-rose-800 font-bold">$2,002</td>
                   <td className="p-3 text-rose-700">3 ETH</td>
                 </tr>
-                <tr className="bg-[#f6f4ee]/50">
+                <tr className="bg-[#FAFAFA]/50">
                   <td className="p-3 text-emerald-700">10 ETH</td>
                   <td className="p-3 text-emerald-800 font-bold">$1,995</td>
                   <td className="p-3 text-rose-800 font-bold">$2,005</td>
@@ -1780,7 +1780,7 @@ export default function BlockchainDEXLending() {
             </table>
           </div>
 
-          <div className="p-3 bg-[#f6f4ee] rounded-lg border border-[#e7e3da] text-xs font-mono">
+          <div className="p-3 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5] text-xs font-mono">
             <span className="font-bold text-neutral-900">Bid-Ask Spread Calculation:</span>
             <div className="mt-1 text-amber-800 font-bold">
               Spread = Lowest Ask - Highest Bid = $2,002 - $1,998 = $4.00
@@ -1816,21 +1816,21 @@ export default function BlockchainDEXLending() {
 
           <h3 className="text-base font-bold text-neutral-900 mt-6">2.3 Comprehensive Comparison</h3>
           <div className="overflow-x-auto">
-            <table className="w-full text-xs text-left border border-[#e7e3da] rounded-xl overflow-hidden">
-              <thead className="bg-[#f6f4ee] text-neutral-700 font-bold border-b border-[#e7e3da]">
+            <table className="w-full text-xs text-left border border-[#E5E5E5] rounded-xl overflow-hidden">
+              <thead className="bg-[#FAFAFA] text-neutral-700 font-bold border-b border-[#E5E5E5]">
                 <tr>
                   <th className="p-3">Feature</th>
                   <th className="p-3">Order Book DEX</th>
                   <th className="p-3">AMM DEX</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e7e3da]">
+              <tbody className="divide-y divide-[#E5E5E5]">
                 <tr className="bg-white">
                   <td className="p-3 font-bold text-neutral-900">Pricing Engine</td>
                   <td className="p-3 text-neutral-600">Discrete bid/ask limit quotes</td>
                   <td className="p-3 text-neutral-600">Deterministic mathematical invariant (e.g. x · y = k)</td>
                 </tr>
-                <tr className="bg-[#f6f4ee]/50">
+                <tr className="bg-[#FAFAFA]/50">
                   <td className="p-3 font-bold text-neutral-900">Liquidity Source</td>
                   <td className="p-3 text-neutral-600">Active trader limit orders</td>
                   <td className="p-3 text-neutral-600">Passive liquidity provider pooled deposits</td>
@@ -1840,7 +1840,7 @@ export default function BlockchainDEXLending() {
                   <td className="p-3 text-neutral-600">Matching engine (off-chain or on-chain)</td>
                   <td className="p-3 text-neutral-600">Autonomous smart contract calculations</td>
                 </tr>
-                <tr className="bg-[#f6f4ee]/50">
+                <tr className="bg-[#FAFAFA]/50">
                   <td className="p-3 font-bold text-neutral-900">Price Control</td>
                   <td className="p-3 text-neutral-600">Exact limit orders</td>
                   <td className="p-3 text-neutral-600">Slippage constraints (amountOutMin)</td>
@@ -1850,7 +1850,7 @@ export default function BlockchainDEXLending() {
                   <td className="p-3 text-neutral-600">Professional algorithmic market makers</td>
                   <td className="p-3 text-neutral-600">Any token holder (permissionless LPs)</td>
                 </tr>
-                <tr className="bg-[#f6f4ee]/50">
+                <tr className="bg-[#FAFAFA]/50">
                   <td className="p-3 font-bold text-neutral-900">Gas Complexity</td>
                   <td className="p-3 text-neutral-600">High (O(log n) tree inserts & cancellations)</td>
                   <td className="p-3 text-neutral-600">Low and constant O(1) storage updates</td>
@@ -1860,7 +1860,7 @@ export default function BlockchainDEXLending() {
                   <td className="p-3 text-neutral-600">Continuous order book matching</td>
                   <td className="p-3 text-neutral-600">Reserve ratio adjusted by arbitrageurs</td>
                 </tr>
-                <tr className="bg-[#f6f4ee]/50">
+                <tr className="bg-[#FAFAFA]/50">
                   <td className="p-3 font-bold text-neutral-900">Primary Use Case</td>
                   <td className="p-3 text-neutral-600">Institutional, high-frequency pairs</td>
                   <td className="p-3 text-neutral-600">Long-tail token trading & permissionless swaps</td>
@@ -1880,7 +1880,7 @@ export default function BlockchainDEXLending() {
       {/* SECTION 3: CONSTANT PRODUCT FORMULA                            */}
       {/* ============================================================== */}
       <section className="space-y-6">
-        <div className="border-b border-[#e7e3da] pb-3">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <span className="text-xs font-mono font-bold uppercase text-amber-700 tracking-wider">
             Section 03
           </span>
@@ -1897,7 +1897,7 @@ export default function BlockchainDEXLending() {
           <p>
             The constant product formula states that the product of token reserves within a pool must remain invariant across swaps (excluding fees):
           </p>
-          <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da] text-xs font-mono text-center font-bold text-neutral-900">
+          <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] text-xs font-mono text-center font-bold text-neutral-900">
             x · y = k
           </div>
           <p className="text-xs">
@@ -1905,7 +1905,7 @@ export default function BlockchainDEXLending() {
           </p>
 
           <h3 className="text-base font-bold text-neutral-900 mt-6">3.2 Step-by-Step Derivation of the Swap Formula</h3>
-          <div className="p-4 rounded-xl bg-white border border-[#e7e3da] space-y-2 text-xs font-mono">
+          <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-2 text-xs font-mono">
             <p className="font-bold text-neutral-900 font-sans">Scenario: Pool contains 10 ETH and 20,000 USDC. A trader deposits 1 ETH.</p>
             <div className="space-y-1 text-neutral-700">
               <div>Initial Reserves: x = 10 ETH, y = 20,000 USDC</div>
@@ -1920,7 +1920,7 @@ export default function BlockchainDEXLending() {
 
           <h3 className="text-base font-bold text-neutral-900 mt-6">3.3 General Swap Formula</h3>
           <p>General fee-free output formula:</p>
-          <div className="p-2.5 bg-[#f6f4ee] rounded-lg font-mono text-xs border border-[#e7e3da]">
+          <div className="p-2.5 bg-[#FAFAFA] rounded-lg font-mono text-xs border border-[#E5E5E5]">
             Δy = (y · Δx) / (x + Δx)
           </div>
           <p className="mt-2">Incorporating a trading fee <code>f = 0.003</code> (0.3%):</p>
@@ -1929,7 +1929,7 @@ export default function BlockchainDEXLending() {
           </div>
 
           <h3 className="text-base font-bold text-neutral-900 mt-6">3.4 Solidity Implementation with Integer Arithmetic</h3>
-          <pre className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da] text-xs font-mono text-neutral-800 overflow-x-auto">
+          <pre className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs font-mono text-neutral-800 overflow-x-auto">
 {`function getAmountOut(
     uint256 amountIn,
     uint256 reserveIn,
@@ -1954,7 +1954,7 @@ export default function BlockchainDEXLending() {
           <p className="text-xs text-neutral-600">
             In Uniswap V2, trading fees are retained inside the pool reserves. Therefore, after every swap, <code>k</code> actually increases slightly rather than remaining strictly constant. Production contracts must verify the actual post-swap balances:
           </p>
-          <div className="p-3 bg-[#f6f4ee] rounded-lg border border-[#e7e3da] text-xs font-mono">
+          <div className="p-3 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5] text-xs font-mono">
             (balance0 · 1000 - amount0In · 3) · (balance1 · 1000 - amount1In · 3) &gt;= reserve0 · reserve1 · 1000²
           </div>
         </div>
@@ -1964,7 +1964,7 @@ export default function BlockchainDEXLending() {
       {/* SECTION 4: UNISWAP V2 FUNDAMENTALS                             */}
       {/* ============================================================== */}
       <section className="space-y-6">
-        <div className="border-b border-[#e7e3da] pb-3">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <span className="text-xs font-mono font-bold uppercase text-amber-700 tracking-wider">
             Section 04
           </span>
@@ -1983,7 +1983,7 @@ export default function BlockchainDEXLending() {
           </p>
 
           <h3 className="text-base font-bold text-neutral-900 mt-6">4.2 Pair Contract Storage & Variables</h3>
-          <pre className="p-3.5 bg-[#f6f4ee] rounded-xl border border-[#e7e3da] text-xs font-mono text-neutral-800 overflow-x-auto">
+          <pre className="p-3.5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] text-xs font-mono text-neutral-800 overflow-x-auto">
 {`uint112 private reserve0;           // Packed into single 32-byte storage slot
 uint112 private reserve1;           // Leaves 32 bits for timestamp
 uint32  private blockTimestampLast; // Used for cumulative TWAP oracle pricing`}
@@ -1998,7 +1998,7 @@ uint32  private blockTimestampLast; // Used for cumulative TWAP oracle pricing`}
           <p>
             Liquidity Provider (LP) tokens are ERC-20 tokens representing fractional ownership of the pool. If a pool has 1,000 total LP tokens and Alice holds 100 LP tokens, her pool ownership is:
           </p>
-          <div className="p-2.5 bg-[#f6f4ee] rounded-lg font-mono text-xs border border-[#e7e3da]">
+          <div className="p-2.5 bg-[#FAFAFA] rounded-lg font-mono text-xs border border-[#E5E5E5]">
             Ownership = (100 / 1000) · 100% = 10%
           </div>
           <p className="text-xs mt-1">
@@ -2017,7 +2017,7 @@ uint32  private blockTimestampLast; // Used for cumulative TWAP oracle pricing`}
           </p>
 
           <h3 className="text-base font-bold text-neutral-900 mt-6">4.6 Subsequent LP Minting</h3>
-          <div className="p-3 bg-[#f6f4ee] rounded-lg border border-[#e7e3da] text-xs font-mono">
+          <div className="p-3 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5] text-xs font-mono">
             LiquidityMinted = min( (amount0 · totalSupply) / reserve0, (amount1 · totalSupply) / reserve1 )
           </div>
           <p className="text-xs mt-2">
@@ -2041,7 +2041,7 @@ uint32  private blockTimestampLast; // Used for cumulative TWAP oracle pricing`}
       {/* SECTION 5: UNISWAP V3 CONCENTRATED LIQUIDITY                   */}
       {/* ============================================================== */}
       <section className="space-y-6">
-        <div className="border-b border-[#e7e3da] pb-3">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <span className="text-xs font-mono font-bold uppercase text-amber-700 tracking-wider">
             Section 05
           </span>
@@ -2068,7 +2068,7 @@ uint32  private blockTimestampLast; // Used for cumulative TWAP oracle pricing`}
           <p>
             Uniswap V3 discretizes continuous price space into discrete boundaries called <strong>ticks</strong>:
           </p>
-          <div className="p-2.5 bg-[#f6f4ee] rounded-lg font-mono text-xs border border-[#e7e3da]">
+          <div className="p-2.5 bg-[#FAFAFA] rounded-lg font-mono text-xs border border-[#E5E5E5]">
             P(i) = 1.0001^tick
           </div>
           <p className="text-xs text-neutral-600">
@@ -2078,13 +2078,13 @@ uint32  private blockTimestampLast; // Used for cumulative TWAP oracle pricing`}
           <h3 className="text-base font-bold text-neutral-900 mt-6">5.4 Liquidity Mathematics & Virtual Reserves</h3>
           <p>When spot price <code>P</code> is in range (<code>Pa ≤ P ≤ Pb</code>):</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
-            <div className="p-3 bg-white rounded-lg border border-[#e7e3da]">
+            <div className="p-3 bg-white rounded-lg border border-[#E5E5E5]">
               <strong>Token 0 (ETH) Quantity:</strong>
               <div className="mt-1 text-amber-800">Amount0 = L · (1/√P - 1/√Pb)</div>
             </div>
-            <div className="p-3 bg-white rounded-lg border border-[#e7e3da]">
+            <div className="p-3 bg-white rounded-lg border border-[#E5E5E5]">
               <strong>Token 1 (USDC) Quantity:</strong>
-              <div className="mt-1 text-blue-800">Amount1 = L · (√P - √Pa)</div>
+              <div className="mt-1 text-[#111111]">Amount1 = L · (√P - √Pa)</div>
             </div>
           </div>
 
@@ -2098,9 +2098,9 @@ uint32  private blockTimestampLast; // Used for cumulative TWAP oracle pricing`}
               <span className="font-bold text-emerald-900">Region B: In-Range (Pa ≤ P ≤ Pb)</span>
               <p className="mt-1 text-emerald-800">Mix of Token 0 and Token 1. Actively facilitates trades and earns fees.</p>
             </div>
-            <div className="p-3 rounded-lg bg-blue-50 border border-blue-200">
-              <span className="font-bold text-blue-900">Region C: Above Range (P &gt; Pb)</span>
-              <p className="mt-1 text-blue-800">100% Token 1 (USDC). Position is inactive and earns 0 fees.</p>
+            <div className="p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
+              <span className="font-bold text-[#111111]">Region C: Above Range (P &gt; Pb)</span>
+              <p className="mt-1 text-[#111111]">100% Token 1 (USDC). Position is inactive and earns 0 fees.</p>
             </div>
           </div>
 
@@ -2111,21 +2111,21 @@ uint32  private blockTimestampLast; // Used for cumulative TWAP oracle pricing`}
 
           <h3 className="text-base font-bold text-neutral-900 mt-6">5.7 Uniswap V2 vs V3 Comparison</h3>
           <div className="overflow-x-auto">
-            <table className="w-full text-xs text-left border border-[#e7e3da] rounded-xl overflow-hidden">
-              <thead className="bg-[#f6f4ee] text-neutral-700 font-bold border-b border-[#e7e3da]">
+            <table className="w-full text-xs text-left border border-[#E5E5E5] rounded-xl overflow-hidden">
+              <thead className="bg-[#FAFAFA] text-neutral-700 font-bold border-b border-[#E5E5E5]">
                 <tr>
                   <th className="p-3">Dimension</th>
                   <th className="p-3">Uniswap V2</th>
                   <th className="p-3">Uniswap V3</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e7e3da]">
+              <tbody className="divide-y divide-[#E5E5E5]">
                 <tr className="bg-white"><td className="p-2.5 font-bold">Liquidity Range</td><td className="p-2.5">Full range (0, ∞)</td><td className="p-2.5">Custom intervals [Pa, Pb]</td></tr>
-                <tr className="bg-[#f6f4ee]/50"><td className="p-2.5 font-bold">LP Strategy</td><td className="p-2.5">Passive (set and forget)</td><td className="p-2.5">Active range management</td></tr>
+                <tr className="bg-[#FAFAFA]/50"><td className="p-2.5 font-bold">LP Strategy</td><td className="p-2.5">Passive (set and forget)</td><td className="p-2.5">Active range management</td></tr>
                 <tr className="bg-white"><td className="p-2.5 font-bold">Capital Efficiency</td><td className="p-2.5">1x baseline</td><td className="p-2.5">Up to 4,000x inside narrow bands</td></tr>
-                <tr className="bg-[#f6f4ee]/50"><td className="p-2.5 font-bold">LP Token Format</td><td className="p-2.5">Fungible ERC-20 token</td><td className="p-2.5">Non-fungible ERC-721 NFT</td></tr>
+                <tr className="bg-[#FAFAFA]/50"><td className="p-2.5 font-bold">LP Token Format</td><td className="p-2.5">Fungible ERC-20 token</td><td className="p-2.5">Non-fungible ERC-721 NFT</td></tr>
                 <tr className="bg-white"><td className="p-2.5 font-bold">Fee Tiers</td><td className="p-2.5">Fixed 0.30%</td><td className="p-2.5">0.01%, 0.05%, 0.30%, 1.00%</td></tr>
-                <tr className="bg-[#f6f4ee]/50"><td className="p-2.5 font-bold">Price Math</td><td className="p-2.5">Reserve ratio y / x</td><td className="p-2.5">Square root price Q64.96 (sqrtPriceX96)</td></tr>
+                <tr className="bg-[#FAFAFA]/50"><td className="p-2.5 font-bold">Price Math</td><td className="p-2.5">Reserve ratio y / x</td><td className="p-2.5">Square root price Q64.96 (sqrtPriceX96)</td></tr>
                 <tr className="bg-white"><td className="p-2.5 font-bold">Fee Growth</td><td className="p-2.5">Compounded in pool reserves</td><td className="p-2.5">Collected uninvested per position</td></tr>
               </tbody>
             </table>
@@ -2137,7 +2137,7 @@ uint32  private blockTimestampLast; // Used for cumulative TWAP oracle pricing`}
       {/* SECTIONS 6 - 10: SWAP EXECUTION, LP TOKENS, IMPACT & ROUTING    */}
       {/* ============================================================== */}
       <section className="space-y-6">
-        <div className="border-b border-[#e7e3da] pb-3">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <span className="text-xs font-mono font-bold uppercase text-amber-700 tracking-wider">
             Sections 06 – 10
           </span>
@@ -2149,7 +2149,7 @@ uint32  private blockTimestampLast; // Used for cumulative TWAP oracle pricing`}
         <div className="space-y-4 text-sm text-neutral-700 leading-relaxed">
           <h3 className="text-base font-bold text-neutral-900">6. Swap Execution Lifecycle & Safety Constraints</h3>
           <p>A secure token swap executes in six sequential phases:</p>
-          <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da] text-xs font-mono space-y-1">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs font-mono space-y-1">
             <div>Stage 1: User Selects Pair & Amount (e.g. 1,000 USDC -&gt; ETH)</div>
             <div>Stage 2: Frontend Queries Router Quote via getAmountsOut()</div>
             <div>Stage 3: Token Allowance Verification (approve router if allowance &lt; amountIn)</div>
@@ -2159,9 +2159,9 @@ uint32  private blockTimestampLast; // Used for cumulative TWAP oracle pricing`}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-            <div className="p-3 rounded-lg bg-white border border-[#e7e3da] space-y-1">
+            <div className="p-3 rounded-lg bg-white border border-[#E5E5E5] space-y-1">
               <span className="text-xs font-bold text-neutral-900 uppercase">Slippage Guard</span>
-              <pre className="p-2 bg-[#f6f4ee] rounded text-[11px] font-mono text-neutral-800 overflow-x-auto [scrollbar-width:thin]">
+              <pre className="p-2 bg-[#FAFAFA] rounded text-[11px] font-mono text-neutral-800 overflow-x-auto [scrollbar-width:thin]">
 {`require(
   amountOut >= amountOutMin, 
   "Slippage exceeded"
@@ -2169,9 +2169,9 @@ uint32  private blockTimestampLast; // Used for cumulative TWAP oracle pricing`}
               </pre>
               <p className="text-[11px] text-neutral-500">Reverts transaction if price shifts adversely during pending block confirmation.</p>
             </div>
-            <div className="p-3 rounded-lg bg-white border border-[#e7e3da] space-y-1">
+            <div className="p-3 rounded-lg bg-white border border-[#E5E5E5] space-y-1">
               <span className="text-xs font-bold text-neutral-900 uppercase">Deadline Guard</span>
-              <pre className="p-2 bg-[#f6f4ee] rounded text-[11px] font-mono text-neutral-800 overflow-x-auto [scrollbar-width:thin]">
+              <pre className="p-2 bg-[#FAFAFA] rounded text-[11px] font-mono text-neutral-800 overflow-x-auto [scrollbar-width:thin]">
 {`require(
   block.timestamp <= deadline, 
   "Transaction expired"
@@ -2184,10 +2184,10 @@ uint32  private blockTimestampLast; // Used for cumulative TWAP oracle pricing`}
           <h3 className="text-base font-bold text-neutral-900 mt-6">7. Liquidity Withdrawal Formula</h3>
           <p>When an LP burns <code>LPAmount</code> tokens, they receive proportional reserves:</p>
           <div className="grid grid-cols-2 gap-3 font-mono text-xs">
-            <div className="p-2.5 bg-[#f6f4ee] rounded border border-[#e7e3da]">
+            <div className="p-2.5 bg-[#FAFAFA] rounded border border-[#E5E5E5]">
               AmountA = (LPAmount · ReserveA) / TotalLPSupply
             </div>
-            <div className="p-2.5 bg-[#f6f4ee] rounded border border-[#e7e3da]">
+            <div className="p-2.5 bg-[#FAFAFA] rounded border border-[#E5E5E5]">
               AmountB = (LPAmount · ReserveB) / TotalLPSupply
             </div>
           </div>
@@ -2197,21 +2197,21 @@ uint32  private blockTimestampLast; // Used for cumulative TWAP oracle pricing`}
 
           <h3 className="text-base font-bold text-neutral-900 mt-6">8. Price Impact vs Slippage</h3>
           <div className="overflow-x-auto">
-            <table className="w-full text-xs text-left border border-[#e7e3da] rounded-xl overflow-hidden">
-              <thead className="bg-[#f6f4ee] text-neutral-700 font-bold border-b border-[#e7e3da]">
+            <table className="w-full text-xs text-left border border-[#E5E5E5] rounded-xl overflow-hidden">
+              <thead className="bg-[#FAFAFA] text-neutral-700 font-bold border-b border-[#E5E5E5]">
                 <tr>
                   <th className="p-3">Concept</th>
                   <th className="p-3">Definition</th>
                   <th className="p-3">Underlying Cause</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e7e3da]">
+              <tbody className="divide-y divide-[#E5E5E5]">
                 <tr className="bg-white">
                   <td className="p-3 font-bold text-neutral-900">Price Impact</td>
                   <td className="p-3 text-neutral-600">Deterministic shift in spot price along AMM curve caused by order size relative to pool depth.</td>
                   <td className="p-3 text-neutral-600">Trade volume relative to pool reserves (occurs even in an empty mempool).</td>
                 </tr>
-                <tr className="bg-[#f6f4ee]/50">
+                <tr className="bg-[#FAFAFA]/50">
                   <td className="p-3 font-bold text-neutral-900">Slippage</td>
                   <td className="p-3 text-neutral-600">Difference between the estimated quote and final execution price upon transaction mining.</td>
                   <td className="p-3 text-neutral-600">Concurrent trades, latency, and MEV sandwich front-running.</td>
@@ -2231,7 +2231,7 @@ uint32  private blockTimestampLast; // Used for cumulative TWAP oracle pricing`}
       {/* SECTIONS 11 - 16: LENDING, COMPOUND, AAVE, HEALTH FACTORS      */}
       {/* ============================================================== */}
       <section className="space-y-6">
-        <div className="border-b border-[#e7e3da] pb-3">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <span className="text-xs font-mono font-bold uppercase text-amber-700 tracking-wider">
             Sections 11 – 16
           </span>
@@ -2247,22 +2247,22 @@ uint32  private blockTimestampLast; // Used for cumulative TWAP oracle pricing`}
           <h3 className="text-base font-bold text-neutral-900">11. Lending Protocol Architecture</h3>
           <p>A decentralized lending protocol operates as a multi-asset money market governed by nine core modules:</p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-            <div className="p-3 bg-white rounded-lg border border-[#e7e3da]">
+            <div className="p-3 bg-white rounded-lg border border-[#E5E5E5]">
               <strong>1. Lending Pool:</strong> Holds supplied assets and handles user deposits, borrows, repayments, and withdrawals.
             </div>
-            <div className="p-3 bg-white rounded-lg border border-[#e7e3da]">
+            <div className="p-3 bg-white rounded-lg border border-[#E5E5E5]">
               <strong>2. Collateral Manager:</strong> Tracks user collateral balances and calculates aggregate borrowing power.
             </div>
-            <div className="p-3 bg-white rounded-lg border border-[#e7e3da]">
+            <div className="p-3 bg-white rounded-lg border border-[#E5E5E5]">
               <strong>3. Risk Engine:</strong> Evaluates position Health Factors and enforces Max LTV parameters.
             </div>
-            <div className="p-3 bg-white rounded-lg border border-[#e7e3da]">
+            <div className="p-3 bg-white rounded-lg border border-[#E5E5E5]">
               <strong>4. Interest Rate Model:</strong> Dynamically calculates borrow and supply interest based on pool utilization.
             </div>
-            <div className="p-3 bg-white rounded-lg border border-[#e7e3da]">
+            <div className="p-3 bg-white rounded-lg border border-[#E5E5E5]">
               <strong>5. Oracle Integration:</strong> Chains external price feeds (Chainlink) to value collateral and debt in USD.
             </div>
-            <div className="p-3 bg-white rounded-lg border border-[#e7e3da]">
+            <div className="p-3 bg-white rounded-lg border border-[#E5E5E5]">
               <strong>6. Liquidation Engine:</strong> Facilitates permissionless debt repayment and collateral seizure for unsafe loans.
             </div>
           </div>
@@ -2271,10 +2271,10 @@ uint32  private blockTimestampLast; // Used for cumulative TWAP oracle pricing`}
           <p>
             In Compound V2, liquidity suppliers deposit underlying assets (e.g. USDC) and receive <strong>cTokens</strong> (cUSDC). The user's cToken wallet balance remains static over time. Interest accrual is captured entirely by an increasing <strong>Exchange Rate</strong>:
           </p>
-          <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da] text-xs font-mono font-bold text-neutral-900">
+          <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] text-xs font-mono font-bold text-neutral-900">
             ExchangeRate = (Cash + Borrows - Reserves) / cTokenSupply
           </div>
-          <div className="p-3 bg-white rounded-lg border border-[#e7e3da] text-xs space-y-1">
+          <div className="p-3 bg-white rounded-lg border border-[#E5E5E5] text-xs space-y-1">
             <strong>Worked Example:</strong> If total cash = 1,000,000 USDC and cToken supply = 50,000,000 cUSDC:
             <div className="font-mono text-amber-800">ExchangeRate = 1,000,000 / 50,000,000 = 0.02 USDC per cUSDC.</div>
             A user holding 50,000 cUSDC can redeem <code>50,000 · 0.02 = 1,000 USDC</code>. As borrowers pay interest, Cash + Borrows rises, driving the exchange rate higher.
@@ -2284,7 +2284,7 @@ uint32  private blockTimestampLast; // Used for cumulative TWAP oracle pricing`}
           <p>
             Aave takes a contrasting approach: suppliers receive <strong>aTokens</strong> pegged 1:1 to the underlying asset. Interest accrual is reflected by continuous <strong>balance rebasing</strong> in the user's wallet:
           </p>
-          <div className="p-2.5 bg-[#f6f4ee] rounded-lg font-mono text-xs border border-[#e7e3da]">
+          <div className="p-2.5 bg-[#FAFAFA] rounded-lg font-mono text-xs border border-[#E5E5E5]">
             userBalance(t) = scaledBalance · liquidityIndex(t)
           </div>
           <p className="text-xs text-neutral-600">
@@ -2293,19 +2293,19 @@ uint32  private blockTimestampLast; // Used for cumulative TWAP oracle pricing`}
 
           <h3 className="text-base font-bold text-neutral-900 mt-6">Compound V2 vs Aave V3 Architecture</h3>
           <div className="overflow-x-auto">
-            <table className="w-full text-xs text-left border border-[#e7e3da] rounded-xl overflow-hidden">
-              <thead className="bg-[#f6f4ee] text-neutral-700 font-bold border-b border-[#e7e3da]">
+            <table className="w-full text-xs text-left border border-[#E5E5E5] rounded-xl overflow-hidden">
+              <thead className="bg-[#FAFAFA] text-neutral-700 font-bold border-b border-[#E5E5E5]">
                 <tr>
                   <th className="p-3">Feature</th>
                   <th className="p-3">Compound V2</th>
                   <th className="p-3">Aave V3</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e7e3da]">
+              <tbody className="divide-y divide-[#E5E5E5]">
                 <tr className="bg-white"><td className="p-2.5 font-bold">Supplier Receipt</td><td className="p-2.5">cTokens (floating exchange rate)</td><td className="p-2.5">aTokens (1:1 rebasing balance)</td></tr>
-                <tr className="bg-[#f6f4ee]/50"><td className="p-2.5 font-bold">Debt Representation</td><td className="p-2.5">Internal account mapping</td><td className="p-2.5">Dedicated Variable/Stable Debt Tokens</td></tr>
+                <tr className="bg-[#FAFAFA]/50"><td className="p-2.5 font-bold">Debt Representation</td><td className="p-2.5">Internal account mapping</td><td className="p-2.5">Dedicated Variable/Stable Debt Tokens</td></tr>
                 <tr className="bg-white"><td className="p-2.5 font-bold">Risk Coordinator</td><td className="p-2.5">Monolithic Comptroller contract</td><td className="p-2.5">Modular Pool & PoolConfigurator contracts</td></tr>
-                <tr className="bg-[#f6f4ee]/50"><td className="p-2.5 font-bold">Risk Segregation</td><td className="p-2.5">Cross-collateral market pool</td><td className="p-2.5">Isolation Mode, E-Mode, Siloed Borrowing</td></tr>
+                <tr className="bg-[#FAFAFA]/50"><td className="p-2.5 font-bold">Risk Segregation</td><td className="p-2.5">Cross-collateral market pool</td><td className="p-2.5">Isolation Mode, E-Mode, Siloed Borrowing</td></tr>
                 <tr className="bg-white"><td className="p-2.5 font-bold">Flash Loans</td><td className="p-2.5">Third-party wrapper</td><td className="p-2.5">Native core feature</td></tr>
               </tbody>
             </table>
@@ -2315,17 +2315,17 @@ uint32  private blockTimestampLast; // Used for cumulative TWAP oracle pricing`}
           <p>
             The <strong>Collateral Factor (Max LTV)</strong> dictates maximum borrowing power:
           </p>
-          <div className="p-2.5 bg-[#f6f4ee] rounded-lg font-mono text-xs border border-[#e7e3da]">
+          <div className="p-2.5 bg-[#FAFAFA] rounded-lg font-mono text-xs border border-[#E5E5E5]">
             BorrowingPower = CollateralValue · CollateralFactor
           </div>
           <div className="overflow-x-auto mt-2">
-            <table className="w-full text-xs text-left border border-[#e7e3da] rounded-xl overflow-hidden">
-              <thead className="bg-[#f6f4ee] font-bold text-neutral-700">
+            <table className="w-full text-xs text-left border border-[#E5E5E5] rounded-xl overflow-hidden">
+              <thead className="bg-[#FAFAFA] font-bold text-neutral-700">
                 <tr><th className="p-2.5">Asset</th><th className="p-2.5">Supplied Value</th><th className="p-2.5">Collateral Factor</th><th className="p-2.5">Borrowing Power</th></tr>
               </thead>
-              <tbody className="divide-y divide-[#e7e3da] font-mono">
+              <tbody className="divide-y divide-[#E5E5E5] font-mono">
                 <tr className="bg-white"><td className="p-2.5">ETH</td><td className="p-2.5">$5,000</td><td className="p-2.5">75%</td><td className="p-2.5 font-bold text-neutral-900">$3,750</td></tr>
-                <tr className="bg-[#f6f4ee]/50"><td className="p-2.5">WBTC</td><td className="p-2.5">$3,000</td><td className="p-2.5">70%</td><td className="p-2.5 font-bold text-neutral-900">$2,100</td></tr>
+                <tr className="bg-[#FAFAFA]/50"><td className="p-2.5">WBTC</td><td className="p-2.5">$3,000</td><td className="p-2.5">70%</td><td className="p-2.5 font-bold text-neutral-900">$2,100</td></tr>
                 <tr className="bg-white"><td className="p-2.5">USDC</td><td className="p-2.5">$2,000</td><td className="p-2.5">85%</td><td className="p-2.5 font-bold text-neutral-900">$1,700</td></tr>
                 <tr className="bg-amber-50 font-bold"><td className="p-2.5 text-amber-950">Total</td><td className="p-2.5 text-amber-950">$10,000</td><td className="p-2.5 text-amber-950">Weighted</td><td className="p-2.5 text-amber-900 font-extrabold">$7,550</td></tr>
               </tbody>
@@ -2346,7 +2346,7 @@ uint32  private blockTimestampLast; // Used for cumulative TWAP oracle pricing`}
           <p>
             When a position breaches <code>HF &lt; 1.0</code>, liquidators can repay a portion of the debt (governed by the Close Factor, e.g. 50%) and seize an equivalent value of collateral plus a <strong>Liquidation Bonus</strong> (typically 5%–10%):
           </p>
-          <div className="p-3 bg-[#f6f4ee] rounded-lg border border-[#e7e3da] text-xs font-mono">
+          <div className="p-3 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5] text-xs font-mono">
             SeizedCollateralValue = DebtRepaid · (1 + LiquidationBonus)
           </div>
           <p className="text-xs text-neutral-600 mt-1">
@@ -2359,7 +2359,7 @@ uint32  private blockTimestampLast; // Used for cumulative TWAP oracle pricing`}
       {/* SECTIONS 17 - 21: ORACLES, ACCOUNTING, FLASH LOANS, RISKS      */}
       {/* ============================================================== */}
       <section className="space-y-6">
-        <div className="border-b border-[#e7e3da] pb-3">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <span className="text-xs font-mono font-bold uppercase text-amber-700 tracking-wider">
             Sections 17 – 21
           </span>
@@ -2373,7 +2373,7 @@ uint32  private blockTimestampLast; // Used for cumulative TWAP oracle pricing`}
           <p className="text-xs text-neutral-600">
             Deterministic EVM smart contracts cannot make HTTP network calls. Protocols integrate Chainlink <code>AggregatorV3Interface</code> to ingest external market prices verified by decentralized validator consensus.
           </p>
-          <pre className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da] text-xs font-mono text-neutral-800 overflow-x-auto">
+          <pre className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs font-mono text-neutral-800 overflow-x-auto">
 {`import "@chainlink/contracts/src/v0.8/interfaces/AggregatorV3Interface.sol";
 
 contract PriceConsumer {
@@ -2399,7 +2399,7 @@ contract PriceConsumer {
     }
 }`}
           </pre>
-          <div className="p-3 bg-white rounded-lg border border-[#e7e3da] text-xs text-neutral-600">
+          <div className="p-3 bg-white rounded-lg border border-[#E5E5E5] text-xs text-neutral-600">
             <strong>Decimal Normalization:</strong> Chainlink USD feeds return 8 decimals (e.g. $2,000 is <code>200,000,000,000</code>). When interacting with 18-decimal WETH or 6-decimal USDC, values must be explicitly scaled to 1e18 using <code>price * 10^(18 - decimals)</code> to prevent catastrophic valuation errors.
           </div>
 
@@ -2407,7 +2407,7 @@ contract PriceConsumer {
           <p className="text-xs text-neutral-600">
             Iterating over thousands of borrowers to update accrued interest in every block would exhaust block gas limits (O(n)). Lending protocols utilize global cumulative indices updated in O(1) time:
           </p>
-          <div className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da] text-xs font-mono">
+          <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] text-xs font-mono">
             BorrowIndex_new = BorrowIndex_old · (1 + Rate · Δt)<br/>
             UserDebt = PrincipalDebt · (CurrentBorrowIndex / UserSnapshotIndex)
           </div>
@@ -2416,7 +2416,7 @@ contract PriceConsumer {
           <p>
             Flash loans permit uncollateralized borrowing of entire pool reserves, conditioned on full repayment plus a fee (e.g. 0.05% in Aave) within the same atomic EVM transaction:
           </p>
-          <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da] text-xs font-mono space-y-1">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs font-mono space-y-1">
             <div>1. User invokes pool.flashLoan(receiver, token, amount, params)</div>
             <div>2. Pool transfers tokens to receiver contract</div>
             <div>3. Pool invokes receiver.executeOperation(token, amount, fee, data)</div>
@@ -2426,19 +2426,19 @@ contract PriceConsumer {
 
           <h3 className="text-base font-bold text-neutral-900 mt-6">20. Multi-Dimensional Protocol Risk Analysis</h3>
           <div className="overflow-x-auto">
-            <table className="w-full text-xs text-left border border-[#e7e3da] rounded-xl overflow-hidden">
-              <thead className="bg-[#f6f4ee] text-neutral-700 font-bold border-b border-[#e7e3da]">
+            <table className="w-full text-xs text-left border border-[#E5E5E5] rounded-xl overflow-hidden">
+              <thead className="bg-[#FAFAFA] text-neutral-700 font-bold border-b border-[#E5E5E5]">
                 <tr>
                   <th className="p-3">Risk Category</th>
                   <th className="p-3">Vulnerability / Attack Vector</th>
                   <th className="p-3">Engineering Mitigation</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e7e3da]">
+              <tbody className="divide-y divide-[#E5E5E5]">
                 <tr className="bg-white"><td className="p-2.5 font-bold">Smart Contract</td><td className="p-2.5">Reentrancy during balance transfers</td><td className="p-2.5">ReentrancyGuard, CEI pattern, balance deltas</td></tr>
-                <tr className="bg-[#f6f4ee]/50"><td className="p-2.5 font-bold">Oracle Manipulation</td><td className="p-2.5">Flash loan distorting AMM spot price</td><td className="p-2.5">Chainlink off-chain aggregation, multi-hour TWAP</td></tr>
+                <tr className="bg-[#FAFAFA]/50"><td className="p-2.5 font-bold">Oracle Manipulation</td><td className="p-2.5">Flash loan distorting AMM spot price</td><td className="p-2.5">Chainlink off-chain aggregation, multi-hour TWAP</td></tr>
                 <tr className="bg-white"><td className="p-2.5 font-bold">Liquidity Run</td><td className="p-2.5">100% pool utilization prevents withdrawals</td><td className="p-2.5">Kinked interest models driving rates to 50%+</td></tr>
-                <tr className="bg-[#f6f4ee]/50"><td className="p-2.5 font-bold">Market Shock</td><td className="p-2.5">40%+ flash crash creating bad debt</td><td className="p-2.5">Close factors, liquidation bonuses, insurance funds</td></tr>
+                <tr className="bg-[#FAFAFA]/50"><td className="p-2.5 font-bold">Market Shock</td><td className="p-2.5">40%+ flash crash creating bad debt</td><td className="p-2.5">Close factors, liquidation bonuses, insurance funds</td></tr>
                 <tr className="bg-white"><td className="p-2.5 font-bold">Composability</td><td className="p-2.5">Underlying ERC-20 token hack</td><td className="p-2.5">Isolation mode, asset debt ceilings</td></tr>
               </tbody>
             </table>
@@ -2456,7 +2456,7 @@ contract PriceConsumer {
       {/* 4 LIVE INTERACTIVE PROTOCOL SIMULATORS                         */}
       {/* ============================================================== */}
       <section className="mt-14 space-y-12">
-        <div className="border-b border-[#e7e3da] pb-4">
+        <div className="border-b border-[#E5E5E5] pb-4">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-700">
             <Activity className="w-4 h-4" />
             <span>Interactive Protocol Lab</span>
@@ -2470,8 +2470,8 @@ contract PriceConsumer {
         </div>
 
         {/* SIMULATOR 1: DUAL DEX ENGINE (ORDER BOOK VS AMM) */}
-        <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-sm">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e7e3da] pb-4 mb-6">
+        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4 mb-6">
             <div>
               <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
                 Simulator 01
@@ -2483,7 +2483,7 @@ contract PriceConsumer {
                 Compare discrete bid-ask limit order matching against algorithmic pooled liquidity (x · y = k).
               </p>
             </div>
-            <div className="flex items-center bg-[#f6f4ee] p-1 rounded-xl border border-[#e7e3da] text-xs font-bold">
+            <div className="flex items-center bg-[#FAFAFA] p-1 rounded-xl border border-[#E5E5E5] text-xs font-bold">
               <button
                 onClick={() => setDexModel("amm")}
                 className={`px-3 py-1.5 rounded-lg transition ${
@@ -2508,7 +2508,7 @@ contract PriceConsumer {
               {/* Controls */}
               <div className="lg:col-span-6 space-y-4">
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="p-3 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+                  <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="text-xs text-neutral-500 font-medium">Pool Reserve A (ETH)</span>
                     <div className="flex items-center justify-between mt-1">
                       <span className="text-base font-bold text-neutral-900 font-mono">{ammReserveETH.toFixed(2)} ETH</span>
@@ -2520,7 +2520,7 @@ contract PriceConsumer {
                       </button>
                     </div>
                   </div>
-                  <div className="p-3 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+                  <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="text-xs text-neutral-500 font-medium">Pool Reserve B (USDC)</span>
                     <div className="flex items-center justify-between mt-1">
                       <span className="text-base font-bold text-neutral-900 font-mono">${ammReserveUSDC.toLocaleString(undefined, {maximumFractionDigits: 0})}</span>
@@ -2556,7 +2556,7 @@ contract PriceConsumer {
                     <select
                       value={ammFeeTier}
                       onChange={(e) => setAmmFeeTier(parseFloat(e.target.value))}
-                      className="w-full mt-1 p-2 rounded-lg border border-[#e7e3da] bg-[#f6f4ee] text-xs font-semibold font-mono"
+                      className="w-full mt-1 p-2 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-xs font-semibold font-mono"
                     >
                       <option value="0.0005">0.05% (Stable / Bluechip)</option>
                       <option value="0.003">0.30% (Standard Uniswap V2)</option>
@@ -2568,7 +2568,7 @@ contract PriceConsumer {
                     <select
                       value={ammSlippage}
                       onChange={(e) => setAmmSlippage(parseFloat(e.target.value))}
-                      className="w-full mt-1 p-2 rounded-lg border border-[#e7e3da] bg-[#f6f4ee] text-xs font-semibold font-mono"
+                      className="w-full mt-1 p-2 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-xs font-semibold font-mono"
                     >
                       <option value="0.001">0.1% (Strict)</option>
                       <option value="0.005">0.5% (Default)</option>
@@ -2588,9 +2588,9 @@ contract PriceConsumer {
               </div>
 
               {/* Real-time Math Output */}
-              <div className="lg:col-span-6 bg-[#f6f4ee] p-5 rounded-xl border border-[#e7e3da] flex flex-col justify-between">
+              <div className="lg:col-span-6 bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5] flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between border-b border-[#e7e3da] pb-3">
+                  <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
                     <span className="text-xs font-bold text-neutral-700 uppercase tracking-wide">Swap Execution Metrics</span>
                     <span className="text-xs font-mono font-semibold text-neutral-500">
                       k = {(ammReserveETH * ammReserveUSDC).toLocaleString(undefined, {maximumFractionDigits: 0})}
@@ -2622,7 +2622,7 @@ contract PriceConsumer {
                       <span className="text-neutral-600">Trading Fee (LP cut):</span>
                       <span className="text-neutral-700">${calculatedAmmOut.feePaid.toFixed(2)} USDC</span>
                     </div>
-                    <div className="flex justify-between items-center pt-2 border-t border-[#e7e3da]">
+                    <div className="flex justify-between items-center pt-2 border-t border-[#E5E5E5]">
                       <span className="text-neutral-700 font-semibold">Guaranteed Minimum (Slippage):</span>
                       <span className="font-bold text-amber-900">
                         ${calculatedAmmOut.minReceived.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})} USDC
@@ -2631,7 +2631,7 @@ contract PriceConsumer {
                   </div>
                 </div>
 
-                <div className="mt-4 p-3 bg-white rounded-lg border border-[#e7e3da] text-[11px] text-neutral-600">
+                <div className="mt-4 p-3 bg-white rounded-lg border border-[#E5E5E5] text-[11px] text-neutral-600">
                   <span className="font-bold text-neutral-900">Solidity Equation:</span>
                   <div className="font-mono text-amber-800 mt-0.5">
                     Δy = (y · Δx · {((1 - ammFeeTier) * 1000).toFixed(0)}) / (x · 1000 + Δx · {((1 - ammFeeTier) * 1000).toFixed(0)})
@@ -2642,8 +2642,8 @@ contract PriceConsumer {
           ) : (
             /* Order Book View */
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-              <div className="md:col-span-7 bg-[#f6f4ee] p-4 rounded-xl border border-[#e7e3da]">
-                <div className="flex justify-between items-center border-b border-[#e7e3da] pb-2 mb-3">
+              <div className="md:col-span-7 bg-[#FAFAFA] p-4 rounded-xl border border-[#E5E5E5]">
+                <div className="flex justify-between items-center border-b border-[#E5E5E5] pb-2 mb-3">
                   <span className="text-xs font-bold text-neutral-700 uppercase tracking-wide">Live ETH/USDC Order Ladder</span>
                   <span className="text-xs font-mono font-bold text-amber-800">
                     Spread: ${obSpread.toFixed(2)} ({((obSpread / 2000) * 100).toFixed(2)}%)
@@ -2666,7 +2666,7 @@ contract PriceConsumer {
                   ))}
 
                   {/* Spread indicator */}
-                  <div className="py-2 text-center text-xs font-bold text-neutral-500 bg-white border-y border-dashed border-[#e7e3da] my-2">
+                  <div className="py-2 text-center text-xs font-bold text-neutral-500 bg-white border-y border-dashed border-[#E5E5E5] my-2">
                     --- Mid Market Spread: $2,000.00 ---
                   </div>
 
@@ -2687,12 +2687,12 @@ contract PriceConsumer {
               </div>
 
               <div className="md:col-span-5 space-y-4">
-                <div className="p-4 bg-[#f6f4ee] rounded-xl border border-[#e7e3da] space-y-3">
+                <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-3">
                   <h4 className="text-xs font-bold text-neutral-900 uppercase tracking-wide">Order Book Mechanics</h4>
                   <p className="text-xs text-neutral-600 leading-relaxed">
                     Unlike AMMs, order books match orders between active buyers and sellers. Best Ask is <strong>$2,002</strong>, Best Bid is <strong>$1,998</strong>.
                   </p>
-                  <div className="p-2.5 bg-white rounded-lg border border-[#e7e3da] text-xs font-mono">
+                  <div className="p-2.5 bg-white rounded-lg border border-[#E5E5E5] text-xs font-mono">
                     <span className="text-neutral-500">Spread Formula:</span>
                     <div className="font-bold text-neutral-900 mt-0.5">Spread = Lowest Ask - Highest Bid</div>
                     <div className="text-amber-800 font-bold mt-0.5">$2,002 - $1,998 = $4.00</div>
@@ -2707,8 +2707,8 @@ contract PriceConsumer {
         </div>
 
         {/* SIMULATOR 2: UNISWAP V3 CONCENTRATED LIQUIDITY */}
-        <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-sm">
-          <div className="border-b border-[#e7e3da] pb-4 mb-6">
+        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+          <div className="border-b border-[#E5E5E5] pb-4 mb-6">
             <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
               Simulator 02
             </span>
@@ -2809,7 +2809,7 @@ contract PriceConsumer {
             </div>
 
             {/* V3 Metrics Breakdown */}
-            <div className="lg:col-span-6 bg-[#f6f4ee] p-5 rounded-xl border border-[#e7e3da] flex flex-col justify-between">
+            <div className="lg:col-span-6 bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5] flex flex-col justify-between">
               <div>
                 <span className="text-xs font-bold text-neutral-700 uppercase tracking-wide">Liquidity Composition & Efficiency</span>
                 <div className="mt-4 space-y-3 font-mono text-xs">
@@ -2839,18 +2839,18 @@ contract PriceConsumer {
                     ></div>
                     <div
                       style={{ width: `${calculatedV3.usdcRatio}%` }}
-                      className="bg-blue-600 h-full transition-all duration-300"
+                      className="bg-[#262626] h-full transition-all duration-300"
                       title="USDC"
                     ></div>
                   </div>
                   <div className="flex justify-between text-[10px] text-neutral-500 font-mono mt-1">
                     <span className="text-amber-800 font-bold">ETH: {calculatedV3.ethRatio.toFixed(0)}%</span>
-                    <span className="text-blue-800 font-bold">USDC: {calculatedV3.usdcRatio.toFixed(0)}%</span>
+                    <span className="text-[#111111] font-bold">USDC: {calculatedV3.usdcRatio.toFixed(0)}%</span>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-4 p-3 bg-white rounded-lg border border-[#e7e3da] text-[11px] text-neutral-600">
+              <div className="mt-4 p-3 bg-white rounded-lg border border-[#E5E5E5] text-[11px] text-neutral-600">
                 <span className="font-bold text-neutral-900">Tick Formula:</span>
                 <span className="font-mono text-amber-800 ml-1">P(i) = 1.0001^tick</span>
                 <div className="text-[10px] text-neutral-500 mt-1">
@@ -2862,8 +2862,8 @@ contract PriceConsumer {
         </div>
 
         {/* SIMULATOR 3: MULTI-HOP ROUTE OPTIMIZER */}
-        <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-sm">
-          <div className="border-b border-[#e7e3da] pb-4 mb-6">
+        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+          <div className="border-b border-[#E5E5E5] pb-4 mb-6">
             <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
               Simulator 03
             </span>
@@ -2893,20 +2893,20 @@ contract PriceConsumer {
                 />
               </div>
 
-              <div className="p-4 bg-[#f6f4ee] rounded-xl border border-[#e7e3da] space-y-3">
+              <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-3">
                 <div className="text-xs font-bold text-neutral-800 uppercase">Available DEX Liquidity Pools</div>
                 <div className="grid grid-cols-3 gap-2 font-mono text-[11px]">
-                  <div className="p-2 bg-white rounded border border-[#e7e3da]">
+                  <div className="p-2 bg-white rounded border border-[#E5E5E5]">
                     <div className="font-bold text-neutral-900">Pool A/B (WBTC/ETH)</div>
                     <div className="text-neutral-500 text-[10px]">Deep Liquidity</div>
                     <div className="text-emerald-700 font-semibold mt-1">1 WBTC = 30 ETH</div>
                   </div>
-                  <div className="p-2 bg-white rounded border border-[#e7e3da]">
+                  <div className="p-2 bg-white rounded border border-[#E5E5E5]">
                     <div className="font-bold text-neutral-900">Pool B/C (ETH/DAI)</div>
                     <div className="text-neutral-500 text-[10px]">Deep Liquidity</div>
                     <div className="text-emerald-700 font-semibold mt-1">1 ETH = 2,000 DAI</div>
                   </div>
-                  <div className="p-2 bg-white rounded border border-[#e7e3da]">
+                  <div className="p-2 bg-white rounded border border-[#E5E5E5]">
                     <div className="font-bold text-neutral-900">Pool A/C (WBTC/DAI)</div>
                     <div className="text-rose-600 text-[10px]">Thin / High Impact</div>
                     <div className="text-amber-700 font-semibold mt-1">Direct Pool</div>
@@ -2921,7 +2921,7 @@ contract PriceConsumer {
               <div className={`p-4 rounded-xl border transition ${
                 calculatedRoute.bestRoute === "direct"
                   ? "bg-emerald-50/60 border-emerald-300 ring-1 ring-emerald-400"
-                  : "bg-white border-[#e7e3da]"
+                  : "bg-white border-[#E5E5E5]"
               }`}>
                 <div className="flex justify-between items-center">
                   <div className="flex items-center gap-2">
@@ -2949,7 +2949,7 @@ contract PriceConsumer {
               <div className={`p-4 rounded-xl border transition ${
                 calculatedRoute.bestRoute === "multihop"
                   ? "bg-emerald-50/60 border-emerald-300 ring-1 ring-emerald-400"
-                  : "bg-white border-[#e7e3da]"
+                  : "bg-white border-[#E5E5E5]"
               }`}>
                 <div className="flex justify-between items-center">
                   <div className="flex items-center gap-2">
@@ -2977,8 +2977,8 @@ contract PriceConsumer {
         </div>
 
         {/* SIMULATOR 4: LENDING, COLLATERAL & LIQUIDATION ENGINE */}
-        <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-sm">
-          <div className="border-b border-[#e7e3da] pb-4 mb-6">
+        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+          <div className="border-b border-[#E5E5E5] pb-4 mb-6">
             <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
               Simulator 04
             </span>
@@ -3003,7 +3003,7 @@ contract PriceConsumer {
                       max="50"
                       value={lendingEthCollateral}
                       onChange={(e) => setLendingEthCollateral(Math.max(1, parseFloat(e.target.value) || 0))}
-                      className="w-full p-2 rounded-lg border border-[#e7e3da] font-mono text-xs font-bold"
+                      className="w-full p-2 rounded-lg border border-[#E5E5E5] font-mono text-xs font-bold"
                     />
                     <span className="text-xs font-mono text-neutral-500">ETH</span>
                   </div>
@@ -3019,7 +3019,7 @@ contract PriceConsumer {
                       step="500"
                       value={lendingUsdcDebt}
                       onChange={(e) => setLendingUsdcDebt(Math.max(0, parseFloat(e.target.value) || 0))}
-                      className="w-full p-2 rounded-lg border border-[#e7e3da] font-mono text-xs font-bold"
+                      className="w-full p-2 rounded-lg border border-[#E5E5E5] font-mono text-xs font-bold"
                     />
                     <span className="text-xs font-mono text-neutral-500">USDC</span>
                   </div>
@@ -3070,9 +3070,9 @@ contract PriceConsumer {
             </div>
 
             {/* Real-time Health Factor & Risk Dashboard */}
-            <div className="lg:col-span-6 bg-[#f6f4ee] p-5 rounded-xl border border-[#e7e3da] flex flex-col justify-between">
+            <div className="lg:col-span-6 bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5] flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between border-b border-[#e7e3da] pb-3">
+                <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
                   <span className="text-xs font-bold text-neutral-700 uppercase tracking-wide">Position Solvency Risk</span>
                   <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded ${
                     calculatedLending.healthFactor < 1.0
@@ -3124,7 +3124,7 @@ contract PriceConsumer {
                     </span>
                   </div>
 
-                  <div className="flex justify-between items-center pt-2 border-t border-[#e7e3da]">
+                  <div className="flex justify-between items-center pt-2 border-t border-[#E5E5E5]">
                     <span className="text-neutral-700 font-semibold">Liquidation Boundary Price:</span>
                     <span className="font-bold text-amber-900 font-mono">
                       ${calculatedLending.liquidationPriceBoundary.toFixed(2)} / ETH
@@ -3134,7 +3134,7 @@ contract PriceConsumer {
               </div>
 
               {/* Compound vs Aave Accounting Insight */}
-              <div className="mt-4 grid grid-cols-2 gap-2 text-[10px] font-mono bg-white p-3 rounded-lg border border-[#e7e3da]">
+              <div className="mt-4 grid grid-cols-2 gap-2 text-[10px] font-mono bg-white p-3 rounded-lg border border-[#E5E5E5]">
                 <div>
                   <span className="font-bold text-neutral-900">Compound V2 cTokens:</span>
                   <div className="text-neutral-500 mt-0.5">Static balance, exchange rate increases:</div>
@@ -3156,7 +3156,7 @@ contract PriceConsumer {
       {/* SECTION 22: PRACTICAL LAB - TOKEN EXCHANGE & LENDING MODULE    */}
       {/* ============================================================== */}
       <section className="space-y-6">
-        <div className="border-b border-[#e7e3da] pb-3">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <span className="text-xs font-mono font-bold uppercase text-amber-700 tracking-wider">
             Section 22
           </span>
@@ -3175,23 +3175,23 @@ contract PriceConsumer {
           </p>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-xs text-left border border-[#e7e3da] rounded-xl overflow-hidden">
-              <thead className="bg-[#f6f4ee] font-bold text-neutral-700 border-b border-[#e7e3da]">
+            <table className="w-full text-xs text-left border border-[#E5E5E5] rounded-xl overflow-hidden">
+              <thead className="bg-[#FAFAFA] font-bold text-neutral-700 border-b border-[#E5E5E5]">
                 <tr><th className="p-2.5">Technology</th><th className="p-2.5">Role in Protocol</th></tr>
               </thead>
-              <tbody className="divide-y divide-[#e7e3da] font-mono text-xs">
+              <tbody className="divide-y divide-[#E5E5E5] font-mono text-xs">
                 <tr className="bg-white"><td className="p-2.5 font-bold text-amber-800">Solidity ^0.8.24</td><td className="p-2.5 font-sans">Smart contract development with overflow checks</td></tr>
-                <tr className="bg-[#f6f4ee]/50"><td className="p-2.5 font-bold text-amber-800">Hardhat</td><td className="p-2.5 font-sans">EVM compilation, local network testing, and deployment scripts</td></tr>
+                <tr className="bg-[#FAFAFA]/50"><td className="p-2.5 font-bold text-amber-800">Hardhat</td><td className="p-2.5 font-sans">EVM compilation, local network testing, and deployment scripts</td></tr>
                 <tr className="bg-white"><td className="p-2.5 font-bold text-amber-800">OpenZeppelin Contracts</td><td className="p-2.5 font-sans">SafeERC20 and ReentrancyGuard security primitives</td></tr>
-                <tr className="bg-[#f6f4ee]/50"><td className="p-2.5 font-bold text-amber-800">Chainlink Oracles</td><td className="p-2.5 font-sans">Decentralized AggregatorV3Interface price feeds</td></tr>
+                <tr className="bg-[#FAFAFA]/50"><td className="p-2.5 font-bold text-amber-800">Chainlink Oracles</td><td className="p-2.5 font-sans">Decentralized AggregatorV3Interface price feeds</td></tr>
                 <tr className="bg-white"><td className="p-2.5 font-bold text-amber-800">React + Vite</td><td className="p-2.5 font-sans">Client frontend application</td></tr>
-                <tr className="bg-[#f6f4ee]/50"><td className="p-2.5 font-bold text-amber-800">Ethers.js / Viem</td><td className="p-2.5 font-sans">Client-side contract binding and transaction dispatching</td></tr>
+                <tr className="bg-[#FAFAFA]/50"><td className="p-2.5 font-bold text-amber-800">Ethers.js / Viem</td><td className="p-2.5 font-sans">Client-side contract binding and transaction dispatching</td></tr>
               </tbody>
             </table>
           </div>
 
           <h3 className="text-base font-bold text-neutral-900 mt-6">22.2 Architectural Flow Diagram</h3>
-          <pre className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da] text-xs font-mono text-neutral-800 overflow-x-auto">
+          <pre className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs font-mono text-neutral-800 overflow-x-auto">
 {`React Frontend  -->  MetaMask  -->  Ethers.js
         |
         +-----------------------------+-----------------------------+
@@ -3212,7 +3212,7 @@ Liquidity Pool (AMM)                                           Collateral Manage
           </pre>
 
           <h3 className="text-base font-bold text-neutral-900 mt-6">22.3 Directory Structure</h3>
-          <pre className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da] text-xs font-mono text-neutral-800 overflow-x-auto">
+          <pre className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] text-xs font-mono text-neutral-800 overflow-x-auto">
 {`defi-protocol/
 ├── contracts/
 │   ├── TokenA.sol
@@ -3240,7 +3240,7 @@ Liquidity Pool (AMM)                                           Collateral Manage
           </pre>
 
           <h3 className="text-base font-bold text-neutral-900 mt-6">22.4 Step 1 — Initialize Hardhat Project</h3>
-          <pre className="p-3 bg-[#f6f4ee] rounded-xl border border-[#e7e3da] text-xs font-mono text-neutral-800 overflow-x-auto">
+          <pre className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] text-xs font-mono text-neutral-800 overflow-x-auto">
 {`mkdir defi-protocol && cd defi-protocol
 npm init -y
 npm install --save-dev hardhat @nomicfoundation/hardhat-toolbox
@@ -3249,7 +3249,7 @@ npx hardhat init`}
           </pre>
 
           <h3 className="text-base font-bold text-neutral-900 mt-6">22.5 Step 2 — Develop the Exchange Pool (ExchangePool.sol)</h3>
-          <pre className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da] text-xs font-mono text-neutral-800 overflow-x-auto">
+          <pre className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs font-mono text-neutral-800 overflow-x-auto">
 {`// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
@@ -3313,7 +3313,7 @@ contract ExchangePool is ReentrancyGuard {
           </pre>
 
           <h3 className="text-base font-bold text-neutral-900 mt-6">22.6 Step 3 — Develop the Lending Pool (LendingPool.sol)</h3>
-          <pre className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da] text-xs font-mono text-neutral-800 overflow-x-auto">
+          <pre className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs font-mono text-neutral-800 overflow-x-auto">
 {`// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
@@ -3366,7 +3366,7 @@ contract LendingPool is ReentrancyGuard {
           </pre>
 
           <h3 className="text-base font-bold text-neutral-900 mt-6">22.7 Step 4 — Implement the Collateral Manager (CollateralManager.sol)</h3>
-          <pre className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da] text-xs font-mono text-neutral-800 overflow-x-auto">
+          <pre className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs font-mono text-neutral-800 overflow-x-auto">
 {`// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
@@ -3406,14 +3406,14 @@ contract CollateralManager {
 
           <h3 className="text-base font-bold text-neutral-900 mt-6">22.8 Step 5 — Connecting Exchange and Lending Modules</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
-            <div className="p-3 bg-white rounded-lg border border-[#e7e3da] space-y-1">
+            <div className="p-3 bg-white rounded-lg border border-[#E5E5E5] space-y-1">
               <span className="font-bold text-amber-900 uppercase">Authorized Borrowing Flow</span>
               <div>User deposits Collateral -&gt; CollateralManager</div>
               <div>Oracle valuated via Chainlink aggregator</div>
               <div>Verify HealthFactor &gt;= 1.0 (after borrow)</div>
               <div>LendingPool dispatches tokens to borrower</div>
             </div>
-            <div className="p-3 bg-white rounded-lg border border-[#e7e3da] space-y-1">
+            <div className="p-3 bg-white rounded-lg border border-[#E5E5E5] space-y-1">
               <span className="font-bold text-rose-900 uppercase">Authorized Liquidation Flow</span>
               <div>HealthFactor &lt; 1.0 detected by liquidator bot</div>
               <div>Liquidator calls LiquidationEngine.liquidate()</div>
@@ -3428,7 +3428,7 @@ contract CollateralManager {
       {/* SECTION 23: AUTOMATED TESTING & SECURITY VALIDATION            */}
       {/* ============================================================== */}
       <section className="space-y-6">
-        <div className="border-b border-[#e7e3da] pb-3">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <span className="text-xs font-mono font-bold uppercase text-amber-700 tracking-wider">
             Section 23
           </span>
@@ -3440,19 +3440,19 @@ contract CollateralManager {
         <div className="space-y-4 text-sm text-neutral-700 leading-relaxed">
           <h3 className="text-base font-bold text-neutral-900">23.1 Exchange Testing Matrix</h3>
           <div className="overflow-x-auto">
-            <table className="w-full text-xs text-left border border-[#e7e3da] rounded-xl overflow-hidden">
-              <thead className="bg-[#f6f4ee] font-bold text-neutral-700 border-b border-[#e7e3da]">
+            <table className="w-full text-xs text-left border border-[#E5E5E5] rounded-xl overflow-hidden">
+              <thead className="bg-[#FAFAFA] font-bold text-neutral-700 border-b border-[#E5E5E5]">
                 <tr><th className="p-2.5">Test Case</th><th className="p-2.5">Expected Result</th></tr>
               </thead>
-              <tbody className="divide-y divide-[#e7e3da]">
+              <tbody className="divide-y divide-[#E5E5E5]">
                 <tr className="bg-white"><td className="p-2.5 font-bold">Add valid liquidity</td><td className="p-2.5 text-emerald-700 font-semibold">Reserves increase and LiquidityAdded emitted</td></tr>
-                <tr className="bg-[#f6f4ee]/50"><td className="p-2.5 font-bold">Add zero liquidity</td><td className="p-2.5 text-rose-700 font-semibold">Revert ("Invalid amounts")</td></tr>
+                <tr className="bg-[#FAFAFA]/50"><td className="p-2.5 font-bold">Add zero liquidity</td><td className="p-2.5 text-rose-700 font-semibold">Revert ("Invalid amounts")</td></tr>
                 <tr className="bg-white"><td className="p-2.5 font-bold">Swap valid amount</td><td className="p-2.5 text-emerald-700 font-semibold">Correct output tokens transferred and Swap emitted</td></tr>
-                <tr className="bg-[#f6f4ee]/50"><td className="p-2.5 font-bold">Swap without pool liquidity</td><td className="p-2.5 text-rose-700 font-semibold">Revert ("Insufficient liquidity")</td></tr>
+                <tr className="bg-[#FAFAFA]/50"><td className="p-2.5 font-bold">Swap without pool liquidity</td><td className="p-2.5 text-rose-700 font-semibold">Revert ("Insufficient liquidity")</td></tr>
                 <tr className="bg-white"><td className="p-2.5 font-bold">Insufficient ERC-20 allowance</td><td className="p-2.5 text-rose-700 font-semibold">Revert via SafeERC20</td></tr>
-                <tr className="bg-[#f6f4ee]/50"><td className="p-2.5 font-bold">Minimum output too high (slippage)</td><td className="p-2.5 text-rose-700 font-semibold">Revert ("Slippage exceeded")</td></tr>
+                <tr className="bg-[#FAFAFA]/50"><td className="p-2.5 font-bold">Minimum output too high (slippage)</td><td className="p-2.5 text-rose-700 font-semibold">Revert ("Slippage exceeded")</td></tr>
                 <tr className="bg-white"><td className="p-2.5 font-bold">Invalid token pair (identical tokens)</td><td className="p-2.5 text-rose-700 font-semibold">Revert ("Same token")</td></tr>
-                <tr className="bg-[#f6f4ee]/50"><td className="p-2.5 font-bold">Reserve invariant violation</td><td className="p-2.5 text-rose-700 font-semibold">Revert transaction</td></tr>
+                <tr className="bg-[#FAFAFA]/50"><td className="p-2.5 font-bold">Reserve invariant violation</td><td className="p-2.5 text-rose-700 font-semibold">Revert transaction</td></tr>
                 <tr className="bg-white"><td className="p-2.5 font-bold">Withdraw liquidity</td><td className="p-2.5 text-emerald-700 font-semibold">Correct proportional reserve return</td></tr>
               </tbody>
             </table>
@@ -3460,19 +3460,19 @@ contract CollateralManager {
 
           <h3 className="text-base font-bold text-neutral-900 mt-6">23.2 Lending Testing Matrix</h3>
           <div className="overflow-x-auto">
-            <table className="w-full text-xs text-left border border-[#e7e3da] rounded-xl overflow-hidden">
-              <thead className="bg-[#f6f4ee] font-bold text-neutral-700 border-b border-[#e7e3da]">
+            <table className="w-full text-xs text-left border border-[#E5E5E5] rounded-xl overflow-hidden">
+              <thead className="bg-[#FAFAFA] font-bold text-neutral-700 border-b border-[#E5E5E5]">
                 <tr><th className="p-2.5">Test Case</th><th className="p-2.5">Expected Result</th></tr>
               </thead>
-              <tbody className="divide-y divide-[#e7e3da]">
+              <tbody className="divide-y divide-[#E5E5E5]">
                 <tr className="bg-white"><td className="p-2.5 font-bold">Supply assets</td><td className="p-2.5 text-emerald-700 font-semibold">Supplied balance and totalSupplied incremented</td></tr>
-                <tr className="bg-[#f6f4ee]/50"><td className="p-2.5 font-bold">Borrow without collateral</td><td className="p-2.5 text-rose-700 font-semibold">Revert ("Insufficient collateral")</td></tr>
+                <tr className="bg-[#FAFAFA]/50"><td className="p-2.5 font-bold">Borrow without collateral</td><td className="p-2.5 text-rose-700 font-semibold">Revert ("Insufficient collateral")</td></tr>
                 <tr className="bg-white"><td className="p-2.5 font-bold">Borrow within LTV</td><td className="p-2.5 text-emerald-700 font-semibold">Successful borrowing and debt recorded</td></tr>
-                <tr className="bg-[#f6f4ee]/50"><td className="p-2.5 font-bold">Borrow above LTV</td><td className="p-2.5 text-rose-700 font-semibold">Revert ("Exceeds borrow power")</td></tr>
+                <tr className="bg-[#FAFAFA]/50"><td className="p-2.5 font-bold">Borrow above LTV</td><td className="p-2.5 text-rose-700 font-semibold">Revert ("Exceeds borrow power")</td></tr>
                 <tr className="bg-white"><td className="p-2.5 font-bold">Repay valid debt</td><td className="p-2.5 text-emerald-700 font-semibold">Debt reduced and pool available liquidity replenished</td></tr>
-                <tr className="bg-[#f6f4ee]/50"><td className="p-2.5 font-bold">Repay more than debt</td><td className="p-2.5 text-rose-700 font-semibold">Revert ("Exceeds debt") or cap to debt</td></tr>
+                <tr className="bg-[#FAFAFA]/50"><td className="p-2.5 font-bold">Repay more than debt</td><td className="p-2.5 text-rose-700 font-semibold">Revert ("Exceeds debt") or cap to debt</td></tr>
                 <tr className="bg-white"><td className="p-2.5 font-bold">Insufficient pool cash</td><td className="p-2.5 text-rose-700 font-semibold">Revert ("Insufficient liquidity")</td></tr>
-                <tr className="bg-[#f6f4ee]/50"><td className="p-2.5 font-bold">Health Factor &gt; 1.0</td><td className="p-2.5 text-neutral-700 font-semibold">isLiquidatable returns false</td></tr>
+                <tr className="bg-[#FAFAFA]/50"><td className="p-2.5 font-bold">Health Factor &gt; 1.0</td><td className="p-2.5 text-neutral-700 font-semibold">isLiquidatable returns false</td></tr>
                 <tr className="bg-white"><td className="p-2.5 font-bold">Health Factor &lt; 1.0</td><td className="p-2.5 text-rose-700 font-semibold">isLiquidatable returns true</td></tr>
               </tbody>
             </table>
@@ -3484,7 +3484,7 @@ contract CollateralManager {
       {/* SECTION 24: ADVANCED CAPSTONE & RUBRIC                         */}
       {/* ============================================================== */}
       <section className="space-y-6">
-        <div className="border-b border-[#e7e3da] pb-3">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <span className="text-xs font-mono font-bold uppercase text-amber-700 tracking-wider">
             Section 24
           </span>
@@ -3499,17 +3499,17 @@ contract CollateralManager {
           </p>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-xs text-left border border-[#e7e3da] rounded-xl overflow-hidden">
-              <thead className="bg-[#f6f4ee] font-bold text-neutral-700 border-b border-[#e7e3da]">
+            <table className="w-full text-xs text-left border border-[#E5E5E5] rounded-xl overflow-hidden">
+              <thead className="bg-[#FAFAFA] font-bold text-neutral-700 border-b border-[#E5E5E5]">
                 <tr><th className="p-2.5">Component</th><th className="p-2.5">Weight</th><th className="p-2.5">Evaluation Criteria</th></tr>
               </thead>
-              <tbody className="divide-y divide-[#e7e3da]">
+              <tbody className="divide-y divide-[#E5E5E5]">
                 <tr className="bg-white"><td className="p-2.5 font-bold">DEX Architecture & Router</td><td className="p-2.5 font-bold text-amber-800">20%</td><td className="p-2.5">Pair/Factory segregation, CREATE2 deployment, slippage guard, deadline bounds.</td></tr>
-                <tr className="bg-[#f6f4ee]/50"><td className="p-2.5 font-bold">AMM & Liquidity Accounting</td><td className="p-2.5 font-bold text-amber-800">15%</td><td className="p-2.5">Integer-scaled constant product formula, initial 1000 wei LP burn, min-ratio minting.</td></tr>
+                <tr className="bg-[#FAFAFA]/50"><td className="p-2.5 font-bold">AMM & Liquidity Accounting</td><td className="p-2.5 font-bold text-amber-800">15%</td><td className="p-2.5">Integer-scaled constant product formula, initial 1000 wei LP burn, min-ratio minting.</td></tr>
                 <tr className="bg-white"><td className="p-2.5 font-bold">Lending & Collateral Module</td><td className="p-2.5 font-bold text-amber-800">20%</td><td className="p-2.5">Global interest index accrual, reserve configuration, asset-weighted borrowing power.</td></tr>
-                <tr className="bg-[#f6f4ee]/50"><td className="p-2.5 font-bold">Liquidation & Oracle Integration</td><td className="p-2.5 font-bold text-amber-800">15%</td><td className="p-2.5">Chainlink AggregatorV3Interface integration, freshness checks, close factor, bonus seizure.</td></tr>
+                <tr className="bg-[#FAFAFA]/50"><td className="p-2.5 font-bold">Liquidation & Oracle Integration</td><td className="p-2.5 font-bold text-amber-800">15%</td><td className="p-2.5">Chainlink AggregatorV3Interface integration, freshness checks, close factor, bonus seizure.</td></tr>
                 <tr className="bg-white"><td className="p-2.5 font-bold">Security & Automated Testing</td><td className="p-2.5 font-bold text-amber-800">20%</td><td className="p-2.5">ReentrancyGuard, SafeERC20, CEI pattern, invariant fuzzing test suites.</td></tr>
-                <tr className="bg-[#f6f4ee]/50"><td className="p-2.5 font-bold">Frontend & Documentation</td><td className="p-2.5 font-bold text-amber-800">10%</td><td className="p-2.5">React wallet integration, risk dashboard, clear architecture documentation.</td></tr>
+                <tr className="bg-[#FAFAFA]/50"><td className="p-2.5 font-bold">Frontend & Documentation</td><td className="p-2.5 font-bold text-amber-800">10%</td><td className="p-2.5">React wallet integration, risk dashboard, clear architecture documentation.</td></tr>
                 <tr className="bg-amber-50 font-bold"><td className="p-2.5 text-amber-950">Total Capstone Grade</td><td className="p-2.5 text-amber-900 font-extrabold">100%</td><td className="p-2.5 text-amber-950">Comprehensive evaluation across full protocol development lifecycle.</td></tr>
               </tbody>
             </table>
@@ -3521,7 +3521,7 @@ contract CollateralManager {
       {/* SECTION 25.2: 5 NUMERICAL PROBLEMS & STEP-BY-STEP DERIVATIONS */}
       {/* ============================================================== */}
       <section className="space-y-6">
-        <div className="border-b border-[#e7e3da] pb-3">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <span className="text-xs font-mono font-bold uppercase text-amber-700 tracking-wider">
             Section 25.2
           </span>
@@ -3537,8 +3537,8 @@ contract CollateralManager {
           {numericalProblems.map((prob) => {
             const isRevealed = revealedProblems[prob.id];
             return (
-              <div key={prob.id} className="bg-white rounded-xl border border-[#e7e3da] p-5 shadow-sm space-y-3">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#e7e3da] pb-3">
+              <div key={prob.id} className="bg-white rounded-xl border border-[#E5E5E5] p-5 shadow-sm space-y-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                   <h3 className="text-sm font-bold text-neutral-900">{prob.title}</h3>
                   <button
                     onClick={() => toggleProblemReveal(prob.id)}
@@ -3549,7 +3549,7 @@ contract CollateralManager {
                   </button>
                 </div>
 
-                <div className="text-xs text-neutral-700 whitespace-pre-line leading-relaxed font-mono bg-[#f6f4ee] p-3 rounded-lg border border-[#e7e3da]">
+                <div className="text-xs text-neutral-700 whitespace-pre-line leading-relaxed font-mono bg-[#FAFAFA] p-3 rounded-lg border border-[#E5E5E5]">
                   {prob.scenario}
                 </div>
 
@@ -3579,16 +3579,16 @@ contract CollateralManager {
           })}
 
           {/* Expected Answers Summary Table */}
-          <div className="mt-6 bg-[#f6f4ee] p-4 rounded-xl border border-[#e7e3da]">
+          <div className="mt-6 bg-[#FAFAFA] p-4 rounded-xl border border-[#E5E5E5]">
             <h4 className="text-xs font-bold text-neutral-900 uppercase tracking-wide mb-3">
               Official Numerical Reference Answers Table
             </h4>
             <div className="overflow-x-auto">
-              <table className="w-full text-xs text-left border border-[#e7e3da] rounded-lg overflow-hidden bg-white">
-                <thead className="bg-[#f6f4ee] font-bold text-neutral-700 border-b border-[#e7e3da]">
+              <table className="w-full text-xs text-left border border-[#E5E5E5] rounded-lg overflow-hidden bg-white">
+                <thead className="bg-[#FAFAFA] font-bold text-neutral-700 border-b border-[#E5E5E5]">
                   <tr><th className="p-2.5">Problem</th><th className="p-2.5">Topic</th><th className="p-2.5">Official Answer</th></tr>
                 </thead>
-                <tbody className="divide-y divide-[#e7e3da] font-mono">
+                <tbody className="divide-y divide-[#E5E5E5] font-mono">
                   <tr><td className="p-2.5 font-bold">Problem 1</td><td className="p-2.5 font-sans">Uniswap V2 AMM Swap Output (0.3% Fee)</td><td className="p-2.5 text-emerald-800 font-bold">Approximately 9,066.11 USDC</td></tr>
                   <tr><td className="p-2.5 font-bold">Problem 2</td><td className="p-2.5 font-sans">Subsequent LP Token Minting</td><td className="p-2.5 text-emerald-800 font-bold">1,000 LP tokens</td></tr>
                   <tr><td className="p-2.5 font-bold">Problem 3</td><td className="p-2.5 font-sans">Compound Collateral & Borrowing Power</td><td className="p-2.5 text-emerald-800 font-bold">$6,000 remaining borrowing power</td></tr>
@@ -3606,7 +3606,7 @@ contract CollateralManager {
       {/* SECTION 25.1: 25 SENIOR PROTOCOL ARCHITECT INTERVIEWS          */}
       {/* ============================================================== */}
       <section className="space-y-6">
-        <div className="border-b border-[#e7e3da] pb-3">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <span className="text-xs font-mono font-bold uppercase text-amber-700 tracking-wider">
             Section 25.1
           </span>
@@ -3624,11 +3624,11 @@ contract CollateralManager {
             return (
               <div
                 key={iq.id}
-                className="bg-white rounded-xl border border-[#e7e3da] overflow-hidden shadow-sm transition"
+                className="bg-white rounded-xl border border-[#E5E5E5] overflow-hidden shadow-sm transition"
               >
                 <button
                   onClick={() => toggleInterviewExpand(iq.id)}
-                  className="w-full p-4 text-left flex items-start justify-between gap-3 hover:bg-[#f6f4ee]/50 transition"
+                  className="w-full p-4 text-left flex items-start justify-between gap-3 hover:bg-[#FAFAFA]/50 transition"
                 >
                   <div className="flex items-start gap-2.5">
                     <span className="text-xs font-mono font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 mt-0.5">
@@ -3646,7 +3646,7 @@ contract CollateralManager {
                 </button>
 
                 <AccordionPanel isOpen={Boolean(isExpanded)}>
-                  <div className="p-4 pt-0 border-t border-[#e7e3da] bg-[#f6f4ee]/30 space-y-3">
+                  <div className="p-4 pt-0 border-t border-[#E5E5E5] bg-[#FAFAFA]/30 space-y-3">
                     <div className="text-xs text-neutral-700 leading-relaxed whitespace-pre-line font-sans mt-3">
                       {iq.answer}
                     </div>
@@ -3675,7 +3675,7 @@ contract CollateralManager {
       {/* SECTION: 20 MULTIPLE-CHOICE QUIZ ASSESSMENT                    */}
       {/* ============================================================== */}
       <section className="space-y-6">
-        <div className="border-b border-[#e7e3da] pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="border-b border-[#E5E5E5] pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <span className="text-xs font-mono font-bold uppercase text-amber-700 tracking-wider">
               Self-Assessment Quiz
@@ -3714,7 +3714,7 @@ contract CollateralManager {
                     ? isCorrect
                       ? "border-emerald-300 bg-emerald-50/20"
                       : "border-rose-300 bg-rose-50/20"
-                    : "border-[#e7e3da]"
+                    : "border-[#E5E5E5]"
                 }`}
               >
                 <div className="flex items-start gap-2.5">
@@ -3728,14 +3728,14 @@ contract CollateralManager {
 
                 <div className="mt-4 space-y-2">
                   {q.options.map((opt, oIdx) => {
-                    let optStyle = "border-[#e7e3da] bg-white text-neutral-700 hover:bg-[#f6f4ee]";
+                    let optStyle = "border-[#E5E5E5] bg-white text-neutral-700 hover:bg-[#FAFAFA]";
                     if (isAnswered) {
                       if (oIdx === q.answer) {
                         optStyle = "border-emerald-400 bg-emerald-100/70 text-emerald-950 font-bold";
                       } else if (selectedOpt === oIdx) {
                         optStyle = "border-rose-400 bg-rose-100/70 text-rose-950 font-bold";
                       } else {
-                        optStyle = "border-[#e7e3da] bg-white/50 text-neutral-400";
+                        optStyle = "border-[#E5E5E5] bg-white/50 text-neutral-400";
                       }
                     }
 
@@ -3776,7 +3776,7 @@ contract CollateralManager {
       {/* SECTION 26: RECOMMENDED LEARNING RESOURCES                     */}
       {/* ============================================================== */}
       <section className="space-y-6">
-        <div className="border-b border-[#e7e3da] pb-3">
+        <div className="border-b border-[#E5E5E5] pb-3">
           <span className="text-xs font-mono font-bold uppercase text-amber-700 tracking-wider">
             Section 26
           </span>
@@ -3832,7 +3832,7 @@ contract CollateralManager {
               href={res.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-4 bg-white rounded-xl border border-[#e7e3da] hover:border-amber-500 hover:shadow-sm transition flex flex-col justify-between group"
+              className="p-4 bg-white rounded-xl border border-[#E5E5E5] hover:border-amber-500 hover:shadow-sm transition flex flex-col justify-between group"
             >
               <div>
                 <span className="text-[10px] font-mono font-bold uppercase text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
@@ -3857,7 +3857,7 @@ contract CollateralManager {
       {/* ============================================================== */}
       {/* FINAL SUMMARY & CENTRAL ENGINEERING TAKEAWAY                   */}
       {/* ============================================================== */}
-      <section className="p-6 rounded-2xl bg-[#f6f4ee] border border-[#e7e3da] space-y-4">
+      <section className="p-6 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
         <h3 className="text-lg font-bold text-neutral-900 flex items-center gap-2">
           <CheckCircle2 className="w-5 h-5 text-amber-700" />
           <span>Module 17 Final Summary & Core Engineering Principle</span>
@@ -3878,8 +3878,8 @@ contract CollateralManager {
       {/* ============================================================== */}
       {/* INTERACTIVE 28-OBJECTIVE COMPLETION CHECKLIST                  */}
       {/* ============================================================== */}
-      <section className="bg-white rounded-2xl border border-[#e7e3da] p-6 shadow-sm space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#e7e3da] pb-4">
+      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4">
           <div>
             <div className="flex items-center gap-2">
               <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
@@ -3919,7 +3919,7 @@ contract CollateralManager {
                 className={`p-3 rounded-xl border text-left text-xs transition flex items-start gap-3 ${
                   isChecked
                     ? "bg-amber-50/60 border-amber-300 text-amber-950 font-medium"
-                    : "bg-white border-[#e7e3da] text-neutral-700 hover:bg-[#f6f4ee]"
+                    : "bg-white border-[#E5E5E5] text-neutral-700 hover:bg-[#FAFAFA]"
                 }`}
               >
                 <div className={`w-4 h-4 rounded mt-0.5 flex items-center justify-center shrink-0 border ${
@@ -3937,10 +3937,10 @@ contract CollateralManager {
       {/* ============================================================== */}
       {/* BOTTOM NAVIGATION: PREVIOUS & NEXT MODULE LINKS                 */}
       {/* ============================================================== */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-[#e7e3da]">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-[#E5E5E5]">
         <Link
           to="/learning/blockchain/defi-protocols"
-          className="w-full sm:w-auto p-4 rounded-xl border border-[#e7e3da] bg-white hover:border-amber-500 hover:bg-amber-50/20 transition group flex flex-col text-left"
+          className="w-full sm:w-auto p-4 rounded-xl border border-[#E5E5E5] bg-white hover:border-amber-500 hover:bg-amber-50/20 transition group flex flex-col text-left"
         >
           <span className="text-[11px] uppercase font-bold text-neutral-400 group-hover:text-amber-700">
             &larr; Previous Module
@@ -3952,7 +3952,7 @@ contract CollateralManager {
 
         <Link
           to="/learning/blockchain/security-vulnerabilities"
-          className="w-full sm:w-auto p-4 rounded-xl border border-[#e7e3da] bg-white hover:border-amber-500 hover:bg-amber-50/20 transition group flex flex-col items-end text-right"
+          className="w-full sm:w-auto p-4 rounded-xl border border-[#E5E5E5] bg-white hover:border-amber-500 hover:bg-amber-50/20 transition group flex flex-col items-end text-right"
         >
           <span className="text-[11px] uppercase font-bold text-neutral-400 group-hover:text-amber-700">
             Next Module &rarr;

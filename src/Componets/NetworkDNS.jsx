@@ -424,14 +424,14 @@ prepspaces.com.         300     IN  AAAA 2606:4700:3037::ac43:80b5
     return <ModuleErrorState track="networks" currentModuleId="dns" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col font-sans selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-orange-500 selection:text-white">
       {/* Top Module Navigation Bar */}
       <ModuleNav track="networks" currentModuleId="dns" />
 
       {/* Main Course Content Container */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1 w-full">
         {/* Module Header Card */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm mb-8 relative overflow-hidden">
+        <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm mb-8 relative overflow-hidden">
           <div className="absolute -top-12 -right-12 w-64 h-64 bg-orange-500/5 rounded-full blur-3xl pointer-events-none" />
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-3 max-w-3xl">
@@ -439,36 +439,36 @@ return (
                 <Globe size={14} className="text-orange-600" />
                 <span>Distributed Namespace, Zone Delegation, Encrypted DNS &amp; Forensics</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-stone-900 tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
                 Translating Human Intent to Global Network Routing
               </h2>
-              <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#555555] leading-relaxed">
                 The Domain Name System (DNS) is the global, distributed, hierarchical database that bridges human-readable names with numerical IP addresses. When DNS misbehaves, the internet ceases to function for end users even when underlying fiber links and BGP routes are operational. Master root authorities, recursive vs iterative lookups, 12-byte wire headers, resource records (A, AAAA, CNAME, MX, TXT, PTR), negative caching, DoH/DoT encryption, DNSSEC trust chains, and forensic DNS tunneling detection.
               </p>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 shrink-0">
-              <div className="p-3 rounded-2xl bg-[#fbfaf7] border border-[#e7e3da] text-center">
-                <div className="text-xl font-black text-stone-900">13 Named</div>
-                <div className="text-[11px] font-medium text-stone-500 uppercase tracking-wide">Root Authorities</div>
+              <div className="p-3 rounded-2xl bg-[#fbfaf7] border border-[#E5E5E5] text-center">
+                <div className="text-xl font-black text-[#111111]">13 Named</div>
+                <div className="text-[11px] font-medium text-[#6B6B6B] uppercase tracking-wide">Root Authorities</div>
               </div>
-              <div className="p-3 rounded-2xl bg-[#fbfaf7] border border-[#e7e3da] text-center">
+              <div className="p-3 rounded-2xl bg-[#fbfaf7] border border-[#E5E5E5] text-center">
                 <div className="text-xl font-black text-orange-600">12 Bytes</div>
-                <div className="text-[11px] font-medium text-stone-500 uppercase tracking-wide">DNS Wire Header</div>
+                <div className="text-[11px] font-medium text-[#6B6B6B] uppercase tracking-wide">DNS Wire Header</div>
               </div>
-              <div className="p-3 rounded-2xl bg-[#fbfaf7] border border-[#e7e3da] text-center">
-                <div className="text-xl font-black text-stone-900">Port 853 / 443</div>
-                <div className="text-[11px] font-medium text-stone-500 uppercase tracking-wide">DoT &amp; DoH</div>
+              <div className="p-3 rounded-2xl bg-[#fbfaf7] border border-[#E5E5E5] text-center">
+                <div className="text-xl font-black text-[#111111]">Port 853 / 443</div>
+                <div className="text-[11px] font-medium text-[#6B6B6B] uppercase tracking-wide">DoT &amp; DoH</div>
               </div>
-              <div className="p-3 rounded-2xl bg-[#fbfaf7] border border-[#e7e3da] text-center">
+              <div className="p-3 rounded-2xl bg-[#fbfaf7] border border-[#E5E5E5] text-center">
                 <div className="text-xl font-black text-emerald-600">RFC 2308</div>
-                <div className="text-[11px] font-medium text-stone-500 uppercase tracking-wide">Negative Caching</div>
+                <div className="text-[11px] font-medium text-[#6B6B6B] uppercase tracking-wide">Negative Caching</div>
               </div>
             </div>
           </div>
 
           {/* Module Navigation Tabs */}
-          <div className="mt-8 pt-6 border-t border-[#e7e3da] flex flex-wrap items-center gap-2">
+          <div className="mt-8 pt-6 border-t border-[#E5E5E5] flex flex-wrap items-center gap-2">
             {[
               { id: "theory", label: "Core Theory (11.1 - 11.12)", icon: BookOpen },
               { id: "resolution-sim", label: "Recursive vs Iterative Ladder", icon: Workflow },
@@ -489,7 +489,7 @@ return (
                   className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                     isActive
                       ? "bg-orange-600 text-white shadow-sm"
-                      : "bg-[#fbfaf7] text-stone-600 hover:bg-stone-200/70 border border-[#e7e3da]"
+                      : "bg-[#fbfaf7] text-[#555555] hover:bg-[#E5E5E5]/70 border border-[#E5E5E5]"
                   }`}
                 >
                   <Icon size={14} />
@@ -507,8 +507,8 @@ return (
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
             {/* Table of Contents Sticky Sidebar */}
             <div className="lg:col-span-1">
-              <div className="bg-white rounded-2xl p-4 border border-[#e7e3da] relative lg:sticky lg:top-20 shadow-sm">
-                <div className="flex items-center gap-2 pb-3 mb-3 border-b border-[#e7e3da] text-xs font-bold uppercase tracking-wider text-stone-500">
+              <div className="bg-white rounded-2xl p-4 border border-[#E5E5E5] relative lg:sticky lg:top-20 shadow-sm">
+                <div className="flex items-center gap-2 pb-3 mb-3 border-b border-[#E5E5E5] text-xs font-bold uppercase tracking-wider text-[#6B6B6B]">
                   <Layers size={14} />
                   <span>Module 11 Sections</span>
                 </div>
@@ -537,7 +537,7 @@ return (
                       className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium transition cursor-pointer flex items-center justify-between ${
                         activeSection === sec.id
                           ? "bg-orange-50 text-orange-700 font-bold border-l-4 border-orange-600"
-                          : "text-stone-600 hover:bg-stone-50"
+                          : "text-[#555555] hover:bg-[#FAFAFA]"
                       }`}
                     >
                       <span className="truncate">{sec.title}</span>
@@ -551,16 +551,16 @@ return (
             {/* Theory Content Body */}
             <div className="lg:col-span-3 space-y-10">
               {/* SECTION 11.1 */}
-              <section id="section-11.1" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-11.1" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 11.1</span>
                   <span>·</span>
                   <span>Architectural Overview</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   What DNS Does &amp; Why It Matters
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   When a user enters <code>https://prepspaces.com</code> into a web browser, the browser cannot open an IP socket without first obtaining the numerical IP address of the destination server. Humans remember names; routers forward IP datagrams. The <strong>Domain Name System (DNS)</strong>, specified by Paul Mockapetris in 1983 (RFC 882 / RFC 883, updated in RFC 1034 / RFC 1035), provides the global, hierarchical, distributed naming infrastructure that translates human-readable identifiers into numerical endpoints.
                 </p>
                 <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 my-4 text-xs">
@@ -575,21 +575,21 @@ return (
               </section>
 
               {/* SECTION 11.2 */}
-              <section id="section-11.2" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-11.2" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 11.2</span>
                   <span>·</span>
                   <span>Hierarchical Architecture</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   DNS Architecture: Root, TLDs &amp; Delegated Zones
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   DNS is structured as an inverted tree hierarchy, read strictly from right to left:
                 </p>
 
-                <div className="p-6 rounded-2xl bg-[#18181b] text-white font-mono text-xs my-6">
-                  <div className="text-stone-400 text-[10px] uppercase font-bold mb-3 pb-2 border-b border-stone-800">
+                <div className="p-6 rounded-2xl bg-[#111111] text-white font-mono text-xs my-6">
+                  <div className="text-neutral-400 text-[10px] uppercase font-bold mb-3 pb-2 border-b border-[#111111]">
                     The Global Inverted Domain Tree Hierarchy
                   </div>
                   <pre className="text-emerald-400 overflow-x-auto leading-relaxed">
@@ -604,26 +604,26 @@ return (
                 </div>
 
                 <div className="space-y-4 text-xs">
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900 block mb-1">1. The Root Zone ("."):</span>
-                    <p className="text-stone-600 leading-relaxed">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111] block mb-1">1. The Root Zone ("."):</span>
+                    <p className="text-[#555555] leading-relaxed">
                       At the pinnacle of the naming tree is the root zone. While there are 13 named root authority identifiers (<code>a.root-servers.net</code> through <code>m.root-servers.net</code>), they do not run on 13 physical computers. Using <strong>BGP Anycast routing</strong>, hundreds of redundant mirror instances are distributed across thousands of data centers worldwide, delivering high-availability query response times under 15ms.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900 block mb-1">2. Top-Level Domains (TLDs):</span>
-                    <p className="text-stone-600 leading-relaxed">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111] block mb-1">2. Top-Level Domains (TLDs):</span>
+                    <p className="text-[#555555] leading-relaxed">
                       Divided into generic TLDs (gTLDs like <code>.com</code>, <code>.net</code>, <code>.org</code>) and country-code TLDs (ccTLDs like <code>.uk</code>, <code>.in</code>, <code>.de</code>). Managed by registries (such as Verisign for <code>.com</code>), TLD servers maintain authoritative delegations pointing to second-level domain nameservers.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900 block mb-1">3. Zones and Delegation:</span>
-                    <p className="text-stone-600 leading-relaxed mb-2">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111] block mb-1">3. Zones and Delegation:</span>
+                    <p className="text-[#555555] leading-relaxed mb-2">
                       A <em>domain</em> is a branch of the naming tree; a <em>zone</em> is an administrative boundary managed as a single contiguous unit. Delegation allows an organization to transfer authority over a child subtree (e.g. <code>learn.prepspaces.com</code>) to a dedicated nameserver cluster.
                     </p>
-                    <div className="p-2.5 bg-stone-100 rounded text-stone-800 font-mono text-[11px]">
+                    <div className="p-2.5 bg-[#F4F4F5] rounded text-[#111111] font-mono text-[11px]">
                       <strong>Glue Records:</strong> If nameserver <code>ns1.prepspaces.com</code> lives <em>inside</em> the domain it serves (<code>prepspaces.com</code>), the parent <code>.com</code> zone must provide both the <code>NS</code> record AND an accompanying <code>A</code> record ("glue") directly in the referral. Otherwise, a circular dependency prevents the resolver from ever finding the nameserver's IP address!
                     </div>
                   </div>
@@ -631,16 +631,16 @@ return (
               </section>
 
               {/* SECTION 11.3 */}
-              <section id="section-11.3" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-11.3" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 11.3</span>
                   <span>·</span>
                   <span>Query Mechanics</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   Recursive vs. Iterative DNS Query Resolution
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   DNS resolution relies on two distinct query operational modes:
                 </p>
 
@@ -655,12 +655,12 @@ return (
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-100 border border-stone-200">
-                    <h4 className="font-bold text-stone-900 text-sm mb-2">Iterative Query (Resolver &rarr; Hierarchy)</h4>
-                    <p className="text-stone-700 leading-relaxed mb-2">
+                  <div className="p-4 rounded-2xl bg-[#F4F4F5] border border-[#E5E5E5]">
+                    <h4 className="font-bold text-[#111111] text-sm mb-2">Iterative Query (Resolver &rarr; Hierarchy)</h4>
+                    <p className="text-[#555555] leading-relaxed mb-2">
                       The resolver asks: <em>"Do you know the answer for this name?"</em>
                     </p>
-                    <p className="text-stone-700 leading-relaxed">
+                    <p className="text-[#555555] leading-relaxed">
                       The authoritative server responds with the best referral it has: <em>"I do not know the IP, but ask this next nameserver in the hierarchy."</em> The resolver follows referrals iteratively down the tree until reaching the authoritative origin.
                     </p>
                   </div>
@@ -668,41 +668,41 @@ return (
               </section>
 
               {/* SECTION 11.4 */}
-              <section id="section-11.4" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-11.4" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 11.4</span>
                   <span>·</span>
                   <span>Packet Anatomy</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   DNS Message Wire Format &amp; 12-Byte Header Flags
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   Every DNS packet—whether transmitted over UDP port 53, TCP port 53, or inside TLS/HTTPS—shares the exact same binary wire structure defined in RFC 1035:
                 </p>
 
                 {/* 12-byte header visual */}
-                <div className="border border-stone-300 rounded-2xl overflow-hidden my-6 font-mono text-xs">
-                  <div className="grid grid-cols-2 bg-stone-100 text-stone-800 font-bold border-b border-stone-300 divide-x divide-stone-300 text-center p-2.5">
+                <div className="border border-[#D4D4D8] rounded-2xl overflow-hidden my-6 font-mono text-xs">
+                  <div className="grid grid-cols-2 bg-[#F4F4F5] text-[#111111] font-bold border-b border-[#D4D4D8] divide-x divide-[#D4D4D8] text-center p-2.5">
                     <div>Transaction ID (16 Bits)</div>
                     <div>Flags &amp; Codes (16 Bits)</div>
                   </div>
-                  <div className="grid grid-cols-2 bg-stone-50 text-stone-800 font-bold border-b border-stone-300 divide-x divide-stone-300 text-center p-2.5">
+                  <div className="grid grid-cols-2 bg-[#FAFAFA] text-[#111111] font-bold border-b border-[#D4D4D8] divide-x divide-[#D4D4D8] text-center p-2.5">
                     <div>Questions Count / QDCOUNT (16 Bits)</div>
                     <div>Answers Count / ANCOUNT (16 Bits)</div>
                   </div>
-                  <div className="grid grid-cols-2 bg-stone-50 text-stone-800 font-bold border-b border-stone-300 divide-x divide-stone-300 text-center p-2.5">
+                  <div className="grid grid-cols-2 bg-[#FAFAFA] text-[#111111] font-bold border-b border-[#D4D4D8] divide-x divide-[#D4D4D8] text-center p-2.5">
                     <div>Authority Records / NSCOUNT (16 Bits)</div>
                     <div>Additional Records / ARCOUNT (16 Bits)</div>
                   </div>
-                  <div className="bg-orange-50/60 p-3 text-center text-orange-950 font-bold border-t border-stone-300">
+                  <div className="bg-orange-50/60 p-3 text-center text-orange-950 font-bold border-t border-[#D4D4D8]">
                     Question Section + Answer Section + Authority Section + Additional Records
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs space-y-2">
-                  <div className="font-bold text-stone-900 text-sm">Key DNS Header Flags:</div>
-                  <ul className="list-disc pl-5 space-y-1 text-stone-700">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-2">
+                  <div className="font-bold text-[#111111] text-sm">Key DNS Header Flags:</div>
+                  <ul className="list-disc pl-5 space-y-1 text-[#555555]">
                     <li><strong>QR (1 bit):</strong> 0 = Query, 1 = Response.</li>
                     <li><strong>Opcode (4 bits):</strong> 0 = Standard query (QUERY), 1 = Inverse query, 2 = Status request.</li>
                     <li><strong>AA (Authoritative Answer, 1 bit):</strong> Set to 1 if the responding server is the direct authority for the zone.</li>
@@ -710,7 +710,7 @@ return (
                     <li><strong>RD (Recursion Desired, 1 bit):</strong> Directed by client asking the resolver to perform recursive lookups.</li>
                     <li><strong>RA (Recursion Available, 1 bit):</strong> Returned by resolver confirming it supports recursive resolution.</li>
                     <li><strong>RCODE (Response Code, 4 bits):</strong>
-                      <span className="block pl-4 mt-0.5 text-stone-600 font-mono">
+                      <span className="block pl-4 mt-0.5 text-[#555555] font-mono">
                         0 = NOERROR (Success) &bull; 1 = FORMERR (Format Error) &bull; 2 = SERVFAIL (Resolver Failure) &bull; 3 = NXDOMAIN (Nonexistent Domain) &bull; 5 = REFUSED (Policy Block)
                       </span>
                     </li>
@@ -719,44 +719,44 @@ return (
               </section>
 
               {/* SECTION 11.5 */}
-              <section id="section-11.5" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-11.5" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 11.5</span>
                   <span>·</span>
                   <span>Resource Records</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   Essential DNS Resource Records (RR) Anatomy
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   Every record stored inside a zone file is a <strong>Resource Record (RR)</strong> containing a Name, Type, Class (usually <code>IN</code> for Internet), TTL, and RDATA payload:
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6 text-xs font-mono">
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900 block mb-1">A &amp; AAAA Records:</span>
-                    <p className="text-stone-600 leading-relaxed font-sans">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111] block mb-1">A &amp; AAAA Records:</span>
+                    <p className="text-[#555555] leading-relaxed font-sans">
                       Fundamental address mappings. <code>A</code> maps a hostname to a 32-bit IPv4 address (e.g. <code>104.21.72.15</code>). <code>AAAA</code> maps to a 128-bit IPv6 address (e.g. <code>2606:4700:3037::ac43:80b5</code>).
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900 block mb-1">CNAME (Canonical Name):</span>
-                    <p className="text-stone-600 leading-relaxed font-sans">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111] block mb-1">CNAME (Canonical Name):</span>
+                    <p className="text-[#555555] leading-relaxed font-sans">
                       Aliases one domain name to another canonical name. <em>Crucial rule:</em> A CNAME cannot coexist with any other record type at that owner name. This prevents a conventional CNAME at the zone apex because the apex requires SOA and NS records.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900 block mb-1">MX (Mail Exchanger):</span>
-                    <p className="text-stone-600 leading-relaxed font-sans">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111] block mb-1">MX (Mail Exchanger):</span>
+                    <p className="text-[#555555] leading-relaxed font-sans">
                       Directs incoming email delivery for the domain. Includes an integer preference value (e.g. <code>10 mail1.example.com</code> vs <code>20 mail2.example.com</code>). Sending MTAs connect to the lowest preference number first.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900 block mb-1">TXT Records (SPF, DKIM, DMARC):</span>
-                    <p className="text-stone-600 leading-relaxed font-sans">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111] block mb-1">TXT Records (SPF, DKIM, DMARC):</span>
+                    <p className="text-[#555555] leading-relaxed font-sans">
                       Carries arbitrary text metadata. Universally used for email security policies (SPF allowed IP lists, DKIM public cryptographic keys, DMARC alignment reporting) and SSL/TLS certificate ownership challenge validation.
                     </p>
                   </div>
@@ -764,30 +764,30 @@ return (
               </section>
 
               {/* SECTION 11.6 */}
-              <section id="section-11.6" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-11.6" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 11.6</span>
                   <span>·</span>
                   <span>Caching &amp; TTL</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   TTL, Positive Caching, Negative Responses &amp; Propagation
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   Without caching, the global internet would collapse under trillion-query floods directed at root and TLD nameservers.
                 </p>
 
                 <div className="space-y-4 text-xs">
-                  <div className="p-4 rounded-2xl bg-[#fbfaf7] border border-[#e7e3da]">
-                    <h4 className="font-bold text-stone-900 mb-1">Time to Live (TTL) Dynamics</h4>
-                    <p className="text-stone-600 leading-relaxed">
+                  <div className="p-4 rounded-2xl bg-[#fbfaf7] border border-[#E5E5E5]">
+                    <h4 className="font-bold text-[#111111] mb-1">Time to Live (TTL) Dynamics</h4>
+                    <p className="text-[#555555] leading-relaxed">
                       The authoritative nameserver assigns a TTL (in seconds) to each record set. When a recursive resolver caches the record, it starts a local countdown timer. Subsequent queries from any client served by that resolver are answered directly from cache (0 RTT hierarchy latency) until the TTL reaches zero, at which point the record is evicted.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#fbfaf7] border border-[#e7e3da]">
-                    <h4 className="font-bold text-stone-900 mb-1">Negative Caching (RFC 2308)</h4>
-                    <p className="text-stone-600 leading-relaxed">
+                  <div className="p-4 rounded-2xl bg-[#fbfaf7] border border-[#E5E5E5]">
+                    <h4 className="font-bold text-[#111111] mb-1">Negative Caching (RFC 2308)</h4>
+                    <p className="text-[#555555] leading-relaxed">
                       DNS caches negative results (<code>NXDOMAIN</code> and <code>NODATA</code>) just like positive records. The duration is derived from the <code>MINIMUM</code> field in the authoritative zone's SOA record. This prevents malicious or broken scripts from overwhelming authoritative servers with continuous queries for nonexistent hostnames.
                     </p>
                   </div>
@@ -802,45 +802,45 @@ return (
               </section>
 
               {/* SECTION 11.7 */}
-              <section id="section-11.7" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-11.7" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 11.7</span>
                   <span>·</span>
                   <span>Encrypted Transports</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   Encrypted DNS: Conventional DNS vs DoT vs DoH
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   Traditional DNS messages travel over cleartext UDP or TCP port 53. Any on-path observer (Wi-Fi eavesdropper, coffee shop router, ISP, or national firewall) can inspect every domain a user visits or inject spoofed answers. Two standards encrypt DNS queries:
                 </p>
 
                 <div className="overflow-x-auto my-4">
-                  <table className="w-full text-xs text-left border border-stone-200 rounded-xl font-mono">
+                  <table className="w-full text-xs text-left border border-[#E5E5E5] rounded-xl font-mono">
                     <thead>
-                      <tr className="bg-stone-100 text-stone-800 font-bold uppercase tracking-wider border-b border-stone-200">
-                        <th className="p-3 border-r border-stone-200">Protocol</th>
-                        <th className="p-3 border-r border-stone-200">Port / Transport</th>
-                        <th className="p-3 border-r border-stone-200">Eavesdropping Protection</th>
+                      <tr className="bg-[#F4F4F5] text-[#111111] font-bold uppercase tracking-wider border-b border-[#E5E5E5]">
+                        <th className="p-3 border-r border-[#E5E5E5]">Protocol</th>
+                        <th className="p-3 border-r border-[#E5E5E5]">Port / Transport</th>
+                        <th className="p-3 border-r border-[#E5E5E5]">Eavesdropping Protection</th>
                         <th className="p-3">Enterprise Visibility &amp; Policy</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200 text-stone-700">
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                       <tr>
-                        <td className="p-3 font-bold text-stone-900 border-r border-stone-200">Conventional DNS</td>
-                        <td className="p-3 border-r border-stone-200">UDP/TCP 53</td>
+                        <td className="p-3 font-bold text-[#111111] border-r border-[#E5E5E5]">Conventional DNS</td>
+                        <td className="p-3 border-r border-[#E5E5E5]">UDP/TCP 53</td>
                         <td className="p-3 text-red-600 font-bold">None (Cleartext Wire)</td>
                         <td className="p-3">Full passive inspection &amp; filtering</td>
                       </tr>
-                      <tr className="bg-stone-50/50">
-                        <td className="p-3 font-bold text-stone-900 border-r border-stone-200">DNS over TLS (DoT — RFC 7858)</td>
-                        <td className="p-3 border-r border-stone-200">TCP 853 (TLS)</td>
+                      <tr className="bg-[#FAFAFA]/50">
+                        <td className="p-3 font-bold text-[#111111] border-r border-[#E5E5E5]">DNS over TLS (DoT — RFC 7858)</td>
+                        <td className="p-3 border-r border-[#E5E5E5]">TCP 853 (TLS)</td>
                         <td className="p-3 text-emerald-600 font-bold">Full in-transit encryption</td>
                         <td className="p-3">Dedicated port; easy to permit/restrict by firewall rule</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-stone-900 border-r border-stone-200">DNS over HTTPS (DoH — RFC 8484)</td>
-                        <td className="p-3 border-r border-stone-200">TCP/UDP 443 (HTTP/2 or HTTP/3)</td>
+                        <td className="p-3 font-bold text-[#111111] border-r border-[#E5E5E5]">DNS over HTTPS (DoH — RFC 8484)</td>
+                        <td className="p-3 border-r border-[#E5E5E5]">TCP/UDP 443 (HTTP/2 or HTTP/3)</td>
                         <td className="p-3 text-emerald-600 font-bold">Full in-transit encryption</td>
                         <td className="p-3 text-amber-700 font-bold">Blends with web traffic; difficult to enforce internal corporate controls</td>
                       </tr>
@@ -848,25 +848,25 @@ return (
                   </table>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-100 border border-stone-200 text-xs">
-                  <span className="font-bold text-stone-900 block mb-1">What Encrypted DNS Does NOT Solve:</span>
-                  <p className="text-stone-600 leading-relaxed">
+                <div className="p-4 rounded-2xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs">
+                  <span className="font-bold text-[#111111] block mb-1">What Encrypted DNS Does NOT Solve:</span>
+                  <p className="text-[#555555] leading-relaxed">
                     DoH and DoT protect the hop between the client and the resolver. They do NOT guarantee the resolver itself is honest, do NOT authenticate the origin zone data (only DNSSEC does that), and do NOT hide the destination IP address or Server Name Indication (SNI) when the client subsequently initiates the TLS handshake with the destination web server!
                   </p>
                 </div>
               </section>
 
               {/* SECTION 11.8 */}
-              <section id="section-11.8" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-11.8" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 11.8</span>
                   <span>·</span>
                   <span>Security &amp; DNSSEC</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   DNS Security: Kaminsky Poisoning &amp; DNSSEC Trust Chains
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   Because traditional DNS responses are unsigned and connectionless, attackers historically forged fake DNS responses to poison resolver caches.
                 </p>
 
@@ -881,12 +881,12 @@ return (
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#fbfaf7] border border-[#e7e3da]">
-                    <h4 className="font-bold text-stone-900 mb-1">DNSSEC (DNS Security Extensions) Chain of Trust</h4>
-                    <p className="text-stone-600 leading-relaxed mb-2">
+                  <div className="p-4 rounded-2xl bg-[#fbfaf7] border border-[#E5E5E5]">
+                    <h4 className="font-bold text-[#111111] mb-1">DNSSEC (DNS Security Extensions) Chain of Trust</h4>
+                    <p className="text-[#555555] leading-relaxed mb-2">
                       DNSSEC (RFC 4033 - 4035) introduces public-key cryptography to authenticate DNS data:
                     </p>
-                    <ul className="list-disc pl-5 space-y-1 text-stone-600 font-mono">
+                    <ul className="list-disc pl-5 space-y-1 text-[#555555] font-mono">
                       <li><strong>RRSIG:</strong> Digital signature attached to every record set, signed by the zone's private key.</li>
                       <li><strong>DNSKEY:</strong> Publishes the Zone Signing Key (ZSK) and Key Signing Key (KSK).</li>
                       <li><strong>DS (Delegation Signer):</strong> Hash of the child zone's KSK stored in the parent zone, establishing the cryptographic chain of trust down from the Root zone.</li>
@@ -897,22 +897,22 @@ return (
               </section>
 
               {/* SECTION 11.9 */}
-              <section id="section-11.9" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-11.9" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 11.9</span>
                   <span>·</span>
                   <span>Threat Detection</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   DNS Tunneling, Exfiltration &amp; Forensic Threat Hunting
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   Virtually every enterprise network allows internal machines to send outbound DNS queries to internal recursive resolvers, which in turn query the internet. Threat actors abuse this ubiquity by using <strong>DNS Tunneling</strong> to exfiltrate stolen credit cards or establish Command-and-Control (C2) channels through firewalls.
                 </p>
 
-                <div className="p-4 rounded-2xl bg-[#18181b] text-white font-mono text-xs my-4">
+                <div className="p-4 rounded-2xl bg-[#111111] text-white font-mono text-xs my-4">
                   <div className="text-orange-400 font-bold mb-2">DNS Tunneling Mechanics</div>
-                  <pre className="text-stone-300 leading-relaxed">
+                  <pre className="text-neutral-300 leading-relaxed">
 {`Compromised Host ------------> Internal Resolver ------------> Attacker Auth NS
 (Splits stolen file              (Forwarding                     (Reconstructs file
 into Base64 labels)              standard UDP query)             from subdomains)
@@ -922,9 +922,9 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
                   </pre>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs">
-                  <span className="font-bold text-stone-900 block mb-1">SOC Detection Metrics:</span>
-                  <ul className="list-disc pl-5 space-y-1 text-stone-700">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                  <span className="font-bold text-[#111111] block mb-1">SOC Detection Metrics:</span>
+                  <ul className="list-disc pl-5 space-y-1 text-[#555555]">
                     <li><strong>Shannon Entropy:</strong> Human domain names have entropy between 2.2 and 3.4. Tunneling labels (Base64/Hex) exceed 3.8 to 4.5.</li>
                     <li><strong>Query Label Length:</strong> Normal subdomains are 8-15 characters. Tunneling labels push up against the 63-character per-label limit.</li>
                     <li><strong>Record Type Frequency:</strong> Workstations generating bursts of <code>TXT</code> or <code>NULL</code> queries rather than standard <code>A</code>/<code>AAAA</code>.</li>
@@ -933,69 +933,69 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
               </section>
 
               {/* SECTION 11.10 */}
-              <section id="section-11.10" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-11.10" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 11.10</span>
                   <span>·</span>
                   <span>Linux Administration</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   Linux DNS Troubleshooting Toolkit: 5-Step Diagnostic Protocol
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   When a production service fails, avoid haphazardly editing <code>/etc/resolv.conf</code>. Follow this systematic 5-step diagnostic procedure:
                 </p>
 
                 <div className="space-y-3 font-mono text-xs">
-                  <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900">Step 1: Check Local OS Resolver Config &amp; Cache</span>
+                  <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111]">Step 1: Check Local OS Resolver Config &amp; Cache</span>
                     <pre className="text-orange-600 mt-1">resolvectl status  # On systemd-resolved systems\ncat /etc/resolv.conf</pre>
                   </div>
-                  <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900">Step 2: Query the Configured Local Resolver</span>
+                  <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111]">Step 2: Query the Configured Local Resolver</span>
                     <pre className="text-orange-600 mt-1">dig prepspaces.com A +noall +answer +stats</pre>
                   </div>
-                  <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900">Step 3: Compare with Upstream Public Resolvers</span>
+                  <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111]">Step 3: Compare with Upstream Public Resolvers</span>
                     <pre className="text-orange-600 mt-1">dig @1.1.1.1 prepspaces.com A\ndig @8.8.8.8 prepspaces.com A</pre>
                   </div>
-                  <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900">Step 4: Trace the Entire Delegation Chain from Root</span>
+                  <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111]">Step 4: Trace the Entire Delegation Chain from Root</span>
                     <pre className="text-orange-600 mt-1">dig +trace prepspaces.com A</pre>
                   </div>
-                  <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="font-bold text-stone-900">Step 5: Test TCP Fallback &amp; Packet Sniffing</span>
+                  <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111]">Step 5: Test TCP Fallback &amp; Packet Sniffing</span>
                     <pre className="text-orange-600 mt-1">dig +tcp prepspaces.com A\nsudo tcpdump -nnvv -i any 'port 53'</pre>
                   </div>
                 </div>
               </section>
 
               {/* SECTION 11.11 */}
-              <section id="section-11.11" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-11.11" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 11.11</span>
                   <span>·</span>
                   <span>Hands-on Lab Reference</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   Hands-On Lab: Trace DNS Resolution &amp; Forensic Log Investigation
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   Execute the hierarchical trace commands, compare latency between public recursive providers, dissect packet traces in Wireshark, and analyze the synthetic threat log for host PC-17 in the Lab Guide tab.
                 </p>
               </section>
 
               {/* SECTION 11.12 */}
-              <section id="section-11.12" className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+              <section id="section-11.12" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                   <span>Section 11.12</span>
                   <span>·</span>
                   <span>SRE &amp; SOC Reporting</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                   SRE &amp; SOC DNS Incident Reporting Standards
                 </h3>
-                <p className="text-stone-700 text-sm leading-relaxed mb-4">
+                <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   When documenting a DNS outage or an active security incident, separate proven empirical evidence (query logs, RCODEs, timestamps) from assumptions. Use the Markdown template provided in the Lab Guide tab to structure post-mortems and incident escalation tickets.
                 </p>
               </section>
@@ -1008,23 +1008,23 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "resolution-sim" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#e7e3da]">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                     <Workflow size={14} />
                     <span>Resolution Engine Simulator</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mt-1">
+                  <h3 className="text-xl font-bold text-[#111111] mt-1">
                     Hierarchical DNS Resolution Ladder Walk
                   </h3>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="flex items-center gap-1.5 bg-stone-100 p-1 rounded-xl">
+                  <div className="flex items-center gap-1.5 bg-[#F4F4F5] p-1 rounded-xl">
                     <button
                       onClick={() => setCacheStatus("miss")}
                       className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-                        cacheStatus === "miss" ? "bg-orange-600 text-white" : "text-stone-600 hover:text-stone-900"
+                        cacheStatus === "miss" ? "bg-orange-600 text-white" : "text-[#555555] hover:text-[#111111]"
                       }`}
                     >
                       Cold Cache (Full Hierarchy)
@@ -1032,7 +1032,7 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
                     <button
                       onClick={() => setCacheStatus("hit")}
                       className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-                        cacheStatus === "hit" ? "bg-emerald-600 text-white" : "text-stone-600 hover:text-stone-900"
+                        cacheStatus === "hit" ? "bg-emerald-600 text-white" : "text-[#555555] hover:text-[#111111]"
                       }`}
                     >
                       Warm Cache (0 RTT Hit)
@@ -1043,21 +1043,21 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
 
               {/* Input domain */}
               <div className="mb-6 max-w-md">
-                <label className="text-xs font-bold text-stone-700 block mb-1">Target FQDN to Resolve</label>
+                <label className="text-xs font-bold text-[#555555] block mb-1">Target FQDN to Resolve</label>
                 <div className="flex items-center gap-2">
                   <input
                     type="text"
                     value={queryDomain}
                     onChange={(e) => setQueryDomain(e.target.value)}
-                    className="flex-1 px-3 py-2 rounded-xl border border-stone-300 text-xs font-mono text-stone-900 focus:outline-none focus:border-orange-500"
+                    className="flex-1 px-3 py-2 rounded-xl border border-[#D4D4D8] text-xs font-mono text-[#111111] focus:outline-none focus:border-orange-500"
                     placeholder="e.g. api.prepspaces.com"
                   />
                 </div>
               </div>
 
               {/* Ladder visualizer */}
-              <div className="p-6 rounded-2xl bg-stone-900 text-white font-mono text-xs">
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-stone-800 text-stone-400 text-[10px] uppercase font-bold">
+              <div className="p-6 rounded-2xl bg-[#111111] text-white font-mono text-xs">
+                <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#111111] text-neutral-400 text-[10px] uppercase font-bold">
                   <span>Hop Sequence</span>
                   <span>Sender &rarr; Receiver</span>
                   <span>Query Type &amp; Wire Action</span>
@@ -1067,18 +1067,18 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
                   {resolutionSteps.map((s) => (
                     <div
                       key={s.step}
-                      className="p-3.5 rounded-xl bg-stone-800/80 border border-stone-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                      className="p-3.5 rounded-xl bg-[#262626]/80 border border-[#3F3F46] flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                     >
                       <div className="flex items-center gap-3">
                         <span className="w-6 h-6 rounded-lg bg-orange-950 text-orange-400 border border-orange-800/60 font-bold text-[10px] flex items-center justify-center shrink-0">
                           {s.step}
                         </span>
                         <div>
-                          <span className="text-stone-200 font-bold block">{s.from} &rarr; {s.to}</span>
-                          <span className="text-[10px] text-stone-400">{s.type}</span>
+                          <span className="text-neutral-200 font-bold block">{s.from} &rarr; {s.to}</span>
+                          <span className="text-[10px] text-neutral-400">{s.type}</span>
                         </div>
                       </div>
-                      <div className="text-stone-300 text-[11px] sm:text-right max-w-lg">
+                      <div className="text-neutral-300 text-[11px] sm:text-right max-w-lg">
                         {s.detail}
                       </div>
                     </div>
@@ -1094,14 +1094,14 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "wire-format-sim" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#e7e3da]">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                     <Sliders size={14} />
                     <span>RFC 1035 Packet Engine</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mt-1">
+                  <h3 className="text-xl font-bold text-[#111111] mt-1">
                     12-Byte DNS Header &amp; Bit-Flag Dissector
                   </h3>
                 </div>
@@ -1115,7 +1115,7 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
                     setFlagRa(1);
                     setRcode(0);
                   }}
-                  className="px-3 py-1.5 rounded-lg border border-stone-200 bg-stone-50 hover:bg-stone-100 text-xs font-bold text-stone-700 flex items-center gap-1.5 cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5] text-xs font-bold text-[#555555] flex items-center gap-1.5 cursor-pointer"
                 >
                   <RotateCcw size={12} />
                   <span>Reset Flags</span>
@@ -1125,42 +1125,42 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
               {/* Controls */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
                 <div>
-                  <label className="text-xs font-bold text-stone-700 block mb-1">Transaction ID (16-bit)</label>
+                  <label className="text-xs font-bold text-[#555555] block mb-1">Transaction ID (16-bit)</label>
                   <input
                     type="number"
                     value={headerId}
                     onChange={(e) => setHeaderId(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-mono text-stone-900 focus:outline-none focus:border-orange-500"
+                    className="w-full px-3 py-2 rounded-xl border border-[#D4D4D8] text-xs font-mono text-[#111111] focus:outline-none focus:border-orange-500"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-stone-700 block mb-1">QR Flag (0=Q, 1=R)</label>
+                  <label className="text-xs font-bold text-[#555555] block mb-1">QR Flag (0=Q, 1=R)</label>
                   <select
                     value={flagQr}
                     onChange={(e) => setFlagQr(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-mono text-stone-900 focus:outline-none focus:border-orange-500"
+                    className="w-full px-3 py-2 rounded-xl border border-[#D4D4D8] text-xs font-mono text-[#111111] focus:outline-none focus:border-orange-500"
                   >
                     <option value={0}>0 (Query)</option>
                     <option value={1}>1 (Response)</option>
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-stone-700 block mb-1">AA (Authoritative Answer)</label>
+                  <label className="text-xs font-bold text-[#555555] block mb-1">AA (Authoritative Answer)</label>
                   <select
                     value={flagAa}
                     onChange={(e) => setFlagAa(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-mono text-stone-900 focus:outline-none focus:border-orange-500"
+                    className="w-full px-3 py-2 rounded-xl border border-[#D4D4D8] text-xs font-mono text-[#111111] focus:outline-none focus:border-orange-500"
                   >
                     <option value={1}>1 (Authoritative)</option>
                     <option value={0}>0 (Non-Authoritative / Cache)</option>
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-stone-700 block mb-1">RCODE Status</label>
+                  <label className="text-xs font-bold text-[#555555] block mb-1">RCODE Status</label>
                   <select
                     value={rcode}
                     onChange={(e) => setRcode(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-mono text-stone-900 focus:outline-none focus:border-orange-500"
+                    className="w-full px-3 py-2 rounded-xl border border-[#D4D4D8] text-xs font-mono text-[#111111] focus:outline-none focus:border-orange-500"
                   >
                     <option value={0}>0 (NOERROR - Success)</option>
                     <option value={3}>3 (NXDOMAIN - Name Not Found)</option>
@@ -1171,32 +1171,32 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
               </div>
 
               {/* Header Box Breakdown */}
-              <div className="p-6 rounded-2xl bg-stone-900 text-white font-mono text-xs">
-                <div className="text-stone-400 text-[10px] uppercase font-bold mb-3 flex items-center justify-between border-b border-stone-800 pb-2">
+              <div className="p-6 rounded-2xl bg-[#111111] text-white font-mono text-xs">
+                <div className="text-neutral-400 text-[10px] uppercase font-bold mb-3 flex items-center justify-between border-b border-[#111111] pb-2">
                   <span>Binary Representation (Fixed 96-Bit Header)</span>
                   <span className="text-orange-400 font-bold">Computed Flags: {computedFlagsHex}</span>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
-                  <div className="p-3 rounded-xl bg-stone-800/80 border border-stone-700">
-                    <span className="text-[10px] text-stone-400 block uppercase">Transaction ID</span>
+                  <div className="p-3 rounded-xl bg-[#262626]/80 border border-[#3F3F46]">
+                    <span className="text-[10px] text-neutral-400 block uppercase">Transaction ID</span>
                     <span className="text-orange-400 font-bold text-sm">0x{headerId.toString(16).toUpperCase().padStart(4, "0")}</span>
                   </div>
-                  <div className="p-3 rounded-xl bg-stone-800/80 border border-stone-700">
-                    <span className="text-[10px] text-stone-400 block uppercase">Flags Word</span>
+                  <div className="p-3 rounded-xl bg-[#262626]/80 border border-[#3F3F46]">
+                    <span className="text-[10px] text-neutral-400 block uppercase">Flags Word</span>
                     <span className="text-emerald-400 font-bold text-sm">{computedFlagsHex}</span>
                   </div>
-                  <div className="p-3 rounded-xl bg-stone-800/80 border border-stone-700">
-                    <span className="text-[10px] text-stone-400 block uppercase">QDCOUNT (Questions)</span>
-                    <span className="text-blue-400 font-bold text-sm">1</span>
+                  <div className="p-3 rounded-xl bg-[#262626]/80 border border-[#3F3F46]">
+                    <span className="text-[10px] text-neutral-400 block uppercase">QDCOUNT (Questions)</span>
+                    <span className="text-neutral-300 font-bold text-sm">1</span>
                   </div>
-                  <div className="p-3 rounded-xl bg-stone-800/80 border border-stone-700">
-                    <span className="text-[10px] text-stone-400 block uppercase">ANCOUNT (Answers)</span>
-                    <span className="text-blue-400 font-bold text-sm">{rcode === 0 ? 1 : 0}</span>
+                  <div className="p-3 rounded-xl bg-[#262626]/80 border border-[#3F3F46]">
+                    <span className="text-[10px] text-neutral-400 block uppercase">ANCOUNT (Answers)</span>
+                    <span className="text-neutral-300 font-bold text-sm">{rcode === 0 ? 1 : 0}</span>
                   </div>
                 </div>
 
-                <div className="p-3 bg-stone-800/50 rounded-xl text-stone-300 text-[11px] leading-relaxed">
+                <div className="p-3 bg-[#262626]/50 rounded-xl text-neutral-300 text-[11px] leading-relaxed">
                   <strong>Flags Decoded:</strong> QR={flagQr} ({flagQr === 0 ? "Query" : "Response"}), Opcode=0 (QUERY), AA={flagAa}, TC={flagTc}, RD={flagRd}, RA={flagRa}, RCODE={rcode} ({rcode === 0 ? "NOERROR" : rcode === 3 ? "NXDOMAIN" : rcode === 2 ? "SERVFAIL" : "REFUSED"}).
                 </div>
               </div>
@@ -1209,14 +1209,14 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "records-sim" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#e7e3da]">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                     <Database size={14} />
                     <span>Zone File Engine</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mt-1">
+                  <h3 className="text-xl font-bold text-[#111111] mt-1">
                     DNS Resource Record (RR) Anatomy &amp; Master Zone Explorer
                   </h3>
                 </div>
@@ -1228,7 +1228,7 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold font-mono transition cursor-pointer ${
                         selectedRecordType === type
                           ? "bg-orange-600 text-white shadow-sm"
-                          : "bg-stone-100 hover:bg-stone-200 text-stone-700"
+                          : "bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555]"
                       }`}
                     >
                       {type}
@@ -1242,20 +1242,20 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
                 const rec = mockZoneDatabase[selectedRecordType];
                 return (
                   <div className="space-y-4">
-                    <div className="p-6 rounded-2xl bg-stone-900 text-white font-mono text-xs">
-                      <div className="text-stone-400 text-[10px] uppercase font-bold mb-3 pb-2 border-b border-stone-800 flex items-center justify-between">
+                    <div className="p-6 rounded-2xl bg-[#111111] text-white font-mono text-xs">
+                      <div className="text-neutral-400 text-[10px] uppercase font-bold mb-3 pb-2 border-b border-[#111111] flex items-center justify-between">
                         <span>BIND9 Master Zone Syntax (RFC 1035 Standard)</span>
                         <span className="text-orange-400 font-bold">TYPE: {rec.type}</span>
                       </div>
                       <pre className="text-emerald-400 text-sm overflow-x-auto leading-relaxed mb-4">
                         {`${rec.name.padEnd(25)} ${rec.ttl.toString().padEnd(8)} ${rec.class.padEnd(6)} ${rec.type.padEnd(8)} ${rec.data}`}
                       </pre>
-                      <div className="p-3 bg-stone-800/80 rounded-xl text-stone-300 text-xs font-sans leading-relaxed">
+                      <div className="p-3 bg-[#262626]/80 rounded-xl text-neutral-300 text-xs font-sans leading-relaxed">
                         <strong>Engineering Function:</strong> {rec.explanation}
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs text-stone-700 leading-relaxed">
+                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555] leading-relaxed">
                       <strong>Zone Apex Rule Note:</strong> {selectedRecordType === "CNAME"
                         ? "Notice that CNAME records are assigned to subdomains (e.g., www.prepspaces.com.), never the bare domain apex (prepspaces.com.), because an apex MUST contain SOA and NS records, which DNS RFC 1034 prohibits from coexisting with a CNAME."
                         : `This ${rec.type} record is safely published at ${rec.name} with a TTL of ${rec.ttl} seconds.`}
@@ -1272,14 +1272,14 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "ttl-sim" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#e7e3da]">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                     <Clock size={14} />
                     <span>Cache Eviction Engine</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mt-1">
+                  <h3 className="text-xl font-bold text-[#111111] mt-1">
                     TTL Decay, Cache Invalidation &amp; Propagation Simulator
                   </h3>
                 </div>
@@ -1289,7 +1289,7 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
                       setInitialTtl(3600);
                       setElapsedTime(0);
                     }}
-                    className="px-3 py-1.5 rounded-lg border border-stone-200 bg-stone-50 hover:bg-stone-100 text-xs font-bold text-stone-700 flex items-center gap-1.5 cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5] text-xs font-bold text-[#555555] flex items-center gap-1.5 cursor-pointer"
                   >
                     <RotateCcw size={12} />
                     <span>Reset Time</span>
@@ -1300,7 +1300,7 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
               {/* Controls */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
                 <div>
-                  <label className="text-xs font-bold text-stone-700 block mb-1">
+                  <label className="text-xs font-bold text-[#555555] block mb-1">
                     Authoritative Origin TTL (Seconds): {initialTtl}s
                   </label>
                   <input
@@ -1312,7 +1312,7 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
                     onChange={(e) => setInitialTtl(Number(e.target.value))}
                     className="w-full accent-orange-600"
                   />
-                  <div className="flex justify-between text-[10px] text-stone-400 font-mono mt-1">
+                  <div className="flex justify-between text-[10px] text-neutral-400 font-mono mt-1">
                     <span>300s (5m)</span>
                     <span>3600s (1h)</span>
                     <span>86400s (24h)</span>
@@ -1320,7 +1320,7 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold text-stone-700 block mb-1">
+                  <label className="text-xs font-bold text-[#555555] block mb-1">
                     Elapsed Time Since Resolver Cached Record: {elapsedTime}s ({Math.floor(elapsedTime / 60)}m)
                   </label>
                   <input
@@ -1336,8 +1336,8 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
               </div>
 
               {/* Visual breakdown */}
-              <div className="p-6 rounded-2xl bg-stone-900 text-white font-mono text-xs">
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-stone-800 text-stone-400 text-[10px] uppercase font-bold">
+              <div className="p-6 rounded-2xl bg-[#111111] text-white font-mono text-xs">
+                <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#111111] text-neutral-400 text-[10px] uppercase font-bold">
                   <span>Resolver Cache State</span>
                   <span className={isExpired ? "text-red-400 font-bold" : "text-emerald-400 font-bold"}>
                     {isExpired ? "EXPIRED & EVICTED FROM CACHE" : "ACTIVE IN CACHE"}
@@ -1345,23 +1345,23 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4 text-center">
-                  <div className="p-4 rounded-xl bg-stone-800/80 border border-stone-700">
-                    <span className="text-[10px] text-stone-400 block uppercase">Configured TTL</span>
+                  <div className="p-4 rounded-xl bg-[#262626]/80 border border-[#3F3F46]">
+                    <span className="text-[10px] text-neutral-400 block uppercase">Configured TTL</span>
                     <span className="text-lg font-bold text-orange-400">{initialTtl}s</span>
                   </div>
-                  <div className="p-4 rounded-xl bg-stone-800/80 border border-stone-700">
-                    <span className="text-[10px] text-stone-400 block uppercase">Elapsed Time</span>
-                    <span className="text-lg font-bold text-stone-300">{elapsedTime}s</span>
+                  <div className="p-4 rounded-xl bg-[#262626]/80 border border-[#3F3F46]">
+                    <span className="text-[10px] text-neutral-400 block uppercase">Elapsed Time</span>
+                    <span className="text-lg font-bold text-neutral-300">{elapsedTime}s</span>
                   </div>
-                  <div className="p-4 rounded-xl bg-stone-800/80 border border-stone-700">
-                    <span className="text-[10px] text-stone-400 block uppercase">Remaining TTL in \`dig\`</span>
+                  <div className="p-4 rounded-xl bg-[#262626]/80 border border-[#3F3F46]">
+                    <span className="text-[10px] text-neutral-400 block uppercase">Remaining TTL in \`dig\`</span>
                     <span className={`text-lg font-bold ${remainingTtl > 0 ? "text-emerald-400" : "text-red-400"}`}>
                       {remainingTtl}s
                     </span>
                   </div>
                 </div>
 
-                <p className="text-stone-400 text-[11px] leading-relaxed">
+                <p className="text-neutral-400 text-[11px] leading-relaxed">
                   {isExpired
                     ? "TTL has hit 0! The next query to this recursive resolver triggers a fresh iterative walk up to the authoritative nameserver to obtain the new IP address."
                     : `Clients querying this resolver receive the cached record immediately. If you change your server's IP address now, this resolver will continue serving the old address for another ${remainingTtl} seconds.`}
@@ -1376,21 +1376,21 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "tunneling-sim" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#e7e3da]">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold text-red-600 uppercase tracking-widest font-mono">
                     <ShieldCheck size={14} />
                     <span>Forensic Threat Engine</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mt-1">
+                  <h3 className="text-xl font-bold text-[#111111] mt-1">
                     DNS Tunneling &amp; Shannon Entropy Analysis
                   </h3>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setTunnelInput("portal.prepspaces.com")}
-                    className="px-3 py-1.5 rounded-lg border border-stone-200 bg-stone-50 hover:bg-stone-100 text-xs font-bold text-stone-700 cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5] text-xs font-bold text-[#555555] cursor-pointer"
                   >
                     Load Benign Name
                   </button>
@@ -1404,20 +1404,20 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
               </div>
 
               <div className="mb-6">
-                <label className="text-xs font-bold text-stone-700 block mb-1">
+                <label className="text-xs font-bold text-[#555555] block mb-1">
                   Inspect Subdomain Label String
                 </label>
                 <input
                   type="text"
                   value={tunnelInput}
                   onChange={(e) => setTunnelInput(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-xs font-mono text-stone-900 focus:outline-none focus:border-orange-500"
+                  className="w-full px-3 py-2.5 rounded-xl border border-[#D4D4D8] text-xs font-mono text-[#111111] focus:outline-none focus:border-orange-500"
                 />
               </div>
 
               {/* Entropy Results Box */}
-              <div className="p-6 rounded-2xl bg-stone-900 text-white font-mono text-xs">
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-stone-800 text-stone-400 text-[10px] uppercase font-bold">
+              <div className="p-6 rounded-2xl bg-[#111111] text-white font-mono text-xs">
+                <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#111111] text-neutral-400 text-[10px] uppercase font-bold">
                   <span>Shannon Entropy Detection (Threshold: H &gt; 3.6 &amp; Length &ge; 16)</span>
                   <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                     entropyAnalysis.isSuspicious ? "bg-red-950 text-red-400 border border-red-800" : "bg-emerald-950 text-emerald-400 border border-emerald-800"
@@ -1427,23 +1427,23 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4 text-center">
-                  <div className="p-4 rounded-xl bg-stone-800/80 border border-stone-700">
-                    <span className="text-[10px] text-stone-400 block uppercase">Inspected Label</span>
-                    <span className="text-sm font-bold text-stone-200 truncate block mt-1">{entropyAnalysis.label || "—"}</span>
+                  <div className="p-4 rounded-xl bg-[#262626]/80 border border-[#3F3F46]">
+                    <span className="text-[10px] text-neutral-400 block uppercase">Inspected Label</span>
+                    <span className="text-sm font-bold text-neutral-200 truncate block mt-1">{entropyAnalysis.label || "—"}</span>
                   </div>
-                  <div className="p-4 rounded-xl bg-stone-800/80 border border-stone-700">
-                    <span className="text-[10px] text-stone-400 block uppercase">Label Length</span>
+                  <div className="p-4 rounded-xl bg-[#262626]/80 border border-[#3F3F46]">
+                    <span className="text-[10px] text-neutral-400 block uppercase">Label Length</span>
                     <span className="text-lg font-bold text-orange-400">{entropyAnalysis.labelLen} chars</span>
                   </div>
-                  <div className="p-4 rounded-xl bg-stone-800/80 border border-stone-700">
-                    <span className="text-[10px] text-stone-400 block uppercase">Shannon Entropy (H)</span>
+                  <div className="p-4 rounded-xl bg-[#262626]/80 border border-[#3F3F46]">
+                    <span className="text-[10px] text-neutral-400 block uppercase">Shannon Entropy (H)</span>
                     <span className={`text-lg font-bold ${entropyAnalysis.entropy > 3.6 ? "text-red-400" : "text-emerald-400"}`}>
                       {entropyAnalysis.entropy} bits/char
                     </span>
                   </div>
                 </div>
 
-                <p className="text-stone-400 text-[11px] leading-relaxed">
+                <p className="text-neutral-400 text-[11px] leading-relaxed">
                   {entropyAnalysis.isSuspicious
                     ? "Forensic Assessment: This label exhibits randomized character frequency matching Base64/Hex encoding patterns. In production, correlate with query volume, check client process lineage, and query Response Policy Zones (RPZ)."
                     : "Forensic Assessment: Entropy and label length are consistent with normal human language and standard CDN naming conventions."}
@@ -1458,15 +1458,15 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "cli" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
               <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2 font-mono">
                 <Terminal size={14} />
                 <span>Production CLI Reference</span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+              <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 Linux DNS Engineering &amp; Troubleshooting Cheatsheet
               </h3>
-              <p className="text-stone-600 text-xs leading-relaxed mb-6">
+              <p className="text-[#555555] text-xs leading-relaxed mb-6">
                 Real-world command syntax for testing recursive vs authoritative servers, tracing delegation chains, flushing systemd-resolved caches, and inspecting DNS packet traffic.
               </p>
 
@@ -1503,19 +1503,19 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
                     desc: "Captures and prints 10 live DNS queries and responses with transaction IDs, flags (AA, TC, RD), and record counts.",
                   },
                 ].map((item) => (
-                  <div key={item.id} className="p-4 rounded-2xl bg-stone-900 text-white font-mono text-xs">
-                    <div className="flex items-center justify-between pb-2 mb-2 border-b border-stone-800">
-                      <span className="text-stone-400 font-bold">{item.title}</span>
+                  <div key={item.id} className="p-4 rounded-2xl bg-[#111111] text-white font-mono text-xs">
+                    <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#111111]">
+                      <span className="text-neutral-400 font-bold">{item.title}</span>
                       <button
                         onClick={() => copyToClipboard(item.cmd, item.id)}
-                        className="text-stone-400 hover:text-white flex items-center gap-1 cursor-pointer transition"
+                        className="text-neutral-400 hover:text-white flex items-center gap-1 cursor-pointer transition"
                       >
                         {copiedCodeId === item.id ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
                         <span className="text-[10px]">{copiedCodeId === item.id ? "Copied" : "Copy"}</span>
                       </button>
                     </div>
                     <pre className="text-orange-400 overflow-x-auto leading-relaxed">{item.cmd}</pre>
-                    <p className="text-stone-400 text-[11px] mt-2 font-sans">{item.desc}</p>
+                    <p className="text-neutral-400 text-[11px] mt-2 font-sans">{item.desc}</p>
                   </div>
                 ))}
               </div>
@@ -1528,19 +1528,19 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "quiz" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#e7e3da]">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                     <Award size={14} />
                     <span>Stateful Knowledge Exam</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mt-1">
+                  <h3 className="text-xl font-bold text-[#111111] mt-1">
                     Module 11 Comprehensive Assessment (10 Questions)
                   </h3>
                 </div>
                 {quizSubmitted && (
-                  <div className="px-4 py-2 rounded-2xl bg-stone-900 text-white font-mono text-xs font-bold">
+                  <div className="px-4 py-2 rounded-2xl bg-[#111111] text-white font-mono text-xs font-bold">
                     Score: {quizScore} / {quizQuestions.length} ({Math.round((quizScore / quizQuestions.length) * 100)}%)
                   </div>
                 )}
@@ -1558,21 +1558,21 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
                           ? isCorrect
                             ? "bg-emerald-50/50 border-emerald-300"
                             : "bg-red-50/50 border-red-300"
-                          : "bg-[#fbfaf7] border-[#e7e3da]"
+                          : "bg-[#fbfaf7] border-[#E5E5E5]"
                       }`}
                     >
                       <div className="flex items-start gap-3 mb-4">
-                        <span className="w-6 h-6 rounded-lg bg-stone-200 text-stone-800 text-xs font-bold font-mono flex items-center justify-center shrink-0">
+                        <span className="w-6 h-6 rounded-lg bg-[#E5E5E5] text-[#111111] text-xs font-bold font-mono flex items-center justify-center shrink-0">
                           {qIdx + 1}
                         </span>
-                        <h4 className="text-sm font-bold text-stone-900 leading-snug">{q.question}</h4>
+                        <h4 className="text-sm font-bold text-[#111111] leading-snug">{q.question}</h4>
                       </div>
 
                       <div className="space-y-2 mb-4">
                         {q.options.map((opt, optIdx) => {
                           const isOptionSelected = selected === optIdx;
                           const isOptionCorrect = q.correct === optIdx;
-                          let btnStyle = "bg-white border-stone-200 text-stone-700 hover:bg-stone-50";
+                          let btnStyle = "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]";
 
                           if (quizSubmitted) {
                             if (isOptionCorrect) {
@@ -1600,7 +1600,7 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
                       </div>
 
                       {quizSubmitted && (
-                        <div className="p-3 rounded-xl bg-white/80 border border-stone-200 text-xs text-stone-600 leading-relaxed">
+                        <div className="p-3 rounded-xl bg-white/80 border border-[#E5E5E5] text-xs text-[#555555] leading-relaxed">
                           <strong>Engineering Explanation:</strong> {q.explanation}
                         </div>
                       )}
@@ -1609,13 +1609,13 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
                 })}
               </div>
 
-              <div className="mt-8 pt-6 border-t border-[#e7e3da] flex items-center justify-between">
+              <div className="mt-8 pt-6 border-t border-[#E5E5E5] flex items-center justify-between">
                 <button
                   onClick={() => {
                     setQuizAnswers({});
                     setQuizSubmitted(false);
                   }}
-                  className="px-4 py-2 rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 text-xs font-bold text-stone-700 cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5] text-xs font-bold text-[#555555] cursor-pointer"
                 >
                   Reset Answers
                 </button>
@@ -1624,7 +1624,7 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
                   disabled={quizSubmitted || Object.keys(quizAnswers).length < quizQuestions.length}
                   className={`px-5 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                     quizSubmitted || Object.keys(quizAnswers).length < quizQuestions.length
-                      ? "bg-stone-200 text-stone-400 cursor-not-allowed"
+                      ? "bg-[#E5E5E5] text-neutral-400 cursor-not-allowed"
                       : "bg-orange-600 hover:bg-orange-700 text-white shadow-sm"
                   }`}
                 >
@@ -1640,14 +1640,14 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "lab-report" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e3da] shadow-sm">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#e7e3da]">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                     <ListChecks size={14} />
                     <span>Lab Milestones &amp; Forensics</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mt-1">
+                  <h3 className="text-xl font-bold text-[#111111] mt-1">
                     Hands-On DNS Lab Checklist &amp; SRE Incident Report
                   </h3>
                 </div>
@@ -1673,33 +1673,33 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
                   <div
                     key={item.key}
                     onClick={() => toggleLabCheck(item.key)}
-                    className="flex items-center gap-3 p-3 rounded-xl border border-[#e7e3da] bg-[#fbfaf7] hover:bg-stone-50 cursor-pointer transition select-none"
+                    className="flex items-center gap-3 p-3 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] hover:bg-[#FAFAFA] cursor-pointer transition select-none"
                   >
                     <div className={`w-5 h-5 rounded-md flex items-center justify-center border transition ${
                       labChecks[item.key]
                         ? "bg-emerald-600 border-emerald-600 text-white"
-                        : "border-stone-300 bg-white"
+                        : "border-[#D4D4D8] bg-white"
                     }`}>
                       {labChecks[item.key] && <Check size={12} />}
                     </div>
-                    <span className="text-xs text-stone-800 font-medium">{item.label}</span>
+                    <span className="text-xs text-[#111111] font-medium">{item.label}</span>
                   </div>
                 ))}
               </div>
 
               {/* Copyable Markdown Report */}
-              <div className="p-6 rounded-2xl bg-stone-900 text-white font-mono text-xs">
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-stone-800 text-stone-400 text-[10px] uppercase font-bold">
+              <div className="p-6 rounded-2xl bg-[#111111] text-white font-mono text-xs">
+                <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#111111] text-neutral-400 text-[10px] uppercase font-bold">
                   <span>Markdown DNS Incident Report Template (SRE &amp; SOC Standard)</span>
                   <button
                     onClick={() => copyToClipboard(dnsReportTemplate, "report")}
-                    className="text-stone-300 hover:text-white flex items-center gap-1.5 cursor-pointer transition"
+                    className="text-neutral-300 hover:text-white flex items-center gap-1.5 cursor-pointer transition"
                   >
                     {copiedCodeId === "report" ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
                     <span>{copiedCodeId === "report" ? "Report Copied" : "Copy Markdown"}</span>
                   </button>
                 </div>
-                <pre className="text-stone-300 text-[11px] leading-relaxed overflow-x-auto max-h-96 whitespace-pre-wrap">
+                <pre className="text-neutral-300 text-[11px] leading-relaxed overflow-x-auto max-h-96 whitespace-pre-wrap">
                   {dnsReportTemplate}
                 </pre>
               </div>
@@ -1708,13 +1708,13 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
         )}
 
         {/* Footer Navigation Bar */}
-        <div className="module-footer-nav mt-10 pt-6 border-t border-[#e7e3da] flex flex-wrap items-center justify-between gap-4">
+        <div className="module-footer-nav mt-10 pt-6 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
           <button
             onClick={() => {
               navigate("/learning/networks/udp");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#e7e3da] bg-white text-xs font-bold text-stone-700 hover:border-orange-300 hover:text-[#ea580c] transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#C2410C] transition cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 10 — UDP, QUIC &amp; Modern Transport</span>

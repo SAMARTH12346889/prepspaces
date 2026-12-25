@@ -314,7 +314,7 @@ export default function SystemDesignCaseStudies() {
     return <ModuleErrorState track="system-design" currentModuleId="case-studies" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-stone-900">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111]">
       
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20">
         <ModuleNav track="system-design" currentModuleId="case-studies" />
@@ -322,7 +322,7 @@ return (
         {/* =====================================================================
             MODULE HERO / HEADER
             ===================================================================== */}
-        <div className="mb-8 border-b border-stone-200 pb-6">
+        <div className="mb-8 border-b border-[#E5E5E5] pb-6">
           <div className="flex flex-wrap items-center gap-2 mb-2 text-xs font-semibold uppercase tracking-wider text-orange-600">
             <span>System Design Masterclass</span>
             <span>•</span>
@@ -330,10 +330,10 @@ return (
             <span>•</span>
             <span>Weeks 44–46</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#111111] tracking-tight">
             Module 22: System Design Case Studies — URL Shortener, Chat Service, Notification Platform, and Social Feed
           </h1>
-          <p className="mt-3 text-base text-stone-700 max-w-4xl leading-relaxed">
+          <p className="mt-3 text-base text-[#555555] max-w-4xl leading-relaxed">
             Apply core distributed systems principles to four classic architectural problems frequently
             tested in senior engineering interviews. Learn how scale transforms simple operations into
             complex distributed challenges: unique ID generation, store-first messaging, transactional outboxes,
@@ -342,44 +342,44 @@ return (
 
           {/* Quick Metrics Bar */}
           <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="p-3 rounded-xl bg-white border border-stone-200 shadow-xs">
-              <div className="flex items-center gap-2 text-xs text-stone-700">
-                <LinkIcon className="w-3.5 h-3.5 text-blue-600" />
+            <div className="p-3 rounded-xl bg-white border border-[#E5E5E5] shadow-xs">
+              <div className="flex items-center gap-2 text-xs text-[#555555]">
+                <LinkIcon className="w-3.5 h-3.5 text-[#111111]" />
                 <span>URL Shortener</span>
               </div>
-              <div className="text-base font-bold text-stone-900 mt-1">10M writes / 1B reads</div>
+              <div className="text-base font-bold text-[#111111] mt-1">10M writes / 1B reads</div>
             </div>
-            <div className="p-3 rounded-xl bg-white border border-stone-200 shadow-xs">
-              <div className="flex items-center gap-2 text-xs text-stone-700">
+            <div className="p-3 rounded-xl bg-white border border-[#E5E5E5] shadow-xs">
+              <div className="flex items-center gap-2 text-xs text-[#555555]">
                 <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
                 <span>Chat Service</span>
               </div>
-              <div className="text-base font-bold text-stone-900 mt-1">1M DAU / 40M msgs</div>
+              <div className="text-base font-bold text-[#111111] mt-1">1M DAU / 40M msgs</div>
             </div>
-            <div className="p-3 rounded-xl bg-white border border-stone-200 shadow-xs">
-              <div className="flex items-center gap-2 text-xs text-stone-700">
+            <div className="p-3 rounded-xl bg-white border border-[#E5E5E5] shadow-xs">
+              <div className="flex items-center gap-2 text-xs text-[#555555]">
                 <Bell className="w-3.5 h-3.5 text-amber-600" />
                 <span>Notifications</span>
               </div>
-              <div className="text-base font-bold text-stone-900 mt-1">1M spike / Outbox</div>
+              <div className="text-base font-bold text-[#111111] mt-1">1M spike / Outbox</div>
             </div>
-            <div className="p-3 rounded-xl bg-white border border-stone-200 shadow-xs">
-              <div className="flex items-center gap-2 text-xs text-stone-700">
-                <Share2 className="w-3.5 h-3.5 text-purple-600" />
+            <div className="p-3 rounded-xl bg-white border border-[#E5E5E5] shadow-xs">
+              <div className="flex items-center gap-2 text-xs text-[#555555]">
+                <Share2 className="w-3.5 h-3.5 text-[#C2410C]" />
                 <span>Social Feed</span>
               </div>
-              <div className="text-base font-bold text-stone-900 mt-1">10M DAU / Hybrid Fan-out</div>
+              <div className="text-base font-bold text-[#111111] mt-1">10M DAU / Hybrid Fan-out</div>
             </div>
           </div>
 
           {/* Main Navigation Tabs */}
-          <div className="mt-6 flex flex-wrap items-center gap-2 border-b border-stone-200 pb-1">
+          <div className="mt-6 flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-1">
             <button
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "curriculum"
-                  ? "bg-stone-900 text-white shadow-sm"
-                  : "bg-white text-stone-600 border border-stone-200 hover:text-stone-900"
+                  ? "bg-[#111111] text-white shadow-sm"
+                  : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
               }`}
             >
               <BookOpen className="w-3.5 h-3.5" />
@@ -389,8 +389,8 @@ return (
               onClick={() => setActiveTab("simulators")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "simulators"
-                  ? "bg-stone-900 text-white shadow-sm"
-                  : "bg-white text-stone-600 border border-stone-200 hover:text-stone-900"
+                  ? "bg-[#111111] text-white shadow-sm"
+                  : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
               }`}
             >
               <Workflow className="w-3.5 h-3.5" />
@@ -400,8 +400,8 @@ return (
               onClick={() => setActiveTab("qa")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "qa"
-                  ? "bg-stone-900 text-white shadow-sm"
-                  : "bg-white text-stone-600 border border-stone-200 hover:text-stone-900"
+                  ? "bg-[#111111] text-white shadow-sm"
+                  : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
               }`}
             >
               <HelpCircle className="w-3.5 h-3.5" />
@@ -411,8 +411,8 @@ return (
               onClick={() => setActiveTab("assignments")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "assignments"
-                  ? "bg-stone-900 text-white shadow-sm"
-                  : "bg-white text-stone-600 border border-stone-200 hover:text-stone-900"
+                  ? "bg-[#111111] text-white shadow-sm"
+                  : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
               }`}
             >
               <FileText className="w-3.5 h-3.5" />
@@ -422,8 +422,8 @@ return (
               onClick={() => setActiveTab("assessment")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "assessment"
-                  ? "bg-stone-900 text-white shadow-sm"
-                  : "bg-white text-stone-600 border border-stone-200 hover:text-stone-900"
+                  ? "bg-[#111111] text-white shadow-sm"
+                  : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
               }`}
             >
               <CheckCircle2 className="w-3.5 h-3.5" />
@@ -433,8 +433,8 @@ return (
               onClick={() => setActiveTab("reading")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "reading"
-                  ? "bg-stone-900 text-white shadow-sm"
-                  : "bg-white text-stone-600 border border-stone-200 hover:text-stone-900"
+                  ? "bg-[#111111] text-white shadow-sm"
+                  : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
               }`}
             >
               <ExternalLink className="w-3.5 h-3.5" />
@@ -455,7 +455,7 @@ return (
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   activeLesson === "22.1"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-100"
+                    : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
                 <LinkIcon className="w-3.5 h-3.5" />
@@ -466,7 +466,7 @@ return (
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   activeLesson === "22.2"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-100"
+                    : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
                 <MessageSquare className="w-3.5 h-3.5" />
@@ -477,7 +477,7 @@ return (
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   activeLesson === "22.3"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-100"
+                    : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
                 <Bell className="w-3.5 h-3.5" />
@@ -488,7 +488,7 @@ return (
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   activeLesson === "22.4"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-100"
+                    : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
                 <Share2 className="w-3.5 h-3.5" />
@@ -499,7 +499,7 @@ return (
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   activeLesson === "22.5"
                     ? "bg-orange-600 text-white shadow-sm"
-                    : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-100"
+                    : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
                 <Layers className="w-3.5 h-3.5" />
@@ -510,15 +510,15 @@ return (
             {/* LESSON 22.1: URL SHORTENER */}
             {activeLesson === "22.1" && (
               <div className="space-y-6">
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 mb-2">
-                    <LinkIcon className="w-3.5 h-3.5 text-blue-600" />
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#111111] mb-2">
+                    <LinkIcon className="w-3.5 h-3.5 text-[#111111]" />
                     Case Study 1
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     High-Scale URL Shortener (Bitly / TinyURL Architecture)
                   </h2>
-                  <p className="mt-2 text-sm text-stone-700 leading-relaxed">
+                  <p className="mt-2 text-sm text-[#555555] leading-relaxed">
                     At first glance, a URL shortener looks like a simple key-value dictionary mapping a short code
                     to a target URL. However, at a scale of <strong>10 million writes/day</strong> and <strong>1 billion redirects/day</strong>,
                     it becomes a classic read-heavy distributed caching, distributed ID generation, and asynchronous
@@ -526,33 +526,33 @@ return (
                   </p>
 
                   <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                      <div className="text-xs font-semibold text-stone-700 uppercase tracking-wide">Write Workload</div>
-                      <div className="text-xl font-bold text-stone-900 mt-1">115 writes / sec</div>
-                      <div className="text-xs text-stone-700 mt-1">Peak: ~580 writes/sec (5x spike)</div>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <div className="text-xs font-semibold text-[#555555] uppercase tracking-wide">Write Workload</div>
+                      <div className="text-xl font-bold text-[#111111] mt-1">115 writes / sec</div>
+                      <div className="text-xs text-[#555555] mt-1">Peak: ~580 writes/sec (5x spike)</div>
                     </div>
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                      <div className="text-xs font-semibold text-stone-700 uppercase tracking-wide">Read Workload</div>
-                      <div className="text-xl font-bold text-stone-900 mt-1">11,574 reads / sec</div>
-                      <div className="text-xs text-stone-700 mt-1">Peak: 57,870 redirects/sec (5x spike)</div>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <div className="text-xs font-semibold text-[#555555] uppercase tracking-wide">Read Workload</div>
+                      <div className="text-xl font-bold text-[#111111] mt-1">11,574 reads / sec</div>
+                      <div className="text-xs text-[#555555] mt-1">Peak: 57,870 redirects/sec (5x spike)</div>
                     </div>
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                      <div className="text-xs font-semibold text-stone-700 uppercase tracking-wide">Read:Write Ratio</div>
-                      <div className="text-xl font-bold text-blue-600 mt-1">100 : 1</div>
-                      <div className="text-xs text-stone-700 mt-1">Heavy caching & edge offloading needed</div>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <div className="text-xs font-semibold text-[#555555] uppercase tracking-wide">Read:Write Ratio</div>
+                      <div className="text-xl font-bold text-[#111111] mt-1">100 : 1</div>
+                      <div className="text-xs text-[#555555] mt-1">Heavy caching & edge offloading needed</div>
                     </div>
                   </div>
                 </div>
 
                 {/* Storage & Capacity Calculations */}
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
-                  <h3 className="text-lg font-bold text-stone-900">Capacity & Storage Calculations</h3>
-                  <div className="mt-3 text-sm text-stone-700 leading-relaxed space-y-3">
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                  <h3 className="text-lg font-bold text-[#111111]">Capacity & Storage Calculations</h3>
+                  <div className="mt-3 text-sm text-[#555555] leading-relaxed space-y-3">
                     <p>
                       <strong>Storage Growth:</strong> Assuming 500 bytes per URL record (short_code: 7B, original_url: 400B,
                       user_id: 16B, created_at: 8B, expires_at: 8B, metadata: ~60B):
                     </p>
-                    <div className="p-3 rounded-xl bg-stone-900 text-stone-100 font-mono text-xs">
+                    <div className="p-3 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs">
                       Daily Storage = 10,000,000 links × 500 bytes = 5 GB / day<br />
                       Annual Storage = 5 GB × 365 = 1.825 TB / year<br />
                       5-Year Storage Retention = 1.825 TB × 5 = 9.125 TB (very manageable in partitioned PostgreSQL or Cassandra)
@@ -561,7 +561,7 @@ return (
                       <strong>Memory / RAM Sizing (80/20 Caching Rule):</strong> 20% of the daily URLs account for 80%
                       of redirect traffic. Caching top 20% of daily redirects:
                     </p>
-                    <div className="p-3 rounded-xl bg-stone-900 text-stone-100 font-mono text-xs">
+                    <div className="p-3 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs">
                       Daily Active Cached Records = 1,000,000,000 × 0.20 = 200,000,000 entries<br />
                       RAM Required = 200,000,000 × 500 bytes ≈ 100 GB RAM<br />
                       Deployable as a 4-node Redis Cluster (32 GB RAM per node) using LRU (Least Recently Used) eviction.
@@ -570,28 +570,28 @@ return (
                 </div>
 
                 {/* Short Code Generation: Base62 vs Hashing */}
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
-                  <h3 className="text-lg font-bold text-stone-900">Short-Code Generation Strategies</h3>
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                  <h3 className="text-lg font-bold text-[#111111]">Short-Code Generation Strategies</h3>
                   <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="font-bold text-stone-900 text-sm">Strategy A: Distributed ID + Base62 Encoding</div>
-                      <p className="text-xs text-stone-700 mt-2 leading-relaxed">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="font-bold text-[#111111] text-sm">Strategy A: Distributed ID + Base62 Encoding</div>
+                      <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                         A distributed sequence generator (Snowflake 64-bit ID or atomic Redis counter) generates a unique
                         integer. The integer is converted to Base62 using characters [0-9a-zA-Z].
                       </p>
-                      <ul className="text-xs text-stone-700 list-disc list-inside mt-2 space-y-1">
+                      <ul className="text-xs text-[#555555] list-disc list-inside mt-2 space-y-1">
                         <li><strong>Combinations:</strong> 62^7 ≈ 3,521,614,606,208 (3.52 Trillion links).</li>
                         <li><strong>Collision Chance:</strong> Exactly 0% (guaranteed unique by monotonic sequence).</li>
                         <li><strong>Latency:</strong> Zero database roundtrip collision verification.</li>
                       </ul>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="font-bold text-stone-900 text-sm">Strategy B: Truncated Hash (MD5 / SHA-256)</div>
-                      <p className="text-xs text-stone-700 mt-2 leading-relaxed">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="font-bold text-[#111111] text-sm">Strategy B: Truncated Hash (MD5 / SHA-256)</div>
+                      <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                         Computes MD5(original_url + salt) and takes the first 7 characters.
                       </p>
-                      <ul className="text-xs text-stone-700 list-disc list-inside mt-2 space-y-1">
+                      <ul className="text-xs text-[#555555] list-disc list-inside mt-2 space-y-1">
                         <li><strong>Birthday Paradox:</strong> P(collision) ≈ 1 - exp(-k² / 2N).</li>
                         <li>At 100M links, collision probability exceeds 0.14%, requiring DB lookup retry loops.</li>
                         <li><strong>Conclusion:</strong> Inferior for high-throughput write paths due to retry overhead.</li>
@@ -601,9 +601,9 @@ return (
                 </div>
 
                 {/* HTTP 301 vs 302 & Analytics Architecture */}
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
-                  <h3 className="text-lg font-bold text-stone-900">Redirect Semantics & Asynchronous Click Tracking</h3>
-                  <div className="mt-3 text-sm text-stone-700 leading-relaxed space-y-3">
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                  <h3 className="text-lg font-bold text-[#111111]">Redirect Semantics & Asynchronous Click Tracking</h3>
+                  <div className="mt-3 text-sm text-[#555555] leading-relaxed space-y-3">
                     <p>
                       <strong>HTTP 301 (Moved Permanently):</strong> The browser caches the redirect locally. Subsequent clicks
                       do NOT hit your servers. <em>Trade-off:</em> Lowest latency and zero server cost, but destroys click analytics and link revocation capabilities.
@@ -631,89 +631,89 @@ return (
             {/* LESSON 22.2: CHAT SERVICE */}
             {activeLesson === "22.2" && (
               <div className="space-y-6">
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-2">
                     <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
                     Case Study 2
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Distributed Real-Time Chat Service (WhatsApp / Slack / Discord Architecture)
                   </h2>
-                  <p className="mt-2 text-sm text-stone-700 leading-relaxed">
+                  <p className="mt-2 text-sm text-[#555555] leading-relaxed">
                     Real-time chat requires persistent bidirectional connections (WebSockets), sub-100ms message delivery,
                     strict per-conversation ordering, and durable persistence. When 1 million daily active users exchange
                     40 million messages, you cannot rely on in-memory delivery or global clocks.
                   </p>
 
                   <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                      <div className="text-xs font-semibold text-stone-700 uppercase tracking-wide">Concurrent Sockets</div>
-                      <div className="text-xl font-bold text-stone-900 mt-1">100,000 - 250,000</div>
-                      <div className="text-xs text-stone-700 mt-1">Terminated on stateless WebSocket gateways</div>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <div className="text-xs font-semibold text-[#555555] uppercase tracking-wide">Concurrent Sockets</div>
+                      <div className="text-xl font-bold text-[#111111] mt-1">100,000 - 250,000</div>
+                      <div className="text-xs text-[#555555] mt-1">Terminated on stateless WebSocket gateways</div>
                     </div>
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                      <div className="text-xs font-semibold text-stone-700 uppercase tracking-wide">Message Throughput</div>
-                      <div className="text-xl font-bold text-stone-900 mt-1">462 msgs / sec avg</div>
-                      <div className="text-xs text-stone-700 mt-1">Peak: 2,500 - 5,000 msgs / sec</div>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <div className="text-xs font-semibold text-[#555555] uppercase tracking-wide">Message Throughput</div>
+                      <div className="text-xl font-bold text-[#111111] mt-1">462 msgs / sec avg</div>
+                      <div className="text-xs text-[#555555] mt-1">Peak: 2,500 - 5,000 msgs / sec</div>
                     </div>
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                      <div className="text-xs font-semibold text-stone-700 uppercase tracking-wide">Delivery Latency</div>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <div className="text-xs font-semibold text-[#555555] uppercase tracking-wide">Delivery Latency</div>
                       <div className="text-xl font-bold text-emerald-600 mt-1">&lt; 100 ms P99</div>
-                      <div className="text-xs text-stone-700 mt-1">Online push via Redis Pub/Sub routing</div>
+                      <div className="text-xs text-[#555555] mt-1">Online push via Redis Pub/Sub routing</div>
                     </div>
                   </div>
                 </div>
 
                 {/* Core Architectural Tenets */}
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
-                  <h3 className="text-lg font-bold text-stone-900">Key Distributed Chat Principles</h3>
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                  <h3 className="text-lg font-bold text-[#111111]">Key Distributed Chat Principles</h3>
                   <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="flex items-center gap-2 font-bold text-stone-900 text-sm">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="flex items-center gap-2 font-bold text-[#111111] text-sm">
                         <Database className="w-4 h-4 text-emerald-600" />
                         1. Store-First Persistence
                       </div>
-                      <p className="text-xs text-stone-700 mt-2 leading-relaxed">
+                      <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                         Never acknowledge a message to the sender before writing to durable disk storage. If a gateway
                         crashes after emitting an in-memory ACK, the message is permanently lost. Write to Cassandra / ScyllaDB
                         or partitioned PostgreSQL first; return the ACK only after replication succeeds.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="flex items-center gap-2 font-bold text-stone-900 text-sm">
-                        <Clock className="w-4 h-4 text-blue-600" />
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="flex items-center gap-2 font-bold text-[#111111] text-sm">
+                        <Clock className="w-4 h-4 text-[#111111]" />
                         2. Per-Conversation Monotonic Sequencing
                       </div>
-                      <p className="text-xs text-stone-700 mt-2 leading-relaxed">
+                      <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                         Global server timestamps fail due to distributed NTP clock drift. Order messages using an atomic
-                        sequence number scoped to the conversation ID: <code className="bg-stone-200 px-1 py-0.5 rounded text-[11px]">INCR room:id:seq</code>.
+                        sequence number scoped to the conversation ID: <code className="bg-[#E5E5E5] px-1 py-0.5 rounded text-[11px]">INCR room:id:seq</code>.
                         Clients render messages strictly sorted by sequence number.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="flex items-center gap-2 font-bold text-stone-900 text-sm">
-                        <Server className="w-4 h-4 text-purple-600" />
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="flex items-center gap-2 font-bold text-[#111111] text-sm">
+                        <Server className="w-4 h-4 text-[#C2410C]" />
                         3. Gateway Session Registry
                       </div>
-                      <p className="text-xs text-stone-700 mt-2 leading-relaxed">
+                      <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                         When Alice sends a message to Bob, Alice and Bob may be connected to different gateway servers.
-                        Redis stores the mapping: <code className="bg-stone-200 px-1 py-0.5 rounded text-[11px]">user:bob -&gt; gateway_pod_4</code>.
-                        Gateway 1 publishes the message to Redis channel <code className="bg-stone-200 px-1 py-0.5 rounded text-[11px]">gw:pod-4</code>,
+                        Redis stores the mapping: <code className="bg-[#E5E5E5] px-1 py-0.5 rounded text-[11px]">user:bob -&gt; gateway_pod_4</code>.
+                        Gateway 1 publishes the message to Redis channel <code className="bg-[#E5E5E5] px-1 py-0.5 rounded text-[11px]">gw:pod-4</code>,
                         which pushes it to Bob's socket.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="flex items-center gap-2 font-bold text-stone-900 text-sm">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="flex items-center gap-2 font-bold text-[#111111] text-sm">
                         <RotateCcw className="w-4 h-4 text-orange-600" />
                         4. Offline Sync Cursors
                       </div>
-                      <p className="text-xs text-stone-700 mt-2 leading-relaxed">
-                        Clients track their last confirmed sequence ID (<code className="bg-stone-200 px-1 py-0.5 rounded text-[11px]">last_ack_seq_id</code>).
+                      <p className="text-xs text-[#555555] mt-2 leading-relaxed">
+                        Clients track their last confirmed sequence ID (<code className="bg-[#E5E5E5] px-1 py-0.5 rounded text-[11px]">last_ack_seq_id</code>).
                         Upon reconnecting after being offline, the client queries:
-                        <code className="bg-stone-200 px-1 py-0.5 rounded text-[11px]">GET /messages?room=123&amp;after_seq=42</code>
+                        <code className="bg-[#E5E5E5] px-1 py-0.5 rounded text-[11px]">GET /messages?room=123&amp;after_seq=42</code>
                         to catch up deterministically without duplicates.
                       </p>
                     </div>
@@ -728,47 +728,47 @@ return (
             {/* LESSON 22.3: NOTIFICATION PLATFORM */}
             {activeLesson === "22.3" && (
               <div className="space-y-6">
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 mb-2">
                     <Bell className="w-3.5 h-3.5 text-amber-600" />
                     Case Study 3
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Multi-Channel Notification Platform (Courier / OneSignal / Twilio Architecture)
                   </h2>
-                  <p className="mt-2 text-sm text-stone-700 leading-relaxed">
+                  <p className="mt-2 text-sm text-[#555555] leading-relaxed">
                     A modern notification platform routes critical updates across In-App WebSockets, APNs/FCM Mobile Push,
                     SendGrid/SES Email, and Twilio SMS. The core architectural challenge is preventing the dual-write problem,
                     respecting complex user quiet-hour preferences, and surviving severe third-party provider throttling (HTTP 429).
                   </p>
 
                   <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                      <div className="text-xs font-semibold text-stone-700 uppercase tracking-wide">Supported Channels</div>
-                      <div className="text-xl font-bold text-stone-900 mt-1">4 Distinct Transports</div>
-                      <div className="text-xs text-stone-700 mt-1">Push, In-App, Email, SMS with fallbacks</div>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <div className="text-xs font-semibold text-[#555555] uppercase tracking-wide">Supported Channels</div>
+                      <div className="text-xl font-bold text-[#111111] mt-1">4 Distinct Transports</div>
+                      <div className="text-xs text-[#555555] mt-1">Push, In-App, Email, SMS with fallbacks</div>
                     </div>
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                      <div className="text-xs font-semibold text-stone-700 uppercase tracking-wide">Event Spike Capacity</div>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <div className="text-xs font-semibold text-[#555555] uppercase tracking-wide">Event Spike Capacity</div>
                       <div className="text-xl font-bold text-amber-600 mt-1">1,000,000 batch burst</div>
-                      <div className="text-xs text-stone-700 mt-1">Buffered via Kafka / RabbitMQ queues</div>
+                      <div className="text-xs text-[#555555] mt-1">Buffered via Kafka / RabbitMQ queues</div>
                     </div>
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                      <div className="text-xs font-semibold text-stone-700 uppercase tracking-wide">Delivery Guarantee</div>
-                      <div className="text-xl font-bold text-stone-900 mt-1">At-Least-Once + Idempotency</div>
-                      <div className="text-xs text-stone-700 mt-1">Transactional Outbox + Deduplication Keys</div>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <div className="text-xs font-semibold text-[#555555] uppercase tracking-wide">Delivery Guarantee</div>
+                      <div className="text-xl font-bold text-[#111111] mt-1">At-Least-Once + Idempotency</div>
+                      <div className="text-xs text-[#555555] mt-1">Transactional Outbox + Deduplication Keys</div>
                     </div>
                   </div>
                 </div>
 
                 {/* The Transactional Outbox Pattern & Provider Fault Tolerance */}
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
-                  <h3 className="text-lg font-bold text-stone-900">Transactional Outbox & Provider Resilience</h3>
-                  <div className="mt-3 text-sm text-stone-700 leading-relaxed space-y-4">
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                      <div className="font-bold text-stone-900 text-sm">The Dual-Write Problem Solved</div>
-                      <p className="text-xs text-stone-700 mt-1.5 leading-relaxed">
-                        In naive systems, code does: <code className="bg-stone-200 px-1 py-0.5 rounded text-[11px]">db.saveInterview()</code> then <code className="bg-stone-200 px-1 py-0.5 rounded text-[11px]">kafka.sendNotification()</code>.
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                  <h3 className="text-lg font-bold text-[#111111]">Transactional Outbox & Provider Resilience</h3>
+                  <div className="mt-3 text-sm text-[#555555] leading-relaxed space-y-4">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <div className="font-bold text-[#111111] text-sm">The Dual-Write Problem Solved</div>
+                      <p className="text-xs text-[#555555] mt-1.5 leading-relaxed">
+                        In naive systems, code does: <code className="bg-[#E5E5E5] px-1 py-0.5 rounded text-[11px]">db.saveInterview()</code> then <code className="bg-[#E5E5E5] px-1 py-0.5 rounded text-[11px]">kafka.sendNotification()</code>.
                         If the server dies between the two calls, the notification is lost forever.
                         With the <strong>Transactional Outbox Pattern</strong>, both the business record and the outbox event row
                         are committed in the exact same ACID transaction. A Change Data Capture (CDC) worker (Debezium) tailing the database WAL
@@ -776,13 +776,13 @@ return (
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                      <div className="font-bold text-stone-900 text-sm">Surviving Provider Outages (Dead-Letter Queues & Jitter)</div>
-                      <p className="text-xs text-stone-700 mt-1.5 leading-relaxed">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <div className="font-bold text-[#111111] text-sm">Surviving Provider Outages (Dead-Letter Queues & Jitter)</div>
+                      <p className="text-xs text-[#555555] mt-1.5 leading-relaxed">
                         External vendors (SendGrid, APNs) will throttle requests or fail intermittently.
                         Workers must never retry immediately in tight loops (which triggers thundering herd crashes).
                         Use <strong>Exponential Backoff with Full Jitter</strong>:
-                        <code className="bg-stone-200 px-1 py-0.5 rounded text-[11px]">t_sleep = random(0, min(max_backoff, base * 2^attempt))</code>.
+                        <code className="bg-[#E5E5E5] px-1 py-0.5 rounded text-[11px]">t_sleep = random(0, min(max_backoff, base * 2^attempt))</code>.
                         After 3 failed attempts, move the failed job to a <strong>Dead-Letter Queue (DLQ)</strong> for human inspection without clogging active queues.
                       </p>
                     </div>
@@ -797,56 +797,56 @@ return (
             {/* LESSON 22.4: SOCIAL FEED */}
             {activeLesson === "22.4" && (
               <div className="space-y-6">
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-purple-100 text-purple-800 mb-2">
-                    <Share2 className="w-3.5 h-3.5 text-purple-600" />
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FFF4EE] text-[#C2410C] mb-2">
+                    <Share2 className="w-3.5 h-3.5 text-[#C2410C]" />
                     Case Study 4
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Social Feed Architecture (Twitter / Instagram / LinkedIn Feed)
                   </h2>
-                  <p className="mt-2 text-sm text-stone-700 leading-relaxed">
+                  <p className="mt-2 text-sm text-[#555555] leading-relaxed">
                     Social feeds represent the quintessential trade-off between write-time computation and read-time
                     computation. When 10 million daily active users read feeds 50 million times a day and write 2 million
                     posts, how you distribute posts to followers determines whether your database survives celebrity activity.
                   </p>
 
                   <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                      <div className="text-xs font-semibold text-stone-700 uppercase tracking-wide">Daily Reads vs Writes</div>
-                      <div className="text-xl font-bold text-stone-900 mt-1">50M Reads : 2M Writes</div>
-                      <div className="text-xs text-stone-700 mt-1">25 : 1 read-heavy workload</div>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <div className="text-xs font-semibold text-[#555555] uppercase tracking-wide">Daily Reads vs Writes</div>
+                      <div className="text-xl font-bold text-[#111111] mt-1">50M Reads : 2M Writes</div>
+                      <div className="text-xs text-[#555555] mt-1">25 : 1 read-heavy workload</div>
                     </div>
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                      <div className="text-xs font-semibold text-stone-700 uppercase tracking-wide">Write Amplification</div>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <div className="text-xs font-semibold text-[#555555] uppercase tracking-wide">Write Amplification</div>
                       <div className="text-xl font-bold text-rose-600 mt-1">Up to 10,000,000x</div>
-                      <div className="text-xs text-stone-700 mt-1">Celebrity posts overwhelm pure push systems</div>
+                      <div className="text-xs text-[#555555] mt-1">Celebrity posts overwhelm pure push systems</div>
                     </div>
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                      <div className="text-xs font-semibold text-stone-700 uppercase tracking-wide">Feed Retrieval Latency</div>
-                      <div className="text-xl font-bold text-purple-600 mt-1">&lt; 30 ms P95</div>
-                      <div className="text-xs text-stone-700 mt-1">Pre-computed Redis Sorted Sets + K-way merge</div>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <div className="text-xs font-semibold text-[#555555] uppercase tracking-wide">Feed Retrieval Latency</div>
+                      <div className="text-xl font-bold text-[#C2410C] mt-1">&lt; 30 ms P95</div>
+                      <div className="text-xs text-[#555555] mt-1">Pre-computed Redis Sorted Sets + K-way merge</div>
                     </div>
                   </div>
                 </div>
 
                 {/* Push vs Pull vs Hybrid Breakdown */}
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
-                  <h3 className="text-lg font-bold text-stone-900">The Core Architectural Trade-off</h3>
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                  <h3 className="text-lg font-bold text-[#111111]">The Core Architectural Trade-off</h3>
                   <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="font-bold text-stone-900 text-sm">1. Fan-out on Write (Push)</div>
-                      <p className="text-xs text-stone-700 mt-2 leading-relaxed">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="font-bold text-[#111111] text-sm">1. Fan-out on Write (Push)</div>
+                      <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                         When an author posts, a background worker pushes the post ID into every follower's Redis timeline
-                        (<code className="bg-stone-200 px-1 py-0.5 rounded text-[11px]">ZADD timeline:userId timestamp postId</code>).
+                        (<code className="bg-[#E5E5E5] px-1 py-0.5 rounded text-[11px]">ZADD timeline:userId timestamp postId</code>).
                       </p>
                       <div className="mt-2 text-xs font-semibold text-emerald-700">✓ Feed read is O(1) instantaneous</div>
                       <div className="mt-1 text-xs font-semibold text-rose-700">✗ Massive write backlog on high-follower posts</div>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                      <div className="font-bold text-stone-900 text-sm">2. Fan-out on Read (Pull)</div>
-                      <p className="text-xs text-stone-700 mt-2 leading-relaxed">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                      <div className="font-bold text-[#111111] text-sm">2. Fan-out on Read (Pull)</div>
+                      <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                         When an author posts, write only 1 row to the author's posts table. When a follower requests their feed,
                         the database fetches recent posts from all followed accounts and merges them at query time.
                       </p>
@@ -854,32 +854,32 @@ return (
                       <div className="mt-1 text-xs font-semibold text-rose-700">✗ High DB CPU and slow feed load times</div>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-blue-200 bg-blue-50/50">
-                      <div className="font-bold text-blue-900 text-sm">3. Hybrid Model (The Industry Standard)</div>
-                      <p className="text-xs text-blue-900 mt-2 leading-relaxed">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
+                      <div className="font-bold text-[#111111] text-sm">3. Hybrid Model (The Industry Standard)</div>
+                      <p className="text-xs text-[#111111] mt-2 leading-relaxed">
                         Accounts with &lt; 25,000 followers use <strong>Fan-out on Write</strong> into Redis inboxes.
                         Celebrities (&gt; 25k followers) bypass write fan-out. At read time, the follower's Redis inbox is merged
                         with recent posts from followed celebrities in application memory via a fast k-way merge.
                       </p>
-                      <div className="mt-2 text-xs font-bold text-blue-800">Best of both worlds: zero write explosion &amp; sub-30ms reads</div>
+                      <div className="mt-2 text-xs font-bold text-[#111111]">Best of both worlds: zero write explosion &amp; sub-30ms reads</div>
                     </div>
                   </div>
                 </div>
 
                 {/* Keyset Cursor Pagination & Privacy Hydration */}
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
-                  <h3 className="text-lg font-bold text-stone-900">Keyset Cursor Pagination & Privacy Hydration</h3>
-                  <div className="mt-3 text-sm text-stone-700 leading-relaxed space-y-3">
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                  <h3 className="text-lg font-bold text-[#111111]">Keyset Cursor Pagination & Privacy Hydration</h3>
+                  <div className="mt-3 text-sm text-[#555555] leading-relaxed space-y-3">
                     <p>
-                      <strong>Why OFFSET Pagination Fails:</strong> Executing <code className="bg-stone-200 px-1 py-0.5 rounded text-[11px]">OFFSET 1000 LIMIT 20</code>
+                      <strong>Why OFFSET Pagination Fails:</strong> Executing <code className="bg-[#E5E5E5] px-1 py-0.5 rounded text-[11px]">OFFSET 1000 LIMIT 20</code>
                       forces the database to read and discard 1,000 rows (O(N) CPU cost). Furthermore, when new posts arrive while the user is reading,
                       all offsets shift downward, causing the user to see duplicate posts on the next page.
                     </p>
                     <p>
-                      <strong>Keyset Cursor Solution:</strong> Order deterministically by <code className="bg-stone-200 px-1 py-0.5 rounded text-[11px]">(created_at, post_id)</code>.
+                      <strong>Keyset Cursor Solution:</strong> Order deterministically by <code className="bg-[#E5E5E5] px-1 py-0.5 rounded text-[11px]">(created_at, post_id)</code>.
                       Return an opaque base64 cursor pointing to the last post. The next request executes:
                     </p>
-                    <div className="p-3 rounded-xl bg-stone-900 text-stone-100 font-mono text-xs">
+                    <div className="p-3 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs">
                       SELECT * FROM posts<br />
                       WHERE (created_at, post_id) &lt; ($cursor_created_at, $cursor_id)<br />
                       ORDER BY created_at DESC, post_id DESC LIMIT 20;
@@ -899,33 +899,33 @@ return (
             {/* LESSON 22.5: COMPARISON & SYNTHESIS */}
             {activeLesson === "22.5" && (
               <div className="space-y-6">
-                <div className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-stone-800 text-stone-100 mb-2">
-                    <Layers className="w-3.5 h-3.5 text-stone-300" />
+                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#262626] text-neutral-100 mb-2">
+                    <Layers className="w-3.5 h-3.5 text-neutral-300" />
                     System Design Synthesis
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Comparing All Four Classic Architectures
                   </h2>
-                  <p className="mt-2 text-sm text-stone-700 leading-relaxed">
+                  <p className="mt-2 text-sm text-[#555555] leading-relaxed">
                     Senior system design candidates distinguish themselves by recognizing how different workload profiles
                     dictate fundamentally different consistency, storage, and communication primitives.
                   </p>
 
                   <div className="mt-6 overflow-x-auto">
-                    <table className="w-full text-xs text-left text-stone-700 border border-stone-200 rounded-xl overflow-hidden">
-                      <thead className="bg-stone-100 text-stone-900 font-bold uppercase tracking-wider text-[11px]">
+                    <table className="w-full text-xs text-left text-[#555555] border border-[#E5E5E5] rounded-xl overflow-hidden">
+                      <thead className="bg-[#F4F4F5] text-[#111111] font-bold uppercase tracking-wider text-[11px]">
                         <tr>
-                          <th className="p-3 border-b border-stone-200">System</th>
-                          <th className="p-3 border-b border-stone-200">Dominant Workload</th>
-                          <th className="p-3 border-b border-stone-200">Core Guarantee</th>
-                          <th className="p-3 border-b border-stone-200">Critical Data Structure</th>
-                          <th className="p-3 border-b border-stone-200">Primary Failure Risk</th>
+                          <th className="p-3 border-b border-[#E5E5E5]">System</th>
+                          <th className="p-3 border-b border-[#E5E5E5]">Dominant Workload</th>
+                          <th className="p-3 border-b border-[#E5E5E5]">Core Guarantee</th>
+                          <th className="p-3 border-b border-[#E5E5E5]">Critical Data Structure</th>
+                          <th className="p-3 border-b border-[#E5E5E5]">Primary Failure Risk</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-200 bg-white">
+                      <tbody className="divide-y divide-[#E5E5E5] bg-white">
                         <tr>
-                          <td className="p-3 font-bold text-blue-600">URL Shortener</td>
+                          <td className="p-3 font-bold text-[#111111]">URL Shortener</td>
                           <td className="p-3">Read-heavy lookup (100:1)</td>
                           <td className="p-3">Sub-10ms redirect latency</td>
                           <td className="p-3 font-mono">Redis Key-Value / Base62</td>
@@ -946,7 +946,7 @@ return (
                           <td className="p-3">Third-party 429 throttling / Dual-write loss</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-purple-600">Social Feed</td>
+                          <td className="p-3 font-bold text-[#C2410C]">Social Feed</td>
                           <td className="p-3">Read-heavy with extreme fan-out skew</td>
                           <td className="p-3">Sub-30ms fresh feed assembly</td>
                           <td className="p-3 font-mono">Redis Sorted Sets (ZSET)</td>
@@ -957,14 +957,14 @@ return (
                   </div>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-[#faf8f4] border border-stone-200">
-                  <h3 className="text-base font-bold text-stone-900">Shared Infrastructure Without Mixing Boundaries</h3>
-                  <p className="mt-2 text-xs text-stone-700 leading-relaxed">
+                <div className="p-6 rounded-2xl bg-[#faf8f4] border border-[#E5E5E5]">
+                  <h3 className="text-base font-bold text-[#111111]">Shared Infrastructure Without Mixing Boundaries</h3>
+                  <p className="mt-2 text-xs text-[#555555] leading-relaxed">
                     In a production engineering organization like PrepSpaces, you do not need 4 independent clusters for
                     every infrastructure layer. You can share:
                   </p>
-                  <ul className="mt-3 text-xs text-stone-700 space-y-1.5 list-disc list-inside">
-                    <li><strong>Apache Kafka Cluster:</strong> Segregated into independent topics (<code className="bg-stone-200 px-1 py-0.5 rounded text-[11px]">events.url_clicks</code>, <code className="bg-stone-200 px-1 py-0.5 rounded text-[11px]">events.notifications</code>, <code className="bg-stone-200 px-1 py-0.5 rounded text-[11px]">events.post_created</code>).</li>
+                  <ul className="mt-3 text-xs text-[#555555] space-y-1.5 list-disc list-inside">
+                    <li><strong>Apache Kafka Cluster:</strong> Segregated into independent topics (<code className="bg-[#E5E5E5] px-1 py-0.5 rounded text-[11px]">events.url_clicks</code>, <code className="bg-[#E5E5E5] px-1 py-0.5 rounded text-[11px]">events.notifications</code>, <code className="bg-[#E5E5E5] px-1 py-0.5 rounded text-[11px]">events.post_created</code>).</li>
                     <li><strong>Redis Cache Infrastructure:</strong> Separate logical databases or cluster namespaces with distinct memory eviction policies (LRU for URL caching vs volatile-ttl for chat routing).</li>
                     <li><strong>Edge Gateway / Reverse Proxy (Envoy/Cloudflare):</strong> Unified SSL termination, rate-limiting, and DDoS protection fronting all microservices.</li>
                   </ul>
@@ -980,21 +980,21 @@ return (
         {activeTab === "simulators" && (
           <div className="space-y-8">
             {/* Interactive Capacity Calculator */}
-            <div className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
+            <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-100 text-orange-800 mb-2">
                 <SlidersHorizontal className="w-3.5 h-3.5 text-orange-600" />
                 Live Engineering Calculator
               </div>
-              <h3 className="text-lg font-bold text-stone-900">
+              <h3 className="text-lg font-bold text-[#111111]">
                 Interactive URL Shortener Capacity &amp; Memory Sizer
               </h3>
-              <p className="text-xs text-stone-700 mt-1">
+              <p className="text-xs text-[#555555] mt-1">
                 Adjust daily writes, reads, and record sizes to see real-time QPS, peak loads, and Redis RAM requirements.
               </p>
 
               <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div>
-                  <div className="flex justify-between text-xs font-medium text-stone-700 mb-1">
+                  <div className="flex justify-between text-xs font-medium text-[#555555] mb-1">
                     <span>Daily Writes:</span>
                     <span className="font-mono font-bold text-orange-600">{urlDailyWrites} Million / day</span>
                   </div>
@@ -1007,7 +1007,7 @@ return (
                     onChange={(e) => setUrlDailyWrites(Number(e.target.value))}
                     className="w-full accent-orange-600 cursor-pointer"
                   />
-                  <div className="flex justify-between text-[10px] text-stone-700 font-mono mt-1">
+                  <div className="flex justify-between text-[10px] text-[#555555] font-mono mt-1">
                     <span>1M writes</span>
                     <span>50M writes</span>
                     <span>100M writes</span>
@@ -1015,9 +1015,9 @@ return (
                 </div>
 
                 <div>
-                  <div className="flex justify-between text-xs font-medium text-stone-700 mb-1">
+                  <div className="flex justify-between text-xs font-medium text-[#555555] mb-1">
                     <span>Daily Reads (Redirects):</span>
-                    <span className="font-mono font-bold text-blue-600">{urlDailyReads} Million / day</span>
+                    <span className="font-mono font-bold text-[#111111]">{urlDailyReads} Million / day</span>
                   </div>
                   <input
                     type="range"
@@ -1026,9 +1026,9 @@ return (
                     step="50"
                     value={urlDailyReads}
                     onChange={(e) => setUrlDailyReads(Number(e.target.value))}
-                    className="w-full accent-blue-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
-                  <div className="flex justify-between text-[10px] text-stone-700 font-mono mt-1">
+                  <div className="flex justify-between text-[10px] text-[#555555] font-mono mt-1">
                     <span>100M reads</span>
                     <span>2.5B reads</span>
                     <span>5.0B reads</span>
@@ -1036,9 +1036,9 @@ return (
                 </div>
 
                 <div>
-                  <div className="flex justify-between text-xs font-medium text-stone-700 mb-1">
+                  <div className="flex justify-between text-xs font-medium text-[#555555] mb-1">
                     <span>Record Size (Bytes):</span>
-                    <span className="font-mono font-bold text-stone-900">{urlEntrySize} Bytes</span>
+                    <span className="font-mono font-bold text-[#111111]">{urlEntrySize} Bytes</span>
                   </div>
                   <input
                     type="range"
@@ -1049,7 +1049,7 @@ return (
                     onChange={(e) => setUrlEntrySize(Number(e.target.value))}
                     className="w-full accent-stone-700 cursor-pointer"
                   />
-                  <div className="flex justify-between text-[10px] text-stone-700 font-mono mt-1">
+                  <div className="flex justify-between text-[10px] text-[#555555] font-mono mt-1">
                     <span>200 B</span>
                     <span>500 B</span>
                     <span>1,000 B</span>
@@ -1059,26 +1059,26 @@ return (
 
               {/* Calculated Outputs */}
               <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                  <div className="text-[11px] text-stone-700">Write Throughput</div>
-                  <div className="text-base font-bold text-stone-900 mt-1 font-mono">
+                <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="text-[11px] text-[#555555]">Write Throughput</div>
+                  <div className="text-base font-bold text-[#111111] mt-1 font-mono">
                     {urlWritesPerSec.toLocaleString()} writes/s
                   </div>
                 </div>
-                <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                  <div className="text-[11px] text-stone-700">Peak Redirect RPS (5x)</div>
-                  <div className="text-base font-bold text-blue-600 mt-1 font-mono">
+                <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="text-[11px] text-[#555555]">Peak Redirect RPS (5x)</div>
+                  <div className="text-base font-bold text-[#111111] mt-1 font-mono">
                     {urlPeakReadsPerSec.toLocaleString()} RPS
                   </div>
                 </div>
-                <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                  <div className="text-[11px] text-stone-700">Annual Storage</div>
-                  <div className="text-base font-bold text-stone-900 mt-1 font-mono">
+                <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="text-[11px] text-[#555555]">Annual Storage</div>
+                  <div className="text-base font-bold text-[#111111] mt-1 font-mono">
                     {urlAnnualStorageGb.toLocaleString()} GB / yr
                   </div>
                 </div>
-                <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                  <div className="text-[11px] text-stone-700">Redis 80/20 RAM Cache</div>
+                <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="text-[11px] text-[#555555]">Redis 80/20 RAM Cache</div>
                   <div className="text-base font-bold text-emerald-600 mt-1 font-mono">
                     {urlRamCacheGb.toLocaleString()} GB RAM
                   </div>
@@ -1099,15 +1099,15 @@ return (
             ===================================================================== */}
         {activeTab === "qa" && (
           <div className="space-y-6">
-            <div className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
+            <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-100 text-orange-800 mb-2">
                 <HelpCircle className="w-3.5 h-3.5 text-orange-600" />
                 Senior System Design Interview Bank
               </div>
-              <h3 className="text-xl font-bold text-stone-900">
+              <h3 className="text-xl font-bold text-[#111111]">
                 20 Senior System Design Interview Questions &amp; Architectural Model Answers
               </h3>
-              <p className="mt-1 text-xs text-stone-700 leading-relaxed">
+              <p className="mt-1 text-xs text-[#555555] leading-relaxed">
                 Study how Staff and Principal Engineers answer challenging interview prompts across all 4 classic case studies.
                 Click on any question to view its comprehensive architectural answer.
               </p>
@@ -1120,28 +1120,28 @@ return (
                 return (
                   <div
                     key={item.id}
-                    className="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs transition-all"
+                    className="p-5 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs transition-all"
                   >
                     <button
                       onClick={() => toggleQA(item.id)}
                       className="w-full text-left flex items-start justify-between gap-4"
                     >
                       <div>
-                        <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider mb-1.5 bg-stone-100 text-stone-700">
+                        <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider mb-1.5 bg-[#F4F4F5] text-[#555555]">
                           {item.topic}
                         </div>
-                        <h4 className="text-sm sm:text-base font-bold text-stone-900 leading-snug">
+                        <h4 className="text-sm sm:text-base font-bold text-[#111111] leading-snug">
                           {idx + 1}. {item.q}
                         </h4>
                       </div>
-                      <div className="p-1 rounded-lg bg-stone-100 text-stone-600 shrink-0 mt-1">
+                      <div className="p-1 rounded-lg bg-[#F4F4F5] text-[#555555] shrink-0 mt-1">
                         {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                       </div>
                     </button>
 
                     <AccordionPanel isOpen={Boolean(isExpanded)}>
-                      <div className="mt-4 pt-4 border-t border-stone-100 text-xs sm:text-sm text-stone-700 leading-relaxed">
-                        <div className="p-4 rounded-xl bg-[#faf8f4] border border-stone-200">
+                      <div className="mt-4 pt-4 border-t border-[#E5E5E5] text-xs sm:text-sm text-[#555555] leading-relaxed">
+                        <div className="p-4 rounded-xl bg-[#faf8f4] border border-[#E5E5E5]">
                           <p className="whitespace-pre-line">{item.a}</p>
                         </div>
                       </div>
@@ -1166,15 +1166,15 @@ return (
             ===================================================================== */}
         {activeTab === "assignments" && (
           <div className="space-y-6">
-            <div className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
+            <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-2">
                 <FileText className="w-3.5 h-3.5 text-emerald-600" />
                 Practice Portfolio
               </div>
-              <h3 className="text-xl font-bold text-stone-900">
+              <h3 className="text-xl font-bold text-[#111111]">
                 5 Complete Hands-On System Design Assignments
               </h3>
-              <p className="mt-1 text-xs text-stone-700 leading-relaxed">
+              <p className="mt-1 text-xs text-[#555555] leading-relaxed">
                 Use these rigorous production assignments to practice the end-to-end system design interview workflow:
                 clarifying requirements, capacity math, high-level diagrams, deep bottlenecks, and trade-off defense.
               </p>
@@ -1182,18 +1182,18 @@ return (
 
             <div className="space-y-4">
               {assignments.map((asg) => (
-                <div key={asg.id} className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
+                <div key={asg.id} className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <h4 className="text-base font-bold text-stone-900">{asg.title}</h4>
-                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-stone-100 text-stone-700">
+                    <h4 className="text-base font-bold text-[#111111]">{asg.title}</h4>
+                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555]">
                       Deliverable Required
                     </span>
                   </div>
-                  <p className="text-xs text-stone-700 font-medium mb-3">{asg.objective}</p>
+                  <p className="text-xs text-[#555555] font-medium mb-3">{asg.objective}</p>
 
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 mb-4">
-                    <div className="text-xs font-bold text-stone-900 mb-2">Architecture Requirements:</div>
-                    <ul className="text-xs text-stone-700 space-y-1.5 list-disc list-inside">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] mb-4">
+                    <div className="text-xs font-bold text-[#111111] mb-2">Architecture Requirements:</div>
+                    <ul className="text-xs text-[#555555] space-y-1.5 list-disc list-inside">
                       {asg.requirements.map((req, rIdx) => (
                         <li key={rIdx}>{req}</li>
                       ))}
@@ -1215,15 +1215,15 @@ return (
             ===================================================================== */}
         {activeTab === "assessment" && (
           <div className="space-y-6">
-            <div className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
+            <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-100 text-orange-800 mb-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-orange-600" />
                 Interactive Assessment
               </div>
-              <h3 className="text-xl font-bold text-stone-900">
+              <h3 className="text-xl font-bold text-[#111111]">
                 Interactive Knowledge Check (8 Questions)
               </h3>
-              <p className="mt-1 text-xs text-stone-700">
+              <p className="mt-1 text-xs text-[#555555]">
                 Test your mastery of URL Shorteners, Chat Services, Notification Platforms, and Social Feeds.
                 Select an answer for each question and click &quot;Submit Assessment&quot; to view your score and explanations.
               </p>
@@ -1255,7 +1255,7 @@ return (
                   </div>
                   <button
                     onClick={handleResetQuiz}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-stone-300 text-stone-700 hover:bg-stone-50"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-[#D4D4D8] text-[#555555] hover:bg-[#FAFAFA]"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     Reset Quiz
@@ -1278,11 +1278,11 @@ return (
                         ? isCorrect
                           ? "border-emerald-300 bg-emerald-50/20"
                           : "border-rose-300 bg-rose-50/20"
-                        : "border-stone-200"
+                        : "border-[#E5E5E5]"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-4">
-                      <h4 className="text-sm sm:text-base font-bold text-stone-900 leading-snug">
+                      <h4 className="text-sm sm:text-base font-bold text-[#111111] leading-snug">
                         {q.question}
                       </h4>
                       {quizSubmitted && (
@@ -1305,7 +1305,7 @@ return (
                     <div className="mt-4 space-y-2">
                       {q.options.map((option, optIdx) => {
                         const isThisSelected = selected === optIdx;
-                        let optionStyle = "border-stone-200 hover:bg-stone-50 text-stone-700";
+                        let optionStyle = "border-[#E5E5E5] hover:bg-[#FAFAFA] text-[#555555]";
 
                         if (quizSubmitted) {
                           if (optIdx === q.correctIndex) {
@@ -1313,7 +1313,7 @@ return (
                           } else if (isThisSelected && !isCorrect) {
                             optionStyle = "border-rose-500 bg-rose-50 text-rose-900";
                           } else {
-                            optionStyle = "border-stone-200 text-stone-700 opacity-60";
+                            optionStyle = "border-[#E5E5E5] text-[#555555] opacity-60";
                           }
                         } else if (isThisSelected) {
                           optionStyle = "border-orange-600 bg-orange-50 text-orange-900 font-semibold";
@@ -1331,7 +1331,7 @@ return (
                               className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ml-3 ${
                                 isThisSelected
                                   ? "border-orange-600 bg-orange-600 text-white"
-                                  : "border-stone-300"
+                                  : "border-[#D4D4D8]"
                               }`}
                             >
                               {isThisSelected && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
@@ -1342,8 +1342,8 @@ return (
                     </div>
 
                     {quizSubmitted && (
-                      <div className="mt-4 p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs text-stone-700">
-                        <strong className="text-stone-900">Explanation: </strong>
+                      <div className="mt-4 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555]">
+                        <strong className="text-[#111111]">Explanation: </strong>
                         {q.explanation}
                       </div>
                     )}
@@ -1370,118 +1370,118 @@ return (
             ===================================================================== */}
         {activeTab === "reading" && (
           <div className="space-y-6">
-            <div className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 mb-2">
-                <ExternalLink className="w-3.5 h-3.5 text-blue-600" />
+            <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#111111] mb-2">
+                <ExternalLink className="w-3.5 h-3.5 text-[#111111]" />
                 Industry Case References
               </div>
-              <h3 className="text-xl font-bold text-stone-900">
+              <h3 className="text-xl font-bold text-[#111111]">
                 Recommended Technical Reading &amp; Real-World Production References
               </h3>
-              <p className="mt-1 text-xs text-stone-700 leading-relaxed">
+              <p className="mt-1 text-xs text-[#555555] leading-relaxed">
                 Study foundational whitepapers and engineering blog posts written by the teams who built these systems
                 at Slack, Amazon Web Services, Bitly, and Twitter.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs flex flex-col justify-between">
+              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs flex flex-col justify-between">
                 <div>
                   <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 mb-2">
                     <MessageSquare className="w-3 h-3 text-emerald-600" />
                     Slack Engineering
                   </div>
-                  <h4 className="text-base font-bold text-stone-900">
+                  <h4 className="text-base font-bold text-[#111111]">
                     Real-Time Messaging at Slack
                   </h4>
-                  <p className="text-xs text-stone-700 mt-2 leading-relaxed">
+                  <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                     Learn about persistent gateway connections, channel routing, presence services, and real-time event fan-out
                     powering millions of enterprise teams.
                   </p>
                 </div>
-                <div className="mt-4 pt-4 border-t border-stone-100">
+                <div className="mt-4 pt-4 border-t border-[#E5E5E5]">
                   <a
                     href="https://slack.engineering/real-time-messaging/"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-900 text-white hover:bg-stone-800 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111111] text-white hover:bg-[#262626] transition-colors"
                   >
                     Read the Slack Engineering Article <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs flex flex-col justify-between">
+              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs flex flex-col justify-between">
                 <div>
                   <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 mb-2">
                     <Bell className="w-3 h-3 text-amber-600" />
                     AWS Architecture
                   </div>
-                  <h4 className="text-base font-bold text-stone-900">
+                  <h4 className="text-base font-bold text-[#111111]">
                     Transactional Outbox Pattern
                   </h4>
-                  <p className="text-xs text-stone-700 mt-2 leading-relaxed">
+                  <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                     Understand how to coordinate durable database changes and downstream events, including duplicate prevention,
                     ordering, and retries.
                   </p>
                 </div>
-                <div className="mt-4 pt-4 border-t border-stone-100">
+                <div className="mt-4 pt-4 border-t border-[#E5E5E5]">
                   <a
                     href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-900 text-white hover:bg-stone-800 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111111] text-white hover:bg-[#262626] transition-colors"
                   >
                     Read AWS Outbox Design Pattern <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs flex flex-col justify-between">
+              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs flex flex-col justify-between">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-blue-100 text-blue-800 mb-2">
-                    <LinkIcon className="w-3 h-3 text-blue-600" />
+                  <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#F4F4F5] text-[#111111] mb-2">
+                    <LinkIcon className="w-3 h-3 text-[#111111]" />
                     Open Source Reference
                   </div>
-                  <h4 className="text-base font-bold text-stone-900">
+                  <h4 className="text-base font-bold text-[#111111]">
                     URL Shortener Design Reference
                   </h4>
-                  <p className="text-xs text-stone-700 mt-2 leading-relaxed">
+                  <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                     Review an implementation-oriented case study covering Base62, distributed ID generation, caching, redirect paths,
                     and edge analytics pipelines.
                   </p>
                 </div>
-                <div className="mt-4 pt-4 border-t border-stone-100">
+                <div className="mt-4 pt-4 border-t border-[#E5E5E5]">
                   <a
                     href="https://github.com/URLdn/system-design-url-shortener"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-900 text-white hover:bg-stone-800 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111111] text-white hover:bg-[#262626] transition-colors"
                   >
                     Explore Example Architecture on GitHub <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs flex flex-col justify-between">
+              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs flex flex-col justify-between">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-purple-100 text-purple-800 mb-2">
-                    <Share2 className="w-3 h-3 text-purple-600" />
+                  <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#FFF4EE] text-[#C2410C] mb-2">
+                    <Share2 className="w-3 h-3 text-[#C2410C]" />
                     Distributed Systems Analysis
                   </div>
-                  <h4 className="text-base font-bold text-stone-900">
+                  <h4 className="text-base font-bold text-[#111111]">
                     Social Feed Fan-Out Trade-offs
                   </h4>
-                  <p className="text-xs text-stone-700 mt-2 leading-relaxed">
+                  <p className="text-xs text-[#555555] mt-2 leading-relaxed">
                     Examine why write amplification, follower distribution, freshness, and feed-read latency determine which fan-out strategy fits a system.
                   </p>
                 </div>
-                <div className="mt-4 pt-4 border-t border-stone-100">
+                <div className="mt-4 pt-4 border-t border-[#E5E5E5]">
                   <a
                     href="https://nicvannetti.it/articles/social-feed-fan-out-write-vs-read"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-900 text-white hover:bg-stone-800 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111111] text-white hover:bg-[#262626] transition-colors"
                   >
                     Read Fan-Out In-Depth Analysis <ExternalLink className="w-3 h-3" />
                   </a>
@@ -1494,17 +1494,17 @@ return (
         {/* =====================================================================
             MODULE COMPLETION BANNER
             ===================================================================== */}
-        <div className="mt-12 p-6 rounded-2xl bg-[#faf8f4] border border-stone-200">
+        <div className="mt-12 p-6 rounded-2xl bg-[#faf8f4] border border-[#E5E5E5]">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                 Module 22 Completion Criteria Met
               </div>
-              <h3 className="text-lg font-bold text-stone-900">
+              <h3 className="text-lg font-bold text-[#111111]">
                 You Have Mastered Core System Design Case Studies
               </h3>
-              <p className="text-xs text-stone-700 mt-1 max-w-2xl leading-relaxed">
+              <p className="text-xs text-[#555555] mt-1 max-w-2xl leading-relaxed">
                 You can now independently design all four systems, calculate workload and capacity, explain critical
                 data models, defend architectural trade-offs, and solve complex edge cases under heavy production traffic.
               </p>
@@ -1512,7 +1512,7 @@ return (
             <div className="flex flex-wrap items-center gap-3">
               <button
                 onClick={() => navigate("/learning/system-design/ai-systems")}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-stone-300 text-stone-700 hover:bg-stone-100 transition-colors"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-[#D4D4D8] text-[#555555] hover:bg-[#F4F4F5] transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 Previous: Module 21 (AI Systems)

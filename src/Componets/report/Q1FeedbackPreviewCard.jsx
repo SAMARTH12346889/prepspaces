@@ -50,9 +50,9 @@ function getRatingBadgeStyle(rating04, isEcho) {
     return "bg-emerald-50 text-emerald-700 border-emerald-200";
   }
   if (rating04 === 2) {
-    return "bg-amber-50 text-amber-800 border-amber-200";
+    return "bg-[#FFF4EE] text-[#9A3412] border-[#FFD4C0]";
   }
-  return "bg-orange-50 text-orange-800 border-orange-200";
+  return "bg-[#FFF4EE] text-[#C2410C] border-[#FFD4C0]";
 }
 
 export default function Q1FeedbackPreviewCard({
@@ -104,25 +104,25 @@ export default function Q1FeedbackPreviewCard({
   return (
     <div
       data-testid="q1-feedback-preview"
-      className="min-h-screen bg-[#f6f4ee] text-[#18181b] px-4 sm:px-6 py-8 sm:py-12"
+      className="min-h-screen bg-[#FAFAFA] text-[#111111] px-4 sm:px-6 py-8 sm:py-12"
     >
       <div className="max-w-4xl mx-auto space-y-6">
         {/* Top Distinction Banner: Progressive Feedback Preview vs Final Complete Report */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e7e3da] bg-white px-5 py-4 shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E5E5E5] bg-white px-5 py-4 shadow-xs">
           <div className="flex items-center gap-3">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-orange-50 border border-orange-200 text-[#ea580c]">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFF4EE] border border-[#FFD4C0] text-[#C2410C]">
               <Sparkles size={18} />
             </span>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#ea580c] bg-orange-50 border border-orange-200 px-2 py-0.5 rounded-full">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#C2410C] bg-[#FFF4EE] border border-[#FFD4C0] px-2 py-0.5 rounded-full">
                   Progressive Q1 Feedback Preview
                 </span>
-                <span className="text-xs text-stone-500 font-medium">
+                <span className="text-xs text-[#6B6B6B] font-medium">
                   Question 1 of {totalQuestions} • {courseTitle}
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-stone-600 mt-1">
+              <p className="text-xs sm:text-sm text-[#555555] mt-1">
                 This is an early preview for Question 1 only — your complete 5-section AI Interview Report unlocks after finishing all {totalQuestions} questions.
               </p>
             </div>
@@ -141,7 +141,7 @@ export default function Q1FeedbackPreviewCard({
         {isEcho && (
           <div
             data-testid="q1-echo-warning"
-            className="rounded-2xl border border-red-200 bg-red-50 px-5 py-4 flex items-start gap-3"
+            className="rounded-xl border border-red-200 bg-red-50 px-5 py-4 flex items-start gap-3"
           >
             <AlertTriangle size={20} className="text-red-600 shrink-0 mt-0.5" />
             <div>
@@ -156,22 +156,22 @@ export default function Q1FeedbackPreviewCard({
         )}
 
         {/* Main Question 1 Preview Card */}
-        <div className="rounded-2xl border border-[#e7e3da] bg-white shadow-sm overflow-hidden">
-          <div className="border-b border-[#e7e3da] bg-[#faf8f4] px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="rounded-xl border border-[#E5E5E5] bg-white shadow-[0_1px_2px_rgba(17,17,17,0.03)] overflow-hidden">
+          <div className="border-b border-[#E5E5E5] bg-[#FAFAFA] px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#6B6B6B]">
                 Question 1 Evaluated • {ratingLabel}
               </span>
-              <h2 className="text-base sm:text-lg font-bold text-[#18181b] mt-1 leading-snug">
+              <h2 className="text-base sm:text-lg font-bold text-[#111111] mt-1 leading-snug">
                 {previewData.questionText}
               </h2>
             </div>
             <div className="text-right shrink-0">
-              <div className="text-2xl font-extrabold text-[#18181b]">
+              <div className="text-2xl font-extrabold text-[#111111]">
                 {rating04}
-                <span className="text-sm font-semibold text-stone-500">/4</span>
+                <span className="text-sm font-semibold text-[#6B6B6B]">/4</span>
               </div>
-              <div className="text-xs font-semibold text-[#ea580c]">
+              <div className="text-xs font-semibold text-[#C2410C]">
                 {score100}/100 rubric score
               </div>
             </div>
@@ -179,18 +179,18 @@ export default function Q1FeedbackPreviewCard({
 
           <div className="p-5 sm:p-6 space-y-5">
             {/* Candidate's Submitted Answer */}
-            <div className="rounded-xl border border-[#e7e3da] bg-[#faf8f4] p-4">
+            <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4">
               <div className="flex items-center justify-between gap-2 mb-1.5">
-                <span className="text-xs font-bold uppercase tracking-wider text-stone-600">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#555555]">
                   Your Recorded Q1 Answer
                 </span>
-                <span className="text-[11px] font-semibold text-stone-500 capitalize">
+                <span className="text-[11px] font-semibold text-[#6B6B6B] capitalize">
                   Status: {String(answerStatus).replace(/_/g, " ")}
                 </span>
               </div>
               <p
                 data-testid="q1-preview-answer"
-                className="text-sm text-stone-800 whitespace-pre-wrap leading-relaxed"
+                className="text-sm text-[#111111] whitespace-pre-wrap leading-relaxed"
               >
                 {candidateAnswer || "No response captured for Question 1."}
               </p>
@@ -198,11 +198,11 @@ export default function Q1FeedbackPreviewCard({
 
             {/* Evaluation Reasoning */}
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5 flex items-center gap-1.5">
-                <Target size={14} className="text-[#ea580c]" />
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#555555] mb-1.5 flex items-center gap-1.5">
+                <Target size={14} className="text-[#C2410C]" />
                 Evaluation Reasoning
               </h3>
-              <p className="text-sm text-stone-800 leading-relaxed">{reasoning}</p>
+              <p className="text-sm text-[#111111] leading-relaxed">{reasoning}</p>
             </div>
 
             {/* Strengths & Missing Concepts / Improvements Grid */}
@@ -213,7 +213,7 @@ export default function Q1FeedbackPreviewCard({
                   What You Did Well
                 </h4>
                 {strengths.length > 0 ? (
-                  <ul className="space-y-1.5 text-sm text-stone-800">
+                  <ul className="space-y-1.5 text-sm text-[#111111]">
                     {strengths.slice(0, 3).map((item, idx) => (
                       <li key={idx} className="flex items-start gap-2">
                         <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-emerald-600 shrink-0" />
@@ -222,36 +222,36 @@ export default function Q1FeedbackPreviewCard({
                     ))}
                   </ul>
                 ) : (
-                  <p className="text-xs text-stone-600">
+                  <p className="text-xs text-[#555555]">
                     No substantive strengths were detected yet — expand your explanation directly around the core concept.
                   </p>
                 )}
               </div>
 
-              <div className="rounded-xl border border-orange-200 bg-orange-50/40 p-4">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-[#c2410c] mb-2 flex items-center gap-1.5">
+              <div className="rounded-xl border border-[#FFD4C0] bg-[#FFF4EE] p-4">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[#C2410C] mb-2 flex items-center gap-1.5">
                   <Lightbulb size={14} />
                   Key Areas To Strengthen
                 </h4>
                 {missingConcepts.length > 0 || tips.length > 0 ? (
-                  <ul className="space-y-1.5 text-sm text-stone-800">
+                  <ul className="space-y-1.5 text-sm text-[#111111]">
                     {missingConcepts.slice(0, 2).map((concept, idx) => (
                       <li key={`m-${idx}`} className="flex items-start gap-2">
-                        <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#f97316] shrink-0" />
+                        <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#FF6B2C] shrink-0" />
                         <span>
-                          <strong className="font-semibold text-stone-900">Missing concept:</strong> {concept}
+                          <strong className="font-semibold text-[#111111]">Missing concept:</strong> {concept}
                         </span>
                       </li>
                     ))}
                     {tips.slice(0, 2).map((tip, idx) => (
                       <li key={`t-${idx}`} className="flex items-start gap-2">
-                        <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#ea580c] shrink-0" />
+                        <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#C2410C] shrink-0" />
                         <span>{tip}</span>
                       </li>
                     ))}
                   </ul>
                 ) : (
-                  <p className="text-xs text-stone-600">
+                  <p className="text-xs text-[#555555]">
                     Continue adding concrete architecture details, edge cases, and measurable trade-offs.
                   </p>
                 )}
@@ -260,20 +260,20 @@ export default function Q1FeedbackPreviewCard({
 
             {/* Expandable Reference Answer Teaser */}
             {referenceAnswer && (
-              <div className="rounded-xl border border-[#e7e3da] bg-[#faf8f4] overflow-hidden">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] overflow-hidden">
                 <button
                   type="button"
                   onClick={() => setShowReferencePreview((prev) => !prev)}
-                  className="w-full px-4 py-3 flex items-center justify-between text-left text-xs font-bold uppercase tracking-wider text-stone-700 hover:bg-stone-100/70 transition cursor-pointer"
+                  className="w-full px-4 py-3 flex items-center justify-between text-left text-xs font-bold uppercase tracking-wider text-[#555555] hover:bg-[#F4F4F5]/70 transition cursor-pointer"
                 >
                   <span className="flex items-center gap-2">
-                    <BookOpen size={14} className="text-[#ea580c]" />
+                    <BookOpen size={14} className="text-[#C2410C]" />
                     Reference Answer Preview (Stronger Benchmark)
                   </span>
                   {showReferencePreview ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                 </button>
                 {showReferencePreview && (
-                  <div className="px-4 pb-4 pt-1 border-t border-[#e7e3da] text-sm text-stone-800 whitespace-pre-wrap leading-relaxed">
+                  <div className="px-4 pb-4 pt-1 border-t border-[#E5E5E5] text-sm text-[#111111] whitespace-pre-wrap leading-relaxed">
                     {referenceAnswer}
                   </div>
                 )}
@@ -283,10 +283,10 @@ export default function Q1FeedbackPreviewCard({
         </div>
 
         {/* Auth Gate & Complete 5-Section Value Proposition */}
-        <div className="rounded-2xl border border-[#18181b] bg-[#18181b] text-white p-5 sm:p-7 shadow-md">
+        <div className="rounded-xl border border-[#111111] bg-[#111111] text-white p-5 sm:p-7 shadow-md">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f97316]/20 border border-[#f97316]/40 text-orange-300 text-xs font-bold uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF6B2C]/15 border border-[#FF6B2C]/40 text-[#FF6B2C] text-xs font-bold uppercase tracking-wider">
                 {isAuthenticated ? <UserCheck size={14} /> : <Lock size={14} />}
                 {isAuthenticated
                   ? "Question 1 Saved to Your Account"
@@ -297,7 +297,7 @@ export default function Q1FeedbackPreviewCard({
                   ? `Ready to continue with Question 2 of ${totalQuestions}`
                   : "Preserve your Question 1 progress and continue the interview"}
               </h3>
-              <p className="text-sm text-stone-300 leading-relaxed">
+              <p className="text-sm text-neutral-300 leading-relaxed">
                 {isAuthenticated
                   ? "Your Question 1 answer and rubric evaluation are persisted. Finish Questions 2 through " +
                     totalQuestions +
@@ -312,7 +312,7 @@ export default function Q1FeedbackPreviewCard({
                   type="button"
                   data-testid="q1-preview-continue-btn"
                   onClick={onContinueToNext}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#f97316] hover:bg-[#ea580c] text-white font-bold px-5 py-3 text-sm transition shadow-sm cursor-pointer active:scale-[0.99]"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#111111] hover:bg-[#262626] text-white font-bold px-5 py-3 text-sm transition shadow-[0_1px_2px_rgba(17,17,17,0.03)] cursor-pointer active:scale-[0.99]"
                 >
                   <span>Continue to Question 2</span>
                   <ArrowRight size={16} />
@@ -323,7 +323,7 @@ export default function Q1FeedbackPreviewCard({
                     type="button"
                     data-testid="q1-preview-signin-btn"
                     onClick={onSignIn}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#f97316] hover:bg-[#ea580c] text-white font-bold px-5 py-3 text-sm transition shadow-sm cursor-pointer active:scale-[0.99]"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#111111] hover:bg-[#262626] text-white font-bold px-5 py-3 text-sm transition shadow-[0_1px_2px_rgba(17,17,17,0.03)] cursor-pointer active:scale-[0.99]"
                   >
                     <span>Sign In to Continue</span>
                     <ArrowRight size={16} />
@@ -332,7 +332,7 @@ export default function Q1FeedbackPreviewCard({
                     type="button"
                     data-testid="q1-preview-register-btn"
                     onClick={onRegister}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-stone-600 bg-stone-800/80 hover:bg-stone-700 text-white font-semibold px-5 py-2.5 text-sm transition cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-[#262626]/80 hover:bg-white/15 text-white font-semibold px-5 py-2.5 text-sm transition cursor-pointer"
                   >
                     <span>Create Account</span>
                   </button>
@@ -342,8 +342,8 @@ export default function Q1FeedbackPreviewCard({
           </div>
 
           {/* 5 Approved Report Sections Overview */}
-          <div className="mt-6 pt-5 border-t border-stone-700/80">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-300 mb-3">
+          <div className="mt-6 pt-5 border-t border-white/15">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF6B2C] mb-3">
               <Award size={14} />
               What unlocks in your complete AI Interview Report after finishing the interview:
             </div>
@@ -351,11 +351,11 @@ export default function Q1FeedbackPreviewCard({
               {FIVE_SECTION_VALUE.map((sec) => (
                 <div
                   key={sec.num}
-                  className="rounded-xl bg-stone-800/70 border border-stone-700/70 p-3"
+                  className="rounded-xl bg-[#262626]/70 border border-white/10 p-3"
                 >
-                  <div className="text-[11px] font-extrabold text-[#f97316]">{sec.num}</div>
+                  <div className="text-[11px] font-extrabold text-[#FF6B2C]">{sec.num}</div>
                   <div className="text-xs font-bold text-white mt-0.5">{sec.title}</div>
-                  <p className="text-[11px] text-stone-300 mt-1 leading-snug">{sec.desc}</p>
+                  <p className="text-[11px] text-neutral-300 mt-1 leading-snug">{sec.desc}</p>
                 </div>
               ))}
             </div>

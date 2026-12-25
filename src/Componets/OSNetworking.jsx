@@ -424,7 +424,7 @@ export default function OSNetworking() {
     return <ModuleErrorState track="os" currentModuleId="networking" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col font-sans selection:bg-[#ea580c]/15 selection:text-[#ea580c]">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-[#C2410C]/15 selection:text-[#C2410C]">
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
         {/* Top Breadcrumb & Status Navigation */}
@@ -434,20 +434,20 @@ return (
       />
 
         {/* Hero Header Banner */}
-        <div className="relative rounded-3xl bg-white border border-[#e7e3da] p-6 sm:p-10 shadow-xs overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-[#ea580c]/10 via-orange-50/20 to-transparent rounded-full blur-3xl pointer-events-none" />
+        <div className="relative rounded-xl bg-white border border-[#E5E5E5] p-6 sm:p-10 shadow-xs overflow-hidden">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-[#C2410C]/10 via-orange-50/20 to-transparent rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-3 max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ea580c]/10 text-[#ea580c] text-xs font-semibold uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C2410C]/10 text-[#C2410C] text-xs font-semibold uppercase tracking-wider">
                 <Network size={14} />
                 <span>Operating Systems Engineering · Module 19</span>
               </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-stone-900">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#111111]">
                 OS Networking & Network I/O
               </h1>
-              <p className="text-base sm:text-lg text-stone-600 leading-relaxed">
-                Trace data from application socket calls down through the Linux kernel protocol stack, device driver queues, and physical interfaces. Master non-blocking I/O, <code className="px-1.5 py-0.5 rounded-sm bg-stone-100 text-[#ea580c] font-mono text-sm">epoll</code>, socket buffering, application backpressure, and concurrent server architecture scaling.
+              <p className="text-base sm:text-lg text-[#555555] leading-relaxed">
+                Trace data from application socket calls down through the Linux kernel protocol stack, device driver queues, and physical interfaces. Master non-blocking I/O, <code className="px-1.5 py-0.5 rounded-sm bg-[#F4F4F5] text-[#C2410C] font-mono text-sm">epoll</code>, socket buffering, application backpressure, and concurrent server architecture scaling.
               </p>
             </div>
 
@@ -457,7 +457,7 @@ return (
                   const el = document.getElementById("capstone-lab");
                   if (el) el.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 font-medium text-sm transition-colors shadow-xs"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-[#D4D4D8] bg-white hover:bg-[#FAFAFA] text-[#555555] font-medium text-sm transition-colors shadow-xs"
               >
                 <Terminal size={16} />
                 <span>Jump to Capstone Lab</span>
@@ -466,32 +466,32 @@ return (
           </div>
 
           {/* Quick Metrics Bar */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-8 border-t border-[#e7e3da]">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-8 border-t border-[#E5E5E5]">
             <div className="space-y-1">
-              <div className="text-xs uppercase font-medium text-stone-500">I/O Multiplexing</div>
-              <div className="text-lg font-bold text-stone-900 flex items-center gap-1.5">
-                <Workflow size={16} className="text-[#ea580c]" />
+              <div className="text-xs uppercase font-medium text-[#6B6B6B]">I/O Multiplexing</div>
+              <div className="text-lg font-bold text-[#111111] flex items-center gap-1.5">
+                <Workflow size={16} className="text-[#C2410C]" />
                 <span>epoll O(1) Ready</span>
               </div>
             </div>
             <div className="space-y-1">
-              <div className="text-xs uppercase font-medium text-stone-500">Kernel Stack Flow</div>
-              <div className="text-lg font-bold text-stone-900 flex items-center gap-1.5">
-                <Layers size={16} className="text-[#ea580c]" />
+              <div className="text-xs uppercase font-medium text-[#6B6B6B]">Kernel Stack Flow</div>
+              <div className="text-lg font-bold text-[#111111] flex items-center gap-1.5">
+                <Layers size={16} className="text-[#C2410C]" />
                 <span>Socket $\to$ sk_buff $\to$ NIC</span>
               </div>
             </div>
             <div className="space-y-1">
-              <div className="text-xs uppercase font-medium text-stone-500">Overload Defense</div>
-              <div className="text-lg font-bold text-stone-900 flex items-center gap-1.5">
-                <ShieldCheck size={16} className="text-[#ea580c]" />
+              <div className="text-xs uppercase font-medium text-[#6B6B6B]">Overload Defense</div>
+              <div className="text-lg font-bold text-[#111111] flex items-center gap-1.5">
+                <ShieldCheck size={16} className="text-[#C2410C]" />
                 <span>App Backpressure</span>
               </div>
             </div>
             <div className="space-y-1">
-              <div className="text-xs uppercase font-medium text-stone-500">Network Isolation</div>
-              <div className="text-lg font-bold text-stone-900 flex items-center gap-1.5">
-                <Globe size={16} className="text-[#ea580c]" />
+              <div className="text-xs uppercase font-medium text-[#6B6B6B]">Network Isolation</div>
+              <div className="text-lg font-bold text-[#111111] flex items-center gap-1.5">
+                <Globe size={16} className="text-[#C2410C]" />
                 <span>veth & ip netns</span>
               </div>
             </div>
@@ -499,7 +499,7 @@ return (
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-[#e7e3da] text-sm">
+        <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-[#E5E5E5] text-sm">
           {[
             { id: "interfaces", label: "1. Network Interfaces & Stack", icon: Network },
             { id: "sockets", label: "2. Sockets & TCP Lifecycle", icon: Zap },
@@ -519,8 +519,8 @@ return (
                 onClick={() => setActiveLesson(tab.id)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium whitespace-nowrap transition-all ${
                   active
-                    ? "bg-[#ea580c] text-white shadow-xs"
-                    : "bg-white hover:bg-stone-100 text-stone-600 border border-[#e7e3da]"
+                    ? "bg-[#C2410C] text-white shadow-xs"
+                    : "bg-white hover:bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]"
                 }`}
               >
                 <Icon size={16} />
@@ -535,26 +535,26 @@ return (
         {/* ================================================================== */}
         {activeLesson === "interfaces" && (
           <section className="space-y-8 animate-fadeIn">
-            <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="space-y-2">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[#ea580c]">Lesson 1</div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-stone-900">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">Lesson 1</div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#111111]">
                   Network Interfaces and the Linux Kernel Networking Path
                 </h2>
-                <p className="text-stone-600 leading-relaxed">
+                <p className="text-[#555555] leading-relaxed">
                   When an application sends or receives data over a network socket, it does not manipulate raw Ethernet frames or cable electrical pulses directly. It relies on the operating system’s socket abstraction and layered network subsystem to coordinate protocol state, buffer allocations, hardware queueing, and DMA transfers.
                 </p>
               </div>
 
               {/* SIMULATOR 1: Kernel Packet Journey */}
-              <div className="rounded-2xl border border-stone-200 bg-stone-50 p-5 sm:p-6 space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-200">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 sm:p-6 space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                   <div className="space-y-1">
-                    <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
-                      <Workflow size={18} className="text-[#ea580c]" />
+                    <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
+                      <Workflow size={18} className="text-[#C2410C]" />
                       <span>Interactive Pipeline: Linux Kernel Network Packet Journey</span>
                     </h3>
-                    <p className="text-xs text-stone-500">
+                    <p className="text-xs text-[#6B6B6B]">
                       Step through each kernel layer and inspect memory structures during packet transmission or reception.
                     </p>
                   </div>
@@ -567,8 +567,8 @@ return (
                       }}
                       className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors ${
                         packetDirection === "egress"
-                          ? "bg-[#ea580c] text-white"
-                          : "bg-white text-stone-600 border border-stone-200 hover:bg-stone-100"
+                          ? "bg-[#C2410C] text-white"
+                          : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#F4F4F5]"
                       }`}
                     >
                       <Upload size={14} />
@@ -581,8 +581,8 @@ return (
                       }}
                       className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors ${
                         packetDirection === "ingress"
-                          ? "bg-[#ea580c] text-white"
-                          : "bg-white text-stone-600 border border-stone-200 hover:bg-stone-100"
+                          ? "bg-[#C2410C] text-white"
+                          : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#F4F4F5]"
                       }`}
                     >
                       <Download size={14} />
@@ -601,14 +601,14 @@ return (
                         onClick={() => setPacketStep(idx)}
                         className={`text-left p-2.5 rounded-xl border text-xs transition-all ${
                           isSelected
-                            ? "bg-white border-[#ea580c] shadow-xs ring-1 ring-[#ea580c]/30"
-                            : "bg-white/60 border-stone-200 hover:bg-white text-stone-600"
+                            ? "bg-white border-[#C2410C] shadow-xs ring-1 ring-[#C2410C]/30"
+                            : "bg-white/60 border-[#E5E5E5] hover:bg-white text-[#555555]"
                         }`}
                       >
-                        <div className="font-semibold text-stone-900 truncate">
+                        <div className="font-semibold text-[#111111] truncate">
                           {stage.step}. {stage.name}
                         </div>
-                        <div className="text-[10px] text-stone-500 truncate">{stage.layer}</div>
+                        <div className="text-[10px] text-[#6B6B6B] truncate">{stage.layer}</div>
                       </button>
                     );
                   })}
@@ -618,26 +618,26 @@ return (
                 {(() => {
                   const s = currentPacketStages[packetStep];
                   return (
-                    <div className="rounded-xl bg-white border border-stone-200 p-5 space-y-4">
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-100 pb-3">
+                    <div className="rounded-xl bg-white border border-[#E5E5E5] p-5 space-y-4">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                         <div>
-                          <span className="text-xs font-semibold text-[#ea580c] uppercase tracking-wide">
+                          <span className="text-xs font-semibold text-[#C2410C] uppercase tracking-wide">
                             Stage {s.step} of 6 · {s.layer}
                           </span>
-                          <h4 className="text-lg font-bold text-stone-900">{s.name}</h4>
+                          <h4 className="text-lg font-bold text-[#111111]">{s.name}</h4>
                         </div>
-                        <div className="font-mono text-xs px-2.5 py-1 rounded-md bg-stone-100 text-stone-700">
+                        <div className="font-mono text-xs px-2.5 py-1 rounded-md bg-[#F4F4F5] text-[#555555]">
                           {s.api}
                         </div>
                       </div>
 
-                      <p className="text-sm text-stone-700 leading-relaxed">{s.desc}</p>
+                      <p className="text-sm text-[#555555] leading-relaxed">{s.desc}</p>
 
-                      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-3 border-t border-stone-100 text-xs">
-                        <div className="flex items-center gap-2 text-stone-500">
-                          <Binary size={14} className="text-[#ea580c]" />
+                      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-3 border-t border-[#E5E5E5] text-xs">
+                        <div className="flex items-center gap-2 text-[#6B6B6B]">
+                          <Binary size={14} className="text-[#C2410C]" />
                           <span>Kernel Structures:</span>
-                          <code className="font-mono bg-stone-100 text-stone-800 px-2 py-0.5 rounded-sm">
+                          <code className="font-mono bg-[#F4F4F5] text-[#111111] px-2 py-0.5 rounded-sm">
                             {s.kernelStruct}
                           </code>
                         </div>
@@ -646,14 +646,14 @@ return (
                           <button
                             disabled={packetStep === 0}
                             onClick={() => setPacketStep((prev) => Math.max(0, prev - 1))}
-                            className="px-3 py-1 rounded-lg border border-stone-200 bg-white text-stone-600 hover:bg-stone-50 disabled:opacity-40 text-xs"
+                            className="px-3 py-1 rounded-lg border border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA] disabled:opacity-40 text-xs"
                           >
                             Previous Step
                           </button>
                           <button
                             disabled={packetStep === currentPacketStages.length - 1}
                             onClick={() => setPacketStep((prev) => Math.min(currentPacketStages.length - 1, prev + 1))}
-                            className="px-3 py-1 rounded-lg bg-[#ea580c] text-white hover:bg-[#ea580c]/90 disabled:opacity-40 text-xs font-medium"
+                            className="px-3 py-1 rounded-lg bg-[#C2410C] text-white hover:bg-[#C2410C]/90 disabled:opacity-40 text-xs font-medium"
                           >
                             Next Step
                           </button>
@@ -666,8 +666,8 @@ return (
 
               {/* 1.2 Network Interfaces Table */}
               <div className="space-y-4 pt-4">
-                <h3 className="text-xl font-bold text-stone-900">1.2 Network Interfaces in Linux</h3>
-                <p className="text-sm text-stone-600">
+                <h3 className="text-xl font-bold text-[#111111]">1.2 Network Interfaces in Linux</h3>
+                <p className="text-sm text-[#555555]">
                   A network interface represents a logical or physical endpoint through which the Linux kernel transmits and receives packets.
                 </p>
 
@@ -698,15 +698,15 @@ return (
                       desc: "Always created in linked pairs (e.g., veth0 <-> veth1). Packets transmitted into one endpoint instantly appear as received packets on the other.",
                     },
                   ].map((iface) => (
-                    <div key={iface.name} className="p-4 rounded-2xl border border-stone-200 bg-stone-50/50 space-y-2">
+                    <div key={iface.name} className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-sm font-bold text-[#ea580c]">{iface.name}</span>
-                        <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-stone-200 text-stone-700">
+                        <span className="font-mono text-sm font-bold text-[#C2410C]">{iface.name}</span>
+                        <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-[#E5E5E5] text-[#555555]">
                           {iface.role}
                         </span>
                       </div>
-                      <div className="text-xs text-stone-500 font-mono">Driver: {iface.driver}</div>
-                      <p className="text-xs text-stone-600 leading-relaxed">{iface.desc}</p>
+                      <div className="text-xs text-[#6B6B6B] font-mono">Driver: {iface.driver}</div>
+                      <p className="text-xs text-[#555555] leading-relaxed">{iface.desc}</p>
                     </div>
                   ))}
                 </div>
@@ -715,7 +715,7 @@ return (
               {/* 1.3 Practical Inspection Terminal */}
               <div className="space-y-4 pt-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xl font-bold text-stone-900">1.3 Inspecting Linux Network State</h3>
+                  <h3 className="text-xl font-bold text-[#111111]">1.3 Inspecting Linux Network State</h3>
                   <button
                     onClick={() =>
                       copyToClipboard(
@@ -723,32 +723,32 @@ return (
                         "cmd-inspect-iface"
                       )
                     }
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border border-stone-200 bg-white hover:bg-stone-50 text-stone-700"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] text-[#555555]"
                   >
                     {copiedSnippet === "cmd-inspect-iface" ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
                     <span>{copiedSnippet === "cmd-inspect-iface" ? "Copied!" : "Copy Commands"}</span>
                   </button>
                 </div>
 
-                <div className="rounded-2xl bg-[#1e1e2e] text-stone-200 p-5 font-mono text-xs overflow-x-auto space-y-3">
-                  <div className="text-stone-400"># 1. Inspect interface addresses, flags, and MTU</div>
+                <div className="rounded-2xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto space-y-3">
+                  <div className="text-neutral-400"># 1. Inspect interface addresses, flags, and MTU</div>
                   <div className="text-emerald-400">$ ip addr show lo</div>
-                  <div className="text-stone-300">
+                  <div className="text-neutral-300">
                     1: lo: &lt;LOOPBACK,UP,LOWER_UP&gt; mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000{"\n"}
                     &nbsp;&nbsp;&nbsp;&nbsp;inet 127.0.0.1/8 scope host lo{"\n"}
                     &nbsp;&nbsp;&nbsp;&nbsp;inet6 ::1/128 scope host
                   </div>
 
-                  <div className="text-stone-400 pt-2"># 2. Inspect kernel routing table</div>
+                  <div className="text-neutral-400 pt-2"># 2. Inspect kernel routing table</div>
                   <div className="text-emerald-400">$ ip route</div>
-                  <div className="text-stone-300">
+                  <div className="text-neutral-300">
                     default via 192.168.1.1 dev eth0 proto dhcp metric 100{"\n"}
                     192.168.1.0/24 dev eth0 proto kernel scope link src 192.168.1.52 metric 100
                   </div>
 
-                  <div className="text-stone-400 pt-2"># 3. Socket summary statistics across kernel protocols</div>
+                  <div className="text-neutral-400 pt-2"># 3. Socket summary statistics across kernel protocols</div>
                   <div className="text-emerald-400">$ ss -s</div>
-                  <div className="text-stone-300">
+                  <div className="text-neutral-300">
                     Total: 184 (kernel 212){"\n"}
                     TCP:   38 (estab 4, closed 12, orphaned 0, timewait 2){"\n"}
                     Transport Total     IP        IPv6{"\n"}
@@ -767,59 +767,59 @@ return (
         {/* ================================================================== */}
         {activeLesson === "sockets" && (
           <section className="space-y-8 animate-fadeIn">
-            <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="space-y-2">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[#ea580c]">Lesson 2</div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-stone-900">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">Lesson 2</div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#111111]">
                   Sockets, TCP/UDP APIs, and Connection Lifecycle
                 </h2>
-                <p className="text-stone-600 leading-relaxed">
-                  In Linux, a socket is represented by an integer file descriptor in the process's file descriptor table. This allows standard POSIX operations such as <code className="font-mono text-xs px-1.5 py-0.5 bg-stone-100 rounded-sm">read()</code>, <code className="font-mono text-xs px-1.5 py-0.5 bg-stone-100 rounded-sm">write()</code>, <code className="font-mono text-xs px-1.5 py-0.5 bg-stone-100 rounded-sm">poll()</code>, and <code className="font-mono text-xs px-1.5 py-0.5 bg-stone-100 rounded-sm">close()</code>.
+                <p className="text-[#555555] leading-relaxed">
+                  In Linux, a socket is represented by an integer file descriptor in the process's file descriptor table. This allows standard POSIX operations such as <code className="font-mono text-xs px-1.5 py-0.5 bg-[#F4F4F5] rounded-sm">read()</code>, <code className="font-mono text-xs px-1.5 py-0.5 bg-[#F4F4F5] rounded-sm">write()</code>, <code className="font-mono text-xs px-1.5 py-0.5 bg-[#F4F4F5] rounded-sm">poll()</code>, and <code className="font-mono text-xs px-1.5 py-0.5 bg-[#F4F4F5] rounded-sm">close()</code>.
                 </p>
               </div>
 
               {/* 2.1 TCP vs UDP Matrix */}
               <div className="space-y-4">
-                <h3 className="text-xl font-bold text-stone-900">2.1 TCP vs UDP Protocol Trade-offs</h3>
+                <h3 className="text-xl font-bold text-[#111111]">2.1 TCP vs UDP Protocol Trade-offs</h3>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs sm:text-sm border-collapse">
                     <thead>
-                      <tr className="border-b border-stone-200 bg-stone-100/70 text-stone-700">
+                      <tr className="border-b border-[#E5E5E5] bg-[#F4F4F5]/70 text-[#555555]">
                         <th className="py-3 px-4 font-semibold">Architectural Property</th>
-                        <th className="py-3 px-4 font-semibold text-[#ea580c]">TCP (Transmission Control Protocol)</th>
-                        <th className="py-3 px-4 font-semibold text-blue-600">UDP (User Datagram Protocol)</th>
+                        <th className="py-3 px-4 font-semibold text-[#C2410C]">TCP (Transmission Control Protocol)</th>
+                        <th className="py-3 px-4 font-semibold text-[#111111]">UDP (User Datagram Protocol)</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200">
+                    <tbody className="divide-y divide-[#E5E5E5]">
                       <tr>
-                        <td className="py-3 px-4 font-medium text-stone-900">Communication Model</td>
-                        <td className="py-3 px-4 text-stone-600">Connection-oriented continuous byte stream</td>
-                        <td className="py-3 px-4 text-stone-600">Connectionless independent datagrams</td>
+                        <td className="py-3 px-4 font-medium text-[#111111]">Communication Model</td>
+                        <td className="py-3 px-4 text-[#555555]">Connection-oriented continuous byte stream</td>
+                        <td className="py-3 px-4 text-[#555555]">Connectionless independent datagrams</td>
                       </tr>
                       <tr>
-                        <td className="py-3 px-4 font-medium text-stone-900">Delivery Guarantees</td>
-                        <td className="py-3 px-4 text-stone-600">Guaranteed in-order, retransmitted, duplicate filtered</td>
-                        <td className="py-3 px-4 text-stone-600">Best-effort, no built-in ordering or retry</td>
+                        <td className="py-3 px-4 font-medium text-[#111111]">Delivery Guarantees</td>
+                        <td className="py-3 px-4 text-[#555555]">Guaranteed in-order, retransmitted, duplicate filtered</td>
+                        <td className="py-3 px-4 text-[#555555]">Best-effort, no built-in ordering or retry</td>
                       </tr>
                       <tr>
-                        <td className="py-3 px-4 font-medium text-stone-900">Message Boundaries</td>
-                        <td className="py-3 px-4 text-stone-600 font-semibold text-red-600">NOT preserved (stream semantics require framing)</td>
-                        <td className="py-3 px-4 text-stone-600 font-semibold text-emerald-600">Preserved per datagram packet</td>
+                        <td className="py-3 px-4 font-medium text-[#111111]">Message Boundaries</td>
+                        <td className="py-3 px-4 text-[#555555] font-semibold text-red-600">NOT preserved (stream semantics require framing)</td>
+                        <td className="py-3 px-4 text-[#555555] font-semibold text-emerald-600">Preserved per datagram packet</td>
                       </tr>
                       <tr>
-                        <td className="py-3 px-4 font-medium text-stone-900">Flow & Congestion Control</td>
-                        <td className="py-3 px-4 text-stone-600">Built-in sliding window (rwnd) & congestion window (cwnd)</td>
-                        <td className="py-3 px-4 text-stone-600">None (application must implement its own pacing)</td>
+                        <td className="py-3 px-4 font-medium text-[#111111]">Flow & Congestion Control</td>
+                        <td className="py-3 px-4 text-[#555555]">Built-in sliding window (rwnd) & congestion window (cwnd)</td>
+                        <td className="py-3 px-4 text-[#555555]">None (application must implement its own pacing)</td>
                       </tr>
                       <tr>
-                        <td className="py-3 px-4 font-medium text-stone-900">Header Size</td>
-                        <td className="py-3 px-4 text-stone-600">20–60 bytes (options, timestamps, SACK)</td>
-                        <td className="py-3 px-4 text-stone-600">Fixed 8 bytes</td>
+                        <td className="py-3 px-4 font-medium text-[#111111]">Header Size</td>
+                        <td className="py-3 px-4 text-[#555555]">20–60 bytes (options, timestamps, SACK)</td>
+                        <td className="py-3 px-4 text-[#555555]">Fixed 8 bytes</td>
                       </tr>
                       <tr>
-                        <td className="py-3 px-4 font-medium text-stone-900">Typical Workloads</td>
-                        <td className="py-3 px-4 text-stone-600">HTTP/1.1, HTTP/2, SSH, PostgreSQL, Redis, gRPC</td>
-                        <td className="py-3 px-4 text-stone-600">DNS, DHCP, QUIC (HTTP/3), VoIP, gaming, telemetry</td>
+                        <td className="py-3 px-4 font-medium text-[#111111]">Typical Workloads</td>
+                        <td className="py-3 px-4 text-[#555555]">HTTP/1.1, HTTP/2, SSH, PostgreSQL, Redis, gRPC</td>
+                        <td className="py-3 px-4 text-[#555555]">DNS, DHCP, QUIC (HTTP/3), VoIP, gaming, telemetry</td>
                       </tr>
                     </tbody>
                   </table>
@@ -828,52 +828,52 @@ return (
 
               {/* 2.2 TCP Lifecycle Sequence */}
               <div className="space-y-4 pt-4">
-                <h3 className="text-xl font-bold text-stone-900">2.2 TCP State Machine & Syscall Flow</h3>
-                <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-4">
+                <h3 className="text-xl font-bold text-[#111111]">2.2 TCP State Machine & Syscall Flow</h3>
+                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {/* Server Sequence */}
                     <div className="space-y-3">
-                      <div className="font-semibold text-sm text-stone-900 flex items-center gap-2">
-                        <Server size={16} className="text-[#ea580c]" />
+                      <div className="font-semibold text-sm text-[#111111] flex items-center gap-2">
+                        <Server size={16} className="text-[#C2410C]" />
                         <span>Passive Listener (Server Side)</span>
                       </div>
-                      <ol className="space-y-2 text-xs text-stone-700">
-                        <li className="p-2.5 rounded-xl bg-white border border-stone-200">
-                          <code className="font-bold text-[#ea580c]">1. socket(AF_INET, SOCK_STREAM, 0)</code>: Allocates inode and file descriptor in CLOSED state.
+                      <ol className="space-y-2 text-xs text-[#555555]">
+                        <li className="p-2.5 rounded-xl bg-white border border-[#E5E5E5]">
+                          <code className="font-bold text-[#C2410C]">1. socket(AF_INET, SOCK_STREAM, 0)</code>: Allocates inode and file descriptor in CLOSED state.
                         </li>
-                        <li className="p-2.5 rounded-xl bg-white border border-stone-200">
-                          <code className="font-bold text-[#ea580c]">2. setsockopt(SO_REUSEADDR, 1)</code>: Bypasses TIME_WAIT port lockouts during server restarts.
+                        <li className="p-2.5 rounded-xl bg-white border border-[#E5E5E5]">
+                          <code className="font-bold text-[#C2410C]">2. setsockopt(SO_REUSEADDR, 1)</code>: Bypasses TIME_WAIT port lockouts during server restarts.
                         </li>
-                        <li className="p-2.5 rounded-xl bg-white border border-stone-200">
-                          <code className="font-bold text-[#ea580c]">3. bind(fd, &addr, len)</code>: Associates socket with local IP (e.g. 0.0.0.0) and port (9000).
+                        <li className="p-2.5 rounded-xl bg-white border border-[#E5E5E5]">
+                          <code className="font-bold text-[#C2410C]">3. bind(fd, &addr, len)</code>: Associates socket with local IP (e.g. 0.0.0.0) and port (9000).
                         </li>
-                        <li className="p-2.5 rounded-xl bg-white border border-stone-200">
-                          <code className="font-bold text-[#ea580c]">4. listen(fd, backlog)</code>: Transitions to LISTEN state. Allocates SYN backlog and accept queue.
+                        <li className="p-2.5 rounded-xl bg-white border border-[#E5E5E5]">
+                          <code className="font-bold text-[#C2410C]">4. listen(fd, backlog)</code>: Transitions to LISTEN state. Allocates SYN backlog and accept queue.
                         </li>
-                        <li className="p-2.5 rounded-xl bg-white border border-stone-200">
-                          <code className="font-bold text-[#ea580c]">5. accept(fd, &client_addr, &len)</code>: Pops established connection from accept queue; creates <em>new</em> connected fd.
+                        <li className="p-2.5 rounded-xl bg-white border border-[#E5E5E5]">
+                          <code className="font-bold text-[#C2410C]">5. accept(fd, &client_addr, &len)</code>: Pops established connection from accept queue; creates <em>new</em> connected fd.
                         </li>
                       </ol>
                     </div>
 
                     {/* Client Sequence */}
                     <div className="space-y-3">
-                      <div className="font-semibold text-sm text-stone-900 flex items-center gap-2">
-                        <Terminal size={16} className="text-blue-600" />
+                      <div className="font-semibold text-sm text-[#111111] flex items-center gap-2">
+                        <Terminal size={16} className="text-[#111111]" />
                         <span>Active Initiator (Client Side)</span>
                       </div>
-                      <ol className="space-y-2 text-xs text-stone-700">
-                        <li className="p-2.5 rounded-xl bg-white border border-stone-200">
-                          <code className="font-bold text-blue-600">1. socket(AF_INET, SOCK_STREAM, 0)</code>: Allocates active client socket descriptor.
+                      <ol className="space-y-2 text-xs text-[#555555]">
+                        <li className="p-2.5 rounded-xl bg-white border border-[#E5E5E5]">
+                          <code className="font-bold text-[#111111]">1. socket(AF_INET, SOCK_STREAM, 0)</code>: Allocates active client socket descriptor.
                         </li>
-                        <li className="p-2.5 rounded-xl bg-white border border-stone-200">
-                          <code className="font-bold text-blue-600">2. connect(fd, &server_addr, len)</code>: Initiates 3-way handshake (SYN $\to$ SYN-ACK $\to$ ACK).
+                        <li className="p-2.5 rounded-xl bg-white border border-[#E5E5E5]">
+                          <code className="font-bold text-[#111111]">2. connect(fd, &server_addr, len)</code>: Initiates 3-way handshake (SYN $\to$ SYN-ACK $\to$ ACK).
                         </li>
-                        <li className="p-2.5 rounded-xl bg-white border border-stone-200">
-                          <code className="font-bold text-blue-600">3. sendall(msg) / recv(4096)</code>: Exchanges full-duplex stream bytes over established socket.
+                        <li className="p-2.5 rounded-xl bg-white border border-[#E5E5E5]">
+                          <code className="font-bold text-[#111111]">3. sendall(msg) / recv(4096)</code>: Exchanges full-duplex stream bytes over established socket.
                         </li>
-                        <li className="p-2.5 rounded-xl bg-white border border-stone-200">
-                          <code className="font-bold text-blue-600">4. shutdown(SHUT_WR) / close()</code>: Sends FIN packet. Enters FIN_WAIT_1 $\to$ TIME_WAIT (2MSL timer).
+                        <li className="p-2.5 rounded-xl bg-white border border-[#E5E5E5]">
+                          <code className="font-bold text-[#111111]">4. shutdown(SHUT_WR) / close()</code>: Sends FIN packet. Enters FIN_WAIT_1 $\to$ TIME_WAIT (2MSL timer).
                         </li>
                       </ol>
                     </div>
@@ -885,8 +885,8 @@ return (
               <div className="space-y-4 pt-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-xl font-bold text-stone-900">2.3 Message Framing & Minimal Client</h3>
-                    <p className="text-xs text-stone-500">
+                    <h3 className="text-xl font-bold text-[#111111]">2.3 Message Framing & Minimal Client</h3>
+                    <p className="text-xs text-[#6B6B6B]">
                       Why <code className="font-mono">recv()</code> does not preserve boundaries: a stream can deliver partial fragments or coalesce multiple writes into one chunk.
                     </p>
                   </div>
@@ -897,15 +897,15 @@ return (
                         "tcp-client-code"
                       )
                     }
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border border-stone-200 bg-white hover:bg-stone-50 text-stone-700"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] text-[#555555]"
                   >
                     {copiedSnippet === "tcp-client-code" ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
                     <span>{copiedSnippet === "tcp-client-code" ? "Copied!" : "Copy tcp_client.py"}</span>
                   </button>
                 </div>
 
-                <div className="rounded-2xl bg-[#1e1e2e] text-stone-200 p-5 font-mono text-xs overflow-x-auto">
-                  <pre className="text-stone-300">
+                <div className="rounded-2xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto">
+                  <pre className="text-neutral-300">
 {`# tcp_client.py - Minimal framing-aware client
 import socket
 
@@ -933,58 +933,58 @@ with socket.create_connection((HOST, PORT), timeout=3) as sock:
         {/* ================================================================== */}
         {activeLesson === "io_models" && (
           <section className="space-y-8 animate-fadeIn">
-            <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="space-y-2">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[#ea580c]">Lesson 3</div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-stone-900">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">Lesson 3</div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#111111]">
                   Blocking, Non-Blocking, and Multiplexed I/O
                 </h2>
-                <p className="text-stone-600 leading-relaxed">
+                <p className="text-[#555555] leading-relaxed">
                   The central challenge in network server engineering is answering: <em>What should a thread do while a network socket has no incoming data ready?</em> The choice between blocking execution, non-blocking polling, and event multiplexing dictates maximum concurrency and system resource consumption.
                 </p>
               </div>
 
               {/* 3.1 & 3.2 Detailed Comparison */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
-                  <div className="flex items-center gap-2 text-stone-900 font-bold text-base">
-                    <Clock size={18} className="text-[#ea580c]" />
+                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                  <div className="flex items-center gap-2 text-[#111111] font-bold text-base">
+                    <Clock size={18} className="text-[#C2410C]" />
                     <span>1. Blocking I/O</span>
                   </div>
-                  <p className="text-xs text-stone-600 leading-relaxed">
-                    Calls to <code className="font-mono bg-stone-100 px-1 rounded-sm">recv()</code> put the calling thread to sleep (TASK_INTERRUPTIBLE) until data arrives, timeout expires, or peer closes.
+                  <p className="text-xs text-[#555555] leading-relaxed">
+                    Calls to <code className="font-mono bg-[#F4F4F5] px-1 rounded-sm">recv()</code> put the calling thread to sleep (TASK_INTERRUPTIBLE) until data arrives, timeout expires, or peer closes.
                   </p>
-                  <div className="space-y-1 pt-2 border-t border-stone-200 text-xs">
+                  <div className="space-y-1 pt-2 border-t border-[#E5E5E5] text-xs">
                     <div className="text-emerald-700 font-semibold">✓ Easy sequential code flow</div>
                     <div className="text-red-600 font-semibold">✗ 1 thread per socket wastes RAM</div>
-                    <div className="text-stone-500">10,000 idle clients = 10,000 threads (80 GB stack)!</div>
+                    <div className="text-[#6B6B6B]">10,000 idle clients = 10,000 threads (80 GB stack)!</div>
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
-                  <div className="flex items-center gap-2 text-stone-900 font-bold text-base">
+                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                  <div className="flex items-center gap-2 text-[#111111] font-bold text-base">
                     <ZapOff size={18} className="text-amber-600" />
                     <span>2. Non-Blocking I/O</span>
                   </div>
-                  <p className="text-xs text-stone-600 leading-relaxed">
-                    Set via <code className="font-mono bg-stone-100 px-1 rounded-sm">fcntl(O_NONBLOCK)</code>. Syscall returns immediately with <code className="font-mono text-amber-700">EAGAIN</code> or <code className="font-mono text-amber-700">EWOULDBLOCK</code> if not ready.
+                  <p className="text-xs text-[#555555] leading-relaxed">
+                    Set via <code className="font-mono bg-[#F4F4F5] px-1 rounded-sm">fcntl(O_NONBLOCK)</code>. Syscall returns immediately with <code className="font-mono text-amber-700">EAGAIN</code> or <code className="font-mono text-amber-700">EWOULDBLOCK</code> if not ready.
                   </p>
-                  <div className="space-y-1 pt-2 border-t border-stone-200 text-xs">
+                  <div className="space-y-1 pt-2 border-t border-[#E5E5E5] text-xs">
                     <div className="text-emerald-700 font-semibold">✓ Thread never blocked waiting</div>
                     <div className="text-red-600 font-semibold">✗ Busy-polling loops pin CPU to 100%</div>
-                    <div className="text-stone-500">Requires a sleep or notification engine.</div>
+                    <div className="text-[#6B6B6B]">Requires a sleep or notification engine.</div>
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
-                  <div className="flex items-center gap-2 text-stone-900 font-bold text-base">
-                    <Workflow size={18} className="text-blue-600" />
+                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                  <div className="flex items-center gap-2 text-[#111111] font-bold text-base">
+                    <Workflow size={18} className="text-[#111111]" />
                     <span>3. I/O Multiplexing</span>
                   </div>
-                  <p className="text-xs text-stone-600 leading-relaxed">
+                  <p className="text-xs text-[#555555] leading-relaxed">
                     One single thread asks the kernel: <em>"Wake me up only when ANY of these 50,000 sockets becomes readable or writable."</em>
                   </p>
-                  <div className="space-y-1 pt-2 border-t border-stone-200 text-xs">
+                  <div className="space-y-1 pt-2 border-t border-[#E5E5E5] text-xs">
                     <div className="text-emerald-700 font-semibold">✓ Minimal memory & zero busy-wait</div>
                     <div className="text-emerald-700 font-semibold">✓ Handles 100K+ concurrent sockets</div>
                     <div className="text-amber-700">! Any CPU stall in loop halts all clients</div>
@@ -994,11 +994,11 @@ with socket.create_connection((HOST, PORT), timeout=3) as sock:
 
               {/* Architectural Matrix */}
               <div className="space-y-4 pt-4">
-                <h3 className="text-xl font-bold text-stone-900">3.3 I/O Model Evaluation Matrix</h3>
+                <h3 className="text-xl font-bold text-[#111111]">3.3 I/O Model Evaluation Matrix</h3>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs sm:text-sm border-collapse">
                     <thead>
-                      <tr className="border-b border-stone-200 bg-stone-100/70 text-stone-700">
+                      <tr className="border-b border-[#E5E5E5] bg-[#F4F4F5]/70 text-[#555555]">
                         <th className="py-3 px-4 font-semibold">I/O Model</th>
                         <th className="py-3 px-4 font-semibold">Readiness Check</th>
                         <th className="py-3 px-4 font-semibold">Data Copy Phase</th>
@@ -1006,32 +1006,32 @@ with socket.create_connection((HOST, PORT), timeout=3) as sock:
                         <th className="py-3 px-4 font-semibold">Concurrency Limit</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200">
+                    <tbody className="divide-y divide-[#E5E5E5]">
                       <tr>
-                        <td className="py-3 px-4 font-bold text-stone-900">Blocking I/O</td>
-                        <td className="py-3 px-4 text-stone-600">Thread suspended in kernel waitqueue</td>
-                        <td className="py-3 px-4 text-stone-600">Synchronous copy in thread context</td>
+                        <td className="py-3 px-4 font-bold text-[#111111]">Blocking I/O</td>
+                        <td className="py-3 px-4 text-[#555555]">Thread suspended in kernel waitqueue</td>
+                        <td className="py-3 px-4 text-[#555555]">Synchronous copy in thread context</td>
                         <td className="py-3 px-4 text-red-600 font-semibold">High (1 thread per conn)</td>
-                        <td className="py-3 px-4 text-stone-600">Low (~1,000 - 3,000)</td>
+                        <td className="py-3 px-4 text-[#555555]">Low (~1,000 - 3,000)</td>
                       </tr>
                       <tr>
-                        <td className="py-3 px-4 font-bold text-stone-900">Non-Blocking (Polling)</td>
-                        <td className="py-3 px-4 text-stone-600">Immediate return (EAGAIN loop)</td>
-                        <td className="py-3 px-4 text-stone-600">Synchronous copy on success</td>
+                        <td className="py-3 px-4 font-bold text-[#111111]">Non-Blocking (Polling)</td>
+                        <td className="py-3 px-4 text-[#555555]">Immediate return (EAGAIN loop)</td>
+                        <td className="py-3 px-4 text-[#555555]">Synchronous copy on success</td>
                         <td className="py-3 px-4 text-amber-600 font-semibold">1 Thread, 100% CPU burn</td>
-                        <td className="py-3 px-4 text-stone-600">Very Poor (wastes CPU)</td>
+                        <td className="py-3 px-4 text-[#555555]">Very Poor (wastes CPU)</td>
                       </tr>
                       <tr>
-                        <td className="py-3 px-4 font-bold text-stone-900">Multiplexed (epoll)</td>
+                        <td className="py-3 px-4 font-bold text-[#111111]">Multiplexed (epoll)</td>
                         <td className="py-3 px-4 text-emerald-600 font-semibold">Kernel wakes loop on event readiness</td>
-                        <td className="py-3 px-4 text-stone-600">Synchronous copy by event worker</td>
+                        <td className="py-3 px-4 text-[#555555]">Synchronous copy by event worker</td>
                         <td className="py-3 px-4 text-emerald-600 font-semibold">Minimal (1 thread per core)</td>
                         <td className="py-3 px-4 text-emerald-600 font-semibold">Massive (100,000+)</td>
                       </tr>
                       <tr>
-                        <td className="py-3 px-4 font-bold text-stone-900">Asynchronous (io_uring)</td>
-                        <td className="py-3 px-4 text-blue-600 font-semibold">Kernel handles copy asynchronously</td>
-                        <td className="py-3 px-4 text-blue-600 font-semibold">Zero-copy into user buffer via ring</td>
+                        <td className="py-3 px-4 font-bold text-[#111111]">Asynchronous (io_uring)</td>
+                        <td className="py-3 px-4 text-[#111111] font-semibold">Kernel handles copy asynchronously</td>
+                        <td className="py-3 px-4 text-[#111111] font-semibold">Zero-copy into user buffer via ring</td>
                         <td className="py-3 px-4 text-emerald-600 font-semibold">Zero thread context switches</td>
                         <td className="py-3 px-4 text-emerald-600 font-semibold">Hardware bound (million+ IOPS)</td>
                       </tr>
@@ -1049,35 +1049,35 @@ with socket.create_connection((HOST, PORT), timeout=3) as sock:
         {/* ================================================================== */}
         {activeLesson === "epoll" && (
           <section className="space-y-8 animate-fadeIn">
-            <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="space-y-2">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[#ea580c]">Lesson 4</div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-stone-900">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">Lesson 4</div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#111111]">
                   select, poll, epoll, and Event-Driven Servers
                 </h2>
-                <p className="text-stone-600 leading-relaxed">
-                  As the internet transitioned from serving hundreds of connections to millions of persistent WebSockets and HTTP/2 streams (the classic <em>C10K</em> and <em>C1000K</em> problem), the limitations of early Unix polling primitives led Linux kernel engineers to build <code className="font-mono text-xs px-1.5 py-0.5 bg-stone-100 rounded-sm">epoll</code>.
+                <p className="text-[#555555] leading-relaxed">
+                  As the internet transitioned from serving hundreds of connections to millions of persistent WebSockets and HTTP/2 streams (the classic <em>C10K</em> and <em>C1000K</em> problem), the limitations of early Unix polling primitives led Linux kernel engineers to build <code className="font-mono text-xs px-1.5 py-0.5 bg-[#F4F4F5] rounded-sm">epoll</code>.
                 </p>
               </div>
 
               {/* SIMULATOR 2: Multiplexing Engine Simulator */}
-              <div className="rounded-2xl border border-stone-200 bg-stone-50 p-5 sm:p-6 space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-200">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 sm:p-6 space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                   <div className="space-y-1">
-                    <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
-                      <Workflow size={18} className="text-[#ea580c]" />
+                    <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
+                      <Workflow size={18} className="text-[#C2410C]" />
                       <span>Interactive Benchmark: select() vs poll() vs epoll()</span>
                     </h3>
-                    <p className="text-xs text-stone-500">
+                    <p className="text-xs text-[#6B6B6B]">
                       Vary the total number of monitored connections and active sockets to observe kernel complexity scaling.
                     </p>
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <span className="text-xs text-stone-500">epoll Trigger Mode:</span>
+                    <span className="text-xs text-[#6B6B6B]">epoll Trigger Mode:</span>
                     <button
                       onClick={() => setTriggerMode(triggerMode === "LT" ? "ET" : "LT")}
-                      className="px-2.5 py-1 rounded-md bg-white border border-stone-200 text-xs font-mono font-semibold text-[#ea580c]"
+                      className="px-2.5 py-1 rounded-md bg-white border border-[#E5E5E5] text-xs font-mono font-semibold text-[#C2410C]"
                     >
                       {triggerMode === "LT" ? "Level-Triggered (LT)" : "Edge-Triggered (ET)"}
                     </button>
@@ -1088,9 +1088,9 @@ with socket.create_connection((HOST, PORT), timeout=3) as sock:
                   {/* Controls */}
                   <div className="space-y-4">
                     <div className="space-y-1.5">
-                      <div className="flex justify-between text-xs font-medium text-stone-700">
+                      <div className="flex justify-between text-xs font-medium text-[#555555]">
                         <span>Total Monitored Sockets (N):</span>
-                        <span className="font-mono text-[#ea580c] font-bold">{monitoredFds.toLocaleString()}</span>
+                        <span className="font-mono text-[#C2410C] font-bold">{monitoredFds.toLocaleString()}</span>
                       </div>
                       <input
                         type="range"
@@ -1099,9 +1099,9 @@ with socket.create_connection((HOST, PORT), timeout=3) as sock:
                         step="50"
                         value={monitoredFds}
                         onChange={(e) => setMonitoredFds(Number(e.target.value))}
-                        className="w-full accent-[#ea580c] cursor-pointer"
+                        className="w-full accent-[#C2410C] cursor-pointer"
                       />
-                      <div className="flex justify-between text-[10px] text-stone-400 font-mono">
+                      <div className="flex justify-between text-[10px] text-neutral-400 font-mono">
                         <span>50</span>
                         <span>1,024 (select limit)</span>
                         <span>20,000</span>
@@ -1109,9 +1109,9 @@ with socket.create_connection((HOST, PORT), timeout=3) as sock:
                     </div>
 
                     <div className="space-y-1.5">
-                      <div className="flex justify-between text-xs font-medium text-stone-700">
+                      <div className="flex justify-between text-xs font-medium text-[#555555]">
                         <span>Active Sockets with Ready Data (k):</span>
-                        <span className="font-mono text-blue-600 font-bold">{activeFds}</span>
+                        <span className="font-mono text-[#111111] font-bold">{activeFds}</span>
                       </div>
                       <input
                         type="range"
@@ -1119,15 +1119,15 @@ with socket.create_connection((HOST, PORT), timeout=3) as sock:
                         max="50"
                         value={activeFds}
                         onChange={(e) => setActiveFds(Number(e.target.value))}
-                        className="w-full accent-blue-600 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                     </div>
 
-                    <div className="p-3.5 rounded-xl bg-white border border-stone-200 text-xs space-y-1.5">
-                      <div className="font-bold text-stone-900">
+                    <div className="p-3.5 rounded-xl bg-white border border-[#E5E5E5] text-xs space-y-1.5">
+                      <div className="font-bold text-[#111111]">
                         {triggerMode === "LT" ? "Level-Triggered Mode:" : "Edge-Triggered Mode (EPOLLET):"}
                       </div>
-                      <p className="text-stone-600 text-[11px] leading-relaxed">
+                      <p className="text-[#555555] text-[11px] leading-relaxed">
                         {triggerMode === "LT"
                           ? "epoll_wait() continues returning the file descriptor on every call as long as unread bytes remain in the socket receive buffer."
                           : "epoll_wait() triggers only on the state transition from not-ready to ready. The application MUST loop non-blocking recv() until EAGAIN."}
@@ -1138,18 +1138,18 @@ with socket.create_connection((HOST, PORT), timeout=3) as sock:
                   {/* Realtime Metrics Comparison */}
                   <div className="grid grid-cols-1 gap-3">
                     {/* select */}
-                    <div className="p-3.5 rounded-xl bg-white border border-stone-200 space-y-1">
+                    <div className="p-3.5 rounded-xl bg-white border border-[#E5E5E5] space-y-1">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-bold text-stone-900">select()</span>
-                        <span className="font-mono text-[11px] text-stone-500">Complexity: O(N)</span>
+                        <span className="font-bold text-[#111111]">select()</span>
+                        <span className="font-mono text-[11px] text-[#6B6B6B]">Complexity: O(N)</span>
                       </div>
                       {multiplexMetrics.selectSupported ? (
                         <div className="grid grid-cols-2 gap-2 text-xs pt-1">
-                          <div className="text-stone-600">
-                            CPU Cycles: <span className="font-mono font-bold text-stone-900">{multiplexMetrics.selectCycles.toLocaleString()}</span>
+                          <div className="text-[#555555]">
+                            CPU Cycles: <span className="font-mono font-bold text-[#111111]">{multiplexMetrics.selectCycles.toLocaleString()}</span>
                           </div>
-                          <div className="text-stone-600">
-                            Copy / Syscall: <span className="font-mono text-stone-900">{multiplexMetrics.selectCopyBytes} bytes</span>
+                          <div className="text-[#555555]">
+                            Copy / Syscall: <span className="font-mono text-[#111111]">{multiplexMetrics.selectCopyBytes} bytes</span>
                           </div>
                         </div>
                       ) : (
@@ -1160,16 +1160,16 @@ with socket.create_connection((HOST, PORT), timeout=3) as sock:
                     </div>
 
                     {/* poll */}
-                    <div className="p-3.5 rounded-xl bg-white border border-stone-200 space-y-1">
+                    <div className="p-3.5 rounded-xl bg-white border border-[#E5E5E5] space-y-1">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-bold text-stone-900">poll()</span>
-                        <span className="font-mono text-[11px] text-stone-500">Complexity: O(N)</span>
+                        <span className="font-bold text-[#111111]">poll()</span>
+                        <span className="font-mono text-[11px] text-[#6B6B6B]">Complexity: O(N)</span>
                       </div>
                       <div className="grid grid-cols-2 gap-2 text-xs pt-1">
-                        <div className="text-stone-600">
+                        <div className="text-[#555555]">
                           CPU Cycles: <span className="font-mono font-bold text-amber-700">{multiplexMetrics.pollCycles.toLocaleString()}</span>
                         </div>
-                        <div className="text-stone-600">
+                        <div className="text-[#555555]">
                           Copy / Syscall: <span className="font-mono text-amber-700">{(multiplexMetrics.pollCopyBytes / 1024).toFixed(1)} KB</span>
                         </div>
                       </div>
@@ -1204,8 +1204,8 @@ with socket.create_connection((HOST, PORT), timeout=3) as sock:
               <div className="space-y-4 pt-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-xl font-bold text-stone-900">4.4 Python Event-Loop Server with Selectors</h3>
-                    <p className="text-xs text-stone-500">
+                    <h3 className="text-xl font-bold text-[#111111]">4.4 Python Event-Loop Server with Selectors</h3>
+                    <p className="text-xs text-[#6B6B6B]">
                       Standard library <code className="font-mono">selectors.DefaultSelector()</code> automatically binds to Linux epoll.
                     </p>
                   </div>
@@ -1216,15 +1216,15 @@ with socket.create_connection((HOST, PORT), timeout=3) as sock:
                         "selector-server-code"
                       )
                     }
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border border-stone-200 bg-white hover:bg-stone-50 text-stone-700"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] text-[#555555]"
                   >
                     {copiedSnippet === "selector-server-code" ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
                     <span>{copiedSnippet === "selector-server-code" ? "Copied!" : "Copy selector_server.py"}</span>
                   </button>
                 </div>
 
-                <div className="rounded-2xl bg-[#1e1e2e] text-stone-200 p-5 font-mono text-xs overflow-x-auto">
-                  <pre className="text-stone-300">
+                <div className="rounded-2xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto">
+                  <pre className="text-neutral-300">
 {`# selector_server.py - Single-threaded epoll reactor
 import selectors
 import socket
@@ -1278,26 +1278,26 @@ while True:
         {/* ================================================================== */}
         {activeLesson === "buffers" && (
           <section className="space-y-8 animate-fadeIn">
-            <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="space-y-2">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[#ea580c]">Lesson 5</div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-stone-900">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">Lesson 5</div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#111111]">
                   Socket Buffers, Queues, and Backpressure
                 </h2>
-                <p className="text-stone-600 leading-relaxed">
+                <p className="text-[#555555] leading-relaxed">
                   Networking is not merely sending bytes; every stage in the kernel, device driver, and user-space application has finite queues. When the sender produces data faster than the receiver consumes it, unconstrained queues will grow until the system exhausts memory or suffers crippling tail latency spikes.
                 </p>
               </div>
 
               {/* SIMULATOR 3: Buffer & Flow Control Simulator */}
-              <div className="rounded-2xl border border-stone-200 bg-stone-50 p-5 sm:p-6 space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-200">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 sm:p-6 space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                   <div className="space-y-1">
-                    <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
-                      <Sliders size={18} className="text-[#ea580c]" />
+                    <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
+                      <Sliders size={18} className="text-[#C2410C]" />
                       <span>Interactive Simulator: Socket Buffer & Flow Control Dynamics</span>
                     </h3>
-                    <p className="text-xs text-stone-500">
+                    <p className="text-xs text-[#6B6B6B]">
                       Observe how client transmission rates and server consumption rates trigger TCP zero-window probing and application backpressure.
                     </p>
                   </div>
@@ -1317,9 +1317,9 @@ while True:
                   {/* Controls */}
                   <div className="space-y-4">
                     <div className="space-y-1.5">
-                      <div className="flex justify-between text-xs font-medium text-stone-700">
+                      <div className="flex justify-between text-xs font-medium text-[#555555]">
                         <span>Client Send Rate:</span>
-                        <span className="font-mono font-bold text-[#ea580c]">{clientSendRate} MB/s</span>
+                        <span className="font-mono font-bold text-[#C2410C]">{clientSendRate} MB/s</span>
                       </div>
                       <input
                         type="range"
@@ -1327,14 +1327,14 @@ while True:
                         max="150"
                         value={clientSendRate}
                         onChange={(e) => setClientSendRate(Number(e.target.value))}
-                        className="w-full accent-[#ea580c] cursor-pointer"
+                        className="w-full accent-[#C2410C] cursor-pointer"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <div className="flex justify-between text-xs font-medium text-stone-700">
+                      <div className="flex justify-between text-xs font-medium text-[#555555]">
                         <span>Server Processing Rate:</span>
-                        <span className="font-mono font-bold text-blue-600">{serverProcessRate} MB/s</span>
+                        <span className="font-mono font-bold text-[#111111]">{serverProcessRate} MB/s</span>
                       </div>
                       <input
                         type="range"
@@ -1342,14 +1342,14 @@ while True:
                         max="150"
                         value={serverProcessRate}
                         onChange={(e) => setServerProcessRate(Number(e.target.value))}
-                        className="w-full accent-blue-600 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <div className="flex justify-between text-xs font-medium text-stone-700">
+                      <div className="flex justify-between text-xs font-medium text-[#555555]">
                         <span>Socket SO_RCVBUF:</span>
-                        <span className="font-mono font-bold text-stone-800">{bufferCapacity} KB</span>
+                        <span className="font-mono font-bold text-[#111111]">{bufferCapacity} KB</span>
                       </div>
                       <input
                         type="range"
@@ -1364,14 +1364,14 @@ while True:
                   </div>
 
                   {/* Buffer Gauge */}
-                  <div className="p-4 rounded-xl bg-white border border-stone-200 space-y-3">
-                    <div className="flex justify-between text-xs font-semibold text-stone-900">
+                  <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-3">
+                    <div className="flex justify-between text-xs font-semibold text-[#111111]">
                       <span>Kernel SO_RCVBUF Fill Level:</span>
                       <span className="font-mono">{bufferSim.occupancyPercent}%</span>
                     </div>
 
                     {/* Progress Bar */}
-                    <div className="w-full h-4 rounded-full bg-stone-100 overflow-hidden p-0.5 border border-stone-200">
+                    <div className="w-full h-4 rounded-full bg-[#F4F4F5] overflow-hidden p-0.5 border border-[#E5E5E5]">
                       <div
                         className={`h-full rounded-full transition-all duration-300 ${
                           bufferSim.occupancyPercent > 85
@@ -1384,13 +1384,13 @@ while True:
                       />
                     </div>
 
-                    <div className="space-y-2 text-xs pt-2 border-t border-stone-100">
+                    <div className="space-y-2 text-xs pt-2 border-t border-[#E5E5E5]">
                       <div className="flex justify-between">
-                        <span className="text-stone-500">Advertised TCP Window (rwnd):</span>
-                        <span className="font-mono font-bold text-stone-800">{bufferSim.tcpWindowSize} KB</span>
+                        <span className="text-[#6B6B6B]">Advertised TCP Window (rwnd):</span>
+                        <span className="font-mono font-bold text-[#111111]">{bufferSim.tcpWindowSize} KB</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-stone-500">Net Accumulation Rate:</span>
+                        <span className="text-[#6B6B6B]">Net Accumulation Rate:</span>
                         <span className={`font-mono font-bold ${bufferSim.netRate > 0 ? "text-red-600" : "text-emerald-600"}`}>
                           {bufferSim.netRate > 0 ? `+${bufferSim.netRate} MB/s` : `${bufferSim.netRate} MB/s`}
                         </span>
@@ -1399,17 +1399,17 @@ while True:
                   </div>
 
                   {/* Flow Control vs Backpressure Explanation */}
-                  <div className="p-4 rounded-xl bg-white border border-stone-200 space-y-2 text-xs">
-                    <div className="font-bold text-stone-900">Three Distinct Overload Defenses:</div>
-                    <ul className="space-y-2 text-stone-600">
+                  <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-2 text-xs">
+                    <div className="font-bold text-[#111111]">Three Distinct Overload Defenses:</div>
+                    <ul className="space-y-2 text-[#555555]">
                       <li>
-                        <strong className="text-stone-900">1. TCP Flow Control:</strong> Protects the receiver kernel buffer. Advertises <code className="font-mono text-[11px] bg-stone-100 px-1">rwnd=0</code> to stop the sender NIC.
+                        <strong className="text-[#111111]">1. TCP Flow Control:</strong> Protects the receiver kernel buffer. Advertises <code className="font-mono text-[11px] bg-[#F4F4F5] px-1">rwnd=0</code> to stop the sender NIC.
                       </li>
                       <li>
-                        <strong className="text-stone-900">2. TCP Congestion Control:</strong> Protects the network pipe. Adapts <code className="font-mono text-[11px] bg-stone-100 px-1">cwnd</code> to packet drop/delay signals (BBR/Cubic).
+                        <strong className="text-[#111111]">2. TCP Congestion Control:</strong> Protects the network pipe. Adapts <code className="font-mono text-[11px] bg-[#F4F4F5] px-1">cwnd</code> to packet drop/delay signals (BBR/Cubic).
                       </li>
                       <li>
-                        <strong className="text-stone-900">3. Application Backpressure:</strong> Protects the user service memory. Stops reading from socket when work queues are saturated.
+                        <strong className="text-[#111111]">3. Application Backpressure:</strong> Protects the user service memory. Stops reading from socket when work queues are saturated.
                       </li>
                     </ul>
                   </div>
@@ -1419,7 +1419,7 @@ while True:
               {/* 5.4 Socket Queue Inspection Commands */}
               <div className="space-y-4 pt-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xl font-bold text-stone-900">5.4 Inspecting TCP Queues with ss</h3>
+                  <h3 className="text-xl font-bold text-[#111111]">5.4 Inspecting TCP Queues with ss</h3>
                   <button
                     onClick={() =>
                       copyToClipboard(
@@ -1427,31 +1427,31 @@ while True:
                         "cmd-inspect-queues"
                       )
                     }
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border border-stone-200 bg-white hover:bg-stone-50 text-stone-700"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] text-[#555555]"
                   >
                     {copiedSnippet === "cmd-inspect-queues" ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
                     <span>{copiedSnippet === "cmd-inspect-queues" ? "Copied!" : "Copy Commands"}</span>
                   </button>
                 </div>
 
-                <div className="rounded-2xl bg-[#1e1e2e] text-stone-200 p-5 font-mono text-xs overflow-x-auto space-y-3">
-                  <div className="text-stone-400"># Listening sockets: Send-Q = backlog limit, Recv-Q = unaccepted completed handshakes</div>
+                <div className="rounded-2xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto space-y-3">
+                  <div className="text-neutral-400"># Listening sockets: Send-Q = backlog limit, Recv-Q = unaccepted completed handshakes</div>
                   <div className="text-emerald-400">$ ss -lnt</div>
-                  <div className="text-stone-300">
+                  <div className="text-neutral-300">
                     State      Recv-Q Send-Q Local Address:Port  Peer Address:Port{"\n"}
                     LISTEN     0      128    127.0.0.1:9000      0.0.0.0:*
                   </div>
 
-                  <div className="text-stone-400 pt-2"># Established connections: Recv-Q = bytes unread by app, Send-Q = bytes unacked by peer</div>
+                  <div className="text-neutral-400 pt-2"># Established connections: Recv-Q = bytes unread by app, Send-Q = bytes unacked by peer</div>
                   <div className="text-emerald-400">$ ss -tan state established</div>
-                  <div className="text-stone-300">
+                  <div className="text-neutral-300">
                     State      Recv-Q Send-Q Local Address:Port  Peer Address:Port{"\n"}
                     ESTAB      4096   0      127.0.0.1:9000      127.0.0.1:48210
                   </div>
 
-                  <div className="text-stone-400 pt-2"># Detailed TCP metrics: rtt, cwnd, ssthresh, retransmissions</div>
+                  <div className="text-neutral-400 pt-2"># Detailed TCP metrics: rtt, cwnd, ssthresh, retransmissions</div>
                   <div className="text-emerald-400">$ ss -tin</div>
-                  <div className="text-stone-300">
+                  <div className="text-neutral-300">
                     ESTAB      0      0      127.0.0.1:9000      127.0.0.1:48210{"\n"}
                     &nbsp;&nbsp;&nbsp;&nbsp;cubic wscale:7,7 rto:200 rtt:0.045/0.012 ato:40 mss:65464 rcvspace:65464 ssthresh:20 cwnd:10
                   </div>
@@ -1466,13 +1466,13 @@ while True:
         {/* ================================================================== */}
         {activeLesson === "namespaces" && (
           <section className="space-y-8 animate-fadeIn">
-            <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="space-y-2">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[#ea580c]">Lesson 6</div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-stone-900">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">Lesson 6</div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#111111]">
                   Network Namespaces and Local Isolation
                 </h2>
-                <p className="text-stone-600 leading-relaxed">
+                <p className="text-[#555555] leading-relaxed">
                   A Linux network namespace provides a completely isolated virtual copy of the networking stack. Container runtimes (such as Docker, Podman, and Kubernetes CRI-O) use network namespaces to guarantee that container applications have their own interfaces, routing tables, and port allocations without conflicting with the host system.
                 </p>
               </div>
@@ -1497,10 +1497,10 @@ while True:
                     desc: "Isolated Netfilter tables, connection tracking (conntrack), NAT tables, and traffic shaping qdiscs per namespace.",
                   },
                 ].map((item, idx) => (
-                  <div key={idx} className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
-                    <div className="text-xs font-semibold text-[#ea580c] uppercase tracking-wide">Domain {idx + 1}</div>
-                    <div className="text-sm font-bold text-stone-900">{item.title}</div>
-                    <p className="text-xs text-stone-600 leading-relaxed">{item.desc}</p>
+                  <div key={idx} className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <div className="text-xs font-semibold text-[#C2410C] uppercase tracking-wide">Domain {idx + 1}</div>
+                    <div className="text-sm font-bold text-[#111111]">{item.title}</div>
+                    <p className="text-xs text-[#555555] leading-relaxed">{item.desc}</p>
                   </div>
                 ))}
               </div>
@@ -1509,8 +1509,8 @@ while True:
               <div className="space-y-4 pt-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-xl font-bold text-stone-900">6.3 Hands-On Network Namespace Lab</h3>
-                    <p className="text-xs text-stone-500">
+                    <h3 className="text-xl font-bold text-[#111111]">6.3 Hands-On Network Namespace Lab</h3>
+                    <p className="text-xs text-[#6B6B6B]">
                       Create two network namespaces and link them through a virtual Ethernet wire (veth pair).
                     </p>
                   </div>
@@ -1521,22 +1521,22 @@ while True:
                         "netns-lab-code"
                       )
                     }
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border border-stone-200 bg-white hover:bg-stone-50 text-stone-700"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] text-[#555555]"
                   >
                     {copiedSnippet === "netns-lab-code" ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
                     <span>{copiedSnippet === "netns-lab-code" ? "Copied!" : "Copy Lab Script"}</span>
                   </button>
                 </div>
 
-                <div className="rounded-2xl bg-[#1e1e2e] text-stone-200 p-5 font-mono text-xs overflow-x-auto space-y-2">
-                  <div className="text-stone-400"># 1. Inspect namespace of current process</div>
+                <div className="rounded-2xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto space-y-2">
+                  <div className="text-neutral-400"># 1. Inspect namespace of current process</div>
                   <div className="text-emerald-400">$ readlink /proc/self/ns/net</div>
-                  <div className="text-stone-300">net:[4026531992]</div>
+                  <div className="text-neutral-300">net:[4026531992]</div>
 
-                  <div className="text-stone-400 pt-2"># 2. Create isolated namespaces</div>
+                  <div className="text-neutral-400 pt-2"># 2. Create isolated namespaces</div>
                   <div className="text-emerald-400">$ sudo ip netns add ns-client && sudo ip netns add ns-server</div>
 
-                  <div className="text-stone-400 pt-2"># 3. Connect namespaces with virtual wire & configure IPs</div>
+                  <div className="text-neutral-400 pt-2"># 3. Connect namespaces with virtual wire & configure IPs</div>
                   <div className="text-emerald-400">$ sudo ip link add veth-client type veth peer name veth-server</div>
                   <div className="text-emerald-400">$ sudo ip link set veth-client netns ns-client</div>
                   <div className="text-emerald-400">$ sudo ip link set veth-server netns ns-server</div>
@@ -1545,9 +1545,9 @@ while True:
                   <div className="text-emerald-400">$ sudo ip -n ns-client link set lo up && sudo ip -n ns-client link set veth-client up</div>
                   <div className="text-emerald-400">$ sudo ip -n ns-server link set lo up && sudo ip -n ns-server link set veth-server up</div>
 
-                  <div className="text-stone-400 pt-2"># 4. Execute ping across virtual cable</div>
+                  <div className="text-neutral-400 pt-2"># 4. Execute ping across virtual cable</div>
                   <div className="text-emerald-400">$ sudo ip netns exec ns-client ping -c 3 10.10.0.2</div>
-                  <div className="text-stone-300">
+                  <div className="text-neutral-300">
                     64 bytes from 10.10.0.2: icmp_seq=1 ttl=64 time=0.038 ms{"\n"}
                     64 bytes from 10.10.0.2: icmp_seq=2 ttl=64 time=0.041 ms{"\n"}
                     3 packets transmitted, 3 received, 0% packet loss
@@ -1563,26 +1563,26 @@ while True:
         {/* ================================================================== */}
         {activeLesson === "architectures" && (
           <section className="space-y-8 animate-fadeIn">
-            <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="space-y-2">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[#ea580c]">Lesson 7</div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-stone-900">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">Lesson 7</div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#111111]">
                   How Servers Scale Across Processes, Threads, and Event Loops
                 </h2>
-                <p className="text-stone-600 leading-relaxed">
+                <p className="text-[#555555] leading-relaxed">
                   There is no single "best" server architecture for all workloads. The optimal design depends on concurrent connection counts, ratio of CPU computation to I/O wait, memory limits, and latency targets.
                 </p>
               </div>
 
               {/* SIMULATOR 4: Concurrent Server Architecture Capacity Benchmark */}
-              <div className="rounded-2xl border border-stone-200 bg-stone-50 p-5 sm:p-6 space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-200">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 sm:p-6 space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                   <div className="space-y-1">
-                    <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
-                      <Server size={18} className="text-[#ea580c]" />
+                    <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
+                      <Server size={18} className="text-[#C2410C]" />
                       <span>Interactive Simulator: Server Architecture Capacity Under Load</span>
                     </h3>
-                    <p className="text-xs text-stone-500">
+                    <p className="text-xs text-[#6B6B6B]">
                       Compare Process-per-connection, Thread-per-connection, Thread Pool, and Event Loop under increasing client load.
                     </p>
                   </div>
@@ -1611,21 +1611,21 @@ while True:
                       onClick={() => setArchModel(m.id)}
                       className={`text-left p-3 rounded-xl border text-xs transition-all ${
                         archModel === m.id
-                          ? "bg-white border-[#ea580c] shadow-xs ring-1 ring-[#ea580c]/30"
-                          : "bg-white/60 border-stone-200 hover:bg-white text-stone-600"
+                          ? "bg-white border-[#C2410C] shadow-xs ring-1 ring-[#C2410C]/30"
+                          : "bg-white/60 border-[#E5E5E5] hover:bg-white text-[#555555]"
                       }`}
                     >
-                      <div className="font-bold text-stone-900">{m.label}</div>
-                      <div className="text-[10px] text-stone-500">{m.sub}</div>
+                      <div className="font-bold text-[#111111]">{m.label}</div>
+                      <div className="text-[10px] text-[#6B6B6B]">{m.sub}</div>
                     </button>
                   ))}
                 </div>
 
                 {/* Slider */}
                 <div className="space-y-2">
-                  <div className="flex justify-between text-xs font-medium text-stone-700">
+                  <div className="flex justify-between text-xs font-medium text-[#555555]">
                     <span>Simulated Concurrent Active Clients:</span>
-                    <span className="font-mono text-[#ea580c] font-bold text-sm">
+                    <span className="font-mono text-[#C2410C] font-bold text-sm">
                       {clientConnections.toLocaleString()} clients
                     </span>
                   </div>
@@ -1636,9 +1636,9 @@ while True:
                     step="50"
                     value={clientConnections}
                     onChange={(e) => setClientConnections(Number(e.target.value))}
-                    className="w-full accent-[#ea580c] cursor-pointer"
+                    className="w-full accent-[#C2410C] cursor-pointer"
                   />
-                  <div className="flex justify-between text-[10px] text-stone-400 font-mono">
+                  <div className="flex justify-between text-[10px] text-neutral-400 font-mono">
                     <span>10 clients</span>
                     <span>1,000</span>
                     <span>5,000 clients</span>
@@ -1647,27 +1647,27 @@ while True:
 
                 {/* Performance Dashboard */}
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-                  <div className="p-3.5 rounded-xl bg-white border border-stone-200 space-y-1">
-                    <div className="text-[10px] uppercase font-semibold text-stone-500">OS Threads/Procs</div>
-                    <div className="text-lg font-mono font-bold text-stone-900">{archMetrics.threads.toLocaleString()}</div>
+                  <div className="p-3.5 rounded-xl bg-white border border-[#E5E5E5] space-y-1">
+                    <div className="text-[10px] uppercase font-semibold text-[#6B6B6B]">OS Threads/Procs</div>
+                    <div className="text-lg font-mono font-bold text-[#111111]">{archMetrics.threads.toLocaleString()}</div>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-white border border-stone-200 space-y-1">
-                    <div className="text-[10px] uppercase font-semibold text-stone-500">Memory RSS</div>
-                    <div className={`text-lg font-mono font-bold ${archMetrics.memoryMB > 4000 ? "text-red-600" : "text-stone-900"}`}>
+                  <div className="p-3.5 rounded-xl bg-white border border-[#E5E5E5] space-y-1">
+                    <div className="text-[10px] uppercase font-semibold text-[#6B6B6B]">Memory RSS</div>
+                    <div className={`text-lg font-mono font-bold ${archMetrics.memoryMB > 4000 ? "text-red-600" : "text-[#111111]"}`}>
                       {archMetrics.memoryMB.toLocaleString()} MB
                     </div>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-white border border-stone-200 space-y-1">
-                    <div className="text-[10px] uppercase font-semibold text-stone-500">Context Switches/s</div>
-                    <div className="text-lg font-mono font-bold text-stone-900">{archMetrics.contextSwitchesSec.toLocaleString()}</div>
+                  <div className="p-3.5 rounded-xl bg-white border border-[#E5E5E5] space-y-1">
+                    <div className="text-[10px] uppercase font-semibold text-[#6B6B6B]">Context Switches/s</div>
+                    <div className="text-lg font-mono font-bold text-[#111111]">{archMetrics.contextSwitchesSec.toLocaleString()}</div>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-white border border-stone-200 space-y-1">
-                    <div className="text-[10px] uppercase font-semibold text-stone-500">Throughput</div>
+                  <div className="p-3.5 rounded-xl bg-white border border-[#E5E5E5] space-y-1">
+                    <div className="text-[10px] uppercase font-semibold text-[#6B6B6B]">Throughput</div>
                     <div className="text-lg font-mono font-bold text-emerald-600">{archMetrics.throughputReqSec.toLocaleString()} req/s</div>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-white border border-stone-200 space-y-1">
-                    <div className="text-[10px] uppercase font-semibold text-stone-500">p99 Latency</div>
-                    <div className={`text-lg font-mono font-bold ${archMetrics.p99LatencyMs > 50 ? "text-red-600" : "text-stone-900"}`}>
+                  <div className="p-3.5 rounded-xl bg-white border border-[#E5E5E5] space-y-1">
+                    <div className="text-[10px] uppercase font-semibold text-[#6B6B6B]">p99 Latency</div>
+                    <div className={`text-lg font-mono font-bold ${archMetrics.p99LatencyMs > 50 ? "text-red-600" : "text-[#111111]"}`}>
                       {archMetrics.p99LatencyMs} ms
                     </div>
                   </div>
@@ -1676,13 +1676,13 @@ while True:
 
               {/* 7.3 The 5 Load Stages */}
               <div className="space-y-4 pt-4">
-                <h3 className="text-xl font-bold text-stone-900">7.3 What Happens as Local Load Increases?</h3>
+                <h3 className="text-xl font-bold text-[#111111]">7.3 What Happens as Local Load Increases?</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-5 gap-3">
                   {[
                     {
                       stage: "1. Underloaded",
                       desc: "Requests served immediately. CPU and socket queues near 0. Latency equals minimal propagation time.",
-                      color: "text-stone-700 bg-stone-50",
+                      color: "text-[#555555] bg-[#FAFAFA]",
                     },
                     {
                       stage: "2. Healthy Linear",
@@ -1692,7 +1692,7 @@ while True:
                     {
                       stage: "3. Saturation Point",
                       desc: "CPU cores, worker threads, or network queues hit 100% capacity. Throughput plateaus at max ceiling.",
-                      color: "text-blue-800 bg-blue-50",
+                      color: "text-[#111111] bg-[#FAFAFA]",
                     },
                     {
                       stage: "4. Queue Growth",
@@ -1705,7 +1705,7 @@ while True:
                       color: "text-red-800 bg-red-50",
                     },
                   ].map((s) => (
-                    <div key={s.stage} className={`p-4 rounded-2xl border border-stone-200 ${s.color} space-y-1`}>
+                    <div key={s.stage} className={`p-4 rounded-2xl border border-[#E5E5E5] ${s.color} space-y-1`}>
                       <div className="font-bold text-xs">{s.stage}</div>
                       <p className="text-[11px] leading-relaxed">{s.desc}</p>
                     </div>
@@ -1721,13 +1721,13 @@ while True:
         {/* ================================================================== */}
         {activeLesson === "capstone" && (
           <section id="capstone-lab" className="space-y-8 animate-fadeIn">
-            <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="space-y-2">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[#ea580c]">Capstone Engineering Lab</div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-stone-900">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">Capstone Engineering Lab</div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#111111]">
                   Build and Benchmark a Concurrent TCP Server
                 </h2>
-                <p className="text-stone-600 leading-relaxed">
+                <p className="text-[#555555] leading-relaxed">
                   Implement a bounded multi-threaded TCP server, generate concurrent client load, and measure how throughput and p95 tail latency change across 1, 5, 10, 25, and 50 concurrency levels.
                 </p>
               </div>
@@ -1736,8 +1736,8 @@ while True:
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-lg font-bold text-stone-900">Step 1 — Save and Run threaded_server.py</h3>
-                    <p className="text-xs text-stone-500">
+                    <h3 className="text-lg font-bold text-[#111111]">Step 1 — Save and Run threaded_server.py</h3>
+                    <p className="text-xs text-[#6B6B6B]">
                       Bounded multi-threaded server with semaphore connection slots and socket timeout.
                     </p>
                   </div>
@@ -1748,15 +1748,15 @@ while True:
                         "threaded-server-code"
                       )
                     }
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border border-stone-200 bg-white hover:bg-stone-50 text-stone-700"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] text-[#555555]"
                   >
                     {copiedSnippet === "threaded-server-code" ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
                     <span>{copiedSnippet === "threaded-server-code" ? "Copied!" : "Copy threaded_server.py"}</span>
                   </button>
                 </div>
 
-                <div className="rounded-2xl bg-[#1e1e2e] text-stone-200 p-5 font-mono text-xs overflow-x-auto">
-                  <pre className="text-stone-300">
+                <div className="rounded-2xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto">
+                  <pre className="text-neutral-300">
 {`# threaded_server.py
 import socket
 import threading
@@ -1820,8 +1820,8 @@ if __name__ == "__main__":
               <div className="space-y-3 pt-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-lg font-bold text-stone-900">Step 2 — Save bench_client.py</h3>
-                    <p className="text-xs text-stone-500">
+                    <h3 className="text-lg font-bold text-[#111111]">Step 2 — Save bench_client.py</h3>
+                    <p className="text-xs text-[#6B6B6B]">
                       Multi-threaded benchmark load generator measuring completed requests, throughput, and p95 latency.
                     </p>
                   </div>
@@ -1832,15 +1832,15 @@ if __name__ == "__main__":
                         "bench-client-code"
                       )
                     }
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border border-stone-200 bg-white hover:bg-stone-50 text-stone-700"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] text-[#555555]"
                   >
                     {copiedSnippet === "bench-client-code" ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
                     <span>{copiedSnippet === "bench-client-code" ? "Copied!" : "Copy bench_client.py"}</span>
                   </button>
                 </div>
 
-                <div className="rounded-2xl bg-[#1e1e2e] text-stone-200 p-5 font-mono text-xs overflow-x-auto">
-                  <pre className="text-stone-300">
+                <div className="rounded-2xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto">
+                  <pre className="text-neutral-300">
 {`# bench_client.py
 import argparse, socket, statistics, time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -1873,11 +1873,11 @@ def worker(host, port, requests):
 
               {/* Step 3: Concurrency Execution Table */}
               <div className="space-y-4 pt-4">
-                <h3 className="text-lg font-bold text-stone-900">Step 3 — Run Increasing Concurrency Tests</h3>
+                <h3 className="text-lg font-bold text-[#111111]">Step 3 — Run Increasing Concurrency Tests</h3>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs sm:text-sm border-collapse">
                     <thead>
-                      <tr className="border-b border-stone-200 bg-stone-100/70 text-stone-700">
+                      <tr className="border-b border-[#E5E5E5] bg-[#F4F4F5]/70 text-[#555555]">
                         <th className="py-2.5 px-3 font-semibold">Concurrency</th>
                         <th className="py-2.5 px-3 font-semibold">Test Command</th>
                         <th className="py-2.5 px-3 font-semibold">Completed</th>
@@ -1886,17 +1886,17 @@ def worker(host, port, requests):
                         <th className="py-2.5 px-3 font-semibold">Errors</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200">
+                    <tbody className="divide-y divide-[#E5E5E5]">
                       {[1, 5, 10, 25, 50].map((c) => (
                         <tr key={c}>
-                          <td className="py-2.5 px-3 font-bold font-mono text-stone-900">{c} clients</td>
-                          <td className="py-2.5 px-3 font-mono text-xs text-stone-600">
+                          <td className="py-2.5 px-3 font-bold font-mono text-[#111111]">{c} clients</td>
+                          <td className="py-2.5 px-3 font-mono text-xs text-[#555555]">
                             python3 bench_client.py --concurrency {c} --requests 100
                           </td>
-                          <td className="py-2.5 px-3 text-stone-500 italic">Measure</td>
-                          <td className="py-2.5 px-3 text-stone-500 italic">Measure</td>
-                          <td className="py-2.5 px-3 text-stone-500 italic">Measure</td>
-                          <td className="py-2.5 px-3 text-stone-500 italic">Measure</td>
+                          <td className="py-2.5 px-3 text-[#6B6B6B] italic">Measure</td>
+                          <td className="py-2.5 px-3 text-[#6B6B6B] italic">Measure</td>
+                          <td className="py-2.5 px-3 text-[#6B6B6B] italic">Measure</td>
+                          <td className="py-2.5 px-3 text-[#6B6B6B] italic">Measure</td>
                         </tr>
                       ))}
                     </tbody>
@@ -1906,19 +1906,19 @@ def worker(host, port, requests):
 
               {/* Step 4: Monitoring Commands */}
               <div className="space-y-4 pt-4">
-                <h3 className="text-lg font-bold text-stone-900">Step 4 — Live Monitoring Commands (Terminal 3)</h3>
+                <h3 className="text-lg font-bold text-[#111111]">Step 4 — Live Monitoring Commands (Terminal 3)</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
-                    <div className="font-mono text-xs font-bold text-[#ea580c]">$ top -H -p $(pgrep -f threaded_server)</div>
-                    <p className="text-[11px] text-stone-600">Shows thread count, per-thread CPU utilization, and state.</p>
+                  <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                    <div className="font-mono text-xs font-bold text-[#C2410C]">$ top -H -p $(pgrep -f threaded_server)</div>
+                    <p className="text-[11px] text-[#555555]">Shows thread count, per-thread CPU utilization, and state.</p>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
-                    <div className="font-mono text-xs font-bold text-[#ea580c]">$ ss -tan state established</div>
-                    <p className="text-[11px] text-stone-600">Monitors active connected sockets and socket queue depth.</p>
+                  <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                    <div className="font-mono text-xs font-bold text-[#C2410C]">$ ss -tan state established</div>
+                    <p className="text-[11px] text-[#555555]">Monitors active connected sockets and socket queue depth.</p>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
-                    <div className="font-mono text-xs font-bold text-[#ea580c]">$ vmstat 1</div>
-                    <p className="text-[11px] text-stone-600">Monitors system context switches (<code className="font-mono">cs</code>) and runnable queue (<code className="font-mono">r</code>).</p>
+                  <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                    <div className="font-mono text-xs font-bold text-[#C2410C]">$ vmstat 1</div>
+                    <p className="text-[11px] text-[#555555]">Monitors system context switches (<code className="font-mono">cs</code>) and runnable queue (<code className="font-mono">r</code>).</p>
                   </div>
                 </div>
               </div>
@@ -1926,7 +1926,7 @@ def worker(host, port, requests):
               {/* Capstone Report Template */}
               <div className="space-y-3 pt-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-lg font-bold text-stone-900">Lab Diagnostic Report Template</h3>
+                  <h3 className="text-lg font-bold text-[#111111]">Lab Diagnostic Report Template</h3>
                   <button
                     onClick={() =>
                       copyToClipboard(
@@ -1934,15 +1934,15 @@ def worker(host, port, requests):
                         "report-template"
                       )
                     }
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border border-stone-200 bg-white hover:bg-stone-50 text-stone-700"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] text-[#555555]"
                   >
                     {copiedSnippet === "report-template" ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
                     <span>{copiedSnippet === "report-template" ? "Copied!" : "Copy Report Template"}</span>
                   </button>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs text-stone-600 space-y-2">
-                  <p className="font-semibold text-stone-800">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555] space-y-2">
+                  <p className="font-semibold text-[#111111]">
                     Grading Rubric Criteria (100% Total):
                   </p>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -1964,21 +1964,21 @@ def worker(host, port, requests):
         {/* ================================================================== */}
         {activeLesson === "quiz" && (
           <section className="space-y-8 animate-fadeIn">
-            <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[#ea580c]">Knowledge Assessment</div>
-                  <h2 className="text-2xl sm:text-3xl font-bold text-stone-900">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">Knowledge Assessment</div>
+                  <h2 className="text-2xl sm:text-3xl font-bold text-[#111111]">
                     Module 19 Mastery Exam
                   </h2>
-                  <p className="text-xs text-stone-500">
+                  <p className="text-xs text-[#6B6B6B]">
                     6 comprehensive engineering questions · 1 point each · Instant architectural verification
                   </p>
                 </div>
 
                 {showQuizResults && (
-                  <div className="px-4 py-2 rounded-2xl bg-stone-900 text-white font-mono text-sm flex items-center gap-2">
-                    <Award size={16} className="text-[#ea580c]" />
+                  <div className="px-4 py-2 rounded-2xl bg-[#111111] text-white font-mono text-sm flex items-center gap-2">
+                    <Award size={16} className="text-[#C2410C]" />
                     <span>Score: {quizScore} / {quizQuestions.length} ({Math.round((quizScore / quizQuestions.length) * 100)}%)</span>
                   </div>
                 )}
@@ -1991,8 +1991,8 @@ def worker(host, port, requests):
                   const isCorrect = userAnswer === q.correctAnswer;
 
                   return (
-                    <div key={q.id} className="p-5 rounded-2xl border border-stone-200 bg-stone-50/50 space-y-3">
-                      <div className="font-bold text-sm text-stone-900">
+                    <div key={q.id} className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-3">
+                      <div className="font-bold text-sm text-[#111111]">
                         {idx + 1}. {q.question}
                       </div>
 
@@ -2002,15 +2002,15 @@ def worker(host, port, requests):
                           if (!showQuizResults) {
                             optClasses +=
                               userAnswer === optIdx
-                                ? "bg-white border-[#ea580c] ring-1 ring-[#ea580c]/30 text-stone-900 font-semibold shadow-xs"
-                                : "bg-white border-stone-200 hover:bg-stone-50 text-stone-700";
+                                ? "bg-white border-[#C2410C] ring-1 ring-[#C2410C]/30 text-[#111111] font-semibold shadow-xs"
+                                : "bg-white border-[#E5E5E5] hover:bg-[#FAFAFA] text-[#555555]";
                           } else {
                             if (optIdx === q.correctAnswer) {
                               optClasses += "bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold";
                             } else if (userAnswer === optIdx && !isCorrect) {
                               optClasses += "bg-red-50 border-red-500 text-red-950 font-semibold";
                             } else {
-                              optClasses += "bg-white/60 border-stone-200 text-stone-500 opacity-60";
+                              optClasses += "bg-white/60 border-[#E5E5E5] text-[#6B6B6B] opacity-60";
                             }
                           }
 
@@ -2037,13 +2037,13 @@ def worker(host, port, requests):
                 })}
               </div>
 
-              <div className="pt-4 flex items-center justify-between border-t border-[#e7e3da]">
+              <div className="pt-4 flex items-center justify-between border-t border-[#E5E5E5]">
                 <button
                   onClick={() => {
                     setQuizAnswers({});
                     setShowQuizResults(false);
                   }}
-                  className="px-4 py-2 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 text-xs font-medium"
+                  className="px-4 py-2 rounded-xl border border-[#D4D4D8] bg-white hover:bg-[#FAFAFA] text-[#555555] text-xs font-medium"
                 >
                   Reset Answers
                 </button>
@@ -2051,7 +2051,7 @@ def worker(host, port, requests):
                 <button
                   onClick={() => setShowQuizResults(true)}
                   disabled={Object.keys(quizAnswers).length < quizQuestions.length}
-                  className="px-5 py-2.5 rounded-xl bg-[#ea580c] hover:bg-[#ea580c]/90 disabled:opacity-50 text-white font-medium text-xs shadow-xs"
+                  className="px-5 py-2.5 rounded-xl bg-[#C2410C] hover:bg-[#C2410C]/90 disabled:opacity-50 text-white font-medium text-xs shadow-xs"
                 >
                   Check Answers
                 </button>
@@ -2063,13 +2063,13 @@ def worker(host, port, requests):
         {/* ================================================================== */}
         {/* MASTERY CHECKLIST & SUMMARY                                        */}
         {/* ================================================================== */}
-        <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+        <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
           <div className="space-y-1">
-            <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
-              <CheckSquare size={20} className="text-[#ea580c]" />
+            <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
+              <CheckSquare size={20} className="text-[#C2410C]" />
               <span>Module 19 Systems Engineering Mastery Checklist</span>
             </h3>
-            <p className="text-xs text-stone-500">
+            <p className="text-xs text-[#6B6B6B]">
               Track your conceptual and hands-on comprehension of Linux network I/O internals.
             </p>
           </div>
@@ -2090,11 +2090,11 @@ def worker(host, port, requests):
                 onClick={() => toggleChecklist(item.key)}
                 className={`flex items-start gap-3 p-3.5 rounded-2xl border cursor-pointer select-none transition-all ${
                   checklist[item.key]
-                    ? "bg-emerald-50/50 border-emerald-300 text-stone-900"
-                    : "bg-stone-50/50 border-stone-200 text-stone-600 hover:bg-white"
+                    ? "bg-emerald-50/50 border-emerald-300 text-[#111111]"
+                    : "bg-[#FAFAFA]/50 border-[#E5E5E5] text-[#555555] hover:bg-white"
                 }`}
               >
-                <div className={`mt-0.5 rounded-md p-0.5 ${checklist[item.key] ? "bg-emerald-600 text-white" : "border border-stone-300 bg-white"}`}>
+                <div className={`mt-0.5 rounded-md p-0.5 ${checklist[item.key] ? "bg-emerald-600 text-white" : "border border-[#D4D4D8] bg-white"}`}>
                   <Check size={12} className={checklist[item.key] ? "opacity-100" : "opacity-0"} />
                 </div>
                 <span className="text-xs leading-relaxed font-medium">{item.label}</span>
@@ -2104,10 +2104,10 @@ def worker(host, port, requests):
         </section>
 
         {/* Footer Navigation Bar */}
-        <div className="module-footer-nav pt-6 border-t border-[#e7e3da] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="module-footer-nav pt-6 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/os/diagnostics")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-stone-300 bg-white text-stone-700 hover:bg-stone-50 font-medium text-sm transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-[#D4D4D8] bg-white text-[#555555] hover:bg-[#FAFAFA] font-medium text-sm transition-colors"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 18 (Linux Internals & Diagnostics)</span>
@@ -2115,7 +2115,7 @@ def worker(host, port, requests):
 
           <button
             onClick={() => navigate("/learning/os/security")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#ea580c] hover:bg-[#ea580c]/90 text-white font-medium text-sm transition-colors shadow-xs"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#C2410C] hover:bg-[#C2410C]/90 text-white font-medium text-sm transition-colors shadow-xs"
           >
             <span>Next: Module 20 (OS Security, Isolation & Reliability)</span>
             <ArrowRight size={16} />

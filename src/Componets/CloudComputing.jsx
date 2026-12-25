@@ -182,7 +182,7 @@ export default function CloudComputing() {
     return <ModuleErrorState track="cloud" currentModuleId="cloud" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] antialiased selection:bg-[#f97316] selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white">
       {/* Ambient background glows */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute top-12 left-1/4 w-[500px] h-[500px] bg-orange-500/[0.04] rounded-full blur-[140px]" />
@@ -197,62 +197,62 @@ return (
         />
 
         {/* HERO BANNER - High-end Prepspaces Aesthetic */}
-        <header className="mb-8 overflow-hidden rounded-3xl border border-[#e7e3da] bg-white/85 p-6 sm:p-8 backdrop-blur-xl shadow-xs text-[#18181b] relative">
+        <header className="mb-8 overflow-hidden rounded-xl border border-[#E5E5E5] bg-white/85 p-6 sm:p-8  shadow-xs text-[#111111] relative">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between relative z-10">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-full bg-orange-50 border border-orange-200 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#ea580c] mb-3">
+              <div className="inline-flex items-center gap-2 rounded-full bg-orange-50 border border-orange-200 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#C2410C] mb-3">
                 <Server size={13} />
                 <span>Foundations of Systems & Architecture</span>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#18181b]">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#111111]">
                 From Physical Datacenter to Cloud Architecture
               </h1>
 
-              <p className="mt-3 text-sm sm:text-base leading-relaxed text-stone-600 max-w-2xl">
+              <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#555555] max-w-2xl">
                 No rote memorization. Built on the systems engineering philosophy of MIT 6.033, Stanford CS144, and Berkeley: understand the abstractions, failure domains, trade-offs, and physical silicon beneath the virtual cloud.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <div className="rounded-2xl border border-stone-200 bg-stone-50/80 p-4 text-center min-w-[120px]">
-                <div className="font-mono text-2xl font-black text-[#ea580c]">12</div>
-                <div className="font-mono text-[10px] uppercase tracking-wider text-stone-500">Core Sections</div>
+              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/80 p-4 text-center min-w-[120px]">
+                <div className="font-mono text-2xl font-black text-[#C2410C]">12</div>
+                <div className="font-mono text-[10px] uppercase tracking-wider text-[#6B6B6B]">Core Sections</div>
               </div>
 
-              <div className="rounded-2xl border border-stone-200 bg-stone-50/80 p-4 text-center min-w-[120px]">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/80 p-4 text-center min-w-[120px]">
                 <div className="font-mono text-2xl font-black text-emerald-600">5</div>
-                <div className="font-mono text-[10px] uppercase tracking-wider text-stone-500">Hands-on Labs</div>
+                <div className="font-mono text-[10px] uppercase tracking-wider text-[#6B6B6B]">Hands-on Labs</div>
               </div>
 
-              <div className="rounded-2xl border border-stone-200 bg-stone-50/80 p-4 text-center min-w-[120px]">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/80 p-4 text-center min-w-[120px]">
                 <div className="font-mono text-2xl font-black text-amber-600">8</div>
-                <div className="font-mono text-[10px] uppercase tracking-wider text-stone-500">Failure Scenarios</div>
+                <div className="font-mono text-[10px] uppercase tracking-wider text-[#6B6B6B]">Failure Scenarios</div>
               </div>
             </div>
           </div>
         </header>
 
         {/* MAIN INTERACTIVE COURSE CONTAINER */}
-        <div className="overflow-hidden rounded-3xl border border-[#e7e3da] bg-white/80 shadow-sm backdrop-blur-xl">
+        <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white/80 shadow-sm ">
           {/* TOP CONTROLS & MODULE TITLE */}
-          <div className="border-b border-[#e7e3da] bg-[#faf8f4]/70 px-6 py-5 md:px-8">
+          <div className="border-b border-[#E5E5E5] bg-[#faf8f4]/70 px-6 py-5 md:px-8">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#ea580c]">
+                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#C2410C]">
                   Cloud Foundations Masterclass
                 </p>
-                <h2 className="text-xl md:text-2xl font-black text-[#18181b]">
+                <h2 className="text-xl md:text-2xl font-black text-[#111111]">
                   {currentTopic.title}
                 </h2>
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="rounded-xl border border-[#e7e3da] bg-white px-3.5 py-1.5 font-mono text-xs font-bold text-stone-700 shadow-sm">
+                <span className="rounded-xl border border-[#E5E5E5] bg-white px-3.5 py-1.5 font-mono text-xs font-bold text-[#555555] shadow-sm">
                   Topic {topicNumber} / {cloudTopics.length}
                 </span>
 
-                <span className="rounded-xl border border-orange-200 bg-orange-50 px-3.5 py-1.5 font-mono text-xs font-bold text-[#ea580c] shadow-sm">
+                <span className="rounded-xl border border-orange-200 bg-orange-50 px-3.5 py-1.5 font-mono text-xs font-bold text-[#C2410C] shadow-sm">
                   {currentTopic.category}
                 </span>
               </div>
@@ -261,9 +261,9 @@ return (
 
           <div className="grid md:grid-cols-[280px_1fr] lg:grid-cols-[320px_1fr]">
             {/* SIDEBAR NAVIGATION */}
-            <aside className="border-b border-[#e7e3da] bg-[#faf8f4]/50 p-4 md:border-b-0 md:border-r">
+            <aside className="border-b border-[#E5E5E5] bg-[#faf8f4]/50 p-4 md:border-b-0 md:border-r">
               <div className="mb-3 px-3">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-stone-500">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B]">
                   Course Modules
                 </h3>
               </div>
@@ -284,15 +284,15 @@ return (
                       }}
                       className={`group flex w-full items-start gap-3 rounded-2xl px-3.5 py-3 text-left transition-all cursor-pointer ${
                         active
-                          ? "bg-[#f97316] text-white font-bold shadow-[0_4px_16px_rgba(249,115,22,0.25)]"
-                          : "text-stone-700 hover:bg-stone-100 hover:text-stone-900"
+                          ? "bg-[#FF6B2C] text-white font-bold shadow-[0_4px_16px_rgba(249,115,22,0.25)]"
+                          : "text-[#555555] hover:bg-[#F4F4F5] hover:text-[#111111]"
                       }`}
                     >
                       <span
                         className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl transition ${
                           active
                             ? "bg-white/20 text-white"
-                            : "bg-white text-stone-600 border border-[#e7e3da] group-hover:border-orange-300 group-hover:text-[#ea580c]"
+                            : "bg-white text-[#555555] border border-[#E5E5E5] group-hover:border-orange-300 group-hover:text-[#C2410C]"
                         }`}
                       >
                         <Icon size={15} />
@@ -303,7 +303,7 @@ return (
                           <div className="flex items-center gap-1.5 min-w-0">
                             <span
                               className={`font-mono text-[10px] ${
-                                active ? "text-white/80" : "text-stone-400"
+                                active ? "text-white/80" : "text-neutral-400"
                               }`}
                             >
                               {String(index + 1).padStart(2, "0")}
@@ -329,7 +329,7 @@ return (
                         </div>
                         <span
                           className={`mt-0.5 block text-[10px] truncate ${
-                            active ? "text-orange-100" : "text-stone-400"
+                            active ? "text-orange-100" : "text-neutral-400"
                           }`}
                         >
                           {topic.category}
@@ -341,7 +341,7 @@ return (
               </div>
 
               {/* Quick Links to Interactive Tools */}
-              <div className="mt-6 border-t border-[#e7e3da] pt-4 px-2 space-y-2">
+              <div className="mt-6 border-t border-[#E5E5E5] pt-4 px-2 space-y-2">
                 <button
                   onClick={() => setSelectedTopic(10)} // Failure Game
                   className="flex w-full items-center justify-between rounded-xl border border-red-200 bg-red-50/70 p-2.5 text-xs font-bold text-red-800 hover:bg-red-100 transition shadow-sm"
@@ -369,16 +369,16 @@ return (
             {/* MAIN TOPIC CONTENT AREA */}
             <main className="min-w-0 p-5 md:p-8">
               {/* TOP SUMMARY CARD */}
-              <div className="rounded-2xl border border-orange-200/80 bg-orange-50/50 p-5 backdrop-blur-md">
+              <div className="rounded-2xl border border-orange-200/80 bg-orange-50/50 p-5 ">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#f97316] text-white">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#FF6B2C] text-white">
                     <Lightbulb size={18} />
                   </div>
                   <div>
                     <h4 className="text-xs font-bold uppercase tracking-wider text-orange-800">
                       Core Concept Mental Model
                     </h4>
-                    <p className="mt-1 text-sm md:text-base leading-relaxed text-stone-800 font-medium">
+                    <p className="mt-1 text-sm md:text-base leading-relaxed text-[#111111] font-medium">
                       {currentTopic.summary}
                     </p>
                   </div>
@@ -406,22 +406,22 @@ return (
               </div>
 
               {/* IN-DEPTH THEORY SECTION */}
-              <section className="mt-8 rounded-2xl border border-[#e7e3da] bg-white shadow-sm">
-                <div className="border-b border-[#e7e3da] px-6 py-4 flex items-center justify-between">
+              <section className="mt-8 rounded-2xl border border-[#E5E5E5] bg-white shadow-sm">
+                <div className="border-b border-[#E5E5E5] px-6 py-4 flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <BookOpen size={18} className="text-[#f97316]" />
-                    <h3 className="font-bold text-stone-900">
+                    <BookOpen size={18} className="text-[#FF6B2C]" />
+                    <h3 className="font-bold text-[#111111]">
                       In-Depth Systems Engineering Theory
                     </h3>
                   </div>
 
-                  <span className="font-mono text-xs text-stone-400">MIT 6.033 & NIST SP 800-145</span>
+                  <span className="font-mono text-xs text-neutral-400">MIT 6.033 & NIST SP 800-145</span>
                 </div>
 
-                <div className="space-y-4 px-6 py-6 text-sm md:text-[15px] leading-relaxed text-stone-700">
+                <div className="space-y-4 px-6 py-6 text-sm md:text-[15px] leading-relaxed text-[#555555]">
                   {currentTopic.theory.map((para, i) => (
                     <div key={i} className="flex gap-3">
-                      <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#f97316]" />
+                      <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#FF6B2C]" />
                       <p>{para}</p>
                     </div>
                   ))}
@@ -429,14 +429,14 @@ return (
               </section>
 
               {/* KEY ARCHITECTURAL TAKEAWAYS */}
-              <section className="mt-6 rounded-2xl border border-[#e7e3da] bg-white shadow-sm overflow-hidden">
+              <section className="mt-6 rounded-2xl border border-[#E5E5E5] bg-white shadow-sm overflow-hidden">
                 <div
                   onClick={() => setShowDetails((prev) => !prev)}
-                  className="flex items-center justify-between border-b border-[#e7e3da] px-6 py-4 cursor-pointer hover:bg-stone-50 transition"
+                  className="flex items-center justify-between border-b border-[#E5E5E5] px-6 py-4 cursor-pointer hover:bg-[#FAFAFA] transition"
                 >
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 size={18} className="text-[#f97316]" />
-                    <h3 className="font-bold text-stone-900">
+                    <CheckCircle2 size={18} className="text-[#FF6B2C]" />
+                    <h3 className="font-bold text-[#111111]">
                       Key Architectural Principles & Invariants
                     </h3>
                   </div>
@@ -444,11 +444,11 @@ return (
                 </div>
 
                 {showDetails && (
-                  <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x border-b border-[#e7e3da]">
+                  <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x border-b border-[#E5E5E5]">
                     <div className="p-5 space-y-3">
                       {currentTopic.keyPoints.slice(0, 3).map((pt, i) => (
-                        <div key={i} className="flex items-start gap-2.5 text-xs md:text-sm text-stone-700">
-                          <span className="font-mono text-xs font-bold text-[#ea580c]">{`0${i + 1}`}</span>
+                        <div key={i} className="flex items-start gap-2.5 text-xs md:text-sm text-[#555555]">
+                          <span className="font-mono text-xs font-bold text-[#C2410C]">{`0${i + 1}`}</span>
                           <span>{pt}</span>
                         </div>
                       ))}
@@ -456,8 +456,8 @@ return (
 
                     <div className="p-5 space-y-3">
                       {currentTopic.keyPoints.slice(3).map((pt, i) => (
-                        <div key={i} className="flex items-start gap-2.5 text-xs md:text-sm text-stone-700">
-                          <span className="font-mono text-xs font-bold text-[#ea580c]">{`0${i + 4}`}</span>
+                        <div key={i} className="flex items-start gap-2.5 text-xs md:text-sm text-[#555555]">
+                          <span className="font-mono text-xs font-bold text-[#C2410C]">{`0${i + 4}`}</span>
                           <span>{pt}</span>
                         </div>
                       ))}
@@ -468,12 +468,12 @@ return (
 
               {/* REAL-WORLD ARCHITECTURAL DECISION */}
               {currentTopic.architectDecision && (
-                <section className="mt-6 rounded-2xl border border-[#27272a] bg-[#18181b] p-6 text-white shadow-xl">
-                  <div className="flex items-center gap-2 text-[#f97316] mb-2 font-mono text-xs font-bold uppercase tracking-wider">
+                <section className="mt-6 rounded-2xl border border-[#27272a] bg-[#111111] p-6 text-white shadow-xl">
+                  <div className="flex items-center gap-2 text-[#FF6B2C] mb-2 font-mono text-xs font-bold uppercase tracking-wider">
                     <Shield size={16} />
                     <span>Senior Architect Decision Rationale</span>
                   </div>
-                  <p className="text-sm md:text-[15px] text-stone-300 leading-relaxed">
+                  <p className="text-sm md:text-[15px] text-neutral-300 leading-relaxed">
                     {currentTopic.architectDecision}
                   </p>
                 </section>
@@ -481,10 +481,10 @@ return (
 
               {/* INTERVIEW QUESTIONS ACCORDION */}
               {currentTopic.interviewQuestions && currentTopic.interviewQuestions.length > 0 && (
-                <section className="mt-6 rounded-2xl border border-[#e7e3da] bg-white shadow-sm p-6">
+                <section className="mt-6 rounded-2xl border border-[#E5E5E5] bg-white shadow-sm p-6">
                   <div className="flex items-center gap-2 mb-4">
-                    <MessageSquare size={18} className="text-[#f97316]" />
-                    <h3 className="font-bold text-stone-900">
+                    <MessageSquare size={18} className="text-[#FF6B2C]" />
+                    <h3 className="font-bold text-[#111111]">
                       Technical Interview & Systems Defense Questions
                     </h3>
                   </div>
@@ -493,14 +493,14 @@ return (
                     {currentTopic.interviewQuestions.map((qa, index) => (
                       <div
                         key={index}
-                        className="rounded-xl border border-[#e7e3da] bg-[#faf8f4]/60 p-4"
+                        className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4]/60 p-4"
                       >
-                        <div className="flex items-start gap-2 text-sm font-bold text-stone-900">
-                          <span className="text-[#ea580c] font-mono">Q:</span>
+                        <div className="flex items-start gap-2 text-sm font-bold text-[#111111]">
+                          <span className="text-[#C2410C] font-mono">Q:</span>
                           <span>{qa.q}</span>
                         </div>
-                        <div className="mt-2.5 flex items-start gap-2 text-xs md:text-sm leading-relaxed text-stone-600 pl-4 border-l-2 border-orange-300">
-                          <span className="text-stone-400 font-mono">A:</span>
+                        <div className="mt-2.5 flex items-start gap-2 text-xs md:text-sm leading-relaxed text-[#555555] pl-4 border-l-2 border-orange-300">
+                          <span className="text-neutral-400 font-mono">A:</span>
                           <span>{qa.a}</span>
                         </div>
                         <PracticeCTA
@@ -518,11 +518,11 @@ return (
               )}
 
               {/* BOTTOM NAVIGATION BUTTONS */}
-              <div className="module-footer-nav mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#e7e3da] pt-6">
+              <div className="module-footer-nav mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">
                 <button
                   type="button"
                   onClick={previousTopic}
-                  className="flex items-center gap-2 rounded-xl border border-[#e7e3da] bg-white px-5 py-2.5 text-xs md:text-sm font-bold text-stone-700 hover:border-orange-300 hover:text-[#f97316] transition shadow-sm"
+                  className="flex items-center gap-2 rounded-xl border border-[#E5E5E5] bg-white px-5 py-2.5 text-xs md:text-sm font-bold text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] transition shadow-sm"
                 >
                   <ArrowLeft size={16} />
                   <span>Previous: {selectedTopic === 0 ? "Last Topic" : cloudTopics[selectedTopic - 1].shortTitle}</span>
@@ -531,7 +531,7 @@ return (
                 <button
                   type="button"
                   onClick={nextTopic}
-                  className="flex items-center gap-2 rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-6 py-2.5 text-xs md:text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition hover:scale-105 active:scale-95"
+                  className="flex items-center gap-2 rounded-xl bg-[#FF6B2C] hover:bg-[#C2410C] px-6 py-2.5 text-xs md:text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition hover:scale-105 active:scale-95"
                 >
                   <span>Next: {selectedTopic === cloudTopics.length - 1 ? "Overview" : cloudTopics[selectedTopic + 1].shortTitle}</span>
                   <ArrowRight size={16} />
@@ -634,7 +634,7 @@ function AbstractionStackDiagram() {
       lvl: 3,
       name: "Level 3: Application Runtime",
       color: "border-orange-300 bg-orange-50/70 text-orange-900",
-      accent: "bg-[#ea580c]",
+      accent: "bg-[#C2410C]",
       items: ["Node.js / Go Web API", "Microservices", "Docker Containers", "PostgreSQL / Redis", "Serverless Lambdas"],
       description: "What end-users interact with and what software engineers write. Completely unaware of physical silicon.",
     },
@@ -649,25 +649,25 @@ function AbstractionStackDiagram() {
     {
       lvl: 1,
       name: "Level 1: Physical Reality (Physical Datacenter)",
-      color: "border-stone-400 bg-stone-100 text-stone-900",
-      accent: "bg-stone-800",
+      color: "border-[#6B6B6B] bg-[#F4F4F5] text-[#111111]",
+      accent: "bg-[#262626]",
       items: ["Multi-core Intel Xeon/AMD EPYC CPUs", "DDR5 ECC RAM Sticks", "NVMe SSD PCIe Disks", "Top-of-Rack (ToR) 100Gbps Switches", "UPS Batteries & Diesel Generators"],
       description: "Physical atoms subject to heat, thermodynamics, fiber cuts, power substation fires, and speed-of-light propagation delays.",
     },
   ];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#e7e3da] bg-white p-5 md:p-6 shadow-sm">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#e7e3da] pb-3">
+    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
         <div>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#ea580c]">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
             Interactive Systems Model
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             The 3 Levels of Cloud Computing Abstraction
           </h4>
         </div>
-        <span className="text-xs text-stone-500">Click a level to inspect</span>
+        <span className="text-xs text-[#6B6B6B]">Click a level to inspect</span>
       </div>
 
       <div className="space-y-3">
@@ -678,7 +678,7 @@ function AbstractionStackDiagram() {
             className={`cursor-pointer rounded-2xl border-2 p-4 transition-all ${
               activeLevel === l.lvl
                 ? `${l.color} shadow-md scale-[1.01]`
-                : "border-[#e7e3da] bg-stone-50/50 hover:bg-stone-50 opacity-80"
+                : "border-[#E5E5E5] bg-[#FAFAFA]/50 hover:bg-[#FAFAFA] opacity-80"
             }`}
           >
             <div className="flex items-center justify-between mb-2">
@@ -686,18 +686,18 @@ function AbstractionStackDiagram() {
                 <span className={`h-2.5 w-2.5 rounded-full ${l.accent}`} />
                 {l.name}
               </span>
-              <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/80 border border-stone-200">
+              <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/80 border border-[#E5E5E5]">
                 Layer {l.lvl}
               </span>
             </div>
 
-            <p className="text-xs text-stone-600 mb-3">{l.description}</p>
+            <p className="text-xs text-[#555555] mb-3">{l.description}</p>
 
             <div className="flex flex-wrap gap-2">
               {l.items.map((item, idx) => (
                 <span
                   key={idx}
-                  className="rounded-lg bg-white/90 border border-stone-200/80 px-2.5 py-1 font-mono text-[11px] font-semibold text-stone-800 shadow-2xs"
+                  className="rounded-lg bg-white/90 border border-[#E5E5E5]/80 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#111111] shadow-2xs"
                 >
                   {item}
                 </span>
@@ -708,7 +708,7 @@ function AbstractionStackDiagram() {
       </div>
 
       <div className="mt-4 rounded-xl bg-orange-50 border border-orange-200 p-3 text-xs text-orange-950 flex items-center gap-2">
-        <Sparkles size={16} className="text-[#f97316] shrink-0" />
+        <Sparkles size={16} className="text-[#FF6B2C] shrink-0" />
         <span>
           <strong>MIT 6.033 Golden Principle:</strong> Cloud engineering is the art of navigating between these three levels when troubleshooting latency spikes, network partitions, and hardware crashes.
         </span>
@@ -719,13 +719,13 @@ function AbstractionStackDiagram() {
 
 function RegionAzTopologyDiagram() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#e7e3da] bg-white p-5 md:p-6 shadow-sm">
-      <div className="mb-4 flex items-center justify-between border-b border-[#e7e3da] pb-3">
+    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+      <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#ea580c]">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
             Geographic & Physical Isolation
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             Region vs. Availability Zone Architecture
           </h4>
         </div>
@@ -738,12 +738,12 @@ function RegionAzTopologyDiagram() {
       <div className="rounded-2xl border-2 border-dashed border-orange-300 bg-orange-50/20 p-5">
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Globe size={18} className="text-[#ea580c]" />
-            <span className="font-bold text-stone-800 text-sm">
+            <Globe size={18} className="text-[#C2410C]" />
+            <span className="font-bold text-[#111111] text-sm">
               Cloud Region (e.g. us-east-1 • N. Virginia)
             </span>
           </div>
-          <span className="font-mono text-[10px] text-stone-500">
+          <span className="font-mono text-[10px] text-[#6B6B6B]">
             Isolated Geographic Territory
           </span>
         </div>
@@ -758,14 +758,14 @@ function RegionAzTopologyDiagram() {
               </span>
               <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
             </div>
-            <div className="space-y-2 text-xs text-stone-600">
+            <div className="space-y-2 text-xs text-[#555555]">
               <div className="p-2 rounded bg-white border border-emerald-200">
-                <span className="font-bold text-stone-800 block">Datacenter Facility A</span>
-                <span className="text-[10px] text-stone-500">Dedicated utility substation + UPS</span>
+                <span className="font-bold text-[#111111] block">Datacenter Facility A</span>
+                <span className="text-[10px] text-[#6B6B6B]">Dedicated utility substation + UPS</span>
               </div>
               <div className="p-2 rounded bg-white border border-emerald-200">
-                <span className="font-bold text-stone-800 block">Compute Rack Cluster</span>
-                <span className="text-[10px] text-stone-500">App VM 1 & Primary Database</span>
+                <span className="font-bold text-[#111111] block">Compute Rack Cluster</span>
+                <span className="text-[10px] text-[#6B6B6B]">App VM 1 & Primary Database</span>
               </div>
             </div>
           </div>
@@ -778,14 +778,14 @@ function RegionAzTopologyDiagram() {
               </span>
               <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
             </div>
-            <div className="space-y-2 text-xs text-stone-600">
+            <div className="space-y-2 text-xs text-[#555555]">
               <div className="p-2 rounded bg-white border border-emerald-200">
-                <span className="font-bold text-stone-800 block">Datacenter Facility B (15 miles apart)</span>
-                <span className="text-[10px] text-stone-500">Independent power grid + Diesel gen</span>
+                <span className="font-bold text-[#111111] block">Datacenter Facility B (15 miles apart)</span>
+                <span className="text-[10px] text-[#6B6B6B]">Independent power grid + Diesel gen</span>
               </div>
               <div className="p-2 rounded bg-white border border-emerald-200">
-                <span className="font-bold text-stone-800 block">Compute Rack Cluster</span>
-                <span className="text-[10px] text-stone-500">App VM 2 & Standby DB Replica</span>
+                <span className="font-bold text-[#111111] block">Compute Rack Cluster</span>
+                <span className="text-[10px] text-[#6B6B6B]">App VM 2 & Standby DB Replica</span>
               </div>
             </div>
           </div>
@@ -798,22 +798,22 @@ function RegionAzTopologyDiagram() {
               </span>
               <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
             </div>
-            <div className="space-y-2 text-xs text-stone-600">
+            <div className="space-y-2 text-xs text-[#555555]">
               <div className="p-2 rounded bg-white border border-emerald-200">
-                <span className="font-bold text-stone-800 block">Datacenter Facility C</span>
-                <span className="text-[10px] text-stone-500">Independent flood zone & cooling</span>
+                <span className="font-bold text-[#111111] block">Datacenter Facility C</span>
+                <span className="text-[10px] text-[#6B6B6B]">Independent flood zone & cooling</span>
               </div>
               <div className="p-2 rounded bg-white border border-emerald-200">
-                <span className="font-bold text-stone-800 block">Compute Rack Cluster</span>
-                <span className="text-[10px] text-stone-500">App VM 3 & DB Witness Quorum</span>
+                <span className="font-bold text-[#111111] block">Compute Rack Cluster</span>
+                <span className="text-[10px] text-[#6B6B6B]">App VM 3 & DB Witness Quorum</span>
               </div>
             </div>
           </div>
         </div>
 
         {/* Low-latency Private Fiber Bus */}
-        <div className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-white/90 border border-orange-200 py-2 text-xs font-mono text-stone-700">
-          <Activity size={14} className="text-[#ea580c]" />
+        <div className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-white/90 border border-orange-200 py-2 text-xs font-mono text-[#555555]">
+          <Activity size={14} className="text-[#C2410C]" />
           <span>Inter-AZ Private Metro Dark Fiber Interconnect: <strong>&lt; 1.5ms Latency</strong></span>
         </div>
       </div>
@@ -851,27 +851,27 @@ function DeliveryModelsDiagram() {
   const current = models[selectedModel];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#e7e3da] bg-white p-5 md:p-6 shadow-sm">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#e7e3da] pb-3">
+    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3">
         <div>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#ea580c]">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
             NIST SP 800-145 Service Models
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             IaaS vs. PaaS vs. SaaS Responsibility Split
           </h4>
         </div>
 
         {/* Model Selector Tabs */}
-        <div className="flex gap-1.5 rounded-xl bg-stone-100 p-1 border border-stone-200">
+        <div className="flex gap-1.5 rounded-xl bg-[#F4F4F5] p-1 border border-[#E5E5E5]">
           {["iaas", "paas", "saas"].map((m) => (
             <button
               key={m}
               onClick={() => setSelectedModel(m)}
               className={`rounded-lg px-3 py-1 font-mono text-xs font-bold uppercase transition ${
                 selectedModel === m
-                  ? "bg-[#f97316] text-white shadow-xs"
-                  : "text-stone-600 hover:text-stone-900"
+                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  : "text-[#555555] hover:text-[#111111]"
               }`}
             >
               {m}
@@ -881,21 +881,21 @@ function DeliveryModelsDiagram() {
       </div>
 
       <div className="mb-4">
-        <h5 className="font-bold text-stone-900 text-sm">{current.title}</h5>
-        <p className="text-xs text-stone-500 font-mono mt-0.5">Examples: {current.examples}</p>
+        <h5 className="font-bold text-[#111111] text-sm">{current.title}</h5>
+        <p className="text-xs text-[#6B6B6B] font-mono mt-0.5">Examples: {current.examples}</p>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
         {/* Customer Responsibility */}
         <div className="rounded-xl border border-orange-200 bg-orange-50/60 p-4">
-          <div className="flex items-center gap-2 mb-3 text-[#ea580c] font-bold text-xs uppercase tracking-wider font-mono">
+          <div className="flex items-center gap-2 mb-3 text-[#C2410C] font-bold text-xs uppercase tracking-wider font-mono">
             <CheckCircle2 size={16} />
             <span>YOU Manage (Customer)</span>
           </div>
-          <ul className="space-y-2 text-xs text-stone-700">
+          <ul className="space-y-2 text-xs text-[#555555]">
             {current.youManage.map((item, idx) => (
               <li key={idx} className="flex items-center gap-2 bg-white/80 border border-orange-200/60 rounded-lg p-2 font-medium">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#ea580c]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#C2410C]" />
                 {item}
               </li>
             ))}
@@ -908,7 +908,7 @@ function DeliveryModelsDiagram() {
             <Shield size={16} />
             <span>PROVIDER Manages (AWS/Azure/GCP)</span>
           </div>
-          <ul className="space-y-2 text-xs text-stone-700">
+          <ul className="space-y-2 text-xs text-[#555555]">
             {current.providerManages.map((item, idx) => (
               <li key={idx} className="flex items-center gap-2 bg-white/80 border border-emerald-200/60 rounded-lg p-2 font-medium">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
@@ -919,7 +919,7 @@ function DeliveryModelsDiagram() {
         </div>
       </div>
 
-      <div className="mt-4 rounded-xl bg-stone-100 p-3 text-xs text-stone-700 border border-stone-200 font-medium">
+      <div className="mt-4 rounded-xl bg-[#F4F4F5] p-3 text-xs text-[#555555] border border-[#E5E5E5] font-medium">
         <strong>Architectural Trade-Off:</strong> {current.tradeoff}
       </div>
     </div>
@@ -928,13 +928,13 @@ function DeliveryModelsDiagram() {
 
 function HypervisorInternalsDiagram() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#e7e3da] bg-white p-5 md:p-6 shadow-sm">
-      <div className="mb-4 flex items-center justify-between border-b border-[#e7e3da] pb-3">
+    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+      <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#ea580c]">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
             Virtualization Architecture
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             Type 1 Bare-Metal Hypervisor vs. Type 2 Hosted
           </h4>
         </div>
@@ -944,7 +944,7 @@ function HypervisorInternalsDiagram() {
         {/* Type 1 */}
         <div className="rounded-2xl border-2 border-orange-300 bg-orange-50/40 p-4">
           <div className="flex items-center justify-between mb-3">
-            <span className="font-mono text-xs font-bold text-[#ea580c]">
+            <span className="font-mono text-xs font-bold text-[#C2410C]">
               Type 1: Bare-Metal (Cloud Standard)
             </span>
             <span className="rounded bg-orange-200 px-2 py-0.5 text-[10px] font-bold text-orange-900">
@@ -955,64 +955,64 @@ function HypervisorInternalsDiagram() {
           <div className="space-y-2">
             <div className="grid grid-cols-2 gap-2">
               <div className="rounded-lg border border-orange-200 bg-white p-2 text-center text-xs">
-                <span className="font-bold block text-stone-800">VM 1</span>
-                <span className="text-[10px] text-stone-500">Guest OS + App</span>
+                <span className="font-bold block text-[#111111]">VM 1</span>
+                <span className="text-[10px] text-[#6B6B6B]">Guest OS + App</span>
               </div>
               <div className="rounded-lg border border-orange-200 bg-white p-2 text-center text-xs">
-                <span className="font-bold block text-stone-800">VM 2</span>
-                <span className="text-[10px] text-stone-500">Guest OS + App</span>
+                <span className="font-bold block text-[#111111]">VM 2</span>
+                <span className="text-[10px] text-[#6B6B6B]">Guest OS + App</span>
               </div>
             </div>
 
-            <div className="rounded-lg bg-[#f97316] text-white p-2.5 text-center text-xs font-bold shadow-xs">
+            <div className="rounded-lg bg-[#FF6B2C] text-white p-2.5 text-center text-xs font-bold shadow-xs">
               Type 1 Hypervisor (Runs directly on Silicon)
             </div>
 
-            <div className="rounded-lg bg-stone-800 text-white p-2 text-center text-xs font-mono">
+            <div className="rounded-lg bg-[#262626] text-white p-2 text-center text-xs font-mono">
               Physical Hardware (CPU, RAM, NIC with Intel VT-x)
             </div>
           </div>
-          <p className="mt-3 text-[11px] text-stone-600">
+          <p className="mt-3 text-[11px] text-[#555555]">
             Direct bare-metal access. High throughput, low latency, near-zero CPU overhead. Used in AWS Nitro, Azure, and Google Compute Engine.
           </p>
         </div>
 
         {/* Type 2 */}
-        <div className="rounded-2xl border border-stone-200 bg-stone-50 p-4">
+        <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-4">
           <div className="flex items-center justify-between mb-3">
-            <span className="font-mono text-xs font-bold text-stone-700">
+            <span className="font-mono text-xs font-bold text-[#555555]">
               Type 2: Hosted Hypervisor
             </span>
-            <span className="rounded bg-stone-200 px-2 py-0.5 text-[10px] font-bold text-stone-800">
+            <span className="rounded bg-[#E5E5E5] px-2 py-0.5 text-[10px] font-bold text-[#111111]">
               VirtualBox / Workstation
             </span>
           </div>
 
           <div className="space-y-2">
             <div className="grid grid-cols-2 gap-2">
-              <div className="rounded-lg border border-stone-300 bg-white p-2 text-center text-xs">
-                <span className="font-bold block text-stone-800">VM 1</span>
-                <span className="text-[10px] text-stone-500">Guest OS</span>
+              <div className="rounded-lg border border-[#D4D4D8] bg-white p-2 text-center text-xs">
+                <span className="font-bold block text-[#111111]">VM 1</span>
+                <span className="text-[10px] text-[#6B6B6B]">Guest OS</span>
               </div>
-              <div className="rounded-lg border border-stone-300 bg-white p-2 text-center text-xs">
-                <span className="font-bold block text-stone-800">VM 2</span>
-                <span className="text-[10px] text-stone-500">Guest OS</span>
+              <div className="rounded-lg border border-[#D4D4D8] bg-white p-2 text-center text-xs">
+                <span className="font-bold block text-[#111111]">VM 2</span>
+                <span className="text-[10px] text-[#6B6B6B]">Guest OS</span>
               </div>
             </div>
 
-            <div className="rounded-lg bg-stone-300 text-stone-800 p-2 text-center text-xs font-bold">
+            <div className="rounded-lg bg-[#D4D4D8] text-[#111111] p-2 text-center text-xs font-bold">
               Type 2 Hypervisor Software
             </div>
 
-            <div className="rounded-lg bg-stone-400 text-stone-900 p-2 text-center text-xs font-bold">
+            <div className="rounded-lg bg-neutral-400 text-[#111111] p-2 text-center text-xs font-bold">
               Host Operating System (Windows / macOS)
             </div>
 
-            <div className="rounded-lg bg-stone-800 text-white p-2 text-center text-xs font-mono">
+            <div className="rounded-lg bg-[#262626] text-white p-2 text-center text-xs font-mono">
               Physical Hardware (CPU, RAM)
             </div>
           </div>
-          <p className="mt-3 text-[11px] text-stone-600">
+          <p className="mt-3 text-[11px] text-[#555555]">
             Double OS layer overhead. Slower I/O and scheduling jitter. Useful for local laptop testing, never for production cloud.
           </p>
         </div>
@@ -1023,13 +1023,13 @@ function HypervisorInternalsDiagram() {
 
 function ContainerVsVmDiagram() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#e7e3da] bg-white p-5 md:p-6 shadow-sm">
-      <div className="mb-4 flex items-center justify-between border-b border-[#e7e3da] pb-3">
+    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+      <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#ea580c]">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
             Isolation Mechanics
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             Virtual Machine vs. Docker Container Architecture
           </h4>
         </div>
@@ -1037,10 +1037,10 @@ function ContainerVsVmDiagram() {
 
       <div className="grid gap-6 md:grid-cols-2">
         {/* VM */}
-        <div className="rounded-xl border border-stone-200 bg-stone-50/50 p-4">
-          <div className="mb-2 font-mono text-xs font-bold text-stone-800 flex items-center justify-between">
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 p-4">
+          <div className="mb-2 font-mono text-xs font-bold text-[#111111] flex items-center justify-between">
             <span>Virtual Machine (Hardware Isolation)</span>
-            <span className="text-[10px] font-bold text-stone-500">Boot: ~30-60s</span>
+            <span className="text-[10px] font-bold text-[#6B6B6B]">Boot: ~30-60s</span>
           </div>
 
           <div className="space-y-1.5">
@@ -1050,13 +1050,13 @@ function ContainerVsVmDiagram() {
             <div className="rounded-lg bg-amber-100 border border-amber-300 p-2 text-center text-xs font-semibold text-amber-900">
               Guest OS Kernel (Full Linux/Windows) • ~500MB+ RAM
             </div>
-            <div className="rounded-lg bg-stone-200 p-2 text-center text-xs font-mono text-stone-700">
+            <div className="rounded-lg bg-[#E5E5E5] p-2 text-center text-xs font-mono text-[#555555]">
               Virtual Hardware (vCPU, vRAM, vNIC)
             </div>
-            <div className="rounded-lg bg-[#f97316] text-white p-2 text-center text-xs font-bold">
+            <div className="rounded-lg bg-[#FF6B2C] text-white p-2 text-center text-xs font-bold">
               Hypervisor (Hardware Virtualization)
             </div>
-            <div className="rounded-lg bg-stone-800 text-white p-2 text-center text-xs font-mono">
+            <div className="rounded-lg bg-[#262626] text-white p-2 text-center text-xs font-mono">
               Physical Host Server
             </div>
           </div>
@@ -1083,11 +1083,11 @@ function ContainerVsVmDiagram() {
               Docker / containerd Runtime
             </div>
 
-            <div className="rounded-lg bg-stone-300 p-2 text-center text-xs font-bold text-stone-900">
+            <div className="rounded-lg bg-[#D4D4D8] p-2 text-center text-xs font-bold text-[#111111]">
               Shared Host Linux Kernel (Namespaces & cgroups)
             </div>
 
-            <div className="rounded-lg bg-stone-800 text-white p-2 text-center text-xs font-mono">
+            <div className="rounded-lg bg-[#262626] text-white p-2 text-center text-xs font-mono">
               Physical Host Server / Bare-Metal VM
             </div>
           </div>
@@ -1095,12 +1095,12 @@ function ContainerVsVmDiagram() {
       </div>
 
       <div className="mt-4 grid gap-3 md:grid-cols-2 text-xs">
-        <div className="rounded-xl bg-stone-100 p-3 border border-stone-200">
-          <strong className="text-stone-900 block mb-1">Namespaces (What process SEES):</strong>
+        <div className="rounded-xl bg-[#F4F4F5] p-3 border border-[#E5E5E5]">
+          <strong className="text-[#111111] block mb-1">Namespaces (What process SEES):</strong>
           PID (process IDs), NET (IP & ports), MNT (filesystems), IPC, UTS (hostname).
         </div>
-        <div className="rounded-xl bg-stone-100 p-3 border border-stone-200">
-          <strong className="text-stone-900 block mb-1">cgroups (What process USES):</strong>
+        <div className="rounded-xl bg-[#F4F4F5] p-3 border border-[#E5E5E5]">
+          <strong className="text-[#111111] block mb-1">cgroups (What process USES):</strong>
           CPU quota limits, Memory caps (OOM killer), Disk I/O IOPS limits.
         </div>
       </div>
@@ -1110,13 +1110,13 @@ function ContainerVsVmDiagram() {
 
 function ServerlessLifecycleDiagram() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#e7e3da] bg-white p-5 md:p-6 shadow-sm">
-      <div className="mb-4 flex items-center justify-between border-b border-[#e7e3da] pb-3">
+    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+      <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#ea580c]">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
             FaaS Execution Model
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             Cold Start vs. Warm Start Invocation Lifecycle
           </h4>
         </div>
@@ -1135,16 +1135,16 @@ function ServerlessLifecycleDiagram() {
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-center text-xs">
             <div className="rounded-lg bg-white border border-red-200 p-2">
-              <span className="font-mono text-[10px] text-stone-400 block">Step 1</span>
-              <span className="font-bold text-stone-800">Download Code</span>
+              <span className="font-mono text-[10px] text-neutral-400 block">Step 1</span>
+              <span className="font-bold text-[#111111]">Download Code</span>
             </div>
             <div className="rounded-lg bg-white border border-red-200 p-2">
-              <span className="font-mono text-[10px] text-stone-400 block">Step 2</span>
-              <span className="font-bold text-stone-800">Launch MicroVM</span>
+              <span className="font-mono text-[10px] text-neutral-400 block">Step 2</span>
+              <span className="font-bold text-[#111111]">Launch MicroVM</span>
             </div>
             <div className="rounded-lg bg-white border border-red-200 p-2">
-              <span className="font-mono text-[10px] text-stone-400 block">Step 3</span>
-              <span className="font-bold text-stone-800">Init Runtime & DB</span>
+              <span className="font-mono text-[10px] text-neutral-400 block">Step 3</span>
+              <span className="font-bold text-[#111111]">Init Runtime & DB</span>
             </div>
             <div className="rounded-lg bg-red-100 border border-red-300 p-2">
               <span className="font-mono text-[10px] text-red-600 block">Step 4</span>
@@ -1186,20 +1186,20 @@ function NinesCalculatorDiagram({ ninesInput, setNinesInput, calculateDowntime }
   const calculated = calculateDowntime(ninesInput);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#e7e3da] bg-white p-5 md:p-6 shadow-sm">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#e7e3da] pb-3">
+    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3">
         <div>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#ea580c]">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
             Reliability Engineering Calculator
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             The High Availability "Nines" & Permissible Downtime
           </h4>
         </div>
 
         {/* Interactive SLA Input */}
         <div className="flex items-center gap-2">
-          <span className="text-xs font-bold text-stone-700">Test SLA %:</span>
+          <span className="text-xs font-bold text-[#555555]">Test SLA %:</span>
           <input
             type="number"
             step="0.01"
@@ -1207,7 +1207,7 @@ function NinesCalculatorDiagram({ ninesInput, setNinesInput, calculateDowntime }
             max="99.9999"
             value={ninesInput}
             onChange={(e) => setNinesInput(e.target.value)}
-            className="w-24 rounded-lg border border-orange-300 bg-orange-50 px-2 py-1 font-mono text-xs font-bold text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#f97316]"
+            className="w-24 rounded-lg border border-orange-300 bg-orange-50 px-2 py-1 font-mono text-xs font-bold text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#FF6B2C]"
           />
         </div>
       </div>
@@ -1230,20 +1230,20 @@ function NinesCalculatorDiagram({ ninesInput, setNinesInput, calculateDowntime }
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
           <thead>
-            <tr className="border-b border-stone-200 bg-stone-50 font-mono text-stone-500">
+            <tr className="border-b border-[#E5E5E5] bg-[#FAFAFA] font-mono text-[#6B6B6B]">
               <th className="py-2.5 px-3">Availability</th>
               <th className="py-2.5 px-3">Name</th>
               <th className="py-2.5 px-3">Allowed Downtime / Year</th>
               <th className="py-2.5 px-3">Typical Target Architecture</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-stone-100 text-stone-700">
+          <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
             {tableData.map((row, idx) => (
               <tr key={idx} className="hover:bg-orange-50/30 transition">
-                <td className="py-3 px-3 font-mono font-bold text-[#ea580c]">{row.nines}</td>
+                <td className="py-3 px-3 font-mono font-bold text-[#C2410C]">{row.nines}</td>
                 <td className="py-3 px-3 font-medium">{row.name}</td>
-                <td className="py-3 px-3 font-mono font-bold text-stone-900">{row.maxDowntime}</td>
-                <td className="py-3 px-3 text-stone-600">{row.commonIn}</td>
+                <td className="py-3 px-3 font-mono font-bold text-[#111111]">{row.maxDowntime}</td>
+                <td className="py-3 px-3 text-[#555555]">{row.commonIn}</td>
               </tr>
             ))}
           </tbody>
@@ -1265,13 +1265,13 @@ function SharedResponsibilityDiagram() {
   ];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#e7e3da] bg-white p-5 md:p-6 shadow-sm">
-      <div className="mb-4 flex items-center justify-between border-b border-[#e7e3da] pb-3">
+    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+      <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#ea580c]">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
             Governance & Security Boundaries
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             Shared Responsibility Model Matrix
           </h4>
         </div>
@@ -1280,17 +1280,17 @@ function SharedResponsibilityDiagram() {
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
           <thead>
-            <tr className="border-b border-stone-200 bg-stone-50 font-mono text-stone-500">
+            <tr className="border-b border-[#E5E5E5] bg-[#FAFAFA] font-mono text-[#6B6B6B]">
               <th className="py-2.5 px-3">Infrastructure Layer</th>
               <th className="py-2.5 px-3 text-center">IaaS (EC2/Azure VM)</th>
               <th className="py-2.5 px-3 text-center">PaaS (Cloud Run/Beanstalk)</th>
               <th className="py-2.5 px-3 text-center">SaaS (M365/Gmail)</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-stone-100 text-stone-700">
+          <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
             {layers.map((l, idx) => (
-              <tr key={idx} className="hover:bg-stone-50 transition">
-                <td className="py-2.5 px-3 font-bold text-stone-800">{l.name}</td>
+              <tr key={idx} className="hover:bg-[#FAFAFA] transition">
+                <td className="py-2.5 px-3 font-bold text-[#111111]">{l.name}</td>
                 <td className="py-2.5 px-3 text-center">
                   <span
                     className={`inline-block px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold ${
@@ -1349,13 +1349,13 @@ function CrossCloudMatrixDiagram() {
   ];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#e7e3da] bg-white p-5 md:p-6 shadow-sm">
-      <div className="mb-4 flex items-center justify-between border-b border-[#e7e3da] pb-3">
+    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+      <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#ea580c]">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
             Multi-Cloud Rosetta Stone
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             AWS vs. Azure vs. Google Cloud Service Mapping
           </h4>
         </div>
@@ -1364,19 +1364,19 @@ function CrossCloudMatrixDiagram() {
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
           <thead>
-            <tr className="border-b border-stone-200 bg-stone-50 font-mono text-stone-500">
+            <tr className="border-b border-[#E5E5E5] bg-[#FAFAFA] font-mono text-[#6B6B6B]">
               <th className="py-2.5 px-3">System Primitive</th>
               <th className="py-2.5 px-3 font-bold text-amber-700">AWS</th>
-              <th className="py-2.5 px-3 font-bold text-blue-700">Microsoft Azure</th>
+              <th className="py-2.5 px-3 font-bold text-[#111111]">Microsoft Azure</th>
               <th className="py-2.5 px-3 font-bold text-emerald-700">Google Cloud (GCP)</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-stone-100 text-stone-700 font-mono">
+          <tbody className="divide-y divide-[#E5E5E5] text-[#555555] font-mono">
             {matrix.map((row, idx) => (
-              <tr key={idx} className="hover:bg-stone-50 transition">
-                <td className="py-3 px-3 font-sans font-bold text-stone-900">{row.domain}</td>
+              <tr key={idx} className="hover:bg-[#FAFAFA] transition">
+                <td className="py-3 px-3 font-sans font-bold text-[#111111]">{row.domain}</td>
                 <td className="py-3 px-3 text-amber-900 font-semibold">{row.aws}</td>
-                <td className="py-3 px-3 text-blue-900 font-semibold">{row.azure}</td>
+                <td className="py-3 px-3 text-[#111111] font-semibold">{row.azure}</td>
                 <td className="py-3 px-3 text-emerald-900 font-semibold">{row.gcp}</td>
               </tr>
             ))}
@@ -1463,13 +1463,13 @@ curl -w "Connect: %{time_connect}, StartTransfer: %{time_starttransfer}, Total: 
   const current = labs[activeLab - 1];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#e7e3da] bg-white p-5 md:p-6 shadow-sm">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#e7e3da] pb-3">
+    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3">
         <div>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#ea580c]">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
             Progressive Systems Curriculum
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             5 Hands-On Architecture Labs Walkthrough
           </h4>
         </div>
@@ -1482,8 +1482,8 @@ curl -w "Connect: %{time_connect}, StartTransfer: %{time_starttransfer}, Total: 
               onClick={() => setActiveLab(l.id)}
               className={`rounded-lg px-3 py-1 font-mono text-xs font-bold transition ${
                 activeLab === l.id
-                  ? "bg-[#f97316] text-white shadow-xs"
-                  : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               Lab {l.id}
@@ -1493,19 +1493,19 @@ curl -w "Connect: %{time_connect}, StartTransfer: %{time_starttransfer}, Total: 
       </div>
 
       <div className="mb-3">
-        <h5 className="font-bold text-stone-900 text-sm">{current.title}</h5>
+        <h5 className="font-bold text-[#111111] text-sm">{current.title}</h5>
       </div>
 
       {/* Code Block */}
-      <div className="relative mb-4 overflow-hidden rounded-xl border border-[#27272a] bg-[#18181b] p-4 text-white">
-        <div className="flex items-center justify-between mb-2 border-b border-stone-800 pb-2">
-          <span className="font-mono text-[11px] text-stone-400 flex items-center gap-1.5">
-            <Terminal size={13} className="text-[#f97316]" />
+      <div className="relative mb-4 overflow-hidden rounded-xl border border-[#27272a] bg-[#111111] p-4 text-white">
+        <div className="flex items-center justify-between mb-2 border-b border-[#111111] pb-2">
+          <span className="font-mono text-[11px] text-neutral-400 flex items-center gap-1.5">
+            <Terminal size={13} className="text-[#FF6B2C]" />
             Terminal Commands & Verification
           </span>
           <button
             onClick={() => copyCode(current.cli, `lab-${current.id}`)}
-            className="flex items-center gap-1 text-[11px] font-mono text-[#f97316] hover:underline"
+            className="flex items-center gap-1 text-[11px] font-mono text-[#FF6B2C] hover:underline"
           >
             <Copy size={12} />
             {copiedCodeId === `lab-${current.id}` ? "Copied!" : "Copy"}
@@ -1521,10 +1521,10 @@ curl -w "Connect: %{time_connect}, StartTransfer: %{time_starttransfer}, Total: 
         <span className="font-mono text-xs font-bold text-orange-900 block mb-2">
           Key Engineering Objectives & Observations:
         </span>
-        <ul className="space-y-1.5 text-xs text-stone-700">
+        <ul className="space-y-1.5 text-xs text-[#555555]">
           {current.learnings.map((pt, idx) => (
             <li key={idx} className="flex items-start gap-2">
-              <span className="text-[#ea580c] font-bold">•</span>
+              <span className="text-[#C2410C] font-bold">•</span>
               <span>{pt}</span>
             </li>
           ))}
@@ -1548,19 +1548,19 @@ function FailureSimulatorGame({
 
   return (
     <div className="overflow-hidden rounded-2xl border-2 border-orange-300 bg-white p-5 md:p-6 shadow-md">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#e7e3da] pb-3">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3">
         <div>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#ea580c] flex items-center gap-1.5">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C] flex items-center gap-1.5">
             <ShieldAlert size={14} className="text-red-500" />
             Live Crisis Simulator
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             "You are the Cloud Architect" Failure Simulation Game
           </h4>
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="rounded-xl bg-orange-50 border border-orange-200 px-3 py-1 text-xs font-mono font-bold text-[#ea580c]">
+          <div className="rounded-xl bg-orange-50 border border-orange-200 px-3 py-1 text-xs font-mono font-bold text-[#C2410C]">
             Score: {gameScore} / 100
           </div>
 
@@ -1571,12 +1571,12 @@ function FailureSimulatorGame({
                 onClick={() => setGameScenarioIndex(idx)}
                 className={`h-7 w-7 rounded-lg font-mono text-xs font-bold transition ${
                   gameScenarioIndex === idx
-                    ? "bg-[#f97316] text-white"
+                    ? "bg-[#FF6B2C] text-white"
                     : gameHistory[s.id]
                     ? gameHistory[s.id].isCorrect
                       ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
                       : "bg-red-100 text-red-800 border border-red-300"
-                    : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                    : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                 }`}
               >
                 {idx + 1}
@@ -1587,20 +1587,20 @@ function FailureSimulatorGame({
       </div>
 
       {/* Scenario Context Card */}
-      <div className="mb-4 rounded-xl border border-stone-200 bg-stone-50 p-4">
-        <h5 className="font-bold text-stone-900 text-sm mb-1">{currentScenario.title}</h5>
-        <p className="text-xs md:text-sm text-stone-600 leading-relaxed">{currentScenario.context}</p>
+      <div className="mb-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4">
+        <h5 className="font-bold text-[#111111] text-sm mb-1">{currentScenario.title}</h5>
+        <p className="text-xs md:text-sm text-[#555555] leading-relaxed">{currentScenario.context}</p>
       </div>
 
       <div className="mb-4">
-        <h6 className="font-bold text-stone-900 text-xs md:text-sm">{currentScenario.question}</h6>
+        <h6 className="font-bold text-[#111111] text-xs md:text-sm">{currentScenario.question}</h6>
       </div>
 
       {/* Options */}
       <div className="space-y-2.5">
         {currentScenario.options.map((opt) => {
           const isSelected = historyForCurrent?.optionId === opt.id;
-          let btnStyle = "border-stone-200 hover:border-orange-300 bg-white";
+          let btnStyle = "border-[#E5E5E5] hover:border-orange-300 bg-white";
 
           if (isSelected) {
             btnStyle = opt.isCorrect
@@ -1615,7 +1615,7 @@ function FailureSimulatorGame({
                 onClick={() => handleGameAnswer(currentScenario, opt)}
                 className={`w-full text-left rounded-xl border-2 p-3.5 text-xs md:text-sm transition flex items-start gap-3 ${btnStyle}`}
               >
-                <span className="font-mono font-bold text-stone-400">{opt.id}.</span>
+                <span className="font-mono font-bold text-neutral-400">{opt.id}.</span>
                 <span className="flex-1">{opt.text}</span>
               </button>
 
@@ -1638,23 +1638,23 @@ function FailureSimulatorGame({
       </div>
 
       {/* Navigation inside game */}
-      <div className="mt-5 flex justify-between items-center border-t border-stone-200 pt-4">
+      <div className="mt-5 flex justify-between items-center border-t border-[#E5E5E5] pt-4">
         <button
           disabled={gameScenarioIndex === 0}
           onClick={() => setGameScenarioIndex((prev) => prev - 1)}
-          className="rounded-lg border border-stone-200 px-3 py-1.5 text-xs font-bold text-stone-600 disabled:opacity-40"
+          className="rounded-lg border border-[#E5E5E5] px-3 py-1.5 text-xs font-bold text-[#555555] disabled:opacity-40"
         >
           Previous Scenario
         </button>
 
-        <span className="font-mono text-xs text-stone-400">
+        <span className="font-mono text-xs text-neutral-400">
           Scenario {gameScenarioIndex + 1} of {failureScenarios.length}
         </span>
 
         <button
           disabled={gameScenarioIndex === failureScenarios.length - 1}
           onClick={() => setGameScenarioIndex((prev) => prev + 1)}
-          className="rounded-lg bg-[#f97316] px-4 py-1.5 text-xs font-bold text-white shadow-xs disabled:opacity-40"
+          className="rounded-lg bg-[#FF6B2C] px-4 py-1.5 text-xs font-bold text-white shadow-xs disabled:opacity-40"
         >
           Next Scenario
         </button>
@@ -1665,13 +1665,13 @@ function FailureSimulatorGame({
 
 function FinalArchitectureDiagram() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#e7e3da] bg-white p-5 md:p-6 shadow-sm">
-      <div className="mb-4 flex items-center justify-between border-b border-[#e7e3da] pb-3">
+    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+      <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#ea580c]">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
             Module 1 Capstone Reference Architecture
           </span>
-          <h4 className="text-base font-bold text-stone-900">
+          <h4 className="text-base font-bold text-[#111111]">
             Resilient High-Availability Multi-AZ Cloud Stack
           </h4>
         </div>
@@ -1682,38 +1682,38 @@ function FinalArchitectureDiagram() {
 
       {/* Users -> DNS -> ALB */}
       <div className="flex flex-col items-center gap-3">
-        <div className="rounded-xl border border-stone-300 bg-stone-100 px-4 py-2 font-mono text-xs font-bold text-stone-800">
+        <div className="rounded-xl border border-[#D4D4D8] bg-[#F4F4F5] px-4 py-2 font-mono text-xs font-bold text-[#111111]">
           Users & Client Devices (Worldwide)
         </div>
 
-        <div className="text-stone-400 font-mono text-xs">↓ HTTPS (Port 443) via Edge Anycast DNS</div>
+        <div className="text-neutral-400 font-mono text-xs">↓ HTTPS (Port 443) via Edge Anycast DNS</div>
 
         <div className="rounded-xl border-2 border-orange-400 bg-orange-50 px-6 py-2.5 text-center shadow-xs">
-          <span className="font-mono text-xs font-black text-[#ea580c] block">
+          <span className="font-mono text-xs font-black text-[#C2410C] block">
             Application Load Balancer (ALB)
           </span>
-          <span className="text-[10px] text-stone-500">Cross-AZ TLS Termination & Health Probes</span>
+          <span className="text-[10px] text-[#6B6B6B]">Cross-AZ TLS Termination & Health Probes</span>
         </div>
 
-        <div className="text-stone-400 font-mono text-xs">↓ Low-latency internal routing</div>
+        <div className="text-neutral-400 font-mono text-xs">↓ Low-latency internal routing</div>
 
         {/* Region with 2 AZs */}
-        <div className="w-full rounded-2xl border-2 border-dashed border-stone-300 bg-stone-50/60 p-4">
-          <div className="font-mono text-xs font-bold text-stone-700 mb-3 text-center">
+        <div className="w-full rounded-2xl border-2 border-dashed border-[#D4D4D8] bg-[#FAFAFA]/60 p-4">
+          <div className="font-mono text-xs font-bold text-[#555555] mb-3 text-center">
             Cloud Region (VPC with Multi-AZ Subnets)
           </div>
 
           <div className="grid gap-4 md:grid-cols-2">
             {/* AZ 1 Subnet */}
             <div className="rounded-xl border border-orange-200 bg-white p-4 shadow-sm">
-              <span className="font-mono text-xs font-bold text-[#ea580c] block mb-2">
+              <span className="font-mono text-xs font-bold text-[#C2410C] block mb-2">
                 AZ-1 Failure Domain (Subnet A)
               </span>
               <div className="space-y-2 text-xs">
                 <div className="rounded-lg bg-orange-50 border border-orange-200 p-2 font-mono">
                   App VM 1 (Containerized Microservice)
                 </div>
-                <div className="rounded-lg bg-stone-100 p-2 font-mono text-stone-700">
+                <div className="rounded-lg bg-[#F4F4F5] p-2 font-mono text-[#555555]">
                   Primary Relational Database (Read/Write)
                 </div>
               </div>
@@ -1721,14 +1721,14 @@ function FinalArchitectureDiagram() {
 
             {/* AZ 2 Subnet */}
             <div className="rounded-xl border border-orange-200 bg-white p-4 shadow-sm">
-              <span className="font-mono text-xs font-bold text-[#ea580c] block mb-2">
+              <span className="font-mono text-xs font-bold text-[#C2410C] block mb-2">
                 AZ-2 Failure Domain (Subnet B)
               </span>
               <div className="space-y-2 text-xs">
                 <div className="rounded-lg bg-orange-50 border border-orange-200 p-2 font-mono">
                   App VM 2 (Containerized Microservice)
                 </div>
-                <div className="rounded-lg bg-stone-100 p-2 font-mono text-stone-700">
+                <div className="rounded-lg bg-[#F4F4F5] p-2 font-mono text-[#555555]">
                   Synchronous Standby DB Replica (Auto-failover)
                 </div>
               </div>

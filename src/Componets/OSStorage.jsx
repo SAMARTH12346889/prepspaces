@@ -130,7 +130,7 @@ export default function OSStorage() {
         iops: iops.toLocaleString(),
         throughputMB: `${throughputMB} MB/s`,
         bottleneck: "Legacy AHCI Controller & SATA 6 Gbps Bus Saturation",
-        badgeColor: "bg-blue-100 text-blue-800 border-blue-300",
+        badgeColor: "bg-[#F4F4F5] text-[#111111] border-[#D4D4D8]",
       };
     } else {
       // NVMe PCIe 4.0
@@ -362,7 +362,7 @@ Explanation:
     return <ModuleErrorState track="os" currentModuleId="storage" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col font-sans selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-orange-500 selection:text-white">
 
       {/* Main Container */}
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -373,7 +373,7 @@ return (
       />
 
         {/* Module Header / Hero Banner */}
-        <div className="mb-8 p-6 sm:p-8 rounded-3xl bg-white border border-[#e7e3da] shadow-xs relative overflow-hidden">
+        <div className="mb-8 p-6 sm:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs relative overflow-hidden">
           <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-orange-100/60 via-amber-50/40 to-transparent rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
 
           <div className="relative z-10">
@@ -382,8 +382,8 @@ return (
                 <BookOpen size={12} className="text-orange-600" />
                 Module 14 · Core OS Internals
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-stone-100 text-stone-700 border border-stone-200">
-                <HardDrive size={12} className="text-stone-600" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
+                <HardDrive size={12} className="text-[#555555]" />
                 Block Layer & Hardware
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
@@ -392,40 +392,40 @@ return (
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#18181b]">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#111111]">
               Storage Architecture, I/O Scheduling & Performance
             </h1>
 
-            <p className="mt-3 text-base sm:text-lg text-stone-600 max-w-4xl leading-relaxed">
+            <p className="mt-3 text-base sm:text-lg text-[#555555] max-w-4xl leading-relaxed">
               Master the physical and kernel mechanics of storage: from magnetic rotating platters and NAND flash
               translation layers (FTL) to NVMe multi-queue hardware. Understand Little's Law, Linux block I/O schedulers,
-              DMA, write amplification, and cutting-edge asynchronous interfaces like <code className="font-mono text-sm bg-stone-100 px-1.5 py-0.5 rounded text-orange-700">io_uring</code>.
+              DMA, write amplification, and cutting-edge asynchronous interfaces like <code className="font-mono text-sm bg-[#F4F4F5] px-1.5 py-0.5 rounded text-orange-700">io_uring</code>.
             </p>
 
             {/* Quick Metrics Bar */}
-            <div className="mt-6 pt-6 border-t border-stone-200/80 grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div className="mt-6 pt-6 border-t border-[#E5E5E5]/80 grid grid-cols-2 sm:grid-cols-4 gap-4">
               <div>
-                <div className="text-xs font-mono text-stone-500 uppercase tracking-wider">Lessons Covered</div>
-                <div className="text-base font-bold text-stone-900 mt-0.5">6 Comprehensive Topics</div>
+                <div className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">Lessons Covered</div>
+                <div className="text-base font-bold text-[#111111] mt-0.5">6 Comprehensive Topics</div>
               </div>
               <div>
-                <div className="text-xs font-mono text-stone-500 uppercase tracking-wider">Storage Types</div>
+                <div className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">Storage Types</div>
                 <div className="text-base font-bold text-orange-600 mt-0.5">HDD · SATA SSD · NVMe</div>
               </div>
               <div>
-                <div className="text-xs font-mono text-stone-500 uppercase tracking-wider">Interactive Simulators</div>
-                <div className="text-base font-bold text-stone-900 mt-0.5">4 Visual Engines</div>
+                <div className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">Interactive Simulators</div>
+                <div className="text-base font-bold text-[#111111] mt-0.5">4 Visual Engines</div>
               </div>
               <div>
-                <div className="text-xs font-mono text-stone-500 uppercase tracking-wider">Hands-on Lab</div>
-                <div className="text-base font-bold text-stone-900 mt-0.5">Python io_benchmark.py</div>
+                <div className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">Hands-on Lab</div>
+                <div className="text-base font-bold text-[#111111] mt-0.5">Python io_benchmark.py</div>
               </div>
             </div>
           </div>
         </div>
 
         {/* Tab Switcher Navigation */}
-        <div className="flex border-b border-[#e7e3da] mb-8 space-x-2 sm:space-x-4 overflow-x-auto">
+        <div className="flex border-b border-[#E5E5E5] mb-8 space-x-2 sm:space-x-4 overflow-x-auto">
           {[
             { id: "theory", label: "Curriculum & Lessons", icon: BookOpen },
             { id: "interactive-lab", label: "Interactive Simulators", icon: Sliders },
@@ -441,7 +441,7 @@ return (
                 className={`flex items-center gap-2 py-3 px-4 font-medium text-sm border-b-2 transition-all whitespace-nowrap ${
                   isActive
                     ? "border-orange-600 text-orange-600 font-bold"
-                    : "border-transparent text-stone-600 hover:text-stone-900 hover:border-stone-300"
+                    : "border-transparent text-[#555555] hover:text-[#111111] hover:border-[#D4D4D8]"
                 }`}
               >
                 <Icon size={16} />
@@ -449,7 +449,7 @@ return (
                 {tab.badge && (
                   <span
                     className={`ml-1.5 px-2 py-0.5 text-xs rounded-full font-mono ${
-                      isActive ? "bg-orange-100 text-orange-700" : "bg-stone-100 text-stone-600"
+                      isActive ? "bg-orange-100 text-orange-700" : "bg-[#F4F4F5] text-[#555555]"
                     }`}
                   >
                     {tab.badge}
@@ -466,22 +466,22 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-10">
             {/* Lesson 1: HDDs, SSDs, Flash Storage & NVMe */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 font-bold font-mono">
                   01
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     HDDs, SSDs, Flash Storage & NVMe Fundamentals
                   </h2>
-                  <p className="text-xs font-mono text-stone-500 uppercase tracking-wider">
+                  <p className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">
                     Platters & Actuators · Flash Translation Layer (FTL) · SATA vs NVMe · 6-Stage Request Lifecycle
                   </p>
                 </div>
               </div>
 
-              <div className="prose prose-stone max-w-none text-stone-700 space-y-4 text-sm sm:text-base leading-relaxed">
+              <div className="prose prose-stone max-w-none text-[#555555] space-y-4 text-sm sm:text-base leading-relaxed">
                 <p>
                   Storage media determine the baseline latency and throughput limits of any operating system.
                   Understanding the physical differences between rotating platters and non-volatile NAND flash is
@@ -489,12 +489,12 @@ return (
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <h3 className="text-sm font-bold text-stone-900 flex items-center gap-2 mb-2">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <h3 className="text-sm font-bold text-[#111111] flex items-center gap-2 mb-2">
                       <Clock size={16} className="text-amber-600" />
                       Hard Disk Drives (HDD)
                     </h3>
-                    <ul className="text-xs text-stone-600 space-y-1 list-disc list-inside">
+                    <ul className="text-xs text-[#555555] space-y-1 list-disc list-inside">
                       <li>Magnetic platters spinning at 5400–7200 RPM.</li>
                       <li><strong>Seek time:</strong> Moving actuator arm over track (~4–10 ms).</li>
                       <li><strong>Rotational latency:</strong> Waiting for sector to spin under head (~4 ms).</li>
@@ -502,12 +502,12 @@ return (
                     </ul>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <h3 className="text-sm font-bold text-stone-900 flex items-center gap-2 mb-2">
-                      <HardDrive size={16} className="text-blue-600" />
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <h3 className="text-sm font-bold text-[#111111] flex items-center gap-2 mb-2">
+                      <HardDrive size={16} className="text-[#111111]" />
                       SATA Solid-State Drives
                     </h3>
-                    <ul className="text-xs text-stone-600 space-y-1 list-disc list-inside">
+                    <ul className="text-xs text-[#555555] space-y-1 list-disc list-inside">
                       <li>NAND flash pages (4KB) & erase blocks (2–4MB).</li>
                       <li>Flash Translation Layer (FTL) manages LBA mappings.</li>
                       <li>Bound by legacy SATA/AHCI: single queue, max depth 32.</li>
@@ -515,12 +515,12 @@ return (
                     </ul>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <h3 className="text-sm font-bold text-stone-900 flex items-center gap-2 mb-2">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <h3 className="text-sm font-bold text-[#111111] flex items-center gap-2 mb-2">
                       <Zap size={16} className="text-emerald-600" />
                       NVMe over PCIe
                     </h3>
-                    <ul className="text-xs text-stone-600 space-y-1 list-disc list-inside">
+                    <ul className="text-xs text-[#555555] space-y-1 list-disc list-inside">
                       <li>Designed for modern multicore CPU parallelism.</li>
                       <li>Up to <strong>64,000 submission & completion queues</strong>.</li>
                       <li>Up to 64,000 commands per queue.</li>
@@ -529,50 +529,50 @@ return (
                   </div>
                 </div>
 
-                <h3 className="text-lg font-bold text-stone-900 mt-6">
+                <h3 className="text-lg font-bold text-[#111111] mt-6">
                   The 6-Stage Linux Storage Request Path
                 </h3>
-                <div className="p-5 rounded-2xl bg-[#1e1e24] text-stone-200 font-mono text-xs sm:text-sm space-y-2 border border-stone-800">
+                <div className="p-5 rounded-2xl bg-[#1e1e24] text-neutral-200 font-mono text-xs sm:text-sm space-y-2 border border-[#111111]">
                   <div className="text-amber-300 font-bold">1. Application Layer:</div>
-                  <div className="text-stone-400 pl-4">Issues <code className="text-stone-200">read()</code>, memory-mapped pointer dereference, or submits <code className="text-stone-200">io_uring</code> SQE.</div>
+                  <div className="text-neutral-400 pl-4">Issues <code className="text-neutral-200">read()</code>, memory-mapped pointer dereference, or submits <code className="text-neutral-200">io_uring</code> SQE.</div>
                   <div className="text-amber-300 font-bold">2. VFS & Filesystem:</div>
-                  <div className="text-stone-400 pl-4">Resolves path dentry/inode and translates logical file offsets into block allocation addresses.</div>
+                  <div className="text-neutral-400 pl-4">Resolves path dentry/inode and translates logical file offsets into block allocation addresses.</div>
                   <div className="text-amber-300 font-bold">3. Page Cache & Block Layer:</div>
-                  <div className="text-stone-400 pl-4">Checks RAM cache; if missing, constructs <code className="text-stone-200">struct bio</code> and dispatches to block I/O scheduler.</div>
+                  <div className="text-neutral-400 pl-4">Checks RAM cache; if missing, constructs <code className="text-neutral-200">struct bio</code> and dispatches to block I/O scheduler.</div>
                   <div className="text-amber-300 font-bold">4. Device Driver:</div>
-                  <div className="text-stone-400 pl-4">Programs hardware DMA descriptors and adds entry to submission queue.</div>
+                  <div className="text-neutral-400 pl-4">Programs hardware DMA descriptors and adds entry to submission queue.</div>
                   <div className="text-amber-300 font-bold">5. Storage Controller & Flash:</div>
-                  <div className="text-stone-400 pl-4">FTL resolves physical flash die and executes NAND read via DMA directly into host RAM.</div>
+                  <div className="text-neutral-400 pl-4">FTL resolves physical flash die and executes NAND read via DMA directly into host RAM.</div>
                   <div className="text-amber-300 font-bold">6. Completion & Wakeup:</div>
-                  <div className="text-stone-400 pl-4">Device rings MSI-X interrupt or updates completion queue; kernel marks bio complete and wakes application.</div>
+                  <div className="text-neutral-400 pl-4">Device rings MSI-X interrupt or updates completion queue; kernel marks bio complete and wakes application.</div>
                 </div>
               </div>
             </section>
 
             {/* Lesson 2: I/O Scheduling, Queues, Latency and Throughput */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 font-bold font-mono">
                   02
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     I/O Scheduling, Queues, Latency and Throughput
                   </h2>
-                  <p className="text-xs font-mono text-stone-500 uppercase tracking-wider">
+                  <p className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">
                     Little's Law · Queue Depth Trade-offs · Linux Schedulers: none, mq-deadline, bfq, kyber
                   </p>
                 </div>
               </div>
 
-              <div className="prose prose-stone max-w-none text-stone-700 space-y-4 text-sm sm:text-base leading-relaxed">
+              <div className="prose prose-stone max-w-none text-[#555555] space-y-4 text-sm sm:text-base leading-relaxed">
                 <p>
                   Storage performance requires balancing throughput against latency. Under <strong>Little's Law</strong>:
                 </p>
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 font-mono text-xs sm:text-sm text-stone-800">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs sm:text-sm text-[#111111]">
                   L = λ · W
                   <br />
-                  <span className="text-xs text-stone-600 font-sans">
+                  <span className="text-xs text-[#555555] font-sans">
                     Where <strong>L</strong> is average queue depth, <strong>λ</strong> is throughput arrival rate (IOPS), and <strong>W</strong> is average request latency.
                   </span>
                 </div>
@@ -582,31 +582,31 @@ return (
                   tail latency (p95 / p99) to skyrocket!
                 </p>
 
-                <h3 className="text-lg font-bold text-stone-900 mt-6">
+                <h3 className="text-lg font-bold text-[#111111] mt-6">
                   Linux Block I/O Schedulers
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-4">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <div className="font-bold text-sm text-stone-900 font-mono">none</div>
-                    <p className="text-xs text-stone-600 mt-1">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="font-bold text-sm text-[#111111] font-mono">none</div>
+                    <p className="text-xs text-[#555555] mt-1">
                       Direct passthrough. Bypasses OS software queueing entirely. The default and recommended scheduler for NVMe SSDs.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <div className="font-bold text-sm text-stone-900 font-mono">mq-deadline</div>
-                    <p className="text-xs text-stone-600 mt-1">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="font-bold text-sm text-[#111111] font-mono">mq-deadline</div>
+                    <p className="text-xs text-[#555555] mt-1">
                       Sorts requests by LBA but enforces hard deadlines (e.g. 500ms read deadline) to prevent starvation.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <div className="font-bold text-sm text-stone-900 font-mono">bfq (Budget Fair Queueing)</div>
-                    <p className="text-xs text-stone-600 mt-1">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="font-bold text-sm text-[#111111] font-mono">bfq (Budget Fair Queueing)</div>
+                    <p className="text-xs text-[#555555] mt-1">
                       Emphasizes proportional fairness and desktop interactive responsiveness, especially on slow rotational drives.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <div className="font-bold text-sm text-stone-900 font-mono">kyber</div>
-                    <p className="text-xs text-stone-600 mt-1">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="font-bold text-sm text-[#111111] font-mono">kyber</div>
+                    <p className="text-xs text-[#555555] mt-1">
                       Self-tuning latency-target scheduler designed specifically for fast flash storage devices.
                     </p>
                   </div>
@@ -615,44 +615,44 @@ return (
             </section>
 
             {/* Lesson 3: Interrupts, Polling and DMA */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 font-bold font-mono">
                   03
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Interrupt-Driven I/O, Polling and Direct Memory Access (DMA)
                   </h2>
-                  <p className="text-xs font-mono text-stone-500 uppercase tracking-wider">
+                  <p className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">
                     Hardware IRQ · Busy Polling · Bus Mastering · Driver Responsibilities
                   </p>
                 </div>
               </div>
 
-              <div className="prose prose-stone max-w-none text-stone-700 space-y-4 text-sm sm:text-base leading-relaxed">
+              <div className="prose prose-stone max-w-none text-[#555555] space-y-4 text-sm sm:text-base leading-relaxed">
                 <p>
                   How the CPU and storage device coordinate completion fundamentally dictates execution efficiency:
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-4">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <div className="font-bold text-sm text-stone-900 mb-1">Interrupt-Driven I/O</div>
-                    <p className="text-xs text-stone-600">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="font-bold text-sm text-[#111111] mb-1">Interrupt-Driven I/O</div>
+                    <p className="text-xs text-[#555555]">
                       The device fires an electrical interrupt (MSI-X) upon completion. CPU saves context and runs kernel handler.
                       Frees CPU for other tasks, but incurs interrupt and context-switch latency (~2–5 µs).
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <div className="font-bold text-sm text-stone-900 mb-1">Polling (Busy Waiting)</div>
-                    <p className="text-xs text-stone-600">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="font-bold text-sm text-[#111111] mb-1">Polling (Busy Waiting)</div>
+                    <p className="text-xs text-[#555555]">
                       CPU continuously loops checking the NVMe completion ring. Delivers lowest possible latency (sub-microsecond),
                       but consumes 100% of a CPU core while waiting.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <div className="font-bold text-sm text-stone-900 mb-1">Direct Memory Access (DMA)</div>
-                    <p className="text-xs text-stone-600">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="font-bold text-sm text-[#111111] mb-1">Direct Memory Access (DMA)</div>
+                    <p className="text-xs text-[#555555]">
                       Device transfers blocks directly to/from host RAM via PCIe bus mastering. CPU sets up scatter-gather lists
                       and never touches individual bytes.
                     </p>
@@ -662,47 +662,47 @@ return (
             </section>
 
             {/* Lesson 4: Blocking, Non-Blocking and Async I/O */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 font-bold font-mono">
                   04
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Blocking, Non-Blocking and Asynchronous I/O (io_uring)
                   </h2>
-                  <p className="text-xs font-mono text-stone-500 uppercase tracking-wider">
+                  <p className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">
                     read() vs epoll vs io_uring Ring Buffers · Zero-Syscall Submissions
                   </p>
                 </div>
               </div>
 
-              <div className="prose prose-stone max-w-none text-stone-700 space-y-4 text-sm sm:text-base leading-relaxed">
+              <div className="prose prose-stone max-w-none text-[#555555] space-y-4 text-sm sm:text-base leading-relaxed">
                 <div className="overflow-x-auto my-6">
-                  <table className="min-w-full text-xs sm:text-sm border border-stone-200 rounded-xl overflow-hidden">
-                    <thead className="bg-stone-100 text-stone-900 font-bold font-mono">
+                  <table className="min-w-full text-xs sm:text-sm border border-[#E5E5E5] rounded-xl overflow-hidden">
+                    <thead className="bg-[#F4F4F5] text-[#111111] font-bold font-mono">
                       <tr>
-                        <th className="py-2.5 px-3 text-left border-b border-stone-200">I/O Model</th>
-                        <th className="py-2.5 px-3 text-left border-b border-stone-200">Thread State During I/O</th>
-                        <th className="py-2.5 px-3 text-left border-b border-stone-200">Common Use Case</th>
-                        <th className="py-2.5 px-3 text-left border-b border-stone-200">Limitation</th>
+                        <th className="py-2.5 px-3 text-left border-b border-[#E5E5E5]">I/O Model</th>
+                        <th className="py-2.5 px-3 text-left border-b border-[#E5E5E5]">Thread State During I/O</th>
+                        <th className="py-2.5 px-3 text-left border-b border-[#E5E5E5]">Common Use Case</th>
+                        <th className="py-2.5 px-3 text-left border-b border-[#E5E5E5]">Limitation</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200 text-stone-700">
-                      <tr className="hover:bg-stone-50">
-                        <td className="py-2.5 px-3 font-bold text-stone-900 font-mono">Blocking (read/write)</td>
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
+                      <tr className="hover:bg-[#FAFAFA]">
+                        <td className="py-2.5 px-3 font-bold text-[#111111] font-mono">Blocking (read/write)</td>
                         <td className="py-2.5 px-3">Sleeps in uninterruptible disk sleep (<code className="font-mono">D</code> state)</td>
                         <td className="py-2.5 px-3">Simple CLI tools, sequential file pipelines</td>
                         <td className="py-2.5 px-3 text-rose-600">Requires 1 OS thread per concurrent operation</td>
                       </tr>
-                      <tr className="hover:bg-stone-50">
-                        <td className="py-2.5 px-3 font-bold text-stone-900 font-mono">Non-blocking (epoll)</td>
+                      <tr className="hover:bg-[#FAFAFA]">
+                        <td className="py-2.5 px-3 font-bold text-[#111111] font-mono">Non-blocking (epoll)</td>
                         <td className="py-2.5 px-3">Returns immediately with EAGAIN if not ready</td>
                         <td className="py-2.5 px-3">Network servers (Nginx, Node.js)</td>
                         <td className="py-2.5 px-3 text-amber-700">Does not work reliably for disk files in Linux!</td>
                       </tr>
-                      <tr className="hover:bg-stone-50">
-                        <td className="py-2.5 px-3 font-bold text-stone-900 font-mono">io_uring</td>
+                      <tr className="hover:bg-[#FAFAFA]">
+                        <td className="py-2.5 px-3 font-bold text-[#111111] font-mono">io_uring</td>
                         <td className="py-2.5 px-3 font-semibold text-emerald-700">Submits to ring buffer in shared memory</td>
                         <td className="py-2.5 px-3 font-semibold text-emerald-700">Modern databases, high-throughput storage engines</td>
                         <td className="py-2.5 px-3">Requires Linux kernel 5.1+ and careful memory safety</td>
@@ -721,31 +721,31 @@ return (
             </section>
 
             {/* Lesson 5: Write Amplification and Flash Lifespan */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 font-bold font-mono">
                   05
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-stone-900">
+                  <h2 className="text-2xl font-bold text-[#111111]">
                     Write Amplification, Flash Garbage Collection and TRIM
                   </h2>
-                  <p className="text-xs font-mono text-stone-500 uppercase tracking-wider">
+                  <p className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">
                     Pages vs Erase Blocks · Write Amplification Factor (WAF) · TRIM / Discard · Durability Flushes
                   </p>
                 </div>
               </div>
 
-              <div className="prose prose-stone max-w-none text-stone-700 space-y-4 text-sm sm:text-base leading-relaxed">
+              <div className="prose prose-stone max-w-none text-[#555555] space-y-4 text-sm sm:text-base leading-relaxed">
                 <p>
                   In NAND flash memory, <strong>reads and writes happen in 4KB pages</strong>, but <strong>erasing can only be done in whole blocks (2–4MB)</strong>.
                   A page cannot be rewritten until its containing block is erased.
                 </p>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs sm:text-sm font-mono text-stone-800 space-y-1">
-                  <div className="font-bold text-stone-900 font-sans">Write Amplification Factor (WAF) Formula:</div>
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm font-mono text-[#111111] space-y-1">
+                  <div className="font-bold text-[#111111] font-sans">Write Amplification Factor (WAF) Formula:</div>
                   <div>WAF = Physical Bytes Written by Controller / Host Bytes Requested</div>
-                  <div className="text-stone-500 text-[11px] font-sans mt-2">
+                  <div className="text-[#6B6B6B] text-[11px] font-sans mt-2">
                     A WAF of 2.0 means the SSD burns twice as much physical flash endurance as requested, cutting drive lifespan in half!
                   </div>
                 </div>
@@ -766,17 +766,17 @@ return (
             </section>
 
             {/* Lesson 6 & Lab: Practical Python io_benchmark */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center justify-between gap-4 mb-4">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 font-bold font-mono">
                     06
                   </div>
                   <div>
-                    <h2 className="text-2xl font-bold text-stone-900">
+                    <h2 className="text-2xl font-bold text-[#111111]">
                       Practical Lab: Benchmark File Operations (io_benchmark.py)
                     </h2>
-                    <p className="text-xs font-mono text-stone-500 uppercase tracking-wider">
+                    <p className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">
                       Throughput vs Latency · Chunk Size Impact · The Cost of fsync() · iostat Analysis
                     </p>
                   </div>
@@ -853,14 +853,14 @@ if __name__ == "__main__":
     run_benchmark(args.size_mib, args.chunk_kib, args.sync_each)`
                     )
                   }
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-medium rounded-xl bg-stone-100 text-stone-700 hover:bg-stone-200 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-medium rounded-xl bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5] transition-colors"
                 >
                   {copiedCodeId === "python-bench-script" ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
                   <span>{copiedCodeId === "python-bench-script" ? "Copied" : "Copy Benchmark Code"}</span>
                 </button>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#1e1e24] text-stone-200 font-mono text-xs overflow-x-auto border border-stone-800">
+              <div className="p-4 rounded-2xl bg-[#1e1e24] text-neutral-200 font-mono text-xs overflow-x-auto border border-[#111111]">
                 <pre>{`# Run the 4 Experiments:
 python3 io_benchmark.py --size-mib 64 --chunk-kib 4       # Exp A: Small chunks (high syscall overhead)
 python3 io_benchmark.py --size-mib 64 --chunk-kib 64      # Exp B: Medium chunks
@@ -877,24 +877,24 @@ python3 io_benchmark.py --size-mib 16 --chunk-kib 256 --sync-each  # Exp D: Sync
         {activeTab === "interactive-lab" && (
           <div className="space-y-10">
             {/* Interactive Engine 1: Storage Medium Latency & Physics Simulator */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-stone-200">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900 flex items-center gap-2">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111] flex items-center gap-2">
                     <HardDrive className="text-orange-600" size={24} />
                     Storage Medium Latency & Hardware Physics Simulator
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-500 mt-0.5">
+                  <p className="text-xs sm:text-sm text-[#6B6B6B] mt-0.5">
                     Compare mechanical HDD head latency against SATA SSD and NVMe PCIe 4.0 flash across access patterns.
                   </p>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <div className="grid grid-cols-2 gap-1 bg-stone-100 p-1 rounded-xl">
+                  <div className="grid grid-cols-2 gap-1 bg-[#F4F4F5] p-1 rounded-xl">
                     <button
                       onClick={() => setAccessPattern("random")}
                       className={`px-3 py-1.5 text-xs font-mono font-bold rounded-lg transition-all ${
-                        accessPattern === "random" ? "bg-white text-orange-600 shadow-2xs" : "text-stone-600"
+                        accessPattern === "random" ? "bg-white text-orange-600 shadow-2xs" : "text-[#555555]"
                       }`}
                     >
                       Random 4KB
@@ -902,7 +902,7 @@ python3 io_benchmark.py --size-mib 16 --chunk-kib 256 --sync-each  # Exp D: Sync
                     <button
                       onClick={() => setAccessPattern("sequential")}
                       className={`px-3 py-1.5 text-xs font-mono font-bold rounded-lg transition-all ${
-                        accessPattern === "sequential" ? "bg-white text-orange-600 shadow-2xs" : "text-stone-600"
+                        accessPattern === "sequential" ? "bg-white text-orange-600 shadow-2xs" : "text-[#555555]"
                       }`}
                     >
                       Sequential 1MB
@@ -924,11 +924,11 @@ python3 io_benchmark.py --size-mib 16 --chunk-kib 256 --sync-each  # Exp D: Sync
                     className={`p-4 rounded-2xl border transition-all cursor-pointer ${
                       storageMedium === item.id
                         ? "bg-white border-orange-500 ring-2 ring-orange-200 shadow-xs"
-                        : "bg-stone-50 border-stone-200 hover:bg-stone-100"
+                        : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                     }`}
                   >
-                    <div className="font-bold text-sm text-stone-900">{item.name}</div>
-                    <div className="text-xs text-stone-500 font-mono mt-0.5">{item.sub}</div>
+                    <div className="font-bold text-sm text-[#111111]">{item.name}</div>
+                    <div className="text-xs text-[#6B6B6B] font-mono mt-0.5">{item.sub}</div>
                   </div>
                 ))}
               </div>
@@ -946,39 +946,39 @@ python3 io_benchmark.py --size-mib 16 --chunk-kib 256 --sync-each  # Exp D: Sync
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 my-4 font-mono">
                   <div>
-                    <div className="text-[10px] text-stone-500 uppercase">Mechanical Seek:</div>
-                    <div className="text-lg font-black text-stone-900">{storagePhysics.seekTime}</div>
+                    <div className="text-[10px] text-[#6B6B6B] uppercase">Mechanical Seek:</div>
+                    <div className="text-lg font-black text-[#111111]">{storagePhysics.seekTime}</div>
                   </div>
                   <div>
-                    <div className="text-[10px] text-stone-500 uppercase">Rotational Latency:</div>
-                    <div className="text-lg font-black text-stone-900">{storagePhysics.rotLatency}</div>
+                    <div className="text-[10px] text-[#6B6B6B] uppercase">Rotational Latency:</div>
+                    <div className="text-lg font-black text-[#111111]">{storagePhysics.rotLatency}</div>
                   </div>
                   <div>
-                    <div className="text-[10px] text-stone-500 uppercase">Total Access Latency:</div>
+                    <div className="text-[10px] text-[#6B6B6B] uppercase">Total Access Latency:</div>
                     <div className="text-xl font-black text-orange-600">{storagePhysics.totalLatencyMs} ms ({storagePhysics.totalLatencyUs} µs)</div>
                   </div>
                   <div>
-                    <div className="text-[10px] text-stone-500 uppercase">Throughput & IOPS:</div>
-                    <div className="text-lg font-black text-stone-900">{storagePhysics.iops} IOPS</div>
-                    <div className="text-xs text-stone-600">{storagePhysics.throughputMB}</div>
+                    <div className="text-[10px] text-[#6B6B6B] uppercase">Throughput & IOPS:</div>
+                    <div className="text-lg font-black text-[#111111]">{storagePhysics.iops} IOPS</div>
+                    <div className="text-xs text-[#555555]">{storagePhysics.throughputMB}</div>
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-black/10 text-xs sm:text-sm font-sans text-stone-800">
+                <div className="pt-3 border-t border-black/10 text-xs sm:text-sm font-sans text-[#111111]">
                   <strong>Primary Architectural Bottleneck: </strong>{storagePhysics.bottleneck}
                 </div>
               </div>
             </section>
 
             {/* Interactive Engine 2: Little's Law & Queue Depth Latency Calculator */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-3 mb-6 pb-4 border-b border-stone-200">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-3 mb-6 pb-4 border-b border-[#E5E5E5]">
                 <Gauge className="text-orange-600" size={24} />
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                     Little's Law & Queue Depth Latency Calculator
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-500 mt-0.5">
+                  <p className="text-xs sm:text-sm text-[#6B6B6B] mt-0.5">
                     Observe the fundamental trade-off: deeper queues saturate hardware throughput, but excessive queue depth causes queueing latency explosion.
                   </p>
                 </div>
@@ -987,7 +987,7 @@ python3 io_benchmark.py --size-mib 16 --chunk-kib 256 --sync-each  # Exp D: Sync
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="space-y-5">
                   <div>
-                    <div className="flex justify-between text-xs font-mono font-bold text-stone-700 mb-2">
+                    <div className="flex justify-between text-xs font-mono font-bold text-[#555555] mb-2">
                       <span>Request Throughput Arrival Rate (λ):</span>
                       <span className="text-orange-600">{littlesLawMetrics.lambda} IOPS</span>
                     </div>
@@ -1003,9 +1003,9 @@ python3 io_benchmark.py --size-mib 16 --chunk-kib 256 --sync-each  # Exp D: Sync
                   </div>
 
                   <div>
-                    <div className="flex justify-between text-xs font-mono font-bold text-stone-700 mb-2">
+                    <div className="flex justify-between text-xs font-mono font-bold text-[#555555] mb-2">
                       <span>Active Queue Depth (L):</span>
-                      <span className="text-blue-600">{configuredQueueDepth} Outstanding Commands</span>
+                      <span className="text-[#111111]">{configuredQueueDepth} Outstanding Commands</span>
                     </div>
                     <input
                       type="range"
@@ -1014,26 +1014,26 @@ python3 io_benchmark.py --size-mib 16 --chunk-kib 256 --sync-each  # Exp D: Sync
                       step={1}
                       value={configuredQueueDepth}
                       onChange={(e) => setConfiguredQueueDepth(parseInt(e.target.value, 10))}
-                      className="w-full accent-blue-600 cursor-pointer"
+                      className="w-full accent-[#111111] cursor-pointer"
                     />
                   </div>
                 </div>
 
                 <div className={`p-6 rounded-2xl border flex flex-col justify-between ${littlesLawMetrics.isCongested ? "bg-rose-50 border-rose-300" : "bg-emerald-50 border-emerald-300"}`}>
                   <div>
-                    <div className="text-xs font-mono font-bold uppercase text-stone-600 mb-1">
+                    <div className="text-xs font-mono font-bold uppercase text-[#555555] mb-1">
                       Little's Law Average Latency (W = L / λ)
                     </div>
-                    <div className="text-3xl font-black font-mono text-stone-900 my-1">
+                    <div className="text-3xl font-black font-mono text-[#111111] my-1">
                       {littlesLawMetrics.avgTimeInSystemMs} ms ({littlesLawMetrics.avgTimeInSystemUs} µs)
                     </div>
-                    <div className="text-xs font-mono text-stone-600 mt-2 space-y-1">
+                    <div className="text-xs font-mono text-[#555555] mt-2 space-y-1">
                       <div>Device Hardware Processing: 35 µs</div>
                       <div>Queueing Wait Delay: <strong className={littlesLawMetrics.isCongested ? "text-rose-600" : "text-emerald-700"}>{littlesLawMetrics.queueingDelayUs} µs</strong></div>
                     </div>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-black/10 text-xs sm:text-sm font-sans text-stone-800">
+                  <div className="mt-4 pt-3 border-t border-black/10 text-xs sm:text-sm font-sans text-[#111111]">
                     {littlesLawMetrics.isCongested
                       ? "⚠ Queue congestion warning: requests are spending more time waiting in the queue buffer than being processed by the storage controller!"
                       : "✓ Optimal queue depth: parallel channels are utilized with negligible queueing wait delay."}
@@ -1043,14 +1043,14 @@ python3 io_benchmark.py --size-mib 16 --chunk-kib 256 --sync-each  # Exp D: Sync
             </section>
 
             {/* Interactive Engine 3: Write Amplification & FTL Garbage Collection */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-3 mb-6 pb-4 border-b border-stone-200">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-3 mb-6 pb-4 border-b border-[#E5E5E5]">
                 <Zap className="text-orange-600" size={24} />
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                     Flash Translation Layer (FTL) & Write Amplification Visualizer
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-500 mt-0.5">
+                  <p className="text-xs sm:text-sm text-[#6B6B6B] mt-0.5">
                     See how random small writes and low over-provisioning trigger aggressive garbage collection and accelerate SSD cell wear.
                   </p>
                 </div>
@@ -1059,7 +1059,7 @@ python3 io_benchmark.py --size-mib 16 --chunk-kib 256 --sync-each  # Exp D: Sync
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="space-y-5">
                   <div>
-                    <div className="flex justify-between text-xs font-mono font-bold text-stone-700 mb-2">
+                    <div className="flex justify-between text-xs font-mono font-bold text-[#555555] mb-2">
                       <span>Random Small Write Mix:</span>
                       <span className="text-orange-600">{randomWritePercent}% Random (4KB)</span>
                     </div>
@@ -1075,9 +1075,9 @@ python3 io_benchmark.py --size-mib 16 --chunk-kib 256 --sync-each  # Exp D: Sync
                   </div>
 
                   <div>
-                    <div className="flex justify-between text-xs font-mono font-bold text-stone-700 mb-2">
+                    <div className="flex justify-between text-xs font-mono font-bold text-[#555555] mb-2">
                       <span>SSD Factory Over-Provisioning:</span>
-                      <span className="text-blue-600">{overProvisioningPercent}% Reserved Capacity</span>
+                      <span className="text-[#111111]">{overProvisioningPercent}% Reserved Capacity</span>
                     </div>
                     <input
                       type="range"
@@ -1086,9 +1086,9 @@ python3 io_benchmark.py --size-mib 16 --chunk-kib 256 --sync-each  # Exp D: Sync
                       step={7}
                       value={overProvisioningPercent}
                       onChange={(e) => setOverProvisioningPercent(parseInt(e.target.value, 10))}
-                      className="w-full accent-blue-600 cursor-pointer"
+                      className="w-full accent-[#111111] cursor-pointer"
                     />
-                    <div className="text-[11px] text-stone-500 mt-1">
+                    <div className="text-[11px] text-[#6B6B6B] mt-1">
                       7% (Consumer SSD) vs 28% (Enterprise Data Center SSD)
                     </div>
                   </div>
@@ -1096,13 +1096,13 @@ python3 io_benchmark.py --size-mib 16 --chunk-kib 256 --sync-each  # Exp D: Sync
 
                 <div className={`p-6 rounded-2xl border flex flex-col justify-between ${writeAmplificationMetrics.badgeColor}`}>
                   <div>
-                    <div className="text-xs font-mono font-bold uppercase text-stone-700 mb-1">
+                    <div className="text-xs font-mono font-bold uppercase text-[#555555] mb-1">
                       Write Amplification Factor (WAF)
                     </div>
-                    <div className="text-3xl font-black font-mono text-stone-900 my-1">
+                    <div className="text-3xl font-black font-mono text-[#111111] my-1">
                       {writeAmplificationMetrics.waf}x Multiplier
                     </div>
-                    <p className="text-xs sm:text-sm text-stone-800 mt-2 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#111111] mt-2 leading-relaxed">
                       Writing <strong>{writeAmplificationMetrics.hostGiB} GiB</strong> of user data causes the SSD to physically write <strong>{writeAmplificationMetrics.physicalGiB} GiB</strong> into NAND cells (+{writeAmplificationMetrics.wastedFlashWear}% excess wear)!
                     </p>
                   </div>
@@ -1115,15 +1115,15 @@ python3 io_benchmark.py --size-mib 16 --chunk-kib 256 --sync-each  # Exp D: Sync
             </section>
 
             {/* Interactive Engine 4: Terminal Simulation Sandbox */}
-            <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center justify-between gap-4 mb-4 pb-4 border-b border-stone-200">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center justify-between gap-4 mb-4 pb-4 border-b border-[#E5E5E5]">
                 <div className="flex items-center gap-2">
                   <Terminal className="text-orange-600" size={22} />
-                  <h2 className="text-lg sm:text-xl font-bold text-stone-900">
+                  <h2 className="text-lg sm:text-xl font-bold text-[#111111]">
                     Linux Storage & I/O Terminal Shell Emulation
                   </h2>
                 </div>
-                <div className="text-xs font-mono text-stone-500">Live Emulated Output</div>
+                <div className="text-xs font-mono text-[#6B6B6B]">Live Emulated Output</div>
               </div>
 
               {/* Command Presets */}
@@ -1140,8 +1140,8 @@ python3 io_benchmark.py --size-mib 16 --chunk-kib 256 --sync-each  # Exp D: Sync
                     onClick={() => setTerminalCommand(cmd)}
                     className={`px-3 py-1.5 rounded-xl font-mono text-xs transition-colors ${
                       terminalCommand === cmd
-                        ? "bg-stone-900 text-orange-400 font-bold"
-                        : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                        ? "bg-[#111111] text-orange-400 font-bold"
+                        : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     $ {cmd.split(" ")[0]} {cmd.split(" ")[1] || ""}...
@@ -1149,15 +1149,15 @@ python3 io_benchmark.py --size-mib 16 --chunk-kib 256 --sync-each  # Exp D: Sync
                 ))}
               </div>
 
-              <div className="rounded-2xl bg-[#1e1e24] text-stone-200 p-5 font-mono text-xs sm:text-sm overflow-x-auto border border-stone-800 shadow-inner">
-                <div className="flex items-center gap-2 text-stone-400 pb-3 mb-3 border-b border-stone-800">
+              <div className="rounded-2xl bg-[#1e1e24] text-neutral-200 p-5 font-mono text-xs sm:text-sm overflow-x-auto border border-[#111111] shadow-inner">
+                <div className="flex items-center gap-2 text-neutral-400 pb-3 mb-3 border-b border-[#111111]">
                   <div className="w-2.5 h-2.5 rounded-full bg-rose-500" />
                   <div className="w-2.5 h-2.5 rounded-full bg-amber-500" />
                   <div className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-                  <span className="ml-2 text-xs text-stone-300">bash — student@storage-node: ~</span>
+                  <span className="ml-2 text-xs text-neutral-300">bash — student@storage-node: ~</span>
                 </div>
                 <div className="text-emerald-400 font-bold mb-2">$ {terminalCommand}</div>
-                <pre className="text-stone-300 leading-relaxed whitespace-pre-wrap">{terminalOutput}</pre>
+                <pre className="text-neutral-300 leading-relaxed whitespace-pre-wrap">{terminalOutput}</pre>
               </div>
             </section>
           </div>
@@ -1167,22 +1167,22 @@ python3 io_benchmark.py --size-mib 16 --chunk-kib 256 --sync-each  # Exp D: Sync
         {/* TAB 3: MASTERY CHECKLIST                                              */}
         {/* ===================================================================== */}
         {activeTab === "checklist" && (
-          <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-stone-200">
+          <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <h2 className="text-2xl font-bold text-stone-900 flex items-center gap-2">
+                <h2 className="text-2xl font-bold text-[#111111] flex items-center gap-2">
                   <CheckCircle2 className="text-emerald-600" size={24} />
                   Module 14 Storage Engineering Competency Checklist
                 </h2>
-                <p className="text-sm text-stone-500 mt-1">
+                <p className="text-sm text-[#6B6B6B] mt-1">
                   Track your mastery across block layers, NVMe parallel queues, I/O scheduling, and performance benchmarking.
                 </p>
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-sm font-mono font-bold text-stone-700">
+                <span className="text-sm font-mono font-bold text-[#555555]">
                   {completedChecklistCount} / 8 Completed
                 </span>
-                <div className="w-32 h-2.5 bg-stone-100 rounded-full overflow-hidden border border-stone-200">
+                <div className="w-32 h-2.5 bg-[#F4F4F5] rounded-full overflow-hidden border border-[#E5E5E5]">
                   <div
                     className="h-full bg-emerald-500 transition-all duration-300"
                     style={{ width: `${(completedChecklistCount / 8) * 100}%` }}
@@ -1242,19 +1242,19 @@ python3 io_benchmark.py --size-mib 16 --chunk-kib 256 --sync-each  # Exp D: Sync
                     className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-start gap-3.5 ${
                       isChecked
                         ? "bg-emerald-50/60 border-emerald-300 ring-1 ring-emerald-200"
-                        : "bg-stone-50 border-stone-200 hover:bg-stone-100"
+                        : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                     }`}
                   >
                     <div
                       className={`mt-0.5 w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition-colors ${
-                        isChecked ? "bg-emerald-600 text-white" : "border border-stone-300 bg-white"
+                        isChecked ? "bg-emerald-600 text-white" : "border border-[#D4D4D8] bg-white"
                       }`}
                     >
                       {isChecked && <Check size={14} />}
                     </div>
                     <div>
-                      <div className="font-bold text-sm text-stone-900">{item.title}</div>
-                      <div className="text-xs text-stone-600 mt-1 leading-relaxed">{item.desc}</div>
+                      <div className="font-bold text-sm text-[#111111]">{item.title}</div>
+                      <div className="text-xs text-[#555555] mt-1 leading-relaxed">{item.desc}</div>
                     </div>
                   </div>
                 );
@@ -1267,21 +1267,21 @@ python3 io_benchmark.py --size-mib 16 --chunk-kib 256 --sync-each  # Exp D: Sync
         {/* TAB 4: KNOWLEDGE CHECK QUIZ                                           */}
         {/* ===================================================================== */}
         {activeTab === "quiz" && (
-          <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs">
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-stone-200">
+          <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <h2 className="text-2xl font-bold text-stone-900 flex items-center gap-2">
+                <h2 className="text-2xl font-bold text-[#111111] flex items-center gap-2">
                   <HelpCircle className="text-orange-600" size={24} />
                   Module 14 Knowledge Check
                 </h2>
-                <p className="text-sm text-stone-500 mt-1">
+                <p className="text-sm text-[#6B6B6B] mt-1">
                   Evaluate your understanding of HDDs, SSDs, Little's Law, queue depth, DMA, and storage benchmarking.
                 </p>
               </div>
 
               {showQuizResults ? (
                 <div className="flex items-center gap-3">
-                  <div className="text-sm font-mono font-bold text-stone-800">
+                  <div className="text-sm font-mono font-bold text-[#111111]">
                     Score:{" "}
                     <strong
                       className={
@@ -1300,7 +1300,7 @@ python3 io_benchmark.py --size-mib 16 --chunk-kib 256 --sync-each  # Exp D: Sync
                       setQuizAnswers({});
                       setShowQuizResults(false);
                     }}
-                    className="px-3.5 py-1.5 text-xs font-mono font-bold rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 transition-colors"
+                    className="px-3.5 py-1.5 text-xs font-mono font-bold rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5] transition-colors"
                   >
                     Retake Quiz
                   </button>
@@ -1330,11 +1330,11 @@ python3 io_benchmark.py --size-mib 16 --chunk-kib 256 --sync-each  # Exp D: Sync
                         ? isCorrect
                           ? "bg-emerald-50/50 border-emerald-200"
                           : "bg-rose-50/50 border-rose-200"
-                        : "bg-stone-50 border-stone-200"
+                        : "bg-[#FAFAFA] border-[#E5E5E5]"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-4 mb-3">
-                      <h3 className="text-sm sm:text-base font-bold text-stone-900">
+                      <h3 className="text-sm sm:text-base font-bold text-[#111111]">
                         {idx + 1}. {q.question}
                       </h3>
                       {isSubmitted && (
@@ -1352,7 +1352,7 @@ python3 io_benchmark.py --size-mib 16 --chunk-kib 256 --sync-each  # Exp D: Sync
                       {q.options.map((option, optIdx) => {
                         const isChosen = selectedOption === optIdx;
                         let optionStyle =
-                          "bg-white border-stone-200 hover:border-stone-300 text-stone-800";
+                          "bg-white border-[#E5E5E5] hover:border-[#D4D4D8] text-[#111111]";
 
                         if (isSubmitted) {
                           if (optIdx === q.correct) {
@@ -1360,7 +1360,7 @@ python3 io_benchmark.py --size-mib 16 --chunk-kib 256 --sync-each  # Exp D: Sync
                           } else if (isChosen && !isCorrect) {
                             optionStyle = "bg-rose-100/80 border-rose-400 text-rose-900";
                           } else {
-                            optionStyle = "bg-white/60 border-stone-200 text-stone-500 opacity-60";
+                            optionStyle = "bg-white/60 border-[#E5E5E5] text-[#6B6B6B] opacity-60";
                           }
                         } else if (isChosen) {
                           optionStyle = "bg-orange-50 border-orange-500 ring-2 ring-orange-200 text-orange-900 font-medium";
@@ -1382,8 +1382,8 @@ python3 io_benchmark.py --size-mib 16 --chunk-kib 256 --sync-each  # Exp D: Sync
                     </div>
 
                     {isSubmitted && (
-                      <div className="mt-4 p-3 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm text-stone-700 leading-relaxed">
-                        <strong className="text-stone-900">Explanation: </strong>
+                      <div className="mt-4 p-3 rounded-xl bg-white border border-[#E5E5E5] text-xs sm:text-sm text-[#555555] leading-relaxed">
+                        <strong className="text-[#111111]">Explanation: </strong>
                         {q.explanation}
                       </div>
                     )}
@@ -1395,10 +1395,10 @@ python3 io_benchmark.py --size-mib 16 --chunk-kib 256 --sync-each  # Exp D: Sync
         )}
 
         {/* Footer Navigation Bar */}
-        <div className="module-footer-nav mt-12 pt-6 border-t border-[#e7e3da] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="module-footer-nav mt-12 pt-6 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/os/filesystems")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-stone-300 bg-white text-stone-700 hover:bg-stone-50 font-medium text-sm transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-[#D4D4D8] bg-white text-[#555555] hover:bg-[#FAFAFA] font-medium text-sm transition-colors"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 13 (Filesystems & Storage Architecture)</span>
@@ -1406,7 +1406,7 @@ python3 io_benchmark.py --size-mib 16 --chunk-kib 256 --sync-each  # Exp D: Sync
 
           <button
             onClick={() => navigate("/learning/os/ipc")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#ea580c] hover:bg-[#ea580c]/90 text-white font-medium text-sm transition-colors shadow-xs"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#C2410C] hover:bg-[#C2410C]/90 text-white font-medium text-sm transition-colors shadow-xs"
           >
             <span>Next: Module 15 (IPC, Pipes & Shared Memory)</span>
             <ArrowRight size={16} />

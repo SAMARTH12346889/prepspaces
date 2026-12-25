@@ -179,7 +179,7 @@ export default function CybersecurityOWASPTop10() {
     return <ModuleErrorState track="cybersecurity" currentModuleId="owasp-top-10" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] relative overflow-hidden selection:bg-[#ea580c] selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] relative overflow-hidden selection:bg-[#C2410C] selection:text-white">
       {/* Ambient background glows */}
       <div className="pointer-events-none absolute -top-40 right-0 h-96 w-96 rounded-full bg-orange-100/60 blur-3xl" />
       <div className="pointer-events-none absolute top-1/3 -left-32 h-80 w-80 rounded-full bg-amber-100/50 blur-3xl" />
@@ -189,16 +189,16 @@ return (
         <ModuleNav track="cybersecurity" currentModuleId="owasp-top-10" />
 
         {/* Hero Banner Card */}
-        <header className="mb-8 rounded-3xl border border-[#e7e3da] bg-white/85 p-6 sm:p-8 backdrop-blur-xl shadow-xs">
+        <header className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/85 p-6 sm:p-8  shadow-xs">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#ea580c]">
-              <Shield size={12} className="text-[#ea580c]" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#C2410C]">
+              <Shield size={12} className="text-[#C2410C]" />
               PrepSpaces Cybersecurity Masterclass
             </span>
-            <span className="rounded-full bg-stone-100 border border-stone-200 px-3 py-1 text-[11px] font-mono font-medium text-stone-600">
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono font-medium text-[#555555]">
               Module 14 of 24
             </span>
-            <span className="rounded-full bg-stone-100 border border-stone-200 px-3 py-1 text-[11px] font-mono font-medium text-stone-600">
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono font-medium text-[#555555]">
               Academic Lineage · OWASP Top 10:2025 & Secure Coding Guidelines
             </span>
             <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-mono font-bold text-emerald-700">
@@ -206,35 +206,35 @@ return (
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#18181b]">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#111111]">
             OWASP Top 10, Injection Vulnerabilities & Secure Input Handling
           </h1>
-          <p className="mt-2 text-sm md:text-base text-stone-600 max-w-4xl leading-relaxed">
+          <p className="mt-2 text-sm md:text-base text-[#555555] max-w-4xl leading-relaxed">
             Understand the complete OWASP Top 10:2025 landscape and master defensive secure coding. Learn why injection occurs when untrusted input crosses interpreter boundaries, and how to defend against SQL injection, NoSQL injection, OS command injection, template injection, and XSS using parameterized queries, schema validation, safe subprocess APIs, and contextual output encoding.
           </p>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-stone-200/80">
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Standard</span>
-              <span className="text-sm font-bold text-stone-900">OWASP Top 10:2025</span>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-[#E5E5E5]/80">
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Standard</span>
+              <span className="text-sm font-bold text-[#111111]">OWASP Top 10:2025</span>
             </div>
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Focus Area</span>
-              <span className="text-sm font-bold text-stone-900">A05:2025 Injection</span>
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Focus Area</span>
+              <span className="text-sm font-bold text-[#111111]">A05:2025 Injection</span>
             </div>
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Defense</span>
-              <span className="text-sm font-bold text-stone-900">Parameterized Queries & APIs</span>
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Defense</span>
+              <span className="text-sm font-bold text-[#111111]">Parameterized Queries & APIs</span>
             </div>
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Practical Labs</span>
-              <span className="text-sm font-bold text-stone-900">6 Interactive Sandboxes</span>
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Practical Labs</span>
+              <span className="text-sm font-bold text-[#111111]">6 Interactive Sandboxes</span>
             </div>
           </div>
         </header>
 
         {/* Workspace Mode Tabs */}
-        <div className="mb-8 flex flex-wrap items-center gap-2 border-b border-stone-200 pb-3">
+        <div className="mb-8 flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-3">
           {[
             { id: "theory", label: "Curriculum & Lessons", icon: BookOpen },
             { id: "labs", label: "Practical Labs Suite (1–6)", icon: Terminal },
@@ -250,11 +250,11 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold transition shadow-xs cursor-pointer ${
                   isActive
-                    ? "bg-[#18181b] text-white shadow-stone-900/10"
-                    : "bg-white text-stone-700 hover:bg-stone-100/80 border border-stone-200/70"
+                    ? "bg-[#111111] text-white shadow-stone-900/10"
+                    : "bg-white text-[#555555] hover:bg-[#F4F4F5]/80 border border-[#E5E5E5]/70"
                 }`}
               >
-                <Icon className={`w-4 h-4 ${isActive ? "text-[#f97316]" : "text-stone-400"}`} />
+                <Icon className={`w-4 h-4 ${isActive ? "text-[#FF6B2C]" : "text-neutral-400"}`} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -267,8 +267,8 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-8">
             {/* Quick jump pills */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-stone-200">
-              <span className="text-xs font-mono text-stone-400 uppercase tracking-wider font-bold">
+            <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-[#E5E5E5]">
+              <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider font-bold">
                 Jump To:
               </span>
               {[
@@ -285,7 +285,7 @@ return (
                   onClick={() => {
                     document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth" });
                   }}
-                  className="rounded-xl border border-stone-200 bg-white/80 px-3 py-1.5 text-xs font-medium text-stone-700 hover:border-orange-300 hover:text-[#f97316] whitespace-nowrap transition cursor-pointer"
+                  className="rounded-xl border border-[#E5E5E5] bg-white/80 px-3 py-1.5 text-xs font-medium text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] whitespace-nowrap transition cursor-pointer"
                 >
                   {item.label}
                 </button>
@@ -293,18 +293,18 @@ return (
             </div>
 
             {/* LESSON 1 */}
-            <section id="lesson-1" className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section id="lesson-1" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 mb-2">
                 <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
                   Lesson 1
                 </span>
-                <span className="text-xs font-mono text-stone-400">Industry Standards</span>
+                <span className="text-xs font-mono text-neutral-400">Industry Standards</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 Understanding the OWASP Top 10:2025 Architecture
               </h2>
 
-              <div className="space-y-4 text-sm sm:text-base text-stone-700 leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base text-[#555555] leading-relaxed">
                 <p>
                   The OWASP Top 10 is the global consensus awareness benchmark for application security risks. The current official release, <strong>OWASP Top 10:2025</strong> (the 8th installment), categorizes injection as <strong>A05:2025 Injection</strong>.
                 </p>
@@ -312,31 +312,31 @@ return (
                 <div className="overflow-x-auto my-4">
                   <table className="w-full text-left text-xs sm:text-sm border-collapse">
                     <thead>
-                      <tr className="border-b border-stone-200 text-stone-500 font-mono">
+                      <tr className="border-b border-[#E5E5E5] text-[#6B6B6B] font-mono">
                         <th className="p-2">Rank</th>
                         <th className="p-2">Category Name</th>
                         <th className="p-2">Core Security Vulnerability</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-100 text-stone-700">
+                    <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                       <tr>
                         <td className="p-2 font-mono font-bold text-orange-600">A01:2025</td>
-                        <td className="p-2 font-bold text-stone-900">Broken Access Control</td>
+                        <td className="p-2 font-bold text-[#111111]">Broken Access Control</td>
                         <td className="p-2">Users acting outside of intended permissions (IDOR, missing authorization)</td>
                       </tr>
                       <tr>
                         <td className="p-2 font-mono font-bold text-orange-600">A02:2025</td>
-                        <td className="p-2 font-bold text-stone-900">Security Misconfiguration</td>
+                        <td className="p-2 font-bold text-[#111111]">Security Misconfiguration</td>
                         <td className="p-2">Default credentials, verbose debug error pages, unnecessary features enabled</td>
                       </tr>
                       <tr>
                         <td className="p-2 font-mono font-bold text-orange-600">A03:2025</td>
-                        <td className="p-2 font-bold text-stone-900">Software Supply Chain Failures</td>
+                        <td className="p-2 font-bold text-[#111111]">Software Supply Chain Failures</td>
                         <td className="p-2">Vulnerable open-source dependencies, malicious packages, CI/CD pipeline attacks</td>
                       </tr>
                       <tr>
                         <td className="p-2 font-mono font-bold text-orange-600">A04:2025</td>
-                        <td className="p-2 font-bold text-stone-900">Cryptographic Failures</td>
+                        <td className="p-2 font-bold text-[#111111]">Cryptographic Failures</td>
                         <td className="p-2">Weak ciphers, unencrypted data in transit, poor key management, fast password hashing</td>
                       </tr>
                       <tr className="bg-orange-50/50">
@@ -346,36 +346,36 @@ return (
                       </tr>
                       <tr>
                         <td className="p-2 font-mono font-bold text-orange-600">A06:2025</td>
-                        <td className="p-2 font-bold text-stone-900">Insecure Design</td>
+                        <td className="p-2 font-bold text-[#111111]">Insecure Design</td>
                         <td className="p-2">Flaws in architecture, missing threat modeling, lack of defense in depth</td>
                       </tr>
                       <tr>
                         <td className="p-2 font-mono font-bold text-orange-600">A07:2025</td>
-                        <td className="p-2 font-bold text-stone-900">Authentication Failures</td>
+                        <td className="p-2 font-bold text-[#111111]">Authentication Failures</td>
                         <td className="p-2">Credential stuffing, brute force susceptibility, missing multi-factor authentication</td>
                       </tr>
                       <tr>
                         <td className="p-2 font-mono font-bold text-orange-600">A08:2025</td>
-                        <td className="p-2 font-bold text-stone-900">Software or Data Integrity Failures</td>
+                        <td className="p-2 font-bold text-[#111111]">Software or Data Integrity Failures</td>
                         <td className="p-2">Insecure deserialization, unsigned auto-updates, untrusted object modification</td>
                       </tr>
                       <tr>
                         <td className="p-2 font-mono font-bold text-orange-600">A09:2025</td>
-                        <td className="p-2 font-bold text-stone-900">Security Logging & Alerting Failures</td>
+                        <td className="p-2 font-bold text-[#111111]">Security Logging & Alerting Failures</td>
                         <td className="p-2">Auditing gaps, failure to detect active breaches, logs lacking forensic context</td>
                       </tr>
                       <tr>
                         <td className="p-2 font-mono font-bold text-orange-600">A10:2025</td>
-                        <td className="p-2 font-bold text-stone-900">Mishandling of Exceptional Conditions</td>
+                        <td className="p-2 font-bold text-[#111111]">Mishandling of Exceptional Conditions</td>
                         <td className="p-2">Fail-open error states, uncaught exceptions crashing services, logic bypasses</td>
                       </tr>
                     </tbody>
                   </table>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs my-4 space-y-2">
+                <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs my-4 space-y-2">
                   <div className="text-orange-400 font-bold">THE DATA VS CODE BOUNDARY PRINCIPLE:</div>
-                  <p className="text-stone-300 leading-relaxed">
+                  <p className="text-neutral-300 leading-relaxed">
                     "Injection flaws occur whenever an application constructs executable code or commands by concatenating untrusted data, instead of keeping instructions and data separated through parameterized interfaces."
                   </p>
                 </div>
@@ -383,18 +383,18 @@ return (
             </section>
 
             {/* LESSON 2 */}
-            <section id="lesson-2" className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section id="lesson-2" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 mb-2">
                 <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
                   Lesson 2
                 </span>
-                <span className="text-xs font-mono text-stone-400">Validation Engineering</span>
+                <span className="text-xs font-mono text-neutral-400">Validation Engineering</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 Secure Input Handling, Allowlisting, and Schema Enforcement
               </h2>
 
-              <div className="space-y-4 text-sm sm:text-base text-stone-700 leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base text-[#555555] leading-relaxed">
                 <p>
                   Input validation is the first line of defense, ensuring that incoming data matches expected types, lengths, ranges, and character sets before the application attempts to process it.
                 </p>
@@ -421,28 +421,28 @@ return (
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs space-y-1">
-                  <strong className="text-stone-900">CRITICAL RULE: Input Validation Is NOT Authorization!</strong>
-                  <p className="text-stone-600">
-                    A request containing <code className="bg-stone-200 px-1 py-0.5 rounded font-mono">&#123;&quot;reportId&quot;: &quot;report-104&quot;&#125;</code> may be 100% syntactically valid, but that does NOT mean the requesting user is authorized to read report-104! Server-side authorization checks must always be performed independently.
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-1">
+                  <strong className="text-[#111111]">CRITICAL RULE: Input Validation Is NOT Authorization!</strong>
+                  <p className="text-[#555555]">
+                    A request containing <code className="bg-[#E5E5E5] px-1 py-0.5 rounded font-mono">&#123;&quot;reportId&quot;: &quot;report-104&quot;&#125;</code> may be 100% syntactically valid, but that does NOT mean the requesting user is authorized to read report-104! Server-side authorization checks must always be performed independently.
                   </p>
                 </div>
               </div>
             </section>
 
             {/* LESSON 3 */}
-            <section id="lesson-3" className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section id="lesson-3" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 mb-2">
                 <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
                   Lesson 3
                 </span>
-                <span className="text-xs font-mono text-stone-400">Database Protection</span>
+                <span className="text-xs font-mono text-neutral-400">Database Protection</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 SQL Injection (SQLi) and Parameterized Database Access
               </h2>
 
-              <div className="space-y-4 text-sm sm:text-base text-stone-700 leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base text-[#555555] leading-relaxed">
                 <p>
                   SQL injection occurs when untrusted input is concatenated directly into a query string, allowing user-controlled input to be parsed as executable SQL syntax by the database compiler.
                 </p>
@@ -463,7 +463,7 @@ SELECT * FROM users WHERE email = 'admin' OR '1'='1'`}
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-900 text-emerald-300 space-y-2 border border-emerald-800">
+                  <div className="p-4 rounded-2xl bg-[#111111] text-emerald-300 space-y-2 border border-emerald-800">
                     <div className="text-emerald-400 font-bold">SECURE: PARAMETERIZED PREPARED STATEMENT</div>
                     <pre className="overflow-x-auto leading-relaxed">
 {`// Safe Node.js (pg library)
@@ -471,21 +471,21 @@ const query = \`SELECT * FROM users
   WHERE email = $1\`;
 const result = await pool.query(query, [req.body.email]);`}
                     </pre>
-                    <p className="text-stone-400 text-[11px]">
+                    <p className="text-neutral-400 text-[11px]">
                       The database driver compiles the query template first. The email value is sent separately as a raw string literal, completely neutralizing injection.
                     </p>
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs space-y-2">
-                  <h4 className="font-bold text-stone-900">The Dynamic Identifiers Trap (Sort Columns & Table Names):</h4>
-                  <p className="text-stone-600">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-2">
+                  <h4 className="font-bold text-[#111111]">The Dynamic Identifiers Trap (Sort Columns & Table Names):</h4>
+                  <p className="text-[#555555]">
                     Parameterized placeholders (<code className="text-orange-600 font-mono">$1</code> or <code className="text-orange-600 font-mono">?</code>) only work for <strong>values</strong>, not SQL identifiers like column names (<code className="font-mono">ORDER BY column</code>) or table names.
                   </p>
-                  <p className="text-stone-700 font-semibold">
+                  <p className="text-[#555555] font-semibold">
                     Solution: Map user input against a rigid server-side allowlist:
                   </p>
-                  <pre className="bg-stone-900 text-stone-200 p-2.5 rounded-xl font-mono text-[11px]">
+                  <pre className="bg-[#111111] text-neutral-200 p-2.5 rounded-xl font-mono text-[11px]">
 {`const allowedCols = new Set(["created_at", "title", "score"]);
 const sortCol = allowedCols.has(req.query.sort) ? req.query.sort : "created_at";
 const query = \`SELECT * FROM reports ORDER BY \${sortCol} LIMIT $1\`;`}
@@ -495,78 +495,78 @@ const query = \`SELECT * FROM reports ORDER BY \${sortCol} LIMIT $1\`;`}
             </section>
 
             {/* LESSON 4 */}
-            <section id="lesson-4" className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section id="lesson-4" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 mb-2">
                 <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
                   Lesson 4
                 </span>
-                <span className="text-xs font-mono text-stone-400">Other Interpreters</span>
+                <span className="text-xs font-mono text-neutral-400">Other Interpreters</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 NoSQL Injection, OS Command Injection, and Template Injection (SSTI)
               </h2>
 
-              <div className="space-y-4 text-sm sm:text-base text-stone-700 leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base text-[#555555] leading-relaxed">
                 <div className="grid sm:grid-cols-3 gap-3 my-4">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs space-y-1">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-1">
                     <div className="font-mono font-bold text-orange-600">NoSQL Injection (MongoDB)</div>
-                    <p className="text-stone-600">
-                      Occurs when JSON requests supply objects with query operators (like <code className="bg-stone-200 px-1 py-0.5 rounded font-mono">&#123;&quot;$ne&quot;: null&#125;</code>) in place of expected strings.
+                    <p className="text-[#555555]">
+                      Occurs when JSON requests supply objects with query operators (like <code className="bg-[#E5E5E5] px-1 py-0.5 rounded font-mono">&#123;&quot;$ne&quot;: null&#125;</code>) in place of expected strings.
                     </p>
-                    <div className="font-bold text-stone-900 pt-1">Fix: Strict type checks (<code className="font-mono">typeof x === 'string'</code>).</div>
+                    <div className="font-bold text-[#111111] pt-1">Fix: Strict type checks (<code className="font-mono">typeof x === 'string'</code>).</div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs space-y-1">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-1">
                     <div className="font-mono font-bold text-red-600">OS Command Injection</div>
-                    <p className="text-stone-600">
-                      Invoking a shell via <code className="bg-stone-200 px-1 py-0.5 rounded font-mono">exec("ping " + host)</code> allows attackers to chain commands with <code className="font-mono">; rm -rf /</code>.
+                    <p className="text-[#555555]">
+                      Invoking a shell via <code className="bg-[#E5E5E5] px-1 py-0.5 rounded font-mono">exec("ping " + host)</code> allows attackers to chain commands with <code className="font-mono">; rm -rf /</code>.
                     </p>
-                    <div className="font-bold text-stone-900 pt-1">Fix: Use <code className="font-mono">execFile()</code> with arguments array.</div>
+                    <div className="font-bold text-[#111111] pt-1">Fix: Use <code className="font-mono">execFile()</code> with arguments array.</div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs space-y-1">
-                    <div className="font-mono font-bold text-purple-600">Template Injection (SSTI)</div>
-                    <p className="text-stone-600">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-1">
+                    <div className="font-mono font-bold text-[#C2410C]">Template Injection (SSTI)</div>
+                    <p className="text-[#555555]">
                       Dynamically concatenating user strings into template source allows code execution via <code className="font-mono">{"{{7*7}}"}</code>.
                     </p>
-                    <div className="font-bold text-stone-900 pt-1">Fix: Pass input strictly as template context variables.</div>
+                    <div className="font-bold text-[#111111] pt-1">Fix: Pass input strictly as template context variables.</div>
                   </div>
                 </div>
               </div>
             </section>
 
             {/* LESSON 5 */}
-            <section id="lesson-5" className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section id="lesson-5" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 mb-2">
                 <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
                   Lesson 5
                 </span>
-                <span className="text-xs font-mono text-stone-400">Output Encoding</span>
+                <span className="text-xs font-mono text-neutral-400">Output Encoding</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 Secure Output Handling and Context-Aware Encoding
               </h2>
 
-              <div className="space-y-4 text-sm sm:text-base text-stone-700 leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base text-[#555555] leading-relaxed">
                 <p>
                   Encoding must match the exact destination interpreter. A value safe for HTML body text is NOT safe inside an HTML attribute, JavaScript block, URL, or CSS style!
                 </p>
 
                 <div className="grid sm:grid-cols-4 gap-2 text-xs font-mono my-4">
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
+                  <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
                     <strong>HTML Body:</strong> <br />
                     <code className="text-orange-600">&lt; &gt; &amp; " '</code> ➜ <br />
-                    <code className="text-stone-500">&amp;lt; &amp;gt; &amp;amp;</code>
+                    <code className="text-[#6B6B6B]">&amp;lt; &amp;gt; &amp;amp;</code>
                   </div>
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
+                  <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
                     <strong>HTML Attribute:</strong> <br />
                     Quotes must be strictly entity-encoded.
                   </div>
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
+                  <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
                     <strong>JavaScript Context:</strong> <br />
                     Requires unicode/hex escaping, not HTML encoding.
                   </div>
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
+                  <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
                     <strong>URL Parameter:</strong> <br />
                     Use <code className="text-orange-600">encodeURIComponent()</code>.
                   </div>
@@ -575,25 +575,25 @@ const query = \`SELECT * FROM reports ORDER BY \${sortCol} LIMIT $1\`;`}
             </section>
 
             {/* LESSON 6 */}
-            <section id="lesson-6" className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section id="lesson-6" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 mb-2">
                 <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
                   Lesson 6
                 </span>
-                <span className="text-xs font-mono text-stone-400">Node & React</span>
+                <span className="text-xs font-mono text-neutral-400">Node & React</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 Secure Coding Patterns Across Node.js and React Applications
               </h2>
 
-              <div className="space-y-4 text-sm sm:text-base text-stone-700 leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base text-[#555555] leading-relaxed">
                 <p>
                   Modern JavaScript full-stack development provides powerful safe abstractions, but developers can introduce injection through escape hatches.
                 </p>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs space-y-2">
-                  <h4 className="font-bold text-stone-900 text-sm">Dangerous Node.js APIs to Avoid:</h4>
-                  <ul className="list-disc pl-5 space-y-1 text-stone-700">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-2">
+                  <h4 className="font-bold text-[#111111] text-sm">Dangerous Node.js APIs to Avoid:</h4>
+                  <ul className="list-disc pl-5 space-y-1 text-[#555555]">
                     <li><code className="text-red-600 font-bold">eval()</code> and <code className="text-red-600 font-bold">new Function()</code>: Dynamic code evaluation must never accept user strings.</li>
                     <li><code className="text-red-600 font-bold">child_process.exec()</code>: Invokes system shell; replace with <code className="text-emerald-700 font-bold">execFile()</code>.</li>
                     <li><code className="text-red-600 font-bold">dangerouslySetInnerHTML</code>: Bypasses React's automatic XSS escaping. Use DOMPurify if HTML is required.</li>
@@ -604,25 +604,25 @@ const query = \`SELECT * FROM reports ORDER BY \${sortCol} LIMIT $1\`;`}
             </section>
 
             {/* LESSON 7 */}
-            <section id="lesson-7" className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+            <section id="lesson-7" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 mb-2">
                 <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
                   Lesson 7
                 </span>
-                <span className="text-xs font-mono text-stone-400">Testing & SDLC</span>
+                <span className="text-xs font-mono text-neutral-400">Testing & SDLC</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
                 Defensive Testing, Code Review, and Why WAFs Are Not the Primary Fix
               </h2>
 
-              <div className="space-y-4 text-sm sm:text-base text-stone-700 leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base text-[#555555] leading-relaxed">
                 <p>
                   Web Application Firewalls (WAFs) inspect incoming HTTP packets against signature patterns. While valuable for defense in depth, a WAF is <strong>NOT</strong> a substitute for fixing vulnerable code. Attackers can bypass WAF regexes using alternative encoding, chunked transfer payloads, or novel syntax.
                 </p>
 
-                <div className="p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs space-y-2">
+                <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-2">
                   <div className="text-emerald-400 font-bold">THE DEFENSIVE SDLC VERIFICATION PIPELINE:</div>
-                  <div className="space-y-1 text-stone-300">
+                  <div className="space-y-1 text-neutral-300">
                     <div>1. <strong>SAST (Static Analysis):</strong> Semgrep / SonarQube in PR checks detecting raw concatenation.</div>
                     <div>2. <strong>DAST (Dynamic Analysis):</strong> OWASP ZAP scanning running containerized test suites.</div>
                     <div>3. <strong>Manual Code Review:</strong> Verifying data/code boundaries and authorization logic.</div>
@@ -640,7 +640,7 @@ const query = \`SELECT * FROM reports ORDER BY \${sortCol} LIMIT $1\`;`}
         {activeTab === "labs" && (
           <div className="space-y-8">
             {/* Lab Sub-tabs */}
-            <div className="flex flex-wrap items-center gap-2 border-b border-stone-200 pb-3">
+            <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-3">
               {[
                 { id: "lab1-sqli", label: "Lab 1: SQLi & Prepared Stmts", icon: Database },
                 { id: "lab2-schema", label: "Lab 2: Server Input Schema", icon: FileCode },
@@ -657,8 +657,8 @@ const query = \`SELECT * FROM reports ORDER BY \${sortCol} LIMIT $1\`;`}
                     onClick={() => setActiveLabTab(lab.id)}
                     className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
                       isActive
-                        ? "bg-[#ea580c] text-white shadow-xs"
-                        : "bg-white text-stone-700 hover:bg-stone-100 border border-stone-200"
+                        ? "bg-[#C2410C] text-white shadow-xs"
+                        : "bg-white text-[#555555] hover:bg-[#F4F4F5] border border-[#E5E5E5]"
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5" />
@@ -670,16 +670,16 @@ const query = \`SELECT * FROM reports ORDER BY \${sortCol} LIMIT $1\`;`}
 
             {/* LAB 1: SQLi & PREPARED STATEMENTS */}
             {activeLabTab === "lab1-sqli" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase mb-1">
                     <Database className="w-4 h-4" />
                     Interactive Lab 1 · SQL Injection vs Prepared Statements
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     Query Construction & Execution Visualizer
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Compare raw string concatenation with parameterized prepared statements and observe how the database parser interprets input.
                   </p>
                 </div>
@@ -687,21 +687,21 @@ const query = \`SELECT * FROM reports ORDER BY \${sortCol} LIMIT $1\`;`}
                 <div className="space-y-4">
                   <div className="grid md:grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <label className="text-xs font-bold text-stone-800">User-Supplied Input (e.g. Email search parameter):</label>
+                      <label className="text-xs font-bold text-[#111111]">User-Supplied Input (e.g. Email search parameter):</label>
                       <input
                         type="text"
                         value={sqliInput}
                         onChange={(e) => setSqliInput(e.target.value)}
-                        className="w-full p-2.5 rounded-xl border border-stone-300 font-mono text-xs bg-stone-50"
+                        className="w-full p-2.5 rounded-xl border border-[#D4D4D8] font-mono text-xs bg-[#FAFAFA]"
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-xs font-bold text-stone-800">Query Construction Mode:</label>
+                      <label className="text-xs font-bold text-[#111111]">Query Construction Mode:</label>
                       <div className="grid grid-cols-2 gap-2">
                         <button
                           onClick={() => setSqliMode("vulnerable")}
                           className={`p-2.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                            sqliMode === "vulnerable" ? "bg-red-600 text-white border-red-700" : "bg-white text-stone-700 border-stone-300"
+                            sqliMode === "vulnerable" ? "bg-red-600 text-white border-red-700" : "bg-white text-[#555555] border-[#D4D4D8]"
                           }`}
                         >
                           Unsafe String Concatenation
@@ -709,7 +709,7 @@ const query = \`SELECT * FROM reports ORDER BY \${sortCol} LIMIT $1\`;`}
                         <button
                           onClick={() => setSqliMode("parameterized")}
                           className={`p-2.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                            sqliMode === "parameterized" ? "bg-emerald-600 text-white border-emerald-700" : "bg-white text-stone-700 border-stone-300"
+                            sqliMode === "parameterized" ? "bg-emerald-600 text-white border-emerald-700" : "bg-white text-[#555555] border-[#D4D4D8]"
                           }`}
                         >
                           Secure Parameterized Query ($1)
@@ -719,8 +719,8 @@ const query = \`SELECT * FROM reports ORDER BY \${sortCol} LIMIT $1\`;`}
                   </div>
 
                   {/* SQL Output Box */}
-                  <div className="p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs space-y-2">
-                    <div className="text-orange-400 font-bold border-b border-stone-800 pb-1">
+                  <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-2">
+                    <div className="text-orange-400 font-bold border-b border-[#111111] pb-1">
                       POSTGRESQL QUERY PARSER EXECUTION:
                     </div>
                     {sqliMode === "vulnerable" ? (
@@ -737,7 +737,7 @@ const query = \`SELECT * FROM reports ORDER BY \${sortCol} LIMIT $1\`;`}
                         <div className="text-emerald-400">
                           PREPARED STATEMENT: SELECT id, email, role, password_hash FROM users WHERE email = $1
                         </div>
-                        <div className="text-stone-400 text-[11px] pt-1">
+                        <div className="text-neutral-400 text-[11px] pt-1">
                           BOUND PARAMETER $1: <span className="text-white">"{sqliInput}"</span>
                         </div>
                         <div className="text-emerald-300 text-[11px] pt-2">
@@ -752,31 +752,31 @@ const query = \`SELECT * FROM reports ORDER BY \${sortCol} LIMIT $1\`;`}
 
             {/* LAB 2: SERVER INPUT SCHEMA */}
             {activeLabTab === "lab2-schema" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase mb-1">
                     <FileCode className="w-4 h-4" />
                     Interactive Lab 2 · Server-Side Schema & Type Validation
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     API Request Schema Validator (Zod / Joi Engineering)
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Enforce syntactic and semantic rules on incoming JSON payloads and observe how invalid or malformed data is rejected.
                   </p>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-6">
                   {/* Schema Payload Controls */}
-                  <div className="space-y-3 p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <h4 className="font-bold text-stone-800 text-xs uppercase font-mono">Payload Parameters:</h4>
+                  <div className="space-y-3 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <h4 className="font-bold text-[#111111] text-xs uppercase font-mono">Payload Parameters:</h4>
 
                     <div className="space-y-1">
-                      <label className="text-xs font-bold text-stone-700">Interview Type (Allowlist):</label>
+                      <label className="text-xs font-bold text-[#555555]">Interview Type (Allowlist):</label>
                       <select
                         value={schemaPayload.interviewType}
                         onChange={(e) => setSchemaPayload({ ...schemaPayload, interviewType: e.target.value })}
-                        className="w-full p-2 rounded-xl border border-stone-300 text-xs bg-white"
+                        className="w-full p-2 rounded-xl border border-[#D4D4D8] text-xs bg-white"
                       >
                         <option value="technical">technical (Allowed)</option>
                         <option value="behavioral">behavioral (Allowed)</option>
@@ -786,28 +786,28 @@ const query = \`SELECT * FROM reports ORDER BY \${sortCol} LIMIT $1\`;`}
                     </div>
 
                     <div className="space-y-1">
-                      <label className="text-xs font-bold text-stone-700">Duration Minutes (Range 15–120):</label>
+                      <label className="text-xs font-bold text-[#555555]">Duration Minutes (Range 15–120):</label>
                       <input
                         type="number"
                         value={schemaPayload.durationMinutes}
                         onChange={(e) => setSchemaPayload({ ...schemaPayload, durationMinutes: e.target.value })}
-                        className="w-full p-2 rounded-xl border border-stone-300 text-xs bg-white"
+                        className="w-full p-2 rounded-xl border border-[#D4D4D8] text-xs bg-white"
                       />
                     </div>
 
                     <div className="space-y-1">
-                      <label className="text-xs font-bold text-stone-700">Candidate Email (Format & Length):</label>
+                      <label className="text-xs font-bold text-[#555555]">Candidate Email (Format & Length):</label>
                       <input
                         type="text"
                         value={schemaPayload.candidateEmail}
                         onChange={(e) => setSchemaPayload({ ...schemaPayload, candidateEmail: e.target.value })}
-                        className="w-full p-2 rounded-xl border border-stone-300 text-xs bg-white"
+                        className="w-full p-2 rounded-xl border border-[#D4D4D8] text-xs bg-white"
                       />
                     </div>
 
                     <button
                       onClick={handleValidateSchema}
-                      className="w-full py-2.5 rounded-xl bg-[#ea580c] text-white text-xs font-bold hover:bg-orange-600 transition cursor-pointer"
+                      className="w-full py-2.5 rounded-xl bg-[#C2410C] text-white text-xs font-bold hover:bg-orange-600 transition cursor-pointer"
                     >
                       Execute Schema Validation
                     </button>
@@ -815,8 +815,8 @@ const query = \`SELECT * FROM reports ORDER BY \${sortCol} LIMIT $1\`;`}
 
                   {/* Schema Validation Results */}
                   <div className="space-y-3">
-                    <div className="p-3.5 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs">
-                      <div className="text-stone-400 mb-1 text-[11px]">JSON REQUEST BODY:</div>
+                    <div className="p-3.5 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs">
+                      <div className="text-neutral-400 mb-1 text-[11px]">JSON REQUEST BODY:</div>
                       <pre className="text-emerald-400 overflow-x-auto">
                         {JSON.stringify(schemaPayload, null, 2)}
                       </pre>
@@ -857,16 +857,16 @@ const query = \`SELECT * FROM reports ORDER BY \${sortCol} LIMIT $1\`;`}
 
             {/* LAB 3: COMMAND INJECTION */}
             {activeLabTab === "lab3-cmd" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase mb-1">
                     <Terminal className="w-4 h-4" />
                     Interactive Lab 3 · OS Command Injection Defense
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     Shell Execution (exec) vs Subprocess APIs (execFile)
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Witness how shell metacharacters allow arbitrary command execution and how safe process APIs isolate arguments.
                   </p>
                 </div>
@@ -874,21 +874,21 @@ const query = \`SELECT * FROM reports ORDER BY \${sortCol} LIMIT $1\`;`}
                 <div className="space-y-4">
                   <div className="grid md:grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <label className="text-xs font-bold text-stone-800">Target Host / IP Address:</label>
+                      <label className="text-xs font-bold text-[#111111]">Target Host / IP Address:</label>
                       <input
                         type="text"
                         value={cmdHostInput}
                         onChange={(e) => setCmdHostInput(e.target.value)}
-                        className="w-full p-2.5 rounded-xl border border-stone-300 font-mono text-xs bg-stone-50"
+                        className="w-full p-2.5 rounded-xl border border-[#D4D4D8] font-mono text-xs bg-[#FAFAFA]"
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-xs font-bold text-stone-800">Process Execution Method:</label>
+                      <label className="text-xs font-bold text-[#111111]">Process Execution Method:</label>
                       <div className="grid grid-cols-2 gap-2">
                         <button
                           onClick={() => setCmdExecutionMode("unsafe_exec")}
                           className={`p-2.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                            cmdExecutionMode === "unsafe_exec" ? "bg-red-600 text-white" : "bg-white text-stone-700 border-stone-300"
+                            cmdExecutionMode === "unsafe_exec" ? "bg-red-600 text-white" : "bg-white text-[#555555] border-[#D4D4D8]"
                           }`}
                         >
                           Unsafe child_process.exec
@@ -896,7 +896,7 @@ const query = \`SELECT * FROM reports ORDER BY \${sortCol} LIMIT $1\`;`}
                         <button
                           onClick={() => setCmdExecutionMode("safe_execfile")}
                           className={`p-2.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                            cmdExecutionMode === "safe_execfile" ? "bg-emerald-600 text-white" : "bg-white text-stone-700 border-stone-300"
+                            cmdExecutionMode === "safe_execfile" ? "bg-emerald-600 text-white" : "bg-white text-[#555555] border-[#D4D4D8]"
                           }`}
                         >
                           Safe child_process.execFile
@@ -905,8 +905,8 @@ const query = \`SELECT * FROM reports ORDER BY \${sortCol} LIMIT $1\`;`}
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs space-y-2">
-                    <div className="text-orange-400 font-bold border-b border-stone-800 pb-1">
+                  <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-2">
+                    <div className="text-orange-400 font-bold border-b border-[#111111] pb-1">
                       OPERATING SYSTEM PROCESS EXECUTION LOG:
                     </div>
                     {cmdExecutionMode === "unsafe_exec" ? (
@@ -914,7 +914,7 @@ const query = \`SELECT * FROM reports ORDER BY \${sortCol} LIMIT $1\`;`}
                         <div className="text-red-400">
                           $ /bin/sh -c "ping -c 1 {cmdHostInput}"
                         </div>
-                        <pre className="text-stone-300 text-[11px] pt-2 overflow-x-auto">
+                        <pre className="text-neutral-300 text-[11px] pt-2 overflow-x-auto">
 {`PING 8.8.8.8 (8.8.8.8): 56 data bytes
 64 bytes from 8.8.8.8: icmp_seq=0 ttl=118 time=14.2 ms
 
@@ -931,7 +931,7 @@ prepspaces-app:x:1001:1001::/home/app:/bin/bash`}
                         <div className="text-emerald-400">
                           $ execFile("ping", ["-c", "1", "{cmdHostInput}"])
                         </div>
-                        <pre className="text-stone-300 text-[11px] pt-2 overflow-x-auto">
+                        <pre className="text-neutral-300 text-[11px] pt-2 overflow-x-auto">
 {`ping: cannot resolve 8.8.8.8; cat /etc/passwd: Unknown host (Exit Code 2)`}
                         </pre>
                         <div className="text-emerald-400 text-[11px] font-bold pt-1">
@@ -946,16 +946,16 @@ prepspaces-app:x:1001:1001::/home/app:/bin/bash`}
 
             {/* LAB 4: REACT XSS */}
             {activeLabTab === "lab4-react" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase mb-1">
                     <Code className="w-4 h-4" />
                     Interactive Lab 4 · React Output Rendering & XSS Protection
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     JSX Auto-Escaping vs dangerouslySetInnerHTML
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Examine how React protects applications against XSS by default and how escape hatches can be exploited or sanitized.
                   </p>
                 </div>
@@ -963,16 +963,16 @@ prepspaces-app:x:1001:1001::/home/app:/bin/bash`}
                 <div className="space-y-4">
                   <div className="grid md:grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <label className="text-xs font-bold text-stone-800">User Comment Input:</label>
+                      <label className="text-xs font-bold text-[#111111]">User Comment Input:</label>
                       <input
                         type="text"
                         value={xssInput}
                         onChange={(e) => setXssInput(e.target.value)}
-                        className="w-full p-2.5 rounded-xl border border-stone-300 font-mono text-xs bg-stone-50"
+                        className="w-full p-2.5 rounded-xl border border-[#D4D4D8] font-mono text-xs bg-[#FAFAFA]"
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-xs font-bold text-stone-800">React Rendering Mode:</label>
+                      <label className="text-xs font-bold text-[#111111]">React Rendering Mode:</label>
                       <div className="grid grid-cols-3 gap-2">
                         {[
                           { id: "safe_jsx", label: "Default JSX ({text})" },
@@ -983,7 +983,7 @@ prepspaces-app:x:1001:1001::/home/app:/bin/bash`}
                             key={m.id}
                             onClick={() => setXssRenderMode(m.id)}
                             className={`p-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                              xssRenderMode === m.id ? "bg-stone-900 text-white" : "bg-white text-stone-700 border-stone-200"
+                              xssRenderMode === m.id ? "bg-[#111111] text-white" : "bg-white text-[#555555] border-[#E5E5E5]"
                             }`}
                           >
                             {m.label}
@@ -993,9 +993,9 @@ prepspaces-app:x:1001:1001::/home/app:/bin/bash`}
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
-                    <div className="font-bold text-xs text-stone-800">Browser DOM Representation:</div>
-                    <div className="p-3 bg-white rounded-xl border border-stone-300 font-mono text-xs min-h-[48px] flex items-center">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <div className="font-bold text-xs text-[#111111]">Browser DOM Representation:</div>
+                    <div className="p-3 bg-white rounded-xl border border-[#D4D4D8] font-mono text-xs min-h-[48px] flex items-center">
                       {xssRenderMode === "safe_jsx" && <span>{xssInput}</span>}
                       {xssRenderMode === "dangerously_inner" && (
                         <span className="text-red-600 font-bold flex items-center gap-2">
@@ -1013,30 +1013,30 @@ prepspaces-app:x:1001:1001::/home/app:/bin/bash`}
 
             {/* LAB 5: NoSQL & SSTI */}
             {activeLabTab === "lab5-nosql" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase mb-1">
                     <Zap className="w-4 h-4" />
                     Interactive Lab 5 · NoSQL & Server-Side Template Injection
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     MongoDB Operator Injection & Template Source Exploits
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Explore injection vulnerabilities across non-relational query engines and template rendering pipelines.
                   </p>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-6">
                   {/* NoSQL Section */}
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
-                    <h4 className="font-bold text-xs text-stone-800 uppercase font-mono">1. MongoDB Operator Injection:</h4>
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                    <h4 className="font-bold text-xs text-[#111111] uppercase font-mono">1. MongoDB Operator Injection:</h4>
                     <div className="space-y-2 text-xs font-mono">
                       <div className="flex gap-2">
                         <button
                           onClick={() => setNosqlPayloadType("object")}
                           className={`p-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                            nosqlPayloadType === "object" ? "bg-red-600 text-white" : "bg-white text-stone-700"
+                            nosqlPayloadType === "object" ? "bg-red-600 text-white" : "bg-white text-[#555555]"
                           }`}
                         >
                           Payload: {"password: {$ne: null}"}
@@ -1044,14 +1044,14 @@ prepspaces-app:x:1001:1001::/home/app:/bin/bash`}
                         <button
                           onClick={() => setNosqlPayloadType("string")}
                           className={`p-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                            nosqlPayloadType === "string" ? "bg-emerald-600 text-white" : "bg-white text-stone-700"
+                            nosqlPayloadType === "string" ? "bg-emerald-600 text-white" : "bg-white text-[#555555]"
                           }`}
                         >
                           Payload: "password123"
                         </button>
                       </div>
 
-                      <div className="p-3 bg-stone-900 text-stone-200 rounded-xl">
+                      <div className="p-3 bg-[#111111] text-neutral-200 rounded-xl">
                         {nosqlPayloadType === "object" ? (
                           <div className="text-red-400 leading-relaxed">
                             db.users.findOne({"{"} email: "admin", password: {"{"} $ne: null {"}}"})
@@ -1062,7 +1062,7 @@ prepspaces-app:x:1001:1001::/home/app:/bin/bash`}
                         ) : (
                           <div className="text-emerald-400 leading-relaxed">
                             db.users.findOne({"{"} email: "admin", password: "password123" {"}"})
-                            <div className="text-stone-400 text-[11px] pt-1">
+                            <div className="text-neutral-400 text-[11px] pt-1">
                               PROTECTED: Enforced typeof password === 'string' check, neutralizing operator injection.
                             </div>
                           </div>
@@ -1072,14 +1072,14 @@ prepspaces-app:x:1001:1001::/home/app:/bin/bash`}
                   </div>
 
                   {/* SSTI Section */}
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
-                    <h4 className="font-bold text-xs text-stone-800 uppercase font-mono">2. Server-Side Template Injection:</h4>
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                    <h4 className="font-bold text-xs text-[#111111] uppercase font-mono">2. Server-Side Template Injection:</h4>
                     <div className="space-y-2 text-xs font-mono">
                       <div className="flex gap-2">
                         <button
                           onClick={() => setSstiMode("unsafe_template")}
                           className={`p-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                            sstiMode === "unsafe_template" ? "bg-red-600 text-white" : "bg-white text-stone-700"
+                            sstiMode === "unsafe_template" ? "bg-red-600 text-white" : "bg-white text-[#555555]"
                           }`}
                         >
                           Dynamic Template Eval
@@ -1087,14 +1087,14 @@ prepspaces-app:x:1001:1001::/home/app:/bin/bash`}
                         <button
                           onClick={() => setSstiMode("safe_context")}
                           className={`p-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                            sstiMode === "safe_context" ? "bg-emerald-600 text-white" : "bg-white text-stone-700"
+                            sstiMode === "safe_context" ? "bg-emerald-600 text-white" : "bg-white text-[#555555]"
                           }`}
                         >
                           Static Template + Context
                         </button>
                       </div>
 
-                      <div className="p-3 bg-stone-900 text-stone-200 rounded-xl">
+                      <div className="p-3 bg-[#111111] text-neutral-200 rounded-xl">
                         {sstiMode === "unsafe_template" ? (
                           <div className="text-red-400 leading-relaxed">
                             render_template_string("Hello " + "{sstiInput}") ➜ "Hello 49"
@@ -1105,7 +1105,7 @@ prepspaces-app:x:1001:1001::/home/app:/bin/bash`}
                         ) : (
                           <div className="text-emerald-400 leading-relaxed">
                             render_template("hello.html", name="{sstiInput}") ➜ "Hello {"{{7*7}}"}"
-                            <div className="text-stone-400 text-[11px] pt-1">
+                            <div className="text-neutral-400 text-[11px] pt-1">
                               PROTECTED: Input passed as data variable. Displayed harmlessly as literal text.
                             </div>
                           </div>
@@ -1119,16 +1119,16 @@ prepspaces-app:x:1001:1001::/home/app:/bin/bash`}
 
             {/* LAB 6: SECURITY REVIEW TRIAGE */}
             {activeLabTab === "lab6-audit" && (
-              <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase mb-1">
                     <ShieldAlert className="w-4 h-4" />
                     Interactive Lab 6 · Web Application Security Review & Triage
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     SAST / DAST Alert Triage & Remediation Verification
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <p className="text-xs text-[#555555] mt-1">
                     Review synthetic vulnerability scanner alerts, distinguish true positives from false alarms, and verify remediation code.
                   </p>
                 </div>
@@ -1140,19 +1140,19 @@ prepspaces-app:x:1001:1001::/home/app:/bin/bash`}
                     { id: "f3", title: "Path Traversal in /api/download", severity: "HIGH", file: "controllers/fileController.js:84", desc: "userControlled filename passed to fs.createReadStream without normalization." },
                     { id: "f4", title: "Use of Math.random() in UI Carousel", severity: "INFO (False Positive)", file: "components/HeroCarousel.jsx:12", desc: "Non-cryptographic RNG used for random slide transition timing." },
                   ].map((finding) => (
-                    <div key={finding.id} className="p-4 rounded-2xl bg-stone-50 border border-stone-200 flex flex-wrap items-center justify-between gap-4">
+                    <div key={finding.id} className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
                           <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${
                             finding.severity.includes("CRITICAL") ? "bg-red-100 text-red-800" :
-                            finding.severity.includes("HIGH") ? "bg-orange-100 text-orange-800" : "bg-stone-200 text-stone-700"
+                            finding.severity.includes("HIGH") ? "bg-orange-100 text-orange-800" : "bg-[#E5E5E5] text-[#555555]"
                           }`}>
                             {finding.severity}
                           </span>
-                          <span className="font-bold text-sm text-stone-900">{finding.title}</span>
+                          <span className="font-bold text-sm text-[#111111]">{finding.title}</span>
                         </div>
-                        <div className="text-xs font-mono text-stone-500">{finding.file}</div>
-                        <p className="text-xs text-stone-600">{finding.desc}</p>
+                        <div className="text-xs font-mono text-[#6B6B6B]">{finding.file}</div>
+                        <p className="text-xs text-[#555555]">{finding.desc}</p>
                       </div>
 
                       <button
@@ -1160,7 +1160,7 @@ prepspaces-app:x:1001:1001::/home/app:/bin/bash`}
                         className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
                           auditFindings[finding.id]
                             ? "bg-emerald-600 text-white"
-                            : "bg-white text-stone-700 border border-stone-300 hover:bg-stone-100"
+                            : "bg-white text-[#555555] border border-[#D4D4D8] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         {auditFindings[finding.id] ? (
@@ -1179,21 +1179,21 @@ prepspaces-app:x:1001:1001::/home/app:/bin/bash`}
             )}
 
             {/* LAB SUBMISSION CHECKLIST */}
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-4 mb-4 pb-4 border-b border-stone-200">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-4 mb-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <h4 className="text-base sm:text-lg font-bold text-stone-900">
+                  <h4 className="text-base sm:text-lg font-bold text-[#111111]">
                     Lab Practical Submission Checklist
                   </h4>
-                  <p className="text-xs text-stone-500">
+                  <p className="text-xs text-[#6B6B6B]">
                     Verify all secure coding, injection defense, and testing deliverables prior to capstone submission.
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-bold text-stone-600">
+                  <span className="font-mono text-xs font-bold text-[#555555]">
                     {completedChecklistCount} / 8 Completed
                   </span>
-                  <div className="w-24 h-2 bg-stone-200 rounded-full overflow-hidden">
+                  <div className="w-24 h-2 bg-[#E5E5E5] rounded-full overflow-hidden">
                     <div
                       className="h-full bg-emerald-500 transition-all duration-300"
                       style={{ width: `${(completedChecklistCount / 8) * 100}%` }}
@@ -1219,14 +1219,14 @@ prepspaces-app:x:1001:1001::/home/app:/bin/bash`}
                     className={`flex items-start gap-2.5 p-3 rounded-xl border text-left transition cursor-pointer ${
                       checklist[item.key]
                         ? "bg-emerald-50/70 border-emerald-300 text-emerald-950 font-medium"
-                        : "bg-stone-50 border-stone-200 text-stone-700 hover:bg-stone-100"
+                        : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                     }`}
                   >
                     <div
                       className={`w-4 h-4 rounded-md border flex items-center justify-center shrink-0 mt-0.5 ${
                         checklist[item.key]
                           ? "bg-emerald-600 border-emerald-600 text-white"
-                          : "border-stone-300 bg-white"
+                          : "border-[#D4D4D8] bg-white"
                       }`}
                     >
                       {checklist[item.key] && <Check size={12} strokeWidth={3} />}
@@ -1243,32 +1243,32 @@ prepspaces-app:x:1001:1001::/home/app:/bin/bash`}
         {/* TAB 3: APPLIED CASE STUDY (PrepSpaces Platform)                           */}
         {/* ========================================================================= */}
         {activeTab === "case-study" && (
-          <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
             <div>
               <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
                 Applied Case Study
               </span>
-              <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-2">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-2">
                 PrepSpaces Platform: Full-Stack Secure Input Architecture
               </h2>
-              <p className="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#555555] mt-1 leading-relaxed">
                 Review how the PrepSpaces platform handles course search, interview generation, report formatting, and administrative content management without exposing interpreter boundaries.
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-stone-900 text-stone-200 font-mono text-xs space-y-3">
+            <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-3">
               <div className="text-orange-400 font-bold">PREPSPACES SECURE INPUT HANDLING BLUEPRINT:</div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-[11px]">
                   <thead>
-                    <tr className="border-b border-stone-800 text-stone-400">
+                    <tr className="border-b border-[#111111] text-neutral-400">
                       <th className="p-2">Data Interface</th>
                       <th className="p-2">Expected Input</th>
                       <th className="p-2">Interpreter Boundary</th>
                       <th className="p-2">Defensive Control Applied</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-800 text-stone-300">
+                  <tbody className="divide-y divide-[#111111] text-neutral-300">
                     <tr>
                       <td className="p-2 font-bold text-white">Course Search API</td>
                       <td className="p-2">Text search keywords, sort field</td>
@@ -1304,22 +1304,22 @@ prepspaces-app:x:1001:1001::/home/app:/bin/bash`}
         {/* TAB 4: KNOWLEDGE ASSESSMENT QUIZ                                          */}
         {/* ========================================================================= */}
         {activeTab === "quiz" && (
-          <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-stone-200">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
                 <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
                   Assessment
                 </span>
-                <h3 className="text-xl font-bold text-stone-900 mt-1">
+                <h3 className="text-xl font-bold text-[#111111] mt-1">
                   Module 14 Knowledge Assessment
                 </h3>
-                <p className="text-xs text-stone-500">
+                <p className="text-xs text-[#6B6B6B]">
                   6 questions testing OWASP Top 10:2025 concepts, injection mechanisms, and secure coding defenses.
                 </p>
               </div>
               {quizSubmitted && (
-                <div className="p-3 rounded-2xl bg-stone-100 border border-stone-200 text-center font-mono">
-                  <span className="text-xs text-stone-500 block">Score</span>
+                <div className="p-3 rounded-2xl bg-[#F4F4F5] border border-[#E5E5E5] text-center font-mono">
+                  <span className="text-xs text-[#6B6B6B] block">Score</span>
                   <span className="text-lg font-black text-orange-600">
                     {calculateScore()} / {quizQuestions.length} ({Math.round((calculateScore() / quizQuestions.length) * 100)}%)
                   </span>
@@ -1332,27 +1332,27 @@ prepspaces-app:x:1001:1001::/home/app:/bin/bash`}
                 const selected = quizAnswers[q.id];
                 const isCorrect = selected === q.correctAnswer;
                 return (
-                  <div key={q.id} className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
-                    <div className="text-xs font-mono font-bold text-stone-400 uppercase">
+                  <div key={q.id} className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                    <div className="text-xs font-mono font-bold text-neutral-400 uppercase">
                       Question {idx + 1} of {quizQuestions.length}
                     </div>
-                    <h4 className="text-sm font-bold text-stone-900 leading-snug">
+                    <h4 className="text-sm font-bold text-[#111111] leading-snug">
                       {q.question}
                     </h4>
 
                     <div className="space-y-2">
                       {q.options.map((opt, optIdx) => {
-                        let btnStyle = "bg-white text-stone-700 border-stone-200 hover:bg-stone-100/70";
+                        let btnStyle = "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]/70";
                         if (quizSubmitted) {
                           if (optIdx === q.correctAnswer) {
                             btnStyle = "bg-emerald-100/80 border-emerald-400 text-emerald-900 font-bold";
                           } else if (selected === optIdx) {
                             btnStyle = "bg-red-100/80 border-red-300 text-red-900";
                           } else {
-                            btnStyle = "opacity-50 border-stone-200";
+                            btnStyle = "opacity-50 border-[#E5E5E5]";
                           }
                         } else if (selected === optIdx) {
-                          btnStyle = "bg-stone-900 text-white border-stone-900 font-medium";
+                          btnStyle = "bg-[#111111] text-white border-[#111111] font-medium";
                         }
 
                         return (
@@ -1381,12 +1381,12 @@ prepspaces-app:x:1001:1001::/home/app:/bin/bash`}
               })}
             </div>
 
-            <div className="flex items-center gap-3 pt-4 border-t border-stone-200">
+            <div className="flex items-center gap-3 pt-4 border-t border-[#E5E5E5]">
               {!quizSubmitted ? (
                 <button
                   onClick={() => setQuizSubmitted(true)}
                   disabled={Object.keys(quizAnswers).length < quizQuestions.length}
-                  className="px-6 py-2.5 rounded-2xl bg-[#ea580c] text-white text-xs font-bold hover:bg-orange-600 transition disabled:opacity-50 cursor-pointer"
+                  className="px-6 py-2.5 rounded-2xl bg-[#C2410C] text-white text-xs font-bold hover:bg-orange-600 transition disabled:opacity-50 cursor-pointer"
                 >
                   Submit Assessment
                 </button>
@@ -1396,7 +1396,7 @@ prepspaces-app:x:1001:1001::/home/app:/bin/bash`}
                     setQuizAnswers({});
                     setQuizSubmitted(false);
                   }}
-                  className="flex items-center gap-1.5 px-5 py-2 rounded-xl border border-stone-300 bg-white text-xs font-bold text-stone-700 hover:bg-stone-50 cursor-pointer"
+                  className="flex items-center gap-1.5 px-5 py-2 rounded-xl border border-[#D4D4D8] bg-white text-xs font-bold text-[#555555] hover:bg-[#FAFAFA] cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Retake Assessment</span>
@@ -1410,112 +1410,112 @@ prepspaces-app:x:1001:1001::/home/app:/bin/bash`}
         {/* TAB 5: CAPSTONE & RUBRIC                                                  */}
         {/* ========================================================================= */}
         {activeTab === "capstone" && (
-          <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
             <div>
               <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
                 Portfolio Capstone
               </span>
-              <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-2">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-2">
                 Capstone Project: Secure Input Handling Across a Full-Stack Application
               </h2>
-              <p className="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#555555] mt-1 leading-relaxed">
                 Remediate and validate full-stack input paths across a React and Node.js application, enforcing parameterized database queries, strict server-side schema validation, safe subprocess APIs, and context-aware output encoding across Parts A through G.
               </p>
             </div>
 
             <div className="space-y-4">
-              <h3 className="font-bold text-stone-900 text-sm">Required Capstone Deliverables (Parts A through G):</h3>
+              <h3 className="font-bold text-[#111111] text-sm">Required Capstone Deliverables (Parts A through G):</h3>
               <div className="grid sm:grid-cols-2 gap-3 text-xs">
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                  <div className="font-bold text-stone-900 mb-1">Part A: Input & Interpreter Inventory</div>
-                  <p className="text-stone-600">Identify 8 distinct input sources, destination interpreters, expected types, and required security controls.</p>
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="font-bold text-[#111111] mb-1">Part A: Input & Interpreter Inventory</div>
+                  <p className="text-[#555555]">Identify 8 distinct input sources, destination interpreters, expected types, and required security controls.</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                  <div className="font-bold text-stone-900 mb-1">Part B: Injection Exposure Analysis</div>
-                  <p className="text-stone-600">Analyze SQL queries, NoSQL expressions, command execution, templates, and browser rendering boundaries.</p>
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="font-bold text-[#111111] mb-1">Part B: Injection Exposure Analysis</div>
+                  <p className="text-[#555555]">Analyze SQL queries, NoSQL expressions, command execution, templates, and browser rendering boundaries.</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                  <div className="font-bold text-stone-900 mb-1">Part C: Server-Side Validation Design</div>
-                  <p className="text-stone-600">Syntactic and semantic validation schemas with allowlists, type checks, and resource limits.</p>
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="font-bold text-[#111111] mb-1">Part C: Server-Side Validation Design</div>
+                  <p className="text-[#555555]">Syntactic and semantic validation schemas with allowlists, type checks, and resource limits.</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                  <div className="font-bold text-stone-900 mb-1">Part D: Injection Prevention Implementation</div>
-                  <p className="text-stone-600">Parameterize SQL queries, allowlist sort columns, eliminate shell execution, and sanitize rich text.</p>
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="font-bold text-[#111111] mb-1">Part D: Injection Prevention Implementation</div>
+                  <p className="text-[#555555]">Parameterize SQL queries, allowlist sort columns, eliminate shell execution, and sanitize rich text.</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                  <div className="font-bold text-stone-900 mb-1">Part E: Authorization & Error Handling</div>
-                  <p className="text-stone-600">Ensure valid IDs do not bypass ownership authorization, and verify errors do not leak stack traces.</p>
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="font-bold text-[#111111] mb-1">Part E: Authorization & Error Handling</div>
+                  <p className="text-[#555555]">Ensure valid IDs do not bypass ownership authorization, and verify errors do not leak stack traces.</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                  <div className="font-bold text-stone-900 mb-1">Part F: Testing & Regression Coverage</div>
-                  <p className="text-stone-600">Document before-and-after behavior, unit tests, and regression verification for each remediated flaw.</p>
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="font-bold text-[#111111] mb-1">Part F: Testing & Regression Coverage</div>
+                  <p className="text-[#555555]">Document before-and-after behavior, unit tests, and regression verification for each remediated flaw.</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200 sm:col-span-2">
-                  <div className="font-bold text-stone-900 mb-1">Part G: Final Report & Secure Coding Standard</div>
-                  <p className="text-stone-600">Executive summary, findings matrix, code diffs, and an actionable secure coding standard for developers.</p>
+                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] sm:col-span-2">
+                  <div className="font-bold text-[#111111] mb-1">Part G: Final Report & Secure Coding Standard</div>
+                  <p className="text-[#555555]">Executive summary, findings matrix, code diffs, and an actionable secure coding standard for developers.</p>
                 </div>
               </div>
             </div>
 
             {/* Rubric Table */}
             <div className="space-y-3">
-              <h3 className="font-bold text-stone-900 text-sm">Capstone Evaluation Rubric (100% Total):</h3>
+              <h3 className="font-bold text-[#111111] text-sm">Capstone Evaluation Rubric (100% Total):</h3>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-stone-200 text-stone-500 font-mono">
+                    <tr className="border-b border-[#E5E5E5] text-[#6B6B6B] font-mono">
                       <th className="p-2">Assessment Area</th>
                       <th className="p-2">Weight</th>
                       <th className="p-2">Passing Criteria</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-100 text-stone-700">
+                  <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                     <tr>
-                      <td className="p-2 font-bold text-stone-900">Input & Interpreter Inventory</td>
+                      <td className="p-2 font-bold text-[#111111]">Input & Interpreter Inventory</td>
                       <td className="p-2 font-mono font-bold text-orange-600">10%</td>
                       <td className="p-2">Complete tracing of 8+ input points across client, API gateway, and backend boundaries.</td>
                     </tr>
                     <tr>
-                      <td className="p-2 font-bold text-stone-900">Injection Risk Analysis</td>
+                      <td className="p-2 font-bold text-[#111111]">Injection Risk Analysis</td>
                       <td className="p-2 font-mono font-bold text-orange-600">20%</td>
                       <td className="p-2">Accurate identification of code/data boundary violations across SQL, shell, and DOM contexts.</td>
                     </tr>
                     <tr>
-                      <td className="p-2 font-bold text-stone-900">Server-Side Validation Design</td>
+                      <td className="p-2 font-bold text-[#111111]">Server-Side Validation Design</td>
                       <td className="p-2 font-mono font-bold text-orange-600">15%</td>
                       <td className="p-2">Robust syntactic/semantic schemas rejecting unexpected properties and out-of-range values.</td>
                     </tr>
                     <tr>
-                      <td className="p-2 font-bold text-stone-900">Parameterized Queries & Safe APIs</td>
+                      <td className="p-2 font-bold text-[#111111]">Parameterized Queries & Safe APIs</td>
                       <td className="p-2 font-mono font-bold text-orange-600">20%</td>
                       <td className="p-2">Prepared statements with parameter placeholders and elimination of raw shell command execution.</td>
                     </tr>
                     <tr>
-                      <td className="p-2 font-bold text-stone-900">Secure Output Handling & Authorization</td>
+                      <td className="p-2 font-bold text-[#111111]">Secure Output Handling & Authorization</td>
                       <td className="p-2 font-mono font-bold text-orange-600">15%</td>
                       <td className="p-2">Contextual output encoding in React, safe DOM sanitization, and independent server-side RBAC.</td>
                     </tr>
                     <tr>
-                      <td className="p-2 font-bold text-stone-900">Testing & Remediation Verification</td>
+                      <td className="p-2 font-bold text-[#111111]">Testing & Remediation Verification</td>
                       <td className="p-2 font-mono font-bold text-orange-600">15%</td>
                       <td className="p-2">Repeatable regression tests proving input cannot alter intended instruction semantics.</td>
                     </tr>
                     <tr>
-                      <td className="p-2 font-bold text-stone-900">Report Quality & Professional Judgment</td>
+                      <td className="p-2 font-bold text-[#111111]">Report Quality & Professional Judgment</td>
                       <td className="p-2 font-mono font-bold text-orange-600">5%</td>
                       <td className="p-2">Professional documentation distinguishing verified fixes from proposed controls.</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-              <div className="p-3 rounded-xl bg-stone-100 text-stone-700 text-xs">
+              <div className="p-3 rounded-xl bg-[#F4F4F5] text-[#555555] text-xs">
                 <strong>Passing Threshold:</strong> 70% or higher, with demonstrated separation of code and data, correct context-specific defenses, and verifiable remediation results.
               </div>
             </div>
 
             {/* Official References */}
-            <div className="space-y-3 pt-4 border-t border-stone-200">
-              <h3 className="font-bold text-stone-900 text-sm">Official Standards & References:</h3>
+            <div className="space-y-3 pt-4 border-t border-[#E5E5E5]">
+              <h3 className="font-bold text-[#111111] text-sm">Official Standards & References:</h3>
               <div className="grid sm:grid-cols-2 gap-2 text-xs">
                 {[
                   { title: "OWASP Top 10:2025 — Official Project & A05 Injection", link: "https://top10.owasp.org/2025/A05_2025-Injection/" },
@@ -1532,10 +1532,10 @@ prepspaces-app:x:1001:1001::/home/app:/bin/bash`}
                     href={ref.link}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center justify-between p-2.5 rounded-xl border border-stone-200 bg-stone-50 hover:bg-white hover:border-orange-300 transition text-stone-800"
+                    className="flex items-center justify-between p-2.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-white hover:border-orange-300 transition text-[#111111]"
                   >
                     <span className="truncate">{ref.title}</span>
-                    <ExternalLink className="w-3.5 h-3.5 text-stone-400 shrink-0 ml-2" />
+                    <ExternalLink className="w-3.5 h-3.5 text-neutral-400 shrink-0 ml-2" />
                   </a>
                 ))}
               </div>
@@ -1546,10 +1546,10 @@ prepspaces-app:x:1001:1001::/home/app:/bin/bash`}
         {/* ========================================================================= */}
         {/* FOOTER NAVIGATION (PREVIOUS & NEXT MODULE)                                */}
         {/* ========================================================================= */}
-        <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#e7e3da] pt-6">
+        <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">
           <button
             onClick={() => navigate("/learning/cybersecurity/web-security")}
-            className="flex items-center gap-2 rounded-2xl border border-stone-200 bg-white px-5 py-3 text-xs font-bold text-stone-700 hover:border-orange-300 hover:text-[#f97316] transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-2xl border border-[#E5E5E5] bg-white px-5 py-3 text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] transition shadow-xs cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Previous: Module 13 (Web Architecture & Sessions)</span>
@@ -1557,7 +1557,7 @@ prepspaces-app:x:1001:1001::/home/app:/bin/bash`}
 
           <button
             onClick={() => navigate("/learning/cybersecurity/auth-api-security")}
-            className="flex items-center gap-2 rounded-2xl bg-[#ea580c] px-5 py-3 text-xs font-bold text-white hover:bg-orange-600 transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-2xl bg-[#C2410C] px-5 py-3 text-xs font-bold text-white hover:bg-orange-600 transition shadow-xs cursor-pointer"
           >
             <span>Next: Module 15 (Authentication Flaws & API Security)</span>
             <ArrowRight className="w-3.5 h-3.5" />

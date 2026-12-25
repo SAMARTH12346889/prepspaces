@@ -461,7 +461,7 @@ int main(int argc, char* argv[]) {
     return <ModuleErrorState track="os" currentModuleId="threads" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-stone-900 flex flex-col font-sans selection:bg-orange-500/20 selection:text-orange-900">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-orange-500/20 selection:text-orange-900">
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {/* Module Navigation Header */}
         <ModuleNav
@@ -470,7 +470,7 @@ return (
         />
 
         {/* Hero Section */}
-        <section className="bg-white rounded-2xl border border-stone-200/80 p-6 sm:p-8 shadow-xs mb-8 transition-all">
+        <section className="bg-white rounded-2xl border border-[#E5E5E5]/80 p-6 sm:p-8 shadow-xs mb-8 transition-all">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2">
@@ -478,45 +478,45 @@ return (
                   <Split className="w-3.5 h-3.5" />
                   Module 7 of 15
                 </span>
-                <span className="px-3 py-1 rounded-full text-xs font-medium bg-stone-100 text-stone-600">
+                <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#F4F4F5] text-[#555555]">
                   PrepSpaces Operating Systems Master Course
                 </span>
-                <span className="px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700">
+                <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#FAFAFA] text-[#111111]">
                   POSIX Threads · C11 · NPTL · Amdahl's Law
                 </span>
               </div>
-              <h1 className="text-3xl sm:text-4xl font-serif font-bold text-stone-900 tracking-tight">
+              <h1 className="text-3xl sm:text-4xl font-serif font-bold text-[#111111] tracking-tight">
                 Threads and Multithreaded Programming
               </h1>
-              <p className="text-stone-600 max-w-3xl text-base sm:text-lg leading-relaxed">
+              <p className="text-[#555555] max-w-3xl text-base sm:text-lg leading-relaxed">
                 Threads are the fundamental unit of execution in modern software. Master the architectural boundary between processes and threads, write production-grade POSIX thread C code, eliminate cache false sharing, evaluate Amdahl's Law, and benchmark parallel scalability on multicore processors.
               </p>
             </div>
 
-            <div className="flex flex-row md:flex-col items-center md:items-end justify-between gap-3 pt-4 md:pt-0 border-t md:border-t-0 border-stone-100">
+            <div className="flex flex-row md:flex-col items-center md:items-end justify-between gap-3 pt-4 md:pt-0 border-t md:border-t-0 border-[#E5E5E5]">
               <div className="text-left md:text-right">
-                <div className="text-xs text-stone-500 uppercase tracking-wider font-semibold">
+                <div className="text-xs text-[#6B6B6B] uppercase tracking-wider font-semibold">
                   Estimated Time
                 </div>
-                <div className="text-lg font-bold text-stone-800">2–3 Hours</div>
+                <div className="text-lg font-bold text-[#111111]">2–3 Hours</div>
               </div>
               <div className="text-left md:text-right">
-                <div className="text-xs text-stone-500 uppercase tracking-wider font-semibold">
+                <div className="text-xs text-[#6B6B6B] uppercase tracking-wider font-semibold">
                   Capstone Lab
                 </div>
-                <div className="text-sm font-medium text-stone-700">thread_bench.c Multi-Core Lab</div>
+                <div className="text-sm font-medium text-[#555555]">thread_bench.c Multi-Core Lab</div>
               </div>
             </div>
           </div>
 
           {/* Navigation Tabs */}
-          <div className="mt-8 flex items-center gap-2 border-b border-stone-200 overflow-x-auto pb-px">
+          <div className="mt-8 flex items-center gap-2 border-b border-[#E5E5E5] overflow-x-auto pb-px">
             <button
               onClick={() => setActiveTab("theory")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "theory"
                   ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
-                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-50"
+                  : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
               <BookOpen className="w-4 h-4" />
@@ -527,7 +527,7 @@ return (
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "interactive-lab"
                   ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
-                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-50"
+                  : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
               <BarChart2 className="w-4 h-4" />
@@ -538,7 +538,7 @@ return (
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "checklist"
                   ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
-                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-50"
+                  : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
               <CheckCircle2 className="w-4 h-4" />
@@ -549,7 +549,7 @@ return (
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "quiz"
                   ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
-                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-50"
+                  : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
               <Award className="w-4 h-4" />
@@ -564,11 +564,11 @@ return (
           <div className="space-y-8">
             {/* Learning Outcomes Box */}
             <div className="bg-gradient-to-br from-amber-500/10 via-orange-500/5 to-transparent border border-orange-200 rounded-2xl p-6 sm:p-7">
-              <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2 mb-3">
+              <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2 mb-3">
                 <Sparkles className="w-5 h-5 text-orange-600" />
                 Module 7 Learning Outcomes
               </h3>
-              <p className="text-stone-700 text-sm leading-relaxed mb-4">
+              <p className="text-[#555555] text-sm leading-relaxed mb-4">
                 By completing this module, you will master the foundational mechanics of concurrent and parallel software systems:
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
@@ -586,7 +586,7 @@ return (
                 </div>
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
-                  <span>Inspect thread stack layouts, guard pages, and Thread-Local Storage (<code className="text-xs bg-stone-200/80 px-1 py-0.5 rounded">_Thread_local</code>).</span>
+                  <span>Inspect thread stack layouts, guard pages, and Thread-Local Storage (<code className="text-xs bg-[#E5E5E5]/80 px-1 py-0.5 rounded">_Thread_local</code>).</span>
                 </div>
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
@@ -594,7 +594,7 @@ return (
                 </div>
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
-                  <span>Formulate and calculate theoretical speedups using Amdahl's Law (<code className="text-xs bg-stone-200/80 px-1 py-0.5 rounded">S = 1 / ((1-P) + P/N)</code>).</span>
+                  <span>Formulate and calculate theoretical speedups using Amdahl's Law (<code className="text-xs bg-[#E5E5E5]/80 px-1 py-0.5 rounded">S = 1 / ((1-P) + P/N)</code>).</span>
                 </div>
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
@@ -608,58 +608,58 @@ return (
             </div>
 
             {/* LESSON 1: PROCESSES VERSUS THREADS */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
                 Lesson 1
               </div>
-              <h2 className="text-2xl font-serif font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
                 Processes versus Threads: Shared Memory & Private State
               </h2>
-              <div className="prose prose-stone max-w-none text-stone-700 leading-relaxed space-y-4">
+              <div className="prose prose-stone max-w-none text-[#555555] leading-relaxed space-y-4">
                 <p>
                   In operating systems, a <strong>process</strong> represents an isolated execution environment with its own dedicated virtual address space, memory page tables, user credentials, and file descriptor table. In contrast, a <strong>thread</strong> (often called a <em>lightweight process</em>) represents an independent stream of instructions executing within that shared address space.
                 </p>
 
                 {/* Comparison Table */}
-                <div className="overflow-x-auto my-6 border border-stone-200 rounded-xl shadow-xs">
+                <div className="overflow-x-auto my-6 border border-[#E5E5E5] rounded-xl shadow-xs">
                   <table className="min-w-full text-left text-sm">
-                    <thead className="bg-stone-50 border-b border-stone-200 text-stone-900 font-semibold">
+                    <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] text-[#111111] font-semibold">
                       <tr>
                         <th className="px-4 py-3">Resource Component</th>
                         <th className="px-4 py-3">Processes (Isolated)</th>
                         <th className="px-4 py-3">Threads within Same Process (Shared vs Private)</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-100 font-mono text-xs">
-                      <tr className="hover:bg-stone-50/50">
-                        <td className="px-4 py-2.5 font-bold font-sans text-stone-800">Virtual Address Space</td>
-                        <td className="px-4 py-2.5 text-stone-600">Strictly isolated (separate page tables)</td>
+                    <tbody className="divide-y divide-[#E5E5E5] font-mono text-xs">
+                      <tr className="hover:bg-[#FAFAFA]/50">
+                        <td className="px-4 py-2.5 font-bold font-sans text-[#111111]">Virtual Address Space</td>
+                        <td className="px-4 py-2.5 text-[#555555]">Strictly isolated (separate page tables)</td>
                         <td className="px-4 py-2.5 text-emerald-700 font-semibold font-sans">Shared (identical page tables across all threads)</td>
                       </tr>
-                      <tr className="hover:bg-stone-50/50">
-                        <td className="px-4 py-2.5 font-bold font-sans text-stone-800">Heap & Global Variables</td>
-                        <td className="px-4 py-2.5 text-stone-600">Isolated per process</td>
+                      <tr className="hover:bg-[#FAFAFA]/50">
+                        <td className="px-4 py-2.5 font-bold font-sans text-[#111111]">Heap & Global Variables</td>
+                        <td className="px-4 py-2.5 text-[#555555]">Isolated per process</td>
                         <td className="px-4 py-2.5 text-emerald-700 font-semibold font-sans">Shared directly (pointers can be passed without IPC)</td>
                       </tr>
-                      <tr className="hover:bg-stone-50/50">
-                        <td className="px-4 py-2.5 font-bold font-sans text-stone-800">File Descriptors & Sockets</td>
-                        <td className="px-4 py-2.5 text-stone-600">Independent tables</td>
+                      <tr className="hover:bg-[#FAFAFA]/50">
+                        <td className="px-4 py-2.5 font-bold font-sans text-[#111111]">File Descriptors & Sockets</td>
+                        <td className="px-4 py-2.5 text-[#555555]">Independent tables</td>
                         <td className="px-4 py-2.5 text-emerald-700 font-semibold font-sans">Shared (closing an FD closes it for all threads)</td>
                       </tr>
-                      <tr className="hover:bg-stone-50/50">
-                        <td className="px-4 py-2.5 font-bold font-sans text-stone-800">Execution Stack & SP</td>
-                        <td className="px-4 py-2.5 text-stone-600">Independent private stack</td>
+                      <tr className="hover:bg-[#FAFAFA]/50">
+                        <td className="px-4 py-2.5 font-bold font-sans text-[#111111]">Execution Stack & SP</td>
+                        <td className="px-4 py-2.5 text-[#555555]">Independent private stack</td>
                         <td className="px-4 py-2.5 text-amber-700 font-semibold font-sans">Private dedicated stack per thread (default ~2–8MB)</td>
                       </tr>
-                      <tr className="hover:bg-stone-50/50">
-                        <td className="px-4 py-2.5 font-bold font-sans text-stone-800">CPU Registers & PC</td>
-                        <td className="px-4 py-2.5 text-stone-600">Private hardware context</td>
+                      <tr className="hover:bg-[#FAFAFA]/50">
+                        <td className="px-4 py-2.5 font-bold font-sans text-[#111111]">CPU Registers & PC</td>
+                        <td className="px-4 py-2.5 text-[#555555]">Private hardware context</td>
                         <td className="px-4 py-2.5 text-amber-700 font-semibold font-sans">Private hardware context saved on context switch</td>
                       </tr>
-                      <tr className="hover:bg-stone-50/50">
-                        <td className="px-4 py-2.5 font-bold font-sans text-stone-800">Creation & Switch Cost</td>
+                      <tr className="hover:bg-[#FAFAFA]/50">
+                        <td className="px-4 py-2.5 font-bold font-sans text-[#111111]">Creation & Switch Cost</td>
                         <td className="px-4 py-2.5 text-rose-700 font-semibold font-sans">High (allocating mm_struct, TLB flush)</td>
-                        <td className="px-4 py-2.5 text-blue-700 font-semibold font-sans">Low (no TLB flush, shared address space)</td>
+                        <td className="px-4 py-2.5 text-[#111111] font-semibold font-sans">Low (no TLB flush, shared address space)</td>
                       </tr>
                     </tbody>
                   </table>
@@ -686,76 +686,76 @@ return (
             </article>
 
             {/* LESSON 2: THREAD LIFECYCLE & POSIX THREADS */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
                 Lesson 2
               </div>
-              <h2 className="text-2xl font-serif font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
                 POSIX Threads (pthreads) Lifecycle and API
               </h2>
-              <div className="prose prose-stone max-w-none text-stone-700 leading-relaxed space-y-4">
+              <div className="prose prose-stone max-w-none text-[#555555] leading-relaxed space-y-4">
                 <p>
-                  The IEEE POSIX 1003.1c standard defines <code className="bg-stone-100 text-stone-800 px-1.5 py-0.5 rounded font-mono text-sm">pthreads</code>, the standard multithreading C API implemented on Linux via the Native POSIX Thread Library (NPTL).
+                  The IEEE POSIX 1003.1c standard defines <code className="bg-[#F4F4F5] text-[#111111] px-1.5 py-0.5 rounded font-mono text-sm">pthreads</code>, the standard multithreading C API implemented on Linux via the Native POSIX Thread Library (NPTL).
                 </p>
 
                 {/* API Cards */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
-                  <div className="border border-stone-200 rounded-xl p-4 bg-stone-50/60">
-                    <div className="flex items-center justify-between font-mono font-bold text-xs text-blue-800 mb-1">
+                  <div className="border border-[#E5E5E5] rounded-xl p-4 bg-[#FAFAFA]/60">
+                    <div className="flex items-center justify-between font-mono font-bold text-xs text-[#111111] mb-1">
                       <span>pthread_create()</span>
-                      <span className="text-[10px] bg-blue-100 px-2 py-0.5 rounded text-blue-700">Creation</span>
+                      <span className="text-[10px] bg-[#F4F4F5] px-2 py-0.5 rounded text-[#111111]">Creation</span>
                     </div>
-                    <p className="text-xs text-stone-600 mb-2">
-                      Creates a new thread and begins execution at <code className="text-stone-800">start_routine(arg)</code>.
+                    <p className="text-xs text-[#555555] mb-2">
+                      Creates a new thread and begins execution at <code className="text-[#111111]">start_routine(arg)</code>.
                     </p>
-                    <code className="block bg-stone-900 text-stone-100 p-2.5 rounded-lg text-xs font-mono">
+                    <code className="block bg-[#111111] text-neutral-100 p-2.5 rounded-lg text-xs font-mono">
                       int pthread_create(pthread_t *thread, const pthread_attr_t *attr, void *(*start_routine)(void *), void *arg);
                     </code>
                   </div>
 
-                  <div className="border border-stone-200 rounded-xl p-4 bg-stone-50/60">
+                  <div className="border border-[#E5E5E5] rounded-xl p-4 bg-[#FAFAFA]/60">
                     <div className="flex items-center justify-between font-mono font-bold text-xs text-emerald-800 mb-1">
                       <span>pthread_join()</span>
                       <span className="text-[10px] bg-emerald-100 px-2 py-0.5 rounded text-emerald-700">Reaping</span>
                     </div>
-                    <p className="text-xs text-stone-600 mb-2">
+                    <p className="text-xs text-[#555555] mb-2">
                       Suspends calling thread until target thread terminates. Reclaims thread resources and retrieves return pointer.
                     </p>
-                    <code className="block bg-stone-900 text-stone-100 p-2.5 rounded-lg text-xs font-mono">
+                    <code className="block bg-[#111111] text-neutral-100 p-2.5 rounded-lg text-xs font-mono">
                       int pthread_join(pthread_t thread, void **retval);
                     </code>
                   </div>
 
-                  <div className="border border-stone-200 rounded-xl p-4 bg-stone-50/60">
+                  <div className="border border-[#E5E5E5] rounded-xl p-4 bg-[#FAFAFA]/60">
                     <div className="flex items-center justify-between font-mono font-bold text-xs text-amber-800 mb-1">
                       <span>pthread_detach()</span>
                       <span className="text-[10px] bg-amber-100 px-2 py-0.5 rounded text-amber-700">Auto-Reap</span>
                     </div>
-                    <p className="text-xs text-stone-600 mb-2">
+                    <p className="text-xs text-[#555555] mb-2">
                       Marks thread as detached. Internal resources are automatically reclaimed immediately when thread terminates without joining.
                     </p>
-                    <code className="block bg-stone-900 text-stone-100 p-2.5 rounded-lg text-xs font-mono">
+                    <code className="block bg-[#111111] text-neutral-100 p-2.5 rounded-lg text-xs font-mono">
                       int pthread_detach(pthread_t thread);
                     </code>
                   </div>
 
-                  <div className="border border-stone-200 rounded-xl p-4 bg-stone-50/60">
+                  <div className="border border-[#E5E5E5] rounded-xl p-4 bg-[#FAFAFA]/60">
                     <div className="flex items-center justify-between font-mono font-bold text-xs text-rose-800 mb-1">
                       <span>pthread_exit()</span>
                       <span className="text-[10px] bg-rose-100 px-2 py-0.5 rounded text-rose-700">Termination</span>
                     </div>
-                    <p className="text-xs text-stone-600 mb-2">
+                    <p className="text-xs text-[#555555] mb-2">
                       Terminates the calling thread cleanly and passes return pointer to any joining thread.
                     </p>
-                    <code className="block bg-stone-900 text-stone-100 p-2.5 rounded-lg text-xs font-mono">
+                    <code className="block bg-[#111111] text-neutral-100 p-2.5 rounded-lg text-xs font-mono">
                       void pthread_exit(void *retval);
                     </code>
                   </div>
                 </div>
 
                 {/* Code Sample */}
-                <div className="relative rounded-xl overflow-hidden border border-stone-800 bg-stone-900 text-stone-200 font-mono text-xs my-4">
-                  <div className="flex items-center justify-between px-4 py-2 bg-stone-950 border-b border-stone-800 text-stone-400">
+                <div className="relative rounded-xl overflow-hidden border border-[#111111] bg-[#111111] text-neutral-200 font-mono text-xs my-4">
+                  <div className="flex items-center justify-between px-4 py-2 bg-[#111111] border-b border-[#111111] text-neutral-400">
                     <span className="flex items-center gap-2">
                       <FileCode className="w-4 h-4 text-orange-500" />
                       pthread_parallel_sum.c — Safe Thread Argument & Return Pattern
@@ -785,62 +785,62 @@ return (
             </article>
 
             {/* LESSON 3: THREADING MODELS, STACKS & TLS */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
                 Lesson 3
               </div>
-              <h2 className="text-2xl font-serif font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
                 Threading Models, Stack Allocation & Thread-Local Storage
               </h2>
-              <div className="prose prose-stone max-w-none text-stone-700 leading-relaxed space-y-4">
+              <div className="prose prose-stone max-w-none text-[#555555] leading-relaxed space-y-4">
                 <p>
                   How do user-space threads relate to hardware CPU execution units managed by the operating system kernel? Operating systems have historically explored three architectures:
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
-                  <div className="border border-stone-200 rounded-xl p-4 bg-stone-50">
-                    <div className="font-bold text-stone-900 text-sm mb-1 flex items-center justify-between">
+                  <div className="border border-[#E5E5E5] rounded-xl p-4 bg-[#FAFAFA]">
+                    <div className="font-bold text-[#111111] text-sm mb-1 flex items-center justify-between">
                       <span>Many-to-One (1:N)</span>
-                      <span className="text-[10px] bg-stone-200 px-1.5 py-0.5 rounded text-stone-700">User-Level</span>
+                      <span className="text-[10px] bg-[#E5E5E5] px-1.5 py-0.5 rounded text-[#555555]">User-Level</span>
                     </div>
-                    <p className="text-xs text-stone-600 leading-relaxed">
+                    <p className="text-xs text-[#555555] leading-relaxed">
                       All user threads run on a single kernel thread. Context switching is ultra-fast in user space without syscalls. However: <strong>one blocking I/O call halts the entire application</strong>, and it cannot leverage multiple CPU cores.
                     </p>
                   </div>
 
-                  <div className="border border-blue-200 rounded-xl p-4 bg-blue-50/50">
-                    <div className="font-bold text-blue-900 text-sm mb-1 flex items-center justify-between">
+                  <div className="border border-[#E5E5E5] rounded-xl p-4 bg-[#FAFAFA]/50">
+                    <div className="font-bold text-[#111111] text-sm mb-1 flex items-center justify-between">
                       <span>One-to-One (1:1)</span>
-                      <span className="text-[10px] bg-blue-200 px-1.5 py-0.5 rounded text-blue-800 font-semibold">Linux NPTL</span>
+                      <span className="text-[10px] bg-[#D4D4D8] px-1.5 py-0.5 rounded text-[#111111] font-semibold">Linux NPTL</span>
                     </div>
-                    <p className="text-xs text-stone-600 leading-relaxed">
+                    <p className="text-xs text-[#555555] leading-relaxed">
                       Every user thread maps directly to an OS kernel scheduling entity (<code className="text-xs bg-white px-1 py-0.5 rounded">task_struct</code> in Linux via <code className="text-xs bg-white px-1 py-0.5 rounded">clone()</code>). Yields true multicore hardware parallelism; blocking syscalls only suspend the calling thread.
                     </p>
                   </div>
 
-                  <div className="border border-purple-200 rounded-xl p-4 bg-purple-50/50">
-                    <div className="font-bold text-purple-900 text-sm mb-1 flex items-center justify-between">
+                  <div className="border border-[#FFD4C0] rounded-xl p-4 bg-[#FFF4EE]/50">
+                    <div className="font-bold text-[#9A3412] text-sm mb-1 flex items-center justify-between">
                       <span>Many-to-Many (M:N)</span>
-                      <span className="text-[10px] bg-purple-200 px-1.5 py-0.5 rounded text-purple-800">Hybrid / Go</span>
+                      <span className="text-[10px] bg-[#FFD4C0] px-1.5 py-0.5 rounded text-[#C2410C]">Hybrid / Go</span>
                     </div>
-                    <p className="text-xs text-stone-600 leading-relaxed">
+                    <p className="text-xs text-[#555555] leading-relaxed">
                       Multiplexes many user lightweight coroutines (such as Go goroutines or Erlang processes) onto a smaller pool of kernel threads. Highly scalable, but requires a complex runtime user scheduler and work-stealing logic.
                     </p>
                   </div>
                 </div>
 
                 {/* Stacks and Guard Pages */}
-                <h3 className="text-lg font-bold text-stone-900 mt-6 mb-2">
+                <h3 className="text-lg font-bold text-[#111111] mt-6 mb-2">
                   Thread Stacks and the Memory Guard Page
                 </h3>
                 <p>
-                  When a new thread is created, <code className="font-mono text-sm bg-stone-100 px-1 py-0.5 rounded">pthread_create</code> allocates a fresh virtual memory region for the thread's execution stack using <code className="font-mono text-sm bg-stone-100 px-1 py-0.5 rounded">mmap()</code>. On Linux, the default thread stack size is typically 2MB or 8MB (controlled via <code className="font-mono text-sm bg-stone-100 px-1 py-0.5 rounded">pthread_attr_setstacksize</code>).
+                  When a new thread is created, <code className="font-mono text-sm bg-[#F4F4F5] px-1 py-0.5 rounded">pthread_create</code> allocates a fresh virtual memory region for the thread's execution stack using <code className="font-mono text-sm bg-[#F4F4F5] px-1 py-0.5 rounded">mmap()</code>. On Linux, the default thread stack size is typically 2MB or 8MB (controlled via <code className="font-mono text-sm bg-[#F4F4F5] px-1 py-0.5 rounded">pthread_attr_setstacksize</code>).
                 </p>
-                <div className="bg-stone-100 border border-stone-200 rounded-xl p-4 font-mono text-xs">
-                  <div className="font-bold text-stone-800 mb-2 font-sans text-sm">Thread Virtual Stack Memory Layout:</div>
+                <div className="bg-[#F4F4F5] border border-[#E5E5E5] rounded-xl p-4 font-mono text-xs">
+                  <div className="font-bold text-[#111111] mb-2 font-sans text-sm">Thread Virtual Stack Memory Layout:</div>
                   <div className="space-y-1">
-                    <div className="bg-stone-300 text-stone-800 p-2 rounded text-center">[High Address: Thread Stack Top (Initial SP)]</div>
-                    <div className="bg-stone-200 text-stone-700 p-3 rounded text-center">Stack Growth Direction ↓ (Local variables, function frames)</div>
+                    <div className="bg-[#D4D4D8] text-[#111111] p-2 rounded text-center">[High Address: Thread Stack Top (Initial SP)]</div>
+                    <div className="bg-[#E5E5E5] text-[#555555] p-3 rounded text-center">Stack Growth Direction ↓ (Local variables, function frames)</div>
                     <div className="bg-rose-200 text-rose-900 p-2 rounded text-center font-bold border border-rose-300">
                       [Guard Page: 4KB mprotect(PROT_NONE) — Triggers SIGSEGV immediately on Stack Overflow]
                     </div>
@@ -848,49 +848,49 @@ return (
                 </div>
 
                 {/* Thread Local Storage */}
-                <h3 className="text-lg font-bold text-stone-900 mt-6 mb-2">
+                <h3 className="text-lg font-bold text-[#111111] mt-6 mb-2">
                   Thread-Local Storage (TLS)
                 </h3>
                 <p>
-                  When each thread requires its own persistent instance of a variable across function calls without passing pointers everywhere, <strong>Thread-Local Storage (TLS)</strong> is used. C11 introduced the standardized <code className="font-mono text-sm bg-stone-100 px-1 py-0.5 rounded">_Thread_local</code> keyword (or <code className="font-mono text-sm bg-stone-100 px-1 py-0.5 rounded">__thread</code> in GCC):
+                  When each thread requires its own persistent instance of a variable across function calls without passing pointers everywhere, <strong>Thread-Local Storage (TLS)</strong> is used. C11 introduced the standardized <code className="font-mono text-sm bg-[#F4F4F5] px-1 py-0.5 rounded">_Thread_local</code> keyword (or <code className="font-mono text-sm bg-[#F4F4F5] px-1 py-0.5 rounded">__thread</code> in GCC):
                 </p>
-                <code className="block bg-stone-900 text-stone-100 p-3 rounded-lg text-xs font-mono my-2">
+                <code className="block bg-[#111111] text-neutral-100 p-3 rounded-lg text-xs font-mono my-2">
                   {`_Thread_local int thread_transaction_id = 0; // Each thread has its own independent copy`}
                 </code>
               </div>
             </article>
 
             {/* LESSON 4: CONCURRENCY, PARALLELISM & THREAD POOLS */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
                 Lesson 4
               </div>
-              <h2 className="text-2xl font-serif font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
                 Concurrency vs Parallelism & Thread Pool Architecture
               </h2>
-              <div className="prose prose-stone max-w-none text-stone-700 leading-relaxed space-y-4">
+              <div className="prose prose-stone max-w-none text-[#555555] leading-relaxed space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-4">
-                  <div className="border-l-4 border-blue-500 pl-4 py-1">
-                    <h4 className="font-bold text-stone-900 text-base mb-1">Concurrency (Interleaving)</h4>
-                    <p className="text-sm text-stone-600 leading-relaxed">
+                  <div className="border-l-4 border-[#3F3F46] pl-4 py-1">
+                    <h4 className="font-bold text-[#111111] text-base mb-1">Concurrency (Interleaving)</h4>
+                    <p className="text-sm text-[#555555] leading-relaxed">
                       Structuring a system to handle multiple tasks by time-slicing execution on available CPUs. Even on a single CPU core, an OS can interleave 10 threads so all make progress over time. <em>"Concurrency is about dealing with lots of things at once."</em>
                     </p>
                   </div>
                   <div className="border-l-4 border-emerald-500 pl-4 py-1">
-                    <h4 className="font-bold text-stone-900 text-base mb-1">Parallelism (Simultaneous)</h4>
-                    <p className="text-sm text-stone-600 leading-relaxed">
+                    <h4 className="font-bold text-[#111111] text-base mb-1">Parallelism (Simultaneous)</h4>
+                    <p className="text-sm text-[#555555] leading-relaxed">
                       Executing multiple computational operations physically simultaneously at the exact same instant in time across distinct hardware CPU cores. <em>"Parallelism is doing lots of things at once."</em>
                     </p>
                   </div>
                 </div>
 
-                <h3 className="text-lg font-bold text-stone-900 mt-6 mb-2">
+                <h3 className="text-lg font-bold text-[#111111] mt-6 mb-2">
                   Why Production Systems Use Thread Pools
                 </h3>
                 <p>
                   Creating and destroying a thread per request (e.g. in a web server) is an antipattern because:
                 </p>
-                <ul className="list-disc pl-5 space-y-2 text-sm text-stone-700">
+                <ul className="list-disc pl-5 space-y-2 text-sm text-[#555555]">
                   <li><strong>Kernel creation overhead:</strong> Allocating page tables, virtual memory regions, and kernel structures takes ~10–50 microseconds per thread.</li>
                   <li><strong>Oversubscription:</strong> If 10,000 requests arrive, launching 10,000 threads consumes gigabytes of stack memory and collapses CPU throughput in context switching.</li>
                   <li><strong>Thread Pool Solution:</strong> A fixed pool of worker threads is created at startup (typically matching CPU core count or core count × 2). Tasks are submitted to a shared, thread-safe queue. Workers dequeue tasks, execute them, and wait for new work without thread creation churn.</li>
@@ -899,29 +899,29 @@ return (
             </article>
 
             {/* LESSON 5: AMDAHL'S LAW & FALSE SHARING */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
                 Lesson 5
               </div>
-              <h2 className="text-2xl font-serif font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
                 Amdahl's Law and Cache False Sharing
               </h2>
-              <div className="prose prose-stone max-w-none text-stone-700 leading-relaxed space-y-4">
+              <div className="prose prose-stone max-w-none text-[#555555] leading-relaxed space-y-4">
                 <p>
                   Why don't 8 threads make a program run 8 times faster? Two primary hardware and mathematical laws govern multithreaded performance:
                 </p>
 
                 {/* Amdahl's Law Section */}
-                <div className="bg-stone-50 border border-stone-200 rounded-xl p-5 my-4">
-                  <h4 className="font-bold text-stone-900 text-base mb-2">1. Amdahl's Law: The Serial Bottleneck</h4>
-                  <p className="text-sm text-stone-700 mb-3">
+                <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl p-5 my-4">
+                  <h4 className="font-bold text-[#111111] text-base mb-2">1. Amdahl's Law: The Serial Bottleneck</h4>
+                  <p className="text-sm text-[#555555] mb-3">
                     Formulated by computer architect Gene Amdahl, this law states that the maximum speedup achievable by parallelizing a program is strictly limited by the <strong>serial fraction</strong> of the program that cannot be parallelized:
                   </p>
-                  <div className="bg-white border border-stone-300 rounded-lg p-3 text-center font-mono font-bold text-stone-900 text-base my-2">
+                  <div className="bg-white border border-[#D4D4D8] rounded-lg p-3 text-center font-mono font-bold text-[#111111] text-base my-2">
                     Speedup S(N) = 1 / ((1 - P) + P / N)
                   </div>
-                  <p className="text-xs text-stone-600">
-                    Where <code className="font-bold text-stone-800">P</code> is the parallelizable fraction (0.0 to 1.0), and <code className="font-bold text-stone-800">N</code> is the number of CPU cores.
+                  <p className="text-xs text-[#555555]">
+                    Where <code className="font-bold text-[#111111]">P</code> is the parallelizable fraction (0.0 to 1.0), and <code className="font-bold text-[#111111]">N</code> is the number of CPU cores.
                   </p>
                   <div className="mt-3 text-xs bg-amber-50 text-amber-900 border border-amber-200 rounded-lg p-3">
                     <strong>Critical Insight:</strong> If 10% of a program must run serially (<code className="font-mono">P = 0.90</code>), then even if you run it on an infinitely large supercomputer with 1,000,000 cores, the maximum possible speedup can <strong>never exceed 10x</strong> (since <code className="font-mono">1 / 0.10 = 10</code>).
@@ -929,17 +929,17 @@ return (
                 </div>
 
                 {/* False Sharing Section */}
-                <div className="bg-stone-50 border border-stone-200 rounded-xl p-5 my-4">
-                  <h4 className="font-bold text-stone-900 text-base mb-2">2. False Sharing: The Cache Coherency Trap</h4>
-                  <p className="text-sm text-stone-700 mb-3">
+                <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl p-5 my-4">
+                  <h4 className="font-bold text-[#111111] text-base mb-2">2. False Sharing: The Cache Coherency Trap</h4>
+                  <p className="text-sm text-[#555555] mb-3">
                     Modern CPUs do not fetch individual bytes or 8-byte integers from RAM; they fetch memory in <strong>64-byte chunks known as Cache Lines</strong>.
                   </p>
-                  <p className="text-sm text-stone-700">
-                    When Core 0 updates variable <code className="font-mono text-xs bg-stone-200 px-1 py-0.5 rounded">A</code> and Core 1 updates variable <code className="font-mono text-xs bg-stone-200 px-1 py-0.5 rounded">B</code>, if <code className="font-mono text-xs bg-stone-200 px-1 py-0.5 rounded">A</code> and <code className="font-mono text-xs bg-stone-200 px-1 py-0.5 rounded">B</code> happen to live within the same 64-byte block, the hardware cache coherency protocol (MESI/MOESI) forces the cache line to invalidate back and forth between core L1 caches.
+                  <p className="text-sm text-[#555555]">
+                    When Core 0 updates variable <code className="font-mono text-xs bg-[#E5E5E5] px-1 py-0.5 rounded">A</code> and Core 1 updates variable <code className="font-mono text-xs bg-[#E5E5E5] px-1 py-0.5 rounded">B</code>, if <code className="font-mono text-xs bg-[#E5E5E5] px-1 py-0.5 rounded">A</code> and <code className="font-mono text-xs bg-[#E5E5E5] px-1 py-0.5 rounded">B</code> happen to live within the same 64-byte block, the hardware cache coherency protocol (MESI/MOESI) forces the cache line to invalidate back and forth between core L1 caches.
                   </p>
                   <div className="mt-3 text-xs bg-rose-50 text-rose-900 border border-rose-200 rounded-lg p-3">
                     <strong>The Solution: Cache Alignment & Padding</strong>
-                    <pre className="mt-2 bg-stone-900 text-stone-100 p-2.5 rounded font-mono text-xs">
+                    <pre className="mt-2 bg-[#111111] text-neutral-100 p-2.5 rounded font-mono text-xs">
 {`// Prevent false sharing by forcing 64-byte alignment
 typedef struct {
     alignas(64) uint64_t counter; // Isolated to its own 64-byte cache line
@@ -951,20 +951,20 @@ typedef struct {
             </article>
 
             {/* LESSON 6: CAPSTONE BENCHMARKING LAB */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
                 Lesson 6 & Capstone Lab
               </div>
-              <h2 className="text-2xl font-serif font-bold text-stone-900 mb-4">
+              <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
                 Capstone Lab: Multi-Threaded Scalability Benchmark
               </h2>
-              <div className="prose prose-stone max-w-none text-stone-700 leading-relaxed space-y-4">
+              <div className="prose prose-stone max-w-none text-[#555555] leading-relaxed space-y-4">
                 <p>
                   In this hands-on capstone project, you implement and benchmark a complete multithreaded C program measuring the exact execution speedup ($S = T_1 / T_N$) and parallel efficiency ($E = S / N \times 100\%$) across multiple thread counts.
                 </p>
 
-                <div className="relative rounded-xl overflow-hidden border border-stone-800 bg-stone-900 text-stone-200 font-mono text-xs my-4">
-                  <div className="flex items-center justify-between px-4 py-2 bg-stone-950 border-b border-stone-800 text-stone-400">
+                <div className="relative rounded-xl overflow-hidden border border-[#111111] bg-[#111111] text-neutral-200 font-mono text-xs my-4">
+                  <div className="flex items-center justify-between px-4 py-2 bg-[#111111] border-b border-[#111111] text-neutral-400">
                     <span className="flex items-center gap-2">
                       <FileCode className="w-4 h-4 text-orange-500" />
                       thread_bench.c — Complete Benchmark Suite
@@ -999,28 +999,28 @@ typedef struct {
         {activeTab === "interactive-lab" && (
           <div className="space-y-8">
             {/* TOOL 1: AMDAHL'S LAW SIMULATOR */}
-            <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
-                  <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+                  <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                     <Sliders className="w-5 h-5 text-orange-600" />
                     Interactive Amdahl's Law Speedup Simulator
                   </h3>
-                  <p className="text-stone-600 text-sm mt-1">
+                  <p className="text-[#555555] text-sm mt-1">
                     Explore how the serial fraction of code constrains parallel scalability as core count increases.
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs bg-stone-100 text-stone-600 px-2.5 py-1 rounded-full font-mono">
+                  <span className="text-xs bg-[#F4F4F5] text-[#555555] px-2.5 py-1 rounded-full font-mono">
                     Formula: S = 1 / ((1-P) + P/N)
                   </span>
                 </div>
               </div>
 
               {/* Sliders & Controls */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-4 rounded-xl bg-stone-50 border border-stone-200 mb-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] mb-6">
                 <div>
-                  <div className="flex justify-between items-center mb-1 text-sm font-semibold text-stone-800">
+                  <div className="flex justify-between items-center mb-1 text-sm font-semibold text-[#111111]">
                     <span>Parallel Fraction (P):</span>
                     <span className="text-orange-600 font-mono">{(parallelFraction * 100).toFixed(0)}%</span>
                   </div>
@@ -1033,14 +1033,14 @@ typedef struct {
                     onChange={(e) => setParallelFraction(parseFloat(e.target.value))}
                     className="w-full accent-orange-600 cursor-pointer"
                   />
-                  <div className="flex justify-between text-[11px] text-stone-500 mt-1">
+                  <div className="flex justify-between text-[11px] text-[#6B6B6B] mt-1">
                     <span>50% Parallel (50% Serial)</span>
                     <span>99% Highly Parallel</span>
                   </div>
                 </div>
 
                 <div>
-                  <div className="flex justify-between items-center mb-1 text-sm font-semibold text-stone-800">
+                  <div className="flex justify-between items-center mb-1 text-sm font-semibold text-[#111111]">
                     <span>Active Cores (N):</span>
                     <span className="text-orange-600 font-mono">{numCores} Cores</span>
                   </div>
@@ -1052,7 +1052,7 @@ typedef struct {
                         className={`flex-1 py-1.5 rounded text-xs font-bold transition cursor-pointer ${
                           numCores === c
                             ? "bg-orange-600 text-white shadow-xs"
-                            : "bg-white border border-stone-300 text-stone-700 hover:bg-stone-100"
+                            : "bg-white border border-[#D4D4D8] text-[#555555] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         {c}
@@ -1064,34 +1064,34 @@ typedef struct {
 
               {/* Real-time Metric Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-                <div className="p-4 rounded-xl border border-stone-200 bg-white text-center">
-                  <div className="text-xs text-stone-500 font-semibold uppercase">Computed Speedup</div>
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white text-center">
+                  <div className="text-xs text-[#6B6B6B] font-semibold uppercase">Computed Speedup</div>
                   <div className="text-3xl font-bold text-orange-600 font-mono mt-1">
                     {amdahlCalculations.speedup}x
                   </div>
-                  <div className="text-[11px] text-stone-500 mt-1">Faster than single core</div>
+                  <div className="text-[11px] text-[#6B6B6B] mt-1">Faster than single core</div>
                 </div>
 
-                <div className="p-4 rounded-xl border border-stone-200 bg-white text-center">
-                  <div className="text-xs text-stone-500 font-semibold uppercase">Parallel Efficiency</div>
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white text-center">
+                  <div className="text-xs text-[#6B6B6B] font-semibold uppercase">Parallel Efficiency</div>
                   <div className="text-3xl font-bold text-emerald-600 font-mono mt-1">
                     {amdahlCalculations.efficiency}%
                   </div>
-                  <div className="text-[11px] text-stone-500 mt-1">Hardware utilization</div>
+                  <div className="text-[11px] text-[#6B6B6B] mt-1">Hardware utilization</div>
                 </div>
 
-                <div className="p-4 rounded-xl border border-stone-200 bg-white text-center">
-                  <div className="text-xs text-stone-500 font-semibold uppercase">Max Theoretical (N = ∞)</div>
-                  <div className="text-3xl font-bold text-stone-800 font-mono mt-1">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white text-center">
+                  <div className="text-xs text-[#6B6B6B] font-semibold uppercase">Max Theoretical (N = ∞)</div>
+                  <div className="text-3xl font-bold text-[#111111] font-mono mt-1">
                     {amdahlCalculations.maxTheoreticalSpeedup}x
                   </div>
-                  <div className="text-[11px] text-stone-500 mt-1">Limited by {((1 - parallelFraction) * 100).toFixed(0)}% serial code</div>
+                  <div className="text-[11px] text-[#6B6B6B] mt-1">Limited by {((1 - parallelFraction) * 100).toFixed(0)}% serial code</div>
                 </div>
               </div>
 
               {/* Scalability Curve Visualization */}
-              <div className="border border-stone-200 rounded-xl p-4 bg-stone-50">
-                <div className="text-xs font-bold text-stone-700 uppercase tracking-wider mb-3">
+              <div className="border border-[#E5E5E5] rounded-xl p-4 bg-[#FAFAFA]">
+                <div className="text-xs font-bold text-[#555555] uppercase tracking-wider mb-3">
                   Speedup Scaling Across Core Counts (P = {(parallelFraction * 100).toFixed(0)}%)
                 </div>
                 <div className="grid grid-cols-7 gap-2 items-end h-40 pt-4 px-2">
@@ -1100,16 +1100,16 @@ typedef struct {
                     const isCurrent = point.cores === numCores;
                     return (
                       <div key={point.cores} className="flex flex-col items-center h-full justify-end">
-                        <span className="text-[10px] font-mono font-bold text-stone-600 mb-1">{point.speedup}x</span>
+                        <span className="text-[10px] font-mono font-bold text-[#555555] mb-1">{point.speedup}x</span>
                         <div
                           style={{ height: `${heightPercent}%` }}
                           className={`w-full rounded-t-md transition-all duration-300 ${
                             isCurrent
                               ? "bg-gradient-to-t from-orange-600 to-amber-500 shadow-md ring-2 ring-orange-400"
-                              : "bg-stone-300 hover:bg-stone-400"
+                              : "bg-[#D4D4D8] hover:bg-neutral-400"
                           }`}
                         />
-                        <span className={`text-[11px] font-semibold mt-2 ${isCurrent ? "text-orange-700 font-bold" : "text-stone-600"}`}>
+                        <span className={`text-[11px] font-semibold mt-2 ${isCurrent ? "text-orange-700 font-bold" : "text-[#555555]"}`}>
                           {point.cores}c
                         </span>
                       </div>
@@ -1120,14 +1120,14 @@ typedef struct {
             </div>
 
             {/* TOOL 2: FALSE SHARING VISUALIZER */}
-            <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
-                  <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+                  <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                     <Activity className="w-5 h-5 text-rose-600" />
                     Cache False Sharing & Invalidation Visualizer
                   </h3>
-                  <p className="text-stone-600 text-sm mt-1">
+                  <p className="text-[#555555] text-sm mt-1">
                     Simulate how adjacent memory allocations on the same 64-byte L1 cache line cause MESI coherency storms.
                   </p>
                 </div>
@@ -1137,7 +1137,7 @@ typedef struct {
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                       cacheLineMode === "unpadded"
                         ? "bg-rose-600 text-white"
-                        : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                        : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     Unpadded (False Sharing)
@@ -1147,7 +1147,7 @@ typedef struct {
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                       cacheLineMode === "padded"
                         ? "bg-emerald-600 text-white"
-                        : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                        : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     Padded (Cache Aligned)
@@ -1162,7 +1162,7 @@ typedef struct {
                     Contended State: Single 64-Byte Cache Line Shared Between Two Cores
                   </div>
                   <div className="border-2 border-dashed border-rose-400 bg-white rounded-lg p-4 font-mono text-xs">
-                    <div className="text-center font-bold text-stone-500 mb-2">[64-Byte L1 Hardware Cache Line]</div>
+                    <div className="text-center font-bold text-[#6B6B6B] mb-2">[64-Byte L1 Hardware Cache Line]</div>
                     <div className="grid grid-cols-2 gap-3">
                       <div className="bg-rose-100 border border-rose-300 p-3 rounded text-center">
                         <div className="font-bold text-rose-900">Core 0: sum0</div>
@@ -1208,22 +1208,22 @@ typedef struct {
             </div>
 
             {/* TOOL 3: INTERACTIVE TERMINAL SANDBOX */}
-            <div className="bg-stone-900 rounded-2xl border border-stone-800 overflow-hidden shadow-xl text-stone-200 font-mono text-xs">
-              <div className="flex items-center justify-between px-4 py-3 bg-stone-950 border-b border-stone-800">
+            <div className="bg-[#111111] rounded-2xl border border-[#111111] overflow-hidden shadow-xl text-neutral-200 font-mono text-xs">
+              <div className="flex items-center justify-between px-4 py-3 bg-[#111111] border-b border-[#111111]">
                 <div className="flex items-center gap-2">
                   <Terminal className="w-4 h-4 text-orange-500" />
-                  <span className="font-bold text-stone-300">Linux POSIX Thread Benchmark Sandbox</span>
+                  <span className="font-bold text-neutral-300">Linux POSIX Thread Benchmark Sandbox</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => executeTerminalCommand("help")}
-                    className="px-2 py-1 bg-stone-800 hover:bg-stone-700 rounded text-stone-300 transition cursor-pointer"
+                    className="px-2 py-1 bg-[#262626] hover:bg-[#3F3F46] rounded text-neutral-300 transition cursor-pointer"
                   >
                     Help
                   </button>
                   <button
                     onClick={() => executeTerminalCommand("clear")}
-                    className="px-2 py-1 bg-stone-800 hover:bg-stone-700 rounded text-stone-300 transition cursor-pointer"
+                    className="px-2 py-1 bg-[#262626] hover:bg-[#3F3F46] rounded text-neutral-300 transition cursor-pointer"
                   >
                     Clear
                   </button>
@@ -1244,7 +1244,7 @@ typedef struct {
                           ? "text-emerald-400"
                           : item.type === "error"
                           ? "text-rose-400"
-                          : "text-stone-300"
+                          : "text-neutral-300"
                       }`}
                     >
                       {item.output}
@@ -1254,7 +1254,7 @@ typedef struct {
               </div>
 
               {/* Command Input & Quick Buttons */}
-              <div className="p-3 bg-stone-950 border-t border-stone-800 space-y-2">
+              <div className="p-3 bg-[#111111] border-t border-[#111111] space-y-2">
                 <div className="flex items-center gap-2">
                   <span className="text-orange-400 font-bold">$</span>
                   <input
@@ -1263,7 +1263,7 @@ typedef struct {
                     onChange={(e) => setCustomCommand(e.target.value)}
                     onKeyDown={(e) => e.key === "Enter" && executeTerminalCommand(customCommand)}
                     placeholder="Type command (e.g. ./thread_bench 50000000, nproc, help)..."
-                    className="flex-1 bg-transparent border-none outline-none text-stone-100 placeholder-stone-600 font-mono text-xs"
+                    className="flex-1 bg-transparent border-none outline-none text-neutral-100 placeholder-stone-600 font-mono text-xs"
                   />
                   <button
                     onClick={() => executeTerminalCommand(customCommand)}
@@ -1273,23 +1273,23 @@ typedef struct {
                   </button>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[11px] text-stone-500">
+                <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[11px] text-[#6B6B6B]">
                   <span>Quick commands:</span>
                   <button
                     onClick={() => executeTerminalCommand("./thread_bench 50000000")}
-                    className="px-2 py-0.5 rounded bg-stone-800 hover:bg-stone-700 text-stone-300 cursor-pointer"
+                    className="px-2 py-0.5 rounded bg-[#262626] hover:bg-[#3F3F46] text-neutral-300 cursor-pointer"
                   >
                     ./thread_bench 50000000
                   </button>
                   <button
                     onClick={() => executeTerminalCommand("./thread_bench --test-false-sharing")}
-                    className="px-2 py-0.5 rounded bg-stone-800 hover:bg-stone-700 text-stone-300 cursor-pointer"
+                    className="px-2 py-0.5 rounded bg-[#262626] hover:bg-[#3F3F46] text-neutral-300 cursor-pointer"
                   >
                     --test-false-sharing
                   </button>
                   <button
                     onClick={() => executeTerminalCommand("nproc")}
-                    className="px-2 py-0.5 rounded bg-stone-800 hover:bg-stone-700 text-stone-300 cursor-pointer"
+                    className="px-2 py-0.5 rounded bg-[#262626] hover:bg-[#3F3F46] text-neutral-300 cursor-pointer"
                   >
                     nproc
                   </button>
@@ -1301,19 +1301,19 @@ typedef struct {
 
         {/* TAB 3: CAPSTONE CHECKLIST */}
         {activeTab === "checklist" && (
-          <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
               <div>
-                <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+                <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                   <CheckCircle2 className="w-5 h-5 text-emerald-600" />
                   Capstone Lab Verification Checklist
                 </h3>
-                <p className="text-stone-600 text-sm mt-1">
+                <p className="text-[#555555] text-sm mt-1">
                   Track your deliverables for Module 7: compile, benchmark, analyze Amdahl limits, and eliminate false sharing.
                 </p>
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-sm font-bold text-stone-700">
+                <span className="text-sm font-bold text-[#555555]">
                   Progress: {completedChecklistCount} / 7 Completed
                 </span>
                 <button
@@ -1390,7 +1390,7 @@ Completion Score: ${Math.round((completedChecklistCount / 7) * 100)}%`;
                   className={`flex items-start gap-3.5 p-4 rounded-xl border transition cursor-pointer ${
                     checklist[item.key]
                       ? "bg-emerald-50/60 border-emerald-300"
-                      : "bg-white border-stone-200 hover:border-stone-300"
+                      : "bg-white border-[#E5E5E5] hover:border-[#D4D4D8]"
                   }`}
                 >
                   <input
@@ -1400,10 +1400,10 @@ Completion Score: ${Math.round((completedChecklistCount / 7) * 100)}%`;
                     className="mt-1 h-4 w-4 rounded text-orange-600 accent-orange-600 cursor-pointer"
                   />
                   <div>
-                    <div className={`text-sm font-bold ${checklist[item.key] ? "text-emerald-900" : "text-stone-900"}`}>
+                    <div className={`text-sm font-bold ${checklist[item.key] ? "text-emerald-900" : "text-[#111111]"}`}>
                       {item.title}
                     </div>
-                    <div className="text-xs text-stone-600 mt-0.5">{item.desc}</div>
+                    <div className="text-xs text-[#555555] mt-0.5">{item.desc}</div>
                   </div>
                 </div>
               ))}
@@ -1413,25 +1413,25 @@ Completion Score: ${Math.round((completedChecklistCount / 7) * 100)}%`;
 
         {/* TAB 4: KNOWLEDGE ASSESSMENT (QUIZ) */}
         {activeTab === "quiz" && (
-          <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
               <div>
-                <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+                <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                   <Award className="w-5 h-5 text-orange-600" />
                   Module 7 Knowledge Assessment
                 </h3>
-                <p className="text-stone-600 text-sm mt-1">
+                <p className="text-[#555555] text-sm mt-1">
                   Evaluate your understanding of thread mechanics, pthreads APIs, concurrency vs parallelism, and Amdahl's Law.
                 </p>
               </div>
               {quizSubmitted && (
                 <div className="flex items-center gap-3">
-                  <span className="text-sm font-bold text-stone-800">
+                  <span className="text-sm font-bold text-[#111111]">
                     Score: {quizScore} / {quizQuestions.length} ({Math.round((quizScore / quizQuestions.length) * 100)}%)
                   </span>
                   <button
                     onClick={handleResetQuiz}
-                    className="px-3 py-1.5 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-lg text-xs font-bold transition cursor-pointer"
+                    className="px-3 py-1.5 bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555] rounded-lg text-xs font-bold transition cursor-pointer"
                   >
                     Reset Quiz
                   </button>
@@ -1452,10 +1452,10 @@ Completion Score: ${Math.round((completedChecklistCount / 7) * 100)}%`;
                         ? isCorrect
                           ? "bg-emerald-50/50 border-emerald-300"
                           : "bg-rose-50/50 border-rose-300"
-                        : "bg-stone-50/60 border-stone-200"
+                        : "bg-[#FAFAFA]/60 border-[#E5E5E5]"
                     }`}
                   >
-                    <div className="font-bold text-stone-900 text-sm sm:text-base mb-3">
+                    <div className="font-bold text-[#111111] text-sm sm:text-base mb-3">
                       {q.question}
                     </div>
 
@@ -1473,10 +1473,10 @@ Completion Score: ${Math.round((completedChecklistCount / 7) * 100)}%`;
                                   ? "bg-emerald-100 text-emerald-900 font-bold border border-emerald-300"
                                   : isThisChosen
                                   ? "bg-rose-100 text-rose-900 line-through border border-rose-300"
-                                  : "bg-white text-stone-500 border border-stone-200"
+                                  : "bg-white text-[#6B6B6B] border border-[#E5E5E5]"
                                 : isThisChosen
                                 ? "bg-orange-100 text-orange-900 font-semibold border border-orange-300"
-                                : "bg-white text-stone-700 hover:bg-stone-100 border border-stone-200"
+                                : "bg-white text-[#555555] hover:bg-[#F4F4F5] border border-[#E5E5E5]"
                             }`}
                           >
                             <span>{opt}</span>
@@ -1489,8 +1489,8 @@ Completion Score: ${Math.round((completedChecklistCount / 7) * 100)}%`;
                     </div>
 
                     {quizSubmitted && (
-                      <div className="mt-3 text-xs leading-relaxed p-3 rounded-lg bg-white border border-stone-200 text-stone-700">
-                        <strong className="text-stone-900">Explanation: </strong>
+                      <div className="mt-3 text-xs leading-relaxed p-3 rounded-lg bg-white border border-[#E5E5E5] text-[#555555]">
+                        <strong className="text-[#111111]">Explanation: </strong>
                         {q.explanation}
                       </div>
                     )}
@@ -1514,10 +1514,10 @@ Completion Score: ${Math.round((completedChecklistCount / 7) * 100)}%`;
         )}
 
         {/* Bottom Pagination */}
-        <div className="module-footer-nav mt-8 flex items-center justify-between border-t border-stone-200 pt-6">
+        <div className="module-footer-nav mt-8 flex items-center justify-between border-t border-[#E5E5E5] pt-6">
           <button
             onClick={() => navigate("/learning/os/scheduling")}
-            className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-stone-700 hover:text-stone-900 hover:bg-white rounded-xl transition border border-stone-200/80 cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-[#555555] hover:text-[#111111] hover:bg-white rounded-xl transition border border-[#E5E5E5]/80 cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             Previous: Module 6 (CPU Scheduling)

@@ -433,18 +433,18 @@ export default function DataEngineeringSpark() {
   }, [quizAnswers]);
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-stone-900 pb-20 selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] pb-20 selection:bg-orange-500 selection:text-white">
       {/* Universal Module Navigation */}
       <ModuleNav currentCourseId="data-engineering" currentModuleId="spark-processing" />
 
       {/* Hero Header */}
-      <div className="border-b border-[#e7e3da] bg-white">
+      <div className="border-b border-[#E5E5E5] bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-2">
               <button
                 onClick={goBack}
-                className="inline-flex items-center gap-2 text-xs font-semibold text-stone-500 hover:text-stone-900 transition-colors mb-2"
+                className="inline-flex items-center gap-2 text-xs font-semibold text-[#6B6B6B] hover:text-[#111111] transition-colors mb-2"
               >
                 <ArrowLeft size={14} />
                 <span>Back to Course Catalog</span>
@@ -453,12 +453,12 @@ export default function DataEngineeringSpark() {
                 <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
                   Module 11
                 </span>
-                <span className="text-xs font-mono text-stone-500">Advanced Distributed Systems</span>
+                <span className="text-xs font-mono text-[#6B6B6B]">Advanced Distributed Systems</span>
               </div>
-              <h1 className="text-2xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">
+              <h1 className="text-2xl sm:text-4xl font-extrabold text-[#111111] tracking-tight">
                 Distributed Data Processing with Apache Spark
               </h1>
-              <p className="text-stone-600 max-w-3xl text-sm sm:text-base leading-relaxed">
+              <p className="text-[#555555] max-w-3xl text-sm sm:text-base leading-relaxed">
                 Master distributed cluster computing: Spark Driver and Executors, RDD lineage, Catalyst query planning,
                 narrow vs. wide transformations, lazy DAG evaluation, shuffle minimization, broadcast joins, Unified Memory management,
                 data skew mitigation via salting and AQE, Apache Parquet columnar internals, and Delta Lake Medallion pipelines.
@@ -466,13 +466,13 @@ export default function DataEngineeringSpark() {
             </div>
 
             {/* Mode Switcher */}
-            <div className="flex items-center gap-2 p-1 bg-[#f6f4ee] rounded-xl border border-[#e7e3da]">
+            <div className="flex items-center gap-2 p-1 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
               <button
                 onClick={() => setActiveTab("curriculum")}
                 className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 ${
                   activeTab === "curriculum"
-                    ? "bg-white text-stone-900 shadow-sm"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-sm"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <BookOpen size={14} className={activeTab === "curriculum" ? "text-orange-600" : ""} />
@@ -483,7 +483,7 @@ export default function DataEngineeringSpark() {
                 className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 ${
                   activeTab === "workbench"
                     ? "bg-white text-orange-600 shadow-sm"
-                    : "text-stone-600 hover:text-stone-900"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <Sparkles size={14} />
@@ -504,8 +504,8 @@ export default function DataEngineeringSpark() {
 
             {/* Sticky Table of Contents */}
             <div className="hidden lg:block lg:col-span-1">
-              <div className="sticky top-20 bg-white rounded-2xl border border-[#e7e3da] p-5 shadow-sm space-y-3">
-                <div className="flex items-center gap-2 font-bold text-xs uppercase tracking-wider text-stone-500 pb-2 border-b border-[#e7e3da]">
+              <div className="sticky top-20 bg-white rounded-2xl border border-[#E5E5E5] p-5 shadow-sm space-y-3">
+                <div className="flex items-center gap-2 font-bold text-xs uppercase tracking-wider text-[#6B6B6B] pb-2 border-b border-[#E5E5E5]">
                   <Table size={14} className="text-orange-500" />
                   <span>Module 11 Syllabus</span>
                 </div>
@@ -545,7 +545,7 @@ export default function DataEngineeringSpark() {
                     <a
                       key={sec.id}
                       href={`#${sec.id}`}
-                      className="block py-1 px-2 rounded-lg text-stone-600 hover:text-orange-600 hover:bg-orange-50 font-medium transition-colors truncate"
+                      className="block py-1 px-2 rounded-lg text-[#555555] hover:text-orange-600 hover:bg-orange-50 font-medium transition-colors truncate"
                     >
                       {sec.label}
                     </a>
@@ -558,7 +558,7 @@ export default function DataEngineeringSpark() {
           /* WORKBENCH MODE */
           <div className="space-y-8">
             {/* Workbench Navigation Pills */}
-            <div className="flex flex-wrap items-center gap-2 border-b border-[#e7e3da] pb-4">
+            <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">
               {[
                 { id: "cluster_topology", label: "1. Cluster Topology & Sizing", icon: Server },
                 { id: "dag_shuffle", label: "2. DAG & Shuffle Inspector", icon: Workflow },
@@ -576,7 +576,7 @@ export default function DataEngineeringSpark() {
                     className={`px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                       isActive
                         ? "bg-orange-500 text-white shadow-sm"
-                        : "bg-white text-stone-600 border border-[#e7e3da] hover:text-stone-900 hover:border-stone-400"
+                        : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111] hover:border-[#6B6B6B]"
                     }`}
                   >
                     <Icon size={14} />
@@ -588,19 +588,19 @@ export default function DataEngineeringSpark() {
 
             {/* WORKBENCH 1: CLUSTER TOPOLOGY */}
             {activeWorkbench === "cluster_topology" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-                <div className="border-b border-[#e7e3da] pb-4">
-                  <h3 className="text-xl font-bold text-stone-900">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="border-b border-[#E5E5E5] pb-4">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     Spark Cluster Topology & Sizing Calculator
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-500 mt-1">
+                  <p className="text-xs sm:text-sm text-[#6B6B6B] mt-1">
                     Calculate optimal executor count, cores per executor, and JVM heap vs memory overhead allocations based on industry best practices.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5">
-                    <label className="text-xs font-bold text-stone-700 uppercase tracking-wider block">Worker Nodes</label>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1.5">
+                    <label className="text-xs font-bold text-[#555555] uppercase tracking-wider block">Worker Nodes</label>
                     <div className="flex items-center gap-2">
                       <input
                         type="range"
@@ -610,16 +610,16 @@ export default function DataEngineeringSpark() {
                         onChange={e => setNumWorkers(parseInt(e.target.value, 10))}
                         className="w-full accent-orange-500"
                       />
-                      <span className="font-mono text-sm font-bold text-stone-900">{numWorkers}</span>
+                      <span className="font-mono text-sm font-bold text-[#111111]">{numWorkers}</span>
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5">
-                    <label className="text-xs font-bold text-stone-700 uppercase tracking-wider block">Cores per Node</label>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1.5">
+                    <label className="text-xs font-bold text-[#555555] uppercase tracking-wider block">Cores per Node</label>
                     <select
                       value={coresPerNode}
                       onChange={e => setCoresPerNode(parseInt(e.target.value, 10))}
-                      className="w-full bg-white border border-stone-300 rounded-lg p-2 text-xs font-medium"
+                      className="w-full bg-white border border-[#D4D4D8] rounded-lg p-2 text-xs font-medium"
                     >
                       <option value="8">8 Cores</option>
                       <option value="16">16 Cores (Production standard)</option>
@@ -628,12 +628,12 @@ export default function DataEngineeringSpark() {
                     </select>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5">
-                    <label className="text-xs font-bold text-stone-700 uppercase tracking-wider block">RAM per Node</label>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1.5">
+                    <label className="text-xs font-bold text-[#555555] uppercase tracking-wider block">RAM per Node</label>
                     <select
                       value={ramPerNodeGb}
                       onChange={e => setRamPerNodeGb(parseInt(e.target.value, 10))}
-                      className="w-full bg-white border border-stone-300 rounded-lg p-2 text-xs font-medium"
+                      className="w-full bg-white border border-[#D4D4D8] rounded-lg p-2 text-xs font-medium"
                     >
                       <option value="32">32 GB</option>
                       <option value="64">64 GB (Standard compute)</option>
@@ -642,12 +642,12 @@ export default function DataEngineeringSpark() {
                     </select>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5">
-                    <label className="text-xs font-bold text-stone-700 uppercase tracking-wider block">Cores / Executor</label>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1.5">
+                    <label className="text-xs font-bold text-[#555555] uppercase tracking-wider block">Cores / Executor</label>
                     <select
                       value={coresPerExecutor}
                       onChange={e => setCoresPerExecutor(parseInt(e.target.value, 10))}
-                      className="w-full bg-white border border-stone-300 rounded-lg p-2 text-xs font-medium"
+                      className="w-full bg-white border border-[#D4D4D8] rounded-lg p-2 text-xs font-medium"
                     >
                       <option value="4">4 Cores</option>
                       <option value="5">5 Cores (Recommended optimal)</option>
@@ -658,29 +658,29 @@ export default function DataEngineeringSpark() {
 
                 {/* Calculated Configuration Matrix */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs text-stone-500 block">Total Active Executors</span>
-                    <span className="text-2xl font-black text-stone-900">{clusterResources.totalExecutors}</span>
-                    <span className="text-[10px] text-stone-500 block mt-0.5">(+1 allocated for Driver)</span>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs text-[#6B6B6B] block">Total Active Executors</span>
+                    <span className="text-2xl font-black text-[#111111]">{clusterResources.totalExecutors}</span>
+                    <span className="text-[10px] text-[#6B6B6B] block mt-0.5">(+1 allocated for Driver)</span>
                   </div>
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs text-stone-500 block">Executor JVM Heap</span>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs text-[#6B6B6B] block">Executor JVM Heap</span>
                     <span className="text-2xl font-black text-orange-600">{clusterResources.heapMemory} GB</span>
-                    <span className="text-[10px] text-stone-500 block mt-0.5">spark.executor.memory</span>
+                    <span className="text-[10px] text-[#6B6B6B] block mt-0.5">spark.executor.memory</span>
                   </div>
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs text-stone-500 block">Memory Overhead</span>
-                    <span className="text-2xl font-black text-stone-900">{clusterResources.memoryOverhead} GB</span>
-                    <span className="text-[10px] text-stone-500 block mt-0.5">Off-heap & native memory</span>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs text-[#6B6B6B] block">Memory Overhead</span>
+                    <span className="text-2xl font-black text-[#111111]">{clusterResources.memoryOverhead} GB</span>
+                    <span className="text-[10px] text-[#6B6B6B] block mt-0.5">Off-heap & native memory</span>
                   </div>
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs text-stone-500 block">Max Task Concurrency</span>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs text-[#6B6B6B] block">Max Task Concurrency</span>
                     <span className="text-2xl font-black text-green-700">{clusterResources.totalClusterParallelism}</span>
-                    <span className="text-[10px] text-stone-500 block mt-0.5">Parallel tasks across cluster</span>
+                    <span className="text-[10px] text-[#6B6B6B] block mt-0.5">Parallel tasks across cluster</span>
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl bg-stone-900 text-stone-200 font-mono text-xs overflow-x-auto space-y-1">
+                <div className="p-4 rounded-xl bg-[#111111] text-neutral-200 font-mono text-xs overflow-x-auto space-y-1">
                   <div className="text-orange-400 font-bold mb-1">Generated Spark Submit Configuration:</div>
                   <div>spark-submit \</div>
                   <div>  --master yarn \</div>
@@ -697,12 +697,12 @@ export default function DataEngineeringSpark() {
 
             {/* WORKBENCH 2: DAG & SHUFFLE */}
             {activeWorkbench === "dag_shuffle" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-                <div className="border-b border-[#e7e3da] pb-4">
-                  <h3 className="text-xl font-bold text-stone-900">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="border-b border-[#E5E5E5] pb-4">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     Spark DAG, Stage & Shuffle Inspector
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-500 mt-1">
+                  <p className="text-xs sm:text-sm text-[#6B6B6B] mt-1">
                     Trace how Spark divides a job into stages separated by Shuffle Exchange boundaries.
                   </p>
                 </div>
@@ -715,19 +715,19 @@ export default function DataEngineeringSpark() {
                       className={`text-left p-4 rounded-xl border transition-all space-y-2 ${
                         selectedDagStage === stage.id
                           ? "border-orange-500 bg-orange-50/50 shadow-sm"
-                          : "border-stone-200 bg-stone-50 hover:border-stone-300"
+                          : "border-[#E5E5E5] bg-[#FAFAFA] hover:border-[#D4D4D8]"
                       }`}
                     >
                       <div className="flex items-center justify-between text-xs font-bold">
-                        <span className="text-stone-900">{stage.name.split(':')[0]}</span>
+                        <span className="text-[#111111]">{stage.name.split(':')[0]}</span>
                         <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                           stage.type.includes("Wide") ? "bg-red-100 text-red-800" : "bg-green-100 text-green-800"
                         }`}>
                           {stage.type}
                         </span>
                       </div>
-                      <div className="font-semibold text-xs text-stone-700 truncate">{stage.name.split(':')[1]}</div>
-                      <div className="text-[11px] text-stone-500 font-mono flex items-center justify-between">
+                      <div className="font-semibold text-xs text-[#555555] truncate">{stage.name.split(':')[1]}</div>
+                      <div className="text-[11px] text-[#6B6B6B] font-mono flex items-center justify-between">
                         <span>Tasks: {stage.tasks}</span>
                         <span>Duration: {stage.duration}</span>
                       </div>
@@ -739,21 +739,21 @@ export default function DataEngineeringSpark() {
                 {(() => {
                   const active = dagStages.find(s => s.id === selectedDagStage);
                   return (
-                    <div className="p-5 rounded-xl border border-stone-200 bg-stone-50 space-y-4">
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
-                        <span className="font-bold text-sm text-stone-900">{active.name}</span>
+                    <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
+                        <span className="font-bold text-sm text-[#111111]">{active.name}</span>
                         <div className="flex items-center gap-3 text-xs font-mono">
-                          <span>Input: <strong className="text-stone-900">{active.inputSize}</strong></span>
+                          <span>Input: <strong className="text-[#111111]">{active.inputSize}</strong></span>
                           <span>Shuffle Out: <strong className="text-orange-600">{active.shuffleWrite}</strong></span>
                         </div>
                       </div>
                       <div>
-                        <span className="text-xs font-bold uppercase tracking-wider text-stone-500 block mb-2">Physical Stage Pipeline Operations:</span>
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B] block mb-2">Physical Stage Pipeline Operations:</span>
                         <div className="space-y-1.5 font-mono text-xs">
                           {active.operations.map((op, i) => (
-                            <div key={i} className="flex items-center gap-2 p-2 rounded bg-white border border-stone-200">
-                              <span className="w-5 h-5 rounded-full bg-stone-100 flex items-center justify-center text-[10px] text-stone-600 font-bold">{i+1}</span>
-                              <span className="text-stone-800">{op}</span>
+                            <div key={i} className="flex items-center gap-2 p-2 rounded bg-white border border-[#E5E5E5]">
+                              <span className="w-5 h-5 rounded-full bg-[#F4F4F5] flex items-center justify-center text-[10px] text-[#555555] font-bold">{i+1}</span>
+                              <span className="text-[#111111]">{op}</span>
                             </div>
                           ))}
                         </div>
@@ -766,25 +766,25 @@ export default function DataEngineeringSpark() {
 
             {/* WORKBENCH 3: CATALYST OPTIMIZER */}
             {activeWorkbench === "catalyst_optimizer" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-                <div className="border-b border-[#e7e3da] pb-4">
-                  <h3 className="text-xl font-bold text-stone-900">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="border-b border-[#E5E5E5] pb-4">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     Catalyst Optimizer & Execution Plan Visualizer
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-500 mt-1">
+                  <p className="text-xs sm:text-sm text-[#6B6B6B] mt-1">
                     Examine how Spark's Catalyst engine applies predicate pushdown and column pruning from Parsed Plan to Physical Tungsten Codegen.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
-                    <span className="text-xs font-bold uppercase tracking-wider text-stone-700 block">User SQL / Query Representation</span>
-                    <pre className="p-3 bg-white border border-stone-200 rounded-lg text-xs font-mono text-stone-800">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#555555] block">User SQL / Query Representation</span>
+                    <pre className="p-3 bg-white border border-[#E5E5E5] rounded-lg text-xs font-mono text-[#111111]">
                       SELECT city, amount FROM orders WHERE amount &gt; 5000 AND year = 2026;
                     </pre>
                   </div>
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1 text-xs text-stone-700">
-                    <span className="font-bold text-stone-900 block mb-1">Catalyst Optimization Phases:</span>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1 text-xs text-[#555555]">
+                    <span className="font-bold text-[#111111] block mb-1">Catalyst Optimization Phases:</span>
                     <div>1. <strong>Analysis:</strong> Resolves column names against Parquet metadata catalog.</div>
                     <div>2. <strong>Logical Optimization:</strong> Pushes down filter <code className="font-mono text-orange-600">(amount &gt; 5000)</code> and partition filter <code className="font-mono text-orange-600">(year = 2026)</code>.</div>
                     <div>3. <strong>Column Pruning:</strong> Drops customer_id, order_id, product before scan.</div>
@@ -792,12 +792,12 @@ export default function DataEngineeringSpark() {
                 </div>
 
                 {/* Optimized Physical Code Plan */}
-                <div className="p-4 rounded-xl bg-stone-900 text-stone-200 font-mono text-xs overflow-x-auto space-y-2">
+                <div className="p-4 rounded-xl bg-[#111111] text-neutral-200 font-mono text-xs overflow-x-auto space-y-2">
                   <div className="text-orange-400 font-bold">Spark explain(True) Output:</div>
-                  <pre className="text-stone-300 leading-relaxed">{catalystPlans.optimized}</pre>
-                  <div className="pt-2 border-t border-stone-800">
+                  <pre className="text-neutral-300 leading-relaxed">{catalystPlans.optimized}</pre>
+                  <div className="pt-2 border-t border-[#111111]">
                     <div className="text-green-400 font-bold">Physical Plan with Tungsten Codegen:</div>
-                    <pre className="text-stone-300 leading-relaxed">{catalystPlans.physical}</pre>
+                    <pre className="text-neutral-300 leading-relaxed">{catalystPlans.physical}</pre>
                   </div>
                 </div>
               </div>
@@ -805,13 +805,13 @@ export default function DataEngineeringSpark() {
 
             {/* WORKBENCH 4: BROADCAST VS SORT-MERGE JOIN */}
             {activeWorkbench === "broadcast_join" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e7e3da] pb-4">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
-                    <h3 className="text-xl font-bold text-stone-900">
+                    <h3 className="text-xl font-bold text-[#111111]">
                       Broadcast Join vs Sort-Merge Shuffle Join Performance Lab
                     </h3>
-                    <p className="text-xs sm:text-sm text-stone-500 mt-1">
+                    <p className="text-xs sm:text-sm text-[#6B6B6B] mt-1">
                       Compare network shuffle volumes and query execution times when joining large fact tables with lookup tables.
                     </p>
                   </div>
@@ -819,7 +819,7 @@ export default function DataEngineeringSpark() {
                     <button
                       onClick={() => setJoinStrategy("broadcast")}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                        joinStrategy === "broadcast" ? "bg-orange-500 text-white" : "bg-stone-100 text-stone-700"
+                        joinStrategy === "broadcast" ? "bg-orange-500 text-white" : "bg-[#F4F4F5] text-[#555555]"
                       }`}
                     >
                       Broadcast Join (BHJ)
@@ -827,7 +827,7 @@ export default function DataEngineeringSpark() {
                     <button
                       onClick={() => setJoinStrategy("sort_merge")}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                        joinStrategy === "sort_merge" ? "bg-orange-500 text-white" : "bg-stone-100 text-stone-700"
+                        joinStrategy === "sort_merge" ? "bg-orange-500 text-white" : "bg-[#F4F4F5] text-[#555555]"
                       }`}
                     >
                       Sort-Merge Join (SMJ)
@@ -836,8 +836,8 @@ export default function DataEngineeringSpark() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
-                    <label className="text-xs font-bold text-stone-700 uppercase tracking-wider block">Fact Table Size (Orders)</label>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <label className="text-xs font-bold text-[#555555] uppercase tracking-wider block">Fact Table Size (Orders)</label>
                     <div className="flex items-center gap-2">
                       <input
                         type="range"
@@ -848,12 +848,12 @@ export default function DataEngineeringSpark() {
                         onChange={e => setFactTableRows(parseInt(e.target.value, 10))}
                         className="w-full accent-orange-500"
                       />
-                      <span className="font-mono text-xs font-bold text-stone-900">{factTableRows}M rows</span>
+                      <span className="font-mono text-xs font-bold text-[#111111]">{factTableRows}M rows</span>
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
-                    <label className="text-xs font-bold text-stone-700 uppercase tracking-wider block">Dimension Table Size (Products)</label>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <label className="text-xs font-bold text-[#555555] uppercase tracking-wider block">Dimension Table Size (Products)</label>
                     <div className="flex items-center gap-2">
                       <input
                         type="range"
@@ -864,33 +864,33 @@ export default function DataEngineeringSpark() {
                         onChange={e => setDimTableMb(parseInt(e.target.value, 10))}
                         className="w-full accent-orange-500"
                       />
-                      <span className="font-mono text-xs font-bold text-stone-900">{dimTableMb} MB</span>
+                      <span className="font-mono text-xs font-bold text-[#111111]">{dimTableMb} MB</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Metrics Comparison */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs text-stone-500 block">Join Strategy</span>
-                    <span className="font-bold text-sm text-stone-900">{joinPerformance.strategyName}</span>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs text-[#6B6B6B] block">Join Strategy</span>
+                    <span className="font-bold text-sm text-[#111111]">{joinPerformance.strategyName}</span>
                   </div>
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs text-stone-500 block">Shuffle Read / Write</span>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs text-[#6B6B6B] block">Shuffle Read / Write</span>
                     <span className="font-bold text-sm text-orange-600">{joinPerformance.shuffleBytes}</span>
                   </div>
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs text-stone-500 block">Disk Spilling</span>
-                    <span className="font-bold text-sm text-stone-900">{joinPerformance.diskSpill}</span>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs text-[#6B6B6B] block">Disk Spilling</span>
+                    <span className="font-bold text-sm text-[#111111]">{joinPerformance.diskSpill}</span>
                   </div>
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs text-stone-500 block">Est. Duration</span>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs text-[#6B6B6B] block">Est. Duration</span>
                     <span className="font-bold text-sm text-green-700">{joinPerformance.estExecutionTime}</span>
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 text-xs text-stone-700">
-                  <span className="font-bold text-stone-900 block mb-1">Architectural Analysis:</span>
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555]">
+                  <span className="font-bold text-[#111111] block mb-1">Architectural Analysis:</span>
                   {joinPerformance.explanation}
                 </div>
               </div>
@@ -898,13 +898,13 @@ export default function DataEngineeringSpark() {
 
             {/* WORKBENCH 5: DATA SKEW & SALTING */}
             {activeWorkbench === "skew_salting" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e7e3da] pb-4">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
-                    <h3 className="text-xl font-bold text-stone-900">
+                    <h3 className="text-xl font-bold text-[#111111]">
                       Data Skew Detection & Salting Optimization Studio
                     </h3>
-                    <p className="text-xs sm:text-sm text-stone-500 mt-1">
+                    <p className="text-xs sm:text-sm text-[#6B6B6B] mt-1">
                       Simulate a cluster straggler task caused by skewed keys and apply Salting or AQE to balance partitions.
                     </p>
                   </div>
@@ -918,7 +918,7 @@ export default function DataEngineeringSpark() {
                         key={st.id}
                         onClick={() => setSkewMitigation(st.id)}
                         className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                          skewMitigation === st.id ? "bg-orange-500 text-white" : "bg-stone-100 text-stone-700"
+                          skewMitigation === st.id ? "bg-orange-500 text-white" : "bg-[#F4F4F5] text-[#555555]"
                         }`}
                       >
                         {st.label}
@@ -935,17 +935,17 @@ export default function DataEngineeringSpark() {
                         p.status === "bottleneck"
                           ? "bg-red-50 border-red-300 ring-2 ring-red-400/20"
                           : p.status === "balanced"
-                          ? "bg-blue-50/60 border-blue-200"
+                          ? "bg-[#FAFAFA]/60 border-[#E5E5E5]"
                           : p.status === "optimized"
                           ? "bg-green-50/60 border-green-200"
-                          : "bg-stone-50 border-stone-200"
+                          : "bg-[#FAFAFA] border-[#E5E5E5]"
                       }`}
                     >
-                      <div className="text-xs font-bold text-stone-900 truncate">{p.partition}</div>
-                      <div className="text-xl font-black text-stone-800">{p.rows}</div>
-                      <div className="flex items-center justify-between text-xs pt-1 border-t border-stone-200/60 font-mono">
-                        <span className="text-stone-500">Duration:</span>
-                        <span className={p.status === "bottleneck" ? "text-red-700 font-bold" : "text-stone-800"}>
+                      <div className="text-xs font-bold text-[#111111] truncate">{p.partition}</div>
+                      <div className="text-xl font-black text-[#111111]">{p.rows}</div>
+                      <div className="flex items-center justify-between text-xs pt-1 border-t border-[#E5E5E5]/60 font-mono">
+                        <span className="text-[#6B6B6B]">Duration:</span>
+                        <span className={p.status === "bottleneck" ? "text-red-700 font-bold" : "text-[#111111]"}>
                           {p.duration}
                         </span>
                       </div>
@@ -954,7 +954,7 @@ export default function DataEngineeringSpark() {
                 </div>
 
                 {skewMitigation === "salting" && (
-                  <div className="p-4 rounded-xl bg-stone-900 text-stone-200 font-mono text-xs space-y-1">
+                  <div className="p-4 rounded-xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-1">
                     <div className="text-orange-400 font-bold">Salting Transformation Implementation:</div>
                     <div>salted_orders = orders.withColumn("salt", floor(rand() * 10))</div>
                     <div>salted_orders = salted_orders.withColumn("salted_city", concat_ws("_", col("city"), col("salt")))</div>
@@ -971,26 +971,26 @@ export default function DataEngineeringSpark() {
             {activeWorkbench === "lakehouse_quiz" && (
               <div className="space-y-8">
                 {/* Medallion Pipeline Card */}
-                <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-4">
-                  <div className="border-b border-[#e7e3da] pb-3">
-                    <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
+                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-4">
+                  <div className="border-b border-[#E5E5E5] pb-3">
+                    <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                       <Layers size={20} className="text-orange-500" />
                       <span>Medallion Architecture Pipeline Flow (Bronze &rarr; Silver &rarr; Gold)</span>
                     </h3>
-                    <p className="text-xs sm:text-sm text-stone-500 mt-1">
+                    <p className="text-xs sm:text-sm text-[#6B6B6B] mt-1">
                       Production Lakehouse pipeline transforming raw order events into validated silver records and gold analytical marts.
                     </p>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {medallionStages.map((stage, i) => (
-                      <div key={i} className="p-4 rounded-xl border border-stone-200 bg-stone-50 space-y-2">
+                      <div key={i} className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
                         <div className="flex items-center justify-between text-xs font-bold">
-                          <span className="text-stone-900">{stage.layer}</span>
+                          <span className="text-[#111111]">{stage.layer}</span>
                           <span className="font-mono text-orange-600">{stage.count}</span>
                         </div>
-                        <div className="text-[11px] font-mono text-stone-500 truncate">{stage.path}</div>
-                        <div className="text-xs text-stone-700 pt-2 border-t border-stone-200">
+                        <div className="text-[11px] font-mono text-[#6B6B6B] truncate">{stage.path}</div>
+                        <div className="text-xs text-[#555555] pt-2 border-t border-[#E5E5E5]">
                           {stage.cleaning}
                         </div>
                       </div>
@@ -999,13 +999,13 @@ export default function DataEngineeringSpark() {
                 </div>
 
                 {/* 15-Question Assessment */}
-                <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e7e3da] pb-4">
+                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                     <div>
-                      <h3 className="text-xl font-bold text-stone-900">
+                      <h3 className="text-xl font-bold text-[#111111]">
                         Module 11 Assessment — Test Your Understanding
                       </h3>
-                      <p className="text-xs sm:text-sm text-stone-500 mt-1">
+                      <p className="text-xs sm:text-sm text-[#6B6B6B] mt-1">
                         15 comprehensive questions covering Spark architecture, RDD lineage, Catalyst optimizations, shuffles, broadcast joins, salting, memory management, and lakehouses.
                       </p>
                     </div>
@@ -1026,12 +1026,12 @@ export default function DataEngineeringSpark() {
                     {quizQuestions.map(q => {
                       const userChoice = quizAnswers[q.id];
                       return (
-                        <div key={q.id} className="p-4 rounded-xl border border-stone-200 bg-stone-50/50 space-y-3">
-                          <div className="font-bold text-stone-900 text-sm sm:text-base">{q.q}</div>
+                        <div key={q.id} className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-3">
+                          <div className="font-bold text-[#111111] text-sm sm:text-base">{q.q}</div>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             {q.options.map((opt, optIdx) => {
                               const isSelected = userChoice === optIdx;
-                              let btnClass = "border-stone-200 bg-white text-stone-700 hover:border-orange-300";
+                              let btnClass = "border-[#E5E5E5] bg-white text-[#555555] hover:border-orange-300";
                               if (isSelected) {
                                 btnClass = "border-orange-500 bg-orange-50 text-orange-900 font-bold";
                               }
@@ -1048,7 +1048,7 @@ export default function DataEngineeringSpark() {
                                   onClick={() => handleSelectAnswer(q.id, optIdx)}
                                   className={`text-left p-3 rounded-lg border text-xs sm:text-sm transition-all flex items-start gap-2 ${btnClass}`}
                                 >
-                                  <span className="w-4 h-4 rounded-full border border-stone-300 flex items-center justify-center shrink-0 mt-0.5 text-[10px]">
+                                  <span className="w-4 h-4 rounded-full border border-[#D4D4D8] flex items-center justify-center shrink-0 mt-0.5 text-[10px]">
                                     {String.fromCharCode(65 + optIdx)}
                                   </span>
                                   <span>{opt}</span>
@@ -1057,8 +1057,8 @@ export default function DataEngineeringSpark() {
                             })}
                           </div>
                           {showQuizResults && (
-                            <div className="mt-2 p-2.5 rounded-lg bg-white border border-stone-200 text-xs text-stone-600">
-                              <span className="font-bold text-stone-800">Explanation: </span>
+                            <div className="mt-2 p-2.5 rounded-lg bg-white border border-[#E5E5E5] text-xs text-[#555555]">
+                              <span className="font-bold text-[#111111]">Explanation: </span>
                               {q.expl}
                             </div>
                           )}

@@ -414,7 +414,7 @@ export default function OSSecurity() {
     return <ModuleErrorState track="os" currentModuleId="security" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col font-sans selection:bg-[#ea580c]/15 selection:text-[#ea580c]">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-[#C2410C]/15 selection:text-[#C2410C]">
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
         {/* Top Breadcrumb & Status Navigation */}
@@ -424,19 +424,19 @@ return (
       />
 
         {/* Hero Header Banner */}
-        <div className="relative rounded-3xl bg-white border border-[#e7e3da] p-6 sm:p-10 shadow-xs overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-[#ea580c]/10 via-orange-50/20 to-transparent rounded-full blur-3xl pointer-events-none" />
+        <div className="relative rounded-xl bg-white border border-[#E5E5E5] p-6 sm:p-10 shadow-xs overflow-hidden">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-[#C2410C]/10 via-orange-50/20 to-transparent rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-3 max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ea580c]/10 text-[#ea580c] text-xs font-semibold uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C2410C]/10 text-[#C2410C] text-xs font-semibold uppercase tracking-wider">
                 <ShieldCheck size={14} />
                 <span>Operating Systems Engineering · Module 20</span>
               </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-stone-900">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#111111]">
                 OS Security, Isolation and Reliability
               </h1>
-              <p className="text-base sm:text-lg text-stone-600 leading-relaxed">
+              <p className="text-base sm:text-lg text-[#555555] leading-relaxed">
                 Apply operating systems engineering to defense-in-depth: from Linux identities, capabilities, and POSIX ACLs to multi-layered process sandboxing (namespaces, cgroup v2, seccomp), UEFI Secure Boot integrity, denial-of-service mitigation, and systematic STRIDE threat modeling.
               </p>
             </div>
@@ -447,7 +447,7 @@ return (
                   const el = document.getElementById("capstone-lab");
                   if (el) el.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 font-medium text-sm transition-colors shadow-xs"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-[#D4D4D8] bg-white hover:bg-[#FAFAFA] text-[#555555] font-medium text-sm transition-colors shadow-xs"
               >
                 <Terminal size={16} />
                 <span>Jump to Capstone Lab</span>
@@ -456,32 +456,32 @@ return (
           </div>
 
           {/* Quick Metrics Bar */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-8 border-t border-[#e7e3da]">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-8 border-t border-[#E5E5E5]">
             <div className="space-y-1">
-              <div className="text-xs uppercase font-medium text-stone-500">Privilege Model</div>
-              <div className="text-lg font-bold text-stone-900 flex items-center gap-1.5">
-                <Key size={16} className="text-[#ea580c]" />
+              <div className="text-xs uppercase font-medium text-[#6B6B6B]">Privilege Model</div>
+              <div className="text-lg font-bold text-[#111111] flex items-center gap-1.5">
+                <Key size={16} className="text-[#C2410C]" />
                 <span>PoLP & Capabilities</span>
               </div>
             </div>
             <div className="space-y-1">
-              <div className="text-xs uppercase font-medium text-stone-500">Process Containment</div>
-              <div className="text-lg font-bold text-stone-900 flex items-center gap-1.5">
-                <Boxes size={16} className="text-[#ea580c]" />
+              <div className="text-xs uppercase font-medium text-[#6B6B6B]">Process Containment</div>
+              <div className="text-lg font-bold text-[#111111] flex items-center gap-1.5">
+                <Boxes size={16} className="text-[#C2410C]" />
                 <span>cgroup v2 + seccomp</span>
               </div>
             </div>
             <div className="space-y-1">
-              <div className="text-xs uppercase font-medium text-stone-500">Chain of Trust</div>
-              <div className="text-lg font-bold text-stone-900 flex items-center gap-1.5">
-                <Lock size={16} className="text-[#ea580c]" />
+              <div className="text-xs uppercase font-medium text-[#6B6B6B]">Chain of Trust</div>
+              <div className="text-lg font-bold text-[#111111] flex items-center gap-1.5">
+                <Lock size={16} className="text-[#C2410C]" />
                 <span>UEFI Secure Boot</span>
               </div>
             </div>
             <div className="space-y-1">
-              <div className="text-xs uppercase font-medium text-stone-500">Threat Modeling</div>
-              <div className="text-lg font-bold text-stone-900 flex items-center gap-1.5">
-                <Shield size={16} className="text-[#ea580c]" />
+              <div className="text-xs uppercase font-medium text-[#6B6B6B]">Threat Modeling</div>
+              <div className="text-lg font-bold text-[#111111] flex items-center gap-1.5">
+                <Shield size={16} className="text-[#C2410C]" />
                 <span>STRIDE Framework</span>
               </div>
             </div>
@@ -489,7 +489,7 @@ return (
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-[#e7e3da] text-sm">
+        <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-[#E5E5E5] text-sm">
           {[
             { id: "identities", label: "1. Identities & Capabilities", icon: User },
             { id: "permissions", label: "2. Permissions, ACLs & Escalation", icon: Lock },
@@ -509,8 +509,8 @@ return (
                 onClick={() => setActiveLesson(tab.id)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium whitespace-nowrap transition-all ${
                   active
-                    ? "bg-[#ea580c] text-white shadow-xs"
-                    : "bg-white hover:bg-stone-100 text-stone-600 border border-[#e7e3da]"
+                    ? "bg-[#C2410C] text-white shadow-xs"
+                    : "bg-white hover:bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]"
                 }`}
               >
                 <Icon size={16} />
@@ -525,26 +525,26 @@ return (
         {/* ================================================================== */}
         {activeLesson === "identities" && (
           <section className="space-y-8 animate-fadeIn">
-            <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="space-y-2">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[#ea580c]">Lesson 1</div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-stone-900">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">Lesson 1</div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#111111]">
                   Users, Groups, Capabilities, and Least Privilege
                 </h2>
-                <p className="text-stone-600 leading-relaxed">
+                <p className="text-[#555555] leading-relaxed">
                   Linux security begins with identity. The kernel associates every process with a User ID (UID), Group ID (GID), supplementary groups, and a set of cryptographic capabilities that dictate what privileged system calls and kernel operations the process is permitted to perform.
                 </p>
               </div>
 
               {/* SIMULATOR 1: Permissions, Capabilities & Privilege Escalation */}
-              <div className="rounded-2xl border border-stone-200 bg-stone-50 p-5 sm:p-6 space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-200">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 sm:p-6 space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                   <div className="space-y-1">
-                    <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
-                      <Key size={18} className="text-[#ea580c]" />
+                    <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
+                      <Key size={18} className="text-[#C2410C]" />
                       <span>Interactive Simulator: Linux Privilege & Capabilities Matrix</span>
                     </h3>
-                    <p className="text-xs text-stone-500">
+                    <p className="text-xs text-[#6B6B6B]">
                       Configure process credentials, file permission bits, and kernel capabilities to evaluate privilege boundaries and attack exposure.
                     </p>
                   </div>
@@ -564,14 +564,14 @@ return (
                   {/* Controls Column 1: Identity */}
                   <div className="space-y-4">
                     <div className="space-y-2">
-                      <label className="text-xs font-semibold text-stone-700">Process Base Identity (Real UID):</label>
+                      <label className="text-xs font-semibold text-[#555555]">Process Base Identity (Real UID):</label>
                       <div className="grid grid-cols-2 gap-2">
                         <button
                           onClick={() => setProcUid(1000)}
                           className={`p-2.5 rounded-xl border text-xs font-medium transition-all ${
                             procUid === 1000
-                              ? "bg-white border-[#ea580c] ring-1 ring-[#ea580c]/30 text-stone-900 font-bold"
-                              : "bg-white/60 border-stone-200 text-stone-600 hover:bg-white"
+                              ? "bg-white border-[#C2410C] ring-1 ring-[#C2410C]/30 text-[#111111] font-bold"
+                              : "bg-white/60 border-[#E5E5E5] text-[#555555] hover:bg-white"
                           }`}
                         >
                           UID 1000 (appuser)
@@ -581,7 +581,7 @@ return (
                           className={`p-2.5 rounded-xl border text-xs font-medium transition-all ${
                             procUid === 0
                               ? "bg-red-50 border-red-500 ring-1 ring-red-400 text-red-900 font-bold"
-                              : "bg-white/60 border-stone-200 text-stone-600 hover:bg-white"
+                              : "bg-white/60 border-[#E5E5E5] text-[#555555] hover:bg-white"
                           }`}
                         >
                           UID 0 (root)
@@ -590,31 +590,31 @@ return (
                     </div>
 
                     <div className="space-y-2">
-                      <label className="text-xs font-semibold text-stone-700">Executable Special Bit:</label>
+                      <label className="text-xs font-semibold text-[#555555]">Executable Special Bit:</label>
                       <button
                         onClick={() => setSetuidBit(!setuidBit)}
                         className={`w-full p-2.5 rounded-xl border text-xs font-medium text-left transition-all ${
                           setuidBit
                             ? "bg-amber-50 border-amber-500 text-amber-950 font-bold"
-                            : "bg-white border-stone-200 text-stone-600 hover:bg-stone-50"
+                            : "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                         }`}
                       >
                         <div className="flex items-center justify-between">
                           <span>setuid bit enabled (chmod u+s)</span>
                           <span className="font-mono text-[10px]">{setuidBit ? "ACTIVE" : "OFF"}</span>
                         </div>
-                        <div className="text-[10px] text-stone-500 font-normal mt-0.5">
+                        <div className="text-[10px] text-[#6B6B6B] font-normal mt-0.5">
                           Binary owned by root executes with effective root UID
                         </div>
                       </button>
                     </div>
 
                     <div className="space-y-2">
-                      <label className="text-xs font-semibold text-stone-700">Target Config File Permissions:</label>
+                      <label className="text-xs font-semibold text-[#555555]">Target Config File Permissions:</label>
                       <select
                         value={filePerm}
                         onChange={(e) => setFilePerm(e.target.value)}
-                        className="w-full p-2.5 rounded-xl border border-stone-200 bg-white text-xs font-mono text-stone-800"
+                        className="w-full p-2.5 rounded-xl border border-[#E5E5E5] bg-white text-xs font-mono text-[#111111]"
                       >
                         <option value="600">600 (-rw-------) Owner Read/Write only</option>
                         <option value="640">640 (-rw-r-----) Owner R/W, Group Read</option>
@@ -627,7 +627,7 @@ return (
 
                   {/* Controls Column 2: Capabilities */}
                   <div className="space-y-3">
-                    <label className="text-xs font-semibold text-stone-700">Granular Linux Capabilities:</label>
+                    <label className="text-xs font-semibold text-[#555555]">Granular Linux Capabilities:</label>
                     <div className="space-y-2">
                       {[
                         {
@@ -656,47 +656,47 @@ return (
                           onClick={() => toggleCap(item.cap)}
                           className={`p-2.5 rounded-xl border cursor-pointer text-xs transition-all ${
                             selectedCaps[item.cap]
-                              ? "bg-white border-[#ea580c] ring-1 ring-[#ea580c]/30 text-stone-900 shadow-xs"
-                              : "bg-white/60 border-stone-200 text-stone-600 hover:bg-white"
+                              ? "bg-white border-[#C2410C] ring-1 ring-[#C2410C]/30 text-[#111111] shadow-xs"
+                              : "bg-white/60 border-[#E5E5E5] text-[#555555] hover:bg-white"
                           }`}
                         >
                           <div className="flex items-center justify-between font-mono font-bold">
                             <span>{item.cap}</span>
-                            <span className="text-[10px] text-[#ea580c]">{selectedCaps[item.cap] ? "GRANTED" : "DROPPED"}</span>
+                            <span className="text-[10px] text-[#C2410C]">{selectedCaps[item.cap] ? "GRANTED" : "DROPPED"}</span>
                           </div>
-                          <div className="text-[11px] text-stone-500 mt-0.5">{item.desc}</div>
+                          <div className="text-[11px] text-[#6B6B6B] mt-0.5">{item.desc}</div>
                         </div>
                       ))}
                     </div>
                   </div>
 
                   {/* Column 3: Live Privilege Status */}
-                  <div className="p-4 rounded-xl bg-white border border-stone-200 space-y-3">
-                    <div className="text-xs font-bold text-stone-900 border-b border-stone-100 pb-2">
+                  <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-3">
+                    <div className="text-xs font-bold text-[#111111] border-b border-[#E5E5E5] pb-2">
                       Effective Privilege Evaluation
                     </div>
 
                     <div className="space-y-2 text-xs">
                       <div className="flex justify-between">
-                        <span className="text-stone-500">Real UID:</span>
+                        <span className="text-[#6B6B6B]">Real UID:</span>
                         <span className="font-mono font-bold">{procUid}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-stone-500">Effective UID (EUID):</span>
+                        <span className="text-[#6B6B6B]">Effective UID (EUID):</span>
                         <span className={`font-mono font-bold ${permMatrix.effectiveUid === 0 ? "text-red-600" : "text-emerald-700"}`}>
                           {permMatrix.effectiveUid} ({permMatrix.effectiveUid === 0 ? "root" : "unprivileged"})
                         </span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-stone-500">Target File Access:</span>
-                        <span className="font-mono text-stone-800">
+                        <span className="text-[#6B6B6B]">Target File Access:</span>
+                        <span className="font-mono text-[#111111]">
                           {permMatrix.effectiveUid === 0 || filePerm === "777" ? "Full Read / Write" : filePerm === "640" ? "Read Only" : "Restricted"}
                         </span>
                       </div>
                     </div>
 
-                    <div className="space-y-1.5 pt-2 border-t border-stone-100">
-                      <div className="text-[11px] font-bold text-stone-700">Security Audit Warnings:</div>
+                    <div className="space-y-1.5 pt-2 border-t border-[#E5E5E5]">
+                      <div className="text-[11px] font-bold text-[#555555]">Security Audit Warnings:</div>
                       {permMatrix.warnings.length === 0 ? (
                         <div className="text-xs text-emerald-700 flex items-center gap-1.5">
                           <CheckCircle2 size={14} />
@@ -718,7 +718,7 @@ return (
               {/* 1.2 Inspection Commands */}
               <div className="space-y-4 pt-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xl font-bold text-stone-900">1.2 Inspecting Linux Identities & Capabilities</h3>
+                  <h3 className="text-xl font-bold text-[#111111]">1.2 Inspecting Linux Identities & Capabilities</h3>
                   <button
                     onClick={() =>
                       copyToClipboard(
@@ -726,23 +726,23 @@ return (
                         "cmd-inspect-ids"
                       )
                     }
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border border-stone-200 bg-white hover:bg-stone-50 text-stone-700"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] text-[#555555]"
                   >
                     {copiedSnippet === "cmd-inspect-ids" ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
                     <span>{copiedSnippet === "cmd-inspect-ids" ? "Copied!" : "Copy Commands"}</span>
                   </button>
                 </div>
 
-                <div className="rounded-2xl bg-[#1e1e2e] text-stone-200 p-5 font-mono text-xs overflow-x-auto space-y-3">
-                  <div className="text-stone-400"># 1. Print current real, effective, and supplementary credentials</div>
+                <div className="rounded-2xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto space-y-3">
+                  <div className="text-neutral-400"># 1. Print current real, effective, and supplementary credentials</div>
                   <div className="text-emerald-400">$ id</div>
-                  <div className="text-stone-300">
+                  <div className="text-neutral-300">
                     uid=1000(student) gid=1000(student) groups=1000(student),4(adm),24(cdrom),27(sudo)
                   </div>
 
-                  <div className="text-stone-400 pt-2"># 2. Inspect capability bitmasks exposed in /proc/self/status</div>
+                  <div className="text-neutral-400 pt-2"># 2. Inspect capability bitmasks exposed in /proc/self/status</div>
                   <div className="text-emerald-400">$ grep '^Cap' /proc/self/status</div>
-                  <div className="text-stone-300">
+                  <div className="text-neutral-300">
                     CapInh: 0000000000000000{"\n"}
                     CapPrm: 0000000000000000{"\n"}
                     CapEff: 0000000000000000{"\n"}
@@ -750,9 +750,9 @@ return (
                     CapAmb: 0000000000000000
                   </div>
 
-                  <div className="text-stone-400 pt-2"># 3. Find files on the system endowed with extended capabilities</div>
+                  <div className="text-neutral-400 pt-2"># 3. Find files on the system endowed with extended capabilities</div>
                   <div className="text-emerald-400">$ getcap -r /usr/bin 2&gt;/dev/null</div>
-                  <div className="text-stone-300">
+                  <div className="text-neutral-300">
                     /usr/bin/ping cap_net_raw+ep{"\n"}
                     /usr/bin/mtr-packet cap_net_raw+ep
                   </div>
@@ -767,28 +767,28 @@ return (
         {/* ================================================================== */}
         {activeLesson === "permissions" && (
           <section className="space-y-8 animate-fadeIn">
-            <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="space-y-2">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[#ea580c]">Lesson 2</div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-stone-900">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">Lesson 2</div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#111111]">
                   Permissions, ACLs, Privilege Escalation, and Attack Surfaces
                 </h2>
-                <p className="text-stone-600 leading-relaxed">
+                <p className="text-[#555555] leading-relaxed">
                   Discretionary Access Control (DAC) in Linux relies on 9 permission bits across owner, group, and others, augmented by special permission bits (setuid, setgid, sticky) and POSIX Access Control Lists (ACLs). Understanding where permission boundaries fail is the foundation of preventing privilege escalation.
                 </p>
               </div>
 
               {/* 2.1 Special Permission Bits Breakdown */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
-                  <div className="flex items-center gap-2 text-stone-900 font-bold text-base">
-                    <ShieldAlert size={18} className="text-[#ea580c]" />
+                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                  <div className="flex items-center gap-2 text-[#111111] font-bold text-base">
+                    <ShieldAlert size={18} className="text-[#C2410C]" />
                     <span>setuid (Bit 4000)</span>
                   </div>
-                  <p className="text-xs text-stone-600 leading-relaxed">
+                  <p className="text-xs text-[#555555] leading-relaxed">
                     When executed, the process assumes the <em>effective user ID</em> of the file's owner rather than the caller.
                   </p>
-                  <div className="p-2.5 rounded-xl bg-white border border-stone-200 font-mono text-[11px] text-stone-800">
+                  <div className="p-2.5 rounded-xl bg-white border border-[#E5E5E5] font-mono text-[11px] text-[#111111]">
                     -rwsr-xr-x 1 root root /usr/bin/passwd
                   </div>
                   <div className="text-xs text-red-600 font-medium">
@@ -796,15 +796,15 @@ return (
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
-                  <div className="flex items-center gap-2 text-stone-900 font-bold text-base">
-                    <Users size={18} className="text-blue-600" />
+                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                  <div className="flex items-center gap-2 text-[#111111] font-bold text-base">
+                    <Users size={18} className="text-[#111111]" />
                     <span>setgid (Bit 2000)</span>
                   </div>
-                  <p className="text-xs text-stone-600 leading-relaxed">
+                  <p className="text-xs text-[#555555] leading-relaxed">
                     On directories, all newly created files inherit the parent directory's group ownership rather than the creator's primary GID.
                   </p>
-                  <div className="p-2.5 rounded-xl bg-white border border-stone-200 font-mono text-[11px] text-stone-800">
+                  <div className="p-2.5 rounded-xl bg-white border border-[#E5E5E5] font-mono text-[11px] text-[#111111]">
                     drwxrws--- 2 root devs /srv/shared
                   </div>
                   <div className="text-xs text-emerald-700 font-medium">
@@ -812,18 +812,18 @@ return (
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
-                  <div className="flex items-center gap-2 text-stone-900 font-bold text-base">
+                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                  <div className="flex items-center gap-2 text-[#111111] font-bold text-base">
                     <Lock size={18} className="text-emerald-600" />
                     <span>Sticky Bit (Bit 1000)</span>
                   </div>
-                  <p className="text-xs text-stone-600 leading-relaxed">
+                  <p className="text-xs text-[#555555] leading-relaxed">
                     On directories, users can only delete or rename files they own, even if the directory is world-writable (777).
                   </p>
-                  <div className="p-2.5 rounded-xl bg-white border border-stone-200 font-mono text-[11px] text-stone-800">
+                  <div className="p-2.5 rounded-xl bg-white border border-[#E5E5E5] font-mono text-[11px] text-[#111111]">
                     drwxrwxrwt 15 root root /tmp
                   </div>
-                  <div className="text-xs text-stone-500 font-medium">
+                  <div className="text-xs text-[#6B6B6B] font-medium">
                     Represented by trailing 't' on directory permissions.
                   </div>
                 </div>
@@ -831,18 +831,18 @@ return (
 
               {/* 2.3 POSIX ACLs */}
               <div className="space-y-4 pt-4">
-                <h3 className="text-xl font-bold text-stone-900">2.3 POSIX Access Control Lists (ACLs)</h3>
-                <p className="text-xs text-stone-600 leading-relaxed">
+                <h3 className="text-xl font-bold text-[#111111]">2.3 POSIX Access Control Lists (ACLs)</h3>
+                <p className="text-xs text-[#555555] leading-relaxed">
                   Traditional Unix permissions only permit 1 owner and 1 group. POSIX ACLs allow granting explicit permissions to named users and groups without altering group memberships.
                 </p>
 
-                <div className="rounded-2xl bg-[#1e1e2e] text-stone-200 p-5 font-mono text-xs overflow-x-auto space-y-2">
-                  <div className="text-stone-400"># 1. Grant named user 'auditor' read-only access to private log</div>
+                <div className="rounded-2xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto space-y-2">
+                  <div className="text-neutral-400"># 1. Grant named user 'auditor' read-only access to private log</div>
                   <div className="text-emerald-400">$ setfacl -m u:auditor:r-- /var/log/app.log</div>
 
-                  <div className="text-stone-400 pt-2"># 2. Inspect ACL entries with getfacl</div>
+                  <div className="text-neutral-400 pt-2"># 2. Inspect ACL entries with getfacl</div>
                   <div className="text-emerald-400">$ getfacl /var/log/app.log</div>
-                  <div className="text-stone-300">
+                  <div className="text-neutral-300">
                     # file: var/log/app.log{"\n"}
                     # owner: appuser{"\n"}
                     # group: appuser{"\n"}
@@ -857,36 +857,36 @@ return (
 
               {/* 2.4 Privilege Escalation Attack Surface Table */}
               <div className="space-y-4 pt-4">
-                <h3 className="text-xl font-bold text-stone-900">2.4 Common Privilege Escalation Vectors & Mitigations</h3>
+                <h3 className="text-xl font-bold text-[#111111]">2.4 Common Privilege Escalation Vectors & Mitigations</h3>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs sm:text-sm border-collapse">
                     <thead>
-                      <tr className="border-b border-stone-200 bg-stone-100/70 text-stone-700">
+                      <tr className="border-b border-[#E5E5E5] bg-[#F4F4F5]/70 text-[#555555]">
                         <th className="py-2.5 px-3 font-semibold">Vulnerability Vector</th>
                         <th className="py-2.5 px-3 font-semibold">How Attackers Exploit It</th>
                         <th className="py-2.5 px-3 font-semibold text-emerald-800">Hardening Mitigation</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200">
+                    <tbody className="divide-y divide-[#E5E5E5]">
                       <tr>
-                        <td className="py-2.5 px-3 font-bold text-stone-900">Overly Permissive Sudo</td>
-                        <td className="py-2.5 px-3 text-stone-600">sudo NOPASSWD on text editors (vim, less) with shell escapes</td>
-                        <td className="py-2.5 px-3 text-stone-600">Audit sudoers with <code className="font-mono bg-stone-100 px-1">visudo</code>; restrict command arguments</td>
+                        <td className="py-2.5 px-3 font-bold text-[#111111]">Overly Permissive Sudo</td>
+                        <td className="py-2.5 px-3 text-[#555555]">sudo NOPASSWD on text editors (vim, less) with shell escapes</td>
+                        <td className="py-2.5 px-3 text-[#555555]">Audit sudoers with <code className="font-mono bg-[#F4F4F5] px-1">visudo</code>; restrict command arguments</td>
                       </tr>
                       <tr>
-                        <td className="py-2.5 px-3 font-bold text-stone-900">Writable Cron Scripts</td>
-                        <td className="py-2.5 px-3 text-stone-600">Root crontab executes script located in world-writable directory</td>
-                        <td className="py-2.5 px-3 text-stone-600">Ensure root scripts are owned by root:root and mode 750 or 700</td>
+                        <td className="py-2.5 px-3 font-bold text-[#111111]">Writable Cron Scripts</td>
+                        <td className="py-2.5 px-3 text-[#555555]">Root crontab executes script located in world-writable directory</td>
+                        <td className="py-2.5 px-3 text-[#555555]">Ensure root scripts are owned by root:root and mode 750 or 700</td>
                       </tr>
                       <tr>
-                        <td className="py-2.5 px-3 font-bold text-stone-900">Wildcard Injection</td>
-                        <td className="py-2.5 px-3 text-stone-600">tar * or chown * in root scripts exploited by filenames like --checkpoint=1</td>
-                        <td className="py-2.5 px-3 text-stone-600">Avoid wildcards in privileged scripts; pass explicit file lists</td>
+                        <td className="py-2.5 px-3 font-bold text-[#111111]">Wildcard Injection</td>
+                        <td className="py-2.5 px-3 text-[#555555]">tar * or chown * in root scripts exploited by filenames like --checkpoint=1</td>
+                        <td className="py-2.5 px-3 text-[#555555]">Avoid wildcards in privileged scripts; pass explicit file lists</td>
                       </tr>
                       <tr>
-                        <td className="py-2.5 px-3 font-bold text-stone-900">Shared /tmp Symlink Attacks</td>
-                        <td className="py-2.5 px-3 text-stone-600">Attacker creates symlink in /tmp to /etc/shadow before root write</td>
-                        <td className="py-2.5 px-3 text-stone-600">Enable kernel <code className="font-mono bg-stone-100 px-1">fs.protected_symlinks=1</code> and use <code className="font-mono bg-stone-100 px-1">mktemp</code></td>
+                        <td className="py-2.5 px-3 font-bold text-[#111111]">Shared /tmp Symlink Attacks</td>
+                        <td className="py-2.5 px-3 text-[#555555]">Attacker creates symlink in /tmp to /etc/shadow before root write</td>
+                        <td className="py-2.5 px-3 text-[#555555]">Enable kernel <code className="font-mono bg-[#F4F4F5] px-1">fs.protected_symlinks=1</code> and use <code className="font-mono bg-[#F4F4F5] px-1">mktemp</code></td>
                       </tr>
                     </tbody>
                   </table>
@@ -901,26 +901,26 @@ return (
         {/* ================================================================== */}
         {activeLesson === "isolation" && (
           <section className="space-y-8 animate-fadeIn">
-            <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="space-y-2">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[#ea580c]">Lesson 3</div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-stone-900">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">Lesson 3</div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#111111]">
                   Process Isolation, Namespaces, cgroups, and seccomp
                 </h2>
-                <p className="text-stone-600 leading-relaxed">
+                <p className="text-[#555555] leading-relaxed">
                   Real container isolation is not a single feature; it is an orchestration of 4 independent kernel mechanisms: <strong>Namespaces</strong> (virtual views), <strong>cgroups</strong> (resource bounds), <strong>seccomp-bpf</strong> (system call filters), and <strong>LSMs</strong> (mandatory access control like AppArmor/SELinux).
                 </p>
               </div>
 
               {/* SIMULATOR 2: Sandbox Builder Simulator */}
-              <div className="rounded-2xl border border-stone-200 bg-stone-50 p-5 sm:p-6 space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-200">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 sm:p-6 space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                   <div className="space-y-1">
-                    <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
-                      <Boxes size={18} className="text-[#ea580c]" />
+                    <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
+                      <Boxes size={18} className="text-[#C2410C]" />
                       <span>Interactive Sandbox Builder: Namespaces + cgroup v2 + seccomp</span>
                     </h3>
-                    <p className="text-xs text-stone-500">
+                    <p className="text-xs text-[#6B6B6B]">
                       Configure containment parameters and trigger malicious simulated payloads to verify sandbox defenses.
                     </p>
                   </div>
@@ -936,7 +936,7 @@ return (
                   {/* Column 1: Namespaces & cgroups */}
                   <div className="space-y-4">
                     <div className="space-y-2">
-                      <label className="text-xs font-semibold text-stone-700">Linux Namespaces (Virtual Views):</label>
+                      <label className="text-xs font-semibold text-[#555555]">Linux Namespaces (Virtual Views):</label>
                       <div className="space-y-1.5">
                         {[
                           { label: "PID Namespace (Own PID 1)", state: nsPid, set: setNsPid },
@@ -947,7 +947,7 @@ return (
                             key={ns.label}
                             onClick={() => ns.set(!ns.state)}
                             className={`w-full p-2 rounded-xl border text-xs font-medium text-left flex items-center justify-between ${
-                              ns.state ? "bg-white border-[#ea580c] text-stone-900 shadow-xs" : "bg-white/60 border-stone-200 text-stone-500"
+                              ns.state ? "bg-white border-[#C2410C] text-[#111111] shadow-xs" : "bg-white/60 border-[#E5E5E5] text-[#6B6B6B]"
                             }`}
                           >
                             <span>{ns.label}</span>
@@ -958,9 +958,9 @@ return (
                     </div>
 
                     <div className="space-y-2">
-                      <div className="flex justify-between text-xs font-semibold text-stone-700">
+                      <div className="flex justify-between text-xs font-semibold text-[#555555]">
                         <span>cgroup v2 memory.max:</span>
-                        <span className="font-mono text-[#ea580c]">{cgroupMemLimit} MB</span>
+                        <span className="font-mono text-[#C2410C]">{cgroupMemLimit} MB</span>
                       </div>
                       <input
                         type="range"
@@ -969,14 +969,14 @@ return (
                         step="64"
                         value={cgroupMemLimit}
                         onChange={(e) => setCgroupMemLimit(Number(e.target.value))}
-                        className="w-full accent-[#ea580c] cursor-pointer"
+                        className="w-full accent-[#C2410C] cursor-pointer"
                       />
                     </div>
 
                     <div className="space-y-2">
-                      <div className="flex justify-between text-xs font-semibold text-stone-700">
+                      <div className="flex justify-between text-xs font-semibold text-[#555555]">
                         <span>cgroup v2 pids.max:</span>
-                        <span className="font-mono text-blue-600">{cgroupPidLimit} tasks</span>
+                        <span className="font-mono text-[#111111]">{cgroupPidLimit} tasks</span>
                       </div>
                       <input
                         type="range"
@@ -985,7 +985,7 @@ return (
                         step="5"
                         value={cgroupPidLimit}
                         onChange={(e) => setCgroupPidLimit(Number(e.target.value))}
-                        className="w-full accent-blue-600 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                     </div>
                   </div>
@@ -993,7 +993,7 @@ return (
                   {/* Column 2: seccomp Profile & Payload */}
                   <div className="space-y-4">
                     <div className="space-y-2">
-                      <label className="text-xs font-semibold text-stone-700">seccomp-bpf Syscall Filter:</label>
+                      <label className="text-xs font-semibold text-[#555555]">seccomp-bpf Syscall Filter:</label>
                       <div className="grid grid-cols-1 gap-2">
                         {[
                           { id: "none", label: "None (All 450+ syscalls allowed)", desc: "Exposes full kernel attack surface." },
@@ -1005,23 +1005,23 @@ return (
                             onClick={() => setSeccompFilter(f.id)}
                             className={`p-2.5 rounded-xl border text-left text-xs transition-all ${
                               seccompFilter === f.id
-                                ? "bg-white border-[#ea580c] ring-1 ring-[#ea580c]/30 text-stone-900 shadow-xs"
-                                : "bg-white/60 border-stone-200 text-stone-600 hover:bg-white"
+                                ? "bg-white border-[#C2410C] ring-1 ring-[#C2410C]/30 text-[#111111] shadow-xs"
+                                : "bg-white/60 border-[#E5E5E5] text-[#555555] hover:bg-white"
                             }`}
                           >
                             <div className="font-bold">{f.label}</div>
-                            <div className="text-[10px] text-stone-500 mt-0.5">{f.desc}</div>
+                            <div className="text-[10px] text-[#6B6B6B] mt-0.5">{f.desc}</div>
                           </button>
                         ))}
                       </div>
                     </div>
 
                     <div className="space-y-2">
-                      <label className="text-xs font-semibold text-stone-700">Trigger Simulated Attack Payload:</label>
+                      <label className="text-xs font-semibold text-[#555555]">Trigger Simulated Attack Payload:</label>
                       <select
                         value={simulatedAttack}
                         onChange={(e) => setSimulatedAttack(e.target.value)}
-                        className="w-full p-2.5 rounded-xl border border-stone-200 bg-white text-xs font-semibold text-stone-800"
+                        className="w-full p-2.5 rounded-xl border border-[#E5E5E5] bg-white text-xs font-semibold text-[#111111]"
                       >
                         <option value="forkbomb">{"Payload 1: Recursive Fork Bomb (:(){|:&};:)"}</option>
                         <option value="memleak">Payload 2: 1 GB Memory Allocator Leak</option>
@@ -1032,29 +1032,29 @@ return (
                   </div>
 
                   {/* Column 3: Live Containment Analysis */}
-                  <div className="p-4 rounded-xl bg-white border border-stone-200 space-y-3">
-                    <div className="text-xs font-bold text-stone-900 border-b border-stone-100 pb-2">
+                  <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-3">
+                    <div className="text-xs font-bold text-[#111111] border-b border-[#E5E5E5] pb-2">
                       Sandbox Defense Verification
                     </div>
 
                     <div className="space-y-2 text-xs">
                       <div className="flex justify-between">
-                        <span className="text-stone-500">Active Test:</span>
-                        <span className="font-mono font-bold text-stone-800">{simulatedAttack}</span>
+                        <span className="text-[#6B6B6B]">Active Test:</span>
+                        <span className="font-mono font-bold text-[#111111]">{simulatedAttack}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-stone-500">Defense Verdict:</span>
+                        <span className="text-[#6B6B6B]">Defense Verdict:</span>
                         <span className={`font-mono font-bold ${sandboxOutcome.contained ? "text-emerald-700" : "text-red-600"}`}>
                           {sandboxOutcome.contained ? "PASSED" : "FAILED"}
                         </span>
                       </div>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs space-y-1">
-                      <div className="font-bold text-stone-800">
+                    <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-1">
+                      <div className="font-bold text-[#111111]">
                         {sandboxOutcome.contained ? "Defense Mechanism Engaged:" : "Root Cause of Breach:"}
                       </div>
-                      <p className="text-stone-600 text-[11px] leading-relaxed">
+                      <p className="text-[#555555] text-[11px] leading-relaxed">
                         {sandboxOutcome.contained ? sandboxOutcome.defenseTrigger : sandboxOutcome.failureReason}
                       </p>
                     </div>
@@ -1070,20 +1070,20 @@ return (
         {/* ================================================================== */}
         {activeLesson === "integrity" && (
           <section className="space-y-8 animate-fadeIn">
-            <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="space-y-2">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[#ea580c]">Lesson 4</div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-stone-900">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">Lesson 4</div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#111111]">
                   Secure Boot, Kernel Integrity, and Patch Management
                 </h2>
-                <p className="text-stone-600 leading-relaxed">
+                <p className="text-[#555555] leading-relaxed">
                   Security must be anchored in hardware. The Secure Boot trust chain guarantees that firmware, bootloaders, and kernel binaries have not been tampered with before execution begins.
                 </p>
               </div>
 
               {/* Chain of Trust Diagram */}
-              <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-4">
-                <h3 className="text-base font-bold text-stone-900">The Cryptographic Chain of Trust</h3>
+              <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+                <h3 className="text-base font-bold text-[#111111]">The Cryptographic Chain of Trust</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                   {[
                     {
@@ -1107,10 +1107,10 @@ return (
                       desc: "Kernel requires all dynamically loaded device driver modules (.ko) to be signed by trusted private key.",
                     },
                   ].map((s) => (
-                    <div key={s.step} className="p-3.5 rounded-xl bg-white border border-stone-200 space-y-1.5">
-                      <div className="text-xs font-bold text-stone-900">{s.step}</div>
-                      <div className="text-[10px] font-semibold text-[#ea580c] uppercase">{s.sub}</div>
-                      <p className="text-[11px] text-stone-600 leading-relaxed">{s.desc}</p>
+                    <div key={s.step} className="p-3.5 rounded-xl bg-white border border-[#E5E5E5] space-y-1.5">
+                      <div className="text-xs font-bold text-[#111111]">{s.step}</div>
+                      <div className="text-[10px] font-semibold text-[#C2410C] uppercase">{s.sub}</div>
+                      <p className="text-[11px] text-[#555555] leading-relaxed">{s.desc}</p>
                     </div>
                   ))}
                 </div>
@@ -1118,18 +1118,18 @@ return (
 
               {/* Patch Management Workflow */}
               <div className="space-y-3 pt-2">
-                <h3 className="text-xl font-bold text-stone-900">Safe Enterprise Patch Management Protocol</h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-stone-700">
-                  <div className="p-3.5 rounded-xl bg-white border border-stone-200 space-y-1">
-                    <strong>1. Inventory & Advisory Review:</strong> Track active CVEs against kernel version with <code className="font-mono bg-stone-100 px-1">uname -r</code>.
+                <h3 className="text-xl font-bold text-[#111111]">Safe Enterprise Patch Management Protocol</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#555555]">
+                  <div className="p-3.5 rounded-xl bg-white border border-[#E5E5E5] space-y-1">
+                    <strong>1. Inventory & Advisory Review:</strong> Track active CVEs against kernel version with <code className="font-mono bg-[#F4F4F5] px-1">uname -r</code>.
                   </div>
-                  <div className="p-3.5 rounded-xl bg-white border border-stone-200 space-y-1">
+                  <div className="p-3.5 rounded-xl bg-white border border-[#E5E5E5] space-y-1">
                     <strong>2. Staging Validation:</strong> Apply patches in disposable VM with identical workloads before production rollouts.
                   </div>
-                  <div className="p-3.5 rounded-xl bg-white border border-stone-200 space-y-1">
+                  <div className="p-3.5 rounded-xl bg-white border border-[#E5E5E5] space-y-1">
                     <strong>3. Backup & Snapshot:</strong> Take hypervisor or LVM snapshot to ensure immediate single-command rollback.
                   </div>
-                  <div className="p-3.5 rounded-xl bg-white border border-stone-200 space-y-1">
+                  <div className="p-3.5 rounded-xl bg-white border border-[#E5E5E5] space-y-1">
                     <strong>4. Reboot Verification:</strong> A patched kernel package does NOT protect until system reboots into the new binary.
                   </div>
                 </div>
@@ -1143,26 +1143,26 @@ return (
         {/* ================================================================== */}
         {activeLesson === "dos" && (
           <section className="space-y-8 animate-fadeIn">
-            <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="space-y-2">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[#ea580c]">Lesson 5</div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-stone-900">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">Lesson 5</div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#111111]">
                   Resource Exhaustion and Denial-of-Service Defenses
                 </h2>
-                <p className="text-stone-600 leading-relaxed">
+                <p className="text-[#555555] leading-relaxed">
                   Denial of Service (DoS) is not merely a network attack; it occurs whenever unbounded workloads exhaust CPU, RAM, file descriptors, process tables, or queue depth. Reliable operating systems implement explicit bounds and graceful load shedding.
                 </p>
               </div>
 
               {/* SIMULATOR 3: DoS & Resource Exhaustion Defense Lab */}
-              <div className="rounded-2xl border border-stone-200 bg-stone-50 p-5 sm:p-6 space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-200">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 sm:p-6 space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                   <div className="space-y-1">
-                    <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
-                      <Sliders size={18} className="text-[#ea580c]" />
+                    <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
+                      <Sliders size={18} className="text-[#C2410C]" />
                       <span>Interactive Simulator: DoS Defense & Graceful Degradation</span>
                     </h3>
-                    <p className="text-xs text-stone-500">
+                    <p className="text-xs text-[#6B6B6B]">
                       Inject attack request traffic and observe how bounded queues, rate limiters, and CPU quotas protect availability.
                     </p>
                   </div>
@@ -1182,7 +1182,7 @@ return (
                   {/* Controls */}
                   <div className="space-y-4">
                     <div className="space-y-1.5">
-                      <div className="flex justify-between text-xs font-semibold text-stone-700">
+                      <div className="flex justify-between text-xs font-semibold text-[#555555]">
                         <span>Incoming Attack Traffic Load:</span>
                         <span className="font-mono text-red-600 font-bold">{attackRps} req/s</span>
                       </div>
@@ -1195,7 +1195,7 @@ return (
                         onChange={(e) => setAttackRps(Number(e.target.value))}
                         className="w-full accent-red-600 cursor-pointer"
                       />
-                      <div className="flex justify-between text-[10px] text-stone-400 font-mono">
+                      <div className="flex justify-between text-[10px] text-neutral-400 font-mono">
                         <span>50 req/s</span>
                         <span>Capacity: 120 req/s</span>
                         <span>1,000 req/s</span>
@@ -1203,11 +1203,11 @@ return (
                     </div>
 
                     <div className="space-y-2 pt-2">
-                      <label className="text-xs font-semibold text-stone-700">Active Defensive Controls:</label>
+                      <label className="text-xs font-semibold text-[#555555]">Active Defensive Controls:</label>
                       <button
                         onClick={() => setHasRateLimiter(!hasRateLimiter)}
                         className={`w-full p-2.5 rounded-xl border text-xs text-left font-medium flex items-center justify-between ${
-                          hasRateLimiter ? "bg-white border-[#ea580c] text-stone-900 shadow-xs" : "bg-white/60 border-stone-200 text-stone-500"
+                          hasRateLimiter ? "bg-white border-[#C2410C] text-[#111111] shadow-xs" : "bg-white/60 border-[#E5E5E5] text-[#6B6B6B]"
                         }`}
                       >
                         <span>Token Bucket Rate Limiter</span>
@@ -1216,7 +1216,7 @@ return (
                       <button
                         onClick={() => setHasQueueLimit(!hasQueueLimit)}
                         className={`w-full p-2.5 rounded-xl border text-xs text-left font-medium flex items-center justify-between ${
-                          hasQueueLimit ? "bg-white border-[#ea580c] text-stone-900 shadow-xs" : "bg-white/60 border-stone-200 text-stone-500"
+                          hasQueueLimit ? "bg-white border-[#C2410C] text-[#111111] shadow-xs" : "bg-white/60 border-[#E5E5E5] text-[#6B6B6B]"
                         }`}
                       >
                         <span>Bounded Queue (Backpressure)</span>
@@ -1226,37 +1226,37 @@ return (
                   </div>
 
                   {/* Realtime Performance Telemetry */}
-                  <div className="p-4 rounded-xl bg-white border border-stone-200 space-y-3">
-                    <div className="text-xs font-bold text-stone-900 border-b border-stone-100 pb-2">
+                  <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-3">
+                    <div className="text-xs font-bold text-[#111111] border-b border-[#E5E5E5] pb-2">
                       Live Telemetry Dashboard
                     </div>
 
                     <div className="space-y-2 text-xs">
                       <div className="flex justify-between">
-                        <span className="text-stone-500">Legitimate Users Served:</span>
+                        <span className="text-[#6B6B6B]">Legitimate Users Served:</span>
                         <span className="font-mono font-bold text-emerald-700">{dosMetrics.legitimateRps} req/s (100%)</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-stone-500">Effective Processed Throughput:</span>
-                        <span className="font-mono font-bold text-stone-900">{dosMetrics.processedReqs} req/s</span>
+                        <span className="text-[#6B6B6B]">Effective Processed Throughput:</span>
+                        <span className="font-mono font-bold text-[#111111]">{dosMetrics.processedReqs} req/s</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-stone-500">Active Queue Depth:</span>
-                        <span className={`font-mono font-bold ${dosMetrics.queueLength > 70 ? "text-amber-600" : "text-stone-800"}`}>
+                        <span className="text-[#6B6B6B]">Active Queue Depth:</span>
+                        <span className={`font-mono font-bold ${dosMetrics.queueLength > 70 ? "text-amber-600" : "text-[#111111]"}`}>
                           {dosMetrics.queueLength} tasks
                         </span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-stone-500">Attack Traffic Shed / Dropped:</span>
+                        <span className="text-[#6B6B6B]">Attack Traffic Shed / Dropped:</span>
                         <span className="font-mono font-bold text-red-600">{dosMetrics.droppedReqs} req/s</span>
                       </div>
                     </div>
                   </div>
 
                   {/* Defensive Philosophy */}
-                  <div className="p-4 rounded-xl bg-white border border-stone-200 space-y-2 text-xs">
-                    <div className="font-bold text-stone-900">Engineering Principle: Graceful Degradation</div>
-                    <p className="text-stone-600 leading-relaxed text-[11px]">
+                  <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-2 text-xs">
+                    <div className="font-bold text-[#111111]">Engineering Principle: Graceful Degradation</div>
+                    <p className="text-[#555555] leading-relaxed text-[11px]">
                       The goal of system reliability is not to achieve infinite throughput under malicious floods. It is to enforce hard bounds, reject excess work with HTTP 429 / 503 errors, and guarantee that legitimate users and health-check monitoring retain system resources.
                     </p>
                   </div>
@@ -1271,13 +1271,13 @@ return (
         {/* ================================================================== */}
         {activeLesson === "auditing" && (
           <section className="space-y-8 animate-fadeIn">
-            <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="space-y-2">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[#ea580c]">Lesson 6</div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-stone-900">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">Lesson 6</div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#111111]">
                   Auditing, Logs, Incident Investigation, and Recovery
                 </h2>
-                <p className="text-stone-600 leading-relaxed">
+                <p className="text-[#555555] leading-relaxed">
                   Security is incomplete without auditability and incident recovery. When an intrusion occurs, responders must stabilize the workload, preserve forensically sound evidence, establish an exact timeline, and execute verified restoration procedures.
                 </p>
               </div>
@@ -1293,9 +1293,9 @@ return (
                   { n: 6, title: "6. Recover", sub: "Restore from verified air-gapped backup" },
                   { n: 7, title: "7. Post-Mortem", sub: "Document root causes; harden controls" },
                 ].map((step) => (
-                  <div key={step.n} className="p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs space-y-1">
-                    <div className="font-bold text-[#ea580c]">{step.title}</div>
-                    <div className="text-[10px] text-stone-500 leading-tight">{step.sub}</div>
+                  <div key={step.n} className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-1">
+                    <div className="font-bold text-[#C2410C]">{step.title}</div>
+                    <div className="text-[10px] text-[#6B6B6B] leading-tight">{step.sub}</div>
                   </div>
                 ))}
               </div>
@@ -1303,7 +1303,7 @@ return (
               {/* Forensic Diagnostic Commands */}
               <div className="space-y-4 pt-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xl font-bold text-stone-900">6.2 Forensic Log Investigation Commands</h3>
+                  <h3 className="text-xl font-bold text-[#111111]">6.2 Forensic Log Investigation Commands</h3>
                   <button
                     onClick={() =>
                       copyToClipboard(
@@ -1311,21 +1311,21 @@ return (
                         "cmd-forensic-logs"
                       )
                     }
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border border-stone-200 bg-white hover:bg-stone-50 text-stone-700"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] text-[#555555]"
                   >
                     {copiedSnippet === "cmd-forensic-logs" ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
                     <span>{copiedSnippet === "cmd-forensic-logs" ? "Copied!" : "Copy Commands"}</span>
                   </button>
                 </div>
 
-                <div className="rounded-2xl bg-[#1e1e2e] text-stone-200 p-5 font-mono text-xs overflow-x-auto space-y-2">
-                  <div className="text-stone-400"># 1. Inspect authentication failures in current boot session</div>
+                <div className="rounded-2xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto space-y-2">
+                  <div className="text-neutral-400"># 1. Inspect authentication failures in current boot session</div>
                   <div className="text-emerald-400">$ journalctl -u ssh -p err..warning --since "1 hour ago"</div>
 
-                  <div className="text-stone-400 pt-2"># 2. Inspect kernel ring buffer for segfaults and OOM kill events</div>
+                  <div className="text-neutral-400 pt-2"># 2. Inspect kernel ring buffer for segfaults and OOM kill events</div>
                   <div className="text-emerald-400">$ journalctl -k -b | grep -E "Out of memory|segfault"</div>
 
-                  <div className="text-stone-400 pt-2"># 3. Cryptographically hash log files for forensic chain of custody</div>
+                  <div className="text-neutral-400 pt-2"># 3. Cryptographically hash log files for forensic chain of custody</div>
                   <div className="text-emerald-400">$ sha256sum /var/log/auth.log &gt; /mnt/evidence/auth.log.sha256</div>
                 </div>
               </div>
@@ -1338,26 +1338,26 @@ return (
         {/* ================================================================== */}
         {activeLesson === "threat_modeling" && (
           <section className="space-y-8 animate-fadeIn">
-            <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="space-y-2">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[#ea580c]">Lesson 7</div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-stone-900">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">Lesson 7</div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#111111]">
                   Threat Modeling for Local and Server Workloads
                 </h2>
-                <p className="text-stone-600 leading-relaxed">
+                <p className="text-[#555555] leading-relaxed">
                   Threat modeling prevents security from being an arbitrary list of hardening commands. The STRIDE framework systematically identifies threats across Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, and Elevation of Privilege.
                 </p>
               </div>
 
               {/* SIMULATOR 4: STRIDE Threat Modeling Engine */}
-              <div className="rounded-2xl border border-stone-200 bg-stone-50 p-5 sm:p-6 space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-200">
+              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 sm:p-6 space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                   <div className="space-y-1">
-                    <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
-                      <ShieldAlert size={18} className="text-[#ea580c]" />
+                    <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
+                      <ShieldAlert size={18} className="text-[#C2410C]" />
                       <span>Interactive STRIDE Workload Threat Model</span>
                     </h3>
-                    <p className="text-xs text-stone-500">
+                    <p className="text-xs text-[#6B6B6B]">
                       Select an application architecture to evaluate trust boundaries and defense-in-depth controls.
                     </p>
                   </div>
@@ -1373,8 +1373,8 @@ return (
                         onClick={() => setTargetWorkload(w.id)}
                         className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                           targetWorkload === w.id
-                            ? "bg-[#ea580c] text-white"
-                            : "bg-white text-stone-600 border border-stone-200 hover:bg-stone-100"
+                            ? "bg-[#C2410C] text-white"
+                            : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         {w.label}
@@ -1384,19 +1384,19 @@ return (
                 </div>
 
                 <div className="space-y-4">
-                  <div className="p-3.5 rounded-xl bg-white border border-stone-200 text-xs">
-                    <div className="font-bold text-stone-900">{strideModels[targetWorkload].title}</div>
-                    <div className="text-stone-500 mt-0.5">Critical Assets: {strideModels[targetWorkload].asset}</div>
+                  <div className="p-3.5 rounded-xl bg-white border border-[#E5E5E5] text-xs">
+                    <div className="font-bold text-[#111111]">{strideModels[targetWorkload].title}</div>
+                    <div className="text-[#6B6B6B] mt-0.5">Critical Assets: {strideModels[targetWorkload].asset}</div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     {strideModels[targetWorkload].threats.map((t) => (
-                      <div key={t.category} className="p-4 rounded-xl bg-white border border-stone-200 space-y-2 text-xs">
+                      <div key={t.category} className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-2 text-xs">
                         <div className="flex items-center justify-between">
-                          <span className="font-bold text-[#ea580c] uppercase">{t.category}</span>
+                          <span className="font-bold text-[#C2410C] uppercase">{t.category}</span>
                         </div>
-                        <div className="text-stone-700 font-medium">
-                          <span className="text-stone-400">Threat:</span> {t.risk}
+                        <div className="text-[#555555] font-medium">
+                          <span className="text-neutral-400">Threat:</span> {t.risk}
                         </div>
                         <div className="text-emerald-800 bg-emerald-50/70 p-2 rounded-lg border border-emerald-200 text-[11px] leading-relaxed">
                           <strong>Defense:</strong> {t.defense}
@@ -1415,13 +1415,13 @@ return (
         {/* ================================================================== */}
         {activeLesson === "capstone" && (
           <section id="capstone-lab" className="space-y-8 animate-fadeIn">
-            <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="space-y-2">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[#ea580c]">Defensive Security Lab</div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-stone-900">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">Defensive Security Lab</div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#111111]">
                   Harden a Disposable Linux Environment
                 </h2>
-                <p className="text-stone-600 leading-relaxed">
+                <p className="text-[#555555] leading-relaxed">
                   Execute an end-to-end security assessment across Phase A (Baseline Inventory), Phase B (Permissions Audit), Phase C (Controlled Hardening), Phase D (8-Point Checklist Validation), and Phase E (Assessment Report).
                 </p>
               </div>
@@ -1430,8 +1430,8 @@ return (
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-lg font-bold text-stone-900">Controlled Service Hardening Unit (systemd)</h3>
-                    <p className="text-xs text-stone-500">
+                    <h3 className="text-lg font-bold text-[#111111]">Controlled Service Hardening Unit (systemd)</h3>
+                    <p className="text-xs text-[#6B6B6B]">
                       Production service sandbox with non-root UID, dropped capabilities, restricted syscalls, and resource ceilings.
                     </p>
                   </div>
@@ -1442,15 +1442,15 @@ return (
                         "hardened-service-unit"
                       )
                     }
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border border-stone-200 bg-white hover:bg-stone-50 text-stone-700"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] text-[#555555]"
                   >
                     {copiedSnippet === "hardened-service-unit" ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
                     <span>{copiedSnippet === "hardened-service-unit" ? "Copied!" : "Copy hardened.service"}</span>
                   </button>
                 </div>
 
-                <div className="rounded-2xl bg-[#1e1e2e] text-stone-200 p-5 font-mono text-xs overflow-x-auto">
-                  <pre className="text-stone-300">
+                <div className="rounded-2xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto">
+                  <pre className="text-neutral-300">
 {`# /etc/systemd/system/hardened.service
 [Unit]
 Description=Hardened Secure Microservice
@@ -1489,7 +1489,7 @@ ExecStart=/usr/local/bin/appsvc`}
 
               {/* Phase D Validation Checklist */}
               <div className="space-y-4 pt-4">
-                <h3 className="text-lg font-bold text-stone-900">Phase D — 8-Point Security Validation Plan</h3>
+                <h3 className="text-lg font-bold text-[#111111]">Phase D — 8-Point Security Validation Plan</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   {[
                     { title: "1. Identity Verification", desc: "Confirm service uses UID 1000+ and does not execute as root." },
@@ -1501,9 +1501,9 @@ ExecStart=/usr/local/bin/appsvc`}
                     { title: "7. Logging Verification", desc: "Generate harmless test event; confirm recording in journalctl -u." },
                     { title: "8. Recovery Drill", desc: "Revert lab change or restore VM snapshot and verify service health." },
                   ].map((item, idx) => (
-                    <div key={idx} className="p-3.5 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
-                      <div className="font-bold text-stone-900">{item.title}</div>
-                      <p className="text-stone-600 text-[11px]">{item.desc}</p>
+                    <div key={idx} className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                      <div className="font-bold text-[#111111]">{item.title}</div>
+                      <p className="text-[#555555] text-[11px]">{item.desc}</p>
                     </div>
                   ))}
                 </div>
@@ -1517,21 +1517,21 @@ ExecStart=/usr/local/bin/appsvc`}
         {/* ================================================================== */}
         {activeLesson === "quiz" && (
           <section className="space-y-8 animate-fadeIn">
-            <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[#ea580c]">Knowledge Assessment</div>
-                  <h2 className="text-2xl sm:text-3xl font-bold text-stone-900">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">Knowledge Assessment</div>
+                  <h2 className="text-2xl sm:text-3xl font-bold text-[#111111]">
                     Module 20 Mastery Exam
                   </h2>
-                  <p className="text-xs text-stone-500">
+                  <p className="text-xs text-[#6B6B6B]">
                     6 comprehensive engineering questions · 1 point each · Instant architectural verification
                   </p>
                 </div>
 
                 {showQuizResults && (
-                  <div className="px-4 py-2 rounded-2xl bg-stone-900 text-white font-mono text-sm flex items-center gap-2">
-                    <Award size={16} className="text-[#ea580c]" />
+                  <div className="px-4 py-2 rounded-2xl bg-[#111111] text-white font-mono text-sm flex items-center gap-2">
+                    <Award size={16} className="text-[#C2410C]" />
                     <span>Score: {quizScore} / {quizQuestions.length} ({Math.round((quizScore / quizQuestions.length) * 100)}%)</span>
                   </div>
                 )}
@@ -1544,8 +1544,8 @@ ExecStart=/usr/local/bin/appsvc`}
                   const isCorrect = userAnswer === q.correctAnswer;
 
                   return (
-                    <div key={q.id} className="p-5 rounded-2xl border border-stone-200 bg-stone-50/50 space-y-3">
-                      <div className="font-bold text-sm text-stone-900">
+                    <div key={q.id} className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-3">
+                      <div className="font-bold text-sm text-[#111111]">
                         {idx + 1}. {q.question}
                       </div>
 
@@ -1555,15 +1555,15 @@ ExecStart=/usr/local/bin/appsvc`}
                           if (!showQuizResults) {
                             optClasses +=
                               userAnswer === optIdx
-                                ? "bg-white border-[#ea580c] ring-1 ring-[#ea580c]/30 text-stone-900 font-semibold shadow-xs"
-                                : "bg-white border-stone-200 hover:bg-stone-50 text-stone-700";
+                                ? "bg-white border-[#C2410C] ring-1 ring-[#C2410C]/30 text-[#111111] font-semibold shadow-xs"
+                                : "bg-white border-[#E5E5E5] hover:bg-[#FAFAFA] text-[#555555]";
                           } else {
                             if (optIdx === q.correctAnswer) {
                               optClasses += "bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold";
                             } else if (userAnswer === optIdx && !isCorrect) {
                               optClasses += "bg-red-50 border-red-500 text-red-950 font-semibold";
                             } else {
-                              optClasses += "bg-white/60 border-stone-200 text-stone-500 opacity-60";
+                              optClasses += "bg-white/60 border-[#E5E5E5] text-[#6B6B6B] opacity-60";
                             }
                           }
 
@@ -1590,13 +1590,13 @@ ExecStart=/usr/local/bin/appsvc`}
                 })}
               </div>
 
-              <div className="pt-4 flex items-center justify-between border-t border-[#e7e3da]">
+              <div className="pt-4 flex items-center justify-between border-t border-[#E5E5E5]">
                 <button
                   onClick={() => {
                     setQuizAnswers({});
                     setShowQuizResults(false);
                   }}
-                  className="px-4 py-2 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 text-xs font-medium"
+                  className="px-4 py-2 rounded-xl border border-[#D4D4D8] bg-white hover:bg-[#FAFAFA] text-[#555555] text-xs font-medium"
                 >
                   Reset Answers
                 </button>
@@ -1604,7 +1604,7 @@ ExecStart=/usr/local/bin/appsvc`}
                 <button
                   onClick={() => setShowQuizResults(true)}
                   disabled={Object.keys(quizAnswers).length < quizQuestions.length}
-                  className="px-5 py-2.5 rounded-xl bg-[#ea580c] hover:bg-[#ea580c]/90 disabled:opacity-50 text-white font-medium text-xs shadow-xs"
+                  className="px-5 py-2.5 rounded-xl bg-[#C2410C] hover:bg-[#C2410C]/90 disabled:opacity-50 text-white font-medium text-xs shadow-xs"
                 >
                   Check Answers
                 </button>
@@ -1616,13 +1616,13 @@ ExecStart=/usr/local/bin/appsvc`}
         {/* ================================================================== */}
         {/* MASTERY CHECKLIST & SUMMARY                                        */}
         {/* ================================================================== */}
-        <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+        <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
           <div className="space-y-1">
-            <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
-              <CheckSquare size={20} className="text-[#ea580c]" />
+            <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
+              <CheckSquare size={20} className="text-[#C2410C]" />
               <span>Module 20 Systems Engineering Mastery Checklist</span>
             </h3>
-            <p className="text-xs text-stone-500">
+            <p className="text-xs text-[#6B6B6B]">
               Track your conceptual and hands-on comprehension of Linux security and reliability.
             </p>
           </div>
@@ -1643,11 +1643,11 @@ ExecStart=/usr/local/bin/appsvc`}
                 onClick={() => toggleChecklist(item.key)}
                 className={`flex items-start gap-3 p-3.5 rounded-2xl border cursor-pointer select-none transition-all ${
                   checklist[item.key]
-                    ? "bg-emerald-50/50 border-emerald-300 text-stone-900"
-                    : "bg-stone-50/50 border-stone-200 text-stone-600 hover:bg-white"
+                    ? "bg-emerald-50/50 border-emerald-300 text-[#111111]"
+                    : "bg-[#FAFAFA]/50 border-[#E5E5E5] text-[#555555] hover:bg-white"
                 }`}
               >
-                <div className={`mt-0.5 rounded-md p-0.5 ${checklist[item.key] ? "bg-emerald-600 text-white" : "border border-stone-300 bg-white"}`}>
+                <div className={`mt-0.5 rounded-md p-0.5 ${checklist[item.key] ? "bg-emerald-600 text-white" : "border border-[#D4D4D8] bg-white"}`}>
                   <Check size={12} className={checklist[item.key] ? "opacity-100" : "opacity-0"} />
                 </div>
                 <span className="text-xs leading-relaxed font-medium">{item.label}</span>
@@ -1657,10 +1657,10 @@ ExecStart=/usr/local/bin/appsvc`}
         </section>
 
         {/* Footer Navigation Bar */}
-        <div className="module-footer-nav pt-6 border-t border-[#e7e3da] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="module-footer-nav pt-6 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/os/networking")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-stone-300 bg-white text-stone-700 hover:bg-stone-50 font-medium text-sm transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-[#D4D4D8] bg-white text-[#555555] hover:bg-[#FAFAFA] font-medium text-sm transition-colors"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 19 (OS Networking & Network I/O)</span>
@@ -1668,7 +1668,7 @@ ExecStart=/usr/local/bin/appsvc`}
 
           <button
             onClick={() => navigate("/learning/os/advanced-sync")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#ea580c] hover:bg-[#ea580c]/90 text-white font-medium text-sm transition-colors shadow-xs"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#C2410C] hover:bg-[#C2410C]/90 text-white font-medium text-sm transition-colors shadow-xs"
           >
             <span>Next: Module 21 (Advanced Synchronization & Multiprocessor)</span>
             <ArrowRight size={16} />

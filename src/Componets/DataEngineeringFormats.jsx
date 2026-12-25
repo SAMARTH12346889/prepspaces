@@ -515,16 +515,16 @@ export default function DataEngineeringFormats() {
   }, [selectedAnswers]);
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-neutral-900 pb-28 sm:pb-36 selection:bg-orange-500 selection:text-white overflow-x-hidden">
+    <div className="min-h-screen bg-[#FAFAFA] text-neutral-900 pb-28 sm:pb-36 selection:bg-orange-500 selection:text-white overflow-x-hidden">
       {/* Universal Module Navigation */}
       <ModuleNav track="data-engineering" currentModuleId="data-formats" />
 
       {/* Mode & Switcher Bar */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 mt-1 sm:mt-2">
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#e7e3da] rounded-2xl p-2.5 sm:p-3 shadow-2xs backdrop-blur-md">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#E5E5E5] rounded-2xl p-2.5 sm:p-3 shadow-2xs ">
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 pl-1 hidden sm:inline">View Mode:</span>
-            <div className="flex items-center gap-1 bg-[#f6f4ee] p-1 rounded-xl border border-[#e7e3da] text-xs font-bold">
+            <div className="flex items-center gap-1 bg-[#FAFAFA] p-1 rounded-xl border border-[#E5E5E5] text-xs font-bold">
               <button
                 type="button"
                 onClick={() => setActiveTab("curriculum")}
@@ -578,13 +578,13 @@ export default function DataEngineeringFormats() {
         ) : (
           <div className="space-y-8">
             {/* Workbench Navigation Pills */}
-            <div className="flex flex-wrap items-center gap-2 p-1.5 bg-stone-200/60 rounded-2xl border border-stone-300/70">
+            <div className="flex flex-wrap items-center gap-2 p-1.5 bg-[#E5E5E5]/60 rounded-2xl border border-[#D4D4D8]/70">
               <button
                 onClick={() => setActiveWorkbench("formats_comparator")}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                   activeWorkbench === "formats_comparator"
-                    ? "bg-white text-stone-900 shadow-xs border border-stone-300"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs border border-[#D4D4D8]"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <Binary size={14} className="text-orange-600" />
@@ -594,8 +594,8 @@ export default function DataEngineeringFormats() {
                 onClick={() => setActiveWorkbench("columnar_storage")}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                   activeWorkbench === "columnar_storage"
-                    ? "bg-white text-stone-900 shadow-xs border border-stone-300"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs border border-[#D4D4D8]"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <HardDrive size={14} className="text-orange-600" />
@@ -605,8 +605,8 @@ export default function DataEngineeringFormats() {
                 onClick={() => setActiveWorkbench("schema_registry")}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                   activeWorkbench === "schema_registry"
-                    ? "bg-white text-stone-900 shadow-xs border border-stone-300"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs border border-[#D4D4D8]"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <GitBranch size={14} className="text-orange-600" />
@@ -616,8 +616,8 @@ export default function DataEngineeringFormats() {
                 onClick={() => setActiveWorkbench("api_pagination")}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                   activeWorkbench === "api_pagination"
-                    ? "bg-white text-stone-900 shadow-xs border border-stone-300"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs border border-[#D4D4D8]"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <Globe size={14} className="text-orange-600" />
@@ -627,8 +627,8 @@ export default function DataEngineeringFormats() {
                 onClick={() => setActiveWorkbench("webhook_idempotency")}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                   activeWorkbench === "webhook_idempotency"
-                    ? "bg-white text-stone-900 shadow-xs border border-stone-300"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs border border-[#D4D4D8]"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <ShieldCheck size={14} className="text-orange-600" />
@@ -638,8 +638,8 @@ export default function DataEngineeringFormats() {
                 onClick={() => setActiveWorkbench("contracts_quiz")}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                   activeWorkbench === "contracts_quiz"
-                    ? "bg-white text-stone-900 shadow-xs border border-stone-300"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs border border-[#D4D4D8]"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <FileCode size={14} className="text-orange-600" />
@@ -649,13 +649,13 @@ export default function DataEngineeringFormats() {
 
             {/* WORKBENCH 1: Formats & Serialization Comparator */}
             {activeWorkbench === "formats_comparator" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                     Workbench 1 · Data Formats & Encodings
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">Multi-Format Serialization & Size Comparator</h2>
-                  <p className="text-stone-600 text-sm mt-1">
+                  <h2 className="text-2xl font-bold text-[#111111]">Multi-Format Serialization & Size Comparator</h2>
+                  <p className="text-[#555555] text-sm mt-1">
                     Compare how the same structured record serializes across JSON, JSON Lines, CSV, Apache Avro, Protocol Buffers, and MessagePack. Analyze wire size and schema requirements.
                   </p>
                 </div>
@@ -668,8 +668,8 @@ export default function DataEngineeringFormats() {
                       onClick={() => setSelectedFormat(key)}
                       className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                         selectedFormat === key
-                          ? "bg-stone-900 text-white shadow-xs"
-                          : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                          ? "bg-[#111111] text-white shadow-xs"
+                          : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
                       {item.name}
@@ -678,25 +678,25 @@ export default function DataEngineeringFormats() {
                 </div>
 
                 {/* Comparison Card */}
-                <div className="p-5 rounded-xl border border-stone-200 bg-stone-50 space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+                <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                     <div>
-                      <span className="text-xs font-mono text-stone-400 uppercase">Selected Representation</span>
-                      <h3 className="text-xl font-bold text-stone-900">{formatRepresentations[selectedFormat].name}</h3>
-                      <div className="text-xs text-stone-500 mt-0.5">Type: <span className="font-semibold text-stone-800">{formatRepresentations[selectedFormat].type}</span></div>
+                      <span className="text-xs font-mono text-neutral-400 uppercase">Selected Representation</span>
+                      <h3 className="text-xl font-bold text-[#111111]">{formatRepresentations[selectedFormat].name}</h3>
+                      <div className="text-xs text-[#6B6B6B] mt-0.5">Type: <span className="font-semibold text-[#111111]">{formatRepresentations[selectedFormat].type}</span></div>
                     </div>
                     <div className="text-right">
-                      <span className="text-xs font-mono text-stone-400 uppercase">Serialized Wire Size</span>
+                      <span className="text-xs font-mono text-neutral-400 uppercase">Serialized Wire Size</span>
                       <div className="text-2xl font-black text-orange-600 font-mono">
                         {formatRepresentations[selectedFormat].bytes} bytes
                       </div>
-                      <span className="text-[11px] font-mono text-stone-500">Schema: {formatRepresentations[selectedFormat].schema}</span>
+                      <span className="text-[11px] font-mono text-[#6B6B6B]">Schema: {formatRepresentations[selectedFormat].schema}</span>
                     </div>
                   </div>
 
                   {/* Serialized Content Box */}
                   <div className="space-y-2">
-                    <span className="text-xs font-mono uppercase font-bold text-stone-500">Payload Preview</span>
+                    <span className="text-xs font-mono uppercase font-bold text-[#6B6B6B]">Payload Preview</span>
                     <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800">
                       <pre className="overflow-x-auto [scrollbar-width:thin]">
                         <code>{formatRepresentations[selectedFormat].text}</code>
@@ -709,43 +709,43 @@ export default function DataEngineeringFormats() {
 
             {/* WORKBENCH 2: Columnar Storage & Compression */}
             {activeWorkbench === "columnar_storage" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                     Workbench 2 · Storage Layouts
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">Row-Oriented vs. Columnar (Parquet/ORC) Query & Compression Simulator</h2>
-                  <p className="text-stone-600 text-sm mt-1">
+                  <h2 className="text-2xl font-bold text-[#111111]">Row-Oriented vs. Columnar (Parquet/ORC) Query & Compression Simulator</h2>
+                  <p className="text-[#555555] text-sm mt-1">
                     Experience why analytical queries run 10x to 100x faster on Parquet. Observe projection pushdown and test modern compression codecs (Snappy, GZIP, Zstandard, LZ4).
                   </p>
                 </div>
 
                 {/* Configuration Controls */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 space-y-2">
-                    <label className="text-xs font-bold text-stone-700 block">Storage Layout:</label>
-                    <div className="flex gap-1 bg-stone-200/70 p-1 rounded-lg text-xs font-bold">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
+                    <label className="text-xs font-bold text-[#555555] block">Storage Layout:</label>
+                    <div className="flex gap-1 bg-[#E5E5E5]/70 p-1 rounded-lg text-xs font-bold">
                       <button
                         onClick={() => setSelectedStorageLayout("row")}
-                        className={`flex-1 py-1.5 rounded-md transition ${selectedStorageLayout === "row" ? "bg-white text-stone-900 shadow-2xs" : "text-stone-600"}`}
+                        className={`flex-1 py-1.5 rounded-md transition ${selectedStorageLayout === "row" ? "bg-white text-[#111111] shadow-2xs" : "text-[#555555]"}`}
                       >
                         Row (CSV / Heap)
                       </button>
                       <button
                         onClick={() => setSelectedStorageLayout("columnar")}
-                        className={`flex-1 py-1.5 rounded-md transition ${selectedStorageLayout === "columnar" ? "bg-white text-stone-900 shadow-2xs" : "text-stone-600"}`}
+                        className={`flex-1 py-1.5 rounded-md transition ${selectedStorageLayout === "columnar" ? "bg-white text-[#111111] shadow-2xs" : "text-[#555555]"}`}
                       >
                         Columnar (Parquet/ORC)
                       </button>
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 space-y-2">
-                    <label className="text-xs font-bold text-stone-700 block">Compression Codec:</label>
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
+                    <label className="text-xs font-bold text-[#555555] block">Compression Codec:</label>
                     <select
                       value={selectedCompression}
                       onChange={(e) => setSelectedCompression(e.target.value)}
-                      className="w-full px-3 py-2 text-xs font-bold rounded-lg border border-stone-300 bg-white"
+                      className="w-full px-3 py-2 text-xs font-bold rounded-lg border border-[#D4D4D8] bg-white"
                     >
                       <option value="none">Uncompressed (1.0x)</option>
                       <option value="snappy">Snappy (Fast, 2.4x ratio)</option>
@@ -755,12 +755,12 @@ export default function DataEngineeringFormats() {
                     </select>
                   </div>
 
-                  <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 space-y-2">
-                    <label className="text-xs font-bold text-stone-700 block">Analytical Query:</label>
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
+                    <label className="text-xs font-bold text-[#555555] block">Analytical Query:</label>
                     <select
                       value={analyticalQueryType}
                       onChange={(e) => setAnalyticalQueryType(e.target.value)}
-                      className="w-full px-3 py-2 text-xs font-bold rounded-lg border border-stone-300 bg-white"
+                      className="w-full px-3 py-2 text-xs font-bold rounded-lg border border-[#D4D4D8] bg-white"
                     >
                       <option value="avg_revenue">SELECT AVG(revenue) FROM sales (1 Column)</option>
                       <option value="full_row">SELECT * FROM sales (All 10 Columns)</option>
@@ -770,27 +770,27 @@ export default function DataEngineeringFormats() {
 
                 {/* Metrics Banner */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                  <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                    <span className="text-[11px] font-mono text-stone-500 uppercase">Disk Footprint</span>
-                    <div className="text-2xl font-black text-stone-900 mt-1">{storageMetrics.diskFootprintKb} KB</div>
-                    <span className="text-[10px] text-stone-500">{storageMetrics.spaceSaved}% space saved</span>
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                    <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Disk Footprint</span>
+                    <div className="text-2xl font-black text-[#111111] mt-1">{storageMetrics.diskFootprintKb} KB</div>
+                    <span className="text-[10px] text-[#6B6B6B]">{storageMetrics.spaceSaved}% space saved</span>
                   </div>
-                  <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                    <span className="text-[11px] font-mono text-stone-500 uppercase">Query I/O Scanned</span>
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                    <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Query I/O Scanned</span>
                     <div className="text-2xl font-black text-emerald-600 mt-1">{storageMetrics.queryIoKb} KB</div>
-                    <span className="text-[10px] text-stone-500">{storageMetrics.ioReduction}% I/O reduced</span>
+                    <span className="text-[10px] text-[#6B6B6B]">{storageMetrics.ioReduction}% I/O reduced</span>
                   </div>
-                  <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                    <span className="text-[11px] font-mono text-stone-500 uppercase">Compression Ratio</span>
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                    <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Compression Ratio</span>
                     <div className="text-2xl font-black text-orange-600 mt-1">{storageMetrics.compressionRatio}:1</div>
-                    <span className="text-[10px] text-stone-500">{selectedCompression.toUpperCase()} Codec</span>
+                    <span className="text-[10px] text-[#6B6B6B]">{selectedCompression.toUpperCase()} Codec</span>
                   </div>
-                  <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
-                    <span className="text-[11px] font-mono text-stone-500 uppercase">Projection Pushdown</span>
-                    <div className="text-2xl font-black text-blue-600 mt-1">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                    <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Projection Pushdown</span>
+                    <div className="text-2xl font-black text-[#111111] mt-1">
                       {selectedStorageLayout === "columnar" && analyticalQueryType === "avg_revenue" ? "ACTIVE" : "NONE"}
                     </div>
-                    <span className="text-[10px] text-stone-500">Skips non-target columns</span>
+                    <span className="text-[10px] text-[#6B6B6B]">Skips non-target columns</span>
                   </div>
                 </div>
               </div>
@@ -798,27 +798,27 @@ export default function DataEngineeringFormats() {
 
             {/* WORKBENCH 3: Avro & Schema Registry Evolution */}
             {activeWorkbench === "schema_registry" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                     Workbench 3 · Schema Governance
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">Apache Avro & Confluent Schema Registry Simulator</h2>
-                  <p className="text-stone-600 text-sm mt-1">
+                  <h2 className="text-2xl font-bold text-[#111111]">Apache Avro & Confluent Schema Registry Simulator</h2>
+                  <p className="text-[#555555] text-sm mt-1">
                     Simulate how Confluent / AWS Glue Schema Registry enforces compatibility rules (BACKWARD, FORWARD, FULL) during CI/CD deployments and schema migrations.
                   </p>
                 </div>
 
                 {/* Compatibility Mode Selector */}
-                <div className="flex flex-wrap items-center gap-4 p-4 rounded-xl bg-stone-50 border border-stone-200">
+                <div className="flex flex-wrap items-center gap-4 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div className="space-y-1">
-                    <label className="text-xs font-bold text-stone-700 block">Registry Compatibility Mode:</label>
-                    <div className="flex gap-1 bg-stone-200/70 p-1 rounded-lg text-xs font-bold">
+                    <label className="text-xs font-bold text-[#555555] block">Registry Compatibility Mode:</label>
+                    <div className="flex gap-1 bg-[#E5E5E5]/70 p-1 rounded-lg text-xs font-bold">
                       {["BACKWARD", "FORWARD", "FULL", "NONE"].map(mode => (
                         <button
                           key={mode}
                           onClick={() => setCompatibilityMode(mode)}
-                          className={`px-3 py-1 rounded-md transition ${compatibilityMode === mode ? "bg-white text-stone-900 shadow-2xs" : "text-stone-600"}`}
+                          className={`px-3 py-1 rounded-md transition ${compatibilityMode === mode ? "bg-white text-[#111111] shadow-2xs" : "text-[#555555]"}`}
                         >
                           {mode}
                         </button>
@@ -827,23 +827,23 @@ export default function DataEngineeringFormats() {
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-xs font-bold text-stone-700 block">Deploy Schema Version:</label>
-                    <div className="flex gap-1 bg-stone-200/70 p-1 rounded-lg text-xs font-bold">
+                    <label className="text-xs font-bold text-[#555555] block">Deploy Schema Version:</label>
+                    <div className="flex gap-1 bg-[#E5E5E5]/70 p-1 rounded-lg text-xs font-bold">
                       <button
                         onClick={() => setSelectedSchemaVersion("v1")}
-                        className={`px-3 py-1 rounded-md transition ${selectedSchemaVersion === "v1" ? "bg-white text-stone-900 shadow-2xs" : "text-stone-600"}`}
+                        className={`px-3 py-1 rounded-md transition ${selectedSchemaVersion === "v1" ? "bg-white text-[#111111] shadow-2xs" : "text-[#555555]"}`}
                       >
                         Version 1 (Base)
                       </button>
                       <button
                         onClick={() => setSelectedSchemaVersion("v2")}
-                        className={`px-3 py-1 rounded-md transition ${selectedSchemaVersion === "v2" ? "bg-white text-stone-900 shadow-2xs" : "text-stone-600"}`}
+                        className={`px-3 py-1 rounded-md transition ${selectedSchemaVersion === "v2" ? "bg-white text-[#111111] shadow-2xs" : "text-[#555555]"}`}
                       >
                         Version 2 (Safe Add)
                       </button>
                       <button
                         onClick={() => setSelectedSchemaVersion("v3_breaking")}
-                        className={`px-3 py-1 rounded-md transition ${selectedSchemaVersion === "v3_breaking" ? "bg-white text-stone-900 shadow-2xs" : "text-stone-600"}`}
+                        className={`px-3 py-1 rounded-md transition ${selectedSchemaVersion === "v3_breaking" ? "bg-white text-[#111111] shadow-2xs" : "text-[#555555]"}`}
                       >
                         Version 3 (Breaking)
                       </button>
@@ -866,7 +866,7 @@ export default function DataEngineeringFormats() {
 
                 {/* Schema Code View */}
                 <div className="space-y-2">
-                  <span className="text-xs font-mono uppercase font-bold text-stone-500">Avro JSON Schema Definition</span>
+                  <span className="text-xs font-mono uppercase font-bold text-[#6B6B6B]">Avro JSON Schema Definition</span>
                   <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800">
                     <pre className="overflow-x-auto [scrollbar-width:thin]">
                       <code>{schemaVersions[selectedSchemaVersion].schema}</code>
@@ -878,31 +878,31 @@ export default function DataEngineeringFormats() {
 
             {/* WORKBENCH 4: REST API Pagination & Throttling */}
             {activeWorkbench === "api_pagination" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                     Workbench 4 · API Ingestion
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">REST API Pagination, Rate Limiting & Backoff Simulator</h2>
-                  <p className="text-stone-600 text-sm mt-1">
+                  <h2 className="text-2xl font-bold text-[#111111]">REST API Pagination, Rate Limiting & Backoff Simulator</h2>
+                  <p className="text-[#555555] text-sm mt-1">
                     Simulate large-scale data extraction. Compare offset pagination drift vs cursor pagination stability, and observe HTTP 429 exponential backoff with jitter.
                   </p>
                 </div>
 
                 {/* Pagination Controls */}
-                <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 flex flex-wrap items-center justify-between gap-4">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <span className="text-xs font-bold text-stone-700">Pagination Strategy:</span>
-                    <div className="flex gap-1 bg-stone-200/70 p-1 rounded-lg text-xs font-bold">
+                    <span className="text-xs font-bold text-[#555555]">Pagination Strategy:</span>
+                    <div className="flex gap-1 bg-[#E5E5E5]/70 p-1 rounded-lg text-xs font-bold">
                       <button
                         onClick={() => setPaginationMode("offset")}
-                        className={`px-3 py-1 rounded-md transition ${paginationMode === "offset" ? "bg-white text-stone-900 shadow-2xs" : "text-stone-600"}`}
+                        className={`px-3 py-1 rounded-md transition ${paginationMode === "offset" ? "bg-white text-[#111111] shadow-2xs" : "text-[#555555]"}`}
                       >
                         Offset-Based (limit & offset)
                       </button>
                       <button
                         onClick={() => setPaginationMode("cursor")}
-                        className={`px-3 py-1 rounded-md transition ${paginationMode === "cursor" ? "bg-white text-stone-900 shadow-2xs" : "text-stone-600"}`}
+                        className={`px-3 py-1 rounded-md transition ${paginationMode === "cursor" ? "bg-white text-[#111111] shadow-2xs" : "text-[#555555]"}`}
                       >
                         Cursor-Based (cursor token)
                       </button>
@@ -912,7 +912,7 @@ export default function DataEngineeringFormats() {
                   <div className="flex items-center gap-3">
                     <button
                       onClick={handleFetchPage}
-                      className="px-4 py-2 bg-[#f97316] hover:bg-[#ea580c] text-white text-xs font-bold rounded-lg transition shadow-xs flex items-center gap-1.5 cursor-pointer"
+                      className="px-4 py-2 bg-[#FF6B2C] hover:bg-[#C2410C] text-white text-xs font-bold rounded-lg transition shadow-xs flex items-center gap-1.5 cursor-pointer"
                     >
                       <Play size={12} />
                       <span>Fetch Next Page (100 Records)</span>
@@ -920,7 +920,7 @@ export default function DataEngineeringFormats() {
                     {isThrottled && (
                       <button
                         onClick={handleResetRateLimit}
-                        className="px-3 py-2 bg-stone-200 text-stone-800 text-xs font-bold rounded-lg hover:bg-stone-300 transition"
+                        className="px-3 py-2 bg-[#E5E5E5] text-[#111111] text-xs font-bold rounded-lg hover:bg-[#D4D4D8] transition"
                       >
                         Simulate Backoff Wait (Replenish Tokens)
                       </button>
@@ -930,37 +930,37 @@ export default function DataEngineeringFormats() {
 
                 {/* Status Badges */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                  <div className="p-4 rounded-xl border border-stone-200 bg-white">
-                    <span className="text-[11px] font-mono text-stone-500 uppercase">Requests Made</span>
-                    <div className="text-2xl font-black text-stone-900 mt-1">{apiRequestsCount}</div>
-                    <span className="text-[10px] text-stone-500">{apiRequestsCount * 100} records extracted</span>
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
+                    <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Requests Made</span>
+                    <div className="text-2xl font-black text-[#111111] mt-1">{apiRequestsCount}</div>
+                    <span className="text-[10px] text-[#6B6B6B]">{apiRequestsCount * 100} records extracted</span>
                   </div>
-                  <div className="p-4 rounded-xl border border-stone-200 bg-white">
-                    <span className="text-[11px] font-mono text-stone-500 uppercase">Rate Limit Tokens</span>
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
+                    <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Rate Limit Tokens</span>
                     <div className="text-2xl font-black text-orange-600 mt-1">{rateLimitTokens} / 5</div>
-                    <span className="text-[10px] text-stone-500">Tokens left in bucket</span>
+                    <span className="text-[10px] text-[#6B6B6B]">Tokens left in bucket</span>
                   </div>
-                  <div className="p-4 rounded-xl border border-stone-200 bg-white">
-                    <span className="text-[11px] font-mono text-stone-500 uppercase">Current Page / Cursor</span>
-                    <div className="text-lg font-black text-stone-900 font-mono mt-1">Page #{currentPage}</div>
-                    <span className="text-[10px] text-stone-500">{paginationMode} mode</span>
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
+                    <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Current Page / Cursor</span>
+                    <div className="text-lg font-black text-[#111111] font-mono mt-1">Page #{currentPage}</div>
+                    <span className="text-[10px] text-[#6B6B6B]">{paginationMode} mode</span>
                   </div>
-                  <div className="p-4 rounded-xl border border-stone-200 bg-white">
-                    <span className="text-[11px] font-mono text-stone-500 uppercase">API Status</span>
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
+                    <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">API Status</span>
                     <div className={`text-base font-black mt-1 ${isThrottled ? "text-rose-600" : "text-emerald-600"}`}>
                       {isThrottled ? "HTTP 429 THROTTLED" : "HTTP 200 HEALTHY"}
                     </div>
-                    <span className="text-[10px] text-stone-500">{isThrottled ? "Wait 3s or replenish" : "Non-blocking"}</span>
+                    <span className="text-[10px] text-[#6B6B6B]">{isThrottled ? "Wait 3s or replenish" : "Non-blocking"}</span>
                   </div>
                 </div>
 
                 {/* Activity Console */}
                 <div className="space-y-2">
-                  <span className="text-xs font-mono uppercase font-bold text-stone-500">API Ingestion Client Logs</span>
+                  <span className="text-xs font-mono uppercase font-bold text-[#6B6B6B]">API Ingestion Client Logs</span>
                   <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs space-y-1 border border-neutral-800">
                     {apiLogs.map((log, idx) => (
                       <div key={idx} className="flex items-start gap-2">
-                        <span className="text-stone-500">&gt;</span>
+                        <span className="text-[#6B6B6B]">&gt;</span>
                         <span className={log.includes("429") ? "text-rose-400 font-bold" : log.includes("200") ? "text-emerald-400" : "text-neutral-200"}>
                           {log}
                         </span>
@@ -973,13 +973,13 @@ export default function DataEngineeringFormats() {
 
             {/* WORKBENCH 5: Webhooks & Idempotency Lab */}
             {activeWorkbench === "webhook_idempotency" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                     Workbench 5 · Event-Driven Architecture
                   </div>
-                  <h2 className="text-2xl font-bold text-stone-900">Webhook Receiver, HMAC-SHA256 & Idempotency Lab</h2>
-                  <p className="text-stone-600 text-sm mt-1">
+                  <h2 className="text-2xl font-bold text-[#111111]">Webhook Receiver, HMAC-SHA256 & Idempotency Lab</h2>
+                  <p className="text-[#555555] text-sm mt-1">
                     Verify incoming webhook signatures using secret keys and protect your ledger against duplicate event processing through idempotency key deduplication.
                   </p>
                 </div>
@@ -987,16 +987,16 @@ export default function DataEngineeringFormats() {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                   {/* Webhook Payload Editor */}
                   <div className="space-y-2">
-                    <span className="text-xs font-bold text-stone-700 block">Incoming Webhook HTTP Request Body (JSON):</span>
+                    <span className="text-xs font-bold text-[#555555] block">Incoming Webhook HTTP Request Body (JSON):</span>
                     <textarea
                       value={testPayload}
                       onChange={(e) => setTestPayload(e.target.value)}
                       rows={12}
-                      className="w-full p-3 font-mono text-xs rounded-xl border border-stone-300 bg-white leading-relaxed"
+                      className="w-full p-3 font-mono text-xs rounded-xl border border-[#D4D4D8] bg-white leading-relaxed"
                     />
                     <button
                       onClick={handleProcessWebhook}
-                      className="w-full py-2.5 bg-[#f97316] hover:bg-[#ea580c] text-white text-xs font-bold rounded-xl transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="w-full py-2.5 bg-[#FF6B2C] hover:bg-[#C2410C] text-white text-xs font-bold rounded-xl transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <ShieldCheck size={14} />
                       <span>Post Webhook Event to Receiver Endpoint</span>
@@ -1005,11 +1005,11 @@ export default function DataEngineeringFormats() {
 
                   {/* Deduplication & CloudEvents Output */}
                   <div className="space-y-4">
-                    <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 space-y-2">
-                      <span className="text-xs font-bold text-stone-800 block">Processed Event Ledger (Deduplication Store):</span>
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
+                      <span className="text-xs font-bold text-[#111111] block">Processed Event Ledger (Deduplication Store):</span>
                       <div className="flex flex-wrap gap-1.5">
                         {Array.from(processedEvents).map(id => (
-                          <span key={id} className="px-2.5 py-1 bg-white border border-stone-200 rounded-lg text-xs font-mono font-bold text-stone-700">
+                          <span key={id} className="px-2.5 py-1 bg-white border border-[#E5E5E5] rounded-lg text-xs font-mono font-bold text-[#555555]">
                             {id}
                           </span>
                         ))}
@@ -1017,10 +1017,10 @@ export default function DataEngineeringFormats() {
                     </div>
 
                     <div className="space-y-2">
-                      <span className="text-xs font-mono uppercase font-bold text-stone-500">Receiver Telemetry Logs</span>
+                      <span className="text-xs font-mono uppercase font-bold text-[#6B6B6B]">Receiver Telemetry Logs</span>
                       <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs space-y-1.5 border border-neutral-800">
                         {webhookLog.length === 0 ? (
-                          <span className="text-stone-500">Waiting for webhook delivery... Click 'Post Webhook Event' above.</span>
+                          <span className="text-[#6B6B6B]">Waiting for webhook delivery... Click 'Post Webhook Event' above.</span>
                         ) : (
                           webhookLog.map((log, idx) => (
                             <div key={idx} className={log.includes("DUPLICATE") ? "text-amber-400 font-bold" : log.includes("PROCESSED") ? "text-emerald-400 font-bold" : "text-rose-400"}>
@@ -1039,13 +1039,13 @@ export default function DataEngineeringFormats() {
             {activeWorkbench === "contracts_quiz" && (
               <div className="space-y-8">
                 {/* Data Contract Sandbox */}
-                <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
                   <div>
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                       Part A · Data Contract Validator
                     </div>
-                    <h2 className="text-2xl font-bold text-stone-900">Producer-Consumer Data Contract Validation Engine</h2>
-                    <p className="text-stone-600 text-sm mt-1">
+                    <h2 className="text-2xl font-bold text-[#111111]">Producer-Consumer Data Contract Validation Engine</h2>
+                    <p className="text-[#555555] text-sm mt-1">
                       Validate structured payloads against semantic business rules, schema constraints, SLA freshness, and nullability checks before loading into the warehouse.
                     </p>
                   </div>
@@ -1086,20 +1086,20 @@ export default function DataEngineeringFormats() {
                 </div>
 
                 {/* 15-Question Comprehensive Assessment */}
-                <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
+                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                     <div>
                       <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                         Part B · Mastery Assessment
                       </div>
-                      <h2 className="text-2xl font-bold text-stone-900">Module 6: Data Formats & Integration Quiz (15 Questions)</h2>
-                      <p className="text-stone-600 text-sm mt-1">
+                      <h2 className="text-2xl font-bold text-[#111111]">Module 6: Data Formats & Integration Quiz (15 Questions)</h2>
+                      <p className="text-[#555555] text-sm mt-1">
                         Test your understanding of serialization, row vs columnar formats, Avro, Parquet, Arrow, REST APIs, webhooks, and contracts.
                       </p>
                     </div>
                     <div className="text-right">
-                      <span className="text-xs font-mono text-stone-400 uppercase">Score Progress</span>
-                      <div className="text-2xl font-black text-stone-900 font-mono">
+                      <span className="text-xs font-mono text-neutral-400 uppercase">Score Progress</span>
+                      <div className="text-2xl font-black text-[#111111] font-mono">
                         {quizScore} / {QUIZ_QUESTIONS.length}
                       </div>
                     </div>
@@ -1113,12 +1113,12 @@ export default function DataEngineeringFormats() {
                       const isCorrect = userChoice === q.correct;
 
                       return (
-                        <div key={q.id} className="p-5 rounded-xl border border-stone-200 bg-stone-50/60 space-y-3">
+                        <div key={q.id} className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60 space-y-3">
                           <div className="flex items-start gap-3">
-                            <span className="w-6 h-6 rounded-full bg-stone-200 text-stone-700 flex items-center justify-center text-xs font-bold shrink-0">
+                            <span className="w-6 h-6 rounded-full bg-[#E5E5E5] text-[#555555] flex items-center justify-center text-xs font-bold shrink-0">
                               {idx + 1}
                             </span>
-                            <h4 className="text-sm sm:text-base font-bold text-stone-900 leading-snug">
+                            <h4 className="text-sm sm:text-base font-bold text-[#111111] leading-snug">
                               {q.q}
                             </h4>
                           </div>
@@ -1126,7 +1126,7 @@ export default function DataEngineeringFormats() {
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
                             {q.options.map((opt, optIdx) => {
                               const isSelected = userChoice === optIdx;
-                              let btnClass = "border-stone-200 bg-white text-stone-800 hover:border-orange-300";
+                              let btnClass = "border-[#E5E5E5] bg-white text-[#111111] hover:border-orange-300";
 
                               if (isAnswered) {
                                 if (optIdx === q.correct) {
@@ -1134,7 +1134,7 @@ export default function DataEngineeringFormats() {
                                 } else if (isSelected) {
                                   btnClass = "border-rose-500 bg-rose-50 text-rose-950";
                                 } else {
-                                  btnClass = "border-stone-200 bg-stone-100 text-stone-400";
+                                  btnClass = "border-[#E5E5E5] bg-[#F4F4F5] text-neutral-400";
                                 }
                               }
 

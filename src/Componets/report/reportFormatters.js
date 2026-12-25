@@ -93,12 +93,12 @@ export function getScoreTone(score100, answerStatus = "evaluated") {
   }
   if (n >= 55) {
     return {
-      text: "text-[#ea580c]",
-      bg: "bg-orange-50",
-      border: "border-orange-200",
-      bar: "bg-[#f97316]",
-      ringStroke: "#f97316",
-      badge: "bg-orange-50 text-[#ea580c] border-orange-200",
+      text: "text-[#C2410C]",
+      bg: "bg-[#FFF4EE]",
+      border: "border-[#FFD4C0]",
+      bar: "bg-[#FF6B2C]",
+      ringStroke: "#FF6B2C",
+      badge: "bg-[#FFF4EE] text-[#C2410C] border-[#FFD4C0]",
     };
   }
   if (n >= 30) {

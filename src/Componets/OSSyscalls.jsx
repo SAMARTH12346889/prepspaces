@@ -224,7 +224,7 @@ Hello from a redirected process`;
     return <ModuleErrorState track="os" currentModuleId="syscalls" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col font-sans selection:bg-[#f97316] selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-[#FF6B2C] selection:text-white">
 
       {/* Main Container */}
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
@@ -235,52 +235,52 @@ return (
       />
 
         {/* Module Header Card */}
-        <section className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-3">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="px-3 py-1 rounded-full text-xs font-semibold bg-orange-100 text-orange-800 tracking-wide uppercase">
                   Module 4 · Systems Programming
                 </span>
-                <span className="px-3 py-1 rounded-full text-xs font-medium bg-stone-100 text-stone-600">
+                <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#F4F4F5] text-[#555555]">
                   PrepSpaces Operating Systems Master Course
                 </span>
-                <span className="px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700">
+                <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#FAFAFA] text-[#111111]">
                   MIT 6.1810 · CMU 15-213 · The Linux Programming Interface
                 </span>
               </div>
-              <h1 className="text-3xl sm:text-4xl font-serif font-bold text-stone-900 tracking-tight">
+              <h1 className="text-3xl sm:text-4xl font-serif font-bold text-[#111111] tracking-tight">
                 OS Interfaces, System Calls and Program Execution
               </h1>
-              <p className="text-stone-600 max-w-3xl text-base sm:text-lg leading-relaxed">
-                Understand how unprivileged applications cross the CPU privilege boundary to request protected operating system services. Trace process creation with <code className="font-mono text-stone-900">fork()</code>, image replacement with <code className="font-mono text-stone-900">execvp()</code>, status reaping with <code className="font-mono text-stone-900">waitpid()</code>, pipes, redirection, and <code className="font-mono text-stone-900">strace</code> diagnostics.
+              <p className="text-[#555555] max-w-3xl text-base sm:text-lg leading-relaxed">
+                Understand how unprivileged applications cross the CPU privilege boundary to request protected operating system services. Trace process creation with <code className="font-mono text-[#111111]">fork()</code>, image replacement with <code className="font-mono text-[#111111]">execvp()</code>, status reaping with <code className="font-mono text-[#111111]">waitpid()</code>, pipes, redirection, and <code className="font-mono text-[#111111]">strace</code> diagnostics.
               </p>
             </div>
 
-            <div className="flex flex-row md:flex-col items-center md:items-end justify-between gap-3 pt-4 md:pt-0 border-t md:border-t-0 border-stone-100">
+            <div className="flex flex-row md:flex-col items-center md:items-end justify-between gap-3 pt-4 md:pt-0 border-t md:border-t-0 border-[#E5E5E5]">
               <div className="text-left md:text-right">
-                <div className="text-xs text-stone-500 uppercase tracking-wider font-semibold">
+                <div className="text-xs text-[#6B6B6B] uppercase tracking-wider font-semibold">
                   Estimated Time
                 </div>
-                <div className="text-lg font-bold text-stone-800">2–3 Hours</div>
+                <div className="text-lg font-bold text-[#111111]">2–3 Hours</div>
               </div>
               <div className="text-left md:text-right">
-                <div className="text-xs text-stone-500 uppercase tracking-wider font-semibold">
+                <div className="text-xs text-[#6B6B6B] uppercase tracking-wider font-semibold">
                   Lab Platform
                 </div>
-                <div className="text-sm font-medium text-stone-700">Linux / POSIX / strace</div>
+                <div className="text-sm font-medium text-[#555555]">Linux / POSIX / strace</div>
               </div>
             </div>
           </div>
 
           {/* Navigation Tabs */}
-          <div className="mt-8 flex items-center gap-2 border-b border-stone-200 overflow-x-auto pb-px">
+          <div className="mt-8 flex items-center gap-2 border-b border-[#E5E5E5] overflow-x-auto pb-px">
             <button
               onClick={() => setActiveTab("theory")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "theory"
                   ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
-                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-50"
+                  : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
               <BookOpen className="w-4 h-4" />
@@ -291,7 +291,7 @@ return (
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "interactive-lab"
                   ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
-                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-50"
+                  : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
               <Terminal className="w-4 h-4" />
@@ -302,7 +302,7 @@ return (
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "checklist"
                   ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
-                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-50"
+                  : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
               <CheckCircle2 className="w-4 h-4" />
@@ -313,7 +313,7 @@ return (
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "quiz"
                   ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
-                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-50"
+                  : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
               <Award className="w-4 h-4" />
@@ -326,79 +326,79 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-10">
             {/* Roadmap Overview */}
-            <div className="bg-stone-900 text-stone-100 rounded-2xl p-6 sm:p-8 shadow-sm">
+            <div className="bg-[#111111] text-neutral-100 rounded-2xl p-6 sm:p-8 shadow-sm">
               <h2 className="text-xl font-bold font-serif tracking-tight text-white mb-4 flex items-center gap-2">
                 <Compass className="w-5 h-5 text-orange-400" />
                 Module Roadmap & Execution Architecture
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
-                <div className="p-3.5 bg-stone-800/80 rounded-xl border border-stone-700/60">
+                <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
                   <span className="text-orange-400 font-bold font-mono">Lesson 1</span>
                   <h4 className="font-semibold text-white mt-1">ABI & Syscall Boundary</h4>
-                  <p className="text-xs text-stone-400 mt-1">Calling conventions, syscall numbers, registers (rax, rdi), transitions.</p>
+                  <p className="text-xs text-neutral-400 mt-1">Calling conventions, syscall numbers, registers (rax, rdi), transitions.</p>
                 </div>
-                <div className="p-3.5 bg-stone-800/80 rounded-xl border border-stone-700/60">
+                <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
                   <span className="text-orange-400 font-bold font-mono">Lesson 2</span>
                   <h4 className="font-semibold text-white mt-1">File System Calls</h4>
-                  <p className="text-xs text-stone-400 mt-1">open, read, write, close, file descriptor tables, partial I/O loops.</p>
+                  <p className="text-xs text-neutral-400 mt-1">open, read, write, close, file descriptor tables, partial I/O loops.</p>
                 </div>
-                <div className="p-3.5 bg-stone-800/80 rounded-xl border border-stone-700/60">
+                <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
                   <span className="text-orange-400 font-bold font-mono">Lesson 3</span>
                   <h4 className="font-semibold text-white mt-1">Process Creation</h4>
-                  <p className="text-xs text-stone-400 mt-1">fork() copy-on-write, execvp() image replacement, waitpid(), zombies.</p>
+                  <p className="text-xs text-neutral-400 mt-1">fork() copy-on-write, execvp() image replacement, waitpid(), zombies.</p>
                 </div>
-                <div className="p-3.5 bg-stone-800/80 rounded-xl border border-stone-700/60">
+                <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
                   <span className="text-orange-400 font-bold font-mono">Lesson 4</span>
                   <h4 className="font-semibold text-white mt-1">Args, Env & Status</h4>
-                  <p className="text-xs text-stone-400 mt-1">argc, argv, getenv, exit status macros (WIFEXITED, WEXITSTATUS).</p>
+                  <p className="text-xs text-neutral-400 mt-1">argc, argv, getenv, exit status macros (WIFEXITED, WEXITSTATUS).</p>
                 </div>
-                <div className="p-3.5 bg-stone-800/80 rounded-xl border border-stone-700/60">
+                <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
                   <span className="text-orange-400 font-bold font-mono">Lesson 5</span>
                   <h4 className="font-semibold text-white mt-1">Signals & Exceptions</h4>
-                  <p className="text-xs text-stone-400 mt-1">SIGINT, SIGTERM, SIGKILL, sigaction, async-signal-safety, errno EINTR.</p>
+                  <p className="text-xs text-neutral-400 mt-1">SIGINT, SIGTERM, SIGKILL, sigaction, async-signal-safety, errno EINTR.</p>
                 </div>
-                <div className="p-3.5 bg-stone-800/80 rounded-xl border border-stone-700/60">
+                <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
                   <span className="text-orange-400 font-bold font-mono">Lesson 6</span>
                   <h4 className="font-semibold text-white mt-1">Pipes & Redirection</h4>
-                  <p className="text-xs text-stone-400 mt-1">Standard streams (0,1,2), dup2(), pipes (fds[2]), shell redirection.</p>
+                  <p className="text-xs text-neutral-400 mt-1">Standard streams (0,1,2), dup2(), pipes (fds[2]), shell redirection.</p>
                 </div>
-                <div className="p-3.5 bg-stone-800/80 rounded-xl border border-stone-700/60">
+                <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
                   <span className="text-orange-400 font-bold font-mono">Lesson 7</span>
                   <h4 className="font-semibold text-white mt-1">Security at OS Boundary</h4>
-                  <p className="text-xs text-stone-400 mt-1">Least privilege, shell injection pitfalls (system vs execve), O_CLOEXEC.</p>
+                  <p className="text-xs text-neutral-400 mt-1">Least privilege, shell injection pitfalls (system vs execve), O_CLOEXEC.</p>
                 </div>
-                <div className="p-3.5 bg-stone-800/80 rounded-xl border border-stone-700/60">
+                <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
                   <span className="text-orange-400 font-bold font-mono">Capstone</span>
                   <h4 className="font-semibold text-white mt-1">MiniShell Runner</h4>
-                  <p className="text-xs text-stone-400 mt-1">Build runner.c, execute commands, trace with strace, output redirection.</p>
+                  <p className="text-xs text-neutral-400 mt-1">Build runner.c, execute commands, trace with strace, output redirection.</p>
                 </div>
               </div>
             </div>
 
             {/* LESSON 1: ABI AND THE SYSTEM-CALL BOUNDARY */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6">
-              <div className="border-b border-stone-100 pb-4">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+              <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                   Lesson 1
                 </span>
-                <h2 className="text-2xl font-serif font-bold text-stone-900 mt-1">
+                <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
                   ABI and the System-Call Boundary
                 </h2>
               </div>
 
               <div className="space-y-4">
-                <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+                <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
                   <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-mono font-bold">1.1</span>
                   What Happens When a Program Requests an OS Service?
                 </h3>
-                <p className="text-stone-700 leading-relaxed">
+                <p className="text-[#555555] leading-relaxed">
                   An unprivileged user program cannot directly write to NVMe controllers, manipulate hardware page tables, or bypass permissions. Instead, it must execute a <strong>system call</strong>—a hardware-gated doorway into the supervisor kernel:
                 </p>
 
                 {/* Interactive Syscall Transition Flow */}
-                <div className="p-5 bg-stone-50 border border-stone-200 rounded-xl space-y-4">
+                <div className="p-5 bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-stone-700 uppercase tracking-wide">
+                    <span className="text-xs font-bold text-[#555555] uppercase tracking-wide">
                       Interactive Syscall Privilege Transition Walkthrough
                     </span>
                     <span className="text-xs font-mono text-orange-700 font-bold">
@@ -420,7 +420,7 @@ return (
                         className={`p-3 rounded-lg border text-left transition ${
                           syscallStep === s.step
                             ? "bg-orange-600 text-white border-orange-700 shadow-sm"
-                            : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                            : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         <div className="font-bold">{s.title}</div>
@@ -429,56 +429,56 @@ return (
                     ))}
                   </div>
 
-                  <div className="bg-stone-900 text-stone-100 p-4 rounded-lg font-mono text-xs">
+                  <div className="bg-[#111111] text-neutral-100 p-4 rounded-lg font-mono text-xs">
                     {syscallStep === 0 && (
                       <div>
                         <span className="text-emerald-400 font-bold">[User Space — Ring 3]</span>
-                        <p className="text-stone-300 mt-1">Application code calls POSIX API: <code className="text-amber-300">ssize_t n = read(fd, buffer, 4096);</code></p>
+                        <p className="text-neutral-300 mt-1">Application code calls POSIX API: <code className="text-amber-300">ssize_t n = read(fd, buffer, 4096);</code></p>
                       </div>
                     )}
                     {syscallStep === 1 && (
                       <div>
-                        <span className="text-purple-400 font-bold">[C Library ABI Marshaling]</span>
-                        <p className="text-stone-300 mt-1">glibc wrapper places Syscall #0 (sys_read) into <code className="text-amber-300">%rax</code>. Args: <code className="text-blue-300">%rdi=fd</code>, <code className="text-blue-300">%rsi=buffer</code>, <code className="text-blue-300">%rdx=4096</code>.</p>
+                        <span className="text-[#FF8A57] font-bold">[C Library ABI Marshaling]</span>
+                        <p className="text-neutral-300 mt-1">glibc wrapper places Syscall #0 (sys_read) into <code className="text-amber-300">%rax</code>. Args: <code className="text-neutral-300">%rdi=fd</code>, <code className="text-neutral-300">%rsi=buffer</code>, <code className="text-neutral-300">%rdx=4096</code>.</p>
                       </div>
                     )}
                     {syscallStep === 2 && (
                       <div>
                         <span className="text-red-400 font-bold">[Hardware Privilege Switch — Ring 3 &rarr; Ring 0]</span>
-                        <p className="text-stone-300 mt-1">The CPU executes the <code className="text-amber-300">syscall</code> instruction. CPU saves user RIP/RFLAGS in RCX/R11, switches to the kernel stack (via TSS), and jumps to entry point <code className="text-blue-300">entry_SYSCALL_64</code>.</p>
+                        <p className="text-neutral-300 mt-1">The CPU executes the <code className="text-amber-300">syscall</code> instruction. CPU saves user RIP/RFLAGS in RCX/R11, switches to the kernel stack (via TSS), and jumps to entry point <code className="text-neutral-300">entry_SYSCALL_64</code>.</p>
                       </div>
                     )}
                     {syscallStep === 3 && (
                       <div>
-                        <span className="text-blue-400 font-bold">[Kernel Space — Ring 0]</span>
-                        <p className="text-stone-300 mt-1">Kernel indexes system call dispatch table: validates that pointer <code className="text-amber-300">buffer</code> is inside valid user memory (via access_ok), checks descriptor permissions, queries page cache, and reads file data.</p>
+                        <span className="text-neutral-300 font-bold">[Kernel Space — Ring 0]</span>
+                        <p className="text-neutral-300 mt-1">Kernel indexes system call dispatch table: validates that pointer <code className="text-amber-300">buffer</code> is inside valid user memory (via access_ok), checks descriptor permissions, queries page cache, and reads file data.</p>
                       </div>
                     )}
                     {syscallStep === 4 && (
                       <div>
                         <span className="text-emerald-400 font-bold">[Return to User Mode — Ring 0 &rarr; Ring 3]</span>
-                        <p className="text-stone-300 mt-1">Kernel puts return value (bytes read or negative error code) into <code className="text-amber-300">%rax</code> and executes <code className="text-blue-300">sysretq</code>. glibc extracts positive count or stores -errno in thread-local <code className="text-red-300">errno</code>.</p>
+                        <p className="text-neutral-300 mt-1">Kernel puts return value (bytes read or negative error code) into <code className="text-amber-300">%rax</code> and executes <code className="text-neutral-300">sysretq</code>. glibc extracts positive count or stores -errno in thread-local <code className="text-red-300">errno</code>.</p>
                       </div>
                     )}
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs pt-2">
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <h5 className="font-bold text-stone-900 mb-1">API (Source Code)</h5>
-                    <p className="text-stone-600 leading-relaxed">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <h5 className="font-bold text-[#111111] mb-1">API (Source Code)</h5>
+                    <p className="text-[#555555] leading-relaxed">
                       The C function signature documented in headers (e.g., <code className="font-mono">read(int fd, void *buf, size_t count)</code>).
                     </p>
                   </div>
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <h5 className="font-bold text-stone-900 mb-1">ABI (Binary Interface)</h5>
-                    <p className="text-stone-600 leading-relaxed">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <h5 className="font-bold text-[#111111] mb-1">ABI (Binary Interface)</h5>
+                    <p className="text-[#555555] leading-relaxed">
                       Register passing rules: on Linux x86-64, <code className="font-mono">rax</code> (syscall #), <code className="font-mono">rdi, rsi, rdx, r10, r8, r9</code>.
                     </p>
                   </div>
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <h5 className="font-bold text-stone-900 mb-1">Kernel Interface</h5>
-                    <p className="text-stone-600 leading-relaxed">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <h5 className="font-bold text-[#111111] mb-1">Kernel Interface</h5>
+                    <p className="text-[#555555] leading-relaxed">
                       The kernel entry point and dispatch table mapping syscall numbers to internal handler functions (<code className="font-mono">ksys_read</code>).
                     </p>
                   </div>
@@ -487,24 +487,24 @@ return (
             </article>
 
             {/* LESSON 2: FILE SYSTEM CALLS */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6">
-              <div className="border-b border-stone-100 pb-4">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+              <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                   Lesson 2
                 </span>
-                <h2 className="text-2xl font-serif font-bold text-stone-900 mt-1">
+                <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
                   File System Calls: Handles to Kernel Resources
                 </h2>
               </div>
 
               <div className="space-y-4">
-                <p className="text-stone-700 leading-relaxed">
+                <p className="text-[#555555] leading-relaxed">
                   A <strong>file descriptor (fd)</strong> is not a file pointer or data buffer; it is a small non-negative integer that indexes into the process's per-process file descriptor table. The four fundamental POSIX operations are:
                 </p>
 
                 <div className="overflow-x-auto">
-                  <table className="min-w-full text-xs text-left border border-stone-200 rounded-lg">
-                    <thead className="bg-stone-100 text-stone-700 font-semibold">
+                  <table className="min-w-full text-xs text-left border border-[#E5E5E5] rounded-lg">
+                    <thead className="bg-[#F4F4F5] text-[#555555] font-semibold">
                       <tr>
                         <th className="py-2.5 px-3 border-b">Interface</th>
                         <th className="py-2.5 px-3 border-b">Purpose</th>
@@ -512,28 +512,28 @@ return (
                         <th className="py-2.5 px-3 border-b">Failure Return</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200 font-mono">
+                    <tbody className="divide-y divide-[#E5E5E5] font-mono">
                       <tr>
-                        <td className="py-2 px-3 font-bold text-stone-900">open(path, flags, mode)</td>
-                        <td className="py-2 px-3 text-stone-600 font-sans">Open resource, allocate descriptor</td>
+                        <td className="py-2 px-3 font-bold text-[#111111]">open(path, flags, mode)</td>
+                        <td className="py-2 px-3 text-[#555555] font-sans">Open resource, allocate descriptor</td>
                         <td className="py-2 px-3 text-emerald-700 font-bold">&gt;= 0 (lowest available fd)</td>
                         <td className="py-2 px-3 text-red-600 font-bold">-1 (errno set)</td>
                       </tr>
                       <tr>
-                        <td className="py-2 px-3 font-bold text-stone-900">read(fd, buf, count)</td>
-                        <td className="py-2 px-3 text-stone-600 font-sans">Read bytes from descriptor into buffer</td>
+                        <td className="py-2 px-3 font-bold text-[#111111]">read(fd, buf, count)</td>
+                        <td className="py-2 px-3 text-[#555555] font-sans">Read bytes from descriptor into buffer</td>
                         <td className="py-2 px-3 text-emerald-700 font-bold">&gt; 0 (bytes read); 0 = EOF</td>
                         <td className="py-2 px-3 text-red-600 font-bold">-1 (errno set)</td>
                       </tr>
                       <tr>
-                        <td className="py-2 px-3 font-bold text-stone-900">write(fd, buf, count)</td>
-                        <td className="py-2 px-3 text-stone-600 font-sans">Write bytes from buffer to descriptor</td>
+                        <td className="py-2 px-3 font-bold text-[#111111]">write(fd, buf, count)</td>
+                        <td className="py-2 px-3 text-[#555555] font-sans">Write bytes from buffer to descriptor</td>
                         <td className="py-2 px-3 text-emerald-700 font-bold">&gt; 0 (bytes written)</td>
                         <td className="py-2 px-3 text-red-600 font-bold">-1 (errno set)</td>
                       </tr>
                       <tr>
-                        <td className="py-2 px-3 font-bold text-stone-900">close(fd)</td>
-                        <td className="py-2 px-3 text-stone-600 font-sans">Release descriptor handle back to OS</td>
+                        <td className="py-2 px-3 font-bold text-[#111111]">close(fd)</td>
+                        <td className="py-2 px-3 text-[#555555] font-sans">Release descriptor handle back to OS</td>
                         <td className="py-2 px-3 text-emerald-700 font-bold">0</td>
                         <td className="py-2 px-3 text-red-600 font-bold">-1 (errno set)</td>
                       </tr>
@@ -544,19 +544,19 @@ return (
                 {/* Practical Example: Copying a File with robust retry loops */}
                 <div className="space-y-2 pt-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-stone-800">
+                    <span className="text-xs font-bold text-[#111111]">
                       Production Pattern: Robust Chunked File Copy (<code className="font-mono">copy.c</code>)
                     </span>
                     <button
                       onClick={() => copyToClipboard(`#include <errno.h>\n#include <fcntl.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <unistd.h>\n\nint main(int argc, char *argv[]) {\n    if (argc != 3) {\n        fprintf(stderr, "Usage: %s SOURCE DESTINATION\\n", argv[0]);\n        return EXIT_FAILURE;\n    }\n    int in_fd = open(argv[1], O_RDONLY);\n    if (in_fd == -1) { perror("open source"); return EXIT_FAILURE; }\n\n    int out_fd = open(argv[2], O_WRONLY | O_CREAT | O_TRUNC, 0644);\n    if (out_fd == -1) { perror("open dest"); close(in_fd); return EXIT_FAILURE; }\n\n    char buffer[4096];\n    for (;;) {\n        ssize_t n = read(in_fd, buffer, sizeof buffer);\n        if (n == 0) break; // EOF\n        if (n < 0) {\n            if (errno == EINTR) continue;\n            perror("read"); close(in_fd); close(out_fd); return EXIT_FAILURE;\n        }\n        ssize_t offset = 0;\n        while (offset < n) {\n            ssize_t written = write(out_fd, buffer + offset, (size_t)(n - offset));\n            if (written < 0) {\n                if (errno == EINTR) continue;\n                perror("write"); close(in_fd); close(out_fd); return EXIT_FAILURE;\n            }\n            offset += written;\n        }\n    }\n    close(in_fd);\n    close(out_fd);\n    return EXIT_SUCCESS;\n}`, "copy-c")}
-                      className="flex items-center gap-1 text-xs text-stone-500 hover:text-stone-900 font-mono"
+                      className="flex items-center gap-1 text-xs text-[#6B6B6B] hover:text-[#111111] font-mono"
                     >
                       {copiedCodeId === "copy-c" ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                       Copy Code
                     </button>
                   </div>
 
-                  <div className="relative bg-stone-950 text-stone-100 rounded-xl p-4 font-mono text-xs overflow-x-auto">
+                  <div className="relative bg-[#111111] text-neutral-100 rounded-xl p-4 font-mono text-xs overflow-x-auto">
                     <pre>{`// Handles partial writes, signals (EINTR), and descriptor cleanup
 int in_fd = open(argv[1], O_RDONLY);
 int out_fd = open(argv[2], O_WRONLY | O_CREAT | O_TRUNC, 0644);
@@ -585,29 +585,29 @@ for (;;) {
             </article>
 
             {/* LESSON 3: PROCESS CREATION AND EXECUTION */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6">
-              <div className="border-b border-stone-100 pb-4">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+              <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                   Lesson 3
                 </span>
-                <h2 className="text-2xl font-serif font-bold text-stone-900 mt-1">
+                <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
                   Process Creation and Execution: fork(), exec(), and wait()
                 </h2>
               </div>
 
-              <p className="text-stone-700 leading-relaxed">
-                In Unix, creating a process and running a new executable are intentionally separated into two distinct system calls: <code className="font-mono font-bold text-stone-900">fork()</code> clones the calling process, while <code className="font-mono font-bold text-stone-900">exec()</code> replaces the address space with a new program.
+              <p className="text-[#555555] leading-relaxed">
+                In Unix, creating a process and running a new executable are intentionally separated into two distinct system calls: <code className="font-mono font-bold text-[#111111]">fork()</code> clones the calling process, while <code className="font-mono font-bold text-[#111111]">exec()</code> replaces the address space with a new program.
               </p>
 
               {/* Interactive Process State Machine Visualizer */}
-              <div className="p-5 bg-stone-50 border border-stone-200 rounded-xl space-y-4">
+              <div className="p-5 bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-stone-800 uppercase tracking-wide">
+                  <span className="text-xs font-bold text-[#111111] uppercase tracking-wide">
                     Interactive Process Lifecycle Simulator
                   </span>
                   <button
                     onClick={() => setProcessState("idle")}
-                    className="flex items-center gap-1 text-xs text-stone-500 hover:text-stone-900 font-mono"
+                    className="flex items-center gap-1 text-xs text-[#6B6B6B] hover:text-[#111111] font-mono"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     Reset
@@ -618,7 +618,7 @@ for (;;) {
                   <button
                     onClick={() => setProcessState("idle")}
                     className={`p-3 rounded-lg border text-left transition ${
-                      processState === "idle" ? "bg-orange-600 text-white border-orange-700" : "bg-white text-stone-700 border-stone-200"
+                      processState === "idle" ? "bg-orange-600 text-white border-orange-700" : "bg-white text-[#555555] border-[#E5E5E5]"
                     }`}
                   >
                     <div className="font-bold">1. Parent Running</div>
@@ -627,7 +627,7 @@ for (;;) {
                   <button
                     onClick={() => setProcessState("forked")}
                     className={`p-3 rounded-lg border text-left transition ${
-                      processState === "forked" ? "bg-orange-600 text-white border-orange-700" : "bg-white text-stone-700 border-stone-200"
+                      processState === "forked" ? "bg-orange-600 text-white border-orange-700" : "bg-white text-[#555555] border-[#E5E5E5]"
                     }`}
                   >
                     <div className="font-bold">2. fork() Called</div>
@@ -636,7 +636,7 @@ for (;;) {
                   <button
                     onClick={() => setProcessState("execed")}
                     className={`p-3 rounded-lg border text-left transition ${
-                      processState === "execed" ? "bg-orange-600 text-white border-orange-700" : "bg-white text-stone-700 border-stone-200"
+                      processState === "execed" ? "bg-orange-600 text-white border-orange-700" : "bg-white text-[#555555] border-[#E5E5E5]"
                     }`}
                   >
                     <div className="font-bold">3. execvp() Replaces</div>
@@ -645,7 +645,7 @@ for (;;) {
                   <button
                     onClick={() => setProcessState("reaped")}
                     className={`p-3 rounded-lg border text-left transition ${
-                      processState === "reaped" ? "bg-orange-600 text-white border-orange-700" : "bg-white text-stone-700 border-stone-200"
+                      processState === "reaped" ? "bg-orange-600 text-white border-orange-700" : "bg-white text-[#555555] border-[#E5E5E5]"
                     }`}
                   >
                     <div className="font-bold">4. waitpid() Reaps</div>
@@ -653,17 +653,17 @@ for (;;) {
                   </button>
                 </div>
 
-                <div className="bg-stone-900 text-stone-100 p-4 rounded-xl font-mono text-xs space-y-2">
+                <div className="bg-[#111111] text-neutral-100 p-4 rounded-xl font-mono text-xs space-y-2">
                   {processState === "idle" && (
                     <div>
                       <div className="text-emerald-400 font-bold">[Parent PID 1000]</div>
-                      <p className="text-stone-300">Parent is executing <code className="text-amber-300">main()</code>. Open descriptors: 0 (stdin), 1 (stdout), 2 (stderr).</p>
+                      <p className="text-neutral-300">Parent is executing <code className="text-amber-300">main()</code>. Open descriptors: 0 (stdin), 1 (stdout), 2 (stderr).</p>
                     </div>
                   )}
                   {processState === "forked" && (
                     <div>
-                      <div className="text-purple-400 font-bold">[fork() Complete — 2 Processes]</div>
-                      <p className="text-stone-300">
+                      <div className="text-[#FF8A57] font-bold">[fork() Complete — 2 Processes]</div>
+                      <p className="text-neutral-300">
                         • <strong>Parent (PID 1000):</strong> receives return value <code className="text-amber-300">pid = 1001</code>.<br />
                         • <strong>Child (PID 1001):</strong> receives return value <code className="text-amber-300">pid = 0</code>.<br />
                         • Physical RAM pages are shared as <em>Copy-On-Write (COW)</em>. Descriptors 0, 1, 2 are cloned.
@@ -672,8 +672,8 @@ for (;;) {
                   )}
                   {processState === "execed" && (
                     <div>
-                      <div className="text-blue-400 font-bold">[execvp("echo", ["echo", "Hello"]) Complete]</div>
-                      <p className="text-stone-300">
+                      <div className="text-neutral-300 font-bold">[execvp("echo", ["echo", "Hello"]) Complete]</div>
+                      <p className="text-neutral-300">
                         Child retains PID 1001, but its old code/stack/heap are completely replaced with <code className="text-amber-300">/bin/echo</code>. It executes and prints "Hello", then exits with code 0.
                       </p>
                     </div>
@@ -681,7 +681,7 @@ for (;;) {
                   {processState === "reaped" && (
                     <div>
                       <div className="text-emerald-400 font-bold">[waitpid(1001, &amp;status, 0) Complete]</div>
-                      <p className="text-stone-300">
+                      <p className="text-neutral-300">
                         Parent reaps child PID 1001 exit status via <code className="text-amber-300">WEXITSTATUS(status) == 0</code>. Kernel frees child process table slot. No zombie created!
                       </p>
                     </div>
@@ -690,15 +690,15 @@ for (;;) {
 
                 {/* Zombies vs Orphans */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                  <div className="p-3.5 rounded-lg bg-stone-100 border border-stone-200">
-                    <span className="font-bold text-stone-900">Zombie Process</span>
-                    <p className="text-stone-600 mt-1">
+                  <div className="p-3.5 rounded-lg bg-[#F4F4F5] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111]">Zombie Process</span>
+                    <p className="text-[#555555] mt-1">
                       A child that has terminated, but whose parent has not yet called <code className="font-mono">wait()</code> or <code className="font-mono">waitpid()</code>. It consumes an entry in the kernel's process table.
                     </p>
                   </div>
-                  <div className="p-3.5 rounded-lg bg-stone-100 border border-stone-200">
-                    <span className="font-bold text-stone-900">Orphan Process</span>
-                    <p className="text-stone-600 mt-1">
+                  <div className="p-3.5 rounded-lg bg-[#F4F4F5] border border-[#E5E5E5]">
+                    <span className="font-bold text-[#111111]">Orphan Process</span>
+                    <p className="text-[#555555] mt-1">
                       A child whose parent terminated before the child finished. On modern Linux, orphaned processes are adopted by <code className="font-mono">systemd</code> (PID 1), which automatically reaps them.
                     </p>
                   </div>
@@ -707,40 +707,40 @@ for (;;) {
             </article>
 
             {/* LESSON 4: ARGUMENTS, ENVIRONMENT & EXIT STATUS */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6">
-              <div className="border-b border-stone-100 pb-4">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+              <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                   Lesson 4
                 </span>
-                <h2 className="text-2xl font-serif font-bold text-stone-900 mt-1">
+                <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
                   Arguments, Environment Variables and Exit Status
                 </h2>
               </div>
 
-              <div className="space-y-4 text-sm text-stone-700">
+              <div className="space-y-4 text-sm text-[#555555]">
                 <p>
                   When the kernel executes a program, it constructs the initial stack frame with three arguments:
                 </p>
-                <div className="bg-stone-50 border border-stone-200 rounded-xl p-4 font-mono text-xs">
-                  <span className="text-purple-600 font-bold">int</span> main(<span className="text-purple-600 font-bold">int</span> argc, <span className="text-purple-600 font-bold">char</span> *argv[], <span className="text-purple-600 font-bold">char</span> *envp[])
+                <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl p-4 font-mono text-xs">
+                  <span className="text-[#C2410C] font-bold">int</span> main(<span className="text-[#C2410C] font-bold">int</span> argc, <span className="text-[#C2410C] font-bold">char</span> *argv[], <span className="text-[#C2410C] font-bold">char</span> *envp[])
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <div className="font-bold text-stone-900">argc &amp; argv</div>
-                    <p className="text-stone-600 mt-1">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="font-bold text-[#111111]">argc &amp; argv</div>
+                    <p className="text-[#555555] mt-1">
                       <code className="font-mono">argc</code> is count of argument strings; <code className="font-mono">argv[0]</code> is program name; <code className="font-mono">argv[argc]</code> is guaranteed to be NULL.
                     </p>
                   </div>
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <div className="font-bold text-stone-900">Environment (getenv)</div>
-                    <p className="text-stone-600 mt-1">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="font-bold text-[#111111]">Environment (getenv)</div>
+                    <p className="text-[#555555] mt-1">
                       Key-value strings inherited from the parent. Access via <code className="font-mono">getenv("PATH")</code>. Not automatically secure against malicious injections.
                     </p>
                   </div>
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <div className="font-bold text-stone-900">Exit Status (0–255)</div>
-                    <p className="text-stone-600 mt-1">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="font-bold text-[#111111]">Exit Status (0–255)</div>
+                    <p className="text-[#555555] mt-1">
                       0 indicates success. Shell stores it in <code className="font-mono">$?</code>. Parent decodes it via <code className="font-mono">WEXITSTATUS(status)</code> or <code className="font-mono">WTERMSIG(status)</code>.
                     </p>
                   </div>
@@ -749,24 +749,24 @@ for (;;) {
             </article>
 
             {/* LESSON 5: SIGNALS, EXCEPTIONS & ERROR PROPAGATION */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6">
-              <div className="border-b border-stone-100 pb-4">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+              <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                   Lesson 5
                 </span>
-                <h2 className="text-2xl font-serif font-bold text-stone-900 mt-1">
+                <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
                   Signals, Exceptions and Error Propagation
                 </h2>
               </div>
 
               <div className="space-y-4">
-                <p className="text-stone-700 leading-relaxed">
+                <p className="text-[#555555] leading-relaxed">
                   It is essential to distinguish between CPU hardware exceptions, operating system signals, and system-call return errors:
                 </p>
 
                 <div className="overflow-x-auto">
-                  <table className="min-w-full text-xs text-left border border-stone-200 rounded-lg">
-                    <thead className="bg-stone-100 text-stone-700 font-semibold">
+                  <table className="min-w-full text-xs text-left border border-[#E5E5E5] rounded-lg">
+                    <thead className="bg-[#F4F4F5] text-[#555555] font-semibold">
                       <tr>
                         <th className="py-2.5 px-3 border-b">Mechanism</th>
                         <th className="py-2.5 px-3 border-b">Source</th>
@@ -774,33 +774,33 @@ for (;;) {
                         <th className="py-2.5 px-3 border-b">Handling</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200 text-xs">
+                    <tbody className="divide-y divide-[#E5E5E5] text-xs">
                       <tr>
-                        <td className="py-2 px-3 font-bold text-stone-900">Hardware Exception</td>
-                        <td className="py-2 px-3 text-stone-600">CPU execution unit</td>
-                        <td className="py-2 px-3 font-mono text-stone-700">Divide-by-zero, Page Fault</td>
-                        <td className="py-2 px-3 text-stone-600">Kernel catches, translates to signal (SIGFPE/SIGSEGV)</td>
+                        <td className="py-2 px-3 font-bold text-[#111111]">Hardware Exception</td>
+                        <td className="py-2 px-3 text-[#555555]">CPU execution unit</td>
+                        <td className="py-2 px-3 font-mono text-[#555555]">Divide-by-zero, Page Fault</td>
+                        <td className="py-2 px-3 text-[#555555]">Kernel catches, translates to signal (SIGFPE/SIGSEGV)</td>
                       </tr>
                       <tr>
-                        <td className="py-2 px-3 font-bold text-stone-900">OS Signal</td>
-                        <td className="py-2 px-3 text-stone-600">Kernel or another process</td>
-                        <td className="py-2 px-3 font-mono text-stone-700">SIGINT (Ctrl+C), SIGTERM, SIGKILL</td>
-                        <td className="py-2 px-3 text-stone-600">Custom sigaction handler or default termination</td>
+                        <td className="py-2 px-3 font-bold text-[#111111]">OS Signal</td>
+                        <td className="py-2 px-3 text-[#555555]">Kernel or another process</td>
+                        <td className="py-2 px-3 font-mono text-[#555555]">SIGINT (Ctrl+C), SIGTERM, SIGKILL</td>
+                        <td className="py-2 px-3 text-[#555555]">Custom sigaction handler or default termination</td>
                       </tr>
                       <tr>
-                        <td className="py-2 px-3 font-bold text-stone-900">System Call Error</td>
-                        <td className="py-2 px-3 text-stone-600">Kernel subsystem</td>
-                        <td className="py-2 px-3 font-mono text-stone-700">ENOENT, EACCES, EINTR</td>
-                        <td className="py-2 px-3 text-stone-600">Returns -1; sets errno; handled by caller</td>
+                        <td className="py-2 px-3 font-bold text-[#111111]">System Call Error</td>
+                        <td className="py-2 px-3 text-[#555555]">Kernel subsystem</td>
+                        <td className="py-2 px-3 font-mono text-[#555555]">ENOENT, EACCES, EINTR</td>
+                        <td className="py-2 px-3 text-[#555555]">Returns -1; sets errno; handled by caller</td>
                       </tr>
                     </tbody>
                   </table>
                 </div>
 
                 {/* Safe Signal Handler */}
-                <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2 text-xs">
-                  <span className="font-bold text-stone-900">Async-Signal-Safe Programming Rule:</span>
-                  <p className="text-stone-600">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs">
+                  <span className="font-bold text-[#111111]">Async-Signal-Safe Programming Rule:</span>
+                  <p className="text-[#555555]">
                     Signal handlers run asynchronously, interrupting arbitrary code. They must <strong>never</strong> call non-async-signal-safe functions like <code className="font-mono">printf()</code>, <code className="font-mono">malloc()</code>, or <code className="font-mono">exit()</code>. Use a <code className="font-mono">volatile sig_atomic_t</code> flag or <code className="font-mono">write()</code>.
                   </p>
                 </div>
@@ -808,34 +808,34 @@ for (;;) {
             </article>
 
             {/* LESSON 6: STREAMS, PIPES AND REDIRECTION */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6">
-              <div className="border-b border-stone-100 pb-4">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+              <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                   Lesson 6
                 </span>
-                <h2 className="text-2xl font-serif font-bold text-stone-900 mt-1">
+                <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
                   Standard Streams, Pipes, and Redirection
                 </h2>
               </div>
 
               <div className="space-y-4">
-                <p className="text-stone-700 leading-relaxed">
-                  Unix shells compose utilities by piping descriptors: <code className="font-mono font-bold text-stone-900">cat names.txt | sort | uniq</code>. The pipe creates a unidirectional byte channel in kernel memory:
+                <p className="text-[#555555] leading-relaxed">
+                  Unix shells compose utilities by piping descriptors: <code className="font-mono font-bold text-[#111111]">cat names.txt | sort | uniq</code>. The pipe creates a unidirectional byte channel in kernel memory:
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <div className="font-bold text-stone-900 text-sm mb-1 font-sans">pipe(fds)</div>
-                    <p className="text-stone-600 font-sans mb-2">Allocates a kernel buffer and two file descriptors:</p>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="font-bold text-[#111111] text-sm mb-1 font-sans">pipe(fds)</div>
+                    <p className="text-[#555555] font-sans mb-2">Allocates a kernel buffer and two file descriptors:</p>
                     <div><span className="text-orange-700 font-bold">fds[0]:</span> Read end (child/consumer)</div>
                     <div><span className="text-orange-700 font-bold">fds[1]:</span> Write end (parent/producer)</div>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <div className="font-bold text-stone-900 text-sm mb-1 font-sans">dup2(oldfd, newfd)</div>
-                    <p className="text-stone-600 font-sans mb-2">Atomically duplicates oldfd onto newfd:</p>
-                    <div><code className="text-purple-700">dup2(file_fd, STDOUT_FILENO);</code></div>
-                    <div className="text-stone-500 text-[11px] font-sans mt-1">Redirects subsequent stdout writes directly into the file!</div>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="font-bold text-[#111111] text-sm mb-1 font-sans">dup2(oldfd, newfd)</div>
+                    <p className="text-[#555555] font-sans mb-2">Atomically duplicates oldfd onto newfd:</p>
+                    <div><code className="text-[#C2410C]">dup2(file_fd, STDOUT_FILENO);</code></div>
+                    <div className="text-[#6B6B6B] text-[11px] font-sans mt-1">Redirects subsequent stdout writes directly into the file!</div>
                   </div>
                 </div>
 
@@ -846,18 +846,18 @@ for (;;) {
             </article>
 
             {/* LESSON 7: SECURITY AT THE OS BOUNDARY */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6">
-              <div className="border-b border-stone-100 pb-4">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+              <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                   Lesson 7
                 </span>
-                <h2 className="text-2xl font-serif font-bold text-stone-900 mt-1">
+                <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
                   Security at the OS Boundary: Shell Injection &amp; Hygiene
                 </h2>
               </div>
 
               <div className="space-y-4">
-                <p className="text-stone-700 leading-relaxed">
+                <p className="text-[#555555] leading-relaxed">
                   System calls define an adversarial boundary. When launching subprograms or handling user files, security flaws frequently arise from improper descriptor leaks and shell invocation:
                 </p>
 
@@ -867,7 +867,7 @@ for (;;) {
                       <AlertTriangle className="w-4 h-4 text-red-600" />
                       VULNERABLE: system() Shell Concatenation
                     </div>
-                    <div className="bg-stone-900 text-stone-100 p-2.5 rounded font-mono">
+                    <div className="bg-[#111111] text-neutral-100 p-2.5 rounded font-mono">
                       char cmd[256];<br />
                       snprintf(cmd, sizeof cmd, "grep %s logs.txt", user_input);<br />
                       system(cmd); <span className="text-red-400">// ATTACK: user_input = "foo; rm -rf /"</span>
@@ -882,7 +882,7 @@ for (;;) {
                       <ShieldCheck className="w-4 h-4 text-emerald-600" />
                       SECURE: Direct execve() Argument Vector
                     </div>
-                    <div className="bg-stone-900 text-stone-100 p-2.5 rounded font-mono">
+                    <div className="bg-[#111111] text-neutral-100 p-2.5 rounded font-mono">
                       char *args[] = &#123;"/bin/grep", user_input, "logs.txt", NULL&#125;;<br />
                       execv("/bin/grep", args);
                     </div>
@@ -892,9 +892,9 @@ for (;;) {
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 text-xs space-y-1">
-                  <div className="font-bold text-stone-900">Descriptor Hygiene with O_CLOEXEC:</div>
-                  <p className="text-stone-600">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-1">
+                  <div className="font-bold text-[#111111]">Descriptor Hygiene with O_CLOEXEC:</div>
+                  <p className="text-[#555555]">
                     Always open sensitive resources with the <code className="font-mono">O_CLOEXEC</code> flag (or use <code className="font-mono">fcntl(fd, F_SETFD, FD_CLOEXEC)</code>). This ensures file handles are automatically closed during <code className="font-mono">exec()</code>, preventing untrusted child processes from inheriting open database connections or security tokens.
                   </p>
                 </div>
@@ -902,27 +902,27 @@ for (;;) {
             </article>
 
             {/* UNIVERSITY REFERENCES */}
-            <section className="bg-stone-100 border border-stone-200 rounded-2xl p-6 sm:p-8 space-y-4">
-              <h3 className="font-serif font-bold text-stone-900 text-lg flex items-center gap-2">
+            <section className="bg-[#F4F4F5] border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 space-y-4">
+              <h3 className="font-serif font-bold text-[#111111] text-lg flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-orange-600" />
                 University &amp; Professional Reference Standards
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                <div className="bg-white p-4 rounded-xl border border-stone-200">
-                  <h5 className="font-bold text-stone-900">MIT 6.1810 xv6 Operating System</h5>
-                  <p className="text-stone-600 mt-1">Detailed study of UNIX system call table, trap handling, and process scheduling.</p>
+                <div className="bg-white p-4 rounded-xl border border-[#E5E5E5]">
+                  <h5 className="font-bold text-[#111111]">MIT 6.1810 xv6 Operating System</h5>
+                  <p className="text-[#555555] mt-1">Detailed study of UNIX system call table, trap handling, and process scheduling.</p>
                 </div>
-                <div className="bg-white p-4 rounded-xl border border-stone-200">
-                  <h5 className="font-bold text-stone-900">The Linux Programming Interface (TLPI)</h5>
-                  <p className="text-stone-600 mt-1">Michael Kerrisk's authoritative reference for Linux system calls, processes, pipes, and signals.</p>
+                <div className="bg-white p-4 rounded-xl border border-[#E5E5E5]">
+                  <h5 className="font-bold text-[#111111]">The Linux Programming Interface (TLPI)</h5>
+                  <p className="text-[#555555] mt-1">Michael Kerrisk's authoritative reference for Linux system calls, processes, pipes, and signals.</p>
                 </div>
-                <div className="bg-white p-4 rounded-xl border border-stone-200">
-                  <h5 className="font-bold text-stone-900">CMU CS:APP (Bryant &amp; O'Hallaron)</h5>
-                  <p className="text-stone-600 mt-1">Exceptional control flow, signal handling, and robust I/O wrapper functions (Rio).</p>
+                <div className="bg-white p-4 rounded-xl border border-[#E5E5E5]">
+                  <h5 className="font-bold text-[#111111]">CMU CS:APP (Bryant &amp; O'Hallaron)</h5>
+                  <p className="text-[#555555] mt-1">Exceptional control flow, signal handling, and robust I/O wrapper functions (Rio).</p>
                 </div>
-                <div className="bg-white p-4 rounded-xl border border-stone-200">
-                  <h5 className="font-bold text-stone-900">Linux Manual Pages (man-pages)</h5>
-                  <p className="text-stone-600 mt-1">Official POSIX specifications for open(2), read(2), fork(2), execve(2), and waitpid(2).</p>
+                <div className="bg-white p-4 rounded-xl border border-[#E5E5E5]">
+                  <h5 className="font-bold text-[#111111]">Linux Manual Pages (man-pages)</h5>
+                  <p className="text-[#555555] mt-1">Official POSIX specifications for open(2), read(2), fork(2), execve(2), and waitpid(2).</p>
                 </div>
               </div>
             </section>
@@ -932,20 +932,20 @@ for (;;) {
         {/* TAB 2: INTERACTIVE LAB & MINISHELL RUNNER SANDBOX */}
         {activeTab === "interactive-lab" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-4">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <div>
-                  <h3 className="text-xl font-bold font-serif text-stone-900 flex items-center gap-2">
+                  <h3 className="text-xl font-bold font-serif text-[#111111] flex items-center gap-2">
                     <Terminal className="w-5 h-5 text-orange-600" />
                     Capstone MiniShell Runner Sandbox
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                  <p className="text-xs sm:text-sm text-[#555555] mt-1">
                     Simulate compiling and running <code className="font-mono">runner.c</code>, diagnosing process operations with <code className="font-mono">strace</code>, and testing redirection.
                   </p>
                 </div>
                 <button
                   onClick={() => executeTerminalCommand("clear")}
-                  className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 transition"
+                  className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555] transition"
                 >
                   Clear Terminal
                 </button>
@@ -953,7 +953,7 @@ for (;;) {
 
               {/* Command Suggestion Pills */}
               <div className="space-y-2 pt-2">
-                <div className="text-xs font-semibold text-stone-500 uppercase tracking-wider">
+                <div className="text-xs font-semibold text-[#6B6B6B] uppercase tracking-wider">
                   Clickable Lab Exercises:
                 </div>
                 <div className="flex flex-wrap gap-2 text-xs">
@@ -970,7 +970,7 @@ for (;;) {
                     <button
                       key={cmd}
                       onClick={() => executeTerminalCommand(cmd)}
-                      className="px-2.5 py-1 bg-stone-100 hover:bg-orange-100 hover:text-orange-900 border border-stone-300 rounded-md font-mono text-[11px] transition text-stone-800"
+                      className="px-2.5 py-1 bg-[#F4F4F5] hover:bg-orange-100 hover:text-orange-900 border border-[#D4D4D8] rounded-md font-mono text-[11px] transition text-[#111111]"
                     >
                       {cmd}
                     </button>
@@ -979,8 +979,8 @@ for (;;) {
               </div>
 
               {/* Terminal Screen */}
-              <div className="bg-stone-950 text-stone-100 rounded-xl p-4 sm:p-6 font-mono text-xs shadow-inner min-h-[420px] max-h-[600px] overflow-y-auto space-y-4">
-                <div className="text-stone-400 text-[11px] pb-2 border-b border-stone-800 flex justify-between">
+              <div className="bg-[#111111] text-neutral-100 rounded-xl p-4 sm:p-6 font-mono text-xs shadow-inner min-h-[420px] max-h-[600px] overflow-y-auto space-y-4">
+                <div className="text-neutral-400 text-[11px] pb-2 border-b border-[#111111] flex justify-between">
                   <span>engineer@prepspaces:~/module4-syscalls$</span>
                   <span>Linux x86-64 · POSIX.1-2017 · strace 6.5</span>
                 </div>
@@ -999,7 +999,7 @@ for (;;) {
                           ? "text-emerald-300"
                           : item.type === "warning"
                           ? "text-amber-300"
-                          : "text-stone-300"
+                          : "text-neutral-300"
                       }`}
                     >
                       {item.out}
@@ -1021,7 +1021,7 @@ for (;;) {
                     value={customCommand}
                     onChange={(e) => setCustomCommand(e.target.value)}
                     placeholder="Type command (e.g., './runner ls -l', 'strace ...', 'help')..."
-                    className="flex-1 bg-transparent border-none outline-none text-white font-mono text-xs focus:ring-0 placeholder:text-stone-600"
+                    className="flex-1 bg-transparent border-none outline-none text-white font-mono text-xs focus:ring-0 placeholder:text-[#555555]"
                   />
                   <button
                     type="submit"
@@ -1037,13 +1037,13 @@ for (;;) {
 
         {/* TAB 3: CAPSTONE CHECKLIST */}
         {activeTab === "checklist" && (
-          <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6">
-            <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-100 pb-4">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+            <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5] pb-4">
               <div>
-                <h3 className="text-xl font-bold font-serif text-stone-900">
+                <h3 className="text-xl font-bold font-serif text-[#111111]">
                   Capstone Lab Completion Checklist
                 </h3>
-                <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                <p className="text-xs sm:text-sm text-[#555555] mt-1">
                   Complete all 7 practical milestones to master Linux process execution and system call tracing.
                 </p>
               </div>
@@ -1068,7 +1068,7 @@ Timestamp: ${new Date().toISOString()}`;
                     navigator.clipboard.writeText(report);
                     alert("Lab completion report copied to clipboard!");
                   }}
-                  className="flex items-center gap-1.5 px-3 py-1.5 bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold rounded-lg transition"
+                  className="flex items-center gap-1.5 px-3 py-1.5 bg-[#111111] hover:bg-[#262626] text-white text-xs font-semibold rounded-lg transition"
                 >
                   <Copy className="w-3.5 h-3.5" />
                   Copy Report
@@ -1121,7 +1121,7 @@ Timestamp: ${new Date().toISOString()}`;
                   className={`p-4 rounded-xl border flex items-start gap-3 cursor-pointer transition ${
                     checklist[item.key]
                       ? "bg-emerald-50/60 border-emerald-200"
-                      : "bg-stone-50 border-stone-200 hover:bg-stone-100"
+                      : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                   }`}
                 >
                   <div className="pt-0.5">
@@ -1133,10 +1133,10 @@ Timestamp: ${new Date().toISOString()}`;
                     />
                   </div>
                   <div>
-                    <div className={`text-sm font-semibold ${checklist[item.key] ? "text-emerald-950" : "text-stone-900"}`}>
+                    <div className={`text-sm font-semibold ${checklist[item.key] ? "text-emerald-950" : "text-[#111111]"}`}>
                       {item.title}
                     </div>
-                    <p className="text-xs text-stone-600 mt-0.5 leading-relaxed">
+                    <p className="text-xs text-[#555555] mt-0.5 leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
@@ -1148,13 +1148,13 @@ Timestamp: ${new Date().toISOString()}`;
 
         {/* TAB 4: KNOWLEDGE ASSESSMENT */}
         {activeTab === "quiz" && (
-          <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6">
-            <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-100 pb-4">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+            <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5] pb-4">
               <div>
-                <h3 className="text-xl font-bold font-serif text-stone-900">
+                <h3 className="text-xl font-bold font-serif text-[#111111]">
                   Module 4 Knowledge Check (8 Questions)
                 </h3>
-                <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                <p className="text-xs sm:text-sm text-[#555555] mt-1">
                   Validate your understanding of system call boundaries, fork/exec semantics, file descriptors, and shell injection.
                 </p>
               </div>
@@ -1165,7 +1165,7 @@ Timestamp: ${new Date().toISOString()}`;
                   </span>
                   <button
                     onClick={handleResetQuiz}
-                    className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 transition"
+                    className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555] transition"
                   >
                     Retake Quiz
                   </button>
@@ -1187,16 +1187,16 @@ Timestamp: ${new Date().toISOString()}`;
                         ? isCorrect
                           ? "bg-emerald-50/40 border-emerald-300"
                           : "bg-red-50/40 border-red-300"
-                        : "bg-stone-50 border-stone-200"
+                        : "bg-[#FAFAFA] border-[#E5E5E5]"
                     }`}
                   >
-                    <div className="font-bold text-sm text-stone-900 mb-3">
+                    <div className="font-bold text-sm text-[#111111] mb-3">
                       {q.question}
                     </div>
 
                     <div className="space-y-2">
                       {q.options.map((opt, optIdx) => {
-                        let btnStyle = "bg-white border-stone-200 text-stone-700 hover:bg-stone-100";
+                        let btnStyle = "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]";
 
                         if (quizSubmitted) {
                           if (optIdx === q.correctIndex) {
@@ -1204,7 +1204,7 @@ Timestamp: ${new Date().toISOString()}`;
                           } else if (selectedOpt === optIdx) {
                             btnStyle = "bg-red-100 border-red-400 text-red-950 line-through";
                           } else {
-                            btnStyle = "bg-white border-stone-200 text-stone-400 opacity-60";
+                            btnStyle = "bg-white border-[#E5E5E5] text-neutral-400 opacity-60";
                           }
                         } else if (selectedOpt === optIdx) {
                           btnStyle = "bg-orange-100 border-orange-400 text-orange-950 font-bold";
@@ -1227,8 +1227,8 @@ Timestamp: ${new Date().toISOString()}`;
                     </div>
 
                     {quizSubmitted && (
-                      <div className="mt-3 pt-3 border-t border-stone-200/60 text-xs text-stone-600 leading-relaxed">
-                        <strong className="text-stone-800">Explanation: </strong>
+                      <div className="mt-3 pt-3 border-t border-[#E5E5E5]/60 text-xs text-[#555555] leading-relaxed">
+                        <strong className="text-[#111111]">Explanation: </strong>
                         {q.explanation}
                       </div>
                     )}
@@ -1245,7 +1245,7 @@ Timestamp: ${new Date().toISOString()}`;
                   className={`px-6 py-2.5 rounded-xl font-semibold text-xs tracking-wide transition shadow-sm ${
                     Object.keys(quizAnswers).length === quizQuestions.length
                       ? "bg-orange-600 hover:bg-orange-500 text-white cursor-pointer"
-                      : "bg-stone-300 text-stone-500 cursor-not-allowed"
+                      : "bg-[#D4D4D8] text-[#6B6B6B] cursor-not-allowed"
                   }`}
                 >
                   {Object.keys(quizAnswers).length === quizQuestions.length
@@ -1258,16 +1258,16 @@ Timestamp: ${new Date().toISOString()}`;
         )}
 
         {/* Footer Navigation Bar */}
-        <section className="bg-white rounded-2xl border border-stone-200 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/os/systems-programming")}
-            className="flex items-center gap-2 text-xs font-semibold text-stone-700 hover:text-stone-900 transition"
+            className="flex items-center gap-2 text-xs font-semibold text-[#555555] hover:text-[#111111] transition"
           >
             <ArrowLeft className="w-4 h-4" />
             Previous: Module 3 (C &amp; Systems Programming)
           </button>
 
-          <div className="text-xs text-stone-500 font-medium">
+          <div className="text-xs text-[#6B6B6B] font-medium">
             Module 4 of 13 · PrepSpaces Operating Systems Master Course
           </div>
 

@@ -1,6 +1,7 @@
 import React from "react";
 import { Link, useParams } from "react-router-dom";
-import Logo from "../Componets/Logo";
+import SiteHeader from "../Componets/SiteHeader";
+import SiteFooter from "../Componets/SiteFooter";
 import NotFound from "./NotFound";
 import {
   CONCEPT_CATEGORIES,
@@ -9,7 +10,8 @@ import {
 } from "../data/conceptsIndex";
 import { BRAND_INFO } from "../data/seoContent";
 import { getRelatedGuidesForTopic } from "../utils/interviewParams";
-import { ArrowLeft, ArrowRight, BookOpen, Clock, Layers, Mic } from "lucide-react";
+import { ArrowRight, BookOpen, Clock } from "lucide-react";
+import { renderInlineText } from "../utils/renderInlineFormatting";
 
 export default function ConceptCategoryHub() {
   const { category } = useParams();
@@ -22,124 +24,94 @@ export default function ConceptCategoryHub() {
   const concepts = getConceptsByCategory(cat.id);
   const relatedGuides = getRelatedGuidesForTopic(cat.id);
   const otherCategories = CONCEPT_CATEGORIES.filter((c) => c.id !== cat.id);
+  const isConceptsOnly = cat.id === "java";
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#1c1917] flex flex-col antialiased font-sans selection:bg-[#f97316] selection:text-white overflow-x-clip">
-      <header className="sticky top-0 z-30 border-b border-[#e7e3da] bg-[#f6f4ee]/90 backdrop-blur-xl px-3 sm:px-6 md:px-10 py-3">
-        <div className="mx-auto max-w-6xl flex items-center justify-between gap-2 sm:gap-3">
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-            <Link
-              to="/concepts"
-              aria-label="Back to All Concepts"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#e7e3da] bg-white px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-stone-700 hover:border-orange-300 hover:text-[#ea580c] transition shadow-2xs shrink-0 whitespace-nowrap"
-            >
-              <ArrowLeft size={14} />
-              <span className="hidden sm:inline">All Concepts</span>
-            </Link>
-            <Link to="/" aria-label="PrepSpaces Home" className="shrink-0">
-              <Logo size="sm" suffix={cat.shortTitle} />
-            </Link>
-          </div>
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col antialiased font-sans selection:bg-[#FF6B2C]/20 selection:text-[#111111] overflow-x-clip">
+      <SiteHeader ctaId={`concept_hub_header_${cat.id}`} />
 
-          <nav aria-label="Topic hub navigation" className="flex items-center gap-2 sm:gap-3 text-xs font-semibold shrink-0">
-            <Link to={cat.companionCourse.route} className="hidden md:inline text-stone-600 hover:text-[#ea580c] px-2.5 py-1.5">
-              Full Course
-            </Link>
-            <Link
-              to="/ai-interview"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-3 sm:px-3.5 py-1.5 sm:py-2 font-bold text-white transition shrink-0 whitespace-nowrap"
-            >
-              <Mic size={14} className="shrink-0" />
-              <span className="sm:hidden">Interview</span>
-              <span className="hidden sm:inline">AI Interview</span>
-            </Link>
-          </nav>
-        </div>
-      </header>
-
-      <main className="mx-auto w-full max-w-6xl px-4 sm:px-6 md:px-10 py-8 sm:py-12 space-y-10">
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-stone-500">
-          <Link to="/" className="font-semibold text-[#ea580c] hover:underline">Home</Link>
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8 ps-page-enter">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-[14px] text-[#555555]">
+          <Link to="/" className="font-semibold text-[#C2410C] hover:underline">Home</Link>
           <span aria-hidden="true">/</span>
-          <Link to="/concepts" className="font-semibold text-[#ea580c] hover:underline">Concepts</Link>
+          <Link to="/concepts" className="font-semibold text-[#C2410C] hover:underline">Concepts</Link>
           <span aria-hidden="true">/</span>
-          <span className="font-semibold text-stone-800">{cat.shortTitle}</span>
+          <span className="font-semibold text-[#111111]">{cat.shortTitle}</span>
         </nav>
 
-        <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-10 shadow-2xs space-y-5">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-[#ea580c]">
-            <Layers size={13} />
-            <span>Topic Hub • {concepts.length} Published Concepts</span>
+        {/* Compact hero sized to content (no half-empty right side) */}
+        <section className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-2xs grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="lg:col-span-8 space-y-3">
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#111111]">
+              {cat.title}
+            </h1>
+            <p className="text-base leading-relaxed text-[#555555]">
+              {cat.description}
+            </p>
+            {isConceptsOnly && (
+              <p className="text-[14px] font-medium text-[#555555]">
+                Java is currently a concepts-only hub.
+              </p>
+            )}
+            <p className="text-[14px] text-[#555555]">
+              Last updated: {BRAND_INFO.lastUpdated}
+              {BRAND_INFO.reviewerAttribution ? ` · ${BRAND_INFO.reviewerAttribution}` : ""}
+            </p>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#18181b]">
-            {cat.title}
-          </h1>
-
-          <p className="max-w-3xl text-sm sm:text-base leading-relaxed text-stone-600">
-            {cat.description}
-          </p>
-
-          {/* TODO(editorial): Replace generic engineering-team attribution with named reviewer credentials when supplied. */}
-          <p className="text-[11px] font-mono text-stone-500">
-            Last updated: {BRAND_INFO.lastUpdated} &bull; {BRAND_INFO.reviewerAttribution}
-          </p>
-
-          <div className="flex flex-wrap gap-3 pt-2">
+          <div className="lg:col-span-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 space-y-3">
+            <div className="text-[14px] font-semibold text-[#555555]">
+              <strong className="text-[#111111] text-lg">{concepts.length}</strong> concept lessons
+            </div>
             <Link
               to={cat.companionCourse.route}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#18181b] hover:bg-stone-800 px-5 py-2.5 text-xs font-bold text-white transition"
+              className="inline-flex w-full min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#111111] hover:bg-[#262626] px-4 py-2 text-[14px] font-bold text-white transition-colors"
             >
-              <BookOpen size={15} />
-              <span>Explore {cat.companionCourse.title}</span>
-              <ArrowRight size={14} />
-            </Link>
-            <Link
-              to="/ai-interview"
-              className="inline-flex items-center gap-2 rounded-xl border border-[#e7e3da] bg-[#faf8f4] hover:border-orange-300 px-5 py-2.5 text-xs font-bold text-stone-800 transition"
-            >
-              <Mic size={15} className="text-[#ea580c]" />
-              <span>Practice {cat.shortTitle} Mock Interview</span>
+              <BookOpen size={15} aria-hidden="true" />
+              <span>Open companion track</span>
             </Link>
           </div>
         </section>
 
-        {/* Concept Cluster Cards */}
+        {/* Concept Cards */}
         <section aria-labelledby="category-concepts-list" className="space-y-4">
-          <h2 id="category-concepts-list" className="text-xl sm:text-2xl font-extrabold text-[#18181b]">
+          <h2 id="category-concepts-list" className="text-2xl font-extrabold text-[#111111]">
             Concepts in {cat.shortTitle}
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
             {concepts.map((c, idx) => (
               <article
                 key={c.route}
-                className="rounded-3xl border border-[#e7e3da] bg-white p-6 shadow-2xs flex flex-col justify-between hover:border-orange-300 transition"
+                className="flex h-full flex-col justify-between rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-2xs ps-card-interactive hover:border-[#D4D4D8]"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="rounded-full bg-orange-50 border border-orange-200 px-2.5 py-0.5 text-[10px] font-mono font-bold uppercase text-[#ea580c]">
-                      Concept {String(idx + 1).padStart(2, "0")} • {c.subcategory}
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2 text-[13px] text-[#555555]">
+                    <span className="font-semibold text-[#C2410C]">
+                      Concept {String(idx + 1).padStart(2, "0")} · {c.subcategory}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[11px] text-stone-500">
-                      <Clock size={12} />
+                    <span className="inline-flex items-center gap-1">
+                      <Clock size={13} aria-hidden="true" />
                       <span>{c.readTime}</span>
                     </span>
                   </div>
-                  <h3 className="text-lg font-extrabold text-[#18181b] leading-snug">
-                    <Link to={c.route} className="hover:text-[#ea580c] transition">
-                      {c.title}
+                  <h3 className="text-lg font-bold text-[#111111] leading-snug">
+                    <Link to={c.route} className="hover:text-[#C2410C] transition-colors">
+                      {renderInlineText(c.title)}
                     </Link>
                   </h3>
-                  <p className="mt-2.5 text-xs sm:text-sm text-stone-600 leading-relaxed">
-                    {c.description}
+                  <p className="text-[15px] text-[#555555] leading-relaxed">
+                    {renderInlineText(c.description)}
                   </p>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between text-xs font-bold">
-                  <span className="text-stone-400 font-mono">{c.difficulty}</span>
-                  <Link to={c.route} className="inline-flex items-center gap-1 text-[#ea580c] hover:underline">
-                    <span>Open Lesson</span>
-                    <ArrowRight size={14} />
+                <div className="mt-5 pt-4 border-t border-[#E5E5E5] flex items-center justify-between text-[14px]">
+                  <span className="text-[#555555] font-medium">{c.difficulty}</span>
+                  <Link
+                    to={c.route}
+                    className="inline-flex items-center gap-1 font-bold text-[#C2410C] hover:underline"
+                  >
+                    <span>Read concept</span>
+                    <ArrowRight size={14} aria-hidden="true" />
                   </Link>
                 </div>
               </article>
@@ -147,34 +119,36 @@ export default function ConceptCategoryHub() {
           </div>
         </section>
 
-        {/* Other Topic Hubs & Guides */}
-        <section className="space-y-4">
-          {relatedGuides.length > 0 && (
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 shadow-2xs space-y-3">
-              <h2 className="text-lg font-extrabold text-[#18181b]">
-                Recommended {cat.shortTitle} Interview Guides
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                {relatedGuides.map((g) => (
-                  <Link
-                    key={g.slug}
-                    to={g.route}
-                    className="flex items-center justify-between gap-2 rounded-xl border border-stone-200/80 bg-[#faf8f4] hover:border-orange-300 px-4 py-3 text-xs font-bold text-stone-800 transition"
-                  >
-                    <span>{g.title}</span>
-                    <ArrowRight size={13} className="shrink-0 text-[#ea580c]" />
-                  </Link>
-                ))}
-              </div>
+        {/* Related Prep Guides */}
+        {relatedGuides.length > 0 && (
+          <section className="rounded-2xl border border-[#E5E5E5] bg-white p-6 space-y-3">
+            <h2 className="text-lg font-extrabold text-[#111111]">
+              Related prep guides
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {relatedGuides.map((g) => (
+                <Link
+                  key={g.slug}
+                  to={g.route}
+                  className="flex items-center justify-between gap-2 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:border-[#C2410C] px-4 py-3 text-[14px] font-semibold text-[#111111] transition-colors"
+                >
+                  <span>{g.title}</span>
+                  <ArrowRight size={14} className="shrink-0 text-[#C2410C]" aria-hidden="true" />
+                </Link>
+              ))}
             </div>
-          )}
-          <h2 className="text-lg font-extrabold text-[#18181b]">Browse Other Engineering Topics</h2>
-          <div className="flex flex-wrap gap-2.5">
+          </section>
+        )}
+
+        {/* Other Hubs */}
+        <section className="space-y-3">
+          <h2 className="text-lg font-extrabold text-[#111111]">Other concept hubs</h2>
+          <div className="flex flex-wrap gap-2">
             {otherCategories.map((other) => (
               <Link
                 key={other.id}
                 to={other.route}
-                className="rounded-xl border border-[#e7e3da] bg-white hover:border-orange-300 px-4 py-2 text-xs font-bold text-stone-700 transition"
+                className="rounded-xl border border-[#D4D4D8] bg-white hover:border-[#C2410C] px-3.5 py-2 text-[14px] font-semibold text-[#111111] transition-colors"
               >
                 {other.shortTitle}
               </Link>
@@ -183,17 +157,7 @@ export default function ConceptCategoryHub() {
         </section>
       </main>
 
-      <footer className="mt-auto border-t border-[#e7e3da] px-4 sm:px-6 md:px-10 py-6">
-        <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
-          <span>© {new Date().getFullYear()} PrepSpaces • {BRAND_INFO.tagline}</span>
-          <div className="flex flex-wrap items-center gap-3 font-medium">
-            <Link to="/" className="hover:text-[#ea580c]">Home</Link>
-            <Link to="/concepts" className="hover:text-[#ea580c]">Concepts</Link>
-            <Link to="/learning" className="hover:text-[#ea580c]">Courses</Link>
-            <Link to="/ai-interview" className="hover:text-[#ea580c]">AI Interview</Link>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

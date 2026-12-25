@@ -92,20 +92,20 @@ export function AutoregressiveGenerationSimulator() {
   };
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-sm">
-      <div className="flex items-center justify-between border-b border-stone-100 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-sm">
+      <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3 mb-4">
         <div className="flex items-center gap-2">
           <div className="p-2 rounded-xl bg-orange-100 text-orange-700">
             <Zap size={18} />
           </div>
           <div>
-            <h3 className="text-base font-bold text-stone-900">Autoregressive Generation & Decoding Simulator</h3>
-            <p className="text-xs text-stone-500">Tune Temperature, Top-K, and Top-P to observe real-time candidate probability shifts</p>
+            <h3 className="text-base font-bold text-[#111111]">Autoregressive Generation & Decoding Simulator</h3>
+            <p className="text-xs text-[#6B6B6B]">Tune Temperature, Top-K, and Top-P to observe real-time candidate probability shifts</p>
           </div>
         </div>
         <button
           onClick={handleReset}
-          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-stone-100 text-stone-600 hover:bg-stone-200 transition"
+          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5] transition"
         >
           <RotateCcw size={13} />
           Reset
@@ -113,9 +113,9 @@ export function AutoregressiveGenerationSimulator() {
       </div>
 
       {/* Controls Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-stone-50 border border-stone-200 mb-5 text-xs">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] mb-5 text-xs">
         <div>
-          <div className="flex justify-between font-semibold text-stone-700 mb-1">
+          <div className="flex justify-between font-semibold text-[#555555] mb-1">
             <span>Temperature (T):</span>
             <span className="font-mono text-orange-600 font-bold">{temperature.toFixed(2)}</span>
           </div>
@@ -128,14 +128,14 @@ export function AutoregressiveGenerationSimulator() {
             onChange={(e) => setTemperature(parseFloat(e.target.value))}
             className="w-full accent-orange-600 cursor-pointer"
           />
-          <div className="flex justify-between text-[10px] text-stone-400 mt-0.5">
+          <div className="flex justify-between text-[10px] text-neutral-400 mt-0.5">
             <span>0.1 (Focused / Greedy)</span>
             <span>2.0 (Creative / Random)</span>
           </div>
         </div>
 
         <div>
-          <div className="flex justify-between font-semibold text-stone-700 mb-1">
+          <div className="flex justify-between font-semibold text-[#555555] mb-1">
             <span>Top-K Cutoff:</span>
             <span className="font-mono text-orange-600 font-bold">{topK}</span>
           </div>
@@ -148,14 +148,14 @@ export function AutoregressiveGenerationSimulator() {
             onChange={(e) => setTopK(parseInt(e.target.value))}
             className="w-full accent-orange-600 cursor-pointer"
           />
-          <div className="flex justify-between text-[10px] text-stone-400 mt-0.5">
+          <div className="flex justify-between text-[10px] text-neutral-400 mt-0.5">
             <span>1 (Strictly Greedy)</span>
             <span>6 (Broad Candidate Set)</span>
           </div>
         </div>
 
         <div>
-          <div className="flex justify-between font-semibold text-stone-700 mb-1">
+          <div className="flex justify-between font-semibold text-[#555555] mb-1">
             <span>Top-P (Nucleus):</span>
             <span className="font-mono text-orange-600 font-bold">{topP.toFixed(2)}</span>
           </div>
@@ -168,7 +168,7 @@ export function AutoregressiveGenerationSimulator() {
             onChange={(e) => setTopP(parseFloat(e.target.value))}
             className="w-full accent-orange-600 cursor-pointer"
           />
-          <div className="flex justify-between text-[10px] text-stone-400 mt-0.5">
+          <div className="flex justify-between text-[10px] text-neutral-400 mt-0.5">
             <span>0.2 (High Mass Only)</span>
             <span>1.0 (Full Distribution)</span>
           </div>
@@ -176,8 +176,8 @@ export function AutoregressiveGenerationSimulator() {
       </div>
 
       {/* Generated Sequence Display */}
-      <div className="mb-5 p-4 rounded-xl bg-stone-900 text-stone-100 font-mono text-sm leading-relaxed">
-        <div className="text-[11px] uppercase tracking-wider text-stone-400 font-bold mb-2 flex items-center justify-between">
+      <div className="mb-5 p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-sm leading-relaxed">
+        <div className="text-[11px] uppercase tracking-wider text-neutral-400 font-bold mb-2 flex items-center justify-between">
           <span>Active Context Sequence ({generatedTokens.length} tokens):</span>
           <span className="text-orange-400">Autoregressive State</span>
         </div>
@@ -186,7 +186,7 @@ export function AutoregressiveGenerationSimulator() {
             <span
               key={idx}
               className={`px-2 py-0.5 rounded text-xs ${
-                idx < 3 ? "bg-stone-800 text-stone-300 border border-stone-700" : "bg-orange-600/30 text-orange-300 border border-orange-500/50"
+                idx < 3 ? "bg-[#262626] text-neutral-300 border border-[#3F3F46]" : "bg-orange-600/30 text-orange-300 border border-orange-500/50"
               }`}
             >
               {t}
@@ -198,20 +198,20 @@ export function AutoregressiveGenerationSimulator() {
 
       {/* Candidate Probabilities Distribution Bar Chart */}
       <div className="space-y-2 mb-5">
-        <div className="text-xs font-bold text-stone-700 flex justify-between">
+        <div className="text-xs font-bold text-[#555555] flex justify-between">
           <span>Candidate Next Tokens (Ranked by Post-Filter Probability):</span>
-          <span className="text-stone-500 font-normal">{distribution.length} eligible candidates in nucleus</span>
+          <span className="text-[#6B6B6B] font-normal">{distribution.length} eligible candidates in nucleus</span>
         </div>
         {distribution.map((item, idx) => (
           <div key={idx} className="flex items-center gap-3 text-xs">
-            <span className="w-24 font-mono font-semibold text-stone-800 text-right">{item.token}</span>
-            <div className="flex-1 bg-stone-100 rounded-full h-4 overflow-hidden relative border border-stone-200">
+            <span className="w-24 font-mono font-semibold text-[#111111] text-right">{item.token}</span>
+            <div className="flex-1 bg-[#F4F4F5] rounded-full h-4 overflow-hidden relative border border-[#E5E5E5]">
               <div
                 className="bg-gradient-to-r from-orange-500 to-amber-500 h-full rounded-full transition-all duration-300"
                 style={{ width: `${item.normalizedProb * 100}%` }}
               />
             </div>
-            <span className="w-14 font-mono font-bold text-stone-700 text-right">
+            <span className="w-14 font-mono font-bold text-[#555555] text-right">
               {(item.normalizedProb * 100).toFixed(1)}%
             </span>
           </div>
@@ -256,14 +256,14 @@ export function KVCacheMemoryCalculator() {
   }, [layers, batchSize, seqLength, kvHeads, headDim, bytesPerElem]);
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-sm">
-      <div className="flex items-center gap-2 border-b border-stone-100 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-sm">
+      <div className="flex items-center gap-2 border-b border-[#E5E5E5] pb-3 mb-4">
         <div className="p-2 rounded-xl bg-amber-100 text-amber-700">
           <HardDrive size={18} />
         </div>
         <div>
-          <h3 className="text-base font-bold text-stone-900">KV-Cache Memory & Architecture Calculator</h3>
-          <p className="text-xs text-stone-500">Calculate exact GPU VRAM consumed by Key-Value caching across sequence length & batch size</p>
+          <h3 className="text-base font-bold text-[#111111]">KV-Cache Memory & Architecture Calculator</h3>
+          <p className="text-xs text-[#6B6B6B]">Calculate exact GPU VRAM consumed by Key-Value caching across sequence length & batch size</p>
         </div>
       </div>
 
@@ -271,7 +271,7 @@ export function KVCacheMemoryCalculator() {
         {/* Sliders Column */}
         <div className="space-y-3.5 text-xs">
           <div>
-            <div className="flex justify-between font-semibold text-stone-700 mb-1">
+            <div className="flex justify-between font-semibold text-[#555555] mb-1">
               <span>Transformer Layers (L):</span>
               <span className="font-mono text-orange-600 font-bold">{layers}</span>
             </div>
@@ -287,7 +287,7 @@ export function KVCacheMemoryCalculator() {
           </div>
 
           <div>
-            <div className="flex justify-between font-semibold text-stone-700 mb-1">
+            <div className="flex justify-between font-semibold text-[#555555] mb-1">
               <span>Concurrent Batch Size (B):</span>
               <span className="font-mono text-orange-600 font-bold">{batchSize} users</span>
             </div>
@@ -303,7 +303,7 @@ export function KVCacheMemoryCalculator() {
           </div>
 
           <div>
-            <div className="flex justify-between font-semibold text-stone-700 mb-1">
+            <div className="flex justify-between font-semibold text-[#555555] mb-1">
               <span>Sequence Length (T tokens):</span>
               <span className="font-mono text-orange-600 font-bold">{seqLength.toLocaleString()}</span>
             </div>
@@ -320,11 +320,11 @@ export function KVCacheMemoryCalculator() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <div>
-              <label className="block font-semibold text-stone-700 mb-1">Attention Scheme:</label>
+              <label className="block font-semibold text-[#555555] mb-1">Attention Scheme:</label>
               <select
                 value={kvHeads}
                 onChange={(e) => setKvHeads(parseInt(e.target.value))}
-                className="w-full px-2 py-1.5 border border-stone-300 rounded-lg bg-stone-50 text-xs font-mono"
+                className="w-full px-2 py-1.5 border border-[#D4D4D8] rounded-lg bg-[#FAFAFA] text-xs font-mono"
               >
                 <option value={32}>MHA (32 KV Heads)</option>
                 <option value={8}>GQA (8 KV Heads - Llama 3)</option>
@@ -333,11 +333,11 @@ export function KVCacheMemoryCalculator() {
               </select>
             </div>
             <div>
-              <label className="block font-semibold text-stone-700 mb-1">Precision (S):</label>
+              <label className="block font-semibold text-[#555555] mb-1">Precision (S):</label>
               <select
                 value={bytesPerElem}
                 onChange={(e) => setBytesPerElem(parseInt(e.target.value))}
-                className="w-full px-2 py-1.5 border border-stone-300 rounded-lg bg-stone-50 text-xs font-mono"
+                className="w-full px-2 py-1.5 border border-[#D4D4D8] rounded-lg bg-[#FAFAFA] text-xs font-mono"
               >
                 <option value={4}>FP32 (4 bytes)</option>
                 <option value={2}>FP16 / BF16 (2 bytes)</option>
@@ -348,23 +348,23 @@ export function KVCacheMemoryCalculator() {
         </div>
 
         {/* Results Card */}
-        <div className="flex flex-col justify-between p-4 rounded-xl bg-stone-900 text-white font-mono">
+        <div className="flex flex-col justify-between p-4 rounded-xl bg-[#111111] text-white font-mono">
           <div>
-            <div className="text-[11px] uppercase tracking-wider text-stone-400 font-bold mb-3">
+            <div className="text-[11px] uppercase tracking-wider text-neutral-400 font-bold mb-3">
               Calculated Memory Demand
             </div>
             <div className="text-3xl font-black text-amber-400 mb-1">
               {calculation.gib >= 1.0 ? `${calculation.gib.toFixed(2)} GiB` : `${calculation.mib.toFixed(1)} MiB`}
             </div>
-            <div className="text-[11px] text-stone-400">
+            <div className="text-[11px] text-neutral-400">
               Total Raw Bytes: {calculation.totalBytes.toLocaleString()} bytes
             </div>
           </div>
 
-          <div className="border-t border-stone-800 pt-3 mt-4 space-y-2 text-xs">
+          <div className="border-t border-[#111111] pt-3 mt-4 space-y-2 text-xs">
             <div className="flex justify-between">
-              <span className="text-stone-400">Equivalent Standard MHA (32 heads):</span>
-              <span className="text-stone-200">{calculation.mhaGib.toFixed(2)} GiB</span>
+              <span className="text-neutral-400">Equivalent Standard MHA (32 heads):</span>
+              <span className="text-neutral-200">{calculation.mhaGib.toFixed(2)} GiB</span>
             </div>
             <div className="flex justify-between font-bold">
               <span className="text-emerald-400">VRAM Savings via GQA:</span>
@@ -372,9 +372,9 @@ export function KVCacheMemoryCalculator() {
             </div>
           </div>
 
-          <div className="mt-4 p-2.5 rounded-lg bg-stone-800/80 border border-stone-700/80 text-[10px] text-stone-300 leading-relaxed font-mono">
+          <div className="mt-4 p-2.5 rounded-lg bg-[#262626]/80 border border-[#3F3F46]/80 text-[10px] text-neutral-300 leading-relaxed font-mono">
             Formula: M_KV = 2 * L * B * T * H_KV * d_k * S (Bytes)
-            <div className="mt-1 text-stone-400 font-sans">
+            <div className="mt-1 text-neutral-400 font-sans">
               Notice: Doubling sequence length from 8K to 16K doubles KV memory linearly (O(T)), while batch size scales linearly (O(B)).
             </div>
           </div>
@@ -416,14 +416,14 @@ export function ModelParameterAndMemoryExplorer() {
   }, [current]);
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-sm">
-      <div className="flex items-center gap-2 border-b border-stone-100 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-sm">
+      <div className="flex items-center gap-2 border-b border-[#E5E5E5] pb-3 mb-4">
         <div className="p-2 rounded-xl bg-orange-100 text-orange-700">
           <Cpu size={18} />
         </div>
         <div>
-          <h3 className="text-base font-bold text-stone-900">Dense vs MoE Parameter & Storage Matrix</h3>
-          <p className="text-xs text-stone-500">Explore parameter allocations, quantization storage, training VRAM, and 6ND compute</p>
+          <h3 className="text-base font-bold text-[#111111]">Dense vs MoE Parameter & Storage Matrix</h3>
+          <p className="text-xs text-[#6B6B6B]">Explore parameter allocations, quantization storage, training VRAM, and 6ND compute</p>
         </div>
       </div>
 
@@ -435,7 +435,7 @@ export function ModelParameterAndMemoryExplorer() {
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
               selectedArch === key
                 ? "bg-orange-600 text-white shadow-xs"
-                : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
             }`}
           >
             {item.name}
@@ -444,41 +444,41 @@ export function ModelParameterAndMemoryExplorer() {
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
-        <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 text-center">
-          <div className="text-[10px] text-stone-500 uppercase font-bold">Total Parameters</div>
-          <div className="text-xl font-black text-stone-900 font-mono mt-0.5">{current.totalParams}B</div>
-          <div className="text-[10px] text-stone-400">{current.type}</div>
+        <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
+          <div className="text-[10px] text-[#6B6B6B] uppercase font-bold">Total Parameters</div>
+          <div className="text-xl font-black text-[#111111] font-mono mt-0.5">{current.totalParams}B</div>
+          <div className="text-[10px] text-neutral-400">{current.type}</div>
         </div>
-        <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 text-center">
-          <div className="text-[10px] text-stone-500 uppercase font-bold">Active Tokens FLOPs</div>
+        <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
+          <div className="text-[10px] text-[#6B6B6B] uppercase font-bold">Active Tokens FLOPs</div>
           <div className="text-xl font-black text-orange-600 font-mono mt-0.5">{current.activeParams}B</div>
-          <div className="text-[10px] text-stone-400">Activated Per Token</div>
+          <div className="text-[10px] text-neutral-400">Activated Per Token</div>
         </div>
-        <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 text-center">
-          <div className="text-[10px] text-stone-500 uppercase font-bold">FP16 Weight VRAM</div>
-          <div className="text-xl font-black text-stone-900 font-mono mt-0.5">{memory.fp16Gb.toFixed(1)} GB</div>
-          <div className="text-[10px] text-stone-400">Inference Baseline</div>
+        <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
+          <div className="text-[10px] text-[#6B6B6B] uppercase font-bold">FP16 Weight VRAM</div>
+          <div className="text-xl font-black text-[#111111] font-mono mt-0.5">{memory.fp16Gb.toFixed(1)} GB</div>
+          <div className="text-[10px] text-neutral-400">Inference Baseline</div>
         </div>
-        <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 text-center">
-          <div className="text-[10px] text-stone-500 uppercase font-bold">INT4 Quantized</div>
+        <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
+          <div className="text-[10px] text-[#6B6B6B] uppercase font-bold">INT4 Quantized</div>
           <div className="text-xl font-black text-emerald-600 font-mono mt-0.5">{memory.int4Gb.toFixed(1)} GB</div>
-          <div className="text-[10px] text-stone-400">Edge / Consumer Fit</div>
+          <div className="text-[10px] text-neutral-400">Edge / Consumer Fit</div>
         </div>
       </div>
 
       {/* Memory Breakdown Bar */}
-      <div className="p-4 rounded-xl bg-stone-900 text-white text-xs font-mono space-y-2.5">
-        <div className="flex justify-between border-b border-stone-800 pb-2">
-          <span className="text-stone-400">Architecture Specification:</span>
+      <div className="p-4 rounded-xl bg-[#111111] text-white text-xs font-mono space-y-2.5">
+        <div className="flex justify-between border-b border-[#111111] pb-2">
+          <span className="text-neutral-400">Architecture Specification:</span>
           <span className="text-amber-400 font-bold">{current.layers} Layers | {current.dModel} Hidden Dim</span>
         </div>
         <div className="flex justify-between">
-          <span className="text-stone-400">Training VRAM Required (Weights + Grads + AdamW):</span>
+          <span className="text-neutral-400">Training VRAM Required (Weights + Grads + AdamW):</span>
           <span className="text-red-400 font-bold">~{memory.trainVramGb.toFixed(0)} GB (Requires Cluster Distributed Sharding)</span>
         </div>
         <div className="flex justify-between">
-          <span className="text-stone-400">Training Compute for 15T Tokens (6ND rule):</span>
-          <span className="text-stone-200">{memory.trainingFlops.toExponential(2)} FLOPs</span>
+          <span className="text-neutral-400">Training Compute for 15T Tokens (6ND rule):</span>
+          <span className="text-neutral-200">{memory.trainingFlops.toExponential(2)} FLOPs</span>
         </div>
       </div>
     </div>
@@ -506,22 +506,22 @@ export function BpeTokenizerVisualizer() {
   const currentStep = mergeHistory[Math.min(mergeStep, mergeHistory.length - 1)];
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-sm">
-      <div className="flex items-center justify-between border-b border-stone-100 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-sm">
+      <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3 mb-4">
         <div className="flex items-center gap-2">
           <div className="p-2 rounded-xl bg-amber-100 text-amber-700">
             <Code2 size={18} />
           </div>
           <div>
-            <h3 className="text-base font-bold text-stone-900">Byte Pair Encoding (BPE) Merge Visualizer</h3>
-            <p className="text-xs text-stone-500">Step through BPE pair merging from individual characters to compressed subword tokens</p>
+            <h3 className="text-base font-bold text-[#111111]">Byte Pair Encoding (BPE) Merge Visualizer</h3>
+            <p className="text-xs text-[#6B6B6B]">Step through BPE pair merging from individual characters to compressed subword tokens</p>
           </div>
         </div>
         <div className="flex gap-1.5">
           <button
             disabled={mergeStep === 0}
             onClick={() => setMergeStep((s) => Math.max(0, s - 1))}
-            className="px-2.5 py-1 text-xs rounded bg-stone-100 disabled:opacity-40 font-semibold"
+            className="px-2.5 py-1 text-xs rounded bg-[#F4F4F5] disabled:opacity-40 font-semibold"
           >
             Prev
           </button>
@@ -536,7 +536,7 @@ export function BpeTokenizerVisualizer() {
       </div>
 
       <div className="mb-4">
-        <label className="block text-xs font-semibold text-stone-700 mb-1">Input Sample Text:</label>
+        <label className="block text-xs font-semibold text-[#555555] mb-1">Input Sample Text:</label>
         <input
           type="text"
           value={inputText}
@@ -544,12 +544,12 @@ export function BpeTokenizerVisualizer() {
             setInputText(e.target.value);
             setMergeStep(0);
           }}
-          className="w-full px-3 py-2 border border-stone-300 rounded-xl text-xs font-mono bg-stone-50"
+          className="w-full px-3 py-2 border border-[#D4D4D8] rounded-xl text-xs font-mono bg-[#FAFAFA]"
         />
       </div>
 
-      <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 mb-4">
-        <div className="text-xs font-bold text-stone-700 mb-2 flex justify-between">
+      <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] mb-4">
+        <div className="text-xs font-bold text-[#555555] mb-2 flex justify-between">
           <span>Merge Step {currentStep.step} of 4:</span>
           <span className="text-orange-600">{currentStep.desc}</span>
         </div>
@@ -560,14 +560,14 @@ export function BpeTokenizerVisualizer() {
               className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold border transition ${
                 tok.startsWith("[") || tok.length > 2
                   ? "bg-orange-100 text-orange-800 border-orange-300"
-                  : "bg-white text-stone-800 border-stone-200"
+                  : "bg-white text-[#111111] border-[#E5E5E5]"
               }`}
             >
               {tok === " " ? "<space>" : tok}
             </span>
           ))}
         </div>
-        <div className="mt-3 text-[11px] text-stone-500 flex justify-between">
+        <div className="mt-3 text-[11px] text-[#6B6B6B] flex justify-between">
           <span>Token Count: {currentStep.tokens.length}</span>
           <span>Compression: {((1 - currentStep.tokens.length / Math.max(1, inputText.length)) * 100).toFixed(0)}% space reduction</span>
         </div>
@@ -591,24 +591,24 @@ export function ContextBudgetExplorer() {
   const isOverflow = headroom < 0;
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-sm">
-      <div className="flex items-center gap-2 border-b border-stone-100 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-sm">
+      <div className="flex items-center gap-2 border-b border-[#E5E5E5] pb-3 mb-4">
         <div className="p-2 rounded-xl bg-orange-100 text-orange-700">
           <Sliders size={18} />
         </div>
         <div>
-          <h3 className="text-base font-bold text-stone-900">LLM Context Window Budget Manager</h3>
-          <p className="text-xs text-stone-500">Partition dynamic token budgets across system prompt, history, RAG chunks, and output headroom</p>
+          <h3 className="text-base font-bold text-[#111111]">LLM Context Window Budget Manager</h3>
+          <p className="text-xs text-[#6B6B6B]">Partition dynamic token budgets across system prompt, history, RAG chunks, and output headroom</p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs mb-4">
         <div>
-          <label className="block font-semibold text-stone-700 mb-1">Model Context Window Ceiling:</label>
+          <label className="block font-semibold text-[#555555] mb-1">Model Context Window Ceiling:</label>
           <select
             value={contextLimit}
             onChange={(e) => setContextLimit(parseInt(e.target.value))}
-            className="w-full px-3 py-1.5 border border-stone-300 rounded-lg bg-stone-50 font-mono text-xs"
+            className="w-full px-3 py-1.5 border border-[#D4D4D8] rounded-lg bg-[#FAFAFA] font-mono text-xs"
           >
             <option value={8192}>8,192 Tokens (Legacy / Small)</option>
             <option value={16384}>16,384 Tokens</option>
@@ -618,7 +618,7 @@ export function ContextBudgetExplorer() {
         </div>
 
         <div>
-          <div className="flex justify-between font-semibold text-stone-700 mb-1">
+          <div className="flex justify-between font-semibold text-[#555555] mb-1">
             <span>Retrieved Documents (RAG):</span>
             <span className="font-mono text-orange-600 font-bold">{ragContext.toLocaleString()} tokens</span>
           </div>
@@ -636,14 +636,14 @@ export function ContextBudgetExplorer() {
 
       {/* Stacked Progress Bar */}
       <div className="mb-4">
-        <div className="w-full bg-stone-100 h-6 rounded-xl overflow-hidden flex border border-stone-200">
-          <div style={{ width: `${Math.min(100, (systemPrompt / contextLimit) * 100)}%` }} className="bg-stone-500" title="System Prompt" />
+        <div className="w-full bg-[#F4F4F5] h-6 rounded-xl overflow-hidden flex border border-[#E5E5E5]">
+          <div style={{ width: `${Math.min(100, (systemPrompt / contextLimit) * 100)}%` }} className="bg-[#6B6B6B]" title="System Prompt" />
           <div style={{ width: `${Math.min(100, (historyTokens / contextLimit) * 100)}%` }} className="bg-amber-500" title="Conversation History" />
           <div style={{ width: `${Math.min(100, (ragContext / contextLimit) * 100)}%` }} className="bg-orange-500" title="RAG Retrieved Documents" />
           <div style={{ width: `${Math.min(100, (outputTokens / contextLimit) * 100)}%` }} className="bg-emerald-500" title="Reserved Output" />
         </div>
-        <div className="flex flex-wrap gap-4 text-[11px] font-semibold text-stone-600 mt-2">
-          <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-stone-500" /> System: {systemPrompt}</span>
+        <div className="flex flex-wrap gap-4 text-[11px] font-semibold text-[#555555] mt-2">
+          <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-[#6B6B6B]" /> System: {systemPrompt}</span>
           <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-amber-500" /> History: {historyTokens}</span>
           <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-orange-500" /> RAG: {ragContext}</span>
           <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-emerald-500" /> Output: {outputTokens}</span>
@@ -651,7 +651,7 @@ export function ContextBudgetExplorer() {
       </div>
 
       <div className={`p-4 rounded-xl border flex items-center justify-between text-xs font-mono ${
-        isOverflow ? "bg-red-50 border-red-200 text-red-800" : "bg-stone-900 border-stone-800 text-stone-100"
+        isOverflow ? "bg-red-50 border-red-200 text-red-800" : "bg-[#111111] border-[#111111] text-neutral-100"
       }`}>
         <div>
           <span className="font-bold">Total Tokens Allocated: </span>

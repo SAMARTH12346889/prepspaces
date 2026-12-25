@@ -542,43 +542,43 @@ export default function DataEngineeringWarehousing() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-stone-900 font-sans selection:bg-orange-100 selection:text-orange-900">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] font-sans selection:bg-orange-100 selection:text-orange-900">
       {/* Sticky Universal Course Navigation */}
       <ModuleNav track="data-engineering" currentModuleId="data-warehousing" />
 
       {/* Main Container */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         {/* Module Header Card */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-sm relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-sm relative overflow-hidden">
           <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-orange-100/50 via-amber-50/30 to-transparent rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
-                <Database size={13} className="text-[#f97316]" />
+                <Database size={13} className="text-[#FF6B2C]" />
                 <span>Data Engineering Master Course · Module 7</span>
               </div>
-              <div className="text-xs font-mono text-stone-500">
+              <div className="text-xs font-mono text-[#6B6B6B]">
                 Architectural Level · Advanced Analytical Systems
               </div>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-extrabold text-stone-900 tracking-tight leading-tight">
+            <h1 className="text-3xl sm:text-5xl font-extrabold text-[#111111] tracking-tight leading-tight">
               Data Warehousing & Analytical Systems
             </h1>
 
-            <p className="text-stone-600 text-base sm:text-lg max-w-4xl leading-relaxed">
+            <p className="text-[#555555] text-base sm:text-lg max-w-4xl leading-relaxed">
               Master enterprise analytical architectures from foundational principles to modern cloud platforms: OLAP cubes, dimensional modeling, star & snowflake schemas, columnar storage engines, MPP compute distribution, table partitioning & clustering, materialized views, query optimization, and the deep internal mechanics of Snowflake, BigQuery, Redshift, and ClickHouse.
             </p>
 
             {/* Mode Switcher Tabs */}
-            <div className="flex items-center gap-2 pt-4 border-t border-stone-100">
+            <div className="flex items-center gap-2 pt-4 border-t border-[#E5E5E5]">
               <button
                 onClick={() => setActiveTab("curriculum")}
                 className={`px-5 py-2.5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 cursor-pointer ${
                   activeTab === "curriculum"
-                    ? "bg-[#f97316] text-white shadow-sm"
-                    : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                    ? "bg-[#FF6B2C] text-white shadow-sm"
+                    : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                 }`}
               >
                 <BookOpen size={16} />
@@ -589,8 +589,8 @@ export default function DataEngineeringWarehousing() {
                 onClick={() => setActiveTab("workbench")}
                 className={`px-5 py-2.5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 cursor-pointer ${
                   activeTab === "workbench"
-                    ? "bg-[#f97316] text-white shadow-sm"
-                    : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                    ? "bg-[#FF6B2C] text-white shadow-sm"
+                    : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                 }`}
               >
                 <Sparkles size={16} />
@@ -615,16 +615,16 @@ export default function DataEngineeringWarehousing() {
         {activeTab === "workbench" && (
           <div className="space-y-8">
             {/* Workbench Navigation Sub-Pills */}
-            <div className="flex flex-wrap gap-2 p-1.5 bg-stone-200/60 rounded-2xl border border-stone-200">
+            <div className="flex flex-wrap gap-2 p-1.5 bg-[#E5E5E5]/60 rounded-2xl border border-[#E5E5E5]">
               <button
                 onClick={() => setActiveWorkbench("olap_cube")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "olap_cube"
-                    ? "bg-white text-stone-900 shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
-                <Boxes size={15} className="text-[#f97316]" />
+                <Boxes size={15} className="text-[#FF6B2C]" />
                 <span>1. OLAP Cube & Slicing</span>
               </button>
 
@@ -632,11 +632,11 @@ export default function DataEngineeringWarehousing() {
                 onClick={() => setActiveWorkbench("mpp_shuffle")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "mpp_shuffle"
-                    ? "bg-white text-stone-900 shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
-                <Cpu size={15} className="text-[#f97316]" />
+                <Cpu size={15} className="text-[#FF6B2C]" />
                 <span>2. Columnar & MPP Shuffle</span>
               </button>
 
@@ -644,11 +644,11 @@ export default function DataEngineeringWarehousing() {
                 onClick={() => setActiveWorkbench("partition_pruner")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "partition_pruner"
-                    ? "bg-white text-stone-900 shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
-                <Filter size={15} className="text-[#f97316]" />
+                <Filter size={15} className="text-[#FF6B2C]" />
                 <span>3. Partitioning & Clustering</span>
               </button>
 
@@ -656,11 +656,11 @@ export default function DataEngineeringWarehousing() {
                 onClick={() => setActiveWorkbench("materialized_views")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "materialized_views"
-                    ? "bg-white text-stone-900 shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
-                <Zap size={15} className="text-[#f97316]" />
+                <Zap size={15} className="text-[#FF6B2C]" />
                 <span>4. Materialized Views</span>
               </button>
 
@@ -668,11 +668,11 @@ export default function DataEngineeringWarehousing() {
                 onClick={() => setActiveWorkbench("platform_comparator")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "platform_comparator"
-                    ? "bg-white text-stone-900 shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
-                <Server size={15} className="text-[#f97316]" />
+                <Server size={15} className="text-[#FF6B2C]" />
                 <span>5. 4-Platform Architecture</span>
               </button>
 
@@ -680,37 +680,37 @@ export default function DataEngineeringWarehousing() {
                 onClick={() => setActiveWorkbench("sizing_quiz")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "sizing_quiz"
-                    ? "bg-white text-stone-900 shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
-                <CheckCircle2 size={15} className="text-[#f97316]" />
+                <CheckCircle2 size={15} className="text-[#FF6B2C]" />
                 <span>6. Sizing & Assessment</span>
               </button>
             </div>
 
             {/* WORKBENCH 1: OLAP CUBE EXPLORER */}
             {activeWorkbench === "olap_cube" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
                     <span className="px-2.5 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
                       Workbench 1 · Multidimensional OLAP
                     </span>
-                    <h2 className="text-2xl font-bold text-stone-900 mt-1">
+                    <h2 className="text-2xl font-bold text-[#111111] mt-1">
                       OLAP Cube Explorer & Multidimensional Slicing
                     </h2>
-                    <p className="text-stone-600 text-xs sm:text-sm">
+                    <p className="text-[#555555] text-xs sm:text-sm">
                       Interact with a 3-dimensional analytical cube (Time × Product × Geography). Execute Roll-up, Drill-down, Slice, Dice, and Pivot operations.
                     </p>
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-mono text-stone-500">Operation:</span>
+                    <span className="text-xs font-mono text-[#6B6B6B]">Operation:</span>
                     <select
                       value={olapOperation}
                       onChange={(e) => setOlapOperation(e.target.value)}
-                      className="px-3 py-1.5 text-xs font-bold rounded-xl border border-stone-300 bg-stone-50"
+                      className="px-3 py-1.5 text-xs font-bold rounded-xl border border-[#D4D4D8] bg-[#FAFAFA]"
                     >
                       <option value="slice">Slice (Fix 1 Dimension)</option>
                       <option value="dice">Dice (Sub-Cube Filter)</option>
@@ -722,9 +722,9 @@ export default function DataEngineeringWarehousing() {
                 </div>
 
                 {/* Dimension Controls */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-stone-50 border border-stone-200">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1 font-mono">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#555555] mb-1 font-mono">
                       Time Dimension (Year)
                     </label>
                     <div className="flex flex-wrap gap-1.5">
@@ -735,7 +735,7 @@ export default function DataEngineeringWarehousing() {
                           className={`px-3 py-1 text-xs font-bold rounded-lg border transition cursor-pointer ${
                             olapTimeDim === y
                               ? "bg-orange-600 text-white border-orange-600"
-                              : "bg-white text-stone-700 border-stone-300 hover:border-orange-400"
+                              : "bg-white text-[#555555] border-[#D4D4D8] hover:border-orange-400"
                           }`}
                         >
                           {y === "all" ? "All Years" : y}
@@ -745,7 +745,7 @@ export default function DataEngineeringWarehousing() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1 font-mono">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#555555] mb-1 font-mono">
                       Product Dimension
                     </label>
                     <div className="flex flex-wrap gap-1.5">
@@ -756,7 +756,7 @@ export default function DataEngineeringWarehousing() {
                           className={`px-3 py-1 text-xs font-bold rounded-lg border transition cursor-pointer ${
                             olapProdDim === p
                               ? "bg-orange-600 text-white border-orange-600"
-                              : "bg-white text-stone-700 border-stone-300 hover:border-orange-400"
+                              : "bg-white text-[#555555] border-[#D4D4D8] hover:border-orange-400"
                           }`}
                         >
                           {p === "all" ? "All Products" : p}
@@ -766,7 +766,7 @@ export default function DataEngineeringWarehousing() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1 font-mono">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#555555] mb-1 font-mono">
                       Geography Dimension
                     </label>
                     <div className="flex flex-wrap gap-1.5">
@@ -777,7 +777,7 @@ export default function DataEngineeringWarehousing() {
                           className={`px-3 py-1 text-xs font-bold rounded-lg border transition cursor-pointer ${
                             olapGeoDim === g
                               ? "bg-orange-600 text-white border-orange-600"
-                              : "bg-white text-stone-700 border-stone-300 hover:border-orange-400"
+                              : "bg-white text-[#555555] border-[#D4D4D8] hover:border-orange-400"
                           }`}
                         >
                           {g === "all" ? "All Regions" : g}
@@ -796,37 +796,37 @@ export default function DataEngineeringWarehousing() {
                     </span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-stone-100 border border-stone-200">
-                    <span className="text-[11px] font-mono text-stone-600 font-bold uppercase block">Units Sold</span>
-                    <span className="text-xl sm:text-2xl font-black text-stone-900 font-mono">
+                  <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+                    <span className="text-[11px] font-mono text-[#555555] font-bold uppercase block">Units Sold</span>
+                    <span className="text-xl sm:text-2xl font-black text-[#111111] font-mono">
                       {cubeTotals.totalUnits.toLocaleString()} units
                     </span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-stone-100 border border-stone-200">
-                    <span className="text-[11px] font-mono text-stone-600 font-bold uppercase block">Avg Unit Price</span>
-                    <span className="text-xl sm:text-2xl font-black text-stone-900 font-mono">
+                  <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+                    <span className="text-[11px] font-mono text-[#555555] font-bold uppercase block">Avg Unit Price</span>
+                    <span className="text-xl sm:text-2xl font-black text-[#111111] font-mono">
                       ${cubeTotals.avgPrice}
                     </span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-stone-100 border border-stone-200">
-                    <span className="text-[11px] font-mono text-stone-600 font-bold uppercase block">Active Cube Cells</span>
-                    <span className="text-xl sm:text-2xl font-black text-stone-900 font-mono">
+                  <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+                    <span className="text-[11px] font-mono text-[#555555] font-bold uppercase block">Active Cube Cells</span>
+                    <span className="text-xl sm:text-2xl font-black text-[#111111] font-mono">
                       {cubeTotals.cellCount} / 24
                     </span>
                   </div>
                 </div>
 
                 {/* Sliced Cube Grid */}
-                <div className="border border-stone-200 rounded-xl overflow-hidden">
-                  <div className="p-3 bg-stone-100 border-b border-stone-200 font-bold text-xs uppercase text-stone-700 flex justify-between items-center font-mono">
+                <div className="border border-[#E5E5E5] rounded-xl overflow-hidden">
+                  <div className="p-3 bg-[#F4F4F5] border-b border-[#E5E5E5] font-bold text-xs uppercase text-[#555555] flex justify-between items-center font-mono">
                     <span>Multidimensional Slice View</span>
                     <span>Active Filters: Time={olapTimeDim}, Prod={olapProdDim}, Geo={olapGeoDim}</span>
                   </div>
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs sm:text-sm">
-                      <thead className="bg-stone-50 border-b border-stone-200 text-stone-600 font-mono">
+                      <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] text-[#555555] font-mono">
                         <tr>
                           <th className="p-3">Year (Time)</th>
                           <th className="p-3">Product Category</th>
@@ -835,17 +835,17 @@ export default function DataEngineeringWarehousing() {
                           <th className="p-3 text-right">Revenue (USD)</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-100 font-mono">
+                      <tbody className="divide-y divide-[#E5E5E5] font-mono">
                         {filteredCube.map((row, idx) => (
                           <tr key={idx} className="hover:bg-orange-50/50 transition">
-                            <td className="p-3 font-semibold text-stone-800">{row.year}</td>
+                            <td className="p-3 font-semibold text-[#111111]">{row.year}</td>
                             <td className="p-3">
-                              <span className="px-2 py-0.5 rounded bg-stone-100 border border-stone-200 text-stone-800 font-sans">
+                              <span className="px-2 py-0.5 rounded bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-sans">
                                 {row.prod}
                               </span>
                             </td>
-                            <td className="p-3 text-stone-700 font-sans">{row.geo}</td>
-                            <td className="p-3 text-right text-stone-600">{row.units.toLocaleString()}</td>
+                            <td className="p-3 text-[#555555] font-sans">{row.geo}</td>
+                            <td className="p-3 text-right text-[#555555]">{row.units.toLocaleString()}</td>
                             <td className="p-3 text-right font-bold text-orange-950">${row.rev.toLocaleString()}</td>
                           </tr>
                         ))}
@@ -891,25 +891,25 @@ GROUP BY GROUPING SETS (
 
             {/* WORKBENCH 2: COLUMNAR STORAGE & MPP WORKER SHUFFLE */}
             {activeWorkbench === "mpp_shuffle" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
                     <span className="px-2.5 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
                       Workbench 2 · Execution Engine
                     </span>
-                    <h2 className="text-2xl font-bold text-stone-900 mt-1">
+                    <h2 className="text-2xl font-bold text-[#111111] mt-1">
                       Columnar Pruning & MPP Compute Shuffle Visualizer
                     </h2>
-                    <p className="text-stone-600 text-xs sm:text-sm">
+                    <p className="text-[#555555] text-xs sm:text-sm">
                       Compare Row vs Columnar I/O scanning and observe how MPP distribution keys (KEY, EVEN, ALL) impact network data shuffling across compute workers.
                     </p>
                   </div>
                 </div>
 
                 {/* Configuration Controls */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-stone-50 border border-stone-200">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1 font-mono">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#555555] mb-1 font-mono">
                       Storage Format
                     </label>
                     <div className="flex gap-2">
@@ -918,7 +918,7 @@ GROUP BY GROUPING SETS (
                         className={`flex-1 py-1.5 text-xs font-bold rounded-lg border transition cursor-pointer ${
                           storageFormat === "columnar"
                             ? "bg-orange-600 text-white border-orange-600"
-                            : "bg-white text-stone-700 border-stone-300"
+                            : "bg-white text-[#555555] border-[#D4D4D8]"
                         }`}
                       >
                         Columnar (Parquet/Redshift)
@@ -928,7 +928,7 @@ GROUP BY GROUPING SETS (
                         className={`flex-1 py-1.5 text-xs font-bold rounded-lg border transition cursor-pointer ${
                           storageFormat === "row"
                             ? "bg-orange-600 text-white border-orange-600"
-                            : "bg-white text-stone-700 border-stone-300"
+                            : "bg-white text-[#555555] border-[#D4D4D8]"
                         }`}
                       >
                         Row-Oriented (Postgres OLTP)
@@ -937,13 +937,13 @@ GROUP BY GROUPING SETS (
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1 font-mono">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#555555] mb-1 font-mono">
                       MPP Distribution Style
                     </label>
                     <select
                       value={distStyle}
                       onChange={(e) => setDistStyle(e.target.value)}
-                      className="w-full px-3 py-1.5 text-xs font-bold rounded-lg border border-stone-300 bg-white"
+                      className="w-full px-3 py-1.5 text-xs font-bold rounded-lg border border-[#D4D4D8] bg-white"
                     >
                       <option value="hash_optimal">DISTSTYLE KEY (on Grouping Key - Zero Shuffle)</option>
                       <option value="hash_key">DISTSTYLE KEY (on Other Key - 75% Shuffle)</option>
@@ -953,14 +953,14 @@ GROUP BY GROUPING SETS (
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1 font-mono">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#555555] mb-1 font-mono">
                       Cluster Workers & Skew
                     </label>
                     <div className="flex items-center gap-2">
                       <select
                         value={workerCount}
                         onChange={(e) => setWorkerCount(Number(e.target.value))}
-                        className="px-3 py-1.5 text-xs font-bold rounded-lg border border-stone-300 bg-white"
+                        className="px-3 py-1.5 text-xs font-bold rounded-lg border border-[#D4D4D8] bg-white"
                       >
                         <option value={2}>2 Workers</option>
                         <option value={4}>4 Workers</option>
@@ -971,7 +971,7 @@ GROUP BY GROUPING SETS (
                         className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition cursor-pointer ${
                           hasDataSkew
                             ? "bg-rose-100 text-rose-800 border-rose-300"
-                            : "bg-white text-stone-600 border-stone-300"
+                            : "bg-white text-[#555555] border-[#D4D4D8]"
                         }`}
                       >
                         {hasDataSkew ? "Data Skew: ACTIVE" : "Data Skew: None"}
@@ -992,42 +992,42 @@ GROUP BY GROUPING SETS (
                     </span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-stone-100 border border-stone-200">
-                    <span className="text-[11px] font-mono text-stone-600 font-bold uppercase block">Network Data Shuffle</span>
-                    <span className="text-xl sm:text-2xl font-black text-stone-900 font-mono">
+                  <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+                    <span className="text-[11px] font-mono text-[#555555] font-bold uppercase block">Network Data Shuffle</span>
+                    <span className="text-xl sm:text-2xl font-black text-[#111111] font-mono">
                       {mppMetrics.shuffleMb} MB
                     </span>
-                    <span className="text-[10px] text-stone-500 block mt-0.5">
+                    <span className="text-[10px] text-[#6B6B6B] block mt-0.5">
                       {mppMetrics.shuffleMb === "0.0" ? "Colocated: Zero Network Overhead" : "Inter-node network bottleneck"}
                     </span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-stone-100 border border-stone-200">
-                    <span className="text-[11px] font-mono text-stone-600 font-bold uppercase block">Est. Query Latency</span>
-                    <span className="text-xl sm:text-2xl font-black text-stone-900 font-mono">
+                  <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+                    <span className="text-[11px] font-mono text-[#555555] font-bold uppercase block">Est. Query Latency</span>
+                    <span className="text-xl sm:text-2xl font-black text-[#111111] font-mono">
                       {mppMetrics.estimatedLatencyMs} ms
                     </span>
-                    <span className="text-[10px] text-stone-500 block mt-0.5">
+                    <span className="text-[10px] text-[#6B6B6B] block mt-0.5">
                       Bottleneck: {hasDataSkew ? "Straggler Node" : "Balanced Nodes"}
                     </span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-stone-100 border border-stone-200">
-                    <span className="text-[11px] font-mono text-stone-600 font-bold uppercase block">Total Table Size</span>
-                    <span className="text-xl sm:text-2xl font-black text-stone-900 font-mono">
+                  <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+                    <span className="text-[11px] font-mono text-[#555555] font-bold uppercase block">Total Table Size</span>
+                    <span className="text-xl sm:text-2xl font-black text-[#111111] font-mono">
                       {mppMetrics.totalTableSizeMb} MB
                     </span>
-                    <span className="text-[10px] text-stone-500 block mt-0.5">
+                    <span className="text-[10px] text-[#6B6B6B] block mt-0.5">
                       10,000,000 raw rows
                     </span>
                   </div>
                 </div>
 
                 {/* Worker Node Load Visualization */}
-                <div className="border border-stone-200 rounded-xl p-5 bg-stone-50 space-y-4">
+                <div className="border border-[#E5E5E5] rounded-xl p-5 bg-[#FAFAFA] space-y-4">
                   <div className="flex items-center justify-between">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-stone-800 font-mono flex items-center gap-2">
-                      <Cpu size={14} className="text-[#f97316]" />
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
+                      <Cpu size={14} className="text-[#FF6B2C]" />
                       <span>MPP Worker Cluster Load Balance ({workerCount} Compute Nodes)</span>
                     </h4>
                     {hasDataSkew && (
@@ -1046,20 +1046,20 @@ GROUP BY GROUPING SETS (
                           className={`p-3 rounded-xl border transition ${
                             isHotspot
                               ? "bg-rose-50 border-rose-300 text-rose-950"
-                              : "bg-white border-stone-200 text-stone-800"
+                              : "bg-white border-[#E5E5E5] text-[#111111]"
                           }`}
                         >
                           <div className="flex items-center justify-between text-xs font-mono font-bold">
                             <span>Worker #{idx + 1}</span>
                             <span>{load} MB</span>
                           </div>
-                          <div className="w-full bg-stone-200 h-2 rounded-full overflow-hidden mt-2">
+                          <div className="w-full bg-[#E5E5E5] h-2 rounded-full overflow-hidden mt-2">
                             <div
-                              className={`h-full ${isHotspot ? "bg-rose-600" : "bg-[#f97316]"}`}
+                              className={`h-full ${isHotspot ? "bg-rose-600" : "bg-[#FF6B2C]"}`}
                               style={{ width: `${Math.min(100, (Number(load) / Math.max(...mppMetrics.workerLoads.map(Number))) * 100)}%` }}
                             />
                           </div>
-                          <span className="text-[10px] text-stone-500 font-mono mt-1 block">
+                          <span className="text-[10px] text-[#6B6B6B] font-mono mt-1 block">
                             {isHotspot ? "Hotspot Straggler" : "Balanced Compute"}
                           </span>
                         </div>
@@ -1072,31 +1072,31 @@ GROUP BY GROUPING SETS (
 
             {/* WORKBENCH 3: PARTITIONING & MICRO-PARTITION PRUNING */}
             {activeWorkbench === "partition_pruner" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
                     <span className="px-2.5 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
                       Workbench 3 · Physical Optimization
                     </span>
-                    <h2 className="text-2xl font-bold text-stone-900 mt-1">
+                    <h2 className="text-2xl font-bold text-[#111111] mt-1">
                       Data Warehouse Partitioning & Clustering Pruner
                     </h2>
-                    <p className="text-stone-600 text-xs sm:text-sm">
+                    <p className="text-[#555555] text-xs sm:text-sm">
                       Observe how partition pruning and micro-partition clustering eliminate up to 98% of physical disk scans in Snowflake, BigQuery, and ClickHouse.
                     </p>
                   </div>
                 </div>
 
                 {/* Controls */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-stone-50 border border-stone-200">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1 font-mono">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#555555] mb-1 font-mono">
                       Table Design Strategy
                     </label>
                     <select
                       value={pruningStrategy}
                       onChange={(e) => setPruningStrategy(e.target.value)}
-                      className="w-full px-3 py-1.5 text-xs font-bold rounded-lg border border-stone-300 bg-white"
+                      className="w-full px-3 py-1.5 text-xs font-bold rounded-lg border border-[#D4D4D8] bg-white"
                     >
                       <option value="unpartitioned">Unpartitioned (Full Table Scan)</option>
                       <option value="partitioned_date">Partitioned by Month (order_date)</option>
@@ -1105,13 +1105,13 @@ GROUP BY GROUPING SETS (
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1 font-mono">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#555555] mb-1 font-mono">
                       Query Date Range Filter
                     </label>
                     <select
                       value={queryDateRange}
                       onChange={(e) => setQueryDateRange(e.target.value)}
-                      className="w-full px-3 py-1.5 text-xs font-bold rounded-lg border border-stone-300 bg-white"
+                      className="w-full px-3 py-1.5 text-xs font-bold rounded-lg border border-[#D4D4D8] bg-white"
                     >
                       <option value="q4_2026">Q4 2026 (Oct - Dec)</option>
                       <option value="single_day">Single Day ('2026-11-09')</option>
@@ -1120,13 +1120,13 @@ GROUP BY GROUPING SETS (
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1 font-mono">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#555555] mb-1 font-mono">
                       Region Filter
                     </label>
                     <select
                       value={queryRegionFilter}
                       onChange={(e) => setQueryRegionFilter(e.target.value)}
-                      className="w-full px-3 py-1.5 text-xs font-bold rounded-lg border border-stone-300 bg-white"
+                      className="w-full px-3 py-1.5 text-xs font-bold rounded-lg border border-[#D4D4D8] bg-white"
                     >
                       <option value="India">WHERE region = 'India'</option>
                       <option value="US">WHERE region = 'US'</option>
@@ -1147,38 +1147,38 @@ GROUP BY GROUPING SETS (
                     </span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-stone-100 border border-stone-200">
-                    <span className="text-[11px] font-mono text-stone-600 font-bold uppercase block">Bytes Scanned</span>
-                    <span className="text-xl sm:text-2xl font-black text-stone-900 font-mono">
+                  <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+                    <span className="text-[11px] font-mono text-[#555555] font-bold uppercase block">Bytes Scanned</span>
+                    <span className="text-xl sm:text-2xl font-black text-[#111111] font-mono">
                       {partitionGrid.scannedGb} GB
                     </span>
-                    <span className="text-[10px] text-stone-500 block mt-0.5">
+                    <span className="text-[10px] text-[#6B6B6B] block mt-0.5">
                       out of {partitionGrid.totalGb} GB table
                     </span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-stone-100 border border-stone-200">
-                    <span className="text-[11px] font-mono text-stone-600 font-bold uppercase block">BigQuery Scan Cost</span>
-                    <span className="text-xl sm:text-2xl font-black text-stone-900 font-mono">
+                  <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+                    <span className="text-[11px] font-mono text-[#555555] font-bold uppercase block">BigQuery Scan Cost</span>
+                    <span className="text-xl sm:text-2xl font-black text-[#111111] font-mono">
                       ${partitionGrid.estimatedCost}
                     </span>
-                    <span className="text-[10px] text-stone-500 block mt-0.5">
+                    <span className="text-[10px] text-[#6B6B6B] block mt-0.5">
                       billed at $6.25 per TB scanned
                     </span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-stone-100 border border-stone-200">
-                    <span className="text-[11px] font-mono text-stone-600 font-bold uppercase block">Pruning Mechanism</span>
-                    <span className="text-sm font-bold text-stone-900 font-mono block mt-1">
+                  <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+                    <span className="text-[11px] font-mono text-[#555555] font-bold uppercase block">Pruning Mechanism</span>
+                    <span className="text-sm font-bold text-[#111111] font-mono block mt-1">
                       {pruningStrategy === "unpartitioned" ? "None (Full Scan)" : pruningStrategy === "partitioned_date" ? "Date Metadata Pruning" : "Multi-Dimensional Pruning"}
                     </span>
                   </div>
                 </div>
 
                 {/* 64 Micro-Partition Map */}
-                <div className="border border-stone-200 rounded-xl p-4 bg-stone-50 space-y-3">
+                <div className="border border-[#E5E5E5] rounded-xl p-4 bg-[#FAFAFA] space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-wider text-stone-800 font-mono">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#111111] font-mono">
                       Physical Micro-Partition Grid (64 Storage Chunks)
                     </span>
                     <div className="flex items-center gap-3 text-[11px] font-mono">
@@ -1186,7 +1186,7 @@ GROUP BY GROUPING SETS (
                         <span className="w-2.5 h-2.5 rounded bg-orange-600 inline-block" /> Scanned
                       </span>
                       <span className="flex items-center gap-1">
-                        <span className="w-2.5 h-2.5 rounded bg-stone-300 inline-block" /> Pruned (Skipped)
+                        <span className="w-2.5 h-2.5 rounded bg-[#D4D4D8] inline-block" /> Pruned (Skipped)
                       </span>
                     </div>
                   </div>
@@ -1199,7 +1199,7 @@ GROUP BY GROUPING SETS (
                         className={`h-7 rounded text-[9px] font-mono font-bold flex items-center justify-center transition ${
                           p.isScanned
                             ? "bg-orange-600 text-white shadow-xs"
-                            : "bg-stone-200 text-stone-400 opacity-40"
+                            : "bg-[#E5E5E5] text-neutral-400 opacity-40"
                         }`}
                       >
                         {p.quarter}
@@ -1212,16 +1212,16 @@ GROUP BY GROUPING SETS (
 
             {/* WORKBENCH 4: MATERIALIZED VIEWS & ANALYTICAL OPTIMIZER */}
             {activeWorkbench === "materialized_views" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
                     <span className="px-2.5 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
                       Workbench 4 · Precomputation Engine
                     </span>
-                    <h2 className="text-2xl font-bold text-stone-900 mt-1">
+                    <h2 className="text-2xl font-bold text-[#111111] mt-1">
                       Materialized Views & Analytical Query Optimizer
                     </h2>
-                    <p className="text-stone-600 text-xs sm:text-sm">
+                    <p className="text-[#555555] text-xs sm:text-sm">
                       Compare query latency, I/O scan volume, and compute credit consumption when querying raw fact tables vs transparently rewritten materialized views.
                     </p>
                   </div>
@@ -1232,7 +1232,7 @@ GROUP BY GROUPING SETS (
                       className={`px-4 py-2 text-xs font-bold rounded-xl border transition cursor-pointer flex items-center gap-1.5 ${
                         useMaterializedView
                           ? "bg-emerald-600 text-white border-emerald-600"
-                          : "bg-stone-100 text-stone-700 border-stone-300 hover:border-orange-400"
+                          : "bg-[#F4F4F5] text-[#555555] border-[#D4D4D8] hover:border-orange-400"
                       }`}
                     >
                       <Zap size={14} />
@@ -1253,29 +1253,29 @@ GROUP BY GROUPING SETS (
                     </span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-stone-100 border border-stone-200">
-                    <span className="text-[11px] font-mono text-stone-600 font-bold uppercase block">Rows Evaluated</span>
-                    <span className="text-xl sm:text-2xl font-black text-stone-900 font-mono">
+                  <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+                    <span className="text-[11px] font-mono text-[#555555] font-bold uppercase block">Rows Evaluated</span>
+                    <span className="text-xl sm:text-2xl font-black text-[#111111] font-mono">
                       {mvMetrics.rowsScanned}
                     </span>
-                    <span className="text-[10px] text-stone-500 block mt-0.5">
+                    <span className="text-[10px] text-[#6B6B6B] block mt-0.5">
                       {useMaterializedView ? "99.998% rows eliminated" : "Scanned all historical rows"}
                     </span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-stone-100 border border-stone-200">
-                    <span className="text-[11px] font-mono text-stone-600 font-bold uppercase block">Data Scanned</span>
-                    <span className="text-xl sm:text-2xl font-black text-stone-900 font-mono">
+                  <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+                    <span className="text-[11px] font-mono text-[#555555] font-bold uppercase block">Data Scanned</span>
+                    <span className="text-xl sm:text-2xl font-black text-[#111111] font-mono">
                       {mvMetrics.dataScanned}
                     </span>
-                    <span className="text-[10px] text-stone-500 block mt-0.5">
+                    <span className="text-[10px] text-[#6B6B6B] block mt-0.5">
                       {useMaterializedView ? "Minimal I/O footprint" : "High bandwidth consumption"}
                     </span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-stone-100 border border-stone-200">
-                    <span className="text-[11px] font-mono text-stone-600 font-bold uppercase block">Compute Credit Cost</span>
-                    <span className="text-sm font-bold text-stone-900 font-mono block mt-1">
+                  <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+                    <span className="text-[11px] font-mono text-[#555555] font-bold uppercase block">Compute Credit Cost</span>
+                    <span className="text-sm font-bold text-[#111111] font-mono block mt-1">
                       {mvMetrics.costUnit}
                     </span>
                   </div>
@@ -1288,7 +1288,7 @@ GROUP BY GROUPING SETS (
                       <Terminal size={14} className="text-orange-400" />
                       EXPLAIN Execution Plan
                     </span>
-                    <span className="text-[10px] text-stone-400">Query Optimizer Rewrite Engine</span>
+                    <span className="text-[10px] text-neutral-400">Query Optimizer Rewrite Engine</span>
                   </div>
                   <pre className="text-emerald-300 overflow-x-auto">
                     {mvMetrics.queryPlan}
@@ -1302,15 +1302,15 @@ GROUP BY GROUPING SETS (
 
             {/* WORKBENCH 5: 4-PLATFORM ARCHITECTURE COMPARATOR */}
             {activeWorkbench === "platform_comparator" && (
-              <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-                <div className="border-b border-stone-200 pb-4">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="border-b border-[#E5E5E5] pb-4">
                   <span className="px-2.5 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
                     Workbench 5 · Platform Matrix
                   </span>
-                  <h2 className="text-2xl font-bold text-stone-900 mt-1">
+                  <h2 className="text-2xl font-bold text-[#111111] mt-1">
                     Modern Cloud Data Warehouse Architecture Sandbox
                   </h2>
-                  <p className="text-stone-600 text-xs sm:text-sm">
+                  <p className="text-[#555555] text-xs sm:text-sm">
                     Examine the internal storage, compute scaling, and operational characteristics of the top 4 analytical engines.
                   </p>
                 </div>
@@ -1324,11 +1324,11 @@ GROUP BY GROUPING SETS (
                       className={`p-3.5 rounded-xl border text-left transition cursor-pointer ${
                         selectedPlatform === key
                           ? "bg-orange-50 border-orange-500 shadow-xs"
-                          : "bg-stone-50 border-stone-200 hover:border-orange-300"
+                          : "bg-[#FAFAFA] border-[#E5E5E5] hover:border-orange-300"
                       }`}
                     >
-                      <h4 className="font-extrabold text-stone-900 text-sm sm:text-base">{p.name}</h4>
-                      <p className="text-stone-500 text-[11px] truncate mt-0.5">{p.tagline}</p>
+                      <h4 className="font-extrabold text-[#111111] text-sm sm:text-base">{p.name}</h4>
+                      <p className="text-[#6B6B6B] text-[11px] truncate mt-0.5">{p.tagline}</p>
                     </button>
                   ))}
                 </div>
@@ -1337,33 +1337,33 @@ GROUP BY GROUPING SETS (
                 {(() => {
                   const current = PLATFORM_DETAILS[selectedPlatform];
                   return (
-                    <div className="p-6 rounded-2xl bg-stone-50 border border-stone-200 space-y-4">
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
-                        <h3 className="text-xl font-bold text-stone-900">{current.name} Architecture Specifications</h3>
+                    <div className="p-6 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
+                        <h3 className="text-xl font-bold text-[#111111]">{current.name} Architecture Specifications</h3>
                         <span className="text-xs font-mono text-orange-700 font-bold bg-orange-100 px-2.5 py-1 rounded-full">
                           {current.architecture}
                         </span>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
-                        <div className="p-4 rounded-xl bg-white border border-stone-200 space-y-1">
-                          <strong className="text-stone-800 font-bold block font-mono uppercase text-[11px] text-orange-600">Storage Organization</strong>
-                          <p className="text-stone-700 leading-relaxed">{current.storageFormat}</p>
+                        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-1">
+                          <strong className="text-[#111111] font-bold block font-mono uppercase text-[11px] text-orange-600">Storage Organization</strong>
+                          <p className="text-[#555555] leading-relaxed">{current.storageFormat}</p>
                         </div>
 
-                        <div className="p-4 rounded-xl bg-white border border-stone-200 space-y-1">
-                          <strong className="text-stone-800 font-bold block font-mono uppercase text-[11px] text-orange-600">Compute Model & Isolation</strong>
-                          <p className="text-stone-700 leading-relaxed">{current.computeModel}</p>
+                        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-1">
+                          <strong className="text-[#111111] font-bold block font-mono uppercase text-[11px] text-orange-600">Compute Model & Isolation</strong>
+                          <p className="text-[#555555] leading-relaxed">{current.computeModel}</p>
                         </div>
 
-                        <div className="p-4 rounded-xl bg-white border border-stone-200 space-y-1">
-                          <strong className="text-stone-800 font-bold block font-mono uppercase text-[11px] text-orange-600">Scaling Mechanism</strong>
-                          <p className="text-stone-700 leading-relaxed">{current.scaling}</p>
+                        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-1">
+                          <strong className="text-[#111111] font-bold block font-mono uppercase text-[11px] text-orange-600">Scaling Mechanism</strong>
+                          <p className="text-[#555555] leading-relaxed">{current.scaling}</p>
                         </div>
 
-                        <div className="p-4 rounded-xl bg-white border border-stone-200 space-y-1">
-                          <strong className="text-stone-800 font-bold block font-mono uppercase text-[11px] text-orange-600">Cost & Pricing Structure</strong>
-                          <p className="text-stone-700 leading-relaxed">{current.pricing}</p>
+                        <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-1">
+                          <strong className="text-[#111111] font-bold block font-mono uppercase text-[11px] text-orange-600">Cost & Pricing Structure</strong>
+                          <p className="text-[#555555] leading-relaxed">{current.pricing}</p>
                         </div>
                       </div>
 
@@ -1373,7 +1373,7 @@ GROUP BY GROUPING SETS (
                       </div>
 
                       <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto">
-                        <span className="text-stone-400 text-[10px] block mb-1 uppercase tracking-wider">Example Production DDL / Configuration</span>
+                        <span className="text-neutral-400 text-[10px] block mb-1 uppercase tracking-wider">Example Production DDL / Configuration</span>
                         <code>{current.keyCommand}</code>
                       </div>
                     </div>
@@ -1386,21 +1386,21 @@ GROUP BY GROUPING SETS (
             {activeWorkbench === "sizing_quiz" && (
               <div className="space-y-8">
                 {/* Part A: Warehouse Sizing & Cost Calculator */}
-                <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-                  <div className="border-b border-stone-200 pb-4">
+                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                  <div className="border-b border-[#E5E5E5] pb-4">
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                       Part A · Sizing Calculator
                     </div>
-                    <h2 className="text-2xl font-bold text-stone-900">Cloud Warehouse Sizing & Cost Estimator</h2>
-                    <p className="text-stone-600 text-sm mt-1">
+                    <h2 className="text-2xl font-bold text-[#111111]">Cloud Warehouse Sizing & Cost Estimator</h2>
+                    <p className="text-[#555555] text-sm mt-1">
                       Configure your analytical workload to estimate monthly compute and storage spend across Snowflake, BigQuery, and Amazon Redshift.
                     </p>
                   </div>
 
                   {/* Sizing Sliders */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 p-4 rounded-xl bg-stone-50 border border-stone-200">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <div>
-                      <div className="flex justify-between text-xs font-mono font-bold text-stone-700 mb-2">
+                      <div className="flex justify-between text-xs font-mono font-bold text-[#555555] mb-2">
                         <span>Data Volume (Compressed)</span>
                         <span className="text-orange-600">{dataVolumeTb} TB</span>
                       </div>
@@ -1415,7 +1415,7 @@ GROUP BY GROUPING SETS (
                     </div>
 
                     <div>
-                      <div className="flex justify-between text-xs font-mono font-bold text-stone-700 mb-2">
+                      <div className="flex justify-between text-xs font-mono font-bold text-[#555555] mb-2">
                         <span>Query Concurrency</span>
                         <span className="text-orange-600">{concurrencyQpm} queries/min</span>
                       </div>
@@ -1431,7 +1431,7 @@ GROUP BY GROUPING SETS (
                     </div>
 
                     <div>
-                      <div className="flex justify-between text-xs font-mono font-bold text-stone-700 mb-2">
+                      <div className="flex justify-between text-xs font-mono font-bold text-[#555555] mb-2">
                         <span>Active Warehouse Hours / Day</span>
                         <span className="text-orange-600">{dailyActiveHours} hrs/day</span>
                       </div>
@@ -1448,32 +1448,32 @@ GROUP BY GROUPING SETS (
 
                   {/* Estimated Costs */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div className="p-4 rounded-xl bg-white border border-stone-200 shadow-2xs">
-                      <span className="text-xs font-mono text-stone-500 uppercase font-bold block">Snowflake Monthly Est.</span>
-                      <div className="text-2xl font-black text-stone-900 font-mono mt-1">
+                    <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] shadow-2xs">
+                      <span className="text-xs font-mono text-[#6B6B6B] uppercase font-bold block">Snowflake Monthly Est.</span>
+                      <div className="text-2xl font-black text-[#111111] font-mono mt-1">
                         ${Number(sizingCostEst.snowflakeMonthly).toLocaleString()}
                       </div>
-                      <span className="text-[11px] text-stone-500 block mt-1">
+                      <span className="text-[11px] text-[#6B6B6B] block mt-1">
                         Auto-suspend active, Medium WH + ${dataVolumeTb * 23} storage
                       </span>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-white border border-stone-200 shadow-2xs">
-                      <span className="text-xs font-mono text-stone-500 uppercase font-bold block">BigQuery Monthly Est.</span>
-                      <div className="text-2xl font-black text-stone-900 font-mono mt-1">
+                    <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] shadow-2xs">
+                      <span className="text-xs font-mono text-[#6B6B6B] uppercase font-bold block">BigQuery Monthly Est.</span>
+                      <div className="text-2xl font-black text-[#111111] font-mono mt-1">
                         ${Number(sizingCostEst.bigQueryMonthly).toLocaleString()}
                       </div>
-                      <span className="text-[11px] text-stone-500 block mt-1">
+                      <span className="text-[11px] text-[#6B6B6B] block mt-1">
                         Serverless on-demand queries + ${dataVolumeTb * 20} storage
                       </span>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-white border border-stone-200 shadow-2xs">
-                      <span className="text-xs font-mono text-stone-500 uppercase font-bold block">Redshift RA3 Monthly Est.</span>
-                      <div className="text-2xl font-black text-stone-900 font-mono mt-1">
+                    <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] shadow-2xs">
+                      <span className="text-xs font-mono text-[#6B6B6B] uppercase font-bold block">Redshift RA3 Monthly Est.</span>
+                      <div className="text-2xl font-black text-[#111111] font-mono mt-1">
                         ${Number(sizingCostEst.redshiftMonthly).toLocaleString()}
                       </div>
-                      <span className="text-[11px] text-stone-500 block mt-1">
+                      <span className="text-[11px] text-[#6B6B6B] block mt-1">
                         2x ra3.4xlarge nodes + RMS storage
                       </span>
                     </div>
@@ -1481,20 +1481,20 @@ GROUP BY GROUPING SETS (
                 </div>
 
                 {/* Part B: 15-Question Comprehensive Assessment */}
-                <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
-                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
+                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                     <div>
                       <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                         Part B · Mastery Assessment
                       </div>
-                      <h2 className="text-2xl font-bold text-stone-900">Module 7: Data Warehousing Assessment (15 Questions)</h2>
-                      <p className="text-stone-600 text-sm mt-1">
+                      <h2 className="text-2xl font-bold text-[#111111]">Module 7: Data Warehousing Assessment (15 Questions)</h2>
+                      <p className="text-[#555555] text-sm mt-1">
                         Validate your deep understanding of enterprise warehouses, OLAP cubes, dimensional modeling, MPP execution, columnar pruning, and modern cloud platforms.
                       </p>
                     </div>
                     <div className="text-right">
-                      <span className="text-xs font-mono text-stone-400 uppercase">Score Progress</span>
-                      <div className="text-2xl font-black text-stone-900 font-mono">
+                      <span className="text-xs font-mono text-neutral-400 uppercase">Score Progress</span>
+                      <div className="text-2xl font-black text-[#111111] font-mono">
                         {quizScore} / {QUIZ_QUESTIONS.length}
                       </div>
                     </div>
@@ -1508,12 +1508,12 @@ GROUP BY GROUPING SETS (
                       const isCorrect = userChoice === q.correct;
 
                       return (
-                        <div key={q.id} className="p-5 rounded-xl border border-stone-200 bg-stone-50/60 space-y-3">
+                        <div key={q.id} className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60 space-y-3">
                           <div className="flex items-start gap-3">
-                            <span className="w-6 h-6 rounded-full bg-stone-200 text-stone-700 flex items-center justify-center text-xs font-bold shrink-0">
+                            <span className="w-6 h-6 rounded-full bg-[#E5E5E5] text-[#555555] flex items-center justify-center text-xs font-bold shrink-0">
                               {idx + 1}
                             </span>
-                            <h4 className="text-sm sm:text-base font-bold text-stone-900 leading-snug">
+                            <h4 className="text-sm sm:text-base font-bold text-[#111111] leading-snug">
                               {q.q}
                             </h4>
                           </div>
@@ -1521,7 +1521,7 @@ GROUP BY GROUPING SETS (
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
                             {q.options.map((opt, optIdx) => {
                               const isSelected = userChoice === optIdx;
-                              let btnClass = "border-stone-200 bg-white text-stone-800 hover:border-orange-300";
+                              let btnClass = "border-[#E5E5E5] bg-white text-[#111111] hover:border-orange-300";
 
                               if (isAnswered) {
                                 if (optIdx === q.correct) {
@@ -1529,7 +1529,7 @@ GROUP BY GROUPING SETS (
                                 } else if (isSelected) {
                                   btnClass = "border-rose-500 bg-rose-50 text-rose-950";
                                 } else {
-                                  btnClass = "border-stone-200 bg-stone-100 text-stone-400";
+                                  btnClass = "border-[#E5E5E5] bg-[#F4F4F5] text-neutral-400";
                                 }
                               }
 

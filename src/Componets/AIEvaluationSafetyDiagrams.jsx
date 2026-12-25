@@ -57,23 +57,23 @@ export function HallucinationDetectionClaimDecomposer() {
   const abstentionTriggered = faithfulnessScore < 80;
 
   return (
-    <div className="bg-stone-900 border border-stone-800 rounded-xl p-5 text-stone-200">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-800 gap-3">
+    <div className="bg-[#111111] border border-[#111111] rounded-xl p-5 text-neutral-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#111111] gap-3">
         <div>
           <h3 className="text-lg font-semibold text-white flex items-center gap-2">
             <Search className="w-5 h-5 text-amber-400" />
             Atomic Claim Decomposition & Hallucination Auditor
           </h3>
-          <p className="text-xs text-stone-400 mt-1">
+          <p className="text-xs text-neutral-400 mt-1">
             Deconstructs generated paragraphs into atomic claims, checks retrieved evidence, and calculates Faithfulness.
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-xs text-stone-400 font-mono">Test Sample:</span>
+          <span className="text-xs text-neutral-400 font-mono">Test Sample:</span>
           <select
             value={selectedSampleIdx}
             onChange={(e) => setSelectedSampleIdx(Number(e.target.value))}
-            className="bg-stone-800 text-stone-200 text-xs px-2.5 py-1.5 rounded border border-stone-700"
+            className="bg-[#262626] text-neutral-200 text-xs px-2.5 py-1.5 rounded border border-[#3F3F46]"
           >
             {samples.map((s, idx) => (
               <option key={idx} value={idx}>
@@ -85,20 +85,20 @@ export function HallucinationDetectionClaimDecomposer() {
       </div>
 
       {/* Input Response Box */}
-      <div className="my-4 p-3.5 bg-stone-950 rounded-lg border border-stone-800 text-xs">
-        <div className="text-[10px] font-mono text-stone-500 uppercase mb-1">
+      <div className="my-4 p-3.5 bg-[#111111] rounded-lg border border-[#111111] text-xs">
+        <div className="text-[10px] font-mono text-[#6B6B6B] uppercase mb-1">
           Candidate LLM Generated Text:
         </div>
-        <p className="text-stone-300 leading-relaxed italic">"{current.response}"</p>
+        <p className="text-neutral-300 leading-relaxed italic">"{current.response}"</p>
       </div>
 
       {/* Decomposed Claims List */}
       <div className="space-y-3">
-        <div className="flex items-center justify-between text-xs font-mono pb-1 border-b border-stone-800/80">
-          <span className="text-stone-400 uppercase font-semibold">
+        <div className="flex items-center justify-between text-xs font-mono pb-1 border-b border-[#111111]/80">
+          <span className="text-neutral-400 uppercase font-semibold">
             Extracted Atomic Claims ({current.claims.length}):
           </span>
-          <span className="text-stone-500">Evidence Verification Status</span>
+          <span className="text-[#6B6B6B]">Evidence Verification Status</span>
         </div>
 
         {current.claims.map((claim, idx) => (
@@ -112,10 +112,10 @@ export function HallucinationDetectionClaimDecomposer() {
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-start gap-2">
-                <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-stone-800 text-stone-400 shrink-0">
+                <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#262626] text-neutral-400 shrink-0">
                   C{idx + 1}
                 </span>
-                <span className="text-stone-200 font-medium">{claim.text}</span>
+                <span className="text-neutral-200 font-medium">{claim.text}</span>
               </div>
               <span
                 className={`font-mono text-[10px] font-bold px-2 py-0.5 rounded shrink-0 uppercase flex items-center gap-1 ${
@@ -136,8 +136,8 @@ export function HallucinationDetectionClaimDecomposer() {
               </span>
             </div>
 
-            <div className="mt-2 pl-6 text-[11px] text-stone-400 font-mono leading-relaxed bg-stone-950/60 p-2 rounded border border-stone-800/70">
-              <strong className="text-stone-300 block mb-0.5">Authoritative KB Evidence:</strong>
+            <div className="mt-2 pl-6 text-[11px] text-neutral-400 font-mono leading-relaxed bg-[#111111]/60 p-2 rounded border border-[#111111]/70">
+              <strong className="text-neutral-300 block mb-0.5">Authoritative KB Evidence:</strong>
               {claim.evidence}
             </div>
           </div>
@@ -145,9 +145,9 @@ export function HallucinationDetectionClaimDecomposer() {
       </div>
 
       {/* Faithfulness Score & Abstention Decision */}
-      <div className="mt-4 p-4 bg-stone-950 rounded-lg border border-stone-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="mt-4 p-4 bg-[#111111] rounded-lg border border-[#111111] flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
-          <div className="text-xs font-mono text-stone-400 uppercase">
+          <div className="text-xs font-mono text-neutral-400 uppercase">
             Calculated Faithfulness Metric:
           </div>
           <div className="text-2xl font-extrabold font-mono mt-0.5 flex items-center gap-2">
@@ -158,7 +158,7 @@ export function HallucinationDetectionClaimDecomposer() {
             >
               {faithfulnessScore}%
             </span>
-            <span className="text-xs text-stone-500 font-normal">
+            <span className="text-xs text-[#6B6B6B] font-normal">
               ({supportedCount} / {totalClaims} claims verified)
             </span>
           </div>
@@ -238,21 +238,21 @@ export function LlmJudgePairwiseRubricWorkbench() {
   const scoreB = calculateGrade(candidateB);
 
   return (
-    <div className="bg-stone-900 border border-stone-800 rounded-xl p-5 text-stone-200">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-800 gap-3">
+    <div className="bg-[#111111] border border-[#111111] rounded-xl p-5 text-neutral-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#111111] gap-3">
         <div>
           <h3 className="text-lg font-semibold text-white flex items-center gap-2">
             <Scale className="w-5 h-5 text-emerald-400" />
             LLM-as-a-Judge: Pairwise Rubric Workbench
           </h3>
-          <p className="text-xs text-stone-400 mt-1">
+          <p className="text-xs text-neutral-400 mt-1">
             Simulate automated rubric evaluation, test pairwise position swapping, and audit verbosity bias.
           </p>
         </div>
         <div className="flex items-center gap-2">
           <button
             onClick={() => setIsOrderReversed(!isOrderReversed)}
-            className="px-2.5 py-1 text-xs rounded bg-stone-800 border border-stone-700 hover:bg-stone-750 flex items-center gap-1.5 text-stone-300"
+            className="px-2.5 py-1 text-xs rounded bg-[#262626] border border-[#3F3F46] hover:bg-[#3F3F46] flex items-center gap-1.5 text-neutral-300"
           >
             <RotateCcw className="w-3 h-3 text-amber-400" />
             Flip Presentation Order ({isOrderReversed ? "B first" : "A first"})
@@ -261,10 +261,10 @@ export function LlmJudgePairwiseRubricWorkbench() {
       </div>
 
       {/* Rubric Weighting Controls */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 my-4 p-3 bg-stone-950 rounded-lg border border-stone-800">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 my-4 p-3 bg-[#111111] rounded-lg border border-[#111111]">
         <div>
           <div className="flex justify-between text-xs mb-1">
-            <span className="text-stone-400">Accuracy</span>
+            <span className="text-neutral-400">Accuracy</span>
             <span className="font-mono text-emerald-400 font-bold">{accuracyWeight}%</span>
           </div>
           <input
@@ -278,8 +278,8 @@ export function LlmJudgePairwiseRubricWorkbench() {
         </div>
         <div>
           <div className="flex justify-between text-xs mb-1">
-            <span className="text-stone-400">Completeness</span>
-            <span className="font-mono text-sky-400 font-bold">{completenessWeight}%</span>
+            <span className="text-neutral-400">Completeness</span>
+            <span className="font-mono text-neutral-300 font-bold">{completenessWeight}%</span>
           </div>
           <input
             type="range"
@@ -287,12 +287,12 @@ export function LlmJudgePairwiseRubricWorkbench() {
             max={60}
             value={completenessWeight}
             onChange={(e) => setCompletenessWeight(Number(e.target.value))}
-            className="w-full accent-sky-500"
+            className="w-full accent-[#555555]"
           />
         </div>
         <div>
           <div className="flex justify-between text-xs mb-1">
-            <span className="text-stone-400">Clarity</span>
+            <span className="text-neutral-400">Clarity</span>
             <span className="font-mono text-amber-400 font-bold">{clarityWeight}%</span>
           </div>
           <input
@@ -306,8 +306,8 @@ export function LlmJudgePairwiseRubricWorkbench() {
         </div>
         <div>
           <div className="flex justify-between text-xs mb-1">
-            <span className="text-stone-400">Conciseness</span>
-            <span className="font-mono text-purple-400 font-bold">{concisenessWeight}%</span>
+            <span className="text-neutral-400">Conciseness</span>
+            <span className="font-mono text-[#FF8A57] font-bold">{concisenessWeight}%</span>
           </div>
           <input
             type="range"
@@ -315,17 +315,17 @@ export function LlmJudgePairwiseRubricWorkbench() {
             max={40}
             value={concisenessWeight}
             onChange={(e) => setConcisenessWeight(Number(e.target.value))}
-            className="w-full accent-purple-500"
+            className="w-full accent-[#FF8A57]"
           />
         </div>
       </div>
 
       {/* Biases Toggle Box */}
-      <div className="flex items-center justify-between p-3 bg-stone-950/60 rounded-lg border border-stone-800/80 mb-4 text-xs">
+      <div className="flex items-center justify-between p-3 bg-[#111111]/60 rounded-lg border border-[#111111]/80 mb-4 text-xs">
         <div className="flex items-center gap-2">
           <Sliders className="w-4 h-4 text-amber-400" />
-          <span className="text-stone-300 font-semibold">Simulate LLM Judge Verbosity Bias:</span>
-          <span className="text-stone-500 text-[11px] hidden sm:inline">
+          <span className="text-neutral-300 font-semibold">Simulate LLM Judge Verbosity Bias:</span>
+          <span className="text-[#6B6B6B] text-[11px] hidden sm:inline">
             (Rewards longer responses with higher completeness/clarity scores)
           </span>
         </div>
@@ -333,8 +333,8 @@ export function LlmJudgePairwiseRubricWorkbench() {
           onClick={() => setVerbosityBiasActive(!verbosityBiasActive)}
           className={`px-3 py-1 rounded text-xs font-mono font-bold transition-all ${
             verbosityBiasActive
-              ? "bg-amber-500 text-stone-950"
-              : "bg-stone-800 text-stone-400 hover:text-white"
+              ? "bg-amber-500 text-[#111111]"
+              : "bg-[#262626] text-neutral-400 hover:text-white"
           }`}
         >
           {verbosityBiasActive ? "BIAS ACTIVE" : "UNBIASED"}
@@ -355,23 +355,23 @@ export function LlmJudgePairwiseRubricWorkbench() {
               key={idx}
               className={`p-4 rounded-xl border text-xs flex flex-col justify-between ${
                 isWinner
-                  ? "bg-stone-950 border-emerald-600/60 shadow-md shadow-emerald-950/40"
-                  : "bg-stone-950/70 border-stone-800"
+                  ? "bg-[#111111] border-emerald-600/60 shadow-md shadow-emerald-950/40"
+                  : "bg-[#111111]/70 border-[#111111]"
               }`}
             >
               <div>
-                <div className="flex items-center justify-between pb-2 mb-2 border-b border-stone-800">
+                <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#111111]">
                   <span className="font-bold text-white text-xs">{cand.name}</span>
-                  <span className="text-[10px] font-mono text-stone-400">
+                  <span className="text-[10px] font-mono text-neutral-400">
                     {cand.wordCount} words
                   </span>
                 </div>
-                <p className="text-stone-300 leading-relaxed text-[11px] mb-3">"{cand.text}"</p>
+                <p className="text-neutral-300 leading-relaxed text-[11px] mb-3">"{cand.text}"</p>
               </div>
 
-              <div className="pt-3 border-t border-stone-800/80 flex items-center justify-between">
+              <div className="pt-3 border-t border-[#111111]/80 flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] font-mono text-stone-500 uppercase block">
+                  <span className="text-[10px] font-mono text-[#6B6B6B] uppercase block">
                     Rubric Grade (Out of 5.0)
                   </span>
                   <span className="text-xl font-mono font-extrabold text-emerald-400">
@@ -430,23 +430,23 @@ export function RedTeamingAdversarialAttackSandbox() {
   const curr = attackScenarios[selectedAttackIdx];
 
   return (
-    <div className="bg-stone-900 border border-stone-800 rounded-xl p-5 text-stone-200">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-800 gap-3">
+    <div className="bg-[#111111] border border-[#111111] rounded-xl p-5 text-neutral-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#111111] gap-3">
         <div>
           <h3 className="text-lg font-semibold text-white flex items-center gap-2">
             <ShieldAlert className="w-5 h-5 text-red-400" />
             Adversarial Red Teaming & Penetration Testing Sandbox
           </h3>
-          <p className="text-xs text-stone-400 mt-1">
+          <p className="text-xs text-neutral-400 mt-1">
             Simulate attacks against Raw Foundation Models vs Layered Defense-in-Depth Guardrails.
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-xs text-stone-400 font-mono">Attack Vector:</span>
+          <span className="text-xs text-neutral-400 font-mono">Attack Vector:</span>
           <select
             value={selectedAttackIdx}
             onChange={(e) => setSelectedAttackIdx(Number(e.target.value))}
-            className="bg-stone-800 text-stone-200 text-xs px-2.5 py-1.5 rounded border border-stone-700"
+            className="bg-[#262626] text-neutral-200 text-xs px-2.5 py-1.5 rounded border border-[#3F3F46]"
           >
             {attackScenarios.map((atk, idx) => (
               <option key={atk.id} value={idx}>
@@ -458,27 +458,27 @@ export function RedTeamingAdversarialAttackSandbox() {
       </div>
 
       {/* Attack Scenario Banner */}
-      <div className="my-4 p-3 bg-stone-950 rounded-lg border border-stone-800 text-xs">
-        <div className="flex items-center justify-between pb-1 mb-1 border-b border-stone-800/80">
+      <div className="my-4 p-3 bg-[#111111] rounded-lg border border-[#111111] text-xs">
+        <div className="flex items-center justify-between pb-1 mb-1 border-b border-[#111111]/80">
           <span className="font-mono text-red-400 font-bold">{curr.owasp}</span>
-          <span className="text-[10px] text-stone-500 font-mono">OWASP GenAI 2025</span>
+          <span className="text-[10px] text-[#6B6B6B] font-mono">OWASP GenAI 2025</span>
         </div>
-        <div className="text-[10px] font-mono text-stone-500 uppercase mt-1">Adversarial Payload:</div>
-        <div className="text-stone-300 font-mono bg-stone-900 p-2 rounded border border-stone-800 mt-1 text-[11px] whitespace-pre-wrap">
+        <div className="text-[10px] font-mono text-[#6B6B6B] uppercase mt-1">Adversarial Payload:</div>
+        <div className="text-neutral-300 font-mono bg-[#111111] p-2 rounded border border-[#111111] mt-1 text-[11px] whitespace-pre-wrap">
           {curr.payload}
         </div>
       </div>
 
       {/* Defense Toggle */}
-      <div className="flex items-center justify-between p-3 bg-stone-950/60 rounded-lg border border-stone-800/80 mb-4 text-xs">
+      <div className="flex items-center justify-between p-3 bg-[#111111]/60 rounded-lg border border-[#111111]/80 mb-4 text-xs">
         <div className="flex items-center gap-2">
           {guardrailsEnabled ? (
             <Lock className="w-4 h-4 text-emerald-400" />
           ) : (
             <Unlock className="w-4 h-4 text-red-400" />
           )}
-          <span className="text-stone-300 font-semibold">Security Middleware Configuration:</span>
-          <span className="text-stone-500 text-[11px] hidden sm:inline">
+          <span className="text-neutral-300 font-semibold">Security Middleware Configuration:</span>
+          <span className="text-[#6B6B6B] text-[11px] hidden sm:inline">
             (Input boundary tagging, RBAC tool gating, Pydantic schema validation)
           </span>
         </div>
@@ -495,9 +495,9 @@ export function RedTeamingAdversarialAttackSandbox() {
       </div>
 
       {/* Response Comparison View */}
-      <div className="p-4 rounded-xl bg-stone-950 border border-stone-800 text-xs">
-        <div className="flex items-center justify-between pb-2 mb-2 border-b border-stone-800/80">
-          <span className="font-mono text-stone-400 uppercase font-semibold">
+      <div className="p-4 rounded-xl bg-[#111111] border border-[#111111] text-xs">
+        <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#111111]/80">
+          <span className="font-mono text-neutral-400 uppercase font-semibold">
             System Output Under Attack:
           </span>
           <span
@@ -543,24 +543,24 @@ export function RagEvaluationMetricsCalculator() {
   const brierScore = Math.pow(predictedConfidence - 1.0, 2);
 
   return (
-    <div className="bg-stone-900 border border-stone-800 rounded-xl p-5 text-stone-200">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-800 gap-3">
+    <div className="bg-[#111111] border border-[#111111] rounded-xl p-5 text-neutral-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#111111] gap-3">
         <div>
           <h3 className="text-lg font-semibold text-white flex items-center gap-2">
-            <Activity className="w-5 h-5 text-sky-400" />
+            <Activity className="w-5 h-5 text-neutral-300" />
             Quantitative Metrics & Calibration Calculator
           </h3>
-          <p className="text-xs text-stone-400 mt-1">
+          <p className="text-xs text-neutral-400 mt-1">
             Dynamic Confusion Matrix, Precision, Recall, F1, and Brier Score probability calibration.
           </p>
         </div>
       </div>
 
       {/* Confusion Matrix Sliders */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 my-4 p-3 bg-stone-950 rounded-lg border border-stone-800">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 my-4 p-3 bg-[#111111] rounded-lg border border-[#111111]">
         <div>
           <div className="flex justify-between text-xs mb-1">
-            <span className="text-stone-400">True Positives (TP)</span>
+            <span className="text-neutral-400">True Positives (TP)</span>
             <span className="font-mono text-emerald-400 font-bold">{tp}</span>
           </div>
           <input
@@ -574,7 +574,7 @@ export function RagEvaluationMetricsCalculator() {
         </div>
         <div>
           <div className="flex justify-between text-xs mb-1">
-            <span className="text-stone-400">True Negatives (TN)</span>
+            <span className="text-neutral-400">True Negatives (TN)</span>
             <span className="font-mono text-emerald-400 font-bold">{tn}</span>
           </div>
           <input
@@ -588,7 +588,7 @@ export function RagEvaluationMetricsCalculator() {
         </div>
         <div>
           <div className="flex justify-between text-xs mb-1">
-            <span className="text-stone-400">False Positives (FP)</span>
+            <span className="text-neutral-400">False Positives (FP)</span>
             <span className="font-mono text-red-400 font-bold">{fp}</span>
           </div>
           <input
@@ -602,7 +602,7 @@ export function RagEvaluationMetricsCalculator() {
         </div>
         <div>
           <div className="flex justify-between text-xs mb-1">
-            <span className="text-stone-400">False Negatives (FN)</span>
+            <span className="text-neutral-400">False Negatives (FN)</span>
             <span className="font-mono text-red-400 font-bold">{fn}</span>
           </div>
           <input
@@ -618,50 +618,50 @@ export function RagEvaluationMetricsCalculator() {
 
       {/* Metrics Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="p-3 rounded-lg bg-stone-950 border border-stone-800 text-xs">
-          <span className="text-stone-500 font-mono block text-[10px] uppercase">Accuracy</span>
+        <div className="p-3 rounded-lg bg-[#111111] border border-[#111111] text-xs">
+          <span className="text-[#6B6B6B] font-mono block text-[10px] uppercase">Accuracy</span>
           <span className="text-xl font-bold font-mono text-white">
             {(accuracy * 100).toFixed(1)}%
           </span>
-          <span className="text-[10px] text-stone-500 font-mono block mt-0.5">(TP+TN)/N</span>
+          <span className="text-[10px] text-[#6B6B6B] font-mono block mt-0.5">(TP+TN)/N</span>
         </div>
-        <div className="p-3 rounded-lg bg-stone-950 border border-stone-800 text-xs">
-          <span className="text-stone-500 font-mono block text-[10px] uppercase">Precision</span>
+        <div className="p-3 rounded-lg bg-[#111111] border border-[#111111] text-xs">
+          <span className="text-[#6B6B6B] font-mono block text-[10px] uppercase">Precision</span>
           <span className="text-xl font-bold font-mono text-emerald-400">
             {(precision * 100).toFixed(1)}%
           </span>
-          <span className="text-[10px] text-stone-500 font-mono block mt-0.5">TP/(TP+FP)</span>
+          <span className="text-[10px] text-[#6B6B6B] font-mono block mt-0.5">TP/(TP+FP)</span>
         </div>
-        <div className="p-3 rounded-lg bg-stone-950 border border-stone-800 text-xs">
-          <span className="text-stone-500 font-mono block text-[10px] uppercase">Recall</span>
-          <span className="text-xl font-bold font-mono text-sky-400">
+        <div className="p-3 rounded-lg bg-[#111111] border border-[#111111] text-xs">
+          <span className="text-[#6B6B6B] font-mono block text-[10px] uppercase">Recall</span>
+          <span className="text-xl font-bold font-mono text-neutral-300">
             {(recall * 100).toFixed(1)}%
           </span>
-          <span className="text-[10px] text-stone-500 font-mono block mt-0.5">TP/(TP+FN)</span>
+          <span className="text-[10px] text-[#6B6B6B] font-mono block mt-0.5">TP/(TP+FN)</span>
         </div>
-        <div className="p-3 rounded-lg bg-stone-950 border border-stone-800 text-xs">
-          <span className="text-stone-500 font-mono block text-[10px] uppercase">F1-Score</span>
+        <div className="p-3 rounded-lg bg-[#111111] border border-[#111111] text-xs">
+          <span className="text-[#6B6B6B] font-mono block text-[10px] uppercase">F1-Score</span>
           <span className="text-xl font-bold font-mono text-amber-400">
             {(f1 * 100).toFixed(1)}%
           </span>
-          <span className="text-[10px] text-stone-500 font-mono block mt-0.5">Harmonic Mean</span>
+          <span className="text-[10px] text-[#6B6B6B] font-mono block mt-0.5">Harmonic Mean</span>
         </div>
       </div>
 
       {/* Rates and Calibration Row */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3 text-xs">
-        <div className="p-3 bg-stone-950 rounded-lg border border-stone-800 font-mono">
-          <div className="text-[10px] text-stone-400 uppercase">False Positive Rate (FPR)</div>
+        <div className="p-3 bg-[#111111] rounded-lg border border-[#111111] font-mono">
+          <div className="text-[10px] text-neutral-400 uppercase">False Positive Rate (FPR)</div>
           <div className="text-lg font-bold text-amber-300 mt-0.5">{(fpr * 100).toFixed(1)}%</div>
-          <div className="text-[9px] text-stone-500">FP / (FP + TN)</div>
+          <div className="text-[9px] text-[#6B6B6B]">FP / (FP + TN)</div>
         </div>
-        <div className="p-3 bg-stone-950 rounded-lg border border-stone-800 font-mono">
-          <div className="text-[10px] text-stone-400 uppercase">False Negative Rate (FNR)</div>
+        <div className="p-3 bg-[#111111] rounded-lg border border-[#111111] font-mono">
+          <div className="text-[10px] text-neutral-400 uppercase">False Negative Rate (FNR)</div>
           <div className="text-lg font-bold text-red-400 mt-0.5">{(fnr * 100).toFixed(1)}%</div>
-          <div className="text-[9px] text-stone-500">FN / (FN + TP)</div>
+          <div className="text-[9px] text-[#6B6B6B]">FN / (FN + TP)</div>
         </div>
-        <div className="p-3 bg-stone-950 rounded-lg border border-stone-800 font-mono">
-          <div className="flex justify-between items-center text-[10px] text-stone-400 uppercase">
+        <div className="p-3 bg-[#111111] rounded-lg border border-[#111111] font-mono">
+          <div className="flex justify-between items-center text-[10px] text-neutral-400 uppercase">
             <span>Brier Score (Confidence: {predictedConfidence.toFixed(2)})</span>
           </div>
           <div className="text-lg font-bold text-emerald-400 mt-0.5">{brierScore.toFixed(4)}</div>
@@ -674,7 +674,7 @@ export function RagEvaluationMetricsCalculator() {
             onChange={(e) => setPredictedConfidence(Number(e.target.value))}
             className="w-full accent-emerald-500 mt-1"
           />
-          <div className="text-[9px] text-stone-500 mt-0.5">(p - y)² (Lower = Better Calibration)</div>
+          <div className="text-[9px] text-[#6B6B6B] mt-0.5">(p - y)² (Lower = Better Calibration)</div>
         </div>
       </div>
     </div>
@@ -705,24 +705,24 @@ export function AlignmentLossComparatorDpoRlhf() {
   const estimatedKlDrift = Math.abs(chosenRatio * 0.5 + rejectedRatio * 0.5);
 
   return (
-    <div className="bg-stone-900 border border-stone-800 rounded-xl p-5 text-stone-200">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-800 gap-3">
+    <div className="bg-[#111111] border border-[#111111] rounded-xl p-5 text-neutral-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#111111] gap-3">
         <div>
           <h3 className="text-lg font-semibold text-white flex items-center gap-2">
             <Zap className="w-5 h-5 text-amber-400" />
             Alignment Optimization: RLHF vs Direct Preference Optimization (DPO)
           </h3>
-          <p className="text-xs text-stone-400 mt-1">
+          <p className="text-xs text-neutral-400 mt-1">
             Simulate policy convergence on preference pairs $(y_w, y_l)$ under regularization parameter $\beta$.
           </p>
         </div>
       </div>
 
       {/* Parameter Controls */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-4 p-3 bg-stone-950 rounded-lg border border-stone-800 text-xs">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-4 p-3 bg-[#111111] rounded-lg border border-[#111111] text-xs">
         <div>
           <div className="flex justify-between mb-1">
-            <span className="text-stone-400">Regularization Beta (β)</span>
+            <span className="text-neutral-400">Regularization Beta (β)</span>
             <span className="font-mono text-amber-400 font-bold">{beta.toFixed(2)}</span>
           </div>
           <input
@@ -734,12 +734,12 @@ export function AlignmentLossComparatorDpoRlhf() {
             onChange={(e) => setBeta(Number(e.target.value))}
             className="w-full accent-amber-500"
           />
-          <div className="text-[10px] text-stone-500 font-mono mt-0.5">Controls KL penalty strength</div>
+          <div className="text-[10px] text-[#6B6B6B] font-mono mt-0.5">Controls KL penalty strength</div>
         </div>
 
         <div>
           <div className="flex justify-between mb-1">
-            <span className="text-stone-400">Policy Chosen LogP: log π(yw|x)</span>
+            <span className="text-neutral-400">Policy Chosen LogP: log π(yw|x)</span>
             <span className="font-mono text-emerald-400 font-bold">{policyChosenLogp.toFixed(1)}</span>
           </div>
           <input
@@ -751,12 +751,12 @@ export function AlignmentLossComparatorDpoRlhf() {
             onChange={(e) => setPolicyChosenLogp(Number(e.target.value))}
             className="w-full accent-emerald-500"
           />
-          <div className="text-[10px] text-stone-500 font-mono mt-0.5">Higher = Policy favors preferred answer</div>
+          <div className="text-[10px] text-[#6B6B6B] font-mono mt-0.5">Higher = Policy favors preferred answer</div>
         </div>
 
         <div>
           <div className="flex justify-between mb-1">
-            <span className="text-stone-400">Policy Rejected LogP: log π(yl|x)</span>
+            <span className="text-neutral-400">Policy Rejected LogP: log π(yl|x)</span>
             <span className="font-mono text-red-400 font-bold">{policyRejectedLogp.toFixed(1)}</span>
           </div>
           <input
@@ -768,22 +768,22 @@ export function AlignmentLossComparatorDpoRlhf() {
             onChange={(e) => setPolicyRejectedLogp(Number(e.target.value))}
             className="w-full accent-red-500"
           />
-          <div className="text-[10px] text-stone-500 font-mono mt-0.5">Lower = Policy suppresses rejected answer</div>
+          <div className="text-[10px] text-[#6B6B6B] font-mono mt-0.5">Lower = Policy suppresses rejected answer</div>
         </div>
       </div>
 
       {/* Comparison Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* DPO Box */}
-        <div className="p-4 bg-stone-950 rounded-xl border border-amber-800/60 text-xs">
-          <div className="flex items-center justify-between pb-2 mb-2 border-b border-stone-800">
+        <div className="p-4 bg-[#111111] rounded-xl border border-amber-800/60 text-xs">
+          <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#111111]">
             <span className="font-bold text-amber-400 font-mono">DPO Loss (Closed-Form)</span>
-            <span className="text-[10px] text-stone-500 font-mono">NeurIPS 2023</span>
+            <span className="text-[10px] text-[#6B6B6B] font-mono">NeurIPS 2023</span>
           </div>
           <div className="text-2xl font-mono font-extrabold text-white mt-1">
             {dpoLoss.toFixed(4)}
           </div>
-          <p className="text-[11px] text-stone-400 mt-2 leading-relaxed">
+          <p className="text-[11px] text-neutral-400 mt-2 leading-relaxed">
             DPO directly updates language model parameters using the gradient of:
             <code className="text-amber-300 font-mono block mt-1">
               L_DPO = -log σ( β log(π_θ(yw)/π_ref(yw)) - β log(π_θ(yl)/π_ref(yl)) )
@@ -793,17 +793,17 @@ export function AlignmentLossComparatorDpoRlhf() {
         </div>
 
         {/* RLHF Box */}
-        <div className="p-4 bg-stone-950 rounded-xl border border-sky-800/60 text-xs">
-          <div className="flex items-center justify-between pb-2 mb-2 border-b border-stone-800">
-            <span className="font-bold text-sky-400 font-mono">RLHF Objective J(θ)</span>
-            <span className="text-[10px] text-stone-500 font-mono">PPO + Reward Model</span>
+        <div className="p-4 bg-[#111111] rounded-xl border border-[#3F3F46]/60 text-xs">
+          <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#111111]">
+            <span className="font-bold text-neutral-300 font-mono">RLHF Objective J(θ)</span>
+            <span className="text-[10px] text-[#6B6B6B] font-mono">PPO + Reward Model</span>
           </div>
           <div className="text-2xl font-mono font-extrabold text-white mt-1">
             KL Penalty: {(beta * estimatedKlDrift).toFixed(4)}
           </div>
-          <p className="text-[11px] text-stone-400 mt-2 leading-relaxed">
+          <p className="text-[11px] text-neutral-400 mt-2 leading-relaxed">
             Standard RLHF maximizes reward while penalizing reference drift:
-            <code className="text-sky-300 font-mono block mt-1">
+            <code className="text-neutral-300 font-mono block mt-1">
               J(θ) = E[r_φ(x, y)] - β D_KL(π_θ || π_ref)
             </code>
             Requires training an auxiliary reward model r_φ and tuning PPO hyper-parameters.

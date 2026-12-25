@@ -380,14 +380,14 @@ export default function MachineLearningModelEvaluation() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col antialiased selection:bg-[#f97316] selection:text-white pb-24">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col antialiased selection:bg-[#FF6B2C] selection:text-white pb-24">
       {/* Top Navigation Bar */}
       <ModuleNav track="machine-learning" currentModuleId="model-evaluation" />
 
       {/* Main Container */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
         {/* Module Header Card */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
           <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-orange-100/40 via-amber-100/20 to-transparent rounded-full blur-3xl -z-10 pointer-events-none" />
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -396,24 +396,24 @@ export default function MachineLearningModelEvaluation() {
                 <Target size={13} className="text-orange-600" />
                 <span>MODULE 12: MODEL VALIDATION &amp; PERFORMANCE OPTIMIZATION</span>
               </div>
-              <h1 className="text-2xl sm:text-4xl font-black text-stone-900 tracking-tight">
+              <h1 className="text-2xl sm:text-4xl font-black text-[#111111] tracking-tight">
                 Model Evaluation &amp; Cross-Validation
               </h1>
-              <p className="text-stone-600 text-sm sm:text-base max-w-3xl leading-relaxed">
+              <p className="text-[#555555] text-sm sm:text-base max-w-3xl leading-relaxed">
                 Master rigorous validation pipelines, leak-free preprocessing, regression metrics (MAE, MSE, RMSE, R&sup2;), classification metrics (Precision, Recall, F1, ROC-AUC vs PR-AUC), decision threshold tuning, and advanced resampling (Stratified K-Fold, GroupKFold, Nested CV).
               </p>
             </div>
 
             <div className="flex flex-wrap sm:flex-col gap-2 shrink-0">
-              <div className="px-3.5 py-2 rounded-xl bg-stone-50 border border-stone-200 text-stone-700 text-xs font-mono font-medium flex items-center gap-2">
+              <div className="px-3.5 py-2 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-[#555555] text-xs font-mono font-medium flex items-center gap-2">
                 <Layers size={14} className="text-orange-600" />
                 <span>37 Core Concepts</span>
               </div>
-              <div className="px-3.5 py-2 rounded-xl bg-stone-50 border border-stone-200 text-stone-700 text-xs font-mono font-medium flex items-center gap-2">
+              <div className="px-3.5 py-2 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-[#555555] text-xs font-mono font-medium flex items-center gap-2">
                 <Sliders size={14} className="text-amber-600" />
                 <span>4 Interactive Labs</span>
               </div>
-              <div className="px-3.5 py-2 rounded-xl bg-stone-50 border border-stone-200 text-stone-700 text-xs font-mono font-medium flex items-center gap-2">
+              <div className="px-3.5 py-2 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-[#555555] text-xs font-mono font-medium flex items-center gap-2">
                 <Award size={14} className="text-emerald-600" />
                 <span>10 Assessment MCQs</span>
               </div>
@@ -421,14 +421,14 @@ export default function MachineLearningModelEvaluation() {
           </div>
 
           {/* Primary View Switcher: Curriculum vs Workbench */}
-          <div className="mt-8 pt-6 border-t border-stone-100 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-2 bg-stone-100/80 p-1 rounded-2xl border border-stone-200">
+          <div className="mt-8 pt-6 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-2 bg-[#F4F4F5]/80 p-1 rounded-2xl border border-[#E5E5E5]">
               <button
                 onClick={() => setActiveTab("curriculum")}
                 className={`flex items-center gap-2 px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   activeTab === "curriculum"
-                    ? "bg-white text-stone-900 shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <BookOpen size={16} />
@@ -438,8 +438,8 @@ export default function MachineLearningModelEvaluation() {
                 onClick={() => setActiveTab("workbench")}
                 className={`flex items-center gap-2 px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   activeTab === "workbench"
-                    ? "bg-white text-stone-900 shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <Terminal size={16} />
@@ -450,7 +450,7 @@ export default function MachineLearningModelEvaluation() {
               </button>
             </div>
 
-            <div className="text-xs text-stone-500 font-mono">
+            <div className="text-xs text-[#6B6B6B] font-mono">
               Machine Learning Track &bull; Model Validation Core
             </div>
           </div>
@@ -467,13 +467,13 @@ export default function MachineLearningModelEvaluation() {
         {activeTab === "workbench" && (
           <div className="space-y-6">
             {/* Workbench Navigation Sub-Tabs */}
-            <div className="flex flex-wrap items-center gap-2 border-b border-stone-200 pb-4">
+            <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">
               <button
                 onClick={() => setActiveWorkbenchTab("threshold_lab")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
                   activeWorkbenchTab === "threshold_lab"
-                    ? "bg-stone-900 text-white shadow-xs"
-                    : "bg-white text-stone-600 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#111111] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 <Target size={15} />
@@ -484,8 +484,8 @@ export default function MachineLearningModelEvaluation() {
                 onClick={() => setActiveWorkbenchTab("regression_lab")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
                   activeWorkbenchTab === "regression_lab"
-                    ? "bg-stone-900 text-white shadow-xs"
-                    : "bg-white text-stone-600 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#111111] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 <TrendingUp size={15} />
@@ -496,8 +496,8 @@ export default function MachineLearningModelEvaluation() {
                 onClick={() => setActiveWorkbenchTab("cv_curves")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
                   activeWorkbenchTab === "cv_curves"
-                    ? "bg-stone-900 text-white shadow-xs"
-                    : "bg-white text-stone-600 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#111111] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 <BarChart2 size={15} />
@@ -508,8 +508,8 @@ export default function MachineLearningModelEvaluation() {
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-stone-900 text-white shadow-xs"
-                    : "bg-white text-stone-600 border border-stone-200 hover:bg-stone-50"
+                    ? "bg-[#111111] text-white shadow-xs"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
                 <CheckSquare size={15} />
@@ -519,24 +519,24 @@ export default function MachineLearningModelEvaluation() {
 
             {/* LAB 1: THRESHOLD & CONFUSION MATRIX */}
             {activeWorkbenchTab === "threshold_lab" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200 mb-2">
                     <Target size={13} />
                     <span>LAB 1: CLASSIFICATION THRESHOLD SIMULATOR</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     Decision Threshold, Trade-offs &amp; Confusion Matrix
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#555555] mt-1 leading-relaxed">
                     Slide the decision threshold <em>t</em> to observe how altering the probability cutoff dynamically trades off Precision against Recall, modifies True Positives vs False Alarms, and updates the F1/F2 scores.
                   </p>
                 </div>
 
                 {/* Controls */}
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
                   <div className="space-y-2">
-                    <div className="flex justify-between items-center text-xs font-mono font-bold text-stone-700">
+                    <div className="flex justify-between items-center text-xs font-mono font-bold text-[#555555]">
                       <span>Classification Threshold (t):</span>
                       <span className="text-base text-orange-600 font-black">{threshold.toFixed(2)}</span>
                     </div>
@@ -549,7 +549,7 @@ export default function MachineLearningModelEvaluation() {
                       onChange={(e) => setThreshold(parseFloat(e.target.value))}
                       className="w-full accent-orange-600 cursor-pointer"
                     />
-                    <div className="flex justify-between text-[11px] text-stone-400 font-mono">
+                    <div className="flex justify-between text-[11px] text-neutral-400 font-mono">
                       <span>0.05 (High Recall / Aggressive)</span>
                       <span>0.50 (Default)</span>
                       <span>0.95 (High Precision / Conservative)</span>
@@ -557,14 +557,14 @@ export default function MachineLearningModelEvaluation() {
                   </div>
 
                   <div className="space-y-2">
-                    <span className="text-xs font-mono font-bold text-stone-700 block">Quick Operational Presets:</span>
+                    <span className="text-xs font-mono font-bold text-[#555555] block">Quick Operational Presets:</span>
                     <div className="grid grid-cols-3 gap-2">
                       <button
                         onClick={() => setThreshold(0.20)}
                         className={`py-2 px-3 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           Math.abs(threshold - 0.20) < 0.02
                             ? "bg-rose-600 text-white border-rose-600 shadow-xs"
-                            : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                            : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         Medical Screening (t=0.20)
@@ -573,8 +573,8 @@ export default function MachineLearningModelEvaluation() {
                         onClick={() => setThreshold(0.50)}
                         className={`py-2 px-3 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           Math.abs(threshold - 0.50) < 0.02
-                            ? "bg-stone-900 text-white border-stone-900 shadow-xs"
-                            : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                            ? "bg-[#111111] text-white border-[#111111] shadow-xs"
+                            : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         Balanced (t=0.50)
@@ -584,7 +584,7 @@ export default function MachineLearningModelEvaluation() {
                         className={`py-2 px-3 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           Math.abs(threshold - 0.80) < 0.02
                             ? "bg-amber-600 text-white border-amber-600 shadow-xs"
-                            : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                            : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         Spam Filter (t=0.80)
@@ -596,12 +596,12 @@ export default function MachineLearningModelEvaluation() {
                 {/* Real-time 2x2 Matrix & Metrics Cards */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                   {/* 2x2 Confusion Matrix Visual */}
-                  <div className="lg:col-span-6 p-5 rounded-2xl bg-stone-900 text-white space-y-4">
-                    <div className="flex justify-between items-center border-b border-stone-800 pb-3">
+                  <div className="lg:col-span-6 p-5 rounded-2xl bg-[#111111] text-white space-y-4">
+                    <div className="flex justify-between items-center border-b border-[#111111] pb-3">
                       <span className="text-xs font-mono font-bold text-orange-400 uppercase tracking-wider">
                         2&times;2 Confusion Matrix (N = {matrixStats.total})
                       </span>
-                      <span className="text-[11px] font-mono text-stone-400">Cutoff: P(Y=1) &ge; {threshold.toFixed(2)}</span>
+                      <span className="text-[11px] font-mono text-neutral-400">Cutoff: P(Y=1) &ge; {threshold.toFixed(2)}</span>
                     </div>
 
                     <div className="grid grid-cols-2 gap-3 pt-2">
@@ -611,7 +611,7 @@ export default function MachineLearningModelEvaluation() {
                           True Positive (TP)
                         </div>
                         <div className="text-3xl font-black text-emerald-300">{matrixStats.tp}</div>
-                        <div className="text-[10px] text-stone-300">Actual: 1 &bull; Predicted: 1</div>
+                        <div className="text-[10px] text-neutral-300">Actual: 1 &bull; Predicted: 1</div>
                       </div>
 
                       {/* FP */}
@@ -620,7 +620,7 @@ export default function MachineLearningModelEvaluation() {
                           False Positive (FP - Type I)
                         </div>
                         <div className="text-3xl font-black text-rose-300">{matrixStats.fp}</div>
-                        <div className="text-[10px] text-stone-300">Actual: 0 &bull; Predicted: 1</div>
+                        <div className="text-[10px] text-neutral-300">Actual: 0 &bull; Predicted: 1</div>
                       </div>
 
                       {/* FN */}
@@ -629,30 +629,30 @@ export default function MachineLearningModelEvaluation() {
                           False Negative (FN - Type II)
                         </div>
                         <div className="text-3xl font-black text-amber-300">{matrixStats.fn}</div>
-                        <div className="text-[10px] text-stone-300">Actual: 1 &bull; Predicted: 0</div>
+                        <div className="text-[10px] text-neutral-300">Actual: 1 &bull; Predicted: 0</div>
                       </div>
 
                       {/* TN */}
-                      <div className="p-4 rounded-xl bg-sky-950/70 border border-sky-600/40 text-center space-y-1">
-                        <div className="text-[11px] font-mono uppercase text-sky-400 font-bold">
+                      <div className="p-4 rounded-xl bg-[#111111]/70 border border-[#3F3F46]/40 text-center space-y-1">
+                        <div className="text-[11px] font-mono uppercase text-neutral-300 font-bold">
                           True Negative (TN)
                         </div>
-                        <div className="text-3xl font-black text-sky-300">{matrixStats.tn}</div>
-                        <div className="text-[10px] text-stone-300">Actual: 0 &bull; Predicted: 0</div>
+                        <div className="text-3xl font-black text-neutral-300">{matrixStats.tn}</div>
+                        <div className="text-[10px] text-neutral-300">Actual: 0 &bull; Predicted: 0</div>
                       </div>
                     </div>
 
-                    <div className="text-[11px] font-mono text-stone-400 text-center pt-2">
+                    <div className="text-[11px] font-mono text-neutral-400 text-center pt-2">
                       Total Actual Positives: {matrixStats.tp + matrixStats.fn} &bull; Total Actual Negatives: {matrixStats.tn + matrixStats.fp}
                     </div>
                   </div>
 
                   {/* Derived Metrics Board */}
                   <div className="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-1">
-                      <span className="text-[11px] font-mono font-bold text-stone-500 block">Accuracy</span>
-                      <span className="text-2xl font-black text-stone-900">{matrixStats.accuracy}%</span>
-                      <span className="text-[10px] text-stone-400 block">(TP+TN) / Total</span>
+                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                      <span className="text-[11px] font-mono font-bold text-[#6B6B6B] block">Accuracy</span>
+                      <span className="text-2xl font-black text-[#111111]">{matrixStats.accuracy}%</span>
+                      <span className="text-[10px] text-neutral-400 block">(TP+TN) / Total</span>
                     </div>
 
                     <div className="p-4 rounded-2xl bg-orange-50 border border-orange-200 space-y-1">
@@ -667,10 +667,10 @@ export default function MachineLearningModelEvaluation() {
                       <span className="text-[10px] text-emerald-600/70 block">TP / (TP + FN)</span>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-1">
-                      <span className="text-[11px] font-mono font-bold text-stone-500 block">Specificity</span>
-                      <span className="text-2xl font-black text-stone-900">{matrixStats.specificity}%</span>
-                      <span className="text-[10px] text-stone-400 block">TN / (TN + FP)</span>
+                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                      <span className="text-[11px] font-mono font-bold text-[#6B6B6B] block">Specificity</span>
+                      <span className="text-2xl font-black text-[#111111]">{matrixStats.specificity}%</span>
+                      <span className="text-[10px] text-neutral-400 block">TN / (TN + FP)</span>
                     </div>
 
                     <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-1">
@@ -688,13 +688,13 @@ export default function MachineLearningModelEvaluation() {
                 </div>
 
                 {/* Probability Distribution Strip */}
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
-                  <div className="flex justify-between items-center text-xs font-mono font-bold text-stone-700">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                  <div className="flex justify-between items-center text-xs font-mono font-bold text-[#555555]">
                     <span>Validation Observations Array (Blue = Actual 0, Orange = Actual 1)</span>
                     <span>Threshold Line: {threshold.toFixed(2)}</span>
                   </div>
 
-                  <div className="relative h-12 bg-white rounded-xl border border-stone-200 px-3 flex items-center overflow-hidden">
+                  <div className="relative h-12 bg-white rounded-xl border border-[#E5E5E5] px-3 flex items-center overflow-hidden">
                     {/* Threshold bar */}
                     <div
                       className="absolute top-0 bottom-0 w-0.5 bg-red-500 z-20 shadow-xs"
@@ -718,12 +718,12 @@ export default function MachineLearningModelEvaluation() {
                           className="absolute w-3.5 h-3.5 rounded-full border flex items-center justify-center transition-all cursor-pointer group"
                           style={{
                             left: `calc(${pt.prob * 96}% + 4px)`,
-                            backgroundColor: pt.actual === 1 ? "#ea580c" : "#0284c7",
+                            backgroundColor: pt.actual === 1 ? "#C2410C" : "#0284c7",
                             borderColor: isCorrect ? "#16a34a" : "#dc2626",
                             borderWidth: "1.5px",
                           }}
                         >
-                          <div className="hidden group-hover:block absolute bottom-5 left-1/2 -translate-x-1/2 p-2 bg-stone-900 text-white rounded text-[10px] font-mono whitespace-nowrap z-30 shadow-lg">
+                          <div className="hidden group-hover:block absolute bottom-5 left-1/2 -translate-x-1/2 p-2 bg-[#111111] text-white rounded text-[10px] font-mono whitespace-nowrap z-30 shadow-lg">
                             Actual: {pt.actual} &bull; Prob: {pt.prob} &bull; Pred: {isPredictedPositive ? 1 : 0}
                           </div>
                         </div>
@@ -731,7 +731,7 @@ export default function MachineLearningModelEvaluation() {
                     })}
                   </div>
 
-                  <div className="flex items-center justify-between text-[11px] text-stone-500 font-mono">
+                  <div className="flex items-center justify-between text-[11px] text-[#6B6B6B] font-mono">
                     <span>Predicted Negative Region (&lt; t)</span>
                     <span>Predicted Positive Region (&ge; t)</span>
                   </div>
@@ -741,31 +741,31 @@ export default function MachineLearningModelEvaluation() {
 
             {/* LAB 2: REGRESSION METRICS & RESIDUALS */}
             {activeWorkbenchTab === "regression_lab" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200 mb-2">
                     <TrendingUp size={13} />
                     <span>LAB 2: REGRESSION ERROR METRICS &amp; RESIDUALS</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     MAE, MSE, RMSE, R&sup2; &amp; Adjusted R&sup2; Diagnostics
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#555555] mt-1 leading-relaxed">
                     Switch between different regression data distributions to inspect how outliers distort MSE and RMSE relative to MAE, and adjust the predictor count <em>p</em> to see how Adjusted R&sup2; penalizes unnecessary parameters.
                   </p>
                 </div>
 
                 {/* Scenario Controls */}
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
                   <div className="space-y-2">
-                    <span className="text-xs font-mono font-bold text-stone-700 block">Dataset Error Distribution:</span>
+                    <span className="text-xs font-mono font-bold text-[#555555] block">Dataset Error Distribution:</span>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                       <button
                         onClick={() => setRegressionScenario("clean")}
                         className={`py-2 px-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           regressionScenario === "clean"
-                            ? "bg-stone-900 text-white border-stone-900 shadow-xs"
-                            : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                            ? "bg-[#111111] text-white border-[#111111] shadow-xs"
+                            : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         Ideal Linear
@@ -774,8 +774,8 @@ export default function MachineLearningModelEvaluation() {
                         onClick={() => setRegressionScenario("noisy")}
                         className={`py-2 px-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           regressionScenario === "noisy"
-                            ? "bg-stone-900 text-white border-stone-900 shadow-xs"
-                            : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                            ? "bg-[#111111] text-white border-[#111111] shadow-xs"
+                            : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         Gaussian Noise
@@ -785,7 +785,7 @@ export default function MachineLearningModelEvaluation() {
                         className={`py-2 px-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           regressionScenario === "outliers"
                             ? "bg-rose-600 text-white border-rose-600 shadow-xs"
-                            : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                            : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         Heavy Outliers
@@ -795,7 +795,7 @@ export default function MachineLearningModelEvaluation() {
                         className={`py-2 px-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           regressionScenario === "nonlinear"
                             ? "bg-amber-600 text-white border-amber-600 shadow-xs"
-                            : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                            : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         Non-Linear Trend
@@ -804,7 +804,7 @@ export default function MachineLearningModelEvaluation() {
                   </div>
 
                   <div className="space-y-2">
-                    <div className="flex justify-between items-center text-xs font-mono font-bold text-stone-700">
+                    <div className="flex justify-between items-center text-xs font-mono font-bold text-[#555555]">
                       <span>Number of Model Predictors (p):</span>
                       <span className="text-base text-orange-600 font-black">{numFeaturesP}</span>
                     </div>
@@ -817,7 +817,7 @@ export default function MachineLearningModelEvaluation() {
                       onChange={(e) => setNumFeaturesP(parseInt(e.target.value, 10))}
                       className="w-full accent-orange-600 cursor-pointer"
                     />
-                    <div className="flex justify-between text-[11px] text-stone-400 font-mono">
+                    <div className="flex justify-between text-[11px] text-neutral-400 font-mono">
                       <span>p=1 (Parsimonious)</span>
                       <span>p=3 (Moderate)</span>
                       <span>p=7 (High Complexity penalty)</span>
@@ -827,10 +827,10 @@ export default function MachineLearningModelEvaluation() {
 
                 {/* Metrics Cards Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-1">
-                    <span className="text-[11px] font-mono font-bold text-stone-500 block">MAE</span>
-                    <span className="text-2xl font-black text-stone-900">{regressionMetrics.mae}</span>
-                    <span className="text-[10px] text-stone-400 block">Linear Error scale</span>
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                    <span className="text-[11px] font-mono font-bold text-[#6B6B6B] block">MAE</span>
+                    <span className="text-2xl font-black text-[#111111]">{regressionMetrics.mae}</span>
+                    <span className="text-[10px] text-neutral-400 block">Linear Error scale</span>
                   </div>
 
                   <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-1">
@@ -851,26 +851,26 @@ export default function MachineLearningModelEvaluation() {
                     <span className="text-[10px] text-emerald-600/70 block">Variance Explained</span>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-sky-50 border border-sky-200 space-y-1">
-                    <span className="text-[11px] font-mono font-bold text-sky-700 block">Adjusted R&sup2;</span>
-                    <span className="text-2xl font-black text-sky-700">{regressionMetrics.adjR2}</span>
-                    <span className="text-[10px] text-sky-600/70 block">Penalized for p={numFeaturesP}</span>
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                    <span className="text-[11px] font-mono font-bold text-[#111111] block">Adjusted R&sup2;</span>
+                    <span className="text-2xl font-black text-[#111111]">{regressionMetrics.adjR2}</span>
+                    <span className="text-[10px] text-[#111111]/70 block">Penalized for p={numFeaturesP}</span>
                   </div>
                 </div>
 
                 {/* Residual Plot Visualization */}
-                <div className="p-5 rounded-2xl bg-stone-900 text-white space-y-4">
-                  <div className="flex justify-between items-center border-b border-stone-800 pb-3">
+                <div className="p-5 rounded-2xl bg-[#111111] text-white space-y-4">
+                  <div className="flex justify-between items-center border-b border-[#111111] pb-3">
                     <span className="text-xs font-mono font-bold text-orange-400 uppercase tracking-wider">
                       Residual Diagnostic Plot (e_i = y_i - y_hat vs y_hat)
                     </span>
-                    <span className="text-[11px] font-mono text-stone-400">Target Mean: {regressionMetrics.meanActual}</span>
+                    <span className="text-[11px] font-mono text-neutral-400">Target Mean: {regressionMetrics.meanActual}</span>
                   </div>
 
-                  <div className="relative h-48 bg-stone-950 rounded-xl border border-stone-800 flex items-center justify-center p-4">
+                  <div className="relative h-48 bg-[#111111] rounded-xl border border-[#111111] flex items-center justify-center p-4">
                     {/* Zero-residual center line */}
-                    <div className="absolute left-6 right-6 top-1/2 -translate-y-1/2 h-0.5 bg-stone-700 dashed" />
-                    <span className="absolute left-7 top-1/2 -translate-y-6 text-[10px] font-mono text-stone-400">
+                    <div className="absolute left-6 right-6 top-1/2 -translate-y-1/2 h-0.5 bg-[#3F3F46] dashed" />
+                    <span className="absolute left-7 top-1/2 -translate-y-6 text-[10px] font-mono text-neutral-400">
                       Zero Residual (e = 0)
                     </span>
 
@@ -920,7 +920,7 @@ export default function MachineLearningModelEvaluation() {
                     </svg>
                   </div>
 
-                  <div className="text-[11px] text-stone-400 font-mono flex justify-between">
+                  <div className="text-[11px] text-neutral-400 font-mono flex justify-between">
                     <span>Clean model: residuals randomly scatter around e=0 without funneling.</span>
                     <span className="text-orange-400">
                       {regressionScenario === "outliers" && "Notice extreme outlier points driving RMSE drastically higher than MAE!"}
@@ -933,31 +933,31 @@ export default function MachineLearningModelEvaluation() {
 
             {/* LAB 3: CROSS-VALIDATION & LEARNING CURVES */}
             {activeWorkbenchTab === "cv_curves" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200 mb-2">
                     <BarChart2 size={13} />
                     <span>LAB 3: RESAMPLING &amp; LEARNING CURVE DIAGNOSTICS</span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     K-Fold Cross-Validation &amp; Bias-Variance Signatures
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#555555] mt-1 leading-relaxed">
                     Inspect how K-Fold partitions data into rotation validation folds, and analyze training vs validation learning curves to diagnose high bias (underfitting) versus high variance (overfitting).
                   </p>
                 </div>
 
                 {/* Scenario selector */}
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
                   <div className="space-y-1">
-                    <span className="text-xs font-mono font-bold text-stone-700 block">Model Regimes:</span>
+                    <span className="text-xs font-mono font-bold text-[#555555] block">Model Regimes:</span>
                     <div className="grid grid-cols-3 gap-2">
                       <button
                         onClick={() => setModelComplexityScenario("good_fit")}
                         className={`py-2 px-3 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           modelComplexityScenario === "good_fit"
                             ? "bg-emerald-600 text-white border-emerald-600 shadow-xs"
-                            : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                            : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         Ideal Fit
@@ -967,7 +967,7 @@ export default function MachineLearningModelEvaluation() {
                         className={`py-2 px-3 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           modelComplexityScenario === "overfitting"
                             ? "bg-rose-600 text-white border-rose-600 shadow-xs"
-                            : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                            : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         High Variance (Overfit)
@@ -977,7 +977,7 @@ export default function MachineLearningModelEvaluation() {
                         className={`py-2 px-3 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           modelComplexityScenario === "underfitting"
                             ? "bg-amber-600 text-white border-amber-600 shadow-xs"
-                            : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                            : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         High Bias (Underfit)
@@ -985,7 +985,7 @@ export default function MachineLearningModelEvaluation() {
                     </div>
                   </div>
 
-                  <div className="text-xs text-stone-600 leading-relaxed font-sans">
+                  <div className="text-xs text-[#555555] leading-relaxed font-sans">
                     {modelComplexityScenario === "good_fit" && (
                       <p>
                         <strong>Balanced Model:</strong> As sample size scales, training error and validation error converge closely to a high performance plateau (&asymp; 87% accuracy) with a narrow generalization gap.
@@ -1005,10 +1005,10 @@ export default function MachineLearningModelEvaluation() {
                 </div>
 
                 {/* 5-Fold Resampling Partition Visualizer */}
-                <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
-                  <div className="flex justify-between items-center text-xs font-mono font-bold text-stone-700">
+                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                  <div className="flex justify-between items-center text-xs font-mono font-bold text-[#555555]">
                     <span>5-Fold Cross-Validation Partitioning Scheme</span>
-                    <span className="text-stone-500">Active View: Fold {activeFoldView}</span>
+                    <span className="text-[#6B6B6B]">Active View: Fold {activeFoldView}</span>
                   </div>
 
                   <div className="space-y-2">
@@ -1018,8 +1018,8 @@ export default function MachineLearningModelEvaluation() {
                         onClick={() => setActiveFoldView(foldNum)}
                         className={`p-2.5 rounded-xl border flex items-center gap-3 transition-all cursor-pointer ${
                           activeFoldView === foldNum
-                            ? "bg-stone-900 text-white border-stone-900 shadow-xs"
-                            : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                            ? "bg-[#111111] text-white border-[#111111] shadow-xs"
+                            : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         <span className="text-xs font-mono font-bold w-16 shrink-0">Fold {foldNum}:</span>
@@ -1035,8 +1035,8 @@ export default function MachineLearningModelEvaluation() {
                                       ? "bg-orange-500 text-white"
                                       : "bg-orange-600 text-white"
                                     : activeFoldView === foldNum
-                                    ? "bg-stone-800 text-stone-300"
-                                    : "bg-stone-200 text-stone-600"
+                                    ? "bg-[#262626] text-neutral-300"
+                                    : "bg-[#E5E5E5] text-[#555555]"
                                 }`}
                               >
                                 {isVal ? "VAL (20%)" : "TRAIN"}
@@ -1050,14 +1050,14 @@ export default function MachineLearningModelEvaluation() {
                 </div>
 
                 {/* Learning Curve Chart */}
-                <div className="p-5 rounded-2xl bg-stone-900 text-white space-y-4">
-                  <div className="flex justify-between items-center border-b border-stone-800 pb-3">
+                <div className="p-5 rounded-2xl bg-[#111111] text-white space-y-4">
+                  <div className="flex justify-between items-center border-b border-[#111111] pb-3">
                     <span className="text-xs font-mono font-bold text-orange-400 uppercase tracking-wider">
                       Learning Curve Diagnostic Plot
                     </span>
                     <div className="flex items-center gap-4 text-[11px] font-mono">
-                      <span className="flex items-center gap-1.5 text-sky-400">
-                        <span className="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block" /> Training Score
+                      <span className="flex items-center gap-1.5 text-neutral-300">
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#3F3F46] inline-block" /> Training Score
                       </span>
                       <span className="flex items-center gap-1.5 text-orange-400">
                         <span className="w-2.5 h-2.5 rounded-full bg-orange-400 inline-block" /> Validation Score
@@ -1065,7 +1065,7 @@ export default function MachineLearningModelEvaluation() {
                     </div>
                   </div>
 
-                  <div className="relative h-56 bg-stone-950 rounded-xl border border-stone-800 flex items-center justify-center p-4">
+                  <div className="relative h-56 bg-[#111111] rounded-xl border border-[#111111] flex items-center justify-center p-4">
                     <svg className="w-full h-full" viewBox="0 0 450 180">
                       {/* Grid lines */}
                       <line x1="40" y1="20" x2="420" y2="20" stroke="#334155" strokeWidth="0.5" />
@@ -1140,24 +1140,24 @@ export default function MachineLearningModelEvaluation() {
 
             {/* LAB 4: ASSESSMENT EXAM (10 QUESTIONS) */}
             {activeWorkbenchTab === "quiz" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-5">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-5">
                   <div>
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200 mb-2">
                       <Award size={13} />
                       <span>MODULE 12 CERTIFICATION EXAM</span>
                     </div>
-                    <h3 className="text-xl font-bold text-stone-900">
+                    <h3 className="text-xl font-bold text-[#111111]">
                       Model Validation &amp; Cross-Validation Knowledge Assessment
                     </h3>
-                    <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                    <p className="text-xs sm:text-sm text-[#555555] mt-1">
                       10 comprehensive multi-choice questions testing your mastery of data leakage prevention, regression and classification metrics, resampling architectures, and hyperparameter tuning.
                     </p>
                   </div>
 
                   {showResults && (
                     <div className="text-right">
-                      <span className="text-xs font-mono text-stone-500 block">Exam Score</span>
+                      <span className="text-xs font-mono text-[#6B6B6B] block">Exam Score</span>
                       <span className="text-xl font-black text-orange-600">
                         {calculateScore()} / {quizQuestions.length} ({calculateScore() * 10}%)
                       </span>
@@ -1167,12 +1167,12 @@ export default function MachineLearningModelEvaluation() {
 
                 <div className="space-y-6">
                   {quizQuestions.map((q, idx) => (
-                    <div key={q.id} className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
+                    <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                       <div className="flex items-start gap-3">
                         <span className="rounded-lg bg-orange-100 text-orange-700 px-2.5 py-1 text-xs font-mono font-bold shrink-0">
                           Q{idx + 1}
                         </span>
-                        <h4 className="text-sm font-bold text-stone-900 pt-0.5">{q.question}</h4>
+                        <h4 className="text-sm font-bold text-[#111111] pt-0.5">{q.question}</h4>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
@@ -1180,12 +1180,12 @@ export default function MachineLearningModelEvaluation() {
                           const isSelected = selectedAnswers[q.id] === optIdx;
                           const isCorrect = q.correct === optIdx;
 
-                          let btnStyle = "bg-white border-stone-200 text-stone-700 hover:bg-stone-100";
+                          let btnStyle = "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]";
                           if (showResults) {
                             if (isCorrect) btnStyle = "bg-emerald-50 border-emerald-300 text-emerald-900 font-bold";
                             else if (isSelected) btnStyle = "bg-rose-50 border-rose-300 text-rose-900 line-through";
                           } else if (isSelected) {
-                            btnStyle = "bg-stone-900 border-stone-900 text-white font-bold";
+                            btnStyle = "bg-[#111111] border-[#111111] text-white font-bold";
                           }
 
                           return (
@@ -1201,7 +1201,7 @@ export default function MachineLearningModelEvaluation() {
                       </div>
 
                       {showResults && (
-                        <div className="p-3 bg-stone-100 rounded-xl text-xs text-stone-700 font-sans border border-stone-200">
+                        <div className="p-3 bg-[#F4F4F5] rounded-xl text-xs text-[#555555] font-sans border border-[#E5E5E5]">
                           <strong>Explanation:</strong> {q.explanation}
                         </div>
                       )}
@@ -1209,13 +1209,13 @@ export default function MachineLearningModelEvaluation() {
                   ))}
                 </div>
 
-                <div className="flex justify-end gap-3 pt-4 border-t border-stone-200">
+                <div className="flex justify-end gap-3 pt-4 border-t border-[#E5E5E5]">
                   <button
                     onClick={() => {
                       setSelectedAnswers({});
                       setShowResults(false);
                     }}
-                    className="px-5 py-2.5 rounded-xl border border-stone-200 text-stone-600 hover:bg-stone-100 font-bold text-xs cursor-pointer"
+                    className="px-5 py-2.5 rounded-xl border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5] font-bold text-xs cursor-pointer"
                   >
                     Reset Answers
                   </button>
@@ -1232,10 +1232,10 @@ export default function MachineLearningModelEvaluation() {
         )}
 
         {/* Bottom Nav: Previous Module / Return Overview */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/machine-learning/knn-naive-bayes")}
-            className="flex items-center gap-2 text-stone-600 hover:text-stone-900 font-bold text-xs sm:text-sm cursor-pointer"
+            className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 11 &mdash; KNN &amp; Naive Bayes</span>

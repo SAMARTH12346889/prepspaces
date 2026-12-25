@@ -339,7 +339,7 @@ Build completed cleanly. Zero warnings with -Wall -Wextra -Wpedantic.`;
     return <ModuleErrorState track="os" currentModuleId="systems-programming" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col font-sans selection:bg-[#f97316] selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-[#FF6B2C] selection:text-white">
 
       {/* Main Container */}
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
@@ -350,52 +350,52 @@ return (
       />
 
         {/* Module Header Card */}
-        <section className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-3">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="px-3 py-1 rounded-full text-xs font-semibold bg-orange-100 text-orange-800 tracking-wide uppercase">
                   Module 3 · Advanced Foundations
                 </span>
-                <span className="px-3 py-1 rounded-full text-xs font-medium bg-stone-100 text-stone-600">
+                <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#F4F4F5] text-[#555555]">
                   PrepSpaces Operating Systems Master Course
                 </span>
-                <span className="px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700">
+                <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#FAFAFA] text-[#111111]">
                   CMU 15-213 · MIT 6.1810 Curriculum
                 </span>
               </div>
-              <h1 className="text-3xl sm:text-4xl font-serif font-bold text-stone-900 tracking-tight">
+              <h1 className="text-3xl sm:text-4xl font-serif font-bold text-[#111111] tracking-tight">
                 C Programming and the Systems Programming Model
               </h1>
-              <p className="text-stone-600 max-w-3xl text-base sm:text-lg leading-relaxed">
+              <p className="text-[#555555] max-w-3xl text-base sm:text-lg leading-relaxed">
                 Connect C programming directly to the way an operating system actually works. Move past high-level abstractions to inspect raw memory, virtual address spaces, executable binaries (ELF), object linking, system calls, and memory sanitizers.
               </p>
             </div>
 
-            <div className="flex flex-row md:flex-col items-center md:items-end justify-between gap-3 pt-4 md:pt-0 border-t md:border-t-0 border-stone-100">
+            <div className="flex flex-row md:flex-col items-center md:items-end justify-between gap-3 pt-4 md:pt-0 border-t md:border-t-0 border-[#E5E5E5]">
               <div className="text-left md:text-right">
-                <div className="text-xs text-stone-500 uppercase tracking-wider font-semibold">
+                <div className="text-xs text-[#6B6B6B] uppercase tracking-wider font-semibold">
                   Estimated Time
                 </div>
-                <div className="text-lg font-bold text-stone-800">90–120 min</div>
+                <div className="text-lg font-bold text-[#111111]">90–120 min</div>
               </div>
               <div className="text-left md:text-right">
-                <div className="text-xs text-stone-500 uppercase tracking-wider font-semibold">
+                <div className="text-xs text-[#6B6B6B] uppercase tracking-wider font-semibold">
                   Lab Platform
                 </div>
-                <div className="text-sm font-medium text-stone-700">Linux / GCC / GDB / ELF</div>
+                <div className="text-sm font-medium text-[#555555]">Linux / GCC / GDB / ELF</div>
               </div>
             </div>
           </div>
 
           {/* Navigation Tabs */}
-          <div className="mt-8 flex items-center gap-2 border-b border-stone-200 overflow-x-auto pb-px">
+          <div className="mt-8 flex items-center gap-2 border-b border-[#E5E5E5] overflow-x-auto pb-px">
             <button
               onClick={() => setActiveTab("theory")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "theory"
                   ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
-                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-50"
+                  : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
               <BookOpen className="w-4 h-4" />
@@ -406,7 +406,7 @@ return (
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "interactive-lab"
                   ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
-                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-50"
+                  : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
               <Terminal className="w-4 h-4" />
@@ -417,7 +417,7 @@ return (
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "checklist"
                   ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
-                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-50"
+                  : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
               <CheckCircle2 className="w-4 h-4" />
@@ -428,7 +428,7 @@ return (
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "quiz"
                   ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
-                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-50"
+                  : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
               <Award className="w-4 h-4" />
@@ -441,90 +441,90 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-10">
             {/* Roadmap Overview */}
-            <div className="bg-stone-900 text-stone-100 rounded-2xl p-6 sm:p-8 shadow-sm">
+            <div className="bg-[#111111] text-neutral-100 rounded-2xl p-6 sm:p-8 shadow-sm">
               <h2 className="text-xl font-bold font-serif tracking-tight text-white mb-4 flex items-center gap-2">
                 <Compass className="w-5 h-5 text-orange-400" />
                 Module Roadmap & Systems Architecture
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
-                <div className="p-3.5 bg-stone-800/80 rounded-xl border border-stone-700/60">
+                <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
                   <span className="text-orange-400 font-bold font-mono">Lesson 1</span>
                   <h4 className="font-semibold text-white mt-1">C Memory Fundamentals</h4>
-                  <p className="text-xs text-stone-400 mt-1">Pointers, addresses, arrays, alignment, padding & offsetof.</p>
+                  <p className="text-xs text-neutral-400 mt-1">Pointers, addresses, arrays, alignment, padding & offsetof.</p>
                 </div>
-                <div className="p-3.5 bg-stone-800/80 rounded-xl border border-stone-700/60">
+                <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
                   <span className="text-orange-400 font-bold font-mono">Lesson 2</span>
                   <h4 className="font-semibold text-white mt-1">Process Memory Layout</h4>
-                  <p className="text-xs text-stone-400 mt-1">Stack frames, heap arenas, BSS, data segment, text & ASLR.</p>
+                  <p className="text-xs text-neutral-400 mt-1">Stack frames, heap arenas, BSS, data segment, text & ASLR.</p>
                 </div>
-                <div className="p-3.5 bg-stone-800/80 rounded-xl border border-stone-700/60">
+                <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
                   <span className="text-orange-400 font-bold font-mono">Lesson 3</span>
                   <h4 className="font-semibold text-white mt-1">Source to Executable</h4>
-                  <p className="text-xs text-stone-400 mt-1">Preprocessing (.i), assembly (.s), object files (.o), linking & ELF.</p>
+                  <p className="text-xs text-neutral-400 mt-1">Preprocessing (.i), assembly (.s), object files (.o), linking & ELF.</p>
                 </div>
-                <div className="p-3.5 bg-stone-800/80 rounded-xl border border-stone-700/60">
+                <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
                   <span className="text-orange-400 font-bold font-mono">Lesson 4</span>
                   <h4 className="font-semibold text-white mt-1">Libraries & Runtime</h4>
-                  <p className="text-xs text-stone-400 mt-1">Static archives (.a) vs dynamic shared objects (.so), ldd & PIC.</p>
+                  <p className="text-xs text-neutral-400 mt-1">Static archives (.a) vs dynamic shared objects (.so), ldd & PIC.</p>
                 </div>
-                <div className="p-3.5 bg-stone-800/80 rounded-xl border border-stone-700/60">
+                <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
                   <span className="text-orange-400 font-bold font-mono">Lesson 5</span>
                   <h4 className="font-semibold text-white mt-1">Safety & Debugging</h4>
-                  <p className="text-xs text-stone-400 mt-1">Undefined behavior, buffer overflows, AddressSanitizer & GDB.</p>
+                  <p className="text-xs text-neutral-400 mt-1">Undefined behavior, buffer overflows, AddressSanitizer & GDB.</p>
                 </div>
-                <div className="p-3.5 bg-stone-800/80 rounded-xl border border-stone-700/60">
+                <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
                   <span className="text-orange-400 font-bold font-mono">Lesson 6</span>
                   <h4 className="font-semibold text-white mt-1">File Descriptors & Syscalls</h4>
-                  <p className="text-xs text-stone-400 mt-1">POSIX open, read, write, errno EINTR loops & resource cleanup.</p>
+                  <p className="text-xs text-neutral-400 mt-1">POSIX open, read, write, errno EINTR loops & resource cleanup.</p>
                 </div>
-                <div className="p-3.5 bg-stone-800/80 rounded-xl border border-stone-700/60">
+                <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
                   <span className="text-orange-400 font-bold font-mono">Lesson 7</span>
                   <h4 className="font-semibold text-white mt-1">Systems Workflow</h4>
-                  <p className="text-xs text-stone-400 mt-1">GCC warning flags (-Wall -Wextra), Makefiles with tabs & builds.</p>
+                  <p className="text-xs text-neutral-400 mt-1">GCC warning flags (-Wall -Wextra), Makefiles with tabs & builds.</p>
                 </div>
-                <div className="p-3.5 bg-stone-800/80 rounded-xl border border-stone-700/60">
+                <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
                   <span className="text-orange-400 font-bold font-mono">Capstone</span>
                   <h4 className="font-semibold text-white mt-1">Capstone Lab</h4>
-                  <p className="text-xs text-stone-400 mt-1">Multi-file C build, readelf inspection, objdump, strace & ASan fix.</p>
+                  <p className="text-xs text-neutral-400 mt-1">Multi-file C build, readelf inspection, objdump, strace & ASan fix.</p>
                 </div>
               </div>
             </div>
 
             {/* LESSON 1: C MEMORY FUNDAMENTALS */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6">
-              <div className="border-b border-stone-100 pb-4">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+              <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                   Lesson 1
                 </span>
-                <h2 className="text-2xl font-serif font-bold text-stone-900 mt-1">
+                <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
                   C Memory Fundamentals
                 </h2>
               </div>
 
               {/* 1.1 Why C Matters */}
               <div className="space-y-4">
-                <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+                <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
                   <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-mono font-bold">1.1</span>
                   Why C Matters to Operating Systems
                 </h3>
-                <p className="text-stone-700 leading-relaxed">
+                <p className="text-[#555555] leading-relaxed">
                   C is widely used in operating-system kernels (Linux, FreeBSD, Windows NT, XNU), device drivers, embedded systems, language runtimes, and performance-critical infrastructure because it offers <strong>direct control over memory</strong> and relatively little runtime overhead.
                 </p>
-                <div className="bg-stone-50 border border-stone-200 rounded-xl p-4 font-mono text-sm text-stone-800">
-                  <span className="text-purple-600 font-semibold">int</span> x = <span className="text-amber-600">10</span>; <span className="text-stone-400">// 1. Creates an integer object in storage</span><br />
-                  <span className="text-purple-600 font-semibold">int</span> *p = &amp;x; <span className="text-stone-400">// 2. Stores its virtual memory address in a pointer variable</span><br />
-                  *p = <span className="text-amber-600">25</span>; <span className="text-stone-400">// 3. Dereferences that pointer to modify the original object</span>
+                <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl p-4 font-mono text-sm text-[#111111]">
+                  <span className="text-[#C2410C] font-semibold">int</span> x = <span className="text-amber-600">10</span>; <span className="text-neutral-400">// 1. Creates an integer object in storage</span><br />
+                  <span className="text-[#C2410C] font-semibold">int</span> *p = &amp;x; <span className="text-neutral-400">// 2. Stores its virtual memory address in a pointer variable</span><br />
+                  *p = <span className="text-amber-600">25</span>; <span className="text-neutral-400">// 3. Dereferences that pointer to modify the original object</span>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <h5 className="font-bold text-stone-900 mb-1">Memory & Addresses</h5>
-                    <p className="text-stone-600 text-xs leading-relaxed">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <h5 className="font-bold text-[#111111] mb-1">Memory & Addresses</h5>
+                    <p className="text-[#555555] text-xs leading-relaxed">
                       Every object in C resides at a specific memory location and occupies a fixed number of bytes. The address is how CPU instructions refer to hardware and program state.
                     </p>
                   </div>
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-                    <h5 className="font-bold text-stone-900 mb-1">Indirection & Safety</h5>
-                    <p className="text-stone-600 text-xs leading-relaxed">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <h5 className="font-bold text-[#111111] mb-1">Indirection & Safety</h5>
+                    <p className="text-[#555555] text-xs leading-relaxed">
                       Pointers enable indirection. The compiler enforces types while the operating system and hardware MMU enforce memory safety boundaries (e.g., page write protections).
                     </p>
                   </div>
@@ -532,19 +532,19 @@ return (
               </div>
 
               {/* 1.2 Pointers & Addresses */}
-              <div className="space-y-4 pt-4 border-t border-stone-100">
-                <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+              <div className="space-y-4 pt-4 border-t border-[#E5E5E5]">
+                <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
                   <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-mono font-bold">1.2</span>
                   Pointers and Addresses
                 </h3>
-                <p className="text-stone-700 leading-relaxed">
+                <p className="text-[#555555] leading-relaxed">
                   A pointer is an object that stores the memory address of another object or function.
                 </p>
 
-                <div className="relative bg-stone-950 text-stone-100 rounded-xl p-4 font-mono text-xs overflow-x-auto">
+                <div className="relative bg-[#111111] text-neutral-100 rounded-xl p-4 font-mono text-xs overflow-x-auto">
                   <button
                     onClick={() => copyToClipboard(`#include <stdio.h>\n\nint main(void) {\n    int score = 90;\n    int *ptr = &score;\n\n    printf("Value: %d\\n", score);\n    printf("Through pointer: %d\\n", *ptr);\n\n    *ptr = 95;\n    printf("Updated value: %d\\n", score);\n\n    return 0;\n}`, "code-1-2")}
-                    className="absolute top-3 right-3 text-stone-400 hover:text-white p-1 rounded bg-stone-800"
+                    className="absolute top-3 right-3 text-neutral-400 hover:text-white p-1 rounded bg-[#262626]"
                     title="Copy code"
                   >
                     {copiedCodeId === "code-1-2" ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
@@ -566,33 +566,33 @@ int main(void) {
                 </div>
 
                 <div className="overflow-x-auto">
-                  <table className="min-w-full text-xs text-left border border-stone-200 rounded-lg">
-                    <thead className="bg-stone-100 text-stone-700 font-semibold">
+                  <table className="min-w-full text-xs text-left border border-[#E5E5E5] rounded-lg">
+                    <thead className="bg-[#F4F4F5] text-[#555555] font-semibold">
                       <tr>
                         <th className="py-2 px-3 border-b">Expression</th>
                         <th className="py-2 px-3 border-b">Meaning</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200">
+                    <tbody className="divide-y divide-[#E5E5E5]">
                       <tr>
-                        <td className="py-2 px-3 font-mono font-bold text-stone-900">score</td>
-                        <td className="py-2 px-3 text-stone-600">The value stored in the integer object (e.g., 90)</td>
+                        <td className="py-2 px-3 font-mono font-bold text-[#111111]">score</td>
+                        <td className="py-2 px-3 text-[#555555]">The value stored in the integer object (e.g., 90)</td>
                       </tr>
                       <tr>
-                        <td className="py-2 px-3 font-mono font-bold text-stone-900">&amp;score</td>
-                        <td className="py-2 px-3 text-stone-600">The memory address of the integer object (e.g., 0x7ffd91a2408c)</td>
+                        <td className="py-2 px-3 font-mono font-bold text-[#111111]">&amp;score</td>
+                        <td className="py-2 px-3 text-[#555555]">The memory address of the integer object (e.g., 0x7ffd91a2408c)</td>
                       </tr>
                       <tr>
-                        <td className="py-2 px-3 font-mono font-bold text-stone-900">int *ptr</td>
-                        <td className="py-2 px-3 text-stone-600">Declares a pointer variable named ptr that points to an integer</td>
+                        <td className="py-2 px-3 font-mono font-bold text-[#111111]">int *ptr</td>
+                        <td className="py-2 px-3 text-[#555555]">Declares a pointer variable named ptr that points to an integer</td>
                       </tr>
                       <tr>
-                        <td className="py-2 px-3 font-mono font-bold text-stone-900">*ptr</td>
-                        <td className="py-2 px-3 text-stone-600">Dereferences the pointer to access or modify the pointed-to object</td>
+                        <td className="py-2 px-3 font-mono font-bold text-[#111111]">*ptr</td>
+                        <td className="py-2 px-3 text-[#555555]">Dereferences the pointer to access or modify the pointed-to object</td>
                       </tr>
                       <tr>
-                        <td className="py-2 px-3 font-mono font-bold text-stone-900">ptr = NULL</td>
-                        <td className="py-2 px-3 text-stone-600">Sets the pointer to the null pointer address (guaranteed not to point to any valid object)</td>
+                        <td className="py-2 px-3 font-mono font-bold text-[#111111]">ptr = NULL</td>
+                        <td className="py-2 px-3 text-[#555555]">Sets the pointer to the null pointer address (guaranteed not to point to any valid object)</td>
                       </tr>
                     </tbody>
                   </table>
@@ -604,40 +604,40 @@ int main(void) {
               </div>
 
               {/* 1.3 Arrays and Pointer Arithmetic */}
-              <div className="space-y-4 pt-4 border-t border-stone-100">
-                <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+              <div className="space-y-4 pt-4 border-t border-[#E5E5E5]">
+                <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
                   <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-mono font-bold">1.3</span>
                   Arrays and Pointer Arithmetic
                 </h3>
-                <p className="text-stone-700 leading-relaxed">
+                <p className="text-[#555555] leading-relaxed">
                   An array contains a contiguous sequence of elements of the same type. In most expressions, the name of an array decays into a pointer to its first element:
                 </p>
-                <div className="bg-stone-50 border border-stone-200 rounded-xl p-4 font-mono text-xs">
+                <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl p-4 font-mono text-xs">
                   int values[4] = &#123;10, 20, 30, 40&#125;;<br />
-                  printf("%d\\n", values[2]);       <span className="text-stone-400">// Outputs: 30</span><br />
-                  printf("%d\\n", *(values + 2));   <span className="text-stone-400">// Outputs: 30 (pointer arithmetic automatically scales by sizeof(int))</span>
+                  printf("%d\\n", values[2]);       <span className="text-neutral-400">// Outputs: 30</span><br />
+                  printf("%d\\n", *(values + 2));   <span className="text-neutral-400">// Outputs: 30 (pointer arithmetic automatically scales by sizeof(int))</span>
                 </div>
-                <div className="p-4 rounded-xl bg-stone-100 text-xs text-stone-700 space-y-1">
-                  <div className="font-bold text-stone-900">Difference between Array and Pointer:</div>
-                  <p>• An array has a fixed extent as part of its type. <code className="font-mono font-bold text-stone-900">sizeof(values)</code> yields 16 bytes (4 elements × 4 bytes).</p>
-                  <p>• A pointer is an independent variable storing an address. <code className="font-mono font-bold text-stone-900">sizeof(ptr)</code> yields 8 bytes on any 64-bit architecture.</p>
+                <div className="p-4 rounded-xl bg-[#F4F4F5] text-xs text-[#555555] space-y-1">
+                  <div className="font-bold text-[#111111]">Difference between Array and Pointer:</div>
+                  <p>• An array has a fixed extent as part of its type. <code className="font-mono font-bold text-[#111111]">sizeof(values)</code> yields 16 bytes (4 elements × 4 bytes).</p>
+                  <p>• A pointer is an independent variable storing an address. <code className="font-mono font-bold text-[#111111]">sizeof(ptr)</code> yields 8 bytes on any 64-bit architecture.</p>
                 </div>
               </div>
 
               {/* 1.4 Structs, Padding, and Alignment */}
-              <div className="space-y-4 pt-4 border-t border-stone-100">
-                <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+              <div className="space-y-4 pt-4 border-t border-[#E5E5E5]">
+                <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
                   <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-mono font-bold">1.4</span>
                   Structs, Padding, and Alignment
                 </h3>
-                <p className="text-stone-700 leading-relaxed">
+                <p className="text-[#555555] leading-relaxed">
                   Compilers insert padding bytes between struct members or at the end of the struct to satisfy hardware CPU alignment rules (e.g., 64-bit doubles must align to 8-byte boundaries for single-cycle memory reads).
                 </p>
 
                 {/* Interactive Struct Layout Visualizer */}
-                <div className="p-5 bg-stone-50 border border-stone-200 rounded-xl space-y-4">
+                <div className="p-5 bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl space-y-4">
                   <div className="flex items-center justify-between flex-wrap gap-2">
-                    <span className="text-xs font-bold text-stone-800 uppercase tracking-wide">
+                    <span className="text-xs font-bold text-[#111111] uppercase tracking-wide">
                       Interactive Struct Memory Layout Inspector
                     </span>
                     <div className="flex items-center gap-3 text-xs">
@@ -654,49 +654,49 @@ int main(void) {
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="bg-stone-900 text-stone-100 p-3 rounded-lg font-mono text-xs">
-                      <div className="text-stone-400">// C Declaration</div>
+                    <div className="bg-[#111111] text-neutral-100 p-3 rounded-lg font-mono text-xs">
+                      <div className="text-neutral-400">// C Declaration</div>
                       {structConfig.reorderFields ? (
                         <div>
-                          <span className="text-purple-400">struct</span> ProcessInfo &#123;<br />
-                          &nbsp;&nbsp;<span className="text-blue-400">double</span> cpu_time; <span className="text-stone-500">// 8 bytes (offset 0)</span><br />
-                          &nbsp;&nbsp;<span className="text-blue-400">int</span> pid;        <span className="text-stone-500">// 4 bytes (offset 8)</span><br />
-                          &nbsp;&nbsp;<span className="text-blue-400">char</span> state;     <span className="text-stone-500">// 1 byte  (offset 12)</span><br />
+                          <span className="text-[#FF8A57]">struct</span> ProcessInfo &#123;<br />
+                          &nbsp;&nbsp;<span className="text-neutral-300">double</span> cpu_time; <span className="text-[#6B6B6B]">// 8 bytes (offset 0)</span><br />
+                          &nbsp;&nbsp;<span className="text-neutral-300">int</span> pid;        <span className="text-[#6B6B6B]">// 4 bytes (offset 8)</span><br />
+                          &nbsp;&nbsp;<span className="text-neutral-300">char</span> state;     <span className="text-[#6B6B6B]">// 1 byte  (offset 12)</span><br />
                           &nbsp;&nbsp;<span className="text-amber-400">// 3 bytes tail padding</span><br />
                           &#125;; <span className="text-emerald-400">// Total size: 16 bytes</span>
                         </div>
                       ) : (
                         <div>
-                          <span className="text-purple-400">struct</span> ProcessInfo &#123;<br />
-                          &nbsp;&nbsp;<span className="text-blue-400">int</span> pid;        <span className="text-stone-500">// 4 bytes (offset 0)</span><br />
-                          &nbsp;&nbsp;<span className="text-blue-400">char</span> state;     <span className="text-stone-500">// 1 byte  (offset 4)</span><br />
+                          <span className="text-[#FF8A57]">struct</span> ProcessInfo &#123;<br />
+                          &nbsp;&nbsp;<span className="text-neutral-300">int</span> pid;        <span className="text-[#6B6B6B]">// 4 bytes (offset 0)</span><br />
+                          &nbsp;&nbsp;<span className="text-neutral-300">char</span> state;     <span className="text-[#6B6B6B]">// 1 byte  (offset 4)</span><br />
                           &nbsp;&nbsp;<span className="text-amber-400">// 3 bytes alignment padding</span><br />
-                          &nbsp;&nbsp;<span className="text-blue-400">double</span> cpu_time; <span className="text-stone-500">// 8 bytes (offset 8)</span><br />
+                          &nbsp;&nbsp;<span className="text-neutral-300">double</span> cpu_time; <span className="text-[#6B6B6B]">// 8 bytes (offset 8)</span><br />
                           &#125;; <span className="text-emerald-400">// Total size: 16 bytes</span>
                         </div>
                       )}
                     </div>
 
                     <div className="space-y-2">
-                      <div className="text-xs text-stone-600 font-semibold">16-Byte Linear Memory Layout:</div>
-                      <div className="grid grid-cols-16 gap-0.5 border border-stone-300 rounded p-1 bg-white font-mono text-[10px] text-center">
+                      <div className="text-xs text-[#555555] font-semibold">16-Byte Linear Memory Layout:</div>
+                      <div className="grid grid-cols-16 gap-0.5 border border-[#D4D4D8] rounded p-1 bg-white font-mono text-[10px] text-center">
                         {!structConfig.reorderFields ? (
                           <>
-                            <div className="col-span-4 bg-blue-100 text-blue-800 p-1 rounded-sm border border-blue-300 font-bold" title="int pid (4 bytes)">pid [0-3]</div>
+                            <div className="col-span-4 bg-[#F4F4F5] text-[#111111] p-1 rounded-sm border border-[#D4D4D8] font-bold" title="int pid (4 bytes)">pid [0-3]</div>
                             <div className="col-span-1 bg-emerald-100 text-emerald-800 p-1 rounded-sm border border-emerald-300 font-bold" title="char state (1 byte)">st [4]</div>
                             <div className="col-span-3 bg-amber-100 text-amber-800 p-1 rounded-sm border border-dashed border-amber-300 italic" title="Padding (3 bytes)">pad [5-7]</div>
-                            <div className="col-span-8 bg-purple-100 text-purple-800 p-1 rounded-sm border border-purple-300 font-bold" title="double cpu_time (8 bytes)">cpu_time [8-15]</div>
+                            <div className="col-span-8 bg-[#FFF4EE] text-[#C2410C] p-1 rounded-sm border border-[#FFD4C0] font-bold" title="double cpu_time (8 bytes)">cpu_time [8-15]</div>
                           </>
                         ) : (
                           <>
-                            <div className="col-span-8 bg-purple-100 text-purple-800 p-1 rounded-sm border border-purple-300 font-bold" title="double cpu_time (8 bytes)">cpu_time [0-7]</div>
-                            <div className="col-span-4 bg-blue-100 text-blue-800 p-1 rounded-sm border border-blue-300 font-bold" title="int pid (4 bytes)">pid [8-11]</div>
+                            <div className="col-span-8 bg-[#FFF4EE] text-[#C2410C] p-1 rounded-sm border border-[#FFD4C0] font-bold" title="double cpu_time (8 bytes)">cpu_time [0-7]</div>
+                            <div className="col-span-4 bg-[#F4F4F5] text-[#111111] p-1 rounded-sm border border-[#D4D4D8] font-bold" title="int pid (4 bytes)">pid [8-11]</div>
                             <div className="col-span-1 bg-emerald-100 text-emerald-800 p-1 rounded-sm border border-emerald-300 font-bold" title="char state (1 byte)">st [12]</div>
                             <div className="col-span-3 bg-amber-100 text-amber-800 p-1 rounded-sm border border-dashed border-amber-300 italic" title="Tail Padding (3 bytes)">pad [13-15]</div>
                           </>
                         )}
                       </div>
-                      <div className="text-[11px] text-stone-500 flex justify-between px-1">
+                      <div className="text-[11px] text-[#6B6B6B] flex justify-between px-1">
                         <span>Offset 0x00</span>
                         <span>Offset 0x08</span>
                         <span>Offset 0x10 (16B)</span>
@@ -708,24 +708,24 @@ int main(void) {
             </article>
 
             {/* LESSON 2: PROCESS MEMORY LAYOUT */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6">
-              <div className="border-b border-stone-100 pb-4">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+              <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                   Lesson 2
                 </span>
-                <h2 className="text-2xl font-serif font-bold text-stone-900 mt-1">
+                <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
                   Process Memory Layout
                 </h2>
               </div>
 
-              <p className="text-stone-700 leading-relaxed">
+              <p className="text-[#555555] leading-relaxed">
                 When the OS kernel loads an executable into memory via the <code className="font-mono">execve()</code> system call, it sets up a virtual address space partitioned into distinct segments with specific access permissions (<code className="font-mono">PROT_READ</code>, <code className="font-mono">PROT_WRITE</code>, <code className="font-mono">PROT_EXEC</code>).
               </p>
 
               {/* Memory Region Explorer */}
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <div className="lg:col-span-1 space-y-2">
-                  <div className="text-xs font-bold text-stone-500 uppercase tracking-wider mb-2">
+                  <div className="text-xs font-bold text-[#6B6B6B] uppercase tracking-wider mb-2">
                     Virtual Address Segments (High to Low)
                   </div>
                   {[
@@ -743,30 +743,30 @@ int main(void) {
                       className={`w-full text-left p-3 rounded-xl border text-xs transition-all ${
                         selectedMemoryRegion === seg.id
                           ? "bg-orange-50 border-orange-300 text-orange-950 font-bold shadow-sm"
-                          : "bg-stone-50 border-stone-200 text-stone-700 hover:bg-stone-100"
+                          : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                       }`}
                     >
                       <div className="font-mono">{seg.name}</div>
-                      <div className="text-[11px] text-stone-500 font-normal mt-0.5">{seg.desc}</div>
+                      <div className="text-[11px] text-[#6B6B6B] font-normal mt-0.5">{seg.desc}</div>
                     </button>
                   ))}
                 </div>
 
-                <div className="lg:col-span-2 bg-stone-50 border border-stone-200 rounded-xl p-5 space-y-4">
-                  <h4 className="font-bold text-stone-900 text-sm uppercase tracking-wide flex items-center gap-2">
+                <div className="lg:col-span-2 bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl p-5 space-y-4">
+                  <h4 className="font-bold text-[#111111] text-sm uppercase tracking-wide flex items-center gap-2">
                     <Activity className="w-4 h-4 text-orange-600" />
                     Segment Deep-Dive: <span className="font-mono text-orange-700">{selectedMemoryRegion.toUpperCase()}</span>
                   </h4>
 
                   {selectedMemoryRegion === "kernel" && (
-                    <div className="text-sm text-stone-700 space-y-2">
+                    <div className="text-sm text-[#555555] space-y-2">
                       <p><strong>Permissions:</strong> Supervisor-only (Ring 0). Direct access from user mode triggers a hardware general protection fault / SIGSEGV.</p>
                       <p><strong>Contents:</strong> Kernel text, page tables, process descriptors (<code className="font-mono">struct task_struct</code>), interrupt handlers, and physical memory direct mappings.</p>
                     </div>
                   )}
 
                   {selectedMemoryRegion === "stack" && (
-                    <div className="text-sm text-stone-700 space-y-2">
+                    <div className="text-sm text-[#555555] space-y-2">
                       <p><strong>Permissions:</strong> Read + Write (<code className="font-mono">PROT_READ | PROT_WRITE</code>), strictly non-executable (NX bit enabled to prevent shellcode injection).</p>
                       <p><strong>Contents:</strong> Function activation frames, return instruction pointers (RIP), saved frame pointers (RBP), and local automatic variables.</p>
                       <div className="bg-red-50 border border-red-200 text-red-900 p-3 rounded-lg text-xs">
@@ -776,7 +776,7 @@ int main(void) {
                   )}
 
                   {selectedMemoryRegion === "heap" && (
-                    <div className="text-sm text-stone-700 space-y-2">
+                    <div className="text-sm text-[#555555] space-y-2">
                       <p><strong>Permissions:</strong> Read + Write (<code className="font-mono">PROT_READ | PROT_WRITE</code>).</p>
                       <p><strong>Lifecycle:</strong> Explicitly allocated via <code className="font-mono">malloc()</code> and released via <code className="font-mono">free()</code>. Managed via runtime allocators (ptmalloc in glibc, jemalloc, mimalloc) which manage OS memory via <code className="font-mono">brk()</code> and <code className="font-mono">mmap()</code>.</p>
                       <p><strong>Golden Rules:</strong> Always check if malloc returns NULL; always free memory once and only once; avoid use-after-free by clearing pointers to NULL.</p>
@@ -784,39 +784,39 @@ int main(void) {
                   )}
 
                   {selectedMemoryRegion === "bss" && (
-                    <div className="text-sm text-stone-700 space-y-2">
+                    <div className="text-sm text-[#555555] space-y-2">
                       <p><strong>Full Name:</strong> Block Started by Symbol. Represents uninitialized static storage variables (e.g., <code className="font-mono">int global_zero;</code>).</p>
                       <p><strong>Efficiency Optimization:</strong> The ELF file does not store thousands of zeros on disk. The ELF header merely specifies the required BSS size; the OS kernel zeroes out those memory pages upon allocation via demand paging.</p>
                     </div>
                   )}
 
                   {selectedMemoryRegion === "data" && (
-                    <div className="text-sm text-stone-700 space-y-2">
+                    <div className="text-sm text-[#555555] space-y-2">
                       <p><strong>Contents:</strong> Initialized global and static variables (e.g., <code className="font-mono">int global_init = 100;</code>).</p>
                       <p><strong>On Disk:</strong> Explicitly stored inside the executable file's <code className="font-mono">.data</code> section.</p>
                     </div>
                   )}
 
                   {selectedMemoryRegion === "text" && (
-                    <div className="text-sm text-stone-700 space-y-2">
+                    <div className="text-sm text-[#555555] space-y-2">
                       <p><strong>Permissions:</strong> Read + Execute (<code className="font-mono">PROT_READ | PROT_EXEC</code>), non-writable.</p>
                       <p><strong>Contents:</strong> Compiled machine code instructions. Because it is marked read-only, attempting to overwrite function code causes an immediate hardware trap.</p>
                     </div>
                   )}
 
                   {selectedMemoryRegion === "mmap" && (
-                    <div className="text-sm text-stone-700 space-y-2">
+                    <div className="text-sm text-[#555555] space-y-2">
                       <p><strong>Contents:</strong> Shared library code (<code className="font-mono">libc.so</code>), thread stacks, and memory-mapped files.</p>
                       <p><strong>Memory Sharing:</strong> Multiple independent processes share the exact same physical pages of read-only library code, radically conserving DRAM.</p>
                     </div>
                   )}
 
                   {/* Lab Code snippet for memory_layout.c */}
-                  <div className="pt-3 border-t border-stone-200">
-                    <div className="text-xs font-bold text-stone-800 mb-2 font-mono">
+                  <div className="pt-3 border-t border-[#E5E5E5]">
+                    <div className="text-xs font-bold text-[#111111] mb-2 font-mono">
                       Lab Experiment: memory_layout.c
                     </div>
-                    <div className="relative bg-stone-900 text-stone-100 p-3 rounded-lg font-mono text-[11px] overflow-x-auto">
+                    <div className="relative bg-[#111111] text-neutral-100 p-3 rounded-lg font-mono text-[11px] overflow-x-auto">
                       <pre>{`#include <stdio.h>
 #include <stdlib.h>
 
@@ -846,22 +846,22 @@ int main(void) {
             </article>
 
             {/* LESSON 3: FROM C SOURCE TO EXECUTABLE */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6">
-              <div className="border-b border-stone-100 pb-4">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+              <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                   Lesson 3
                 </span>
-                <h2 className="text-2xl font-serif font-bold text-stone-900 mt-1">
+                <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
                   From C Source to Executable: The 4-Stage Pipeline
                 </h2>
               </div>
 
-              <p className="text-stone-700 leading-relaxed">
-                A single invocation of <code className="font-mono font-bold text-stone-900">gcc hello.c -o hello</code> is not an atomic operation. It coordinates four distinct toolchain stages: Preprocessor (<code className="font-mono">cpp</code>), Compiler (<code className="font-mono">cc1</code>), Assembler (<code className="font-mono">as</code>), and Linker (<code className="font-mono">ld</code>).
+              <p className="text-[#555555] leading-relaxed">
+                A single invocation of <code className="font-mono font-bold text-[#111111]">gcc hello.c -o hello</code> is not an atomic operation. It coordinates four distinct toolchain stages: Preprocessor (<code className="font-mono">cpp</code>), Compiler (<code className="font-mono">cc1</code>), Assembler (<code className="font-mono">as</code>), and Linker (<code className="font-mono">ld</code>).
               </p>
 
               {/* Pipeline Interactive Tabs */}
-              <div className="flex items-center gap-2 border-b border-stone-200 overflow-x-auto pb-px">
+              <div className="flex items-center gap-2 border-b border-[#E5E5E5] overflow-x-auto pb-px">
                 {[
                   { id: "preprocess", label: "1. Preprocessor (gcc -E)" },
                   { id: "compile", label: "2. Compiler (gcc -S)" },
@@ -875,7 +875,7 @@ int main(void) {
                     className={`px-3 py-2 text-xs font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                       activePipelineStage === st.id
                         ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/60 font-bold"
-                        : "text-stone-600 hover:text-stone-900"
+                        : "text-[#555555] hover:text-[#111111]"
                     }`}
                   >
                     {st.label}
@@ -883,66 +883,66 @@ int main(void) {
                 ))}
               </div>
 
-              <div className="bg-stone-50 border border-stone-200 rounded-xl p-5 text-sm space-y-4">
+              <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl p-5 text-sm space-y-4">
                 {activePipelineStage === "preprocess" && (
                   <div className="space-y-3">
-                    <h4 className="font-bold text-stone-900">Stage 1: Preprocessor (<code className="font-mono">hello.c &rarr; hello.i</code>)</h4>
-                    <p className="text-stone-600 text-xs">
+                    <h4 className="font-bold text-[#111111]">Stage 1: Preprocessor (<code className="font-mono">hello.c &rarr; hello.i</code>)</h4>
+                    <p className="text-[#555555] text-xs">
                       The preprocessor expands all <code className="font-mono">#include</code> header files (copying their prototypes inline), substitutes <code className="font-mono">#define</code> macros, strips comments, and evaluates conditional compilation directives (<code className="font-mono">#ifdef</code>).
                     </p>
-                    <div className="bg-stone-900 text-stone-100 p-3 rounded-lg font-mono text-xs">
+                    <div className="bg-[#111111] text-neutral-100 p-3 rounded-lg font-mono text-xs">
                       gcc -E hello.c -o hello.i<br />
-                      <span className="text-stone-400"># Result: hello.i expands ~800 lines of stdio declarations!</span>
+                      <span className="text-neutral-400"># Result: hello.i expands ~800 lines of stdio declarations!</span>
                     </div>
                   </div>
                 )}
 
                 {activePipelineStage === "compile" && (
                   <div className="space-y-3">
-                    <h4 className="font-bold text-stone-900">Stage 2: Compiler (<code className="font-mono">hello.i &rarr; hello.s</code>)</h4>
-                    <p className="text-stone-600 text-xs">
+                    <h4 className="font-bold text-[#111111]">Stage 2: Compiler (<code className="font-mono">hello.i &rarr; hello.s</code>)</h4>
+                    <p className="text-[#555555] text-xs">
                       The compiler performs lexical analysis, syntax parsing, type checking, and optimization, outputting architecture-specific assembly instructions (e.g., x86-64 AT&amp;T or Intel syntax).
                     </p>
-                    <div className="bg-stone-900 text-stone-100 p-3 rounded-lg font-mono text-xs">
+                    <div className="bg-[#111111] text-neutral-100 p-3 rounded-lg font-mono text-xs">
                       gcc -S hello.c -o hello.s<br />
-                      <span className="text-stone-400"># Result: Assembly instructions with labels (.LC0, main) and register usage (%rdi, %rax)</span>
+                      <span className="text-neutral-400"># Result: Assembly instructions with labels (.LC0, main) and register usage (%rdi, %rax)</span>
                     </div>
                   </div>
                 )}
 
                 {activePipelineStage === "assemble" && (
                   <div className="space-y-3">
-                    <h4 className="font-bold text-stone-900">Stage 3: Assembler (<code className="font-mono">hello.s &rarr; hello.o</code>)</h4>
-                    <p className="text-stone-600 text-xs">
+                    <h4 className="font-bold text-[#111111]">Stage 3: Assembler (<code className="font-mono">hello.s &rarr; hello.o</code>)</h4>
+                    <p className="text-[#555555] text-xs">
                       The assembler converts human-readable assembly instructions into machine code opcode bytes, packaging them into a relocatable object file (<code className="font-mono">.o</code>) with section headers and symbol tables.
                     </p>
-                    <div className="bg-stone-900 text-stone-100 p-3 rounded-lg font-mono text-xs">
+                    <div className="bg-[#111111] text-neutral-100 p-3 rounded-lg font-mono text-xs">
                       gcc -c hello.c -o hello.o<br />
-                      <span className="text-stone-400"># External functions (like puts) have unresolved placeholder addresses (relocations)</span>
+                      <span className="text-neutral-400"># External functions (like puts) have unresolved placeholder addresses (relocations)</span>
                     </div>
                   </div>
                 )}
 
                 {activePipelineStage === "link" && (
                   <div className="space-y-3">
-                    <h4 className="font-bold text-stone-900">Stage 4: Linker (<code className="font-mono">hello.o &rarr; hello</code>)</h4>
-                    <p className="text-stone-600 text-xs">
+                    <h4 className="font-bold text-[#111111]">Stage 4: Linker (<code className="font-mono">hello.o &rarr; hello</code>)</h4>
+                    <p className="text-[#555555] text-xs">
                       The linker resolves external symbol references between object files and libraries, patches relative displacement jump offsets, sets up the program entry point (<code className="font-mono">_start</code>), and generates the final executable.
                     </p>
-                    <div className="bg-stone-900 text-stone-100 p-3 rounded-lg font-mono text-xs">
+                    <div className="bg-[#111111] text-neutral-100 p-3 rounded-lg font-mono text-xs">
                       gcc hello.o -o hello<br />
-                      <span className="text-stone-400"># If an external function has no definition, linker fails: "undefined reference to 'foo'"</span>
+                      <span className="text-neutral-400"># If an external function has no definition, linker fails: "undefined reference to 'foo'"</span>
                     </div>
                   </div>
                 )}
 
                 {activePipelineStage === "elf" && (
                   <div className="space-y-3">
-                    <h4 className="font-bold text-stone-900">ELF (Executable and Linkable Format) Anatomy</h4>
-                    <p className="text-stone-600 text-xs">
+                    <h4 className="font-bold text-[#111111]">ELF (Executable and Linkable Format) Anatomy</h4>
+                    <p className="text-[#555555] text-xs">
                       ELF is the standard binary format for Linux. It consists of:
                     </p>
-                    <ul className="list-disc pl-5 text-xs text-stone-600 space-y-1">
+                    <ul className="list-disc pl-5 text-xs text-[#555555] space-y-1">
                       <li><strong>ELF Header:</strong> Architecture, endianness, entry point, offsets to table headers.</li>
                       <li><strong>Program Headers (Segments):</strong> Used by the OS kernel loader (<code className="font-mono">LOAD</code>, <code className="font-mono">DYNAMIC</code>, <code className="font-mono">INTERP</code>).</li>
                       <li><strong>Section Headers:</strong> Used by compilers and linkers (<code className="font-mono">.text</code>, <code className="font-mono">.data</code>, <code className="font-mono">.rodata</code>, <code className="font-mono">.bss</code>, <code className="font-mono">.symtab</code>).</li>
@@ -954,51 +954,51 @@ int main(void) {
             </article>
 
             {/* LESSON 4: STATIC AND DYNAMIC LIBRARIES */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6">
-              <div className="border-b border-stone-100 pb-4">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+              <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                   Lesson 4
                 </span>
-                <h2 className="text-2xl font-serif font-bold text-stone-900 mt-1">
+                <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
                   Static and Dynamic Libraries
                 </h2>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
-                <div className="p-5 rounded-xl border border-stone-200 bg-stone-50 space-y-3">
-                  <h4 className="font-bold text-stone-900 flex items-center gap-2">
+                <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-3">
+                  <h4 className="font-bold text-[#111111] flex items-center gap-2">
                     <HardDrive className="w-4 h-4 text-orange-600" />
                     Static Libraries (<code className="font-mono text-xs">.a</code> archives)
                   </h4>
-                  <p className="text-stone-600 text-xs leading-relaxed">
+                  <p className="text-[#555555] text-xs leading-relaxed">
                     Created using the <code className="font-mono font-bold">ar</code> archiver tool. The linker copies selected object code directly into the final executable binary.
                   </p>
-                  <div className="bg-stone-900 text-stone-100 p-3 rounded-lg font-mono text-[11px]">
+                  <div className="bg-[#111111] text-neutral-100 p-3 rounded-lg font-mono text-[11px]">
                     gcc -c mathutil.c -o mathutil.o<br />
                     ar rcs libmathutil.a mathutil.o<br />
                     gcc main.c -L. -lmathutil -o app_static
                   </div>
-                  <ul className="text-xs text-stone-600 space-y-1">
+                  <ul className="text-xs text-[#555555] space-y-1">
                     <li>• <strong>Pros:</strong> Self-contained; fewer runtime dependency conflicts.</li>
                     <li>• <strong>Cons:</strong> Larger binary footprint; updating library requires relinking all apps.</li>
                   </ul>
                 </div>
 
-                <div className="p-5 rounded-xl border border-stone-200 bg-stone-50 space-y-3">
-                  <h4 className="font-bold text-stone-900 flex items-center gap-2">
-                    <Layers className="w-4 h-4 text-blue-600" />
+                <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-3">
+                  <h4 className="font-bold text-[#111111] flex items-center gap-2">
+                    <Layers className="w-4 h-4 text-[#111111]" />
                     Dynamic Libraries (<code className="font-mono text-xs">.so</code> shared objects)
                   </h4>
-                  <p className="text-stone-600 text-xs leading-relaxed">
+                  <p className="text-[#555555] text-xs leading-relaxed">
                     Compiled with Position-Independent Code (<code className="font-mono">-fPIC</code>). Resolved and loaded into memory at program startup by the dynamic linker.
                   </p>
-                  <div className="bg-stone-900 text-stone-100 p-3 rounded-lg font-mono text-[11px]">
+                  <div className="bg-[#111111] text-neutral-100 p-3 rounded-lg font-mono text-[11px]">
                     gcc -fPIC -c mathutil.c -o mathutil.o<br />
                     gcc -shared -o libmathutil.so mathutil.o<br />
                     gcc main.c -L. -lmathutil -o app_dynamic<br />
                     LD_LIBRARY_PATH=. ./app_dynamic
                   </div>
-                  <ul className="text-xs text-stone-600 space-y-1">
+                  <ul className="text-xs text-[#555555] space-y-1">
                     <li>• <strong>Pros:</strong> Shared physical memory pages across processes; easy library patches.</li>
                     <li>• <strong>Cons:</strong> Runtime dependency on compatible library versions.</li>
                   </ul>
@@ -1007,34 +1007,34 @@ int main(void) {
 
               {/* Static vs Dynamic Matrix */}
               <div className="overflow-x-auto">
-                <table className="min-w-full text-xs text-left border border-stone-200 rounded-lg">
-                  <thead className="bg-stone-100 text-stone-700 font-semibold">
+                <table className="min-w-full text-xs text-left border border-[#E5E5E5] rounded-lg">
+                  <thead className="bg-[#F4F4F5] text-[#555555] font-semibold">
                     <tr>
                       <th className="py-2.5 px-3 border-b">Feature</th>
                       <th className="py-2.5 px-3 border-b">Static Linking (.a)</th>
                       <th className="py-2.5 px-3 border-b">Dynamic Linking (.so)</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-200">
+                  <tbody className="divide-y divide-[#E5E5E5]">
                     <tr>
-                      <td className="py-2 px-3 font-semibold text-stone-900">Library Code</td>
-                      <td className="py-2 px-3 text-stone-600">Selected code is copied into executable</td>
-                      <td className="py-2 px-3 text-stone-600">Shared library dependency recorded in DT_NEEDED</td>
+                      <td className="py-2 px-3 font-semibold text-[#111111]">Library Code</td>
+                      <td className="py-2 px-3 text-[#555555]">Selected code is copied into executable</td>
+                      <td className="py-2 px-3 text-[#555555]">Shared library dependency recorded in DT_NEEDED</td>
                     </tr>
                     <tr>
-                      <td className="py-2 px-3 font-semibold text-stone-900">Disk &amp; Memory</td>
-                      <td className="py-2 px-3 text-stone-600">Larger binary; code duplicated per process</td>
-                      <td className="py-2 px-3 text-stone-600">Small binary; code pages shared across all processes</td>
+                      <td className="py-2 px-3 font-semibold text-[#111111]">Disk &amp; Memory</td>
+                      <td className="py-2 px-3 text-[#555555]">Larger binary; code duplicated per process</td>
+                      <td className="py-2 px-3 text-[#555555]">Small binary; code pages shared across all processes</td>
                     </tr>
                     <tr>
-                      <td className="py-2 px-3 font-semibold text-stone-900">Inspection Tool</td>
-                      <td className="py-2 px-3 font-mono text-stone-600">ar -t libmathutil.a</td>
-                      <td className="py-2 px-3 font-mono text-stone-600">ldd ./app or readelf -d ./app</td>
+                      <td className="py-2 px-3 font-semibold text-[#111111]">Inspection Tool</td>
+                      <td className="py-2 px-3 font-mono text-[#555555]">ar -t libmathutil.a</td>
+                      <td className="py-2 px-3 font-mono text-[#555555]">ldd ./app or readelf -d ./app</td>
                     </tr>
                     <tr>
-                      <td className="py-2 px-3 font-semibold text-stone-900">On-demand loading</td>
-                      <td className="py-2 px-3 text-stone-600">Not possible at runtime</td>
-                      <td className="py-2 px-3 font-mono text-stone-600">dlopen() / dlsym() / dlclose()</td>
+                      <td className="py-2 px-3 font-semibold text-[#111111]">On-demand loading</td>
+                      <td className="py-2 px-3 text-[#555555]">Not possible at runtime</td>
+                      <td className="py-2 px-3 font-mono text-[#555555]">dlopen() / dlsym() / dlclose()</td>
                     </tr>
                   </tbody>
                 </table>
@@ -1042,17 +1042,17 @@ int main(void) {
             </article>
 
             {/* LESSON 5: MEMORY SAFETY & DEBUGGING */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6">
-              <div className="border-b border-stone-100 pb-4">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+              <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                   Lesson 5
                 </span>
-                <h2 className="text-2xl font-serif font-bold text-stone-900 mt-1">
+                <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
                   Undefined Behavior, Memory Safety, and Modern Tooling
                 </h2>
               </div>
 
-              <p className="text-stone-700 leading-relaxed">
+              <p className="text-[#555555] leading-relaxed">
                 In C, <strong>undefined behavior (UB)</strong> occurs when code performs an operation for which the ISO standard imposes no requirements. Compilers assume UB never happens; under <code className="font-mono">-O2</code> or <code className="font-mono">-O3</code>, optimization passes may delete security checks or generate unexpected assembly.
               </p>
 
@@ -1073,9 +1073,9 @@ int main(void) {
                   <p>Accessing an allocation after <code className="font-mono">free()</code>. The memory may already be reallocated to another structure.</p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-purple-50 border border-purple-200 text-purple-950 space-y-1">
-                  <div className="font-bold flex items-center gap-1.5 text-purple-800">
-                    <ShieldCheck className="w-4 h-4 text-purple-600" />
+                <div className="p-4 rounded-xl bg-[#FFF4EE] border border-[#FFD4C0] text-[#9A3412] space-y-1">
+                  <div className="font-bold flex items-center gap-1.5 text-[#C2410C]">
+                    <ShieldCheck className="w-4 h-4 text-[#C2410C]" />
                     AddressSanitizer (ASan)
                   </div>
                   <p>Compiler instrumentation that tracks shadow memory bytes and aborts immediately upon illegal reads/writes.</p>
@@ -1083,23 +1083,23 @@ int main(void) {
               </div>
 
               {/* ASan Build & Flags */}
-              <div className="bg-stone-50 border border-stone-200 rounded-xl p-4 space-y-3 text-xs">
-                <div className="font-bold text-stone-900">Compile with Modern Diagnostics &amp; AddressSanitizer:</div>
-                <div className="bg-stone-900 text-stone-100 p-3 rounded-lg font-mono">
+              <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl p-4 space-y-3 text-xs">
+                <div className="font-bold text-[#111111]">Compile with Modern Diagnostics &amp; AddressSanitizer:</div>
+                <div className="bg-[#111111] text-neutral-100 p-3 rounded-lg font-mono">
                   gcc -Wall -Wextra -Wpedantic -g -O1 \<br />
                   &nbsp;&nbsp;&nbsp;&nbsp;-fsanitize=address,undefined \<br />
                   &nbsp;&nbsp;&nbsp;&nbsp;-fno-omit-frame-pointer \<br />
                   &nbsp;&nbsp;&nbsp;&nbsp;bug.c -o bug && ./bug
                 </div>
-                <p className="text-stone-600">
+                <p className="text-[#555555]">
                   AddressSanitizer intercepts calls to memory allocators and instruments all memory loads and stores with check instructions against an 8:1 shadow memory map.
                 </p>
               </div>
 
               {/* GDB Interactive Reference */}
-              <div className="bg-stone-900 text-stone-100 rounded-xl p-4 space-y-2 text-xs font-mono">
+              <div className="bg-[#111111] text-neutral-100 rounded-xl p-4 space-y-2 text-xs font-mono">
                 <div className="text-orange-400 font-bold">Essential GNU Debugger (GDB) Commands:</div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-stone-300">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-neutral-300">
                   <div><span className="text-emerald-400 font-bold">break</span> &lt;loc&gt; (Set bp)</div>
                   <div><span className="text-emerald-400 font-bold">run</span> [args] (Launch)</div>
                   <div><span className="text-emerald-400 font-bold">next</span> (Step over)</div>
@@ -1113,41 +1113,41 @@ int main(void) {
             </article>
 
             {/* LESSON 6: FILES, FILE DESCRIPTORS & SYSTEM INTERFACES */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6">
-              <div className="border-b border-stone-100 pb-4">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+              <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                   Lesson 6
                 </span>
-                <h2 className="text-2xl font-serif font-bold text-stone-900 mt-1">
+                <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
                   Files, File Descriptors, and System Interfaces
                 </h2>
               </div>
 
-              <p className="text-stone-700 leading-relaxed">
+              <p className="text-[#555555] leading-relaxed">
                 In Unix-like systems, <em>"everything is a stream of bytes."</em> An open I/O resource (file, socket, pipe) is represented to user space as a non-negative integer called a <strong>file descriptor</strong>.
               </p>
 
               <div className="grid grid-cols-3 gap-3 text-center text-xs font-mono">
-                <div className="p-3 rounded-lg bg-stone-100 border border-stone-300">
-                  <div className="font-bold text-stone-900">0 : STDIN_FILENO</div>
-                  <div className="text-stone-500 text-[11px]">Standard Input</div>
+                <div className="p-3 rounded-lg bg-[#F4F4F5] border border-[#D4D4D8]">
+                  <div className="font-bold text-[#111111]">0 : STDIN_FILENO</div>
+                  <div className="text-[#6B6B6B] text-[11px]">Standard Input</div>
                 </div>
-                <div className="p-3 rounded-lg bg-stone-100 border border-stone-300">
-                  <div className="font-bold text-stone-900">1 : STDOUT_FILENO</div>
-                  <div className="text-stone-500 text-[11px]">Standard Output</div>
+                <div className="p-3 rounded-lg bg-[#F4F4F5] border border-[#D4D4D8]">
+                  <div className="font-bold text-[#111111]">1 : STDOUT_FILENO</div>
+                  <div className="text-[#6B6B6B] text-[11px]">Standard Output</div>
                 </div>
-                <div className="p-3 rounded-lg bg-stone-100 border border-stone-300">
-                  <div className="font-bold text-stone-900">2 : STDERR_FILENO</div>
-                  <div className="text-stone-500 text-[11px]">Standard Error</div>
+                <div className="p-3 rounded-lg bg-[#F4F4F5] border border-[#D4D4D8]">
+                  <div className="font-bold text-[#111111]">2 : STDERR_FILENO</div>
+                  <div className="text-[#6B6B6B] text-[11px]">Standard Error</div>
                 </div>
               </div>
 
               {/* POSIX write() with EINTR and short writes */}
               <div className="space-y-3">
-                <h4 className="font-bold text-stone-900 text-sm">
+                <h4 className="font-bold text-[#111111] text-sm">
                   Production-Grade POSIX write() Pattern (Handling Partial Writes &amp; EINTR)
                 </h4>
-                <div className="relative bg-stone-950 text-stone-100 rounded-xl p-4 font-mono text-xs overflow-x-auto">
+                <div className="relative bg-[#111111] text-neutral-100 rounded-xl p-4 font-mono text-xs overflow-x-auto">
                   <pre>{`#include <errno.h>
 #include <stdio.h>
 #include <string.h>
@@ -1181,22 +1181,22 @@ int main(void) {
             </article>
 
             {/* LESSON 7: REPEATABLE BUILDS & MAKEFILES */}
-            <article className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6">
-              <div className="border-b border-stone-100 pb-4">
+            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+              <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
                   Lesson 7
                 </span>
-                <h2 className="text-2xl font-serif font-bold text-stone-900 mt-1">
+                <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
                   GCC, Makefiles, and Repeatable Builds
                 </h2>
               </div>
 
               <div className="space-y-4">
-                <p className="text-stone-700 leading-relaxed">
+                <p className="text-[#555555] leading-relaxed">
                   Professional systems programming demands reproducible compilation rules. Make automatically determines which files need to be recompiled based on timestamp changes.
                 </p>
 
-                <div className="relative bg-stone-950 text-stone-100 rounded-xl p-4 font-mono text-xs overflow-x-auto">
+                <div className="relative bg-[#111111] text-neutral-100 rounded-xl p-4 font-mono text-xs overflow-x-auto">
                   <div className="text-amber-400 mb-2 font-sans text-xs">
                     ⚠️ Critical: Makefile command lines MUST begin with a literal tab character, not spaces!
                   </div>
@@ -1225,30 +1225,30 @@ clean:
             </article>
 
             {/* UNIVERSITY REFERENCES SECTION */}
-            <section className="bg-stone-100 border border-stone-200 rounded-2xl p-6 sm:p-8 space-y-4">
-              <h3 className="font-serif font-bold text-stone-900 text-lg flex items-center gap-2">
+            <section className="bg-[#F4F4F5] border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 space-y-4">
+              <h3 className="font-serif font-bold text-[#111111] text-lg flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-orange-600" />
                 University-Level References &amp; Foundations
               </h3>
-              <p className="text-stone-600 text-xs sm:text-sm">
+              <p className="text-[#555555] text-xs sm:text-sm">
                 This curriculum follows the standard systems architecture curricula of top universities:
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                <div className="bg-white p-4 rounded-xl border border-stone-200">
-                  <h5 className="font-bold text-stone-900">CMU CS:APP 15-213</h5>
-                  <p className="text-stone-600 mt-1">Carnegie Mellon University — machine-level programming, linking, virtual memory, and exceptional control flow.</p>
+                <div className="bg-white p-4 rounded-xl border border-[#E5E5E5]">
+                  <h5 className="font-bold text-[#111111]">CMU CS:APP 15-213</h5>
+                  <p className="text-[#555555] mt-1">Carnegie Mellon University — machine-level programming, linking, virtual memory, and exceptional control flow.</p>
                 </div>
-                <div className="bg-white p-4 rounded-xl border border-stone-200">
-                  <h5 className="font-bold text-stone-900">MIT 6.1810 Operating Systems</h5>
-                  <p className="text-stone-600 mt-1">MIT xv6 labs connecting C systems code to kernel implementation, memory tables, and traps.</p>
+                <div className="bg-white p-4 rounded-xl border border-[#E5E5E5]">
+                  <h5 className="font-bold text-[#111111]">MIT 6.1810 Operating Systems</h5>
+                  <p className="text-[#555555] mt-1">MIT xv6 labs connecting C systems code to kernel implementation, memory tables, and traps.</p>
                 </div>
-                <div className="bg-white p-4 rounded-xl border border-stone-200">
-                  <h5 className="font-bold text-stone-900">OSTEP (Three Easy Pieces)</h5>
-                  <p className="text-stone-600 mt-1">University of Wisconsin–Madison — processes, memory virtualization, concurrency, and persistence.</p>
+                <div className="bg-white p-4 rounded-xl border border-[#E5E5E5]">
+                  <h5 className="font-bold text-[#111111]">OSTEP (Three Easy Pieces)</h5>
+                  <p className="text-[#555555] mt-1">University of Wisconsin–Madison — processes, memory virtualization, concurrency, and persistence.</p>
                 </div>
-                <div className="bg-white p-4 rounded-xl border border-stone-200">
-                  <h5 className="font-bold text-stone-900">GNU C Library &amp; GDB Manuals</h5>
-                  <p className="text-stone-600 mt-1">Standard references for POSIX system call interfaces, glibc memory allocators, and breakpoint debugging.</p>
+                <div className="bg-white p-4 rounded-xl border border-[#E5E5E5]">
+                  <h5 className="font-bold text-[#111111]">GNU C Library &amp; GDB Manuals</h5>
+                  <p className="text-[#555555] mt-1">Standard references for POSIX system call interfaces, glibc memory allocators, and breakpoint debugging.</p>
                 </div>
               </div>
             </section>
@@ -1258,20 +1258,20 @@ clean:
         {/* TAB 2: INTERACTIVE TERMINAL & SYSTEMS LAB */}
         {activeTab === "interactive-lab" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-4">
+            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <div>
-                  <h3 className="text-xl font-bold font-serif text-stone-900 flex items-center gap-2">
+                  <h3 className="text-xl font-bold font-serif text-[#111111] flex items-center gap-2">
                     <Terminal className="w-5 h-5 text-orange-600" />
                     Capstone Systems Terminal &amp; Toolchain Workbench
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                  <p className="text-xs sm:text-sm text-[#555555] mt-1">
                     Simulate real Linux systems commands. Inspect ELF headers, disassembly, system call traces with <code className="font-mono">strace</code>, GDB sessions, and AddressSanitizer bug detection.
                   </p>
                 </div>
                 <button
                   onClick={() => executeTerminalCommand("clear")}
-                  className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 transition"
+                  className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555] transition"
                 >
                   Clear Terminal
                 </button>
@@ -1279,7 +1279,7 @@ clean:
 
               {/* Command Suggestion Pills */}
               <div className="space-y-2 pt-2">
-                <div className="text-xs font-semibold text-stone-500 uppercase tracking-wider">
+                <div className="text-xs font-semibold text-[#6B6B6B] uppercase tracking-wider">
                   Quick Click Commands to Execute:
                 </div>
                 <div className="flex flex-wrap gap-2 text-xs">
@@ -1300,7 +1300,7 @@ clean:
                     <button
                       key={cmd}
                       onClick={() => executeTerminalCommand(cmd)}
-                      className="px-2.5 py-1 bg-stone-100 hover:bg-orange-100 hover:text-orange-900 border border-stone-300 rounded-md font-mono text-[11px] transition text-stone-800"
+                      className="px-2.5 py-1 bg-[#F4F4F5] hover:bg-orange-100 hover:text-orange-900 border border-[#D4D4D8] rounded-md font-mono text-[11px] transition text-[#111111]"
                     >
                       {cmd}
                     </button>
@@ -1309,8 +1309,8 @@ clean:
               </div>
 
               {/* Terminal Screen */}
-              <div className="bg-stone-950 text-stone-100 rounded-xl p-4 sm:p-6 font-mono text-xs shadow-inner min-h-[420px] max-h-[600px] overflow-y-auto space-y-4">
-                <div className="text-stone-400 text-[11px] pb-2 border-b border-stone-800 flex justify-between">
+              <div className="bg-[#111111] text-neutral-100 rounded-xl p-4 sm:p-6 font-mono text-xs shadow-inner min-h-[420px] max-h-[600px] overflow-y-auto space-y-4">
+                <div className="text-neutral-400 text-[11px] pb-2 border-b border-[#111111] flex justify-between">
                   <span>engineer@prepspaces:~/module3-systems$</span>
                   <span>Linux x86-64 · GCC 13.2 · GDB 14.1</span>
                 </div>
@@ -1329,7 +1329,7 @@ clean:
                           ? "text-emerald-300"
                           : item.type === "warning"
                           ? "text-amber-300"
-                          : "text-stone-300"
+                          : "text-neutral-300"
                       }`}
                     >
                       {item.out}
@@ -1351,7 +1351,7 @@ clean:
                     value={customCommand}
                     onChange={(e) => setCustomCommand(e.target.value)}
                     placeholder="Type command (e.g. 'readelf -h app', 'objdump -d app', 'help')..."
-                    className="flex-1 bg-transparent border-none outline-none text-white font-mono text-xs focus:ring-0 placeholder:text-stone-600"
+                    className="flex-1 bg-transparent border-none outline-none text-white font-mono text-xs focus:ring-0 placeholder:text-[#555555]"
                   />
                   <button
                     type="submit"
@@ -1367,13 +1367,13 @@ clean:
 
         {/* TAB 3: CAPSTONE CHECKLIST */}
         {activeTab === "checklist" && (
-          <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6">
-            <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-100 pb-4">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+            <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5] pb-4">
               <div>
-                <h3 className="text-xl font-bold font-serif text-stone-900">
+                <h3 className="text-xl font-bold font-serif text-[#111111]">
                   Capstone Lab Completion Checklist
                 </h3>
-                <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                <p className="text-xs sm:text-sm text-[#555555] mt-1">
                   Track your mastery through all 7 university-grade milestones for Module 3.
                 </p>
               </div>
@@ -1398,7 +1398,7 @@ Verified on: ${new Date().toISOString()}`;
                     navigator.clipboard.writeText(report);
                     alert("Lab completion report copied to clipboard!");
                   }}
-                  className="flex items-center gap-1.5 px-3 py-1.5 bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold rounded-lg transition"
+                  className="flex items-center gap-1.5 px-3 py-1.5 bg-[#111111] hover:bg-[#262626] text-white text-xs font-semibold rounded-lg transition"
                 >
                   <Copy className="w-3.5 h-3.5" />
                   Copy Report
@@ -1451,7 +1451,7 @@ Verified on: ${new Date().toISOString()}`;
                   className={`p-4 rounded-xl border flex items-start gap-3 cursor-pointer transition ${
                     checklist[item.key]
                       ? "bg-emerald-50/60 border-emerald-200"
-                      : "bg-stone-50 border-stone-200 hover:bg-stone-100"
+                      : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                   }`}
                 >
                   <div className="pt-0.5">
@@ -1463,10 +1463,10 @@ Verified on: ${new Date().toISOString()}`;
                     />
                   </div>
                   <div>
-                    <div className={`text-sm font-semibold ${checklist[item.key] ? "text-emerald-950" : "text-stone-900"}`}>
+                    <div className={`text-sm font-semibold ${checklist[item.key] ? "text-emerald-950" : "text-[#111111]"}`}>
                       {item.title}
                     </div>
-                    <p className="text-xs text-stone-600 mt-0.5 leading-relaxed">
+                    <p className="text-xs text-[#555555] mt-0.5 leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
@@ -1478,13 +1478,13 @@ Verified on: ${new Date().toISOString()}`;
 
         {/* TAB 4: KNOWLEDGE ASSESSMENT */}
         {activeTab === "quiz" && (
-          <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6">
-            <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-100 pb-4">
+          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+            <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5] pb-4">
               <div>
-                <h3 className="text-xl font-bold font-serif text-stone-900">
+                <h3 className="text-xl font-bold font-serif text-[#111111]">
                   Module 3 Knowledge Check (8 Questions)
                 </h3>
-                <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                <p className="text-xs sm:text-sm text-[#555555] mt-1">
                   Test your mastery of C pointers, memory layout, ELF linking, and POSIX system calls.
                 </p>
               </div>
@@ -1495,7 +1495,7 @@ Verified on: ${new Date().toISOString()}`;
                   </span>
                   <button
                     onClick={handleResetQuiz}
-                    className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 transition"
+                    className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555] transition"
                   >
                     Retake Quiz
                   </button>
@@ -1517,16 +1517,16 @@ Verified on: ${new Date().toISOString()}`;
                         ? isCorrect
                           ? "bg-emerald-50/40 border-emerald-300"
                           : "bg-red-50/40 border-red-300"
-                        : "bg-stone-50 border-stone-200"
+                        : "bg-[#FAFAFA] border-[#E5E5E5]"
                     }`}
                   >
-                    <div className="font-bold text-sm text-stone-900 mb-3">
+                    <div className="font-bold text-sm text-[#111111] mb-3">
                       {q.question}
                     </div>
 
                     <div className="space-y-2">
                       {q.options.map((opt, optIdx) => {
-                        let btnStyle = "bg-white border-stone-200 text-stone-700 hover:bg-stone-100";
+                        let btnStyle = "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]";
 
                         if (quizSubmitted) {
                           if (optIdx === q.correctIndex) {
@@ -1534,7 +1534,7 @@ Verified on: ${new Date().toISOString()}`;
                           } else if (selectedOpt === optIdx) {
                             btnStyle = "bg-red-100 border-red-400 text-red-950 line-through";
                           } else {
-                            btnStyle = "bg-white border-stone-200 text-stone-400 opacity-60";
+                            btnStyle = "bg-white border-[#E5E5E5] text-neutral-400 opacity-60";
                           }
                         } else if (selectedOpt === optIdx) {
                           btnStyle = "bg-orange-100 border-orange-400 text-orange-950 font-bold";
@@ -1557,8 +1557,8 @@ Verified on: ${new Date().toISOString()}`;
                     </div>
 
                     {quizSubmitted && (
-                      <div className="mt-3 pt-3 border-t border-stone-200/60 text-xs text-stone-600 leading-relaxed">
-                        <strong className="text-stone-800">Explanation: </strong>
+                      <div className="mt-3 pt-3 border-t border-[#E5E5E5]/60 text-xs text-[#555555] leading-relaxed">
+                        <strong className="text-[#111111]">Explanation: </strong>
                         {q.explanation}
                       </div>
                     )}
@@ -1575,7 +1575,7 @@ Verified on: ${new Date().toISOString()}`;
                   className={`px-6 py-2.5 rounded-xl font-semibold text-xs tracking-wide transition shadow-sm ${
                     Object.keys(quizAnswers).length === quizQuestions.length
                       ? "bg-orange-600 hover:bg-orange-500 text-white cursor-pointer"
-                      : "bg-stone-300 text-stone-500 cursor-not-allowed"
+                      : "bg-[#D4D4D8] text-[#6B6B6B] cursor-not-allowed"
                   }`}
                 >
                   {Object.keys(quizAnswers).length === quizQuestions.length
@@ -1588,16 +1588,16 @@ Verified on: ${new Date().toISOString()}`;
         )}
 
         {/* Footer Navigation Bar */}
-        <section className="bg-white rounded-2xl border border-stone-200 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/os/architecture")}
-            className="flex items-center gap-2 text-xs font-semibold text-stone-700 hover:text-stone-900 transition"
+            className="flex items-center gap-2 text-xs font-semibold text-[#555555] hover:text-[#111111] transition"
           >
             <ArrowLeft className="w-4 h-4" />
             Previous: Module 2 (Computer Architecture)
           </button>
 
-          <div className="text-xs text-stone-500 font-medium">
+          <div className="text-xs text-[#6B6B6B] font-medium">
             Module 3 of 12 · PrepSpaces Operating Systems Master Course
           </div>
 

@@ -48,13 +48,13 @@ export function RtoRpoTimelineDiagram() {
   const [rtoMinutes, setRtoMinutes] = useState(30);
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
             Business Continuity Metrics
           </span>
-          <h4 className="font-extrabold text-stone-900 text-sm">
+          <h4 className="font-extrabold text-[#111111] text-sm">
             RPO (Data Loss Window) vs. RTO (Downtime Duration)
           </h4>
         </div>
@@ -72,7 +72,7 @@ export function RtoRpoTimelineDiagram() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
         <div>
           <div className="flex justify-between text-xs font-bold mb-1">
-            <span className="text-stone-700">Recovery Point Objective (RPO):</span>
+            <span className="text-[#555555]">Recovery Point Objective (RPO):</span>
             <span className="font-mono text-red-600">{rpoMinutes} minutes</span>
           </div>
           <input
@@ -83,14 +83,14 @@ export function RtoRpoTimelineDiagram() {
             onChange={(e) => setRpoMinutes(Number(e.target.value))}
             className="w-full accent-red-600 cursor-pointer"
           />
-          <span className="text-[10px] text-stone-400 block mt-1">
+          <span className="text-[10px] text-neutral-400 block mt-1">
             Max acceptable data loss interval prior to disaster.
           </span>
         </div>
 
         <div>
           <div className="flex justify-between text-xs font-bold mb-1">
-            <span className="text-stone-700">Recovery Time Objective (RTO):</span>
+            <span className="text-[#555555]">Recovery Time Objective (RTO):</span>
             <span className="font-mono text-orange-600">{rtoMinutes} minutes</span>
           </div>
           <input
@@ -102,17 +102,17 @@ export function RtoRpoTimelineDiagram() {
             onChange={(e) => setRtoMinutes(Number(e.target.value))}
             className="w-full accent-orange-600 cursor-pointer"
           />
-          <span className="text-[10px] text-stone-400 block mt-1">
+          <span className="text-[10px] text-neutral-400 block mt-1">
             Max acceptable time to restore operational service.
           </span>
         </div>
       </div>
 
       {/* Visual Timeline Bar */}
-      <div className="rounded-xl border border-stone-200 bg-white p-4 mb-4">
+      <div className="rounded-xl border border-[#E5E5E5] bg-white p-4 mb-4">
         <div className="relative pt-6 pb-2">
           {/* Timeline axis */}
-          <div className="h-2 w-full bg-stone-100 rounded-full relative overflow-hidden flex">
+          <div className="h-2 w-full bg-[#F4F4F5] rounded-full relative overflow-hidden flex">
             {/* Safe operational period */}
             <div className="w-1/4 bg-emerald-400" />
             {/* RPO Data Loss window */}
@@ -127,7 +127,7 @@ export function RtoRpoTimelineDiagram() {
           <div className="grid grid-cols-4 text-center mt-3 text-[11px] font-mono">
             <div>
               <span className="font-bold text-emerald-700 block">12:00 PM</span>
-              <span className="text-stone-500 text-[10px]">Last Synced Backup</span>
+              <span className="text-[#6B6B6B] text-[10px]">Last Synced Backup</span>
             </div>
             <div>
               <span className="font-bold text-red-600 block">12:{rpoMinutes.toString().padStart(2, "0")} PM</span>
@@ -135,11 +135,11 @@ export function RtoRpoTimelineDiagram() {
             </div>
             <div>
               <span className="font-bold text-amber-700 block">12:{rtoMinutes.toString().padStart(2, "0")} PM</span>
-              <span className="text-stone-500 text-[10px]">Failover / Promotion</span>
+              <span className="text-[#6B6B6B] text-[10px]">Failover / Promotion</span>
             </div>
             <div>
               <span className="font-bold text-emerald-700 block">Restored</span>
-              <span className="text-stone-500 text-[10px]">Service Online</span>
+              <span className="text-[#6B6B6B] text-[10px]">Service Online</span>
             </div>
           </div>
         </div>
@@ -219,13 +219,13 @@ export function MultiRegionPatternsDiagram() {
   const current = patternData[pattern];
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
             Architecture Matrix
           </span>
-          <h4 className="font-extrabold text-stone-900 text-sm">
+          <h4 className="font-extrabold text-[#111111] text-sm">
             Multi-Region Disaster Recovery Patterns
           </h4>
         </div>
@@ -243,7 +243,7 @@ export function MultiRegionPatternsDiagram() {
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                 pattern === item.id
                   ? "bg-orange-600 text-white"
-                  : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-50"
+                  : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
               }`}
             >
               {item.label}
@@ -253,41 +253,41 @@ export function MultiRegionPatternsDiagram() {
       </div>
 
       {/* Pattern Banner */}
-      <div className="rounded-xl border border-stone-200 bg-white p-4 mb-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-2 mb-3">
-          <h5 className="font-extrabold text-stone-900 text-sm">{current.name}</h5>
+      <div className="rounded-xl border border-[#E5E5E5] bg-white p-4 mb-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-2 mb-3">
+          <h5 className="font-extrabold text-[#111111] text-sm">{current.name}</h5>
           <div className="flex items-center gap-3 text-xs font-mono">
-            <span className="text-stone-600">RTO: <strong className="text-orange-600">{current.rto}</strong></span>
-            <span className="text-stone-600">RPO: <strong className="text-red-600">{current.rpo}</strong></span>
-            <span className="text-stone-600">Cost: <strong className="text-emerald-700">{current.cost}</strong></span>
+            <span className="text-[#555555]">RTO: <strong className="text-orange-600">{current.rto}</strong></span>
+            <span className="text-[#555555]">RPO: <strong className="text-red-600">{current.rpo}</strong></span>
+            <span className="text-[#555555]">Cost: <strong className="text-emerald-700">{current.cost}</strong></span>
           </div>
         </div>
-        <p className="text-xs text-stone-600 leading-relaxed">{current.desc}</p>
+        <p className="text-xs text-[#555555] leading-relaxed">{current.desc}</p>
       </div>
 
       {/* Dual Region Canvas */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Region A */}
-        <div className="p-4 rounded-xl border border-stone-200 bg-white">
+        <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
           <div className="flex items-center justify-between mb-2">
-            <span className="font-bold text-xs text-stone-900 flex items-center gap-1.5">
-              <Globe size={14} className="text-blue-600" />
+            <span className="font-bold text-xs text-[#111111] flex items-center gap-1.5">
+              <Globe size={14} className="text-[#111111]" />
               <span>Region A (US-East Primary)</span>
             </span>
             <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 font-bold">
               ACTIVE
             </span>
           </div>
-          <div className="p-3 rounded-lg bg-[#faf8f4] border border-stone-200 text-xs text-stone-700 font-mono space-y-1">
+          <div className="p-3 rounded-lg bg-[#faf8f4] border border-[#E5E5E5] text-xs text-[#555555] font-mono space-y-1">
             <div>Deployment: {current.regionA}</div>
-            <div className="text-stone-500">Database: Primary Authoritative Writer</div>
+            <div className="text-[#6B6B6B]">Database: Primary Authoritative Writer</div>
           </div>
         </div>
 
         {/* Region B */}
-        <div className="p-4 rounded-xl border border-stone-200 bg-white">
+        <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
           <div className="flex items-center justify-between mb-2">
-            <span className="font-bold text-xs text-stone-900 flex items-center gap-1.5">
+            <span className="font-bold text-xs text-[#111111] flex items-center gap-1.5">
               <Globe size={14} className="text-orange-600" />
               <span>Region B (EU-West Standby / Secondary)</span>
             </span>
@@ -297,9 +297,9 @@ export function MultiRegionPatternsDiagram() {
               {pattern === "active-active" ? "ACTIVE" : "STANDBY"}
             </span>
           </div>
-          <div className="p-3 rounded-lg bg-[#faf8f4] border border-stone-200 text-xs text-stone-700 font-mono space-y-1">
+          <div className="p-3 rounded-lg bg-[#faf8f4] border border-[#E5E5E5] text-xs text-[#555555] font-mono space-y-1">
             <div>Deployment: {current.regionB}</div>
-            <div className="text-stone-500">
+            <div className="text-[#6B6B6B]">
               Database: {pattern === "active-active" ? "Multi-Leader / CRDT Writer" : "Cross-Region Streaming Replica"}
             </div>
           </div>
@@ -371,13 +371,13 @@ export function RegionalFailoverDiagram() {
   };
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
             Runbook Simulation
           </span>
-          <h4 className="font-extrabold text-stone-900 text-sm">
+          <h4 className="font-extrabold text-[#111111] text-sm">
             Regional Failover &amp; Split-Brain Fencing Sequence
           </h4>
         </div>
@@ -385,7 +385,7 @@ export function RegionalFailoverDiagram() {
           <button
             type="button"
             onClick={resetFailover}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-200 bg-white text-xs font-bold text-stone-700 hover:bg-stone-50 transition cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:bg-[#FAFAFA] transition cursor-pointer"
           >
             <RotateCcw size={13} />
             <span>Reset Runbook</span>
@@ -403,7 +403,7 @@ export function RegionalFailoverDiagram() {
                 ? "bg-orange-50 border-orange-400 ring-2 ring-orange-500 shadow-xs"
                 : idx < currentStep
                 ? "bg-emerald-50 border-emerald-300 text-emerald-950 font-bold"
-                : "bg-white border-stone-200 opacity-50"
+                : "bg-white border-[#E5E5E5] opacity-50"
             }`}
           >
             <span className="text-[10px] font-mono font-bold block mb-1">Step {s.step}</span>
@@ -413,21 +413,21 @@ export function RegionalFailoverDiagram() {
       </div>
 
       {/* Active Step Detail Card */}
-      <div className="rounded-xl border border-stone-200 bg-white p-5 mb-4 space-y-3">
+      <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 mb-4 space-y-3">
         <div className="flex items-center justify-between">
-          <h5 className="font-extrabold text-stone-900 text-sm">{steps[currentStep].title}</h5>
+          <h5 className="font-extrabold text-[#111111] text-sm">{steps[currentStep].title}</h5>
           <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-orange-100 text-orange-800 font-bold">
             Status: {steps[currentStep].status}
           </span>
         </div>
-        <p className="text-xs text-stone-600 leading-relaxed">{steps[currentStep].desc}</p>
+        <p className="text-xs text-[#555555] leading-relaxed">{steps[currentStep].desc}</p>
       </div>
 
       {/* Advance Button */}
       <button
         type="button"
         onClick={advanceStep}
-        className="w-full py-2.5 px-4 rounded-xl bg-stone-900 text-white text-xs font-bold hover:bg-stone-800 transition cursor-pointer"
+        className="w-full py-2.5 px-4 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#262626] transition cursor-pointer"
       >
         {currentStep === 5 ? "Failover Completed! Click to Reset" : `Execute Step ${currentStep + 2} &rarr;`}
       </button>

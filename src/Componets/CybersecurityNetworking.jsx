@@ -351,7 +351,7 @@ More details here: https://curl.se/docs/sslcerts.html`,
     return <ModuleErrorState track="cybersecurity" currentModuleId="networking" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] antialiased selection:bg-[#f97316] selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white">
       {/* Ambient background glows */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute top-12 left-1/4 w-[500px] h-[500px] bg-orange-500/[0.04] rounded-full blur-[140px]" />
@@ -366,16 +366,16 @@ return (
         />
 
         {/* Hero Header Card */}
-        <header className="mb-8 rounded-3xl border border-[#e7e3da] bg-white/85 p-6 sm:p-8 backdrop-blur-xl shadow-xs">
+        <header className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/85 p-6 sm:p-8  shadow-xs">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 font-mono text-[11px] font-bold text-[#ea580c] uppercase tracking-wider">
-              <Network size={12} className="text-[#f97316]" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 font-mono text-[11px] font-bold text-[#C2410C] uppercase tracking-wider">
+              <Network size={12} className="text-[#FF6B2C]" />
               Course: Cybersecurity Masterclass
             </span>
-            <span className="rounded-full bg-stone-100 border border-stone-200 px-3 py-1 text-[11px] font-mono font-medium text-stone-600">
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono font-medium text-[#555555]">
               Module 2 of 24 · Core Systems Foundation
             </span>
-            <span className="rounded-full bg-stone-100 border border-stone-200 px-3 py-1 text-[11px] font-mono font-medium text-stone-600">
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono font-medium text-[#555555]">
               MIT 6.829 / Stanford CS144 / UC Berkeley CS168 / CMU 15-441
             </span>
             <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-mono font-bold text-emerald-700">
@@ -383,35 +383,35 @@ return (
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#18181b]">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#111111]">
             Networking Fundamentals, TCP/IP, DNS, HTTP/HTTPS, and Network Protocols
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-stone-600 max-w-4xl leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-[#555555] max-w-4xl leading-relaxed">
             Master the communication mechanics of the global Internet. Trace how a browser reaches a server, analyze packet encapsulation, calculate IPv4/IPv6 subnets, inspect live traffic in Wireshark, dissect the TCP 3-way handshake, and differentiate secure TLS from vulnerable transport.
           </p>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-stone-200/80">
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Duration</span>
-              <span className="text-sm font-bold text-stone-900">12–15 Hours</span>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-[#E5E5E5]/80">
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Duration</span>
+              <span className="text-sm font-bold text-[#111111]">12–15 Hours</span>
             </div>
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Track</span>
-              <span className="text-sm font-bold text-stone-900">Networking Foundations</span>
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Track</span>
+              <span className="text-sm font-bold text-[#111111]">Networking Foundations</span>
             </div>
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Curriculum</span>
-              <span className="text-sm font-bold text-stone-900">MIT / Stanford / Kurose</span>
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Curriculum</span>
+              <span className="text-sm font-bold text-[#111111]">MIT / Stanford / Kurose</span>
             </div>
-            <div className="p-3 rounded-2xl bg-stone-50/80 border border-stone-200/70">
-              <span className="font-mono text-[11px] text-stone-500 uppercase block font-semibold">Interactive Labs</span>
-              <span className="text-sm font-bold text-stone-900">Subnet, Wireshark, CLI</span>
+            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+              <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Interactive Labs</span>
+              <span className="text-sm font-bold text-[#111111]">Subnet, Wireshark, CLI</span>
             </div>
           </div>
         </header>
 
         {/* Tab Navigation Controls */}
-        <div className="mb-8 flex flex-wrap items-center gap-2 border-b border-stone-200 pb-3">
+        <div className="mb-8 flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-3">
           {[
             { id: "theory", label: "Curriculum & Deep Theory (Parts A–M)", icon: BookOpen },
             { id: "subnet-lab", label: "CIDR & Subnet Calculator (Lab 2)", icon: Split },
@@ -427,11 +427,11 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold transition shadow-xs cursor-pointer ${
                   isActive
-                    ? "bg-[#18181b] text-white shadow-stone-900/10"
-                    : "bg-white text-stone-700 hover:bg-stone-100/80 border border-stone-200/70"
+                    ? "bg-[#111111] text-white shadow-stone-900/10"
+                    : "bg-white text-[#555555] hover:bg-[#F4F4F5]/80 border border-[#E5E5E5]/70"
                 }`}
               >
-                <Icon size={14} className={isActive ? "text-[#f97316]" : "text-stone-400"} />
+                <Icon size={14} className={isActive ? "text-[#FF6B2C]" : "text-neutral-400"} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -444,92 +444,92 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-8">
             {/* Central Concept: What happens when you open a website? */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
               <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 font-mono text-[11px] font-bold text-[#ea580c]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 font-mono text-[11px] font-bold text-[#C2410C]">
                   <Sparkles size={13} />
                   The Central Diagnostic Concept
                 </span>
-                <span className="text-xs text-stone-500 font-mono">End-to-End Packet Traversal</span>
+                <span className="text-xs text-[#6B6B6B] font-mono">End-to-End Packet Traversal</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 What Truly Happens When You Open a Website? (https://example.com)
               </h2>
-              <p className="mt-2 text-sm text-stone-600 leading-relaxed">
+              <p className="mt-2 text-sm text-[#555555] leading-relaxed">
                 Visiting a website is not a single atomic operation. It is an orchestration of protocol handshakes, distributed lookups, encapsulation, and cryptographic verifications:
               </p>
 
               <div className="mt-6 grid gap-3 sm:grid-cols-5 text-center">
-                <div className="rounded-2xl border border-stone-200 bg-stone-50 p-3.5">
-                  <div className="text-xs font-black text-[#ea580c] font-mono">1. DNS Resolution</div>
-                  <div className="text-xs font-bold text-[#18181b] mt-1">Domain to IP</div>
-                  <p className="text-[11px] text-stone-500 mt-1 leading-snug">Client stub queries resolver to map FQDN to an IPv4/IPv6 address.</p>
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-3.5">
+                  <div className="text-xs font-black text-[#C2410C] font-mono">1. DNS Resolution</div>
+                  <div className="text-xs font-bold text-[#111111] mt-1">Domain to IP</div>
+                  <p className="text-[11px] text-[#6B6B6B] mt-1 leading-snug">Client stub queries resolver to map FQDN to an IPv4/IPv6 address.</p>
                 </div>
-                <div className="rounded-2xl border border-stone-200 bg-stone-50 p-3.5">
-                  <div className="text-xs font-black text-[#ea580c] font-mono">2. Network Delivery</div>
-                  <div className="text-xs font-bold text-[#18181b] mt-1">IP Routing & ARP</div>
-                  <p className="text-[11px] text-stone-500 mt-1 leading-snug">Packets routed via default gateway across Autonomous Systems.</p>
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-3.5">
+                  <div className="text-xs font-black text-[#C2410C] font-mono">2. Network Delivery</div>
+                  <div className="text-xs font-bold text-[#111111] mt-1">IP Routing & ARP</div>
+                  <p className="text-[11px] text-[#6B6B6B] mt-1 leading-snug">Packets routed via default gateway across Autonomous Systems.</p>
                 </div>
-                <div className="rounded-2xl border border-stone-200 bg-stone-50 p-3.5">
-                  <div className="text-xs font-black text-[#ea580c] font-mono">3. Transport Setup</div>
-                  <div className="text-xs font-bold text-[#18181b] mt-1">TCP Handshake</div>
-                  <p className="text-[11px] text-stone-500 mt-1 leading-snug">SYN, SYN-ACK, ACK exchange establishes reliable stream state.</p>
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-3.5">
+                  <div className="text-xs font-black text-[#C2410C] font-mono">3. Transport Setup</div>
+                  <div className="text-xs font-bold text-[#111111] mt-1">TCP Handshake</div>
+                  <p className="text-[11px] text-[#6B6B6B] mt-1 leading-snug">SYN, SYN-ACK, ACK exchange establishes reliable stream state.</p>
                 </div>
-                <div className="rounded-2xl border border-stone-200 bg-stone-50 p-3.5">
-                  <div className="text-xs font-black text-[#ea580c] font-mono">4. Cryptographic TLS</div>
-                  <div className="text-xs font-bold text-[#18181b] mt-1">TLS 1.3 Handshake</div>
-                  <p className="text-[11px] text-stone-500 mt-1 leading-snug">Server identity verified via X.509 cert; session keys derived.</p>
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-3.5">
+                  <div className="text-xs font-black text-[#C2410C] font-mono">4. Cryptographic TLS</div>
+                  <div className="text-xs font-bold text-[#111111] mt-1">TLS 1.3 Handshake</div>
+                  <p className="text-[11px] text-[#6B6B6B] mt-1 leading-snug">Server identity verified via X.509 cert; session keys derived.</p>
                 </div>
-                <div className="rounded-2xl border border-stone-200 bg-stone-50 p-3.5">
-                  <div className="text-xs font-black text-[#ea580c] font-mono">5. Application HTTP</div>
-                  <div className="text-xs font-bold text-[#18181b] mt-1">HTTP Request/Res</div>
-                  <p className="text-[11px] text-stone-500 mt-1 leading-snug">Encrypted GET request; server returns status 200 and HTML payload.</p>
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-3.5">
+                  <div className="text-xs font-black text-[#C2410C] font-mono">5. Application HTTP</div>
+                  <div className="text-xs font-bold text-[#111111] mt-1">HTTP Request/Res</div>
+                  <p className="text-[11px] text-[#6B6B6B] mt-1 leading-snug">Encrypted GET request; server returns status 200 and HTML payload.</p>
                 </div>
               </div>
             </section>
 
             {/* PART A: Computer Networking Fundamentals */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Network size={14} />
                 <span>Part A — Computer Networking Fundamentals</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 Lesson 1.1–1.4: Network Topologies, Components & Metrics
               </h2>
-              <p className="mt-3 text-sm text-stone-600 leading-relaxed">
+              <p className="mt-3 text-sm text-[#555555] leading-relaxed">
                 A <strong>computer network</strong> connects nodes (endpoints, switches, routers) via physical or wireless communication channels to exchange data according to shared <strong>protocols</strong>.
               </p>
 
               {/* Network Types & Topologies */}
               <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 text-xs">
-                <div className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4">
-                  <span className="font-bold text-[#ea580c] block mb-1">LAN vs. WAN vs. WLAN</span>
-                  <p className="text-stone-600 leading-relaxed">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                  <span className="font-bold text-[#C2410C] block mb-1">LAN vs. WAN vs. WLAN</span>
+                  <p className="text-[#555555] leading-relaxed">
                     <strong>LAN:</strong> Local Area Network in single room or building (Ethernet/Wi-Fi).<br />
                     <strong>WAN:</strong> Wide Area Network spanning cities/continents.<br />
                     <strong>VPN:</strong> Encrypted logical tunnel traversing untrusted public networks.
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4">
-                  <span className="font-bold text-[#ea580c] block mb-1">Star vs. Mesh Topologies</span>
-                  <p className="text-stone-600 leading-relaxed">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                  <span className="font-bold text-[#C2410C] block mb-1">Star vs. Mesh Topologies</span>
+                  <p className="text-[#555555] leading-relaxed">
                     <strong>Star:</strong> Central switch connecting all devices (predominant modern LAN).<br />
                     <strong>Mesh:</strong> Interconnected nodes offering redundant failover paths at higher complexity.
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4">
-                  <span className="font-bold text-[#ea580c] block mb-1">Cybersecurity & Topology</span>
-                  <p className="text-stone-600 leading-relaxed">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                  <span className="font-bold text-[#C2410C] block mb-1">Cybersecurity & Topology</span>
+                  <p className="text-[#555555] leading-relaxed">
                     Topology dictates adversary lateral movement paths. Segmenting databases from internet-facing web servers limits compromise radius.
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4">
-                  <span className="font-bold text-[#ea580c] block mb-1">Packet Switching Principle</span>
-                  <p className="text-stone-600 leading-relaxed">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                  <span className="font-bold text-[#C2410C] block mb-1">Packet Switching Principle</span>
+                  <p className="text-[#555555] leading-relaxed">
                     Data is chopped into independent packets routed dynamically across statistical multiplexing links, rather than reserving dedicated circuit lines.
                   </p>
                 </div>
@@ -539,37 +539,37 @@ return (
               <div className="mt-6 overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-stone-200 bg-stone-100/70 text-stone-700 font-bold">
+                    <tr className="border-b border-[#E5E5E5] bg-[#F4F4F5]/70 text-[#555555] font-bold">
                       <th className="p-3">Metric</th>
                       <th className="p-3">Formal Meaning</th>
                       <th className="p-3">Cybersecurity & Performance Impact</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-200">
+                  <tbody className="divide-y divide-[#E5E5E5]">
                     <tr>
-                      <td className="p-3 font-semibold text-[#18181b]">Bandwidth</td>
-                      <td className="p-3 text-stone-600">Theoretical maximum transmission capacity of a link (e.g. 1 Gbps fiber)</td>
-                      <td className="p-3 text-stone-600">Determines volumetric threshold required to saturate a link in a DDoS attack</td>
+                      <td className="p-3 font-semibold text-[#111111]">Bandwidth</td>
+                      <td className="p-3 text-[#555555]">Theoretical maximum transmission capacity of a link (e.g. 1 Gbps fiber)</td>
+                      <td className="p-3 text-[#555555]">Determines volumetric threshold required to saturate a link in a DDoS attack</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-[#18181b]">Throughput</td>
-                      <td className="p-3 text-stone-600">Actual delivered data rate observed after protocol overhead, packet loss, and contention</td>
-                      <td className="p-3 text-stone-600">Limits data exfiltration rates and live security event streaming</td>
+                      <td className="p-3 font-semibold text-[#111111]">Throughput</td>
+                      <td className="p-3 text-[#555555]">Actual delivered data rate observed after protocol overhead, packet loss, and contention</td>
+                      <td className="p-3 text-[#555555]">Limits data exfiltration rates and live security event streaming</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-[#18181b]">Latency (RTT)</td>
-                      <td className="p-3 text-stone-600">Time elapsed for a packet to travel round-trip between client and server</td>
-                      <td className="p-3 text-stone-600">Multiplies handshake setup delays in TLS and TCP; affects interactive C2 channels</td>
+                      <td className="p-3 font-semibold text-[#111111]">Latency (RTT)</td>
+                      <td className="p-3 text-[#555555]">Time elapsed for a packet to travel round-trip between client and server</td>
+                      <td className="p-3 text-[#555555]">Multiplies handshake setup delays in TLS and TCP; affects interactive C2 channels</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-[#18181b]">Jitter</td>
-                      <td className="p-3 text-stone-600">Statistical variance in packet arrival latency</td>
-                      <td className="p-3 text-stone-600">Degrades real-time audio/video streams (VoIP) and reveals queuing congestion</td>
+                      <td className="p-3 font-semibold text-[#111111]">Jitter</td>
+                      <td className="p-3 text-[#555555]">Statistical variance in packet arrival latency</td>
+                      <td className="p-3 text-[#555555]">Degrades real-time audio/video streams (VoIP) and reveals queuing congestion</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-[#18181b]">Packet Loss</td>
-                      <td className="p-3 text-stone-600">Percentage of packets dropped in transit due to buffer overflow or link noise</td>
-                      <td className="p-3 text-stone-600">Triggers TCP retransmission storms and throttles congestion windows</td>
+                      <td className="p-3 font-semibold text-[#111111]">Packet Loss</td>
+                      <td className="p-3 text-[#555555]">Percentage of packets dropped in transit due to buffer overflow or link noise</td>
+                      <td className="p-3 text-[#555555]">Triggers TCP retransmission storms and throttles congestion windows</td>
                     </tr>
                   </tbody>
                 </table>
@@ -577,22 +577,22 @@ return (
             </section>
 
             {/* PART B: OSI and TCP/IP Models & Encapsulation */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Layers size={14} />
                 <span>Part B — OSI 7-Layer vs. TCP/IP Architecture</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 Lesson 2.1–2.4: Layering, Encapsulation & Packet Construction
               </h2>
-              <p className="mt-3 text-sm text-stone-600 leading-relaxed">
+              <p className="mt-3 text-sm text-[#555555] leading-relaxed">
                 Networking uses layered abstraction so hardware vendors, OS kernels, and application developers can innovate independently:
               </p>
 
               {/* Encapsulation Diagram */}
-              <div className="mt-6 rounded-2xl bg-stone-900 p-5 font-mono text-xs text-stone-200 overflow-x-auto">
+              <div className="mt-6 rounded-2xl bg-[#111111] p-5 font-mono text-xs text-neutral-200 overflow-x-auto">
                 <div className="text-orange-400 font-bold mb-3">// PROTOCOL ENCAPSULATION DESCENDING THE STACK</div>
-                <pre className="text-stone-300 leading-relaxed">
+                <pre className="text-neutral-300 leading-relaxed">
 {` [Application Layer]     [HTTP Payload / GET /index.html]
                                          |
                                          v  (Add TCP Header: Src Port 54120, Dst Port 443, Seq #)
@@ -611,36 +611,36 @@ return (
 
               <div className="mt-6 rounded-2xl border border-orange-200/80 bg-orange-50/50 p-4">
                 <h4 className="text-xs font-bold text-orange-950 flex items-center gap-1.5">
-                  <ShieldCheck size={14} className="text-[#ea580c]" />
+                  <ShieldCheck size={14} className="text-[#C2410C]" />
                   <span>Why Encapsulation Matters to Defenders</span>
                 </h4>
-                <p className="mt-1 text-xs text-stone-700 leading-relaxed">
+                <p className="mt-1 text-xs text-[#555555] leading-relaxed">
                   Firewalls inspect Layer 3 and Layer 4 headers (IPs, Ports, TCP flags). Web Application Firewalls (WAFs) and proxies must inspect decapsulated Layer 7 payloads (HTTP URIs, JSON bodies). Furthermore, when traffic is encrypted via TLS, passive network eavesdroppers can see Layer 2, Layer 3, and Layer 4 headers, but the Layer 7 data remains entirely ciphertext.
                 </p>
               </div>
             </section>
 
             {/* PART C: Addressing, Switching, and Routing */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Compass size={14} />
                 <span>Part C — Addressing, Switching & Routing</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 Lesson 3.1–3.7: MAC, IPv4 Subnetting, IPv6, ARP & NAT
               </h2>
 
               <div className="mt-4 grid gap-4 sm:grid-cols-2 text-xs">
-                <div className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4">
-                  <span className="font-bold text-[#18181b] block mb-1">MAC Address (L2) vs. IP Address (L3)</span>
-                  <p className="text-stone-600 leading-relaxed">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                  <span className="font-bold text-[#111111] block mb-1">MAC Address (L2) vs. IP Address (L3)</span>
+                  <p className="text-[#555555] leading-relaxed">
                     A MAC address (48-bit hex e.g. <code className="bg-white px-1 py-0.5 rounded border">00:11:22:33:44:55</code>) identifies an interface on the local wire. Routers rewrite the source and destination MAC addresses at every hop! IP addresses (32-bit IPv4 / 128-bit IPv6) provide end-to-end logical addressing and remain unchanged across intermediate routers (unless NAT is used).
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4">
-                  <span className="font-bold text-[#18181b] block mb-1">RFC 1918 Private IPv4 Ranges</span>
-                  <div className="text-stone-600 space-y-1 mt-1 font-mono text-[11px]">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                  <span className="font-bold text-[#111111] block mb-1">RFC 1918 Private IPv4 Ranges</span>
+                  <div className="text-[#555555] space-y-1 mt-1 font-mono text-[11px]">
                     <p>• 10.0.0.0/8 (10.0.0.0 - 10.255.255.255) - Enterprise</p>
                     <p>• 172.16.0.0/12 (172.16.0.0 - 172.31.255.255) - Cloud VPCs</p>
                     <p>• 192.168.0.0/16 (192.168.0.0 - 192.168.255.255) - SOHO / Home</p>
@@ -650,49 +650,49 @@ return (
               </div>
 
               {/* Subnetting Worked Example */}
-              <div className="mt-6 rounded-2xl border border-stone-200/80 bg-stone-50/70 p-5">
-                <h3 className="text-sm font-bold text-[#18181b] flex items-center gap-2">
-                  <Binary size={16} className="text-[#ea580c]" />
+              <div className="mt-6 rounded-2xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-5">
+                <h3 className="text-sm font-bold text-[#111111] flex items-center gap-2">
+                  <Binary size={16} className="text-[#C2410C]" />
                   <span>Subnetting Worked Example: /26 Subnet Division</span>
                 </h3>
-                <p className="mt-2 text-xs text-stone-600 leading-relaxed">
-                  Consider dividing <code className="font-mono text-stone-800">192.168.10.0/24</code> into four equal /26 subnets. A /26 prefix has 26 network bits and 6 host bits (<code className="font-mono">32 - 26 = 6</code>). Subnet mask: <code className="font-mono">255.255.255.192</code>. Each subnet contains 2^6 = 64 total IP addresses:
+                <p className="mt-2 text-xs text-[#555555] leading-relaxed">
+                  Consider dividing <code className="font-mono text-[#111111]">192.168.10.0/24</code> into four equal /26 subnets. A /26 prefix has 26 network bits and 6 host bits (<code className="font-mono">32 - 26 = 6</code>). Subnet mask: <code className="font-mono">255.255.255.192</code>. Each subnet contains 2^6 = 64 total IP addresses:
                 </p>
 
                 <div className="mt-3 overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
-                      <tr className="border-b border-stone-200 bg-white text-stone-700 font-bold">
+                      <tr className="border-b border-[#E5E5E5] bg-white text-[#555555] font-bold">
                         <th className="p-2">Subnet Name</th>
                         <th className="p-2">Network Address</th>
                         <th className="p-2">Usable Host Range (62 Hosts)</th>
                         <th className="p-2">Broadcast Address</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200 font-mono text-[11px]">
+                    <tbody className="divide-y divide-[#E5E5E5] font-mono text-[11px]">
                       <tr>
                         <td className="p-2 font-sans font-semibold">Subnet A</td>
-                        <td className="p-2 text-[#ea580c]">192.168.10.0</td>
+                        <td className="p-2 text-[#C2410C]">192.168.10.0</td>
                         <td className="p-2">192.168.10.1 - 192.168.10.62</td>
-                        <td className="p-2 text-stone-500">192.168.10.63</td>
+                        <td className="p-2 text-[#6B6B6B]">192.168.10.63</td>
                       </tr>
                       <tr>
                         <td className="p-2 font-sans font-semibold">Subnet B</td>
-                        <td className="p-2 text-[#ea580c]">192.168.10.64</td>
+                        <td className="p-2 text-[#C2410C]">192.168.10.64</td>
                         <td className="p-2">192.168.10.65 - 192.168.10.126</td>
-                        <td className="p-2 text-stone-500">192.168.10.127</td>
+                        <td className="p-2 text-[#6B6B6B]">192.168.10.127</td>
                       </tr>
                       <tr>
                         <td className="p-2 font-sans font-semibold">Subnet C</td>
-                        <td className="p-2 text-[#ea580c]">192.168.10.128</td>
+                        <td className="p-2 text-[#C2410C]">192.168.10.128</td>
                         <td className="p-2">192.168.10.129 - 192.168.10.190</td>
-                        <td className="p-2 text-stone-500">192.168.10.191</td>
+                        <td className="p-2 text-[#6B6B6B]">192.168.10.191</td>
                       </tr>
                       <tr>
                         <td className="p-2 font-sans font-semibold">Subnet D</td>
-                        <td className="p-2 text-[#ea580c]">192.168.10.192</td>
+                        <td className="p-2 text-[#C2410C]">192.168.10.192</td>
                         <td className="p-2">192.168.10.193 - 192.168.10.254</td>
-                        <td className="p-2 text-stone-500">192.168.10.255</td>
+                        <td className="p-2 text-[#6B6B6B]">192.168.10.255</td>
                       </tr>
                     </tbody>
                   </table>
@@ -700,7 +700,7 @@ return (
               </div>
 
               {/* Crucial Misconception: NAT is NOT a Firewall */}
-              <div className="mt-6 rounded-2xl border border-red-200 bg-red-50/50 p-4 text-xs text-stone-700 leading-relaxed">
+              <div className="mt-6 rounded-2xl border border-red-200 bg-red-50/50 p-4 text-xs text-[#555555] leading-relaxed">
                 <span className="font-bold text-red-900 block mb-1">Vital Architectural Principle: NAT is NOT a Security Boundary</span>
                 <p>
                   Network Address Translation (NAT) modifies IP addresses in headers to solve IPv4 address exhaustion. While private IPs cannot be reached directly without stateful mapping, NAT does NOT inspect payloads, filter malicious inbound responses, or enforce authorization. Actual defense requires firewall access rules, identity validation, and endpoint hardening.
@@ -709,42 +709,42 @@ return (
             </section>
 
             {/* PART D: Transport Layer (TCP, UDP, QUIC) */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Workflow size={14} />
                 <span>Part D — Transport Protocols: TCP, UDP & QUIC</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 Lesson 4.1–4.5: Reliable Streams, Sockets & Modern HTTP/3
               </h2>
-              <p className="mt-3 text-sm text-stone-600 leading-relaxed">
+              <p className="mt-3 text-sm text-[#555555] leading-relaxed">
                 Transport protocols demultiplex incoming packets to specific application processes using 16-bit <strong>port numbers</strong> (0 to 65535):
               </p>
 
               {/* TCP 3-Way Handshake Visual */}
-              <div className="mt-6 rounded-2xl border border-stone-200 bg-stone-50/70 p-5">
-                <h3 className="text-sm font-bold text-[#18181b] mb-3">
+              <div className="mt-6 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-5">
+                <h3 className="text-sm font-bold text-[#111111] mb-3">
                   The TCP Three-Way Handshake (RFC 9293)
                 </h3>
                 <div className="grid gap-3 sm:grid-cols-3 text-xs">
-                  <div className="p-3.5 rounded-xl border border-blue-200 bg-blue-50/60">
-                    <div className="font-mono font-bold text-blue-900">Step 1: SYN</div>
-                    <div className="font-semibold text-stone-800 mt-1">Client → Server</div>
-                    <p className="text-stone-600 text-[11px] mt-1 leading-snug">
+                  <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
+                    <div className="font-mono font-bold text-[#111111]">Step 1: SYN</div>
+                    <div className="font-semibold text-[#111111] mt-1">Client → Server</div>
+                    <p className="text-[#555555] text-[11px] mt-1 leading-snug">
                       Client selects random Initial Sequence Number (ISN_c) and sets SYN flag (Synchronize).
                     </p>
                   </div>
                   <div className="p-3.5 rounded-xl border border-amber-200 bg-amber-50/60">
                     <div className="font-mono font-bold text-amber-900">Step 2: SYN-ACK</div>
-                    <div className="font-semibold text-stone-800 mt-1">Server → Client</div>
-                    <p className="text-stone-600 text-[11px] mt-1 leading-snug">
+                    <div className="font-semibold text-[#111111] mt-1">Server → Client</div>
+                    <p className="text-[#555555] text-[11px] mt-1 leading-snug">
                       Server acknowledges client ISN (Ack = ISN_c + 1) and sets its own ISN_s.
                     </p>
                   </div>
                   <div className="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/60">
                     <div className="font-mono font-bold text-emerald-900">Step 3: ACK</div>
-                    <div className="font-semibold text-stone-800 mt-1">Client → Server</div>
-                    <p className="text-stone-600 text-[11px] mt-1 leading-snug">
+                    <div className="font-semibold text-[#111111] mt-1">Client → Server</div>
+                    <p className="text-[#555555] text-[11px] mt-1 leading-snug">
                       Client confirms server ISN (Ack = ISN_s + 1). Socket enters ESTABLISHED state.
                     </p>
                   </div>
@@ -753,23 +753,23 @@ return (
 
               {/* TCP vs UDP vs QUIC */}
               <div className="mt-6 grid gap-4 sm:grid-cols-3 text-xs">
-                <div className="rounded-2xl border border-stone-200 bg-white p-4">
-                  <span className="font-bold text-[#18181b] block mb-1">TCP (Transmission Control Protocol)</span>
-                  <p className="text-stone-600 leading-relaxed">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-white p-4">
+                  <span className="font-bold text-[#111111] block mb-1">TCP (Transmission Control Protocol)</span>
+                  <p className="text-[#555555] leading-relaxed">
                     Connection-oriented, reliable in-order byte stream. Features sliding window flow control and AIMD congestion control. Used by SSH (22), traditional HTTPS (443), and databases.
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-stone-200 bg-white p-4">
-                  <span className="font-bold text-[#18181b] block mb-1">UDP (User Datagram Protocol)</span>
-                  <p className="text-stone-600 leading-relaxed">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-white p-4">
+                  <span className="font-bold text-[#111111] block mb-1">UDP (User Datagram Protocol)</span>
+                  <p className="text-[#555555] leading-relaxed">
                     Connectionless, stateless, message-preserving. Zero retransmissions or packet ordering. Minimal header overhead (8 bytes). Used by DNS (53), DHCP (67/68), and NTP (123).
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-stone-200 bg-white p-4">
-                  <span className="font-bold text-[#ea580c] block mb-1">QUIC & HTTP/3</span>
-                  <p className="text-stone-600 leading-relaxed">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-white p-4">
+                  <span className="font-bold text-[#C2410C] block mb-1">QUIC & HTTP/3</span>
+                  <p className="text-[#555555] leading-relaxed">
                     Runs over UDP with built-in TLS 1.3 encryption and congestion control. Eliminates Head-of-Line (HoL) blocking across independent streams, drastically accelerating mobile web access.
                   </p>
                 </div>
@@ -777,15 +777,15 @@ return (
             </section>
 
             {/* PART E: Domain Name System (DNS) */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Globe size={14} />
                 <span>Part E — Domain Name System (DNS) Architecture</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 Lesson 5.1–5.5: Hierarchy, Record Types, TTL & Security
               </h2>
-              <p className="mt-3 text-sm text-stone-600 leading-relaxed">
+              <p className="mt-3 text-sm text-[#555555] leading-relaxed">
                 DNS translates human-readable hostnames into network IP addresses. <strong>Critical security distinction: DNS only discovers where a service lives; it does NOT host the application or guarantee that the target is secure!</strong>
               </p>
 
@@ -800,25 +800,25 @@ return (
                   { rec: "PTR", val: "Reverse IP to Name", ex: "192.58.21.104.in-addr.arpa -> host.com" },
                   { rec: "CAA", val: "Cert Authority Auth", ex: "issue 'letsencrypt.org' (Prevents unauthorized certs)" },
                 ].map((r, i) => (
-                  <div key={i} className="rounded-xl border border-stone-200 bg-white p-3">
-                    <div className="font-mono font-bold text-[#ea580c]">{r.rec} Record</div>
-                    <div className="font-semibold text-stone-800 text-[11px] mt-0.5">{r.val}</div>
-                    <div className="text-[10px] text-stone-500 font-mono mt-1 truncate">{r.ex}</div>
+                  <div key={i} className="rounded-xl border border-[#E5E5E5] bg-white p-3">
+                    <div className="font-mono font-bold text-[#C2410C]">{r.rec} Record</div>
+                    <div className="font-semibold text-[#111111] text-[11px] mt-0.5">{r.val}</div>
+                    <div className="text-[10px] text-[#6B6B6B] font-mono mt-1 truncate">{r.ex}</div>
                   </div>
                 ))}
               </div>
 
               {/* DNS Security: Spoofing, DNSSEC & DoH */}
               <div className="mt-6 grid gap-4 sm:grid-cols-2 text-xs">
-                <div className="rounded-2xl border border-stone-200 bg-stone-50 p-4">
-                  <span className="font-bold text-[#18181b] block mb-1">DNS Cache Poisoning & Kaminsky Attacks</span>
-                  <p className="text-stone-600 leading-relaxed">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-4">
+                  <span className="font-bold text-[#111111] block mb-1">DNS Cache Poisoning & Kaminsky Attacks</span>
+                  <p className="text-[#555555] leading-relaxed">
                     Because legacy DNS over UDP lacks cryptographic signatures, an attacker can flood a recursive resolver with forged responses. If accepted, the resolver redirects all legitimate users to an attacker-controlled server.
                   </p>
                 </div>
-                <div className="rounded-2xl border border-stone-200 bg-stone-50 p-4">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-4">
                   <span className="font-bold text-emerald-800 block mb-1">DNSSEC & Encrypted DNS (DoH / DoT)</span>
-                  <p className="text-stone-600 leading-relaxed">
+                  <p className="text-[#555555] leading-relaxed">
                     <strong>DNSSEC:</strong> Uses public-key cryptography to digitally sign DNS records, ensuring integrity and authenticity.<br />
                     <strong>DoH / DoT:</strong> Encrypts the query link between client and resolver, preventing local ISP eavesdropping.
                   </p>
@@ -827,31 +827,31 @@ return (
             </section>
 
             {/* PART F: HTTP and URLs */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <FileCode size={14} />
                 <span>Part F — HTTP Request/Response Architecture & URL Anatomy</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 Lesson 6.1–6.7: Methods, Status Codes, Headers & Cookies
               </h2>
 
               {/* URL Breakdown */}
-              <div className="mt-4 rounded-2xl bg-stone-900 p-4 font-mono text-xs text-stone-200 overflow-x-auto">
+              <div className="mt-4 rounded-2xl bg-[#111111] p-4 font-mono text-xs text-neutral-200 overflow-x-auto">
                 <div className="text-orange-400 font-bold mb-2">// URL ANATOMY & SECURITY RISK POINTS</div>
-                <p className="text-stone-300">
+                <p className="text-neutral-300">
                   <span className="text-emerald-400 font-bold">https</span>://
-                  <span className="text-blue-400 font-bold">learn.example.com</span>:
+                  <span className="text-neutral-300 font-bold">learn.example.com</span>:
                   <span className="text-amber-400 font-bold">443</span>
-                  <span className="text-purple-400 font-bold">/courses/networking</span>?
+                  <span className="text-[#FF8A57] font-bold">/courses/networking</span>?
                   <span className="text-red-400 font-bold">session_token=xyz987</span>#
-                  <span className="text-stone-400">lesson-1</span>
+                  <span className="text-neutral-400">lesson-1</span>
                 </p>
-                <div className="mt-3 grid gap-2 sm:grid-cols-3 text-[11px] text-stone-400 font-sans border-t border-stone-800 pt-2">
+                <div className="mt-3 grid gap-2 sm:grid-cols-3 text-[11px] text-neutral-400 font-sans border-t border-[#111111] pt-2">
                   <div><strong className="text-emerald-400">Scheme:</strong> https (Enforces TLS encryption)</div>
-                  <div><strong className="text-blue-400">Host:</strong> learn.example.com (Destination FQDN)</div>
+                  <div><strong className="text-neutral-300">Host:</strong> learn.example.com (Destination FQDN)</div>
                   <div><strong className="text-amber-400">Port:</strong> 443 (Default HTTPS port)</div>
-                  <div><strong className="text-purple-400">Path:</strong> /courses/networking (Resource route)</div>
+                  <div><strong className="text-[#FF8A57]">Path:</strong> /courses/networking (Resource route)</div>
                   <div className="col-span-2 text-red-300">
                     <strong className="text-red-400">Security Warning:</strong> Query parameters (?session_token) leak in browser history, proxy access logs, and HTTP Referer headers! Never pass secrets in URLs.
                   </div>
@@ -860,20 +860,20 @@ return (
 
               {/* HTTP Status Code Families */}
               <div className="mt-6 grid gap-2 sm:grid-cols-5 text-center text-xs">
-                <div className="rounded-xl border border-stone-200 bg-stone-50 p-3">
-                  <span className="font-bold text-stone-500 font-mono">1xx</span>
-                  <div className="font-bold text-stone-900 mt-0.5">Informational</div>
-                  <p className="text-[10px] text-stone-500 mt-1">100 Continue, 101 Switching</p>
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-3">
+                  <span className="font-bold text-[#6B6B6B] font-mono">1xx</span>
+                  <div className="font-bold text-[#111111] mt-0.5">Informational</div>
+                  <p className="text-[10px] text-[#6B6B6B] mt-1">100 Continue, 101 Switching</p>
                 </div>
                 <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3">
                   <span className="font-bold text-emerald-700 font-mono">2xx</span>
                   <div className="font-bold text-emerald-950 mt-0.5">Success</div>
                   <p className="text-[10px] text-emerald-800 mt-1">200 OK, 201 Created, 204 No Content</p>
                 </div>
-                <div className="rounded-xl border border-blue-200 bg-blue-50/70 p-3">
-                  <span className="font-bold text-blue-700 font-mono">3xx</span>
-                  <div className="font-bold text-blue-950 mt-0.5">Redirection</div>
-                  <p className="text-[10px] text-blue-800 mt-1">301 Moved, 302 Found, 304 Not Mod</p>
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-3">
+                  <span className="font-bold text-[#111111] font-mono">3xx</span>
+                  <div className="font-bold text-[#111111] mt-0.5">Redirection</div>
+                  <p className="text-[10px] text-[#111111] mt-1">301 Moved, 302 Found, 304 Not Mod</p>
                 </div>
                 <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3">
                   <span className="font-bold text-amber-700 font-mono">4xx</span>
@@ -888,9 +888,9 @@ return (
               </div>
 
               {/* Crucial Security Headers & Cookie Flags */}
-              <div className="mt-6 rounded-2xl border border-stone-200 bg-stone-50/70 p-4 text-xs space-y-2">
-                <span className="font-bold text-[#18181b] block">Essential Browser Security Headers & Cookie Protection:</span>
-                <div className="grid gap-3 sm:grid-cols-2 text-stone-700">
+              <div className="mt-6 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4 text-xs space-y-2">
+                <span className="font-bold text-[#111111] block">Essential Browser Security Headers & Cookie Protection:</span>
+                <div className="grid gap-3 sm:grid-cols-2 text-[#555555]">
                   <div>
                     <strong>• Strict-Transport-Security (HSTS):</strong> Forces browsers to connect exclusively via HTTPS for a defined duration (e.g. 1 year).
                   </div>
@@ -908,12 +908,12 @@ return (
             </section>
 
             {/* PART G: HTTPS, TLS 1.3, and Digital Certificates */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Lock size={14} />
                 <span>Part G — HTTPS, TLS 1.3 & Digital Certificates</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 Lesson 7.1–7.5: Transport Security & What HTTPS Does NOT Prove
               </h2>
 
@@ -945,31 +945,31 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "subnet-lab" && (
           <div className="space-y-8">
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-1">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <Split size={14} />
                 <span>Lab 2: IPv4 Addressing & Subnetting Calculator</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mb-4">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111] mb-4">
                 Interactive CIDR Subnet Division Tool
               </h2>
 
               <div className="grid gap-6 lg:grid-cols-3">
                 <div className="space-y-4 lg:col-span-1 text-xs">
                   <div>
-                    <label className="font-bold text-stone-700 block mb-1">Base Network Address:</label>
+                    <label className="font-bold text-[#555555] block mb-1">Base Network Address:</label>
                     <input
                       type="text"
                       value={cidrBaseIp}
                       onChange={(e) => setCidrBaseIp(e.target.value)}
-                      className="w-full rounded-xl border border-stone-300 bg-white p-2.5 font-mono text-stone-800"
+                      className="w-full rounded-xl border border-[#D4D4D8] bg-white p-2.5 font-mono text-[#111111]"
                     />
                   </div>
 
                   <div>
-                    <div className="flex justify-between font-bold text-stone-700 mb-1">
+                    <div className="flex justify-between font-bold text-[#555555] mb-1">
                       <span>Prefix Length (CIDR):</span>
-                      <span className="text-[#ea580c]">/{subnetCalculations.prefix}</span>
+                      <span className="text-[#C2410C]">/{subnetCalculations.prefix}</span>
                     </div>
                     <input
                       type="range"
@@ -977,50 +977,50 @@ return (
                       max="30"
                       value={cidrPrefix}
                       onChange={(e) => setCidrPrefix(parseInt(e.target.value))}
-                      className="w-full accent-[#ea580c]"
+                      className="w-full accent-[#C2410C]"
                     />
-                    <div className="flex justify-between text-[10px] text-stone-400 mt-0.5 font-mono">
+                    <div className="flex justify-between text-[10px] text-neutral-400 mt-0.5 font-mono">
                       <span>/16 (65k hosts)</span>
                       <span>/24 (254 hosts)</span>
                       <span>/30 (2 hosts)</span>
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                     <div className="flex justify-between">
-                      <span className="text-stone-500">Subnet Mask:</span>
-                      <span className="font-mono font-bold text-stone-900">{subnetCalculations.maskStr}</span>
+                      <span className="text-[#6B6B6B]">Subnet Mask:</span>
+                      <span className="font-mono font-bold text-[#111111]">{subnetCalculations.maskStr}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-stone-500">Total IP Block:</span>
-                      <span className="font-mono font-bold text-stone-900">{subnetCalculations.totalAddresses}</span>
+                      <span className="text-[#6B6B6B]">Total IP Block:</span>
+                      <span className="font-mono font-bold text-[#111111]">{subnetCalculations.totalAddresses}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-stone-500">Usable Hosts:</span>
-                      <span className="font-mono font-bold text-[#ea580c]">{subnetCalculations.usableHosts}</span>
+                      <span className="text-[#6B6B6B]">Usable Hosts:</span>
+                      <span className="font-mono font-bold text-[#C2410C]">{subnetCalculations.usableHosts}</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Subnet Table Output */}
                 <div className="lg:col-span-2 space-y-3">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-stone-500 font-mono">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B] font-mono">
                     Subnet Segmentation Schedule (Dividing 192.168.20.0/24 into /26 Enclaves)
                   </h3>
                   <div className="space-y-2">
                     {subnetCalculations.subnets.map((sub, idx) => (
-                      <div key={idx} className="p-3.5 rounded-2xl border border-stone-200 bg-white shadow-2xs">
+                      <div key={idx} className="p-3.5 rounded-2xl border border-[#E5E5E5] bg-white shadow-2xs">
                         <div className="flex items-center justify-between font-bold text-xs">
-                          <span className="text-[#18181b]">{sub.name}</span>
-                          <span className="font-mono px-2 py-0.5 rounded-md bg-orange-100 text-[#ea580c]">
+                          <span className="text-[#111111]">{sub.name}</span>
+                          <span className="font-mono px-2 py-0.5 rounded-md bg-orange-100 text-[#C2410C]">
                             {sub.cidr}
                           </span>
                         </div>
-                        <div className="mt-2 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono text-stone-600">
-                          <div><span className="text-stone-400 block text-[9px] uppercase font-sans">Network</span>{sub.net}</div>
-                          <div><span className="text-stone-400 block text-[9px] uppercase font-sans">First Usable</span>{sub.first}</div>
-                          <div><span className="text-stone-400 block text-[9px] uppercase font-sans">Last Usable</span>{sub.last}</div>
-                          <div><span className="text-stone-400 block text-[9px] uppercase font-sans">Broadcast</span>{sub.bcast}</div>
+                        <div className="mt-2 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono text-[#555555]">
+                          <div><span className="text-neutral-400 block text-[9px] uppercase font-sans">Network</span>{sub.net}</div>
+                          <div><span className="text-neutral-400 block text-[9px] uppercase font-sans">First Usable</span>{sub.first}</div>
+                          <div><span className="text-neutral-400 block text-[9px] uppercase font-sans">Last Usable</span>{sub.last}</div>
+                          <div><span className="text-neutral-400 block text-[9px] uppercase font-sans">Broadcast</span>{sub.bcast}</div>
                         </div>
                       </div>
                     ))}
@@ -1036,29 +1036,29 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "packet-inspector" && (
           <div className="space-y-8">
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
               <div className="flex items-center justify-between flex-wrap gap-2 mb-4">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-1">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                     <Activity size={14} />
                     <span>Lab 4: Wireshark Packet Analysis Simulator</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                     Live Protocol Dissector & Header Decapsulation
                   </h2>
                 </div>
 
                 {/* Display Filters */}
                 <div className="flex items-center gap-1.5 text-xs">
-                  <span className="text-stone-500 font-semibold font-mono text-[11px]">Filter:</span>
+                  <span className="text-[#6B6B6B] font-semibold font-mono text-[11px]">Filter:</span>
                   {["all", "dns", "tcp", "tls", "http"].map((filt) => (
                     <button
                       key={filt}
                       onClick={() => setActiveFilter(filt)}
                       className={`px-3 py-1 rounded-lg font-mono text-[11px] font-bold transition-all cursor-pointer uppercase ${
                         activeFilter === filt
-                          ? "bg-[#18181b] text-white"
-                          : "bg-white text-stone-600 border border-stone-200 hover:bg-stone-100"
+                          ? "bg-[#111111] text-white"
+                          : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#F4F4F5]"
                       }`}
                     >
                       {filt}
@@ -1068,10 +1068,10 @@ return (
               </div>
 
               {/* Packet List Grid */}
-              <div className="rounded-2xl border border-stone-200 overflow-hidden mb-6">
+              <div className="rounded-2xl border border-[#E5E5E5] overflow-hidden mb-6">
                 <div className="overflow-x-auto max-h-[300px]">
                   <table className="w-full text-left font-mono text-[11px] border-collapse">
-                    <thead className="bg-stone-100/90 text-stone-700 sticky top-0 border-b border-stone-200">
+                    <thead className="bg-[#F4F4F5]/90 text-[#555555] sticky top-0 border-b border-[#E5E5E5]">
                       <tr>
                         <th className="p-2 w-12 text-center">No.</th>
                         <th className="p-2 w-24">Time</th>
@@ -1082,7 +1082,7 @@ return (
                         <th className="p-2">Info</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-200 bg-white">
+                    <tbody className="divide-y divide-[#E5E5E5] bg-white">
                       {filteredPackets.map((pkt) => {
                         const isSelected = selectedPacket.id === pkt.id;
                         return (
@@ -1091,15 +1091,15 @@ return (
                             onClick={() => setSelectedPacket(pkt)}
                             className={`cursor-pointer transition-all ${
                               isSelected
-                                ? "bg-orange-100/80 font-semibold text-[#18181b]"
-                                : "hover:bg-stone-50 text-stone-700"
+                                ? "bg-orange-100/80 font-semibold text-[#111111]"
+                                : "hover:bg-[#FAFAFA] text-[#555555]"
                             }`}
                           >
                             <td className="p-2 text-center">{pkt.id}</td>
-                            <td className="p-2 text-stone-500">{pkt.time}</td>
+                            <td className="p-2 text-[#6B6B6B]">{pkt.time}</td>
                             <td className="p-2">{pkt.src}</td>
                             <td className="p-2">{pkt.dst}</td>
-                            <td className="p-2 font-bold text-[#ea580c]">{pkt.proto}</td>
+                            <td className="p-2 font-bold text-[#C2410C]">{pkt.proto}</td>
                             <td className="p-2 text-center">{pkt.len}</td>
                             <td className="p-2 truncate max-w-xs">{pkt.info}</td>
                           </tr>
@@ -1111,8 +1111,8 @@ return (
               </div>
 
               {/* Packet Dissection Tree */}
-              <div className="rounded-2xl bg-stone-900 p-5 font-mono text-xs text-stone-200 space-y-3">
-                <div className="flex items-center justify-between border-b border-stone-800 pb-2 text-[11px] text-stone-400">
+              <div className="rounded-2xl bg-[#111111] p-5 font-mono text-xs text-neutral-200 space-y-3">
+                <div className="flex items-center justify-between border-b border-[#111111] pb-2 text-[11px] text-neutral-400">
                   <span className="font-bold text-orange-400">
                     DISSECTED FRAME #{selectedPacket.id} ({selectedPacket.proto})
                   </span>
@@ -1120,17 +1120,17 @@ return (
                 </div>
 
                 <div className="space-y-2 text-[11px] leading-relaxed">
-                  <div className="text-stone-400">
-                    <strong className="text-blue-400">Layer 2 (Ethernet II):</strong> {selectedPacket.details.ethernet}
+                  <div className="text-neutral-400">
+                    <strong className="text-neutral-300">Layer 2 (Ethernet II):</strong> {selectedPacket.details.ethernet}
                   </div>
-                  <div className="text-stone-400">
+                  <div className="text-neutral-400">
                     <strong className="text-emerald-400">Layer 3 (Internet Protocol):</strong> {selectedPacket.details.ip}
                   </div>
-                  <div className="text-stone-400">
+                  <div className="text-neutral-400">
                     <strong className="text-amber-400">Layer 4 (Transport):</strong> {selectedPacket.details.transport}
                   </div>
-                  <div className="text-stone-400">
-                    <strong className="text-purple-400">Layer 7 (Application Payload):</strong> {selectedPacket.details.app}
+                  <div className="text-neutral-400">
+                    <strong className="text-[#FF8A57]">Layer 7 (Application Payload):</strong> {selectedPacket.details.app}
                   </div>
                 </div>
               </div>
@@ -1143,25 +1143,25 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "troubleshooter" && (
           <div className="space-y-8">
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-1">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <Terminal size={14} />
                 <span>Lab 6: Network Troubleshooting Challenge</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b] mb-4">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111] mb-4">
                 Structured Evidence-Based Diagnostic Simulator
               </h2>
 
               {/* Scenario Selector */}
-              <div className="flex gap-2 border-b border-stone-200 pb-3 mb-6 overflow-x-auto scrollbar-none">
+              <div className="flex gap-2 border-b border-[#E5E5E5] pb-3 mb-6 overflow-x-auto scrollbar-none">
                 {troubleshootingScenarios.map((scen) => (
                   <button
                     key={scen.id}
                     onClick={() => setActiveTroubleshoot(scen)}
                     className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                       activeTroubleshoot.id === scen.id
-                        ? "bg-[#18181b] text-white"
-                        : "bg-white text-stone-600 border border-stone-200 hover:bg-stone-50"
+                        ? "bg-[#111111] text-white"
+                        : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                     }`}
                   >
                     {scen.title}
@@ -1171,12 +1171,12 @@ return (
 
               {/* Terminal Output */}
               <div className="grid gap-6 lg:grid-cols-2">
-                <div className="rounded-2xl bg-stone-900 p-4 text-stone-200 font-mono text-xs">
-                  <div className="flex items-center justify-between text-stone-400 pb-2 border-b border-stone-800 mb-2">
+                <div className="rounded-2xl bg-[#111111] p-4 text-neutral-200 font-mono text-xs">
+                  <div className="flex items-center justify-between text-neutral-400 pb-2 border-b border-[#111111] mb-2">
                     <span className="font-bold text-orange-400">DIAGNOSTIC TERMINAL LOG</span>
                     <span>PowerShell / Bash</span>
                   </div>
-                  <pre className="whitespace-pre-wrap leading-relaxed text-stone-300">
+                  <pre className="whitespace-pre-wrap leading-relaxed text-neutral-300">
                     {activeTroubleshoot.cliOutput}
                   </pre>
                 </div>
@@ -1203,21 +1203,21 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "quiz" && (
           <div className="space-y-8">
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
               <div className="flex items-center justify-between flex-wrap gap-2 mb-4">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-1">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                     <Award size={14} />
                     <span>Part K — Module 2 Assessment Checkpoint</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                     Networking Fundamentals Verification (10 Questions)
                   </h2>
                 </div>
 
                 {quizSubmitted && (
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-stone-600">Your Score:</span>
+                    <span className="text-xs font-bold text-[#555555]">Your Score:</span>
                     <span
                       className={`px-3 py-1 rounded-full text-xs font-black ${
                         calculateScore() >= 8
@@ -1246,11 +1246,11 @@ return (
                           ? userAnswer === q.correctIndex
                             ? "border-emerald-200 bg-emerald-50/40"
                             : "border-red-200 bg-red-50/40"
-                          : "border-stone-200 bg-stone-50/60"
+                          : "border-[#E5E5E5] bg-[#FAFAFA]/60"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <h3 className="text-xs sm:text-sm font-bold text-[#18181b] leading-snug">
+                        <h3 className="text-xs sm:text-sm font-bold text-[#111111] leading-snug">
                           {q.id}. {q.question}
                         </h3>
                         {quizSubmitted && (
@@ -1276,13 +1276,13 @@ return (
                             } else if (userAnswer === optIdx) {
                               optClasses += "border-red-500 bg-red-100 text-red-950 line-through";
                             } else {
-                              optClasses += "border-stone-200 bg-white/70 text-stone-500";
+                              optClasses += "border-[#E5E5E5] bg-white/70 text-[#6B6B6B]";
                             }
                           } else {
                             if (userAnswer === optIdx) {
-                              optClasses += "border-[#ea580c] bg-orange-100 text-[#ea580c] font-bold";
+                              optClasses += "border-[#C2410C] bg-orange-100 text-[#C2410C] font-bold";
                             } else {
-                              optClasses += "border-stone-200 bg-white hover:border-stone-300 text-stone-700";
+                              optClasses += "border-[#E5E5E5] bg-white hover:border-[#D4D4D8] text-[#555555]";
                             }
                           }
 
@@ -1304,8 +1304,8 @@ return (
 
                       {/* Explanation */}
                       {quizSubmitted && (
-                        <div className="mt-3 pt-3 border-t border-stone-200/80 text-xs text-stone-700 leading-relaxed bg-white/60 p-3 rounded-xl">
-                          <strong className="text-stone-900">Academic Explanation:</strong> {q.explanation}
+                        <div className="mt-3 pt-3 border-t border-[#E5E5E5]/80 text-xs text-[#555555] leading-relaxed bg-white/60 p-3 rounded-xl">
+                          <strong className="text-[#111111]">Academic Explanation:</strong> {q.explanation}
                         </div>
                       )}
                     </div>
@@ -1314,8 +1314,8 @@ return (
               </div>
 
               {/* Submit & Retake */}
-              <div className="mt-6 flex items-center justify-between border-t border-stone-200 pt-4">
-                <div className="text-xs text-stone-500">
+              <div className="mt-6 flex items-center justify-between border-t border-[#E5E5E5] pt-4">
+                <div className="text-xs text-[#6B6B6B]">
                   {Object.keys(quizAnswers).length} of {quizQuestions.length} answered
                 </div>
 
@@ -1323,7 +1323,7 @@ return (
                   <button
                     onClick={() => setQuizSubmitted(true)}
                     disabled={Object.keys(quizAnswers).length === 0}
-                    className="px-6 py-2.5 rounded-xl bg-[#ea580c] text-white font-bold text-xs hover:bg-[#c2410c] transition cursor-pointer disabled:opacity-50"
+                    className="px-6 py-2.5 rounded-xl bg-[#C2410C] text-white font-bold text-xs hover:bg-[#c2410c] transition cursor-pointer disabled:opacity-50"
                   >
                     Submit Assessment
                   </button>
@@ -1333,7 +1333,7 @@ return (
                       setQuizSubmitted(false);
                       setQuizAnswers({});
                     }}
-                    className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl border border-stone-300 bg-white text-xs font-bold text-stone-700 hover:border-orange-400 hover:text-[#ea580c] transition cursor-pointer"
+                    className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl border border-[#D4D4D8] bg-white text-xs font-bold text-[#555555] hover:border-orange-400 hover:text-[#C2410C] transition cursor-pointer"
                   >
                     <RotateCcw size={14} />
                     <span>Retake Quiz</span>
@@ -1345,10 +1345,10 @@ return (
         )}
 
         {/* Next Module Navigation Footer */}
-        <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#e7e3da] pt-6">
+        <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">
           <button
             onClick={() => navigate("/learning/cybersecurity")}
-            className="flex items-center gap-2 rounded-2xl border border-stone-200 bg-white px-5 py-3 text-xs font-bold text-stone-700 hover:border-orange-300 hover:text-[#f97316] transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-2xl border border-[#E5E5E5] bg-white px-5 py-3 text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] transition shadow-xs cursor-pointer"
           >
             <ArrowLeft size={14} />
             <span>Previous: Module 1 (Intro & Ethical Hacking)</span>
@@ -1356,7 +1356,7 @@ return (
 
           <button
             onClick={() => navigate("/learning/cybersecurity/systems")}
-            className="flex items-center gap-2 rounded-2xl bg-[#ea580c] px-5 py-3 text-xs font-bold text-white hover:bg-orange-600 transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-2xl bg-[#C2410C] px-5 py-3 text-xs font-bold text-white hover:bg-orange-600 transition shadow-xs cursor-pointer"
           >
             <span>Next: Module 3 (OS Internals & Hardening)</span>
             <ArrowRight size={14} />

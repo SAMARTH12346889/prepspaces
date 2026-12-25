@@ -244,31 +244,31 @@ export default function OSCapstone() {
     return <ModuleErrorState track="os" currentModuleId="capstone" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col font-sans selection:bg-[#ea580c]/15">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-[#C2410C]/15">
       {/* Top Header & Navigation */}
-      <header className="sticky top-0 z-40 bg-[#f6f4ee]/90 backdrop-blur-md border-b border-[#e7e3da] px-4 sm:px-8 py-3.5 flex items-center justify-between">
+      <header className="sticky top-0 z-40 bg-[#FAFAFA]/90  border-b border-[#E5E5E5] px-4 sm:px-8 py-3.5 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <button
             onClick={() => navigate("/learning")}
-            className="p-2 rounded-xl hover:bg-stone-200/60 transition-colors text-stone-700 hover:text-stone-900"
+            className="p-2 rounded-xl hover:bg-[#E5E5E5]/60 transition-colors text-[#555555] hover:text-[#111111]"
             title="Back to Learning Center"
           >
             <ArrowLeft size={18} />
           </button>
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-[#ea580c] flex items-center justify-center text-white shadow-xs">
+            <div className="w-8 h-8 rounded-xl bg-[#C2410C] flex items-center justify-center text-white shadow-xs">
               <Compass size={18} />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold tracking-wider uppercase text-[#ea580c]">
+                <span className="text-xs font-bold tracking-wider uppercase text-[#C2410C]">
                   Operating Systems Master Course · Module 23 (Capstone)
                 </span>
-                <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-orange-100 text-[#ea580c] border border-orange-200/60">
+                <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-orange-100 text-[#C2410C] border border-orange-200/60">
                   xv6 / RISC-V Kernel Lab
                 </span>
               </div>
-              <h1 className="text-sm sm:text-base font-bold text-stone-900 leading-tight">
+              <h1 className="text-sm sm:text-base font-bold text-[#111111] leading-tight">
                 Build an Educational Operating-System Component
               </h1>
             </div>
@@ -290,17 +290,17 @@ return (
       />
 
         {/* Module Hero Banner */}
-        <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs relative overflow-hidden">
+        <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs relative overflow-hidden">
           <div className="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-orange-500/5 blur-3xl pointer-events-none" />
           <div className="space-y-4 max-w-4xl relative z-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100/70 text-[#ea580c] text-xs font-bold border border-orange-200/80">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100/70 text-[#C2410C] text-xs font-bold border border-orange-200/80">
               <Award size={13} />
               <span>Capstone Project · MIT xv6/RISC-V · Hands-On Systems Engineering</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111111] tracking-tight">
               Modifying, Extending, and Validating a Real RISC-V Operating System
             </h2>
-            <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
+            <p className="text-[#555555] text-sm sm:text-base leading-relaxed">
               This capstone is the practical culmination of your operating systems journey. You will set up an
               emulator environment, trace boot and trap transitions on bare-metal RISC-V, implement a thread-safe
               system call extension (`getppid`), instrument kernel memory or scheduling, and deliver a formal
@@ -308,28 +308,28 @@ return (
             </p>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-              <div className="p-3.5 rounded-2xl bg-[#f6f4ee] border border-[#e7e3da]/80">
-                <div className="text-xs text-stone-500 font-medium">Stage 1</div>
-                <div className="text-sm font-bold text-stone-800 mt-0.5">xv6 &amp; QEMU Setup</div>
+              <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                <div className="text-xs text-[#6B6B6B] font-medium">Stage 1</div>
+                <div className="text-sm font-bold text-[#111111] mt-0.5">xv6 &amp; QEMU Setup</div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-[#f6f4ee] border border-[#e7e3da]/80">
-                <div className="text-xs text-stone-500 font-medium">Stage 2</div>
-                <div className="text-sm font-bold text-stone-800 mt-0.5">Execution &amp; Trap Trace</div>
+              <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                <div className="text-xs text-[#6B6B6B] font-medium">Stage 2</div>
+                <div className="text-sm font-bold text-[#111111] mt-0.5">Execution &amp; Trap Trace</div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-[#f6f4ee] border border-[#e7e3da]/80">
-                <div className="text-xs text-stone-500 font-medium">Stage 3</div>
-                <div className="text-sm font-bold text-stone-800 mt-0.5">getppid() Extension</div>
+              <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                <div className="text-xs text-[#6B6B6B] font-medium">Stage 3</div>
+                <div className="text-sm font-bold text-[#111111] mt-0.5">getppid() Extension</div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-[#f6f4ee] border border-[#e7e3da]/80">
-                <div className="text-xs text-stone-500 font-medium">Stage 4</div>
-                <div className="text-sm font-bold text-stone-800 mt-0.5">Testing &amp; Technical Report</div>
+              <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                <div className="text-xs text-[#6B6B6B] font-medium">Stage 4</div>
+                <div className="text-sm font-bold text-[#111111] mt-0.5">Testing &amp; Technical Report</div>
               </div>
             </div>
           </div>
         </section>
 
         {/* Lesson Navigation Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none border-b border-[#e7e3da]">
+        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none border-b border-[#E5E5E5]">
           {[
             { id: "environment", label: "1. Environment & Setup" },
             { id: "boot-source", label: "2. Boot Sequence & Tree" },
@@ -345,8 +345,8 @@ return (
               onClick={() => setActiveLesson(tab.id)}
               className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
                 activeLesson === tab.id
-                  ? "bg-[#ea580c] text-white shadow-xs"
-                  : "bg-white text-stone-600 hover:text-stone-900 border border-[#e7e3da] hover:border-stone-300"
+                  ? "bg-[#C2410C] text-white shadow-xs"
+                  : "bg-white text-[#555555] hover:text-[#111111] border border-[#E5E5E5] hover:border-[#D4D4D8]"
               }`}
             >
               {tab.label}
@@ -358,25 +358,25 @@ return (
         {/* LESSON 1: Environment & Setup                                      */}
         {/* ================================================================== */}
         {activeLesson === "environment" && (
-          <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+          <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="space-y-2">
-              <span className="text-xs font-bold text-[#ea580c] tracking-wider uppercase">Stage 1 · Lesson 1</span>
-              <h3 className="text-xl sm:text-2xl font-bold text-stone-900">
+              <span className="text-xs font-bold text-[#C2410C] tracking-wider uppercase">Stage 1 · Lesson 1</span>
+              <h3 className="text-xl sm:text-2xl font-bold text-[#111111]">
                 Setting Up a Reproducible xv6/RISC-V Environment
               </h3>
-              <p className="text-stone-600 text-sm leading-relaxed">
+              <p className="text-[#555555] text-sm leading-relaxed">
                 Before writing any kernel code, engineers establish a verifiable, reproducible baseline.
                 xv6 targets 64-bit RISC-V and runs inside QEMU system emulation.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-              <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
-                <span className="font-bold text-stone-900 text-sm">Prerequisites &amp; Packages (Ubuntu/Debian)</span>
-                <p className="text-stone-600 leading-relaxed">
+              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                <span className="font-bold text-[#111111] text-sm">Prerequisites &amp; Packages (Ubuntu/Debian)</span>
+                <p className="text-[#555555] leading-relaxed">
                   Install the RISC-V cross-compiler and QEMU system emulator:
                 </p>
-                <div className="font-mono text-[11px] bg-white p-2.5 rounded-xl border border-stone-200 text-stone-800">
+                <div className="font-mono text-[11px] bg-white p-2.5 rounded-xl border border-[#E5E5E5] text-[#111111]">
                   sudo apt update<br />
                   sudo apt install git build-essential gdb<br />
                   sudo apt install gcc-riscv64-unknown-elf<br />
@@ -384,25 +384,25 @@ return (
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
-                <span className="font-bold text-stone-900 text-sm">Cloning &amp; Baseline Verification</span>
-                <p className="text-stone-600 leading-relaxed">
+              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                <span className="font-bold text-[#111111] text-sm">Cloning &amp; Baseline Verification</span>
+                <p className="text-[#555555] leading-relaxed">
                   Clone MIT xv6-riscv and record your exact commit hash:
                 </p>
-                <div className="font-mono text-[11px] bg-white p-2.5 rounded-xl border border-stone-200 text-stone-800">
+                <div className="font-mono text-[11px] bg-white p-2.5 rounded-xl border border-[#E5E5E5] text-[#111111]">
                   git clone https://github.com/mit-pdos/xv6-riscv.git<br />
                   cd xv6-riscv<br />
                   git rev-parse HEAD<br />
                   make qemu
                 </div>
-                <div className="text-[10px] text-stone-500">Exit QEMU: Press Ctrl+A, then X.</div>
+                <div className="text-[10px] text-[#6B6B6B]">Exit QEMU: Press Ctrl+A, then X.</div>
               </div>
             </div>
 
             {/* Baseline Acceptance Criteria */}
-            <div className="p-4 rounded-2xl bg-amber-50/60 border border-amber-200 text-xs text-stone-700 space-y-2">
+            <div className="p-4 rounded-2xl bg-amber-50/60 border border-amber-200 text-xs text-[#555555] space-y-2">
               <span className="font-bold text-amber-950">Baseline Acceptance Gate:</span>
-              <ul className="list-disc pl-4 space-y-1 text-stone-700">
+              <ul className="list-disc pl-4 space-y-1 text-[#555555]">
                 <li>Repository compiles cleanly without compiler warnings (`make`)</li>
                 <li>QEMU boots xv6 and drops into the interactive shell (`$`)</li>
                 <li>Standard utilities (`ls`, `echo`, `cat`) function normally</li>
@@ -416,27 +416,27 @@ return (
         {/* LESSON 2: Boot Sequence & Source Tree                              */}
         {/* ================================================================== */}
         {activeLesson === "boot-source" && (
-          <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+          <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="space-y-2">
-              <span className="text-xs font-bold text-[#ea580c] tracking-wider uppercase">Stage 1 · Lesson 2</span>
-              <h3 className="text-xl sm:text-2xl font-bold text-stone-900">
+              <span className="text-xs font-bold text-[#C2410C] tracking-wider uppercase">Stage 1 · Lesson 2</span>
+              <h3 className="text-xl sm:text-2xl font-bold text-[#111111]">
                 Understanding the Boot Sequence and Source Tree Topology
               </h3>
-              <p className="text-stone-600 text-sm leading-relaxed">
+              <p className="text-[#555555] text-sm leading-relaxed">
                 Explore how bare-metal hardware bootstraps into machine mode (M-Mode), delegates interrupts to
                 supervisor mode (S-Mode), initializes subsystems, and spawns the first user-space process.
               </p>
             </div>
 
             {/* Interactive Simulator: Boot Sequence Explorer */}
-            <div className="p-5 rounded-2xl bg-[#f6f4ee] border border-[#e7e3da] space-y-4">
+            <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                 <div className="space-y-0.5">
-                  <h4 className="text-sm font-bold text-stone-900 flex items-center gap-2">
-                    <Workflow size={16} className="text-[#ea580c]" />
+                  <h4 className="text-sm font-bold text-[#111111] flex items-center gap-2">
+                    <Workflow size={16} className="text-[#C2410C]" />
                     <span>RISC-V xv6 Boot Sequence Navigator</span>
                   </h4>
-                  <p className="text-xs text-stone-500">
+                  <p className="text-xs text-[#6B6B6B]">
                     Step through the 5 phases of kernel boot from hardware reset to user shell.
                   </p>
                 </div>
@@ -447,8 +447,8 @@ return (
                       onClick={() => setBootStage(idx)}
                       className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${
                         bootStage === idx
-                          ? "bg-[#ea580c] text-white shadow-2xs"
-                          : "bg-white text-stone-600 border border-stone-300 hover:bg-stone-50"
+                          ? "bg-[#C2410C] text-white shadow-2xs"
+                          : "bg-white text-[#555555] border border-[#D4D4D8] hover:bg-[#FAFAFA]"
                       }`}
                     >
                       {idx + 1}
@@ -457,48 +457,48 @@ return (
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-white border border-[#e7e3da] space-y-3 text-xs">
+              <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-3 text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-sm text-stone-900">{bootStages[bootStage].name}</span>
-                  <span className="px-2 py-0.5 rounded bg-orange-100 text-[#ea580c] font-mono font-bold">
+                  <span className="font-bold text-sm text-[#111111]">{bootStages[bootStage].name}</span>
+                  <span className="px-2 py-0.5 rounded bg-orange-100 text-[#C2410C] font-mono font-bold">
                     {bootStages[bootStage].mode}
                   </span>
                 </div>
-                <div className="font-mono text-[11px] text-stone-500">
-                  Source: <strong className="text-stone-800">{bootStages[bootStage].file}</strong>
+                <div className="font-mono text-[11px] text-[#6B6B6B]">
+                  Source: <strong className="text-[#111111]">{bootStages[bootStage].file}</strong>
                 </div>
-                <p className="text-stone-600 leading-relaxed">{bootStages[bootStage].desc}</p>
+                <p className="text-[#555555] leading-relaxed">{bootStages[bootStage].desc}</p>
               </div>
             </div>
 
             {/* Source Tree Map Table */}
             <div className="space-y-2">
-              <h4 className="text-sm font-bold text-stone-900 flex items-center gap-2">
-                <FolderTree size={16} className="text-[#ea580c]" />
+              <h4 className="text-sm font-bold text-[#111111] flex items-center gap-2">
+                <FolderTree size={16} className="text-[#C2410C]" />
                 <span>xv6 Kernel Source Map</span>
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                  <code className="font-mono font-bold text-[#ea580c]">kernel/proc.c</code>
-                  <p className="text-stone-600 mt-1">
+                <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <code className="font-mono font-bold text-[#C2410C]">kernel/proc.c</code>
+                  <p className="text-[#555555] mt-1">
                     Process table management, process allocation (`allocproc`), state transitions, and round-robin scheduler.
                   </p>
                 </div>
-                <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                  <code className="font-mono font-bold text-[#ea580c]">kernel/trap.c</code>
-                  <p className="text-stone-600 mt-1">
+                <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <code className="font-mono font-bold text-[#C2410C]">kernel/trap.c</code>
+                  <p className="text-[#555555] mt-1">
                     User and kernel trap handlers (`usertrap`, `kerneltrap`), interrupt vectoring, and syscall dispatch trigger.
                   </p>
                 </div>
-                <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                  <code className="font-mono font-bold text-[#ea580c]">kernel/syscall.c</code>
-                  <p className="text-stone-600 mt-1">
+                <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <code className="font-mono font-bold text-[#C2410C]">kernel/syscall.c</code>
+                  <p className="text-[#555555] mt-1">
                     System call dispatch table (`syscalls[]`), argument retrieval helpers (`argint`, `argaddr`, `argstr`).
                   </p>
                 </div>
-                <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                  <code className="font-mono font-bold text-[#ea580c]">kernel/sysproc.c</code>
-                  <p className="text-stone-600 mt-1">
+                <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <code className="font-mono font-bold text-[#C2410C]">kernel/sysproc.c</code>
+                  <p className="text-[#555555] mt-1">
                     Process-related syscall implementations (`sys_fork`, `sys_exit`, `sys_wait`, `sys_getpid`).
                   </p>
                 </div>
@@ -511,27 +511,27 @@ return (
         {/* LESSON 3: Trap & System Call Trace                                 */}
         {/* ================================================================== */}
         {activeLesson === "trap-trace" && (
-          <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+          <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="space-y-2">
-              <span className="text-xs font-bold text-[#ea580c] tracking-wider uppercase">Stage 2 · Lesson 3</span>
-              <h3 className="text-xl sm:text-2xl font-bold text-stone-900">
+              <span className="text-xs font-bold text-[#C2410C] tracking-wider uppercase">Stage 2 · Lesson 3</span>
+              <h3 className="text-xl sm:text-2xl font-bold text-[#111111]">
                 Tracing Execution Across the User / Kernel Boundary
               </h3>
-              <p className="text-stone-600 text-sm leading-relaxed">
+              <p className="text-[#555555] text-sm leading-relaxed">
                 A system call transitions execution from unprivileged User mode (U-mode) into privileged Supervisor
                 mode (S-mode) via the RISC-V `ecall` hardware instruction.
               </p>
             </div>
 
             {/* Interactive Simulator: 6-Step Execution Trace */}
-            <div className="p-5 rounded-2xl bg-[#f6f4ee] border border-[#e7e3da] space-y-4">
+            <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                 <div className="space-y-0.5">
-                  <h4 className="text-sm font-bold text-stone-900 flex items-center gap-2">
-                    <Activity size={16} className="text-[#ea580c]" />
+                  <h4 className="text-sm font-bold text-[#111111] flex items-center gap-2">
+                    <Activity size={16} className="text-[#C2410C]" />
                     <span>Interactive RISC-V System Call Trap Execution Trace</span>
                   </h4>
-                  <p className="text-xs text-stone-500">
+                  <p className="text-xs text-[#6B6B6B]">
                     Step through the exact user-to-kernel boundary transitions for getppid().
                   </p>
                 </div>
@@ -539,17 +539,17 @@ return (
                   <button
                     disabled={trapStep === 0}
                     onClick={() => setTrapStep((prev) => Math.max(0, prev - 1))}
-                    className="px-2.5 py-1 rounded-lg bg-white border border-stone-300 disabled:opacity-40 text-xs font-medium"
+                    className="px-2.5 py-1 rounded-lg bg-white border border-[#D4D4D8] disabled:opacity-40 text-xs font-medium"
                   >
                     Previous
                   </button>
-                  <span className="text-xs font-mono font-bold text-stone-700">
+                  <span className="text-xs font-mono font-bold text-[#555555]">
                     Step {trapStep + 1} of {trapExecutionSteps.length}
                   </span>
                   <button
                     disabled={trapStep === trapExecutionSteps.length - 1}
                     onClick={() => setTrapStep((prev) => Math.min(trapExecutionSteps.length - 1, prev + 1))}
-                    className="px-2.5 py-1 rounded-lg bg-[#ea580c] hover:bg-[#ea580c]/90 text-white disabled:opacity-40 text-xs font-medium"
+                    className="px-2.5 py-1 rounded-lg bg-[#C2410C] hover:bg-[#C2410C]/90 text-white disabled:opacity-40 text-xs font-medium"
                   >
                     Next Step
                   </button>
@@ -557,25 +557,25 @@ return (
               </div>
 
               {/* Step Card */}
-              <div className="p-4 rounded-xl bg-white border border-[#e7e3da] space-y-3 text-xs">
+              <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-3 text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-sm text-stone-900">{trapExecutionSteps[trapStep].stage}</span>
-                  <span className="px-2 py-0.5 rounded bg-stone-100 text-stone-700 font-mono font-semibold">
+                  <span className="font-bold text-sm text-[#111111]">{trapExecutionSteps[trapStep].stage}</span>
+                  <span className="px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555] font-mono font-semibold">
                     {trapExecutionSteps[trapStep].privilege}
                   </span>
                 </div>
-                <div className="font-mono text-[11px] text-[#ea580c]">
+                <div className="font-mono text-[11px] text-[#C2410C]">
                   Location: {trapExecutionSteps[trapStep].location}
                 </div>
-                <p className="text-stone-600 leading-relaxed">{trapExecutionSteps[trapStep].description}</p>
+                <p className="text-[#555555] leading-relaxed">{trapExecutionSteps[trapStep].description}</p>
 
-                <div className="bg-[#18181b] text-stone-200 p-3.5 rounded-xl font-mono text-[11px] leading-relaxed">
-                  <div className="text-stone-500">// Code execution at this boundary</div>
+                <div className="bg-[#111111] text-neutral-200 p-3.5 rounded-xl font-mono text-[11px] leading-relaxed">
+                  <div className="text-[#6B6B6B]">// Code execution at this boundary</div>
                   <div>{trapExecutionSteps[trapStep].code}</div>
                 </div>
 
-                <div className="p-2.5 rounded-lg bg-stone-50 border border-stone-200 font-mono text-[11px] text-stone-700">
-                  <span className="text-stone-400">Registers:</span> {trapExecutionSteps[trapStep].registers}
+                <div className="p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-[11px] text-[#555555]">
+                  <span className="text-neutral-400">Registers:</span> {trapExecutionSteps[trapStep].registers}
                 </div>
               </div>
             </div>
@@ -586,27 +586,27 @@ return (
         {/* LESSON 4: getppid() Implementation                                 */}
         {/* ================================================================== */}
         {activeLesson === "implementation" && (
-          <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+          <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="space-y-2">
-              <span className="text-xs font-bold text-[#ea580c] tracking-wider uppercase">Stage 3 · Lesson 4</span>
-              <h3 className="text-xl sm:text-2xl font-bold text-stone-900">
+              <span className="text-xs font-bold text-[#C2410C] tracking-wider uppercase">Stage 3 · Lesson 4</span>
+              <h3 className="text-xl sm:text-2xl font-bold text-[#111111]">
                 Designing and Implementing the getppid() System Call
               </h3>
-              <p className="text-stone-600 text-sm leading-relaxed">
+              <p className="text-[#555555] text-sm leading-relaxed">
                 Add a bounded, thread-safe system call that returns the parent process ID (`getppid()`).
                 Follow the 7-file integration workflow used by professional systems engineers.
               </p>
             </div>
 
             {/* Interactive Simulator: Patch Diff & Invariant Checker */}
-            <div className="p-5 rounded-2xl bg-[#f6f4ee] border border-[#e7e3da] space-y-4">
+            <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                 <div className="space-y-0.5">
-                  <h4 className="text-sm font-bold text-stone-900 flex items-center gap-2">
-                    <FileCode size={16} className="text-[#ea580c]" />
+                  <h4 className="text-sm font-bold text-[#111111] flex items-center gap-2">
+                    <FileCode size={16} className="text-[#C2410C]" />
                     <span>Kernel Patch Diff &amp; Locking Invariant Inspector</span>
                   </h4>
-                  <p className="text-xs text-stone-500">
+                  <p className="text-xs text-[#6B6B6B]">
                     Compare an unsynchronized dereference with a lock-guarded parent read.
                   </p>
                 </div>
@@ -620,31 +620,31 @@ return (
                 </button>
               </div>
 
-              <div className="p-4 rounded-xl bg-white border border-[#e7e3da] space-y-3">
-                <div className="text-xs font-bold text-stone-800">
-                  File: <code className="font-mono text-[#ea580c]">kernel/sysproc.c</code>
+              <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-3">
+                <div className="text-xs font-bold text-[#111111]">
+                  File: <code className="font-mono text-[#C2410C]">kernel/sysproc.c</code>
                 </div>
-                <div className="bg-[#18181b] text-stone-200 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed">
-                  <div><span className="text-blue-400">uint64</span> <span className="text-yellow-300">sys_getppid</span>(<span className="text-blue-400">void</span>) &#123;</div>
-                  <div>&nbsp;&nbsp;<span className="text-blue-400">struct</span> proc *p = myproc();</div>
+                <div className="bg-[#111111] text-neutral-200 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed">
+                  <div><span className="text-neutral-300">uint64</span> <span className="text-yellow-300">sys_getppid</span>(<span className="text-neutral-300">void</span>) &#123;</div>
+                  <div>&nbsp;&nbsp;<span className="text-neutral-300">struct</span> proc *p = myproc();</div>
                   {safeLocking ? (
                     <>
-                      <div className="text-emerald-400">&nbsp;&nbsp;<span className="text-stone-500">// SAFE: Protect parent pointer against concurrent exit() / reparenting</span></div>
+                      <div className="text-emerald-400">&nbsp;&nbsp;<span className="text-[#6B6B6B]">// SAFE: Protect parent pointer against concurrent exit() / reparenting</span></div>
                       <div className="text-emerald-400">&nbsp;&nbsp;acquire(&amp;p-&gt;lock);</div>
-                      <div className="text-emerald-400">&nbsp;&nbsp;<span className="text-blue-400">int</span> ppid = p-&gt;parent ? p-&gt;parent-&gt;pid : 1;</div>
+                      <div className="text-emerald-400">&nbsp;&nbsp;<span className="text-neutral-300">int</span> ppid = p-&gt;parent ? p-&gt;parent-&gt;pid : 1;</div>
                       <div className="text-emerald-400">&nbsp;&nbsp;release(&amp;p-&gt;lock);</div>
-                      <div className="text-emerald-400">&nbsp;&nbsp;<span className="text-blue-400">return</span> ppid;</div>
+                      <div className="text-emerald-400">&nbsp;&nbsp;<span className="text-neutral-300">return</span> ppid;</div>
                     </>
                   ) : (
                     <>
-                      <div className="text-red-400">&nbsp;&nbsp;<span className="text-stone-500">// DANGEROUS DATA RACE: Parent may exit concurrently and be freed!</span></div>
-                      <div className="text-red-400">&nbsp;&nbsp;<span className="text-blue-400">return</span> p-&gt;parent-&gt;pid; <span className="text-stone-500">// Potential Kernel Panic / Null Dereference</span></div>
+                      <div className="text-red-400">&nbsp;&nbsp;<span className="text-[#6B6B6B]">// DANGEROUS DATA RACE: Parent may exit concurrently and be freed!</span></div>
+                      <div className="text-red-400">&nbsp;&nbsp;<span className="text-neutral-300">return</span> p-&gt;parent-&gt;pid; <span className="text-[#6B6B6B]">// Potential Kernel Panic / Null Dereference</span></div>
                     </>
                   )}
                   <div>&#125;</div>
                 </div>
 
-                <div className="text-xs text-stone-600 p-2.5 rounded-lg bg-stone-50 border border-stone-200">
+                <div className="text-xs text-[#555555] p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
                   {safeLocking
                     ? "✓ Invariant Preserved: acquire(&p->lock) ensures that p->parent cannot be reparented to init (PID 1) or freed by exit() while the pid integer is read."
                     : "✗ Invariant Breached: Reading p->parent without acquiring p->lock exposes xv6 to a use-after-free crash if the parent terminates on another core during syscall execution."}
@@ -654,31 +654,31 @@ return (
 
             {/* The 7 Integration Points */}
             <div className="space-y-2">
-              <h4 className="text-sm font-bold text-stone-900">The 7 Integration Points Checklist</h4>
+              <h4 className="text-sm font-bold text-[#111111]">The 7 Integration Points Checklist</h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+                <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
                   <strong>1. kernel/syscall.h</strong>
-                  <div className="font-mono text-[11px] text-[#ea580c]">#define SYS_getppid 22</div>
+                  <div className="font-mono text-[11px] text-[#C2410C]">#define SYS_getppid 22</div>
                 </div>
-                <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+                <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
                   <strong>2. kernel/syscall.c (extern)</strong>
-                  <div className="font-mono text-[11px] text-[#ea580c]">extern uint64 sys_getppid(void);</div>
+                  <div className="font-mono text-[11px] text-[#C2410C]">extern uint64 sys_getppid(void);</div>
                 </div>
-                <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+                <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
                   <strong>3. kernel/syscall.c (table)</strong>
-                  <div className="font-mono text-[11px] text-[#ea580c]">[SYS_getppid] sys_getppid,</div>
+                  <div className="font-mono text-[11px] text-[#C2410C]">[SYS_getppid] sys_getppid,</div>
                 </div>
-                <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+                <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
                   <strong>4. kernel/sysproc.c (handler)</strong>
-                  <div className="font-mono text-[11px] text-[#ea580c]">uint64 sys_getppid(void) &#123; ... &#125;</div>
+                  <div className="font-mono text-[11px] text-[#C2410C]">uint64 sys_getppid(void) &#123; ... &#125;</div>
                 </div>
-                <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+                <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
                   <strong>5. user/user.h (prototype)</strong>
-                  <div className="font-mono text-[11px] text-[#ea580c]">int getppid(void);</div>
+                  <div className="font-mono text-[11px] text-[#C2410C]">int getppid(void);</div>
                 </div>
-                <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+                <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
                   <strong>6. user/usys.pl (stub entry)</strong>
-                  <div className="font-mono text-[11px] text-[#ea580c]">entry(&quot;getppid&quot;);</div>
+                  <div className="font-mono text-[11px] text-[#C2410C]">entry(&quot;getppid&quot;);</div>
                 </div>
               </div>
             </div>
@@ -689,13 +689,13 @@ return (
         {/* LESSON 5: Testing and Validation (make grade)                      */}
         {/* ================================================================== */}
         {activeLesson === "testing-grade" && (
-          <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+          <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="space-y-2">
-              <span className="text-xs font-bold text-[#ea580c] tracking-wider uppercase">Stage 4 · Lesson 5</span>
-              <h3 className="text-xl sm:text-2xl font-bold text-stone-900">
+              <span className="text-xs font-bold text-[#C2410C] tracking-wider uppercase">Stage 4 · Lesson 5</span>
+              <h3 className="text-xl sm:text-2xl font-bold text-[#111111]">
                 Automated Kernel Testing and Grade Suite Validation
               </h3>
-              <p className="text-stone-600 text-sm leading-relaxed">
+              <p className="text-[#555555] text-sm leading-relaxed">
                 Kernel extensions must be validated with dedicated user-space test suites covering parent
                 invocations, child fork verification, multiple concurrent children, and reparenting lifecycle
                 behavior.
@@ -703,29 +703,29 @@ return (
             </div>
 
             {/* Interactive Simulator: make grade Terminal */}
-            <div className="p-5 rounded-2xl bg-[#f6f4ee] border border-[#e7e3da] space-y-4">
+            <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                 <div className="space-y-0.5">
-                  <h4 className="text-sm font-bold text-stone-900 flex items-center gap-2">
-                    <Terminal size={16} className="text-[#ea580c]" />
+                  <h4 className="text-sm font-bold text-[#111111] flex items-center gap-2">
+                    <Terminal size={16} className="text-[#C2410C]" />
                     <span>xv6 Automated Grade Suite Execution Harness</span>
                   </h4>
-                  <p className="text-xs text-stone-500">
+                  <p className="text-xs text-[#6B6B6B]">
                     Run simulated make grade to test getppid() against the complete test matrix.
                   </p>
                 </div>
                 <button
                   disabled={testRunning}
                   onClick={runGradeTest}
-                  className="px-4 py-2 rounded-xl bg-[#ea580c] hover:bg-[#ea580c]/90 disabled:opacity-50 text-white font-bold text-xs shadow-2xs inline-flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-xl bg-[#C2410C] hover:bg-[#C2410C]/90 disabled:opacity-50 text-white font-bold text-xs shadow-2xs inline-flex items-center gap-1.5"
                 >
                   <Play size={14} />
                   <span>{testRunning ? "Running tests..." : "Execute 'make grade'"}</span>
                 </button>
               </div>
 
-              <div className="bg-[#18181b] text-stone-200 p-4 rounded-2xl font-mono text-xs overflow-x-auto shadow-inner leading-relaxed min-h-48">
-                <div className="text-stone-400">$ make grade</div>
+              <div className="bg-[#111111] text-neutral-200 p-4 rounded-2xl font-mono text-xs overflow-x-auto shadow-inner leading-relaxed min-h-48">
+                <div className="text-neutral-400">$ make grade</div>
                 {testRunning ? (
                   <div className="text-amber-400 animate-pulse pt-2">
                     Compiling kernel &amp; user tests... Booting QEMU... Executing test harness...
@@ -740,50 +740,50 @@ return (
                     <div className="text-emerald-400">== Test TC-06: {testResults.tc06} ==</div>
                     <div className="text-emerald-400">== Test TC-07: {testResults.tc07} ==</div>
                     <div className="text-emerald-400">== Test TC-08: {testResults.tc08} ==</div>
-                    <div className="text-stone-400 pt-2 border-t border-stone-800">
+                    <div className="text-neutral-400 pt-2 border-t border-[#111111]">
                       Score: <strong className="text-emerald-300 font-bold">{testResults.score}</strong>
                     </div>
                   </div>
                 ) : (
-                  <div className="text-stone-500 pt-2">Click &quot;Execute &apos;make grade&apos;&quot; to run the test suite.</div>
+                  <div className="text-[#6B6B6B] pt-2">Click &quot;Execute &apos;make grade&apos;&quot; to run the test suite.</div>
                 )}
               </div>
             </div>
 
             {/* Test Matrix Table */}
             <div className="space-y-2">
-              <h4 className="text-sm font-bold text-stone-900">getppid() Test Matrix (TC-01 through TC-08)</h4>
+              <h4 className="text-sm font-bold text-[#111111]">getppid() Test Matrix (TC-01 through TC-08)</h4>
               <div className="overflow-x-auto">
-                <table className="w-full text-xs font-mono text-stone-800">
+                <table className="w-full text-xs font-mono text-[#111111]">
                   <thead>
-                    <tr className="border-b border-[#e7e3da] text-stone-500 text-left">
+                    <tr className="border-b border-[#E5E5E5] text-[#6B6B6B] text-left">
                       <th className="py-2">Test ID</th>
                       <th className="py-2">Scenario</th>
                       <th className="py-2">Expected Outcome</th>
                       <th className="py-2">Subsystem Exercised</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#e7e3da]/60">
+                  <tbody className="divide-y divide-[#E5E5E5]/60">
                     <tr>
-                      <td className="py-2 font-bold text-[#ea580c]">TC-01</td>
+                      <td className="py-2 font-bold text-[#C2410C]">TC-01</td>
                       <td className="py-2">Parent process calls getppid()</td>
                       <td className="py-2">Returns valid PID of init/sh</td>
                       <td className="py-2">Basic dispatch &amp; trap return</td>
                     </tr>
                     <tr>
-                      <td className="py-2 font-bold text-[#ea580c]">TC-02</td>
+                      <td className="py-2 font-bold text-[#C2410C]">TC-02</td>
                       <td className="py-2">Forked child calls getppid()</td>
                       <td className="py-2">Returns parent&apos;s getpid()</td>
                       <td className="py-2">Parent pointer assignment</td>
                     </tr>
                     <tr>
-                      <td className="py-2 font-bold text-[#ea580c]">TC-03</td>
+                      <td className="py-2 font-bold text-[#C2410C]">TC-03</td>
                       <td className="py-2">Repeated calls</td>
                       <td className="py-2">Idempotent return value</td>
                       <td className="py-2">Read stability &amp; idempotence</td>
                     </tr>
                     <tr>
-                      <td className="py-2 font-bold text-[#ea580c]">TC-06</td>
+                      <td className="py-2 font-bold text-[#C2410C]">TC-06</td>
                       <td className="py-2">Parent exits before child</td>
                       <td className="py-2">Returns PID 1 (reparented to init)</td>
                       <td className="py-2">Reparenting in kernel/proc.c</td>
@@ -799,45 +799,45 @@ return (
         {/* LESSON 6: Kernel Instrumentation                                   */}
         {/* ================================================================== */}
         {activeLesson === "instrumentation" && (
-          <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+          <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="space-y-2">
-              <span className="text-xs font-bold text-[#ea580c] tracking-wider uppercase">Stage 4 · Lesson 6</span>
-              <h3 className="text-xl sm:text-2xl font-bold text-stone-900">
+              <span className="text-xs font-bold text-[#C2410C] tracking-wider uppercase">Stage 4 · Lesson 6</span>
+              <h3 className="text-xl sm:text-2xl font-bold text-[#111111]">
                 Instrumenting Process Scheduling or Memory Behavior
               </h3>
-              <p className="text-stone-600 text-sm leading-relaxed">
+              <p className="text-[#555555] text-sm leading-relaxed">
                 A kernel extension must not only return correct values—it must allow engineers to observe how
                 the operating system behaves under execution.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-              <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
-                <span className="font-bold text-stone-900 text-sm">Option A: Process Scheduling</span>
-                <p className="text-stone-600 leading-relaxed">
-                  Instrument `scheduler()` in <code className="font-mono text-[#ea580c]">kernel/proc.c</code>:
+              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                <span className="font-bold text-[#111111] text-sm">Option A: Process Scheduling</span>
+                <p className="text-[#555555] leading-relaxed">
+                  Instrument `scheduler()` in <code className="font-mono text-[#C2410C]">kernel/proc.c</code>:
                   record when a process transitions from RUNNABLE to RUNNING and when its CPU time slice yields.
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
-                <span className="font-bold text-stone-900 text-sm">Option B: Virtual Memory</span>
-                <p className="text-stone-600 leading-relaxed">
-                  Instrument physical page allocation in <code className="font-mono text-[#ea580c]">kernel/kalloc.c</code>:
+              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                <span className="font-bold text-[#111111] text-sm">Option B: Virtual Memory</span>
+                <p className="text-[#555555] leading-relaxed">
+                  Instrument physical page allocation in <code className="font-mono text-[#C2410C]">kernel/kalloc.c</code>:
                   trace page allocations, free list consumption, and out-of-memory handling.
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
-                <span className="font-bold text-stone-900 text-sm">Option C: Syscall Tracing</span>
-                <p className="text-stone-600 leading-relaxed">
-                  Instrument <code className="font-mono text-[#ea580c]">kernel/syscall.c</code>:
+              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                <span className="font-bold text-[#111111] text-sm">Option C: Syscall Tracing</span>
+                <p className="text-[#555555] leading-relaxed">
+                  Instrument <code className="font-mono text-[#C2410C]">kernel/syscall.c</code>:
                   log syscall numbers and return values, measuring execution latency across user/kernel switches.
                 </p>
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-amber-50/60 border border-amber-200 text-xs text-stone-700 space-y-1">
+            <div className="p-4 rounded-2xl bg-amber-50/60 border border-amber-200 text-xs text-[#555555] space-y-1">
               <span className="font-bold text-amber-950">Heisenbug Warning:</span>
               <p className="leading-relaxed">
                 Do not insert unconditional printf statements in high-frequency loops (such as the scheduler)!
@@ -852,55 +852,55 @@ return (
         {/* LESSON 7: Report Template & Grading Rubric                         */}
         {/* ================================================================== */}
         {activeLesson === "report-rubric" && (
-          <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+          <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="space-y-2">
-              <span className="text-xs font-bold text-[#ea580c] tracking-wider uppercase">Stage 4 · Lesson 7</span>
-              <h3 className="text-xl sm:text-2xl font-bold text-stone-900">
+              <span className="text-xs font-bold text-[#C2410C] tracking-wider uppercase">Stage 4 · Lesson 7</span>
+              <h3 className="text-xl sm:text-2xl font-bold text-[#111111]">
                 Technical Capstone Report Structure and 100-Point Grading Rubric
               </h3>
-              <p className="text-stone-600 text-sm leading-relaxed">
+              <p className="text-[#555555] text-sm leading-relaxed">
                 Deliver your capstone as a professional, reproducible systems engineering submission.
               </p>
             </div>
 
             {/* Rubric Breakdown */}
             <div className="space-y-3">
-              <h4 className="text-sm font-bold text-stone-900">100-Point Evaluation Rubric</h4>
+              <h4 className="text-sm font-bold text-[#111111]">100-Point Evaluation Rubric</h4>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                  <div className="text-stone-500">Reproducible Env</div>
-                  <div className="text-base font-bold text-stone-900 mt-0.5">10 pts</div>
-                  <div className="text-[10px] text-stone-400">Toolchain &amp; clean baseline</div>
+                <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="text-[#6B6B6B]">Reproducible Env</div>
+                  <div className="text-base font-bold text-[#111111] mt-0.5">10 pts</div>
+                  <div className="text-[10px] text-neutral-400">Toolchain &amp; clean baseline</div>
                 </div>
-                <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                  <div className="text-stone-500">Architecture Trace</div>
-                  <div className="text-base font-bold text-stone-900 mt-0.5">15 pts</div>
-                  <div className="text-[10px] text-stone-400">Accurate boot &amp; trap trace</div>
+                <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="text-[#6B6B6B]">Architecture Trace</div>
+                  <div className="text-base font-bold text-[#111111] mt-0.5">15 pts</div>
+                  <div className="text-[10px] text-neutral-400">Accurate boot &amp; trap trace</div>
                 </div>
-                <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                  <div className="text-stone-500">Design &amp; Patch</div>
-                  <div className="text-base font-bold text-stone-900 mt-0.5">25 pts</div>
-                  <div className="text-[10px] text-stone-400">Thread-safe getppid()</div>
+                <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="text-[#6B6B6B]">Design &amp; Patch</div>
+                  <div className="text-base font-bold text-[#111111] mt-0.5">25 pts</div>
+                  <div className="text-[10px] text-neutral-400">Thread-safe getppid()</div>
                 </div>
-                <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                  <div className="text-stone-500">Testing &amp; Lifecycle</div>
-                  <div className="text-base font-bold text-stone-900 mt-0.5">20 pts</div>
-                  <div className="text-[10px] text-stone-400">TC-01 through TC-08</div>
+                <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="text-[#6B6B6B]">Testing &amp; Lifecycle</div>
+                  <div className="text-base font-bold text-[#111111] mt-0.5">20 pts</div>
+                  <div className="text-[10px] text-neutral-400">TC-01 through TC-08</div>
                 </div>
-                <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                  <div className="text-stone-500">Instrumentation</div>
-                  <div className="text-base font-bold text-stone-900 mt-0.5">10 pts</div>
-                  <div className="text-[10px] text-stone-400">Scheduler / memory data</div>
+                <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="text-[#6B6B6B]">Instrumentation</div>
+                  <div className="text-base font-bold text-[#111111] mt-0.5">10 pts</div>
+                  <div className="text-[10px] text-neutral-400">Scheduler / memory data</div>
                 </div>
-                <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                  <div className="text-stone-500">Technical Report</div>
-                  <div className="text-base font-bold text-stone-900 mt-0.5">15 pts</div>
-                  <div className="text-[10px] text-stone-400">12-section template</div>
+                <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="text-[#6B6B6B]">Technical Report</div>
+                  <div className="text-base font-bold text-[#111111] mt-0.5">15 pts</div>
+                  <div className="text-[10px] text-neutral-400">12-section template</div>
                 </div>
-                <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                  <div className="text-stone-500">Code Quality</div>
-                  <div className="text-base font-bold text-stone-900 mt-0.5">5 pts</div>
-                  <div className="text-[10px] text-stone-400">Minimal, clean diff</div>
+                <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="text-[#6B6B6B]">Code Quality</div>
+                  <div className="text-base font-bold text-[#111111] mt-0.5">5 pts</div>
+                  <div className="text-[10px] text-neutral-400">Minimal, clean diff</div>
                 </div>
                 <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-300">
                   <div className="text-emerald-800 font-semibold">Passing Standard</div>
@@ -912,7 +912,7 @@ return (
 
             {/* Template Copy Block */}
             <div className="space-y-2">
-              <div className="flex items-center justify-between text-xs font-bold text-stone-700">
+              <div className="flex items-center justify-between text-xs font-bold text-[#555555]">
                 <span>12-Section Technical Report Template (report_template.md)</span>
                 <button
                   onClick={() =>
@@ -954,14 +954,14 @@ Discussion of PID recycling and unprivileged process boundaries.`,
                       "capstone_report_template"
                     )
                   }
-                  className="flex items-center gap-1 text-[#ea580c] hover:text-[#ea580c]/80"
+                  className="flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C]/80"
                 >
                   {copiedSnippet === "capstone_report_template" ? <Check size={14} /> : <Copy size={14} />}
                   <span>{copiedSnippet === "capstone_report_template" ? "Copied" : "Copy Template"}</span>
                 </button>
               </div>
-              <div className="bg-[#18181b] text-stone-300 p-4 rounded-2xl font-mono text-xs leading-relaxed max-h-48 overflow-y-auto">
-                <div className="text-purple-400 font-bold"># xv6/RISC-V Capstone Engineering Report</div>
+              <div className="bg-[#111111] text-neutral-300 p-4 rounded-2xl font-mono text-xs leading-relaxed max-h-48 overflow-y-auto">
+                <div className="text-[#FF8A57] font-bold"># xv6/RISC-V Capstone Engineering Report</div>
                 <div>1. Project Overview</div>
                 <div>2. Problem Statement &amp; Requirements</div>
                 <div>3. Environment &amp; Reproducibility</div>
@@ -978,13 +978,13 @@ Discussion of PID recycling and unprivileged process boundaries.`,
         {/* KNOWLEDGE CHECK QUIZ                                               */}
         {/* ================================================================== */}
         {activeLesson === "quiz" && (
-          <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+          <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="space-y-1">
-              <span className="text-xs font-bold text-[#ea580c] tracking-wider uppercase">Assessment</span>
-              <h3 className="text-xl sm:text-2xl font-bold text-stone-900">
+              <span className="text-xs font-bold text-[#C2410C] tracking-wider uppercase">Assessment</span>
+              <h3 className="text-xl sm:text-2xl font-bold text-[#111111]">
                 Module 23 Capstone Knowledge Check
               </h3>
-              <p className="text-stone-600 text-xs sm:text-sm">
+              <p className="text-[#555555] text-xs sm:text-sm">
                 Validate your comprehension of the xv6 boot flow, RISC-V ABI, kernel locking, and capstone methodology.
               </p>
             </div>
@@ -996,18 +996,18 @@ Discussion of PID recycling and unprivileged process boundaries.`,
                 const isCorrect = userAns === q.correct;
 
                 return (
-                  <div key={q.id} className="p-5 rounded-2xl bg-[#f6f4ee] border border-[#e7e3da] space-y-3">
+                  <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                     <div className="flex items-start gap-3">
-                      <span className="w-6 h-6 rounded-full bg-white border border-[#e7e3da] text-stone-700 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                      <span className="w-6 h-6 rounded-full bg-white border border-[#E5E5E5] text-[#555555] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
                         {idx + 1}
                       </span>
-                      <p className="text-sm font-semibold text-stone-900 leading-snug">{q.question}</p>
+                      <p className="text-sm font-semibold text-[#111111] leading-snug">{q.question}</p>
                     </div>
 
                     <div className="space-y-2 pl-9">
                       {q.options.map((opt, optIdx) => {
                         let btnStyle =
-                          "bg-white border-stone-200 text-stone-700 hover:bg-stone-50 hover:border-stone-300";
+                          "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA] hover:border-[#D4D4D8]";
 
                         if (isAnswered) {
                           if (optIdx === q.correct && showQuizResults) {
@@ -1016,7 +1016,7 @@ Discussion of PID recycling and unprivileged process boundaries.`,
                             btnStyle =
                               showQuizResults && !isCorrect
                                 ? "bg-red-50 border-red-400 text-red-900 font-bold"
-                                : "bg-orange-50 border-[#ea580c] text-orange-950 font-bold";
+                                : "bg-orange-50 border-[#C2410C] text-orange-950 font-bold";
                           }
                         }
 
@@ -1047,13 +1047,13 @@ Discussion of PID recycling and unprivileged process boundaries.`,
               })}
             </div>
 
-            <div className="pt-4 flex items-center justify-between border-t border-[#e7e3da]">
+            <div className="pt-4 flex items-center justify-between border-t border-[#E5E5E5]">
               <button
                 onClick={() => {
                   setQuizAnswers({});
                   setShowQuizResults(false);
                 }}
-                className="px-4 py-2 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 text-xs font-medium"
+                className="px-4 py-2 rounded-xl border border-[#D4D4D8] bg-white hover:bg-[#FAFAFA] text-[#555555] text-xs font-medium"
               >
                 Reset Answers
               </button>
@@ -1061,7 +1061,7 @@ Discussion of PID recycling and unprivileged process boundaries.`,
               <button
                 onClick={() => setShowQuizResults(true)}
                 disabled={Object.keys(quizAnswers).length < quizQuestions.length}
-                className="px-5 py-2.5 rounded-xl bg-[#ea580c] hover:bg-[#ea580c]/90 disabled:opacity-50 text-white font-medium text-xs shadow-xs"
+                className="px-5 py-2.5 rounded-xl bg-[#C2410C] hover:bg-[#C2410C]/90 disabled:opacity-50 text-white font-medium text-xs shadow-xs"
               >
                 Check Answers
               </button>
@@ -1072,13 +1072,13 @@ Discussion of PID recycling and unprivileged process boundaries.`,
         {/* ================================================================== */}
         {/* MASTERY CHECKLIST & SUMMARY                                        */}
         {/* ================================================================== */}
-        <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+        <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
           <div className="space-y-1">
-            <h3 className="text-xl font-bold text-stone-900 flex items-center gap-2">
-              <CheckSquare size={20} className="text-[#ea580c]" />
+            <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
+              <CheckSquare size={20} className="text-[#C2410C]" />
               <span>Module 23 Capstone Systems Engineering Mastery Checklist</span>
             </h3>
-            <p className="text-xs text-stone-500">
+            <p className="text-xs text-[#6B6B6B]">
               Track your milestone completion across the xv6/RISC-V operating system extension project.
             </p>
           </div>
@@ -1101,13 +1101,13 @@ Discussion of PID recycling and unprivileged process boundaries.`,
                 onClick={() => toggleChecklist(item.key)}
                 className={`flex items-start gap-3 p-3.5 rounded-2xl border cursor-pointer select-none transition-all ${
                   checklist[item.key]
-                    ? "bg-emerald-50/50 border-emerald-300 text-stone-900"
-                    : "bg-stone-50/50 border-stone-200 text-stone-600 hover:bg-white"
+                    ? "bg-emerald-50/50 border-emerald-300 text-[#111111]"
+                    : "bg-[#FAFAFA]/50 border-[#E5E5E5] text-[#555555] hover:bg-white"
                 }`}
               >
                 <div
                   className={`mt-0.5 rounded-md p-0.5 ${
-                    checklist[item.key] ? "bg-emerald-600 text-white" : "border border-stone-300 bg-white"
+                    checklist[item.key] ? "bg-emerald-600 text-white" : "border border-[#D4D4D8] bg-white"
                   }`}
                 >
                   <Check size={12} className={checklist[item.key] ? "opacity-100" : "opacity-0"} />
@@ -1119,10 +1119,10 @@ Discussion of PID recycling and unprivileged process boundaries.`,
         </section>
 
         {/* Footer Navigation Bar */}
-        <div className="module-footer-nav pt-6 border-t border-[#e7e3da] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="module-footer-nav pt-6 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/os/testing")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-stone-300 bg-white text-stone-700 hover:bg-stone-50 font-medium text-sm transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-[#D4D4D8] bg-white text-[#555555] hover:bg-[#FAFAFA] font-medium text-sm transition-colors"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 22 (OS Design, Testing &amp; Failure Analysis)</span>
@@ -1130,7 +1130,7 @@ Discussion of PID recycling and unprivileged process boundaries.`,
 
           <button
             onClick={() => navigate("/learning/os/final-capstone")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#ea580c] hover:bg-[#ea580c]/90 text-white font-medium text-sm transition-colors shadow-xs"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#C2410C] hover:bg-[#C2410C]/90 text-white font-medium text-sm transition-colors shadow-xs"
           >
             <span>Next: Module 24 (Final Capstone — OS Engineering Lab)</span>
             <ArrowRight size={16} />

@@ -448,7 +448,7 @@ export default function DataEngineeringDataOps() {
   }, [quizAnswers, quizQuestions]);
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-stone-900 flex flex-col font-sans">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans">
       {/* Universal Module Navigation */}
       <ModuleNav currentModuleId="dataops-cicd" />
 
@@ -456,46 +456,46 @@ export default function DataEngineeringDataOps() {
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {/* Course Breadcrumbs & Header */}
         <div className="mb-6">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-stone-500 mb-2">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#6B6B6B] mb-2">
             <button
               onClick={goBack}
-              className="hover:text-stone-900 transition-colors flex items-center gap-1"
+              className="hover:text-[#111111] transition-colors flex items-center gap-1"
             >
               <ArrowLeft size={12} />
               <span>Courses</span>
             </button>
             <span>/</span>
-            <span className="hover:text-stone-900">Data Engineering Master Course</span>
+            <span className="hover:text-[#111111]">Data Engineering Master Course</span>
             <span>/</span>
             <span className="text-orange-600 font-semibold">Module 19: DataOps, Docker & CI/CD</span>
           </div>
 
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stone-200 pb-5">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-5">
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-orange-100 text-orange-700 border border-orange-200">
                   MODULE 19 · ADVANCED PRODUCTION ENGINEERING
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-stone-100 text-stone-700 border border-stone-300">
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-[#F4F4F5] text-[#555555] border border-[#D4D4D8]">
                   GIT · DOCKER · CI/CD · TERRAFORM · K8S
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#111111] tracking-tight">
                 DataOps, Docker, CI/CD and Infrastructure as Code
               </h1>
-              <p className="text-xs sm:text-sm text-stone-600 mt-1 max-w-3xl leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#555555] mt-1 max-w-3xl leading-relaxed">
                 Learn how professional data teams engineer, containerize, test, automate, and deploy production pipelines. Master Git branching, Docker multi-stage images, GitHub Actions CI/CD, Terraform declarative IaC, Kubernetes batch orchestration, and zero-downtime release strategies.
               </p>
             </div>
 
             {/* Mode Switcher Pill Tabs */}
-            <div className="flex items-center gap-1 p-1 bg-stone-200/80 rounded-xl border border-stone-300 shadow-inner self-start md:self-auto">
+            <div className="flex items-center gap-1 p-1 bg-[#E5E5E5]/80 rounded-xl border border-[#D4D4D8] shadow-inner self-start md:self-auto">
               <button
                 onClick={() => setActiveTab("curriculum")}
                 className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all ${
                   activeTab === "curriculum"
-                    ? "bg-white text-stone-900 shadow-sm border border-stone-200 font-bold"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-sm border border-[#E5E5E5] font-bold"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <BookOpen size={14} className={activeTab === "curriculum" ? "text-orange-600" : ""} />
@@ -505,8 +505,8 @@ export default function DataEngineeringDataOps() {
                 onClick={() => setActiveTab("workbench")}
                 className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all ${
                   activeTab === "workbench"
-                    ? "bg-white text-stone-900 shadow-sm border border-stone-200 font-bold"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-sm border border-[#E5E5E5] font-bold"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <Cpu size={14} className={activeTab === "workbench" ? "text-orange-600" : ""} />
@@ -522,13 +522,13 @@ export default function DataEngineeringDataOps() {
         {activeTab === "curriculum" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Left Sidebar: Syllabus Navigator */}
-            <div className="lg:col-span-4 bg-white rounded-2xl border border-stone-200 p-4 shadow-sm space-y-4 sticky top-6">
-              <div className="flex items-center justify-between border-b border-stone-100 pb-3">
+            <div className="lg:col-span-4 bg-white rounded-2xl border border-[#E5E5E5] p-4 shadow-sm space-y-4 sticky top-6">
+              <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
                 <div className="flex items-center gap-2">
                   <Layers size={16} className="text-orange-600" />
-                  <span className="font-bold text-sm text-stone-800">Module 19 Syllabus</span>
+                  <span className="font-bold text-sm text-[#111111]">Module 19 Syllabus</span>
                 </div>
-                <span className="text-[11px] font-mono text-stone-500">
+                <span className="text-[11px] font-mono text-[#6B6B6B]">
                   {dataOpsSectionsMeta.length} Sections
                 </span>
               </div>
@@ -536,13 +536,13 @@ export default function DataEngineeringDataOps() {
               {/* Search & Category Filter */}
               <div className="space-y-2">
                 <div className="relative">
-                  <Search size={14} className="absolute left-3 top-2.5 text-stone-400" />
+                  <Search size={14} className="absolute left-3 top-2.5 text-neutral-400" />
                   <input
                     type="text"
                     placeholder="Search sections or topics..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-stone-200 text-xs bg-stone-50 text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
+                    className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-[#E5E5E5] text-xs bg-[#FAFAFA] text-[#111111] placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
                   />
                 </div>
 
@@ -553,8 +553,8 @@ export default function DataEngineeringDataOps() {
                       onClick={() => setSelectedCategory(cat)}
                       className={`px-2 py-0.5 rounded-md text-[10px] font-medium transition-colors ${
                         selectedCategory === cat
-                          ? "bg-stone-900 text-white"
-                          : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                          ? "bg-[#111111] text-white"
+                          : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
                       {cat === "all" ? "All Categories" : cat.split("·")[0].trim()}
@@ -574,21 +574,21 @@ export default function DataEngineeringDataOps() {
                       className={`w-full text-left p-2.5 rounded-xl text-xs transition-all flex items-start gap-2.5 ${
                         isActive
                           ? "bg-orange-50 text-orange-950 font-semibold border border-orange-200 shadow-sm"
-                          : "hover:bg-stone-50 text-stone-700 border border-transparent"
+                          : "hover:bg-[#FAFAFA] text-[#555555] border border-transparent"
                       }`}
                     >
                       <span
                         className={`w-5 h-5 rounded-md flex items-center justify-center font-mono text-[10px] shrink-0 mt-0.5 ${
                           isActive
                             ? "bg-orange-600 text-white font-bold"
-                            : "bg-stone-200 text-stone-600"
+                            : "bg-[#E5E5E5] text-[#555555]"
                         }`}
                       >
                         {sec.id}
                       </span>
                       <div className="flex-1 min-w-0">
                         <div className="truncate leading-tight">{sec.title}</div>
-                        <div className="text-[10px] text-stone-400 truncate mt-0.5">
+                        <div className="text-[10px] text-neutral-400 truncate mt-0.5">
                           {sec.category}
                         </div>
                       </div>
@@ -603,7 +603,7 @@ export default function DataEngineeringDataOps() {
                   <Sparkles size={13} className="text-orange-600" />
                   <span>Hands-on Engineering Labs</span>
                 </div>
-                <p className="text-stone-600 text-[11px] leading-relaxed mb-2">
+                <p className="text-[#555555] text-[11px] leading-relaxed mb-2">
                   Test Docker multi-stage caching, simulate GitHub Actions CI runs, provision Terraform state, and observe Kubernetes Pod limits.
                 </p>
                 <button
@@ -617,28 +617,28 @@ export default function DataEngineeringDataOps() {
             </div>
 
             {/* Right Main Content: Verbatim Section Viewer */}
-            <div className="lg:col-span-8 bg-white rounded-2xl border border-stone-200 p-6 shadow-sm">
+            <div className="lg:col-span-8 bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
               <DataOpsSection sectionId={activeSectionId} />
 
               {/* Prev / Next Section Controls */}
-              <div className="mt-8 pt-4 border-t border-stone-200 flex items-center justify-between">
+              <div className="mt-8 pt-4 border-t border-[#E5E5E5] flex items-center justify-between">
                 <button
                   disabled={activeSectionId <= 0}
                   onClick={() => setActiveSectionId((prev) => Math.max(0, prev - 1))}
-                  className="px-3 py-1.5 rounded-lg border border-stone-200 text-xs font-semibold text-stone-700 hover:bg-stone-50 disabled:opacity-30 disabled:pointer-events-none flex items-center gap-1"
+                  className="px-3 py-1.5 rounded-lg border border-[#E5E5E5] text-xs font-semibold text-[#555555] hover:bg-[#FAFAFA] disabled:opacity-30 disabled:pointer-events-none flex items-center gap-1"
                 >
                   <ArrowLeft size={13} />
                   <span>Previous Section</span>
                 </button>
 
-                <span className="text-xs font-mono text-stone-500">
+                <span className="text-xs font-mono text-[#6B6B6B]">
                   Section {activeSectionId} of {dataOpsSectionsMeta.length - 1}
                 </span>
 
                 <button
                   disabled={activeSectionId >= dataOpsSectionsMeta.length - 1}
                   onClick={() => setActiveSectionId((prev) => Math.min(dataOpsSectionsMeta.length - 1, prev + 1))}
-                  className="px-3 py-1.5 rounded-lg border border-stone-200 text-xs font-semibold text-stone-700 hover:bg-stone-50 disabled:opacity-30 disabled:pointer-events-none flex items-center gap-1"
+                  className="px-3 py-1.5 rounded-lg border border-[#E5E5E5] text-xs font-semibold text-[#555555] hover:bg-[#FAFAFA] disabled:opacity-30 disabled:pointer-events-none flex items-center gap-1"
                 >
                   <span>Next Section</span>
                   <ArrowRight size={13} />
@@ -654,7 +654,7 @@ export default function DataEngineeringDataOps() {
         {activeTab === "workbench" && (
           <div className="space-y-6">
             {/* Workbench Navigation Tabs */}
-            <div className="flex flex-wrap items-center gap-2 border-b border-stone-200 pb-3">
+            <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-3">
               {[
                 { id: "docker_builder", label: "1. Docker Layer & Cache", icon: Box },
                 { id: "cicd_runner", label: "2. GitHub Actions CI/CD", icon: GitPullRequest },
@@ -671,11 +671,11 @@ export default function DataEngineeringDataOps() {
                     onClick={() => setActiveWorkbench(wb.id)}
                     className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
                       isCur
-                        ? "bg-stone-900 text-white shadow-sm border border-stone-900"
-                        : "bg-white text-stone-700 hover:bg-stone-100 border border-stone-200"
+                        ? "bg-[#111111] text-white shadow-sm border border-[#111111]"
+                        : "bg-white text-[#555555] hover:bg-[#F4F4F5] border border-[#E5E5E5]"
                     }`}
                   >
-                    <Icon size={14} className={isCur ? "text-orange-400" : "text-stone-500"} />
+                    <Icon size={14} className={isCur ? "text-orange-400" : "text-[#6B6B6B]"} />
                     <span>{wb.label}</span>
                   </button>
                 );
@@ -686,17 +686,17 @@ export default function DataEngineeringDataOps() {
             {/* WORKBENCH 1: Docker Multi-Stage Containerizer & Cache          */}
             {/* -------------------------------------------------------------- */}
             {activeWorkbench === "docker_builder" && (
-              <div className="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-6">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
                     <span className="text-[11px] font-mono text-orange-600 bg-orange-50 px-2 py-0.5 rounded border border-orange-200 font-semibold">
                       LABORATORY 1
                     </span>
-                    <h2 className="text-xl font-bold text-stone-900">
+                    <h2 className="text-xl font-bold text-[#111111]">
                       Docker Multi-Stage Containerizer & Layer Cache Inspector
                     </h2>
                   </div>
-                  <p className="text-xs sm:text-sm text-stone-600">
+                  <p className="text-xs sm:text-sm text-[#555555]">
                     Inspect Dockerfile instruction layer order, dependency build caching, and image size optimization for containerized Python ETL workloads.
                   </p>
                 </div>
@@ -704,19 +704,19 @@ export default function DataEngineeringDataOps() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                   <div className="lg:col-span-6 space-y-4">
                     {/* Dockerfile Configuration Controls */}
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-3">
-                      <div className="text-xs font-bold text-stone-800">Base Image Selection:</div>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                      <div className="text-xs font-bold text-[#111111]">Base Image Selection:</div>
                       <div className="grid grid-cols-2 gap-2">
                         <button
                           onClick={() => setBaseImageType("slim")}
                           className={`p-3 rounded-xl border text-left transition-all ${
                             baseImageType === "slim"
                               ? "bg-white border-orange-500 shadow-sm ring-2 ring-orange-500/20"
-                              : "bg-stone-100 border-stone-200 hover:bg-white"
+                              : "bg-[#F4F4F5] border-[#E5E5E5] hover:bg-white"
                           }`}
                         >
-                          <div className="font-bold text-xs text-stone-900">python:3.12-slim</div>
-                          <div className="text-[11px] text-stone-500 mt-0.5">Debian minimal footprint</div>
+                          <div className="font-bold text-xs text-[#111111]">python:3.12-slim</div>
+                          <div className="text-[11px] text-[#6B6B6B] mt-0.5">Debian minimal footprint</div>
                           <span className="inline-block mt-2 px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-100 text-emerald-800 font-bold">
                             ~185 MB Image
                           </span>
@@ -727,20 +727,20 @@ export default function DataEngineeringDataOps() {
                           className={`p-3 rounded-xl border text-left transition-all ${
                             baseImageType === "full"
                               ? "bg-white border-orange-500 shadow-sm ring-2 ring-orange-500/20"
-                              : "bg-stone-100 border-stone-200 hover:bg-white"
+                              : "bg-[#F4F4F5] border-[#E5E5E5] hover:bg-white"
                           }`}
                         >
-                          <div className="font-bold text-xs text-stone-900">python:3.12 (Full)</div>
-                          <div className="text-[11px] text-stone-500 mt-0.5">Complete build toolchains</div>
+                          <div className="font-bold text-xs text-[#111111]">python:3.12 (Full)</div>
+                          <div className="text-[11px] text-[#6B6B6B] mt-0.5">Complete build toolchains</div>
                           <span className="inline-block mt-2 px-1.5 py-0.5 rounded text-[10px] font-mono bg-red-100 text-red-800 font-bold">
                             ~1,020 MB Image
                           </span>
                         </button>
                       </div>
 
-                      <div className="space-y-2 pt-2 border-t border-stone-200">
+                      <div className="space-y-2 pt-2 border-t border-[#E5E5E5]">
                         <div className="flex items-center justify-between">
-                          <label className="text-xs font-medium text-stone-700 flex items-center gap-2 cursor-pointer">
+                          <label className="text-xs font-medium text-[#555555] flex items-center gap-2 cursor-pointer">
                             <input
                               type="checkbox"
                               checked={cachePipLayer}
@@ -752,7 +752,7 @@ export default function DataEngineeringDataOps() {
                         </div>
 
                         <div className="flex items-center justify-between">
-                          <label className="text-xs font-medium text-stone-700 flex items-center gap-2 cursor-pointer">
+                          <label className="text-xs font-medium text-[#555555] flex items-center gap-2 cursor-pointer">
                             <input
                               type="checkbox"
                               checked={useNonRootUser}
@@ -765,13 +765,13 @@ export default function DataEngineeringDataOps() {
                       </div>
 
                       <div className="pt-2">
-                        <label className="text-xs font-bold text-stone-800 block mb-1">
+                        <label className="text-xs font-bold text-[#111111] block mb-1">
                           Runtime Environment Variable (APP_ENV)
                         </label>
                         <select
                           value={dockerEnvApp}
                           onChange={(e) => setDockerEnvApp(e.target.value)}
-                          className="w-full text-xs p-2 rounded-lg border border-stone-200 bg-white font-mono"
+                          className="w-full text-xs p-2 rounded-lg border border-[#E5E5E5] bg-white font-mono"
                         >
                           <option value="development">development (Local sample orders)</option>
                           <option value="staging">staging (Pre-production replication)</option>
@@ -801,8 +801,8 @@ export default function DataEngineeringDataOps() {
 
                   {/* Dockerfile & Build Output Telemetry */}
                   <div className="lg:col-span-6 space-y-4">
-                    <div className="p-4 rounded-xl bg-stone-900 text-stone-100 font-mono text-xs space-y-2 shadow-inner">
-                      <div className="text-[10px] uppercase text-orange-400 font-bold flex items-center justify-between border-b border-stone-800 pb-2">
+                    <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-2 shadow-inner">
+                      <div className="text-[10px] uppercase text-orange-400 font-bold flex items-center justify-between border-b border-[#111111] pb-2">
                         <span>Generated Dockerfile Specification</span>
                         <span>Context: .</span>
                       </div>
@@ -837,28 +837,28 @@ CMD ["python", "main.py"]`}
                     </div>
 
                     {dockerBuildResult ? (
-                      <div className="p-4 rounded-xl border border-stone-200 bg-stone-50 space-y-3">
-                        <div className="text-xs font-mono font-bold text-stone-800 uppercase flex items-center justify-between">
+                      <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-3">
+                        <div className="text-xs font-mono font-bold text-[#111111] uppercase flex items-center justify-between">
                           <span>Build Telemetry & Layer Metrics</span>
                           <span className="text-emerald-700 font-bold">Successfully Tagged</span>
                         </div>
                         <div className="grid grid-cols-2 gap-2 text-xs font-mono">
-                          <div className="p-2.5 rounded bg-white border border-stone-200">
-                            <span className="text-[10px] text-stone-400 block uppercase">Final Image Footprint</span>
-                            <strong className="text-base text-stone-900">{dockerBuildResult.totalSizeMB} MB</strong>
+                          <div className="p-2.5 rounded bg-white border border-[#E5E5E5]">
+                            <span className="text-[10px] text-neutral-400 block uppercase">Final Image Footprint</span>
+                            <strong className="text-base text-[#111111]">{dockerBuildResult.totalSizeMB} MB</strong>
                           </div>
-                          <div className="p-2.5 rounded bg-white border border-stone-200">
-                            <span className="text-[10px] text-stone-400 block uppercase">Dependency Pip Layer</span>
+                          <div className="p-2.5 rounded bg-white border border-[#E5E5E5]">
+                            <span className="text-[10px] text-neutral-400 block uppercase">Dependency Pip Layer</span>
                             <strong className="text-sm text-orange-600">{dockerBuildResult.pipLayerStatus}</strong>
                           </div>
-                          <div className="p-2.5 rounded bg-white border border-stone-200 col-span-2">
-                            <span className="text-[10px] text-stone-400 block uppercase">Runtime Execution User</span>
-                            <strong className="text-xs text-stone-800">{dockerBuildResult.user}</strong>
+                          <div className="p-2.5 rounded bg-white border border-[#E5E5E5] col-span-2">
+                            <span className="text-[10px] text-neutral-400 block uppercase">Runtime Execution User</span>
+                            <strong className="text-xs text-[#111111]">{dockerBuildResult.user}</strong>
                           </div>
                         </div>
                       </div>
                     ) : (
-                      <div className="p-8 text-center text-xs text-stone-400 font-mono bg-stone-50 rounded-xl border border-dashed border-stone-200">
+                      <div className="p-8 text-center text-xs text-neutral-400 font-mono bg-[#FAFAFA] rounded-xl border border-dashed border-[#E5E5E5]">
                         Click "Execute Docker Build" to assemble and measure the container image.
                       </div>
                     )}
@@ -871,39 +871,39 @@ CMD ["python", "main.py"]`}
             {/* WORKBENCH 2: GitHub Actions CI/CD Pipeline Simulator           */}
             {/* -------------------------------------------------------------- */}
             {activeWorkbench === "cicd_runner" && (
-              <div className="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-6">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
                     <span className="text-[11px] font-mono text-orange-600 bg-orange-50 px-2 py-0.5 rounded border border-orange-200 font-semibold">
                       LABORATORY 2
                     </span>
-                    <h2 className="text-xl font-bold text-stone-900">
+                    <h2 className="text-xl font-bold text-[#111111]">
                       GitHub Actions CI/CD Pipeline Simulator & Matrix Runner
                     </h2>
                   </div>
-                  <p className="text-xs sm:text-sm text-stone-600">
+                  <p className="text-xs sm:text-sm text-[#555555]">
                     Simulate an automated GitHub Actions pipeline responding to a Pull Request. Witness how unit tests and data quality assertions gate production merges.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                   <div className="lg:col-span-5 space-y-4">
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-3">
-                      <div className="text-xs font-bold text-stone-800">Simulate PR Code Quality:</div>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                      <div className="text-xs font-bold text-[#111111]">Simulate PR Code Quality:</div>
                       <div className="grid grid-cols-1 gap-2">
                         <button
                           onClick={() => setCiSimulateBug(false)}
                           className={`p-3 rounded-xl border text-left transition-all ${
                             !ciSimulateBug
                               ? "bg-white border-emerald-500 shadow-sm ring-2 ring-emerald-500/20"
-                              : "bg-stone-100 border-stone-200 hover:bg-white"
+                              : "bg-[#F4F4F5] border-[#E5E5E5] hover:bg-white"
                           }`}
                         >
-                          <div className="font-bold text-xs text-stone-900 flex items-center gap-1.5">
+                          <div className="font-bold text-xs text-[#111111] flex items-center gap-1.5">
                             <CheckCircle2 size={13} className="text-emerald-600" />
                             <span>Valid Commit: Clean Order Transformation</span>
                           </div>
-                          <div className="text-[11px] text-stone-500 mt-1">
+                          <div className="text-[11px] text-[#6B6B6B] mt-1">
                             Deduplicates order_id, removes status != completed, positive amount filter.
                           </div>
                         </button>
@@ -913,14 +913,14 @@ CMD ["python", "main.py"]`}
                           className={`p-3 rounded-xl border text-left transition-all ${
                             ciSimulateBug
                               ? "bg-white border-red-500 shadow-sm ring-2 ring-red-500/20"
-                              : "bg-stone-100 border-stone-200 hover:bg-white"
+                              : "bg-[#F4F4F5] border-[#E5E5E5] hover:bg-white"
                           }`}
                         >
-                          <div className="font-bold text-xs text-stone-900 flex items-center gap-1.5">
+                          <div className="font-bold text-xs text-[#111111] flex items-center gap-1.5">
                             <AlertTriangle size={13} className="text-red-600" />
                             <span>Faulty Commit: Allows Negative Amounts (-$100)</span>
                           </div>
-                          <div className="text-[11px] text-stone-500 mt-1">
+                          <div className="text-[11px] text-[#6B6B6B] mt-1">
                             Developer removed positive price filter. Pytest will catch data anomaly!
                           </div>
                         </button>
@@ -929,7 +929,7 @@ CMD ["python", "main.py"]`}
                       <button
                         onClick={runCiPipeline}
                         disabled={isCiRunning}
-                        className="w-full py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 disabled:opacity-40 text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors shadow"
+                        className="w-full py-2.5 rounded-xl bg-[#111111] hover:bg-[#262626] disabled:opacity-40 text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors shadow"
                       >
                         {isCiRunning ? (
                           <>
@@ -946,8 +946,8 @@ CMD ["python", "main.py"]`}
                     </div>
 
                     {/* CI Stages Progress */}
-                    <div className="p-4 rounded-xl border border-stone-200 bg-white space-y-2 font-mono text-xs">
-                      <div className="font-bold text-stone-800 uppercase text-[11px] mb-2 font-sans">
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2 font-mono text-xs">
+                      <div className="font-bold text-[#111111] uppercase text-[11px] mb-2 font-sans">
                         Pipeline Stages:
                       </div>
                       {[
@@ -967,7 +967,7 @@ CMD ["python", "main.py"]`}
                               ? ciSimulateBug && st.stage === 4
                                 ? "bg-red-100 text-red-900 font-bold"
                                 : "bg-orange-100 text-orange-900 font-bold animate-pulse"
-                              : "bg-stone-50 text-stone-400"
+                              : "bg-[#FAFAFA] text-neutral-400"
                           }`}
                         >
                           <span>{st.label}</span>
@@ -983,12 +983,12 @@ CMD ["python", "main.py"]`}
 
                   {/* Live Runner Terminal Logs */}
                   <div className="lg:col-span-7">
-                    <div className="p-4 rounded-xl bg-stone-900 text-stone-100 font-mono text-xs space-y-2 shadow-inner min-h-[380px]">
-                      <div className="text-[10px] uppercase text-orange-400 font-bold flex items-center justify-between border-b border-stone-800 pb-2">
+                    <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-2 shadow-inner min-h-[380px]">
+                      <div className="text-[10px] uppercase text-orange-400 font-bold flex items-center justify-between border-b border-[#111111] pb-2">
                         <span>GitHub Hosted Runner: ubuntu-latest</span>
                         <span>Workflow: ci.yml</span>
                       </div>
-                      <div className="space-y-1 text-stone-300 text-[11px] overflow-y-auto max-h-[320px] [scrollbar-width:thin]">
+                      <div className="space-y-1 text-neutral-300 text-[11px] overflow-y-auto max-h-[320px] [scrollbar-width:thin]">
                         {ciLogs.length > 0 ? (
                           ciLogs.map((log, idx) => (
                             <div
@@ -998,14 +998,14 @@ CMD ["python", "main.py"]`}
                                   ? "text-red-400 font-bold"
                                   : log.includes("✅") || log.includes("PASS")
                                   ? "text-emerald-300 font-bold"
-                                  : "text-stone-300"
+                                  : "text-neutral-300"
                               }`}
                             >
                               {log}
                             </div>
                           ))
                         ) : (
-                          <div className="text-stone-500 py-8 text-center">
+                          <div className="text-[#6B6B6B] py-8 text-center">
                             Awaiting workflow trigger. Click "Trigger Pull Request Workflow" to run tests.
                           </div>
                         )}
@@ -1020,38 +1020,38 @@ CMD ["python", "main.py"]`}
             {/* WORKBENCH 3: Terraform Declarative IaC Provisioner & State     */}
             {/* -------------------------------------------------------------- */}
             {activeWorkbench === "terraform_iac" && (
-              <div className="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-6">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
                     <span className="text-[11px] font-mono text-orange-600 bg-orange-50 px-2 py-0.5 rounded border border-orange-200 font-semibold">
                       LABORATORY 3
                     </span>
-                    <h2 className="text-xl font-bold text-stone-900">
+                    <h2 className="text-xl font-bold text-[#111111]">
                       Terraform Declarative IaC Provisioner & State Machine
                     </h2>
                   </div>
-                  <p className="text-xs sm:text-sm text-stone-600">
+                  <p className="text-xs sm:text-sm text-[#555555]">
                     Experience Terraform's core lifecycle: Init $\to$ Plan $\to$ Apply. Inspect remote state locking in DynamoDB and simulate infrastructure drift detection.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                   <div className="lg:col-span-5 space-y-4">
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-3">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                       <div>
-                        <label className="text-xs font-bold text-stone-800 block mb-1">Target Environment</label>
+                        <label className="text-xs font-bold text-[#111111] block mb-1">Target Environment</label>
                         <select
                           value={tfEnv}
                           onChange={(e) => setTfEnv(e.target.value)}
-                          className="w-full text-xs p-2 rounded-lg border border-stone-200 bg-white font-mono"
+                          className="w-full text-xs p-2 rounded-lg border border-[#E5E5E5] bg-white font-mono"
                         >
                           <option value="staging">staging (company-lake-staging)</option>
                           <option value="production">production (company-lake-prod-immutable)</option>
                         </select>
                       </div>
 
-                      <div className="pt-2 border-t border-stone-200">
-                        <label className="text-xs font-medium text-stone-700 flex items-center gap-2 cursor-pointer">
+                      <div className="pt-2 border-t border-[#E5E5E5]">
+                        <label className="text-xs font-medium text-[#555555] flex items-center gap-2 cursor-pointer">
                           <input
                             type="checkbox"
                             checked={hasDrift}
@@ -1066,7 +1066,7 @@ CMD ["python", "main.py"]`}
                         <button
                           onClick={runTerraformPlan}
                           disabled={tfStage === "planning" || tfStage === "applying"}
-                          className="py-2 rounded-lg bg-stone-900 hover:bg-stone-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors shadow"
+                          className="py-2 rounded-lg bg-[#111111] hover:bg-[#262626] text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors shadow"
                         >
                           {tfStage === "planning" ? (
                             <RefreshCw size={12} className="animate-spin" />
@@ -1092,14 +1092,14 @@ CMD ["python", "main.py"]`}
                     </div>
 
                     {/* Remote State Architecture Card */}
-                    <div className="p-4 rounded-xl bg-white border border-stone-200 space-y-2">
-                      <div className="text-xs font-bold text-stone-900 flex items-center gap-1.5">
+                    <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-2">
+                      <div className="text-xs font-bold text-[#111111] flex items-center gap-1.5">
                         <Lock size={14} className="text-orange-600" />
                         <span>Remote State Backend Topology</span>
                       </div>
-                      <div className="text-[11px] font-mono text-stone-600 space-y-1">
+                      <div className="text-[11px] font-mono text-[#555555] space-y-1">
                         <div>S3 Bucket: <code className="text-orange-600">tf-state-company-2026</code></div>
-                        <div>DynamoDB Lock Table: <code className="text-stone-800">tf-locks</code></div>
+                        <div>DynamoDB Lock Table: <code className="text-[#111111]">tf-locks</code></div>
                         <div>State Locking Status: <span className="px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 font-bold">LOCKED DURING APPLY</span></div>
                       </div>
                     </div>
@@ -1107,8 +1107,8 @@ CMD ["python", "main.py"]`}
 
                   {/* Terraform Plan & Spec Output */}
                   <div className="lg:col-span-7 space-y-4">
-                    <div className="p-4 rounded-xl bg-stone-900 text-stone-100 font-mono text-xs space-y-2 shadow-inner">
-                      <div className="text-[10px] uppercase text-orange-400 font-bold flex items-center justify-between border-b border-stone-800 pb-2">
+                    <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-2 shadow-inner">
+                      <div className="text-[10px] uppercase text-orange-400 font-bold flex items-center justify-between border-b border-[#111111] pb-2">
                         <span>Terraform Output Stream</span>
                         <span>AWS Provider ap-south-1</span>
                       </div>
@@ -1161,17 +1161,17 @@ ${tfPlanDetails.driftNote}`
             {/* WORKBENCH 4: Production Deployment Strategy Laboratory        */}
             {/* -------------------------------------------------------------- */}
             {activeWorkbench === "deployment_lab" && (
-              <div className="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-6">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
                     <span className="text-[11px] font-mono text-orange-600 bg-orange-50 px-2 py-0.5 rounded border border-orange-200 font-semibold">
                       LABORATORY 4
                     </span>
-                    <h2 className="text-xl font-bold text-stone-900">
+                    <h2 className="text-xl font-bold text-[#111111]">
                       Production Deployment Strategy Laboratory (Blue-Green vs Canary vs Shadow)
                     </h2>
                   </div>
-                  <p className="text-xs sm:text-sm text-stone-600">
+                  <p className="text-xs sm:text-sm text-[#555555]">
                     Compare zero-downtime release strategies for production data services. Test traffic shifting, error spike rollbacks, and parallel shadow validation.
                   </p>
                 </div>
@@ -1190,29 +1190,29 @@ ${tfPlanDetails.driftNote}`
                       className={`p-3 rounded-xl border text-left transition-all ${
                         deployStrategy === st.id
                           ? "bg-white border-orange-500 shadow-sm ring-2 ring-orange-500/20"
-                          : "bg-stone-50 border-stone-200 hover:bg-white"
+                          : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-white"
                       }`}
                     >
-                      <div className="font-bold text-xs text-stone-900">{st.name}</div>
-                      <div className="text-[10px] text-stone-500 mt-0.5">{st.desc}</div>
+                      <div className="font-bold text-xs text-[#111111]">{st.name}</div>
+                      <div className="text-[10px] text-[#6B6B6B] mt-0.5">{st.desc}</div>
                     </button>
                   ))}
                 </div>
 
                 {/* Strategy Playground */}
-                <div className="p-5 rounded-xl border border-stone-200 bg-stone-50 space-y-4">
+                <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-4">
                   {deployStrategy === "blue_green" && (
                     <div className="space-y-4">
                       <div className="flex items-center justify-between">
-                        <div className="text-xs font-bold text-stone-800">
+                        <div className="text-xs font-bold text-[#111111]">
                           Active Traffic Target:{" "}
-                          <span className={`font-mono font-bold uppercase px-2 py-0.5 rounded ${activeVersionServing === "v1" ? "bg-blue-100 text-blue-800" : "bg-emerald-100 text-emerald-800"}`}>
+                          <span className={`font-mono font-bold uppercase px-2 py-0.5 rounded ${activeVersionServing === "v1" ? "bg-[#F4F4F5] text-[#111111]" : "bg-emerald-100 text-emerald-800"}`}>
                             {activeVersionServing === "v1" ? "Blue (v1.0 - Current Stable)" : "Green (v2.0 - New Release)"}
                           </span>
                         </div>
                         <button
                           onClick={() => setActiveVersionServing(activeVersionServing === "v1" ? "v2" : "v1")}
-                          className="px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-white font-bold text-xs transition-colors flex items-center gap-1.5 shadow"
+                          className="px-3 py-1.5 rounded-lg bg-[#111111] hover:bg-[#262626] text-white font-bold text-xs transition-colors flex items-center gap-1.5 shadow"
                         >
                           <RefreshCw size={12} />
                           <span>Switch Traffic Router to {activeVersionServing === "v1" ? "Green (v2)" : "Blue (v1)"}</span>
@@ -1220,18 +1220,18 @@ ${tfPlanDetails.driftNote}`
                       </div>
 
                       <div className="grid grid-cols-2 gap-4">
-                        <div className={`p-4 rounded-xl border transition-all ${activeVersionServing === "v1" ? "bg-white border-blue-500 shadow ring-2 ring-blue-500/20" : "bg-stone-100 opacity-60"}`}>
-                          <div className="text-xs font-bold text-blue-900 mb-1">Blue Environment (v1.0)</div>
-                          <div className="text-xs font-mono text-stone-600">Serving: 100% Production Traffic</div>
-                          <div className="text-[11px] text-stone-500 mt-2">Error Rate: 0.01% · Latency: 140ms</div>
+                        <div className={`p-4 rounded-xl border transition-all ${activeVersionServing === "v1" ? "bg-white border-[#3F3F46] shadow ring-2 ring-[#3F3F46]/20" : "bg-[#F4F4F5] opacity-60"}`}>
+                          <div className="text-xs font-bold text-[#111111] mb-1">Blue Environment (v1.0)</div>
+                          <div className="text-xs font-mono text-[#555555]">Serving: 100% Production Traffic</div>
+                          <div className="text-[11px] text-[#6B6B6B] mt-2">Error Rate: 0.01% · Latency: 140ms</div>
                         </div>
 
-                        <div className={`p-4 rounded-xl border transition-all ${activeVersionServing === "v2" ? "bg-white border-emerald-500 shadow ring-2 ring-emerald-500/20" : "bg-stone-100 opacity-60"}`}>
+                        <div className={`p-4 rounded-xl border transition-all ${activeVersionServing === "v2" ? "bg-white border-emerald-500 shadow ring-2 ring-emerald-500/20" : "bg-[#F4F4F5] opacity-60"}`}>
                           <div className="text-xs font-bold text-emerald-900 mb-1">Green Environment (v2.0)</div>
-                          <div className="text-xs font-mono text-stone-600">
+                          <div className="text-xs font-mono text-[#555555]">
                             Serving: {activeVersionServing === "v2" ? "100% Production Traffic" : "0% (Warm Standby)"}
                           </div>
-                          <div className="text-[11px] text-stone-500 mt-2">Error Rate: 0.00% · Latency: 98ms (Optimized)</div>
+                          <div className="text-[11px] text-[#6B6B6B] mt-2">Error Rate: 0.00% · Latency: 98ms (Optimized)</div>
                         </div>
                       </div>
                     </div>
@@ -1240,19 +1240,19 @@ ${tfPlanDetails.driftNote}`
                   {deployStrategy === "canary" && (
                     <div className="space-y-4">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-stone-800">
+                        <span className="text-xs font-bold text-[#111111]">
                           Canary Traffic Allocation (v2): {trafficSplitV2}%
                         </span>
                         <div className="flex items-center gap-2">
                           <button
                             onClick={() => setTrafficSplitV2(10)}
-                            className="px-2 py-1 rounded bg-white border border-stone-200 text-xs font-mono"
+                            className="px-2 py-1 rounded bg-white border border-[#E5E5E5] text-xs font-mono"
                           >
                             10% (Initial)
                           </button>
                           <button
                             onClick={() => setTrafficSplitV2(50)}
-                            className="px-2 py-1 rounded bg-white border border-stone-200 text-xs font-mono"
+                            className="px-2 py-1 rounded bg-white border border-[#E5E5E5] text-xs font-mono"
                           >
                             50% (Ramp)
                           </button>
@@ -1275,12 +1275,12 @@ ${tfPlanDetails.driftNote}`
                       />
 
                       <div className="grid grid-cols-2 gap-3 text-xs font-mono">
-                        <div className="p-3 rounded-lg bg-white border border-stone-200">
-                          <span className="text-stone-400 block text-[10px]">Baseline Stable (v1.0)</span>
-                          <strong className="text-base text-stone-900">{100 - trafficSplitV2}% Traffic</strong>
+                        <div className="p-3 rounded-lg bg-white border border-[#E5E5E5]">
+                          <span className="text-neutral-400 block text-[10px]">Baseline Stable (v1.0)</span>
+                          <strong className="text-base text-[#111111]">{100 - trafficSplitV2}% Traffic</strong>
                         </div>
-                        <div className="p-3 rounded-lg bg-white border border-stone-200">
-                          <span className="text-stone-400 block text-[10px]">Canary Node (v2.0)</span>
+                        <div className="p-3 rounded-lg bg-white border border-[#E5E5E5]">
+                          <span className="text-neutral-400 block text-[10px]">Canary Node (v2.0)</span>
                           <strong className="text-base text-orange-600">{trafficSplitV2}% Traffic</strong>
                         </div>
                       </div>
@@ -1289,12 +1289,12 @@ ${tfPlanDetails.driftNote}`
 
                   {deployStrategy === "rolling" && (
                     <div className="space-y-2 text-xs font-mono">
-                      <div className="text-stone-700 font-sans font-bold mb-2">Rolling Update Progress across 4 Replicas:</div>
+                      <div className="text-[#555555] font-sans font-bold mb-2">Rolling Update Progress across 4 Replicas:</div>
                       <div className="grid grid-cols-4 gap-2">
                         {["Replica #1 (v2)", "Replica #2 (v2)", "Replica #3 (v1)", "Replica #4 (v1)"].map((rep, idx) => (
-                          <div key={idx} className="p-3 rounded-lg bg-white border border-stone-200 text-center">
-                            <div className="text-[10px] text-stone-400">{rep.split(" ")[0]} {rep.split(" ")[1]}</div>
-                            <div className={`text-xs font-bold mt-1 ${rep.includes("v2") ? "text-emerald-600" : "text-stone-700"}`}>
+                          <div key={idx} className="p-3 rounded-lg bg-white border border-[#E5E5E5] text-center">
+                            <div className="text-[10px] text-neutral-400">{rep.split(" ")[0]} {rep.split(" ")[1]}</div>
+                            <div className={`text-xs font-bold mt-1 ${rep.includes("v2") ? "text-emerald-600" : "text-[#555555]"}`}>
                               {rep.split(" ")[2]}
                             </div>
                           </div>
@@ -1322,30 +1322,30 @@ ${tfPlanDetails.driftNote}`
             {/* WORKBENCH 5: Kubernetes Batch Orchestration & CronJob Simulator */}
             {/* -------------------------------------------------------------- */}
             {activeWorkbench === "k8s_orchestrator" && (
-              <div className="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm space-y-6">
+              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-6">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
                     <span className="text-[11px] font-mono text-orange-600 bg-orange-50 px-2 py-0.5 rounded border border-orange-200 font-semibold">
                       LABORATORY 5
                     </span>
-                    <h2 className="text-xl font-bold text-stone-900">
+                    <h2 className="text-xl font-bold text-[#111111]">
                       Kubernetes Batch Orchestration & Resource Limits Simulator
                     </h2>
                   </div>
-                  <p className="text-xs sm:text-sm text-stone-600">
+                  <p className="text-xs sm:text-sm text-[#555555]">
                     Deploy containerized Python ETL Jobs and CronJobs on a simulated Kubernetes cluster. Test Pod memory limits and observe OOMKilled (Exit Code 137) failures.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                   <div className="lg:col-span-5 space-y-4">
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-3">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                       <div>
-                        <label className="text-xs font-bold text-stone-800 block mb-1">Kubernetes Object Type</label>
+                        <label className="text-xs font-bold text-[#111111] block mb-1">Kubernetes Object Type</label>
                         <select
                           value={k8sWorkloadType}
                           onChange={(e) => setK8sWorkloadType(e.target.value)}
-                          className="w-full text-xs p-2 rounded-lg border border-stone-200 bg-white font-mono"
+                          className="w-full text-xs p-2 rounded-lg border border-[#E5E5E5] bg-white font-mono"
                         >
                           <option value="Job">Job (Run-to-completion one-off batch)</option>
                           <option value="CronJob">CronJob (0 0 * * * Midnight schedule)</option>
@@ -1354,8 +1354,8 @@ ${tfPlanDetails.driftNote}`
 
                       <div>
                         <div className="flex items-center justify-between text-xs mb-1">
-                          <span className="font-semibold text-stone-700">Pod Memory Limit (resources.limits.memory):</span>
-                          <span className="font-mono font-bold text-stone-900">{podMemoryLimitMB} MiB</span>
+                          <span className="font-semibold text-[#555555]">Pod Memory Limit (resources.limits.memory):</span>
+                          <span className="font-mono font-bold text-[#111111]">{podMemoryLimitMB} MiB</span>
                         </div>
                         <input
                           type="range"
@@ -1370,8 +1370,8 @@ ${tfPlanDetails.driftNote}`
 
                       <div>
                         <div className="flex items-center justify-between text-xs mb-1">
-                          <span className="font-semibold text-stone-700">Daily Sales Batch Size (Memory footprint):</span>
-                          <span className="font-mono font-bold text-stone-900">{datasetBatchSizeMB} MiB</span>
+                          <span className="font-semibold text-[#555555]">Daily Sales Batch Size (Memory footprint):</span>
+                          <span className="font-mono font-bold text-[#111111]">{datasetBatchSizeMB} MiB</span>
                         </div>
                         <input
                           type="range"
@@ -1406,8 +1406,8 @@ ${tfPlanDetails.driftNote}`
 
                   {/* K8s YAML & Execution Telemetry */}
                   <div className="lg:col-span-7 space-y-4">
-                    <div className="p-4 rounded-xl bg-stone-900 text-stone-100 font-mono text-xs space-y-2 shadow-inner">
-                      <div className="text-[10px] uppercase text-orange-400 font-bold flex items-center justify-between border-b border-stone-800 pb-2">
+                    <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-2 shadow-inner">
+                      <div className="text-[10px] uppercase text-orange-400 font-bold flex items-center justify-between border-b border-[#111111] pb-2">
                         <span>Manifest: {k8sWorkloadType.toLowerCase()}.yaml</span>
                         <span>Namespace: dataops</span>
                       </div>
@@ -1470,16 +1470,16 @@ spec:
             {activeWorkbench === "migration_quiz" && (
               <div className="space-y-6">
                 {/* Part A: Expand and Contract Schema Migration */}
-                <div className="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm space-y-4">
+                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-4">
                   <div className="flex items-center gap-2 mb-1">
                     <span className="text-[11px] font-mono text-orange-600 bg-orange-50 px-2 py-0.5 rounded border border-orange-200 font-semibold">
                       MIGRATION LAB
                     </span>
-                    <h2 className="text-xl font-bold text-stone-900">
+                    <h2 className="text-xl font-bold text-[#111111]">
                       Zero-Downtime Expand-and-Contract Schema Migration Simulator
                     </h2>
                   </div>
-                  <p className="text-xs sm:text-sm text-stone-600">
+                  <p className="text-xs sm:text-sm text-[#555555]">
                     Step through the four production phases of safely evolving a database schema without breaking active downstream analytical pipelines or dashboards.
                   </p>
 
@@ -1497,16 +1497,16 @@ spec:
                         className={`p-3 rounded-xl border text-left transition-all ${
                           migrationPhase === phase.p
                             ? "bg-white border-orange-500 shadow-sm ring-2 ring-orange-500/20"
-                            : "bg-stone-50 border-stone-200 hover:bg-white"
+                            : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-white"
                         }`}
                       >
-                        <div className="font-bold text-xs text-stone-900">{phase.title}</div>
-                        <div className="text-[10px] text-stone-500 mt-0.5">{phase.desc}</div>
+                        <div className="font-bold text-xs text-[#111111]">{phase.title}</div>
+                        <div className="text-[10px] text-[#6B6B6B] mt-0.5">{phase.desc}</div>
                       </button>
                     ))}
                   </div>
 
-                  <div className="p-4 rounded-xl bg-stone-900 text-stone-100 font-mono text-xs space-y-3">
+                  <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-3">
                     <div className="text-[10px] uppercase text-orange-400 font-bold flex items-center justify-between">
                       <span>Phase {migrationPhase} SQL Migration & Application State</span>
                       <span>Target: customers table</span>
@@ -1545,18 +1545,18 @@ ALTER TABLE customers DROP COLUMN customer_name;
                 </div>
 
                 {/* Part B: 15-Question Curriculum Quiz */}
-                <div className="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm space-y-6">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-200 pb-4">
+                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E5E5E5] pb-4">
                     <div>
                       <div className="flex items-center gap-2 mb-1">
                         <span className="text-[11px] font-mono text-orange-600 bg-orange-50 px-2 py-0.5 rounded border border-orange-200 font-semibold">
                           EXAM READINESS
                         </span>
-                        <h2 className="text-xl font-bold text-stone-900">
+                        <h2 className="text-xl font-bold text-[#111111]">
                           Module 19 Mastery Assessment (15 Questions)
                         </h2>
                       </div>
-                      <p className="text-xs text-stone-600">
+                      <p className="text-xs text-[#555555]">
                         Test your production engineering mastery across DataOps, Docker, CI/CD, Terraform, and Kubernetes.
                       </p>
                     </div>
@@ -1564,7 +1564,7 @@ ALTER TABLE customers DROP COLUMN customer_name;
                     <div className="flex items-center gap-3">
                       {showQuizResults ? (
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-mono font-bold text-stone-700">
+                          <span className="text-xs font-mono font-bold text-[#555555]">
                             Score: {quizScore} / {quizQuestions.length} ({((quizScore / quizQuestions.length) * 100).toFixed(0)}%)
                           </span>
                           <button
@@ -1572,7 +1572,7 @@ ALTER TABLE customers DROP COLUMN customer_name;
                               setShowQuizResults(false);
                               setQuizAnswers({});
                             }}
-                            className="px-3 py-1.5 rounded-lg border border-stone-200 text-xs font-semibold hover:bg-stone-50"
+                            className="px-3 py-1.5 rounded-lg border border-[#E5E5E5] text-xs font-semibold hover:bg-[#FAFAFA]"
                           >
                             Retake Quiz
                           </button>
@@ -1604,14 +1604,14 @@ ALTER TABLE customers DROP COLUMN customer_name;
                               ? isCorrect
                                 ? "bg-emerald-50/50 border-emerald-200"
                                 : "bg-red-50/50 border-red-200"
-                              : "bg-stone-50 border-stone-200"
+                              : "bg-[#FAFAFA] border-[#E5E5E5]"
                           }`}
                         >
                           <div className="flex items-start gap-2.5 mb-3">
-                            <span className="w-5 h-5 rounded-full bg-stone-200 text-stone-700 font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                            <span className="w-5 h-5 rounded-full bg-[#E5E5E5] text-[#555555] font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                               {qIdx + 1}
                             </span>
-                            <div className="font-semibold text-xs sm:text-sm text-stone-900 leading-snug">
+                            <div className="font-semibold text-xs sm:text-sm text-[#111111] leading-snug">
                               {q.q}
                             </div>
                           </div>
@@ -1619,7 +1619,7 @@ ALTER TABLE customers DROP COLUMN customer_name;
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 ml-7">
                             {q.options.map((opt, optIdx) => {
                               const isSelected = userChoice === optIdx;
-                              let btnClass = "bg-white border-stone-200 text-stone-700 hover:bg-stone-100";
+                              let btnClass = "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]";
 
                               if (showQuizResults) {
                                 if (optIdx === q.answer) {
@@ -1627,7 +1627,7 @@ ALTER TABLE customers DROP COLUMN customer_name;
                                 } else if (isSelected) {
                                   btnClass = "bg-red-100 border-red-300 text-red-900";
                                 } else {
-                                  btnClass = "bg-white border-stone-200 opacity-60";
+                                  btnClass = "bg-white border-[#E5E5E5] opacity-60";
                                 }
                               } else if (isSelected) {
                                 btnClass = "bg-orange-50 border-orange-500 text-orange-950 font-bold ring-1 ring-orange-500";
@@ -1639,7 +1639,7 @@ ALTER TABLE customers DROP COLUMN customer_name;
                                   onClick={() => handleSelectQuizAnswer(qIdx, optIdx)}
                                   className={`p-2.5 rounded-lg border text-left text-xs leading-relaxed transition-all flex items-start gap-2 ${btnClass}`}
                                 >
-                                  <span className="font-mono text-[10px] text-stone-400 shrink-0 mt-0.5">
+                                  <span className="font-mono text-[10px] text-neutral-400 shrink-0 mt-0.5">
                                     {String.fromCharCode(65 + optIdx)}.
                                   </span>
                                   <span>{opt}</span>
@@ -1649,8 +1649,8 @@ ALTER TABLE customers DROP COLUMN customer_name;
                           </div>
 
                           {showQuizResults && (
-                            <div className="mt-3 ml-7 p-3 rounded-lg bg-white border border-stone-200 text-xs text-stone-700 space-y-1">
-                              <div className="font-bold text-stone-900 flex items-center gap-1.5">
+                            <div className="mt-3 ml-7 p-3 rounded-lg bg-white border border-[#E5E5E5] text-xs text-[#555555] space-y-1">
+                              <div className="font-bold text-[#111111] flex items-center gap-1.5">
                                 {isCorrect ? (
                                   <CheckCircle2 size={14} className="text-emerald-600" />
                                 ) : (
@@ -1658,7 +1658,7 @@ ALTER TABLE customers DROP COLUMN customer_name;
                                 )}
                                 <span>Explanation</span>
                               </div>
-                              <p className="leading-relaxed text-stone-600 text-[11px]">{q.exp}</p>
+                              <p className="leading-relaxed text-[#555555] text-[11px]">{q.exp}</p>
                             </div>
                           )}
                         </div>

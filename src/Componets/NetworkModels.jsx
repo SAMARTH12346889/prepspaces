@@ -205,7 +205,7 @@ export default function NetworkModels() {
       pdu: "HTTP Request Data",
       description: "User types URL. Browser formats plain ASCII/binary application data: GET /api/v1/status HTTP/1.1\\r\\nHost: api.prepspaces.com\\r\\n",
       headers: "Application Data Payload (128 bytes)",
-      color: "bg-orange-100 text-[#ea580c] border-orange-300",
+      color: "bg-orange-100 text-[#C2410C] border-orange-300",
     },
     {
       stage: 1,
@@ -213,7 +213,7 @@ export default function NetworkModels() {
       pdu: "TCP Segment",
       description: "Kernel TCP stack prepends 20-byte TCP header with Source Port 53421, Destination Port 443, Sequence Number, and Checksum.",
       headers: "[TCP Header: Ports 53421 → 443 | SEQ=1001] + [Application Payload]",
-      color: "bg-blue-100 text-blue-800 border-blue-300",
+      color: "bg-[#F4F4F5] text-[#111111] border-[#D4D4D8]",
     },
     {
       stage: 2,
@@ -221,7 +221,7 @@ export default function NetworkModels() {
       pdu: "IPv4 Packet",
       description: "Kernel IP layer prepends 20-byte IP header with Source IP 192.168.1.50, Destination IP 93.184.216.34, Protocol=6 (TCP), and TTL=64.",
       headers: "[IP Header: 192.168.1.50 → 93.184.216.34 | TTL=64] + [TCP Segment]",
-      color: "bg-indigo-100 text-indigo-800 border-indigo-300",
+      color: "bg-[#F4F4F5] text-[#111111] border-[#D4D4D8]",
     },
     {
       stage: 3,
@@ -237,7 +237,7 @@ export default function NetworkModels() {
       pdu: "WAN Frame (Modified)",
       description: "CRITICAL CONCEPT: Router strips incoming Ethernet header/trailer, decrements TTL to 63, inspects Destination IP, and prepends a brand new Layer 2 header matching next-hop ISP router! End-to-end IP and TCP headers remain intact.",
       headers: "[NEW ISP WAN MAC Header] + [Preserved IP Packet (TTL=63)] + [New FCS Trailer]",
-      color: "bg-purple-100 text-purple-800 border-purple-300",
+      color: "bg-[#FFF4EE] text-[#C2410C] border-[#FFD4C0]",
     },
     {
       stage: 5,
@@ -245,7 +245,7 @@ export default function NetworkModels() {
       pdu: "Application Payload Received",
       description: "Server NIC verifies FCS → IP layer confirms destination IP → TCP layer verifies checksum and delivers stream to Port 443 socket listener (Nginx/Node).",
       headers: "Application Process receives original 128-byte HTTP payload.",
-      color: "bg-stone-900 text-white border-stone-800",
+      color: "bg-[#111111] text-white border-[#111111]",
     },
   ];
 
@@ -324,7 +324,7 @@ export default function NetworkModels() {
     return <ModuleErrorState track="networks" currentModuleId="models" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col font-sans selection:bg-[#f97316] selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-[#FF6B2C] selection:text-white">
       <div className="flex-1 flex flex-col max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {/* Top Global Navigation Bar */}
         <ModuleNav
@@ -333,36 +333,36 @@ return (
         />
 
         {/* Module Header Card */}
-        <header className="mb-8 rounded-3xl border border-[#e7e3da] bg-white/85 p-6 sm:p-8 backdrop-blur-xl shadow-xs text-[#18181b]">
+        <header className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/85 p-6 sm:p-8  shadow-xs text-[#111111]">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 font-mono text-[11px] font-bold text-[#ea580c] uppercase tracking-wider">
-              <Network size={12} className="text-[#f97316]" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 font-mono text-[11px] font-bold text-[#C2410C] uppercase tracking-wider">
+              <Network size={12} className="text-[#FF6B2C]" />
               Course: Computer Networks & Internet Engineering
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full border border-stone-200 bg-white/80 px-2.5 py-1 text-[11px] font-bold text-stone-600">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#E5E5E5] bg-white/80 px-2.5 py-1 text-[11px] font-bold text-[#555555]">
               Module 2 of 24
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full border border-stone-200 bg-white/80 px-2.5 py-1 text-[11px] font-bold text-stone-600">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#E5E5E5] bg-white/80 px-2.5 py-1 text-[11px] font-bold text-[#555555]">
               Protocol Engineering & Wireshark Lab
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#18181b]">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#111111]">
             Network Models — OSI and TCP/IP Architecture
           </h1>
-          <p className="mt-3 text-sm md:text-base text-stone-600 max-w-4xl leading-relaxed">
+          <p className="mt-3 text-sm md:text-base text-[#555555] max-w-4xl leading-relaxed">
             Master the layered protocol architecture of the Internet. Progress from the 7-layer OSI conceptual reference model to real-world TCP/IP protocol suites, header dissection in Wireshark, encapsulation mechanics, and cross-layer failure diagnostics.
           </p>
         </header>
 
         {/* Tab Navigation Controls */}
-        <div className="flex items-center gap-2 border-b border-[#e7e3da] pb-3 mb-6 overflow-x-auto scrollbar-none">
+        <div className="flex items-center gap-2 border-b border-[#E5E5E5] pb-3 mb-6 overflow-x-auto scrollbar-none">
           <button
             onClick={() => setActiveTab("theory")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "theory"
-                ? "bg-[#18181b] text-white shadow-xs"
-                : "bg-white/80 text-stone-600 hover:bg-white hover:text-stone-900 border border-[#e7e3da]"
+                ? "bg-[#111111] text-white shadow-xs"
+                : "bg-white/80 text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
             }`}
           >
             <BookOpen size={14} />
@@ -373,8 +373,8 @@ return (
             onClick={() => setActiveTab("wireshark-lab")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "wireshark-lab"
-                ? "bg-[#ea580c] text-white shadow-xs"
-                : "bg-white/80 text-stone-600 hover:bg-white hover:text-stone-900 border border-[#e7e3da]"
+                ? "bg-[#C2410C] text-white shadow-xs"
+                : "bg-white/80 text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
             }`}
           >
             <Search size={14} />
@@ -385,8 +385,8 @@ return (
             onClick={() => setActiveTab("encapsulation")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "encapsulation"
-                ? "bg-[#ea580c] text-white shadow-xs"
-                : "bg-white/80 text-stone-600 hover:bg-white hover:text-stone-900 border border-[#e7e3da]"
+                ? "bg-[#C2410C] text-white shadow-xs"
+                : "bg-white/80 text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
             }`}
           >
             <Layers size={14} />
@@ -397,8 +397,8 @@ return (
             onClick={() => setActiveTab("dependencies")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "dependencies"
-                ? "bg-[#ea580c] text-white shadow-xs"
-                : "bg-white/80 text-stone-600 hover:bg-white hover:text-stone-900 border border-[#e7e3da]"
+                ? "bg-[#C2410C] text-white shadow-xs"
+                : "bg-white/80 text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
             }`}
           >
             <Workflow size={14} />
@@ -409,8 +409,8 @@ return (
             onClick={() => setActiveTab("quiz")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "quiz"
-                ? "bg-[#ea580c] text-white shadow-xs"
-                : "bg-white/80 text-stone-600 hover:bg-white hover:text-stone-900 border border-[#e7e3da]"
+                ? "bg-[#C2410C] text-white shadow-xs"
+                : "bg-white/80 text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
             }`}
           >
             <Award size={14} />
@@ -421,8 +421,8 @@ return (
             onClick={() => setActiveTab("report")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "report"
-                ? "bg-[#ea580c] text-white shadow-xs"
-                : "bg-white/80 text-stone-600 hover:bg-white hover:text-stone-900 border border-[#e7e3da]"
+                ? "bg-[#C2410C] text-white shadow-xs"
+                : "bg-white/80 text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
             }`}
           >
             <FileText size={14} />
@@ -436,40 +436,40 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-8">
             {/* Section 2.1: Why Network Models Exist */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Network size={14} />
                 <span>2.1 — Why Network Models Exist</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 Abstraction, Modularity & The Heterogeneity Problem
               </h2>
-              <p className="mt-3 text-sm text-stone-600 leading-relaxed">
+              <p className="mt-3 text-sm text-[#555555] leading-relaxed">
                 Without standardized communication abstractions, every application would require bespoke machine code for every brand of physical network adapter, operating system, and transmission cable. Layering decomposes the overwhelming complexity of global networking into modular, loosely coupled tiers with well-defined service interfaces.
               </p>
 
               <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="rounded-2xl border border-stone-200/80 bg-stone-50/70 p-4">
-                  <h4 className="text-xs font-bold text-stone-900">1. Separation of Concerns</h4>
-                  <p className="mt-1 text-[11px] text-stone-500 leading-normal">
+                <div className="rounded-2xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-4">
+                  <h4 className="text-xs font-bold text-[#111111]">1. Separation of Concerns</h4>
+                  <p className="mt-1 text-[11px] text-[#6B6B6B] leading-normal">
                     Physical engineers optimize fiber lasers; systems programmers build reliable byte streams (TCP); web developers build REST APIs. Neither needs deep expertise in the other.
                   </p>
                 </div>
-                <div className="rounded-2xl border border-stone-200/80 bg-stone-50/70 p-4">
-                  <h4 className="text-xs font-bold text-stone-900">2. Implementation Independence</h4>
-                  <p className="mt-1 text-[11px] text-stone-500 leading-normal">
+                <div className="rounded-2xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-4">
+                  <h4 className="text-xs font-bold text-[#111111]">2. Implementation Independence</h4>
+                  <p className="mt-1 text-[11px] text-[#6B6B6B] leading-normal">
                     A laptop can transition seamlessly from 802.11ax Wi-Fi to a 10Gbps Ethernet dock or 5G cellular modem without restarting running web applications or active database connections.
                   </p>
                 </div>
-                <div className="rounded-2xl border border-stone-200/80 bg-stone-50/70 p-4">
-                  <h4 className="text-xs font-bold text-stone-900">3. Interoperability</h4>
-                  <p className="mt-1 text-[11px] text-stone-500 leading-normal">
+                <div className="rounded-2xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-4">
+                  <h4 className="text-xs font-bold text-[#111111]">3. Interoperability</h4>
+                  <p className="mt-1 text-[11px] text-[#6B6B6B] leading-normal">
                     Enables a Windows client on an ARM64 processor to communicate flawlessly with a Linux server on an x86_64 CPU across 15 intermediate routers running proprietary ASIC microcode.
                   </p>
                 </div>
-                <div className="rounded-2xl border border-stone-200/80 bg-stone-50/70 p-4">
-                  <h4 className="text-xs font-bold text-stone-900">4. Diagnostic Isolation</h4>
-                  <p className="mt-1 text-[11px] text-stone-500 leading-normal">
+                <div className="rounded-2xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-4">
+                  <h4 className="text-xs font-bold text-[#111111]">4. Diagnostic Isolation</h4>
+                  <p className="mt-1 text-[11px] text-[#6B6B6B] leading-normal">
                     Engineers can systematically isolate whether a service outage stems from physical link failure (L1), ARP/VLAN misconfiguration (L2), bad routing (L3), or closed ports (L4).
                   </p>
                 </div>
@@ -480,19 +480,19 @@ return (
                 <strong className="text-orange-950 font-bold block mb-1">
                   Engineering Exercise: Windows Client to Linux Server Communication
                 </strong>
-                <p className="text-stone-700 leading-relaxed">
+                <p className="text-[#555555] leading-relaxed">
                   How can a Windows PC communicate with a Linux server despite divergent operating systems, kernels, and memory architectures? Because they strictly adhere to wire protocols defined by RFC standards (RFC 791 for IP, RFC 9293 for TCP). The bits transmitted over the wire follow identical byte ordering (Network Byte Order / Big Endian) regardless of native CPU endianness (Host Byte Order / Little Endian).
                 </p>
               </div>
             </section>
 
             {/* Section 2.2: The OSI Reference Model (All 7 Layers) */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Layers size={14} />
                 <span>2.2 — The OSI Reference Model (All 7 Layers)</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 In-Depth Architectural Analysis of Layers 1 through 7
               </h2>
 
@@ -569,29 +569,29 @@ return (
                       "Check physical link LEDs, optical SFP transceiver power levels (dBm), cable kinks, transceiver seating, and radio RSSI / SNR.",
                   },
                 ].map((l, idx) => (
-                  <div key={idx} className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4">
+                  <div key={idx} className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs font-black text-[#ea580c] px-2 py-0.5 rounded-md bg-orange-100">
+                        <span className="font-mono text-xs font-black text-[#C2410C] px-2 py-0.5 rounded-md bg-orange-100">
                           {l.num}
                         </span>
-                        <h3 className="text-sm font-bold text-stone-900">{l.name}</h3>
+                        <h3 className="text-sm font-bold text-[#111111]">{l.name}</h3>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-[10px] bg-white border border-stone-200 px-2 py-0.5 rounded text-stone-600 font-bold">
+                        <span className="font-mono text-[10px] bg-white border border-[#E5E5E5] px-2 py-0.5 rounded text-[#555555] font-bold">
                           PDU: {l.pdu}
                         </span>
                       </div>
                     </div>
-                    <div className="text-xs text-stone-700 space-y-1">
+                    <div className="text-xs text-[#555555] space-y-1">
                       <p>
                         <strong>Key Protocols & Tech:</strong>{" "}
-                        <span className="font-mono text-stone-900">{l.protocols}</span>
+                        <span className="font-mono text-[#111111]">{l.protocols}</span>
                       </p>
                       <p>
                         <strong>Core Responsibilities:</strong> {l.responsibilities}
                       </p>
-                      <p className="text-[11px] text-stone-500 pt-1 border-t border-stone-200/60">
+                      <p className="text-[11px] text-[#6B6B6B] pt-1 border-t border-[#E5E5E5]/60">
                         <strong>Troubleshooting Focus:</strong> {l.troubleshooting}
                       </p>
                     </div>
@@ -601,50 +601,50 @@ return (
             </section>
 
             {/* Section 2.3 & 2.8: TCP/IP Architecture vs OSI */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Workflow size={14} />
                 <span>2.3 & 2.8 — TCP/IP Architecture vs. OSI Reference Model</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 The Internet Hourglass & Practical Differences
               </h2>
-              <p className="mt-2 text-sm text-stone-600">
+              <p className="mt-2 text-sm text-[#555555]">
                 While the OSI model was conceived by committee as a formal conceptual framework, the TCP/IP suite was built pragmatically through the deployment of ARPANET and the global Internet.
               </p>
 
               <div className="mt-5 overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="border-b border-stone-200 bg-stone-100/70 font-mono text-stone-700">
+                    <tr className="border-b border-[#E5E5E5] bg-[#F4F4F5]/70 font-mono text-[#555555]">
                       <th className="py-2.5 px-3">Architectural Dimension</th>
                       <th className="py-2.5 px-3">OSI Reference Model</th>
                       <th className="py-2.5 px-3">TCP/IP Protocol Suite</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-100 text-stone-600">
+                  <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                     <tr>
-                      <td className="py-2.5 px-3 font-bold text-stone-900">Primary Purpose</td>
+                      <td className="py-2.5 px-3 font-bold text-[#111111]">Primary Purpose</td>
                       <td className="py-2.5 px-3">Theoretical reference model for standards development</td>
                       <td className="py-2.5 px-3">Pragmatic implementation architecture of the Internet</td>
                     </tr>
                     <tr>
-                      <td className="py-2.5 px-3 font-bold text-stone-900">Layer Count</td>
+                      <td className="py-2.5 px-3 font-bold text-[#111111]">Layer Count</td>
                       <td className="py-2.5 px-3">7 strict conceptual layers</td>
                       <td className="py-2.5 px-3">4 layers (Application, Transport, Internet, Link)</td>
                     </tr>
                     <tr>
-                      <td className="py-2.5 px-3 font-bold text-stone-900">Session & Presentation</td>
+                      <td className="py-2.5 px-3 font-bold text-[#111111]">Session & Presentation</td>
                       <td className="py-2.5 px-3">Dedicated, separate structural layers (L5 & L6)</td>
                       <td className="py-2.5 px-3">Absorbed directly into application code / libraries (TLS, JSON)</td>
                     </tr>
                     <tr>
-                      <td className="py-2.5 px-3 font-bold text-stone-900">Network Layer (L3)</td>
+                      <td className="py-2.5 px-3 font-bold text-[#111111]">Network Layer (L3)</td>
                       <td className="py-2.5 px-3">Supports both connection-oriented and connectionless</td>
                       <td className="py-2.5 px-3">Strictly connectionless datagram delivery via IP</td>
                     </tr>
                     <tr>
-                      <td className="py-2.5 px-3 font-bold text-stone-900">Transport Layer (L4)</td>
+                      <td className="py-2.5 px-3 font-bold text-[#111111]">Transport Layer (L4)</td>
                       <td className="py-2.5 px-3">Guarantees reliability at L4 in all cases</td>
                       <td className="py-2.5 px-3">Offers choice: Reliable stream (TCP) or Lightweight datagram (UDP)</td>
                     </tr>
@@ -654,31 +654,31 @@ return (
             </section>
 
             {/* Section 2.5: Headers, Ports & Socket Demultiplexing */}
-            <section className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-2">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Cpu size={14} />
                 <span>2.5 — Headers, Ports & Socket Demultiplexing</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 The Anatomy of Network Addressing Across Layers
               </h2>
 
               <div className="mt-5 grid gap-4 sm:grid-cols-3">
-                <div className="rounded-2xl border border-stone-200 bg-stone-50 p-4 text-xs">
-                  <h4 className="font-bold text-stone-900 mb-1">Layer 2: MAC Address (48-bit)</h4>
-                  <p className="text-stone-600 leading-relaxed">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-xs">
+                  <h4 className="font-bold text-[#111111] mb-1">Layer 2: MAC Address (48-bit)</h4>
+                  <p className="text-[#555555] leading-relaxed">
                     Format: <code>00:1A:2B:3C:4D:5E</code>. First 24 bits are the Organizationally Unique Identifier (OUI) assigned to manufacturer; last 24 bits are unique device serial. Valid only on the local broadcast link.
                   </p>
                 </div>
-                <div className="rounded-2xl border border-stone-200 bg-stone-50 p-4 text-xs">
-                  <h4 className="font-bold text-stone-900 mb-1">Layer 3: IP Address (32 / 128-bit)</h4>
-                  <p className="text-stone-600 leading-relaxed">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-xs">
+                  <h4 className="font-bold text-[#111111] mb-1">Layer 3: IP Address (32 / 128-bit)</h4>
+                  <p className="text-[#555555] leading-relaxed">
                     IPv4: <code>192.168.1.1</code>. Hierarchical routing address (Network ID + Host ID). Global Internet routers forward packets by longest-prefix match on CIDR destination subnets.
                   </p>
                 </div>
-                <div className="rounded-2xl border border-stone-200 bg-stone-50 p-4 text-xs">
-                  <h4 className="font-bold text-stone-900 mb-1">Layer 4: Port Numbers (16-bit)</h4>
-                  <p className="text-stone-600 leading-relaxed">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-xs">
+                  <h4 className="font-bold text-[#111111] mb-1">Layer 4: Port Numbers (16-bit)</h4>
+                  <p className="text-[#555555] leading-relaxed">
                     Range: 0 to 65,535. Identifies specific application processes or listening sockets on the host. Allows a single IP to run HTTP (80), HTTPS (443), and SSH (22) concurrently.
                   </p>
                 </div>
@@ -691,16 +691,16 @@ return (
         {/* TAB 2: INTERACTIVE WIRESHARK DISSECTOR                             */}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "wireshark-lab" && (
-          <div className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
             <div>
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-1">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <Search size={14} />
                 <span>Wireshark Protocol Analyzer Lab</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 Live Packet Dissection & Header Tree Explorer
               </h2>
-              <p className="mt-1 text-xs sm:text-sm text-stone-600">
+              <p className="mt-1 text-xs sm:text-sm text-[#555555]">
                 Select a captured network packet to expand its layered headers. Examine real-world fields, flags, checksums, and hex payload dissections.
               </p>
             </div>
@@ -713,8 +713,8 @@ return (
                   onClick={() => setSelectedPacketIdx(idx)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer ${
                     selectedPacketIdx === idx
-                      ? "bg-[#ea580c] text-white shadow-xs"
-                      : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                      ? "bg-[#C2410C] text-white shadow-xs"
+                      : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                   }`}
                 >
                   {pkt.name.split(":")[0]}
@@ -723,30 +723,30 @@ return (
             </div>
 
             {/* Active Packet Summary Banner */}
-            <div className="p-3.5 rounded-xl bg-stone-900 text-emerald-400 font-mono text-xs flex flex-wrap items-center justify-between gap-2">
+            <div className="p-3.5 rounded-xl bg-[#111111] text-emerald-400 font-mono text-xs flex flex-wrap items-center justify-between gap-2">
               <div>
-                <span className="text-stone-400">Captured Trace:</span>{" "}
+                <span className="text-neutral-400">Captured Trace:</span>{" "}
                 <strong className="text-white">{samplePackets[selectedPacketIdx].name}</strong>
               </div>
-              <div className="text-[11px] text-stone-400">{samplePackets[selectedPacketIdx].summary}</div>
+              <div className="text-[11px] text-neutral-400">{samplePackets[selectedPacketIdx].summary}</div>
             </div>
 
             {/* Expandable Protocol Tree (Wireshark GUI Style) */}
             <div className="space-y-3 font-mono text-xs">
               {/* Layer 2: Ethernet II */}
-              <div className="rounded-xl border border-stone-200 bg-white overflow-hidden shadow-2xs">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white overflow-hidden shadow-2xs">
                 <button
                   onClick={() => toggleHeader("eth")}
-                  className="w-full flex items-center justify-between p-3 bg-stone-50/80 hover:bg-stone-100 text-left font-bold text-stone-800 cursor-pointer border-b border-stone-200/60"
+                  className="w-full flex items-center justify-between p-3 bg-[#FAFAFA]/80 hover:bg-[#F4F4F5] text-left font-bold text-[#111111] cursor-pointer border-b border-[#E5E5E5]/60"
                 >
                   <div className="flex items-center gap-2">
                     {expandedHeaders.eth ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
                     <span>Frame (Layer 2) — Ethernet II, Src: {samplePackets[selectedPacketIdx].eth.srcMac}</span>
                   </div>
-                  <span className="text-[10px] text-stone-500 font-normal">Data Link Layer</span>
+                  <span className="text-[10px] text-[#6B6B6B] font-normal">Data Link Layer</span>
                 </button>
                 {expandedHeaders.eth && (
-                  <div className="p-3.5 bg-white text-stone-700 space-y-1 text-[11px] leading-relaxed">
+                  <div className="p-3.5 bg-white text-[#555555] space-y-1 text-[11px] leading-relaxed">
                     <div>Destination MAC: {samplePackets[selectedPacketIdx].eth.dstMac}</div>
                     <div>Source MAC: {samplePackets[selectedPacketIdx].eth.srcMac}</div>
                     <div>Type: {samplePackets[selectedPacketIdx].eth.type}</div>
@@ -756,19 +756,19 @@ return (
               </div>
 
               {/* Layer 3: Internet Protocol */}
-              <div className="rounded-xl border border-stone-200 bg-white overflow-hidden shadow-2xs">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white overflow-hidden shadow-2xs">
                 <button
                   onClick={() => toggleHeader("ip")}
-                  className="w-full flex items-center justify-between p-3 bg-stone-50/80 hover:bg-stone-100 text-left font-bold text-stone-800 cursor-pointer border-b border-stone-200/60"
+                  className="w-full flex items-center justify-between p-3 bg-[#FAFAFA]/80 hover:bg-[#F4F4F5] text-left font-bold text-[#111111] cursor-pointer border-b border-[#E5E5E5]/60"
                 >
                   <div className="flex items-center gap-2">
                     {expandedHeaders.ip ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
                     <span>Internet Protocol Version 4, Src: {samplePackets[selectedPacketIdx].ip.srcIp}, Dst: {samplePackets[selectedPacketIdx].ip.dstIp}</span>
                   </div>
-                  <span className="text-[10px] text-stone-500 font-normal">Network Layer</span>
+                  <span className="text-[10px] text-[#6B6B6B] font-normal">Network Layer</span>
                 </button>
                 {expandedHeaders.ip && (
-                  <div className="p-3.5 bg-white text-stone-700 space-y-1 text-[11px] leading-relaxed">
+                  <div className="p-3.5 bg-white text-[#555555] space-y-1 text-[11px] leading-relaxed">
                     <div>Version: {samplePackets[selectedPacketIdx].ip.version}</div>
                     <div>Type of Service: {samplePackets[selectedPacketIdx].ip.tos}</div>
                     <div>Total Length: {samplePackets[selectedPacketIdx].ip.totalLength}</div>
@@ -784,10 +784,10 @@ return (
               </div>
 
               {/* Layer 4: Transport Layer */}
-              <div className="rounded-xl border border-stone-200 bg-white overflow-hidden shadow-2xs">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white overflow-hidden shadow-2xs">
                 <button
                   onClick={() => toggleHeader("tcp")}
-                  className="w-full flex items-center justify-between p-3 bg-stone-50/80 hover:bg-stone-100 text-left font-bold text-stone-800 cursor-pointer border-b border-stone-200/60"
+                  className="w-full flex items-center justify-between p-3 bg-[#FAFAFA]/80 hover:bg-[#F4F4F5] text-left font-bold text-[#111111] cursor-pointer border-b border-[#E5E5E5]/60"
                 >
                   <div className="flex items-center gap-2">
                     {expandedHeaders.tcp ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
@@ -797,10 +797,10 @@ return (
                       {samplePackets[selectedPacketIdx].transport.dstPort}
                     </span>
                   </div>
-                  <span className="text-[10px] text-stone-500 font-normal">Transport Layer</span>
+                  <span className="text-[10px] text-[#6B6B6B] font-normal">Transport Layer</span>
                 </button>
                 {expandedHeaders.tcp && (
-                  <div className="p-3.5 bg-white text-stone-700 space-y-1 text-[11px] leading-relaxed">
+                  <div className="p-3.5 bg-white text-[#555555] space-y-1 text-[11px] leading-relaxed">
                     <div>Source Port: {samplePackets[selectedPacketIdx].transport.srcPort}</div>
                     <div>Destination Port: {samplePackets[selectedPacketIdx].transport.dstPort}</div>
                     {samplePackets[selectedPacketIdx].transport.seq && (
@@ -823,19 +823,19 @@ return (
               </div>
 
               {/* Layer 7: Application Payload */}
-              <div className="rounded-xl border border-stone-200 bg-white overflow-hidden shadow-2xs">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white overflow-hidden shadow-2xs">
                 <button
                   onClick={() => toggleHeader("app")}
-                  className="w-full flex items-center justify-between p-3 bg-stone-50/80 hover:bg-stone-100 text-left font-bold text-stone-800 cursor-pointer border-b border-stone-200/60"
+                  className="w-full flex items-center justify-between p-3 bg-[#FAFAFA]/80 hover:bg-[#F4F4F5] text-left font-bold text-[#111111] cursor-pointer border-b border-[#E5E5E5]/60"
                 >
                   <div className="flex items-center gap-2">
                     {expandedHeaders.app ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
                     <span>Application Layer — {samplePackets[selectedPacketIdx].app.proto}</span>
                   </div>
-                  <span className="text-[10px] text-stone-500 font-normal">Application Layer</span>
+                  <span className="text-[10px] text-[#6B6B6B] font-normal">Application Layer</span>
                 </button>
                 {expandedHeaders.app && (
-                  <div className="p-3.5 bg-white text-stone-700 space-y-1 text-[11px] leading-relaxed">
+                  <div className="p-3.5 bg-white text-[#555555] space-y-1 text-[11px] leading-relaxed">
                     <div>Type: {samplePackets[selectedPacketIdx].app.type}</div>
                     <div>Payload Inspection: {samplePackets[selectedPacketIdx].app.details}</div>
                   </div>
@@ -849,16 +849,16 @@ return (
         {/* TAB 3: ENCAPSULATION & ROUTER RE-FRAMING                           */}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "encapsulation" && (
-          <div className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
             <div>
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-1">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <Layers size={14} />
                 <span>Protocol Encapsulation Pipeline</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 Step-by-Step Encapsulation & Hop-by-Hop Re-framing
               </h2>
-              <p className="mt-1 text-xs sm:text-sm text-stone-600">
+              <p className="mt-1 text-xs sm:text-sm text-[#555555]">
                 Understand how headers are wrapped on transmission, why routers replace Layer 2 frames while preserving Layer 3/4 headers, and how decapsulation occurs at the destination.
               </p>
             </div>
@@ -871,8 +871,8 @@ return (
                   onClick={() => setEncapStep(idx)}
                   className={`px-3 py-1.5 rounded-xl font-mono text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                     encapStep === idx
-                      ? "bg-[#ea580c] text-white shadow-xs"
-                      : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                      ? "bg-[#C2410C] text-white shadow-xs"
+                      : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                   }`}
                 >
                   Step {idx + 1}: {s.pdu.split(" ")[0]}
@@ -881,9 +881,9 @@ return (
             </div>
 
             {/* Active Encapsulation Visualizer Card */}
-            <div className="rounded-2xl border border-stone-200 bg-stone-50 p-6 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
-                <span className="text-sm font-extrabold text-stone-900 font-mono">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
+                <span className="text-sm font-extrabold text-[#111111] font-mono">
                   {encapStages[encapStep].layer}
                 </span>
                 <span className={`text-xs font-bold px-3 py-1 rounded-full border ${encapStages[encapStep].color}`}>
@@ -891,13 +891,13 @@ return (
                 </span>
               </div>
 
-              <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">
                 {encapStages[encapStep].description}
               </p>
 
-              <div className="rounded-xl border border-stone-300 bg-white p-4 font-mono text-xs text-stone-900 shadow-2xs">
-                <div className="text-[10px] text-stone-400 uppercase font-bold mb-1">On-the-Wire Packet Structure:</div>
-                <div className="p-2.5 rounded-lg bg-stone-100 border border-stone-200 text-stone-800 break-all">
+              <div className="rounded-xl border border-[#D4D4D8] bg-white p-4 font-mono text-xs text-[#111111] shadow-2xs">
+                <div className="text-[10px] text-neutral-400 uppercase font-bold mb-1">On-the-Wire Packet Structure:</div>
+                <div className="p-2.5 rounded-lg bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] break-all">
                   {encapStages[encapStep].headers}
                 </div>
               </div>
@@ -907,17 +907,17 @@ return (
                 <button
                   disabled={encapStep === 0}
                   onClick={() => setEncapStep((p) => Math.max(0, p - 1))}
-                  className="px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-xs font-bold text-stone-700 disabled:opacity-40 cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg border border-[#D4D4D8] bg-white text-xs font-bold text-[#555555] disabled:opacity-40 cursor-pointer"
                 >
                   Previous
                 </button>
-                <span className="text-xs font-mono text-stone-500">
+                <span className="text-xs font-mono text-[#6B6B6B]">
                   Stage {encapStep + 1} of {encapStages.length}
                 </span>
                 <button
                   disabled={encapStep === encapStages.length - 1}
                   onClick={() => setEncapStep((p) => Math.min(encapStages.length - 1, p + 1))}
-                  className="px-3 py-1.5 rounded-lg bg-[#ea580c] text-xs font-bold text-white disabled:opacity-40 cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-[#C2410C] text-xs font-bold text-white disabled:opacity-40 cursor-pointer"
                 >
                   Next Stage
                 </button>
@@ -930,16 +930,16 @@ return (
         {/* TAB 4: PROTOCOL DEPENDENCY & FAILURE SIMULATOR                     */}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "dependencies" && (
-          <div className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
             <div>
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-1">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <Workflow size={14} />
                 <span>End-to-End Reliability Engineering</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 Protocol Dependency Chain & Failure Simulator
               </h2>
-              <p className="mt-1 text-xs sm:text-sm text-stone-600">
+              <p className="mt-1 text-xs sm:text-sm text-[#555555]">
                 A single web request requires seamless cooperation across multiple independent protocols. Click any protocol component below to simulate its outage and examine the exact symptom and error signature.
               </p>
             </div>
@@ -954,16 +954,16 @@ return (
                     className={`p-4 rounded-2xl border transition-all cursor-pointer ${
                       isSelected
                         ? "border-red-500 bg-red-50/70 shadow-sm"
-                        : "border-stone-200 bg-stone-50/70 hover:border-orange-300 hover:bg-white"
+                        : "border-[#E5E5E5] bg-[#FAFAFA]/70 hover:border-orange-300 hover:bg-white"
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-xs font-bold text-stone-900">{node.name}</span>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-stone-200 text-stone-700">
+                      <span className="text-xs font-bold text-[#111111]">{node.name}</span>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#E5E5E5] text-[#555555]">
                         {node.layer}
                       </span>
                     </div>
-                    <div className="text-[11px] text-stone-500">
+                    <div className="text-[11px] text-[#6B6B6B]">
                       {isSelected ? (
                         <span className="text-red-700 font-bold block mt-1">FAILURE SIMULATED: {node.fails}</span>
                       ) : (
@@ -996,16 +996,16 @@ return (
         {/* TAB 5: ASSESSMENT & QUIZ (10 QUESTIONS)                            */}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "quiz" && (
-          <div className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
             <div>
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-1">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <Award size={14} />
                 <span>Knowledge Assessment</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                 University-Level Assessment: Network Models & Protocols
               </h2>
-              <p className="mt-1 text-xs sm:text-sm text-stone-600">
+              <p className="mt-1 text-xs sm:text-sm text-[#555555]">
                 10 rigorous questions assessing OSI layers, TCP/IP differences, router frame rewriting, socket demultiplexing, and troubleshooting.
               </p>
             </div>
@@ -1017,9 +1017,9 @@ return (
                 const isCorrect = selectedOpt === q.correctIndex;
 
                 return (
-                  <div key={q.id} className="rounded-2xl border border-stone-200 bg-stone-50/60 p-5 space-y-3">
+                  <div key={q.id} className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60 p-5 space-y-3">
                     <div className="flex items-start justify-between gap-3">
-                      <span className="text-xs font-black text-stone-900">
+                      <span className="text-xs font-black text-[#111111]">
                         {idx + 1}. {q.question}
                       </span>
                       {quizSubmitted && (
@@ -1036,7 +1036,7 @@ return (
                     <div className="space-y-2">
                       {q.options.map((opt, optIdx) => {
                         const isSelected = selectedOpt === optIdx;
-                        let optionStyle = "border-stone-200 bg-white hover:border-orange-300";
+                        let optionStyle = "border-[#E5E5E5] bg-white hover:border-orange-300";
 
                         if (quizSubmitted) {
                           if (optIdx === q.correctIndex) {
@@ -1044,10 +1044,10 @@ return (
                           } else if (isSelected && !isCorrect) {
                             optionStyle = "border-red-400 bg-red-50 text-red-950";
                           } else {
-                            optionStyle = "border-stone-200 bg-white opacity-60";
+                            optionStyle = "border-[#E5E5E5] bg-white opacity-60";
                           }
                         } else if (isSelected) {
-                          optionStyle = "border-[#ea580c] bg-orange-50/70 font-semibold text-orange-950";
+                          optionStyle = "border-[#C2410C] bg-orange-50/70 font-semibold text-orange-950";
                         }
 
                         return (
@@ -1056,7 +1056,7 @@ return (
                             onClick={() => handleSelectOption(q.id, optIdx)}
                             className={`w-full text-left p-3 rounded-xl border text-xs transition-all cursor-pointer ${optionStyle}`}
                           >
-                            <span className="font-mono text-stone-400 mr-2">
+                            <span className="font-mono text-neutral-400 mr-2">
                               {String.fromCharCode(65 + optIdx)}.
                             </span>
                             {opt}
@@ -1066,7 +1066,7 @@ return (
                     </div>
 
                     {quizSubmitted && (
-                      <div className="mt-3 p-3 rounded-xl bg-orange-50 border border-orange-200/80 text-xs text-stone-700">
+                      <div className="mt-3 p-3 rounded-xl bg-orange-50 border border-orange-200/80 text-xs text-[#555555]">
                         <strong className="text-orange-950 block mb-0.5">Engineering Explanation:</strong>
                         {q.explanation}
                       </div>
@@ -1077,10 +1077,10 @@ return (
             </div>
 
             {/* Score & Submission Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-stone-200">
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#E5E5E5]">
               {quizSubmitted ? (
                 <div className="flex items-center gap-3">
-                  <div className="text-lg font-black text-stone-900 font-mono">
+                  <div className="text-lg font-black text-[#111111] font-mono">
                     Score: {calculateScore()} / {quizQuestions.length} ({((calculateScore() / quizQuestions.length) * 100).toFixed(0)}%)
                   </div>
                   <button
@@ -1088,7 +1088,7 @@ return (
                       setQuizAnswers({});
                       setQuizSubmitted(false);
                     }}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-stone-300 bg-white text-xs font-bold text-stone-700 hover:bg-stone-50 cursor-pointer"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[#D4D4D8] bg-white text-xs font-bold text-[#555555] hover:bg-[#FAFAFA] cursor-pointer"
                   >
                     <RotateCcw size={14} />
                     <span>Retake Assessment</span>
@@ -1098,7 +1098,7 @@ return (
                 <button
                   disabled={Object.keys(quizAnswers).length < quizQuestions.length}
                   onClick={() => setQuizSubmitted(true)}
-                  className="px-6 py-3 rounded-xl bg-[#ea580c] text-white text-xs font-bold shadow-md hover:bg-[#c2410c] disabled:opacity-50 cursor-pointer"
+                  className="px-6 py-3 rounded-xl bg-[#C2410C] text-white text-xs font-bold shadow-md hover:bg-[#c2410c] disabled:opacity-50 cursor-pointer"
                 >
                   Submit Assessment ({Object.keys(quizAnswers).length} / {quizQuestions.length} Answered)
                 </button>
@@ -1111,14 +1111,14 @@ return (
         {/* TAB 6: PROTOCOL REPORT TEMPLATE                                    */}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "report" && (
-          <div className="rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] mb-1">
+                <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                   <FileText size={14} />
                   <span>Portfolio Engineering Deliverable</span>
                 </div>
-                <h2 className="text-xl sm:text-2xl font-black text-[#18181b]">
+                <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
                   Network Protocol Analysis Report Template
                 </h2>
               </div>
@@ -1159,19 +1159,19 @@ return (
                     "report-copy"
                   )
                 }
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#ea580c] text-white text-xs font-bold hover:bg-[#c2410c] shadow-xs cursor-pointer"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#C2410C] text-white text-xs font-bold hover:bg-[#c2410c] shadow-xs cursor-pointer"
               >
                 {copiedCodeId === "report-copy" ? <Check size={14} /> : <Copy size={14} />}
                 <span>Copy Markdown Template</span>
               </button>
             </div>
 
-            <p className="text-xs sm:text-sm text-stone-600">
+            <p className="text-xs sm:text-sm text-[#555555]">
               Submit this comprehensive technical document after completing Labs 1 through 4 to showcase your protocol engineering and packet dissection capabilities to prospective employers and technical reviewers.
             </p>
 
-            <div className="rounded-2xl border border-stone-800 bg-[#18181b] p-5 font-mono text-xs text-stone-300 overflow-x-auto leading-relaxed shadow-lg">
-              <pre className="text-stone-300">
+            <div className="rounded-2xl border border-[#111111] bg-[#111111] p-5 font-mono text-xs text-neutral-300 overflow-x-auto leading-relaxed shadow-lg">
+              <pre className="text-neutral-300">
 {`# Network Protocol Analysis Report
 
 ## 1. Executive Summary
@@ -1197,22 +1197,22 @@ return (
         )}
 
         {/* Footer Navigation Bar */}
-        <div className="module-footer-nav mt-10 pt-6 border-t border-[#e7e3da] flex flex-wrap items-center justify-between gap-4">
+        <div className="module-footer-nav mt-10 pt-6 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/networks")}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#e7e3da] bg-white text-xs font-bold text-stone-700 hover:border-orange-300 hover:text-[#ea580c] transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#C2410C] transition cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 1 — Introduction</span>
           </button>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono text-stone-500">
+            <span className="text-xs font-mono text-[#6B6B6B]">
               Next: Module 3 — Physical Layer & Data Transmission
             </span>
             <button
               onClick={() => navigate("/learning/networks/physical")}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#ea580c] text-xs font-bold text-white hover:bg-[#c2410c] shadow-xs cursor-pointer"
+              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#C2410C] text-xs font-bold text-white hover:bg-[#c2410c] shadow-xs cursor-pointer"
             >
               <span>Module 3: Physical Layer</span>
               <ArrowRight size={16} />

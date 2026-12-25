@@ -170,34 +170,34 @@ export default function ResumeJdPanel({
   );
 
   return (
-    <div className="rounded-xl border border-stone-200 bg-stone-50/70">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
       <button
         type="button"
         onClick={() => setExpanded((v) => !v)}
         className="w-full min-h-[42px] px-3 py-2 flex items-center justify-between text-left cursor-pointer"
         aria-expanded={expanded}
       >
-        <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-stone-700 font-mono">
-          <FileText size={13} className={profile ? "text-[#ea580c]" : "text-stone-500"} />
+        <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#555555] font-mono">
+          <FileText size={13} className={profile ? "text-[#C2410C]" : "text-[#6B6B6B]"} />
           <span>Upload Resume or JD</span>
         </span>
         {expanded ? (
-          <ChevronUp size={15} className="text-stone-500 shrink-0" />
+          <ChevronUp size={15} className="text-[#6B6B6B] shrink-0" />
         ) : (
-          <ChevronDown size={15} className="text-stone-500 shrink-0" />
+          <ChevronDown size={15} className="text-[#6B6B6B] shrink-0" />
         )}
       </button>
 
       {expanded && (
-        <div className="px-3 pb-3 pt-1 border-t border-stone-200/80 space-y-2.5 text-xs">
-          <p className="text-[11px] text-stone-600 leading-snug">
+        <div className="px-3 pb-3 pt-1 border-t border-[#E5E5E5] space-y-2.5 text-xs">
+          <p className="text-[11px] text-[#555555] leading-snug">
             Upload a PDF, DOCX, or TXT resume (max 5 MB) and paste or upload a job description to tailor questions to your experience.
           </p>
 
           <div className="grid sm:grid-cols-2 gap-2">
-            <label className="block rounded-xl border border-dashed border-stone-300 bg-white px-2.5 py-2 cursor-pointer hover:border-orange-300 transition">
-              <span className="flex items-center gap-1.5 text-[11px] font-semibold text-stone-700">
-                <Upload size={13} className="text-stone-500" />
+            <label className="block rounded-xl border border-dashed border-[#D4D4D8] bg-white px-2.5 py-2 cursor-pointer hover:border-orange-300 transition">
+              <span className="flex items-center gap-1.5 text-[11px] font-semibold text-[#555555]">
+                <Upload size={13} className="text-[#6B6B6B]" />
                 <span className="truncate">{resumeFile ? resumeFile.name : "Upload Resume (.pdf/.docx/.txt)"}</span>
               </span>
               <input
@@ -211,9 +211,9 @@ export default function ResumeJdPanel({
               />
             </label>
 
-            <label className="block rounded-xl border border-dashed border-stone-300 bg-white px-2.5 py-2 cursor-pointer hover:border-orange-300 transition">
-              <span className="flex items-center gap-1.5 text-[11px] font-semibold text-stone-700">
-                <Upload size={13} className="text-stone-500" />
+            <label className="block rounded-xl border border-dashed border-[#D4D4D8] bg-white px-2.5 py-2 cursor-pointer hover:border-orange-300 transition">
+              <span className="flex items-center gap-1.5 text-[11px] font-semibold text-[#555555]">
+                <Upload size={13} className="text-[#6B6B6B]" />
                 <span className="truncate">{jdFile ? jdFile.name : "Upload JD (optional)"}</span>
               </span>
               <input
@@ -233,7 +233,7 @@ export default function ResumeJdPanel({
             value={jdText}
             onChange={(e) => setJdText(e.target.value)}
             placeholder="Or paste the target job description here (requirements, responsibilities, preferred skills)..."
-            className="w-full rounded-xl border border-stone-200 bg-white px-2.5 py-2 text-xs text-stone-800 placeholder:text-stone-400 outline-none focus:border-orange-500"
+            className="w-full rounded-xl border border-[#E5E5E5] bg-white px-2.5 py-2 text-xs text-[#111111] placeholder:text-[#6B6B6B] outline-none focus:border-orange-500"
           />
 
           <div className="flex flex-wrap items-center gap-2">
@@ -241,7 +241,7 @@ export default function ResumeJdPanel({
               type="button"
               onClick={handleAnalyze}
               disabled={loading || deleting}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-3 py-1.5 text-[11px] font-bold text-white transition disabled:opacity-50 cursor-pointer"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-[#FF6B2C] hover:bg-[#C2410C] px-3 py-1.5 text-[11px] font-bold text-white transition disabled:opacity-50 cursor-pointer"
             >
               {loading ? <Loader2 size={13} className="animate-spin" /> : <CheckCircle2 size={13} />}
               <span>{loading ? "Analyzing..." : profile ? "Update Analysis" : "Analyze & Personalize"}</span>
@@ -252,7 +252,7 @@ export default function ResumeJdPanel({
                 type="button"
                 onClick={handleDelete}
                 disabled={loading || deleting}
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-stone-300 bg-white hover:border-rose-300 hover:text-rose-700 px-3 py-1.5 text-[11px] font-semibold text-stone-700 transition disabled:opacity-50 cursor-pointer"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-[#D4D4D8] bg-white hover:border-rose-300 hover:text-rose-700 px-3 py-1.5 text-[11px] font-semibold text-[#555555] transition disabled:opacity-50 cursor-pointer"
               >
                 {deleting ? <Loader2 size={13} className="animate-spin" /> : <Trash2 size={13} />}
                 <span>Delete Resume Data</span>
@@ -272,13 +272,13 @@ export default function ResumeJdPanel({
           )}
 
           {profile && summary && (
-            <div className="rounded-xl border border-stone-200 bg-white p-2.5 space-y-2">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-2.5 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                <span className="font-bold text-stone-800">
+                <span className="font-bold text-[#111111]">
                   Target: {profile.blueprint?.targetRole || "Role"}
                 </span>
                 {hasUploadedResume && (
-                  <span className="font-mono text-stone-600">
+                  <span className="font-mono text-[#555555]">
                     {summary.evidenceFoundCount} matched · {summary.needsValidationCount} validate · {summary.gapCount} gap(s)
                   </span>
                 )}
@@ -288,7 +288,7 @@ export default function ResumeJdPanel({
                 <div className="overflow-x-auto">
                   <table className="w-full text-[11px] text-left border-collapse">
                     <thead>
-                      <tr className="border-b border-stone-200 text-stone-500 font-mono">
+                      <tr className="border-b border-[#E5E5E5] text-[#6B6B6B] font-mono">
                         <th className="py-1 pr-2 font-semibold">Requirement</th>
                         <th className="py-1 pr-2 font-semibold">Resume Evidence</th>
                         <th className="py-1 font-semibold">Status</th>
@@ -296,10 +296,10 @@ export default function ResumeJdPanel({
                     </thead>
                     <tbody>
                       {rows.map((r, i) => (
-                        <tr key={`${r.requirement}-${i}`} className="border-b border-stone-100 last:border-b-0">
-                          <td className="py-1 pr-2 font-medium text-stone-800">{r.requirement}</td>
-                          <td className="py-1 pr-2 text-stone-600">{r.candidateEvidence}</td>
-                          <td className="py-1 font-mono text-stone-700 whitespace-nowrap">
+                        <tr key={`${r.requirement}-${i}`} className="border-b border-[#E5E5E5] last:border-b-0">
+                          <td className="py-1 pr-2 font-medium text-[#111111]">{r.requirement}</td>
+                          <td className="py-1 pr-2 text-[#555555]">{r.candidateEvidence}</td>
+                          <td className="py-1 font-mono text-[#555555] whitespace-nowrap">
                             {r.assessment === "evidence_found"
                               ? "Evidence found"
                               : r.assessment === "needs_validation"
@@ -314,14 +314,14 @@ export default function ResumeJdPanel({
                   </table>
                 </div>
               ) : (
-                <p className="rounded-lg border border-dashed border-stone-200 bg-stone-50/70 px-2.5 py-2 text-[11px] text-stone-600 leading-snug">
+                <p className="rounded-lg border border-dashed border-[#E5E5E5] bg-[#FAFAFA] px-2.5 py-2 text-[11px] text-[#555555] leading-snug">
                   No resume uploaded yet. Upload a PDF, DOCX, or TXT resume and click{" "}
-                  <span className="font-semibold text-stone-800">Update Analysis</span> to generate the requirement-by-requirement comparison table.
+                  <span className="font-semibold text-[#111111]">Update Analysis</span> to generate the requirement-by-requirement comparison table.
                 </p>
               )}
 
               {profile.blueprint?.companyDisclaimer && (
-                <p className="text-[10px] text-stone-500">{profile.blueprint.companyDisclaimer}</p>
+                <p className="text-[10px] text-[#6B6B6B]">{profile.blueprint.companyDisclaimer}</p>
               )}
             </div>
           )}

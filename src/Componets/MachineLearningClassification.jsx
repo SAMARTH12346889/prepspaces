@@ -271,13 +271,13 @@ export default function MachineLearningClassification() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col antialiased selection:bg-[#f97316] selection:text-white pb-24">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col antialiased selection:bg-[#FF6B2C] selection:text-white pb-24">
       {/* Top Module Navigation */}
       <ModuleNav track="machine-learning" currentModuleId="classification" />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
         {/* Module Header Badge & Title */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 mb-4">
             <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider flex items-center gap-1.5">
               <Sparkles size={12} className="text-orange-600" />
@@ -288,21 +288,21 @@ export default function MachineLearningClassification() {
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#18181b] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#111111] tracking-tight">
             Module 7 &mdash; Classification &amp; Logistic Regression
           </h1>
-          <p className="mt-3 text-sm sm:text-base md:text-lg leading-relaxed text-stone-600 max-w-4xl">
+          <p className="mt-3 text-sm sm:text-base md:text-lg leading-relaxed text-[#555555] max-w-4xl">
             Master discrete category prediction in machine learning. Derive logistic regression and the sigmoid function, interpret odds ratios and log-odds, establish linear decision boundaries, evaluate probability quality using log-loss and cross-entropy, deploy Softmax, One-vs-Rest, and One-vs-One multiclass architectures, calibrate decision thresholds, conquer the accuracy paradox with class weighting and leak-free SMOTE pipelines, and execute end-to-end classification projects.
           </p>
 
           {/* Mode Switcher Tabs */}
-          <div className="mt-8 flex items-center gap-3 border-t border-stone-200 pt-6">
+          <div className="mt-8 flex items-center gap-3 border-t border-[#E5E5E5] pt-6">
             <button
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "curriculum"
                   ? "bg-orange-600 text-white shadow-xs"
-                  : "bg-stone-100 hover:bg-stone-200 text-stone-700"
+                  : "bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555]"
               }`}
             >
               <BookOpen size={16} />
@@ -314,7 +314,7 @@ export default function MachineLearningClassification() {
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "workbench"
                   ? "bg-orange-600 text-white shadow-xs"
-                  : "bg-stone-100 hover:bg-stone-200 text-stone-700"
+                  : "bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555]"
               }`}
             >
               <Terminal size={16} />
@@ -333,13 +333,13 @@ export default function MachineLearningClassification() {
         {activeTab === "workbench" && (
           <div className="space-y-8">
             {/* Workbench Navigation Pills */}
-            <div className="flex flex-wrap gap-2 p-1.5 bg-stone-200/70 rounded-2xl w-fit">
+            <div className="flex flex-wrap gap-2 p-1.5 bg-[#E5E5E5]/70 rounded-2xl w-fit">
               <button
                 onClick={() => setActiveWorkbenchTab("sigmoid_simulator")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "sigmoid_simulator"
-                    ? "bg-white text-stone-900 shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <Sliders size={15} />
@@ -350,8 +350,8 @@ export default function MachineLearningClassification() {
                 onClick={() => setActiveWorkbenchTab("softmax_calc")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "softmax_calc"
-                    ? "bg-white text-stone-900 shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <PieChart size={15} />
@@ -362,8 +362,8 @@ export default function MachineLearningClassification() {
                 onClick={() => setActiveWorkbenchTab("confusion_matrix")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "confusion_matrix"
-                    ? "bg-white text-stone-900 shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <Table size={15} />
@@ -374,8 +374,8 @@ export default function MachineLearningClassification() {
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-white text-stone-900 shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111111] shadow-xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <HelpCircle size={15} />
@@ -385,22 +385,22 @@ export default function MachineLearningClassification() {
 
             {/* LAB 1: SIGMOID & THRESHOLD SIMULATOR */}
             {activeWorkbenchTab === "sigmoid_simulator" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
                 <div>
                   <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
                     Interactive Workbench 01
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b] tracking-tight mt-2">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight mt-2">
                     Sigmoid Function &amp; Classification Threshold Simulator
                   </h2>
-                  <p className="text-stone-600 text-xs sm:text-sm mt-1">
+                  <p className="text-[#555555] text-xs sm:text-sm mt-1">
                     Adjust intercept β₀, feature weight β₁, input feature x, and the decision threshold to observe the linear score z, sigmoid probability σ(z), log-odds, and final class prediction.
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-4 p-5 rounded-2xl bg-stone-50 border border-stone-200">
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4 p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div>
-                    <label className="text-xs font-mono text-stone-600 font-bold block mb-1">
+                    <label className="text-xs font-mono text-[#555555] font-bold block mb-1">
                       Intercept (β₀): <span className="text-orange-700">{beta0}</span>
                     </label>
                     <input
@@ -415,7 +415,7 @@ export default function MachineLearningClassification() {
                   </div>
 
                   <div>
-                    <label className="text-xs font-mono text-stone-600 font-bold block mb-1">
+                    <label className="text-xs font-mono text-[#555555] font-bold block mb-1">
                       Weight (β₁): <span className="text-orange-700">{beta1}</span>
                     </label>
                     <input
@@ -430,7 +430,7 @@ export default function MachineLearningClassification() {
                   </div>
 
                   <div>
-                    <label className="text-xs font-mono text-stone-600 font-bold block mb-1">
+                    <label className="text-xs font-mono text-[#555555] font-bold block mb-1">
                       Input Feature (x): <span className="text-orange-700">{featureX}</span>
                     </label>
                     <input
@@ -445,7 +445,7 @@ export default function MachineLearningClassification() {
                   </div>
 
                   <div>
-                    <label className="text-xs font-mono text-stone-600 font-bold block mb-1">
+                    <label className="text-xs font-mono text-[#555555] font-bold block mb-1">
                       Decision Threshold: <span className="text-orange-700">{threshold}</span>
                     </label>
                     <input
@@ -461,25 +461,25 @@ export default function MachineLearningClassification() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-mono text-stone-500 uppercase">Linear Score (z)</span>
-                    <div className="text-2xl font-black font-mono text-stone-900 mt-1">{sigmoidMetrics.z}</div>
-                    <div className="text-[11px] text-stone-500 mt-1">z = {beta0} + ({beta1} &middot; {featureX})</div>
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-mono text-[#6B6B6B] uppercase">Linear Score (z)</span>
+                    <div className="text-2xl font-black font-mono text-[#111111] mt-1">{sigmoidMetrics.z}</div>
+                    <div className="text-[11px] text-[#6B6B6B] mt-1">z = {beta0} + ({beta1} &middot; {featureX})</div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-mono text-stone-500 uppercase">Probability P(y=1)</span>
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-mono text-[#6B6B6B] uppercase">Probability P(y=1)</span>
                     <div className="text-2xl font-black font-mono text-orange-700 mt-1">{sigmoidMetrics.prob}</div>
-                    <div className="text-[11px] text-stone-500 mt-1">σ(z) = {sigmoidMetrics.probPercent}%</div>
+                    <div className="text-[11px] text-[#6B6B6B] mt-1">σ(z) = {sigmoidMetrics.probPercent}%</div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <span className="text-xs font-mono text-stone-500 uppercase">Odds &amp; Log-Odds</span>
-                    <div className="text-2xl font-black font-mono text-stone-900 mt-1">{sigmoidMetrics.odds} : 1</div>
-                    <div className="text-[11px] text-stone-500 mt-1">Logit = {sigmoidMetrics.logOdds}</div>
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="text-xs font-mono text-[#6B6B6B] uppercase">Odds &amp; Log-Odds</span>
+                    <div className="text-2xl font-black font-mono text-[#111111] mt-1">{sigmoidMetrics.odds} : 1</div>
+                    <div className="text-[11px] text-[#6B6B6B] mt-1">Logit = {sigmoidMetrics.logOdds}</div>
                   </div>
 
-                  <div className={`p-4 rounded-2xl border ${sigmoidMetrics.prediction === 1 ? "bg-emerald-50 border-emerald-200 text-emerald-950" : "bg-stone-50 border-stone-200 text-stone-950"}`}>
+                  <div className={`p-4 rounded-2xl border ${sigmoidMetrics.prediction === 1 ? "bg-emerald-50 border-emerald-200 text-emerald-950" : "bg-[#FAFAFA] border-[#E5E5E5] text-[#111111]"}`}>
                     <span className="text-xs font-mono uppercase font-bold">Predicted Class</span>
                     <div className="text-xl font-black font-mono mt-1">{sigmoidMetrics.label}</div>
                     <div className="text-[11px] mt-1">Cutoff: {sigmoidMetrics.prob} {sigmoidMetrics.prediction === 1 ? "≥" : "<"} {threshold}</div>
@@ -487,13 +487,13 @@ export default function MachineLearningClassification() {
                 </div>
 
                 {/* Visual Probability Bar */}
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                  <div className="flex justify-between text-xs font-mono text-stone-600 mb-1.5">
+                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="flex justify-between text-xs font-mono text-[#555555] mb-1.5">
                     <span>Negative Region (Class 0)</span>
                     <span>Threshold: {threshold}</span>
                     <span>Positive Region (Class 1)</span>
                   </div>
-                  <div className="w-full h-6 bg-stone-200 rounded-full relative overflow-hidden">
+                  <div className="w-full h-6 bg-[#E5E5E5] rounded-full relative overflow-hidden">
                     <div
                       className="h-full bg-orange-600 transition-all duration-300"
                       style={{ width: `${sigmoidMetrics.probPercent}%` }}
@@ -509,56 +509,56 @@ export default function MachineLearningClassification() {
 
             {/* LAB 2: 3-CLASS SOFTMAX CALCULATOR */}
             {activeWorkbenchTab === "softmax_calc" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
                 <div>
                   <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
                     Interactive Workbench 02
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#18181b] tracking-tight mt-2">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight mt-2">
                     3-Class Softmax Probability Normalizer
                   </h2>
-                  <p className="text-stone-600 text-xs sm:text-sm mt-1">
+                  <p className="text-[#555555] text-xs sm:text-sm mt-1">
                     Input raw class scores (logits) to observe exponentiation e^z, the normalization denominator, and the final normalized multiclass probability distribution.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <label className="text-xs font-mono font-bold text-stone-700 block mb-2">Class 1: Cat Score (z₁)</label>
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <label className="text-xs font-mono font-bold text-[#555555] block mb-2">Class 1: Cat Score (z₁)</label>
                     <input
                       type="number"
                       step="0.1"
                       value={logitCat}
                       onChange={(e) => setLogitCat(parseFloat(e.target.value) || 0)}
-                      className="w-full p-2.5 rounded-xl border border-stone-300 font-mono text-sm bg-white"
+                      className="w-full p-2.5 rounded-xl border border-[#D4D4D8] font-mono text-sm bg-white"
                     />
-                    <div className="mt-2 text-xs font-mono text-stone-500">e^(z₁) = {softmaxMetrics.catExp}</div>
+                    <div className="mt-2 text-xs font-mono text-[#6B6B6B]">e^(z₁) = {softmaxMetrics.catExp}</div>
                     <div className="mt-2 text-lg font-black font-mono text-orange-700">{softmaxMetrics.catProb}%</div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <label className="text-xs font-mono font-bold text-stone-700 block mb-2">Class 2: Dog Score (z₂)</label>
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <label className="text-xs font-mono font-bold text-[#555555] block mb-2">Class 2: Dog Score (z₂)</label>
                     <input
                       type="number"
                       step="0.1"
                       value={logitDog}
                       onChange={(e) => setLogitDog(parseFloat(e.target.value) || 0)}
-                      className="w-full p-2.5 rounded-xl border border-stone-300 font-mono text-sm bg-white"
+                      className="w-full p-2.5 rounded-xl border border-[#D4D4D8] font-mono text-sm bg-white"
                     />
-                    <div className="mt-2 text-xs font-mono text-stone-500">e^(z₂) = {softmaxMetrics.dogExp}</div>
+                    <div className="mt-2 text-xs font-mono text-[#6B6B6B]">e^(z₂) = {softmaxMetrics.dogExp}</div>
                     <div className="mt-2 text-lg font-black font-mono text-orange-700">{softmaxMetrics.dogProb}%</div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                    <label className="text-xs font-mono font-bold text-stone-700 block mb-2">Class 3: Bird Score (z₃)</label>
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <label className="text-xs font-mono font-bold text-[#555555] block mb-2">Class 3: Bird Score (z₃)</label>
                     <input
                       type="number"
                       step="0.1"
                       value={logitBird}
                       onChange={(e) => setLogitBird(parseFloat(e.target.value) || 0)}
-                      className="w-full p-2.5 rounded-xl border border-stone-300 font-mono text-sm bg-white"
+                      className="w-full p-2.5 rounded-xl border border-[#D4D4D8] font-mono text-sm bg-white"
                     />
-                    <div className="mt-2 text-xs font-mono text-stone-500">e^(z₃) = {softmaxMetrics.birdExp}</div>
+                    <div className="mt-2 text-xs font-mono text-[#6B6B6B]">e^(z₃) = {softmaxMetrics.birdExp}</div>
                     <div className="mt-2 text-lg font-black font-mono text-orange-700">{softmaxMetrics.birdProb}%</div>
                   </div>
                 </div>
@@ -578,16 +578,16 @@ export default function MachineLearningClassification() {
 
             {/* LAB 3: CONFUSION MATRIX & METRICS */}
             {activeWorkbenchTab === "confusion_matrix" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                   <div>
                     <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
                       Interactive Workbench 03
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-black text-[#18181b] tracking-tight mt-2">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight mt-2">
                       Confusion Matrix &amp; Evaluation Metrics Studio
                     </h2>
-                    <p className="text-stone-600 text-xs sm:text-sm mt-1">
+                    <p className="text-[#555555] text-xs sm:text-sm mt-1">
                       Enter raw counts or choose a scenario preset to explore how Precision, Recall, Specificity, F1, and Balanced Accuracy react.
                     </p>
                   </div>
@@ -595,13 +595,13 @@ export default function MachineLearningClassification() {
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => loadPreset("balanced")}
-                      className="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-mono text-xs font-bold cursor-pointer"
+                      className="px-3 py-1.5 rounded-xl bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555] font-mono text-xs font-bold cursor-pointer"
                     >
                       50/50 Balanced
                     </button>
                     <button
                       onClick={() => loadPreset("churn")}
-                      className="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-mono text-xs font-bold cursor-pointer"
+                      className="px-3 py-1.5 rounded-xl bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555] font-mono text-xs font-bold cursor-pointer"
                     >
                       Churn (90/10)
                     </button>
@@ -616,8 +616,8 @@ export default function MachineLearningClassification() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {/* Confusion Matrix Interactive Grid */}
-                  <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-4">
-                    <h3 className="text-xs font-mono font-bold text-stone-700 uppercase">Input Confusion Matrix Counts</h3>
+                  <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+                    <h3 className="text-xs font-mono font-bold text-[#555555] uppercase">Input Confusion Matrix Counts</h3>
                     <div className="grid grid-cols-2 gap-3">
                       <div className="p-3 bg-emerald-50/70 border border-emerald-200 rounded-xl">
                         <label className="text-[11px] font-mono text-emerald-900 font-bold block mb-1">True Negative (TN)</label>
@@ -656,35 +656,35 @@ export default function MachineLearningClassification() {
                         />
                       </div>
                     </div>
-                    <div className="text-xs font-mono text-stone-500 text-right">
+                    <div className="text-xs font-mono text-[#6B6B6B] text-right">
                       Total Evaluated Samples: <strong>{confMetrics.total.toLocaleString()}</strong>
                     </div>
                   </div>
 
                   {/* Computed Metrics */}
                   <div className="grid grid-cols-2 gap-3">
-                    <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                      <span className="text-[11px] font-mono text-stone-500 uppercase font-bold">Accuracy</span>
-                      <div className="text-xl font-black font-mono text-stone-900 mt-1">{confMetrics.accuracy}%</div>
-                      <div className="text-[10px] text-stone-500 mt-0.5">(TP + TN) / Total</div>
+                    <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <span className="text-[11px] font-mono text-[#6B6B6B] uppercase font-bold">Accuracy</span>
+                      <div className="text-xl font-black font-mono text-[#111111] mt-1">{confMetrics.accuracy}%</div>
+                      <div className="text-[10px] text-[#6B6B6B] mt-0.5">(TP + TN) / Total</div>
                     </div>
 
-                    <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                      <span className="text-[11px] font-mono text-stone-500 uppercase font-bold">Precision</span>
+                    <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <span className="text-[11px] font-mono text-[#6B6B6B] uppercase font-bold">Precision</span>
                       <div className="text-xl font-black font-mono text-orange-700 mt-1">{confMetrics.precision}%</div>
-                      <div className="text-[10px] text-stone-500 mt-0.5">TP / (TP + FP)</div>
+                      <div className="text-[10px] text-[#6B6B6B] mt-0.5">TP / (TP + FP)</div>
                     </div>
 
-                    <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                      <span className="text-[11px] font-mono text-stone-500 uppercase font-bold">Recall / Sensitivity</span>
+                    <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <span className="text-[11px] font-mono text-[#6B6B6B] uppercase font-bold">Recall / Sensitivity</span>
                       <div className="text-xl font-black font-mono text-orange-700 mt-1">{confMetrics.recall}%</div>
-                      <div className="text-[10px] text-stone-500 mt-0.5">TP / (TP + FN)</div>
+                      <div className="text-[10px] text-[#6B6B6B] mt-0.5">TP / (TP + FN)</div>
                     </div>
 
-                    <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                      <span className="text-[11px] font-mono text-stone-500 uppercase font-bold">Specificity</span>
-                      <div className="text-xl font-black font-mono text-stone-900 mt-1">{confMetrics.specificity}%</div>
-                      <div className="text-[10px] text-stone-500 mt-0.5">TN / (TN + FP)</div>
+                    <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <span className="text-[11px] font-mono text-[#6B6B6B] uppercase font-bold">Specificity</span>
+                      <div className="text-xl font-black font-mono text-[#111111] mt-1">{confMetrics.specificity}%</div>
+                      <div className="text-[10px] text-[#6B6B6B] mt-0.5">TN / (TN + FP)</div>
                     </div>
 
                     <div className="p-3.5 rounded-xl bg-orange-50 border border-orange-200">
@@ -693,10 +693,10 @@ export default function MachineLearningClassification() {
                       <div className="text-[10px] text-orange-800 mt-0.5">Harmonic Mean</div>
                     </div>
 
-                    <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                      <span className="text-[11px] font-mono text-stone-500 uppercase font-bold">Balanced Accuracy</span>
-                      <div className="text-xl font-black font-mono text-stone-900 mt-1">{confMetrics.balancedAcc}%</div>
-                      <div className="text-[10px] text-stone-500 mt-0.5">(Sensitivity + Specificity) / 2</div>
+                    <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <span className="text-[11px] font-mono text-[#6B6B6B] uppercase font-bold">Balanced Accuracy</span>
+                      <div className="text-xl font-black font-mono text-[#111111] mt-1">{confMetrics.balancedAcc}%</div>
+                      <div className="text-[10px] text-[#6B6B6B] mt-0.5">(Sensitivity + Specificity) / 2</div>
                     </div>
                   </div>
                 </div>
@@ -705,22 +705,22 @@ export default function MachineLearningClassification() {
 
             {/* LAB 4: KNOWLEDGE EXAM */}
             {activeWorkbenchTab === "quiz" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs space-y-8">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-8">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                   <div>
                     <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
                       Module Assessment
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-black text-[#18181b] tracking-tight mt-2">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight mt-2">
                       Module 7 Knowledge Check &mdash; 10 Questions
                     </h2>
-                    <p className="text-stone-600 text-xs sm:text-sm mt-1">
+                    <p className="text-[#555555] text-xs sm:text-sm mt-1">
                       Test your understanding of classification taxonomy, sigmoid mechanics, odds ratios, log-loss, softmax, OvR/OvO, threshold tuning, and imbalanced learning.
                     </p>
                   </div>
 
                   <div className="flex items-center gap-3">
-                    <span className="text-xs font-mono font-bold text-stone-600">
+                    <span className="text-xs font-mono font-bold text-[#555555]">
                       Answered: {Object.keys(selectedAnswers).length} / {quizQuestions.length}
                     </span>
                     {quizSubmitted && (
@@ -744,7 +744,7 @@ export default function MachineLearningClassification() {
                             ? isCorrect
                               ? "bg-emerald-50/50 border-emerald-200"
                               : "bg-rose-50/50 border-rose-200"
-                            : "bg-stone-50 border-stone-200"
+                            : "bg-[#FAFAFA] border-[#E5E5E5]"
                         }`}
                       >
                         <div className="flex items-start gap-3">
@@ -752,7 +752,7 @@ export default function MachineLearningClassification() {
                             Q{q.id}.
                           </span>
                           <div className="flex-1">
-                            <h3 className="text-sm font-bold text-[#18181b]">{q.question}</h3>
+                            <h3 className="text-sm font-bold text-[#111111]">{q.question}</h3>
 
                             <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
                               {q.options.map((opt, optIdx) => {
@@ -763,8 +763,8 @@ export default function MachineLearningClassification() {
                                     onClick={() => handleSelectOption(q.id, optIdx)}
                                     className={`p-3 rounded-xl text-left text-xs font-medium transition-all cursor-pointer flex items-center justify-between ${
                                       selected
-                                        ? "bg-stone-900 text-white font-bold"
-                                        : "bg-white hover:bg-stone-100 text-stone-700 border border-stone-200"
+                                        ? "bg-[#111111] text-white font-bold"
+                                        : "bg-white hover:bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]"
                                     }`}
                                   >
                                     <span>{opt}</span>
@@ -777,7 +777,7 @@ export default function MachineLearningClassification() {
                             </div>
 
                             {quizSubmitted && (
-                              <div className="mt-3 p-3 rounded-xl bg-white/80 border border-stone-200 text-xs text-stone-700">
+                              <div className="mt-3 p-3 rounded-xl bg-white/80 border border-[#E5E5E5] text-xs text-[#555555]">
                                 <strong>Explanation:</strong> {q.explanation}
                               </div>
                             )}
@@ -788,7 +788,7 @@ export default function MachineLearningClassification() {
                   })}
                 </div>
 
-                <div className="flex items-center gap-3 pt-4 border-t border-stone-200">
+                <div className="flex items-center gap-3 pt-4 border-t border-[#E5E5E5]">
                   <button
                     onClick={() => setQuizSubmitted(true)}
                     className="px-6 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm cursor-pointer shadow-xs transition-colors"
@@ -801,7 +801,7 @@ export default function MachineLearningClassification() {
                       setSelectedAnswers({});
                       setQuizSubmitted(false);
                     }}
-                    className="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-xs sm:text-sm cursor-pointer transition-colors"
+                    className="px-4 py-2.5 rounded-xl bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555] font-bold text-xs sm:text-sm cursor-pointer transition-colors"
                   >
                     Clear All
                   </button>
@@ -812,10 +812,10 @@ export default function MachineLearningClassification() {
         )}
 
         {/* Bottom Nav: Previous Module / Next Step */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/machine-learning/advanced-regression")}
-            className="flex items-center gap-2 text-stone-600 hover:text-stone-900 font-bold text-xs sm:text-sm cursor-pointer"
+            className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 6 &mdash; Advanced Regression &amp; Regularization</span>

@@ -228,7 +228,7 @@ export default function SystemDesignMessaging() {
     return <ModuleErrorState track="system-design" currentModuleId="messaging" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] antialiased selection:bg-[#f97316] selection:text-white pb-24">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white pb-24">
       {/* Ambient background lighting */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute top-12 left-1/4 w-96 h-96 bg-orange-500/[0.04] rounded-full blur-[140px]" />
@@ -243,17 +243,17 @@ return (
         />
 
         {/* Hero Section */}
-        <div className="mb-8 rounded-3xl border border-[#e7e3da] bg-white/90 p-6 sm:p-8 backdrop-blur-xl shadow-xs">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e7e3da] pb-6">
+        <div className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8  shadow-xs">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-6">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-orange-50 px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-orange-700 mb-2">
-                <Radio size={13} className="text-[#f97316]" />
+                <Radio size={13} className="text-[#FF6B2C]" />
                 <span>System Design Masterclass · Module 12</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-stone-900">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#111111]">
                 Message Queues, Event-Driven Architecture &amp; Stream Processing
               </h1>
-              <p className="mt-2 max-w-3xl text-xs sm:text-sm text-stone-600 leading-relaxed">
+              <p className="mt-2 max-w-3xl text-xs sm:text-sm text-[#555555] leading-relaxed">
                 Building systems that do not need to wait. Decouple synchronous request chains using competing-consumer
                 queues, Kafka partitioned event logs, Debezium transactional outboxes, idempotent deduplication,
                 and Apache Flink stateful stream processing.
@@ -262,7 +262,7 @@ return (
 
             {/* Quick Metadata Pill */}
             <div className="flex flex-wrap gap-2 text-xs font-mono">
-              <span className="px-3 py-1.5 rounded-xl bg-[#faf8f4] border border-stone-200 font-bold text-stone-700">
+              <span className="px-3 py-1.5 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] font-bold text-[#555555]">
                 Duration: 3 Weeks (40–50 hrs)
               </span>
               <span className="px-3 py-1.5 rounded-xl bg-orange-50 border border-orange-200 font-bold text-orange-700">
@@ -273,41 +273,41 @@ return (
 
           {/* Quick Stats Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6">
-            <div className="p-3 rounded-2xl border border-stone-200 bg-[#faf8f4]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">
+            <div className="p-3 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+              <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">
                 Delivery Semantics
               </span>
-              <span className="text-sm font-bold text-stone-900 mt-0.5 block">At-Least-Once</span>
-              <span className="text-[11px] text-stone-500">Paired with Idempotency</span>
+              <span className="text-sm font-bold text-[#111111] mt-0.5 block">At-Least-Once</span>
+              <span className="text-[11px] text-[#6B6B6B]">Paired with Idempotency</span>
             </div>
-            <div className="p-3 rounded-2xl border border-stone-200 bg-[#faf8f4]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">
+            <div className="p-3 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+              <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">
                 Dual-Write Defense
               </span>
-              <span className="text-sm font-bold text-stone-900 mt-0.5 block">Transactional Outbox</span>
-              <span className="text-[11px] text-stone-500">Atomic WAL + CDC Relay</span>
+              <span className="text-sm font-bold text-[#111111] mt-0.5 block">Transactional Outbox</span>
+              <span className="text-[11px] text-[#6B6B6B]">Atomic WAL + CDC Relay</span>
             </div>
-            <div className="p-3 rounded-2xl border border-stone-200 bg-[#faf8f4]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">
+            <div className="p-3 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+              <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">
                 Partition Sizing
               </span>
-              <span className="text-sm font-bold text-stone-900 mt-0.5 block">\(C \leq P\) Invariant</span>
-              <span className="text-[11px] text-stone-500">Ordered by Entity Key</span>
+              <span className="text-sm font-bold text-[#111111] mt-0.5 block">\(C \leq P\) Invariant</span>
+              <span className="text-[11px] text-[#6B6B6B]">Ordered by Entity Key</span>
             </div>
-            <div className="p-3 rounded-2xl border border-stone-200 bg-[#faf8f4]">
-              <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block">
+            <div className="p-3 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+              <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">
                 Backpressure Math
               </span>
-              <span className="text-sm font-bold text-stone-900 mt-0.5 block">
+              <span className="text-sm font-bold text-[#111111] mt-0.5 block">
                 B_(t+1) = B_t + Δ
               </span>
-              <span className="text-[11px] text-stone-500">DLQ &amp; Bounded Retries</span>
+              <span className="text-[11px] text-[#6B6B6B]">DLQ &amp; Bounded Retries</span>
             </div>
           </div>
         </div>
 
         {/* Navigation Tabs Bar */}
-        <div className="mb-8 flex items-center gap-1.5 overflow-x-auto rounded-2xl border border-[#e7e3da] bg-white/80 p-1.5 shadow-2xs backdrop-blur-md">
+        <div className="mb-8 flex items-center gap-1.5 overflow-x-auto rounded-2xl border border-[#E5E5E5] bg-white/80 p-1.5 shadow-2xs ">
           {[
             { id: "curriculum", label: "Curriculum & Lessons", icon: BookOpen },
             { id: "simulators", label: "Interactive Simulators", icon: Zap },
@@ -325,8 +325,8 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
+                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    : "text-[#555555] hover:bg-[#F4F4F5] hover:text-[#111111]"
                 }`}
               >
                 <Icon size={14} />
@@ -342,9 +342,9 @@ return (
         {activeTab === "curriculum" && (
           <div className="space-y-8">
             {/* Week Selection Ribbon */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e7e3da] pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold text-stone-400 uppercase tracking-wide">
+                <span className="text-xs font-mono font-bold text-neutral-400 uppercase tracking-wide">
                   Study Timeline:
                 </span>
                 {[
@@ -358,8 +358,8 @@ return (
                     onClick={() => setActiveWeek(w.week)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                       activeWeek === w.week
-                        ? "bg-stone-900 text-white"
-                        : "border border-stone-200 bg-white text-stone-600 hover:bg-stone-50"
+                        ? "bg-[#111111] text-white"
+                        : "border border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
                     }`}
                   >
                     Week {w.week}
@@ -379,24 +379,24 @@ return (
             {activeWeek === 1 && (
               <div className="space-y-6">
                 {/* Lesson 12.1 */}
-                <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
                   <div className="flex items-center justify-between gap-3 mb-3">
                     <span className="text-xs font-mono font-bold text-orange-600">
                       Lesson 12.1 · Communication Paradigms
                     </span>
-                    <span className="px-2.5 py-1 rounded-full bg-stone-100 text-[11px] font-mono text-stone-600 font-semibold">
+                    <span className="px-2.5 py-1 rounded-full bg-[#F4F4F5] text-[11px] font-mono text-[#555555] font-semibold">
                       Sync vs Async
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mb-3">
+                  <h3 className="text-xl font-bold text-[#111111] mb-3">
                     Building Systems That Do Not Wait: Synchronous vs. Asynchronous Workflows
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">
+                  <p className="text-xs sm:text-sm text-[#555555] leading-relaxed mb-4">
                     In a synchronous request chain, if Candidate completes an interview, the Interview API must wait
                     for Database commit, Report Service computation (15s), Analytics update, and Notification sending.
                     If any downstream component is slow or down, the entire user-facing request times out.
                   </p>
-                  <p className="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">
+                  <p className="text-xs sm:text-sm text-[#555555] leading-relaxed mb-4">
                     Asynchronous messaging splits work: the Interview API performs essential work, writes the state,
                     publishes an event, and immediately returns <em>"Interview Submitted"</em>. Background workers handle
                     reporting and notifications independently.
@@ -405,32 +405,32 @@ return (
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs sm:text-sm border-collapse">
                       <thead>
-                        <tr className="border-b border-[#e7e3da] bg-[#faf8f4]">
-                          <th className="p-3 font-bold text-stone-900">Workload</th>
-                          <th className="p-3 font-bold text-stone-900">Recommended Approach</th>
-                          <th className="p-3 font-bold text-stone-900">Engineering Rationale</th>
+                        <tr className="border-b border-[#E5E5E5] bg-[#faf8f4]">
+                          <th className="p-3 font-bold text-[#111111]">Workload</th>
+                          <th className="p-3 font-bold text-[#111111]">Recommended Approach</th>
+                          <th className="p-3 font-bold text-[#111111]">Engineering Rationale</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-100">
+                      <tbody className="divide-y divide-[#E5E5E5]">
                         <tr>
-                          <td className="p-3 font-semibold text-stone-800">User Login &amp; Auth</td>
-                          <td className="p-3 font-mono text-stone-700">Synchronous</td>
-                          <td className="p-3 text-stone-600">User cannot proceed without immediate token</td>
+                          <td className="p-3 font-semibold text-[#111111]">User Login &amp; Auth</td>
+                          <td className="p-3 font-mono text-[#555555]">Synchronous</td>
+                          <td className="p-3 text-[#555555]">User cannot proceed without immediate token</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold text-stone-800">Save Interview Answer</td>
-                          <td className="p-3 font-mono text-stone-700">Synchronous DB commit</td>
-                          <td className="p-3 text-stone-600">Durable persistence confirmation required</td>
+                          <td className="p-3 font-semibold text-[#111111]">Save Interview Answer</td>
+                          <td className="p-3 font-mono text-[#555555]">Synchronous DB commit</td>
+                          <td className="p-3 text-[#555555]">Durable persistence confirmation required</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold text-stone-800">Generate 15-Page PDF Report</td>
+                          <td className="p-3 font-semibold text-[#111111]">Generate 15-Page PDF Report</td>
                           <td className="p-3 font-mono text-orange-600 font-bold">Asynchronous Queue</td>
-                          <td className="p-3 text-stone-600">Heavy CPU load, should not block HTTP response</td>
+                          <td className="p-3 text-[#555555]">Heavy CPU load, should not block HTTP response</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-semibold text-stone-800">Send Email &amp; SMS Alert</td>
+                          <td className="p-3 font-semibold text-[#111111]">Send Email &amp; SMS Alert</td>
                           <td className="p-3 font-mono text-orange-600 font-bold">Asynchronous Queue</td>
-                          <td className="p-3 text-stone-600">Third-party provider latency and transient retries</td>
+                          <td className="p-3 text-[#555555]">Third-party provider latency and transient retries</td>
                         </tr>
                       </tbody>
                     </table>
@@ -438,56 +438,56 @@ return (
                 </div>
 
                 {/* Lesson 12.3: Queue vs PubSub vs Stream */}
-                <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
                   <div className="flex items-center justify-between gap-3 mb-3">
                     <span className="text-xs font-mono font-bold text-orange-600">
                       Lesson 12.3 · Taxonomy of Messaging
                     </span>
-                    <span className="px-2.5 py-1 rounded-full bg-stone-100 text-[11px] font-mono text-stone-600 font-semibold">
+                    <span className="px-2.5 py-1 rounded-full bg-[#F4F4F5] text-[11px] font-mono text-[#555555] font-semibold">
                       Architectural Models
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mb-3">
+                  <h3 className="text-xl font-bold text-[#111111] mb-3">
                     Message Queue vs. Publish/Subscribe vs. Retained Event Stream
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-                    <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4] flex flex-col justify-between">
+                    <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] flex flex-col justify-between">
                       <div>
                         <div className="font-mono text-[10px] font-bold text-orange-600 mb-1">Model 1</div>
-                        <h4 className="font-bold text-stone-900 text-sm mb-1.5">Work Queue (Destructive)</h4>
-                        <p className="text-stone-600 mb-2">
+                        <h4 className="font-bold text-[#111111] text-sm mb-1.5">Work Queue (Destructive)</h4>
+                        <p className="text-[#555555] mb-2">
                           Competing worker pool reads from a shared queue. Once processed and acknowledged, the message is deleted.
                         </p>
                       </div>
-                      <span className="font-mono text-[11px] text-stone-500">Tech: RabbitMQ, Amazon SQS</span>
+                      <span className="font-mono text-[11px] text-[#6B6B6B]">Tech: RabbitMQ, Amazon SQS</span>
                     </div>
 
-                    <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4] flex flex-col justify-between">
+                    <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] flex flex-col justify-between">
                       <div>
                         <div className="font-mono text-[10px] font-bold text-orange-600 mb-1">Model 2</div>
-                        <h4 className="font-bold text-stone-900 text-sm mb-1.5">Publish/Subscribe (Fan-Out)</h4>
-                        <p className="text-stone-600 mb-2">
+                        <h4 className="font-bold text-[#111111] text-sm mb-1.5">Publish/Subscribe (Fan-Out)</h4>
+                        <p className="text-[#555555] mb-2">
                           Producers publish to topics. Multiple independent subscriber groups each receive a copy of matching messages.
                         </p>
                       </div>
-                      <span className="font-mono text-[11px] text-stone-500">Tech: Google Cloud Pub/Sub, SNS</span>
+                      <span className="font-mono text-[11px] text-[#6B6B6B]">Tech: Google Cloud Pub/Sub, SNS</span>
                     </div>
 
-                    <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4] flex flex-col justify-between">
+                    <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] flex flex-col justify-between">
                       <div>
                         <div className="font-mono text-[10px] font-bold text-orange-600 mb-1">Model 3</div>
-                        <h4 className="font-bold text-stone-900 text-sm mb-1.5">Retained Event Stream (Log)</h4>
-                        <p className="text-stone-600 mb-2">
+                        <h4 className="font-bold text-[#111111] text-sm mb-1.5">Retained Event Stream (Log)</h4>
+                        <p className="text-[#555555] mb-2">
                           Append-only partitioned commit log. Events are retained by time/size policy, allowing multiple consumers to replay from offset.
                         </p>
                       </div>
-                      <span className="font-mono text-[11px] text-stone-500">Tech: Apache Kafka, Redpanda</span>
+                      <span className="font-mono text-[11px] text-[#6B6B6B]">Tech: Apache Kafka, Redpanda</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Lesson 12.5 & Diagram 2 */}
-                <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
                   <div className="flex items-center justify-between gap-3 mb-3">
                     <span className="text-xs font-mono font-bold text-orange-600">
                       Lesson 12.5 · Apache Kafka Architecture
@@ -496,10 +496,10 @@ return (
                       Partitions &amp; Consumers
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mb-3">
+                  <h3 className="text-xl font-bold text-[#111111] mb-3">
                     Kafka Topics, Partitions, Ordering Keys &amp; Consumer Groups
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">
+                  <p className="text-xs sm:text-sm text-[#555555] leading-relaxed mb-4">
                     In Kafka, ordering is strictly guaranteed <strong>only within a single partition</strong>.
                     Using an entity key (e.g. <code>interviewId</code>) ensures all events for that interview land in the same partition.
                   </p>
@@ -508,8 +508,8 @@ return (
                     <KafkaPartitionsDiagram />
                   </div>
 
-                  <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4] text-xs sm:text-sm text-stone-700">
-                    <strong className="text-stone-900 block mb-1">Kafka vs RabbitMQ Rule of Thumb:</strong>
+                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] text-xs sm:text-sm text-[#555555]">
+                    <strong className="text-[#111111] block mb-1">Kafka vs RabbitMQ Rule of Thumb:</strong>
                     Choose <strong>RabbitMQ</strong> when you need complex exchange routing, per-message acknowledgements, or simple task queues.
                     Choose <strong>Kafka</strong> when you need durable event retention, event replay, independent multi-subscriber consumption, and partitioned throughput scaling.
                   </div>
@@ -521,40 +521,40 @@ return (
             {activeWeek === 2 && (
               <div className="space-y-6">
                 {/* Lesson 12.6: Delivery Guarantees */}
-                <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
                   <div className="flex items-center justify-between gap-3 mb-3">
                     <span className="text-xs font-mono font-bold text-orange-600">
                       Lesson 12.6 · Distributed Delivery Semantics
                     </span>
-                    <span className="px-2.5 py-1 rounded-full bg-stone-100 text-[11px] font-mono text-stone-600 font-semibold">
+                    <span className="px-2.5 py-1 rounded-full bg-[#F4F4F5] text-[11px] font-mono text-[#555555] font-semibold">
                       At-Least-Once
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mb-3">
+                  <h3 className="text-xl font-bold text-[#111111] mb-3">
                     At-Most-Once vs. At-Least-Once vs. Exactly-Once Processing
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs mb-4">
-                    <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
-                      <strong className="text-stone-900 block mb-1">At-Most-Once</strong>
-                      <p className="text-stone-600 mb-2">Message is fired with no retries. If worker crashes midway, the message is permanently lost.</p>
+                    <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+                      <strong className="text-[#111111] block mb-1">At-Most-Once</strong>
+                      <p className="text-[#555555] mb-2">Message is fired with no retries. If worker crashes midway, the message is permanently lost.</p>
                       <span className="text-[10px] font-bold text-amber-700">Acceptable only for noncritical metrics</span>
                     </div>
-                    <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
-                      <strong className="text-stone-900 block mb-1">At-Least-Once</strong>
-                      <p className="text-stone-600 mb-2">Broker retries until acknowledged. Risk: consumer crashes after DB write, causing duplicate redelivery.</p>
+                    <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+                      <strong className="text-[#111111] block mb-1">At-Least-Once</strong>
+                      <p className="text-[#555555] mb-2">Broker retries until acknowledged. Risk: consumer crashes after DB write, causing duplicate redelivery.</p>
                       <span className="text-[10px] font-bold text-emerald-700">Industry standard when paired with idempotency</span>
                     </div>
-                    <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
-                      <strong className="text-stone-900 block mb-1">Exactly-Once (Scoped)</strong>
-                      <p className="text-stone-600 mb-2">Guaranteed only within specific protocol boundaries (e.g. Kafka transactions, Flink 2PC checkpoints).</p>
+                    <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+                      <strong className="text-[#111111] block mb-1">Exactly-Once (Scoped)</strong>
+                      <p className="text-[#555555] mb-2">Guaranteed only within specific protocol boundaries (e.g. Kafka transactions, Flink 2PC checkpoints).</p>
                       <span className="text-[10px] font-bold text-orange-700">Cannot magically prevent external email duplicates</span>
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4] text-xs text-stone-700">
-                    <strong className="text-stone-900 block mb-1">The Idempotency Principle:</strong>
+                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] text-xs text-[#555555]">
+                    <strong className="text-[#111111] block mb-1">The Idempotency Principle:</strong>
                     Maintain an atomic deduplication table:
-                    <pre className="mt-2 p-3 rounded-xl bg-stone-900 text-stone-100 font-mono text-[11px] overflow-x-auto">
+                    <pre className="mt-2 p-3 rounded-xl bg-[#111111] text-neutral-100 font-mono text-[11px] overflow-x-auto">
 {`CREATE TABLE processed_events (
   consumer_name TEXT NOT NULL,
   event_id TEXT NOT NULL,
@@ -566,7 +566,7 @@ return (
                 </div>
 
                 {/* Lesson 12.7 & Diagram 1 */}
-                <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
                   <div className="flex items-center justify-between gap-3 mb-3">
                     <span className="text-xs font-mono font-bold text-orange-600">
                       Lesson 12.7 · Consistency Boundaries
@@ -575,10 +575,10 @@ return (
                       Outbox Pattern
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mb-3">
+                  <h3 className="text-xl font-bold text-[#111111] mb-3">
                     The Dual-Write Problem and the Transactional Outbox
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">
+                  <p className="text-xs sm:text-sm text-[#555555] leading-relaxed mb-4">
                     Direct dual-writing (updating SQL and then publishing to Kafka) is fundamentally broken because
                     they cannot share a single atomic transaction. The Transactional Outbox pattern guarantees that the
                     business mutation and the event are recorded together in the database write-ahead log.
@@ -590,47 +590,47 @@ return (
                 </div>
 
                 {/* Lesson 12.8: Choreography vs Orchestration */}
-                <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
                   <div className="flex items-center justify-between gap-3 mb-3">
                     <span className="text-xs font-mono font-bold text-orange-600">
                       Lesson 12.8 · Workflow Architecture
                     </span>
-                    <span className="px-2.5 py-1 rounded-full bg-stone-100 text-[11px] font-mono text-stone-600 font-semibold">
+                    <span className="px-2.5 py-1 rounded-full bg-[#F4F4F5] text-[11px] font-mono text-[#555555] font-semibold">
                       Sagas &amp; Workflows
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mb-3">
+                  <h3 className="text-xl font-bold text-[#111111] mb-3">
                     Event Choreography vs. Workflow Orchestration
                   </h3>
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs sm:text-sm border-collapse">
                       <thead>
-                        <tr className="border-b border-[#e7e3da] bg-[#faf8f4]">
-                          <th className="p-3 font-bold text-stone-900">Concern</th>
-                          <th className="p-3 font-bold text-stone-900">Event Choreography</th>
-                          <th className="p-3 font-bold text-stone-900">Workflow Orchestration</th>
+                        <tr className="border-b border-[#E5E5E5] bg-[#faf8f4]">
+                          <th className="p-3 font-bold text-[#111111]">Concern</th>
+                          <th className="p-3 font-bold text-[#111111]">Event Choreography</th>
+                          <th className="p-3 font-bold text-[#111111]">Workflow Orchestration</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-100">
+                      <tbody className="divide-y divide-[#E5E5E5]">
                         <tr>
-                          <td className="p-3 font-bold text-stone-800">Flow Control</td>
-                          <td className="p-3 text-stone-600">Decentralized; services react to facts</td>
-                          <td className="p-3 text-stone-600">Central coordinator commands steps</td>
+                          <td className="p-3 font-bold text-[#111111]">Flow Control</td>
+                          <td className="p-3 text-[#555555]">Decentralized; services react to facts</td>
+                          <td className="p-3 text-[#555555]">Central coordinator commands steps</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-stone-800">Coupling</td>
-                          <td className="p-3 text-stone-600">Coupled only to event schema</td>
-                          <td className="p-3 text-stone-600">Coupled to coordinator commands</td>
+                          <td className="p-3 font-bold text-[#111111]">Coupling</td>
+                          <td className="p-3 text-[#555555]">Coupled only to event schema</td>
+                          <td className="p-3 text-[#555555]">Coupled to coordinator commands</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-stone-800">Failure Handling</td>
-                          <td className="p-3 text-stone-600">Complex compensation event chains</td>
-                          <td className="p-3 text-stone-600">Explicit saga state machine rollback</td>
+                          <td className="p-3 font-bold text-[#111111]">Failure Handling</td>
+                          <td className="p-3 text-[#555555]">Complex compensation event chains</td>
+                          <td className="p-3 text-[#555555]">Explicit saga state machine rollback</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-stone-800">Best Fit</td>
-                          <td className="p-3 text-stone-600">Independent notifications &amp; analytics</td>
-                          <td className="p-3 text-stone-600">Multi-step payments &amp; candidate onboarding</td>
+                          <td className="p-3 font-bold text-[#111111]">Best Fit</td>
+                          <td className="p-3 text-[#555555]">Independent notifications &amp; analytics</td>
+                          <td className="p-3 text-[#555555]">Multi-step payments &amp; candidate onboarding</td>
                         </tr>
                       </tbody>
                     </table>
@@ -643,7 +643,7 @@ return (
             {activeWeek === 3 && (
               <div className="space-y-6">
                 {/* Lesson 12.9 & Diagram 3: Stream Processing */}
-                <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
                   <div className="flex items-center justify-between gap-3 mb-3">
                     <span className="text-xs font-mono font-bold text-orange-600">
                       Lesson 12.9 · Real-Time Computation
@@ -652,10 +652,10 @@ return (
                       Apache Flink
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mb-3">
+                  <h3 className="text-xl font-bold text-[#111111] mb-3">
                     Stateful Stream Processing: Windows, Watermarks &amp; Checkpoints
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">
+                  <p className="text-xs sm:text-sm text-[#555555] leading-relaxed mb-4">
                     Stream processing continuously computes live aggregates over infinite event sequences.
                     Understanding the difference between <strong>Event Time</strong> (when it occurred on device) and
                     <strong>Processing Time</strong> (when the worker received it) is critical for accurate metrics.
@@ -667,7 +667,7 @@ return (
                 </div>
 
                 {/* Lesson 12.10: Backpressure & Reliability */}
-                <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
                   <div className="flex items-center justify-between gap-3 mb-3">
                     <span className="text-xs font-mono font-bold text-orange-600">
                       Lesson 12.10 · Production Resilience
@@ -676,28 +676,28 @@ return (
                       Reliability Patterns
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mb-3">
+                  <h3 className="text-xl font-bold text-[#111111] mb-3">
                     Backpressure, Dead-Letter Queues (DLQ) &amp; Poison Messages
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs mb-4">
-                    <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
-                      <strong className="text-stone-900 block mb-1">Backpressure Equation</strong>
-                      <p className="text-stone-600 mb-2 font-mono">
+                    <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+                      <strong className="text-[#111111] block mb-1">Backpressure Equation</strong>
+                      <p className="text-[#555555] mb-2 font-mono">
                         B_(t+1) = B_t + max(0, P_t - C_t)
                       </p>
-                      <span className="text-stone-500">
+                      <span className="text-[#6B6B6B]">
                         When incoming work \(P_t\) exceeds consumer capacity \(C_t\), backlog grows linearly.
                       </span>
                     </div>
-                    <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
-                      <strong className="text-stone-900 block mb-1">Exponential Backoff &amp; Jitter</strong>
-                      <p className="text-stone-600 mb-2">
+                    <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+                      <strong className="text-[#111111] block mb-1">Exponential Backoff &amp; Jitter</strong>
+                      <p className="text-[#555555] mb-2">
                         Wait delays: 1s, 2s, 4s, 8s, 16s with random full jitter to prevent retry thundering herds.
                       </p>
                     </div>
-                    <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
-                      <strong className="text-stone-900 block mb-1">Poison Message Isolation</strong>
-                      <p className="text-stone-600 mb-2">
+                    <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+                      <strong className="text-[#111111] block mb-1">Poison Message Isolation</strong>
+                      <p className="text-[#555555] mb-2">
                         Route corrupt payloads to a Dead-Letter Queue after 3–5 retries to prevent blocking head-of-line.
                       </p>
                     </div>
@@ -705,7 +705,7 @@ return (
                 </div>
 
                 {/* Lesson 12.12: PrepSpaces End-to-End */}
-                <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
                   <div className="flex items-center justify-between gap-3 mb-3">
                     <span className="text-xs font-mono font-bold text-orange-600">
                       Lesson 12.12 · Architecture
@@ -714,34 +714,34 @@ return (
                       PrepSpaces Implementation
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mb-3">
+                  <h3 className="text-xl font-bold text-[#111111] mb-3">
                     PrepSpaces End-to-End Event-Driven Workflow
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3 text-xs">
-                    <div className="p-3 rounded-xl border border-stone-200 bg-[#faf8f4]">
+                    <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
                       <span className="font-mono text-[10px] font-bold text-orange-600 block mb-1">Step 1</span>
-                      <strong className="text-stone-900 block mb-0.5">Submit Answer</strong>
-                      <span className="text-stone-600">Save answer &amp; outbox record in single SQL transaction.</span>
+                      <strong className="text-[#111111] block mb-0.5">Submit Answer</strong>
+                      <span className="text-[#555555]">Save answer &amp; outbox record in single SQL transaction.</span>
                     </div>
-                    <div className="p-3 rounded-xl border border-stone-200 bg-[#faf8f4]">
+                    <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
                       <span className="font-mono text-[10px] font-bold text-orange-600 block mb-1">Step 2</span>
-                      <strong className="text-stone-900 block mb-0.5">CDC Outbox Relay</strong>
-                      <span className="text-stone-600">Debezium tails WAL and publishes event to Kafka topic.</span>
+                      <strong className="text-[#111111] block mb-0.5">CDC Outbox Relay</strong>
+                      <span className="text-[#555555]">Debezium tails WAL and publishes event to Kafka topic.</span>
                     </div>
-                    <div className="p-3 rounded-xl border border-stone-200 bg-[#faf8f4]">
+                    <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
                       <span className="font-mono text-[10px] font-bold text-orange-600 block mb-1">Step 3</span>
-                      <strong className="text-stone-900 block mb-0.5">Report Worker</strong>
-                      <span className="text-stone-600">Idempotently generates PDF and stores in cloud storage.</span>
+                      <strong className="text-[#111111] block mb-0.5">Report Worker</strong>
+                      <span className="text-[#555555]">Idempotently generates PDF and stores in cloud storage.</span>
                     </div>
-                    <div className="p-3 rounded-xl border border-stone-200 bg-[#faf8f4]">
+                    <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
                       <span className="font-mono text-[10px] font-bold text-orange-600 block mb-1">Step 4</span>
-                      <span className="text-stone-900 font-bold block mb-0.5">Flink Streaming</span>
-                      <span className="text-stone-600">Calculates rolling 5-min candidate engagement metrics.</span>
+                      <span className="text-[#111111] font-bold block mb-0.5">Flink Streaming</span>
+                      <span className="text-[#555555]">Calculates rolling 5-min candidate engagement metrics.</span>
                     </div>
-                    <div className="p-3 rounded-xl border border-stone-200 bg-[#faf8f4]">
+                    <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
                       <span className="font-mono text-[10px] font-bold text-orange-600 block mb-1">Step 5</span>
-                      <strong className="text-stone-900 block mb-0.5">Notification Worker</strong>
-                      <span className="text-stone-600">Sends email via third-party provider with SQS DLQ retry.</span>
+                      <strong className="text-[#111111] block mb-0.5">Notification Worker</strong>
+                      <span className="text-[#555555]">Sends email via third-party provider with SQS DLQ retry.</span>
                     </div>
                   </div>
                 </div>
@@ -756,24 +756,24 @@ return (
         {activeTab === "simulators" && (
           <div className="space-y-8">
             {/* Simulator 1: Kafka Partitions & Sizing */}
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e7e3da] pb-4 mb-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div>
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
                     Interactive Lab 1
                   </span>
-                  <h3 className="text-xl font-bold text-stone-900">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     Kafka Partitions &amp; Consumer Group Sizing ($C \leq P$)
                   </h3>
-                  <p className="text-xs text-stone-500 mt-0.5">
+                  <p className="text-xs text-[#6B6B6B] mt-0.5">
                     Test partition count versus active consumer capacity and observe idle consumer detection.
                   </p>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
-                  <label className="text-xs font-bold text-stone-700 block mb-1">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+                  <label className="text-xs font-bold text-[#555555] block mb-1">
                     Partitions in Topic (\(P\)): {partitionCount}
                   </label>
                   <input
@@ -784,13 +784,13 @@ return (
                     onChange={(e) => setPartitionCount(Number(e.target.value))}
                     className="w-full accent-orange-600 cursor-pointer"
                   />
-                  <span className="text-[11px] text-stone-500 mt-1 block">
+                  <span className="text-[11px] text-[#6B6B6B] mt-1 block">
                     Sets maximum parallel consumption ceiling.
                   </span>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
-                  <label className="text-xs font-bold text-stone-700 block mb-1">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+                  <label className="text-xs font-bold text-[#555555] block mb-1">
                     Consumers in Group (\(C\)): {consumerCount}
                   </label>
                   <input
@@ -801,53 +801,53 @@ return (
                     onChange={(e) => setConsumerCount(Number(e.target.value))}
                     className="w-full accent-orange-600 cursor-pointer"
                   />
-                  <span className="text-[11px] text-stone-500 mt-1 block">
+                  <span className="text-[11px] text-[#6B6B6B] mt-1 block">
                     Number of worker instances deployed in the group.
                   </span>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
-                  <label className="text-xs font-bold text-stone-700 block mb-1">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+                  <label className="text-xs font-bold text-[#555555] block mb-1">
                     Entity Partition Key:
                   </label>
                   <input
                     type="text"
                     value={inputKey}
                     onChange={(e) => setInputKey(e.target.value)}
-                    className="w-full p-2 text-xs font-mono rounded-lg border border-stone-300 bg-white"
+                    className="w-full p-2 text-xs font-mono rounded-lg border border-[#D4D4D8] bg-white"
                   />
-                  <span className="text-[11px] text-stone-500 mt-1 block">
+                  <span className="text-[11px] text-[#6B6B6B] mt-1 block">
                     Hashes to: <strong>Partition #{computedSizing.targetPartition}</strong>
                   </span>
                 </div>
               </div>
 
               {/* Sizing Results */}
-              <div className="p-4 rounded-2xl border border-stone-200 bg-white grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-                <div className="p-3 rounded-xl bg-stone-50">
-                  <span className="text-[10px] font-mono text-stone-400 uppercase block">Active Consumers</span>
+              <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-white grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                <div className="p-3 rounded-xl bg-[#FAFAFA]">
+                  <span className="text-[10px] font-mono text-neutral-400 uppercase block">Active Consumers</span>
                   <strong className="text-lg text-emerald-700 font-mono">
                     {computedSizing.activeConsumers}
                   </strong>
                 </div>
-                <div className="p-3 rounded-xl bg-stone-50">
-                  <span className="text-[10px] font-mono text-stone-400 uppercase block">Idle Consumers</span>
+                <div className="p-3 rounded-xl bg-[#FAFAFA]">
+                  <span className="text-[10px] font-mono text-neutral-400 uppercase block">Idle Consumers</span>
                   <strong
                     className={`text-lg font-mono ${
-                      computedSizing.idleConsumers > 0 ? "text-red-600 font-bold" : "text-stone-700"
+                      computedSizing.idleConsumers > 0 ? "text-red-600 font-bold" : "text-[#555555]"
                     }`}
                   >
                     {computedSizing.idleConsumers}
                   </strong>
                 </div>
-                <div className="p-3 rounded-xl bg-stone-50">
-                  <span className="text-[10px] font-mono text-stone-400 uppercase block">Avg Partitions/Worker</span>
-                  <strong className="text-lg text-stone-900 font-mono">
+                <div className="p-3 rounded-xl bg-[#FAFAFA]">
+                  <span className="text-[10px] font-mono text-neutral-400 uppercase block">Avg Partitions/Worker</span>
+                  <strong className="text-lg text-[#111111] font-mono">
                     {computedSizing.partitionsPerActive}
                   </strong>
                 </div>
-                <div className="p-3 rounded-xl bg-stone-50">
-                  <span className="text-[10px] font-mono text-stone-400 uppercase block">Sizing Status</span>
+                <div className="p-3 rounded-xl bg-[#FAFAFA]">
+                  <span className="text-[10px] font-mono text-neutral-400 uppercase block">Sizing Status</span>
                   <strong
                     className={`text-xs font-bold block mt-1 ${
                       computedSizing.idleConsumers > 0 ? "text-amber-700" : "text-emerald-700"
@@ -860,24 +860,24 @@ return (
             </div>
 
             {/* Simulator 2: Backpressure & Backlog Calculator */}
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e7e3da] pb-4 mb-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div>
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
                     Interactive Lab 2
                   </span>
-                  <h3 className="text-xl font-bold text-stone-900">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     Backpressure &amp; Queue Backlog Recovery Calculator
                   </h3>
-                    <p className="text-xs text-stone-500 mt-0.5">
+                    <p className="text-xs text-[#6B6B6B] mt-0.5">
                       Compute queue accumulation under sustained traffic surges using B_(t+1) = B_t + max(0, P_t - C_t).
                     </p>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
-                  <label className="text-xs font-bold text-stone-700 block mb-1">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+                  <label className="text-xs font-bold text-[#555555] block mb-1">
                     Incoming Publish Rate (\(P_t\)): {producerRate} msg/s
                   </label>
                   <input
@@ -891,8 +891,8 @@ return (
                   />
                 </div>
 
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
-                  <label className="text-xs font-bold text-stone-700 block mb-1">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+                  <label className="text-xs font-bold text-[#555555] block mb-1">
                     Consumer Processing Capacity (\(C_t\)): {consumerRate} msg/s
                   </label>
                   <input
@@ -906,8 +906,8 @@ return (
                   />
                 </div>
 
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
-                  <label className="text-xs font-bold text-stone-700 block mb-1">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+                  <label className="text-xs font-bold text-[#555555] block mb-1">
                     Surge Duration: {durationMinutes} minutes
                   </label>
                   <input
@@ -922,21 +922,21 @@ return (
               </div>
 
               {/* Calculated Results */}
-              <div className="p-5 rounded-2xl border border-stone-200 bg-[#faf8f4] flex items-center justify-between flex-wrap gap-4 text-xs">
+              <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] flex items-center justify-between flex-wrap gap-4 text-xs">
                 <div>
-                  <span className="text-[11px] font-mono text-stone-500 uppercase block">Backlog Growth Rate</span>
+                  <span className="text-[11px] font-mono text-[#6B6B6B] uppercase block">Backlog Growth Rate</span>
                   <span className="text-xl font-bold font-mono text-red-600">
                     +{backpressureStats.netGrowthPerSec.toLocaleString()} msg/sec
                   </span>
                 </div>
                 <div>
-                  <span className="text-[11px] font-mono text-stone-500 uppercase block">Accumulated Backlog</span>
-                  <span className="text-xl font-bold font-mono text-stone-900">
+                  <span className="text-[11px] font-mono text-[#6B6B6B] uppercase block">Accumulated Backlog</span>
+                  <span className="text-xl font-bold font-mono text-[#111111]">
                     {backpressureStats.accumulatedBacklog.toLocaleString()} messages
                   </span>
                 </div>
                 <div>
-                  <span className="text-[11px] font-mono text-stone-500 uppercase block">Time to Drain (Post-Surge)</span>
+                  <span className="text-[11px] font-mono text-[#6B6B6B] uppercase block">Time to Drain (Post-Surge)</span>
                   <span className="text-xl font-bold font-mono text-orange-600">
                     ~{backpressureStats.minutesToDrain} minutes
                   </span>
@@ -945,16 +945,16 @@ return (
             </div>
 
             {/* Simulator 3: Outbox & Deduplication Lab */}
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e7e3da] pb-4 mb-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div>
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
                     Interactive Lab 3
                   </span>
-                  <h3 className="text-xl font-bold text-stone-900">
+                  <h3 className="text-xl font-bold text-[#111111]">
                     Transactional Outbox &amp; Idempotent Consumer Simulator
                   </h3>
-                  <p className="text-xs text-stone-500 mt-0.5">
+                  <p className="text-xs text-[#6B6B6B] mt-0.5">
                     Test atomic outbox publishing and consumer deduplication across broker outages.
                   </p>
                 </div>
@@ -973,7 +973,7 @@ return (
                   <button
                     type="button"
                     onClick={resetOutboxSim}
-                    className="p-1.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 cursor-pointer"
+                    className="p-1.5 rounded-xl border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] cursor-pointer"
                     title="Reset simulator"
                   >
                     <RotateCcw size={14} />
@@ -983,18 +983,18 @@ return (
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                 {/* Outbox Actions */}
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
-                  <span className="text-xs font-bold text-stone-900 block mb-2">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+                  <span className="text-xs font-bold text-[#111111] block mb-2">
                     Transactional Outbox Table (1 Pending Event)
                   </span>
                   <div className="space-y-2 mb-3 font-mono text-xs">
                     {outboxEvents.map((evt) => (
                       <div
                         key={evt.id}
-                        className="p-2.5 rounded-xl border border-stone-200 bg-white flex items-center justify-between"
+                        className="p-2.5 rounded-xl border border-[#E5E5E5] bg-white flex items-center justify-between"
                       >
                         <div>
-                          <strong className="text-stone-800">{evt.id}</strong> · {evt.type}
+                          <strong className="text-[#111111]">{evt.id}</strong> · {evt.type}
                         </div>
                         <span
                           className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded ${
@@ -1009,24 +1009,24 @@ return (
                   <button
                     type="button"
                     onClick={handlePublishOutbox}
-                    className="w-full py-2 bg-[#f97316] hover:bg-[#ea580c] text-white text-xs font-bold rounded-xl transition cursor-pointer"
+                    className="w-full py-2 bg-[#FF6B2C] hover:bg-[#C2410C] text-white text-xs font-bold rounded-xl transition cursor-pointer"
                   >
                     Dispatch Outbox Relay
                   </button>
                 </div>
 
                 {/* Consumer Action */}
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
-                  <span className="text-xs font-bold text-stone-900 block mb-2">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+                  <span className="text-xs font-bold text-[#111111] block mb-2">
                     Consumer Execution &amp; Idempotency Check
                   </span>
-                  <p className="text-xs text-stone-600 mb-3">
+                  <p className="text-xs text-[#555555] mb-3">
                     Click below to simulate delivering event <code>evt_101</code>. The first click commits; subsequent clicks test deduplication.
                   </p>
                   <button
                     type="button"
                     onClick={() => handleConsumeEvent("evt_101")}
-                    className="w-full py-2 bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold rounded-xl transition cursor-pointer"
+                    className="w-full py-2 bg-[#111111] hover:bg-[#262626] text-white text-xs font-bold rounded-xl transition cursor-pointer"
                   >
                     Deliver Event evt_101 to Consumer
                   </button>
@@ -1034,9 +1034,9 @@ return (
               </div>
 
               {/* Console log */}
-              <div className="p-3 rounded-xl border border-stone-200 bg-stone-900 text-stone-100 font-mono text-xs max-h-36 overflow-y-auto space-y-1">
+              <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#111111] text-neutral-100 font-mono text-xs max-h-36 overflow-y-auto space-y-1">
                 {consumerLog.length === 0 ? (
-                  <span className="text-stone-500 italic">No events processed yet.</span>
+                  <span className="text-[#6B6B6B] italic">No events processed yet.</span>
                 ) : (
                   consumerLog.map((l, idx) => (
                     <div key={idx} className={l.error ? "text-red-400" : "text-emerald-400"}>
@@ -1090,20 +1090,20 @@ return (
               return (
                 <div
                   key={qa.id}
-                  className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs transition"
+                  className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs transition"
                 >
                   <button
                     type="button"
                     onClick={() => toggleQA(qa.id)}
                     className="w-full flex items-center justify-between gap-4 text-left cursor-pointer"
                   >
-                    <span className="font-bold text-stone-900 text-sm sm:text-base">{qa.q}</span>
+                    <span className="font-bold text-[#111111] text-sm sm:text-base">{qa.q}</span>
                     <span className="text-orange-600 font-bold text-xs shrink-0 font-mono">
                       {isOpen ? "COLLAPSE" : "EXPAND"}
                     </span>
                   </button>
                   <AccordionPanel isOpen={Boolean(isOpen)}>
-                    <div className="mt-4 pt-3 border-t border-stone-100 text-xs sm:text-sm text-stone-600 leading-relaxed">
+                    <div className="mt-4 pt-3 border-t border-[#E5E5E5] text-xs sm:text-sm text-[#555555] leading-relaxed">
                       {qa.a}
                     </div>
                   </AccordionPanel>
@@ -1118,15 +1118,15 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "project" && (
           <div className="space-y-6">
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-              <div className="border-b border-[#e7e3da] pb-4 mb-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="border-b border-[#E5E5E5] pb-4 mb-6">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
                   Capstone Project
                 </span>
-                <h3 className="text-xl font-extrabold text-stone-900">
+                <h3 className="text-xl font-extrabold text-[#111111]">
                   Build a Mini Event-Driven System with Outbox &amp; Idempotency
                 </h3>
-                <p className="text-xs text-stone-500 mt-1">
+                <p className="text-xs text-[#6B6B6B] mt-1">
                   Practical engineering project implementing an InterviewCompleted producer, transactional outbox relay,
                   and two independent consumers (Reporting and Analytics) with deduplication.
                 </p>
@@ -1134,42 +1134,42 @@ return (
 
               {/* Lab Phases */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
                   <span className="text-xs font-mono font-bold text-orange-600 block">Phase A</span>
-                  <h4 className="font-bold text-stone-900 text-sm mt-0.5">Define Event Envelope &amp; Validation</h4>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <h4 className="font-bold text-[#111111] text-sm mt-0.5">Define Event Envelope &amp; Validation</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Design immutable <code>InterviewCompleted</code> event schema with eventId, correlationId, and schemaVersion.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
                   <span className="text-xs font-mono font-bold text-orange-600 block">Phase B</span>
-                  <h4 className="font-bold text-stone-900 text-sm mt-0.5">Publish Reliably with Transactional Outbox</h4>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <h4 className="font-bold text-[#111111] text-sm mt-0.5">Publish Reliably with Transactional Outbox</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Implement single database transaction saving entity and outbox table record, followed by a background relay.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
                   <span className="text-xs font-mono font-bold text-orange-600 block">Phase C</span>
-                  <h4 className="font-bold text-stone-900 text-sm mt-0.5">Implement Independent Consumers</h4>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <h4 className="font-bold text-[#111111] text-sm mt-0.5">Implement Independent Consumers</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Deploy Report Worker and Analytics Worker with isolated consumer groups and individual retry boundaries.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-stone-200 bg-[#faf8f4]">
+                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
                   <span className="text-xs font-mono font-bold text-orange-600 block">Phase D &amp; E</span>
-                  <h4 className="font-bold text-stone-900 text-sm mt-0.5">Failure Testing &amp; Observability</h4>
-                  <p className="text-xs text-stone-600 mt-1">
+                  <h4 className="font-bold text-[#111111] text-sm mt-0.5">Failure Testing &amp; Observability</h4>
+                  <p className="text-xs text-[#555555] mt-1">
                     Inject broker disconnections, verify duplicate deduplication, configure DLQ, and monitor consumer lag.
                   </p>
                 </div>
               </div>
 
               {/* Lab Checklist */}
-              <div className="border-t border-[#e7e3da] pt-6">
-                <h4 className="font-bold text-stone-900 text-sm mb-3">
+              <div className="border-t border-[#E5E5E5] pt-6">
+                <h4 className="font-bold text-[#111111] text-sm mb-3">
                   Event-Driven Lab Checklist (8 Deliverables)
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -1185,7 +1185,7 @@ return (
                   ].map((item) => (
                     <label
                       key={item.key}
-                      className="flex items-center gap-2.5 p-3 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 cursor-pointer transition select-none"
+                      className="flex items-center gap-2.5 p-3 rounded-xl border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] cursor-pointer transition select-none"
                     >
                       <input
                         type="checkbox"
@@ -1193,7 +1193,7 @@ return (
                         onChange={() => toggleChecklist(item.key)}
                         className="accent-orange-600 h-4 w-4 rounded"
                       />
-                      <span className={projectChecklist[item.key] ? "line-through text-stone-400" : "text-stone-800"}>
+                      <span className={projectChecklist[item.key] ? "line-through text-neutral-400" : "text-[#111111]"}>
                         {item.label}
                       </span>
                     </label>
@@ -1209,22 +1209,22 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "assessment" && (
           <div className="space-y-6">
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e7e3da] pb-4 mb-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div>
                   <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
                     Knowledge Verification
                   </span>
-                  <h3 className="text-xl font-extrabold text-stone-900">
+                  <h3 className="text-xl font-extrabold text-[#111111]">
                     Module 12 Assessment: Message Queues &amp; Event-Driven Architecture
                   </h3>
-                  <p className="text-xs text-stone-500 mt-1">
+                  <p className="text-xs text-[#6B6B6B] mt-1">
                     6 questions testing commands vs events, Kafka partitions, at-least-once delivery, outbox pattern, and watermarks.
                   </p>
                 </div>
                 {quizSubmitted && (
                   <div className="text-right">
-                    <span className="text-xs text-stone-500 block">Assessment Score</span>
+                    <span className="text-xs text-[#6B6B6B] block">Assessment Score</span>
                     <span className="text-2xl font-black text-orange-600">
                       {calculateScore()} / {quizQuestions.length}
                     </span>
@@ -1240,16 +1240,16 @@ return (
                   return (
                     <div
                       key={q.id}
-                      className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-5 text-xs sm:text-sm"
+                      className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5 text-xs sm:text-sm"
                     >
                       <span className="text-[10px] font-mono font-bold text-orange-600 block mb-1">
                         Question {idx + 1} of {quizQuestions.length}
                       </span>
-                      <h4 className="font-bold text-stone-900 mb-3">{q.question}</h4>
+                      <h4 className="font-bold text-[#111111] mb-3">{q.question}</h4>
 
                       <div className="space-y-2">
                         {q.options.map((opt, oIdx) => {
-                          let optStyle = "border-stone-200 bg-white hover:border-orange-300";
+                          let optStyle = "border-[#E5E5E5] bg-white hover:border-orange-300";
                           if (userAnswer === oIdx) {
                             optStyle = "border-orange-500 bg-orange-50/50 font-semibold";
                           }
@@ -1278,8 +1278,8 @@ return (
                       </div>
 
                       {quizSubmitted && (
-                        <div className="mt-3 p-3 rounded-xl bg-white border border-stone-200 text-xs text-stone-600 leading-relaxed">
-                          <strong className="text-stone-900 block mb-0.5">Explanation:</strong>
+                        <div className="mt-3 p-3 rounded-xl bg-white border border-[#E5E5E5] text-xs text-[#555555] leading-relaxed">
+                          <strong className="text-[#111111] block mb-0.5">Explanation:</strong>
                           {q.explanation}
                         </div>
                       )}
@@ -1289,13 +1289,13 @@ return (
               </div>
 
               {/* Quiz Submit & Reset buttons */}
-              <div className="mt-8 pt-4 border-t border-[#e7e3da] flex items-center justify-between">
+              <div className="mt-8 pt-4 border-t border-[#E5E5E5] flex items-center justify-between">
                 {!quizSubmitted ? (
                   <button
                     type="button"
                     onClick={() => setQuizSubmitted(true)}
                     disabled={Object.keys(selectedAnswers).length < quizQuestions.length}
-                    className="px-5 py-2.5 bg-[#f97316] text-white rounded-xl text-xs font-bold hover:bg-[#ea580c] transition cursor-pointer disabled:opacity-50"
+                    className="px-5 py-2.5 bg-[#FF6B2C] text-white rounded-xl text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer disabled:opacity-50"
                   >
                     Submit Assessment
                   </button>
@@ -1303,13 +1303,13 @@ return (
                   <button
                     type="button"
                     onClick={resetQuiz}
-                    className="flex items-center gap-2 px-4 py-2 border border-stone-300 bg-white rounded-xl text-xs font-bold text-stone-700 hover:bg-stone-50 transition cursor-pointer"
+                    className="flex items-center gap-2 px-4 py-2 border border-[#D4D4D8] bg-white rounded-xl text-xs font-bold text-[#555555] hover:bg-[#FAFAFA] transition cursor-pointer"
                   >
                     <RotateCcw size={14} />
                     <span>Reset Quiz</span>
                   </button>
                 )}
-                <span className="text-xs text-stone-400">
+                <span className="text-xs text-neutral-400">
                   {Object.keys(selectedAnswers).length} of {quizQuestions.length} answered
                 </span>
               </div>
@@ -1322,15 +1322,15 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "reading" && (
           <div className="space-y-6">
-            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-xs">
-              <div className="border-b border-[#e7e3da] pb-4 mb-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="border-b border-[#E5E5E5] pb-4 mb-6">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
                   Primary References &amp; Industry Guides
                 </span>
-                <h3 className="text-xl font-extrabold text-stone-900">
+                <h3 className="text-xl font-extrabold text-[#111111]">
                   Module 12: Research and Reading List
                 </h3>
-                <p className="text-xs text-stone-500 mt-1">
+                <p className="text-xs text-[#6B6B6B] mt-1">
                   Essential documentation and architecture guides covering Apache Kafka, RabbitMQ, SQS, Flink, and Debezium.
                 </p>
               </div>
@@ -1385,18 +1385,18 @@ return (
                     href={item.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="p-4 rounded-2xl border border-stone-200 bg-white hover:border-orange-300 hover:shadow-xs transition block group cursor-pointer flex flex-col justify-between"
+                    className="p-4 rounded-2xl border border-[#E5E5E5] bg-white hover:border-orange-300 hover:shadow-xs transition block group cursor-pointer flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold text-orange-600 mb-1">
                         <span>Resource {item.id}</span>
                       </div>
-                      <h4 className="font-bold text-stone-900 text-xs sm:text-sm group-hover:text-orange-600 transition">
+                      <h4 className="font-bold text-[#111111] text-xs sm:text-sm group-hover:text-orange-600 transition">
                         {item.title}
                       </h4>
-                      <p className="text-xs text-stone-600 mt-2 leading-relaxed">{item.focus}</p>
+                      <p className="text-xs text-[#555555] mt-2 leading-relaxed">{item.focus}</p>
                     </div>
-                    <div className="mt-4 pt-3 border-t border-stone-200/60 flex items-center justify-between text-xs font-bold text-orange-600">
+                    <div className="mt-4 pt-3 border-t border-[#E5E5E5]/60 flex items-center justify-between text-xs font-bold text-orange-600">
                       <span>{item.linkText}</span>
                       <ExternalLink size={13} />
                     </div>
@@ -1410,10 +1410,10 @@ return (
                   <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 block">
                     What You Mastered in Module 12
                   </span>
-                  <span className="text-sm font-bold text-stone-900 block mt-0.5">
+                  <span className="text-sm font-bold text-[#111111] block mt-0.5">
                     Asynchronous Messaging, Event-Driven Architecture &amp; Stream Processing
                   </span>
-                  <span className="text-xs text-stone-600 block mt-0.5">
+                  <span className="text-xs text-[#555555] block mt-0.5">
                     You can now engineer high-throughput event pipelines using Kafka partitions (\(C \leq P\)), Debezium outbox CDC, idempotent deduplication tables, and Flink event-time windows.
                   </span>
                 </div>
@@ -1435,7 +1435,7 @@ return (
                   <button
                     type="button"
                     onClick={() => navigate("/learning/system-design/transactions")}
-                    className="flex items-center gap-1.5 rounded-xl bg-[#f97316] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#ea580c] transition cursor-pointer"
+                    className="flex items-center gap-1.5 rounded-xl bg-[#FF6B2C] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#C2410C] transition cursor-pointer"
                   >
                     <span>Start Module 13 (Transactions &amp; Sagas)</span>
                     <ArrowRight size={14} />

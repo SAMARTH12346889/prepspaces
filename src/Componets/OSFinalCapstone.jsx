@@ -269,7 +269,7 @@ uint64 sys_memstat(void) {
         p95: "12.4 us",
         p99: "18.2 us",
         speedup: "1.0x (Baseline)",
-        speedupColor: "text-stone-700",
+        speedupColor: "text-[#555555]",
       };
     } else if (syncMechanism === "mutex") {
       const scale = concurrencyConcurrency * 0.45;
@@ -344,31 +344,31 @@ uint64 sys_memstat(void) {
     return <ModuleErrorState track="os" currentModuleId="final-capstone" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] flex flex-col font-sans selection:bg-[#ea580c]/15">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-[#C2410C]/15">
       {/* Top Header & Navigation */}
-      <header className="sticky top-0 z-40 bg-[#f6f4ee]/90 backdrop-blur-md border-b border-[#e7e3da] px-4 sm:px-8 py-3.5 flex items-center justify-between">
+      <header className="sticky top-0 z-40 bg-[#FAFAFA]/90  border-b border-[#E5E5E5] px-4 sm:px-8 py-3.5 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <button
             onClick={() => navigate("/learning")}
-            className="p-2 rounded-xl hover:bg-stone-200/60 transition-colors text-stone-700 hover:text-stone-900"
+            className="p-2 rounded-xl hover:bg-[#E5E5E5]/60 transition-colors text-[#555555] hover:text-[#111111]"
             title="Back to Learning Center"
           >
             <ArrowLeft size={18} />
           </button>
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-[#ea580c] flex items-center justify-center text-white shadow-xs">
+            <div className="w-8 h-8 rounded-xl bg-[#C2410C] flex items-center justify-center text-white shadow-xs">
               <Award size={18} />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold tracking-wider uppercase text-[#ea580c]">
+                <span className="text-xs font-bold tracking-wider uppercase text-[#C2410C]">
                   Operating Systems Master Course · Module 24
                 </span>
-                <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-orange-100 text-[#ea580c] border border-orange-200/60">
+                <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-orange-100 text-[#C2410C] border border-orange-200/60">
                   Final Engineering Lab
                 </span>
               </div>
-              <h1 className="text-sm sm:text-base font-bold text-stone-900 leading-tight">
+              <h1 className="text-sm sm:text-base font-bold text-[#111111] leading-tight">
                 Final Capstone — Operating Systems Engineering Lab
               </h1>
             </div>
@@ -390,17 +390,17 @@ return (
       />
 
         {/* Module Hero Banner */}
-        <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs relative overflow-hidden">
+        <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs relative overflow-hidden">
           <div className="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-orange-500/5 blur-3xl pointer-events-none" />
           <div className="space-y-4 max-w-4xl relative z-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100/70 text-[#ea580c] text-xs font-bold border border-orange-200/80">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100/70 text-[#C2410C] text-xs font-bold border border-orange-200/80">
               <Target size={13} />
               <span>Final Course Project · Portfolio Engineering · Systems Verification</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111111] tracking-tight">
               Design, Implement, Benchmark, and Defend a Complete Systems Component
             </h2>
-            <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
+            <p className="text-[#555555] text-sm sm:text-base leading-relaxed">
               This is the final milestone of the PrepSpaces Operating Systems Engineering curriculum. You will
               synthesize CPU scheduling, virtual memory, concurrency, filesystems, networking, and performance
               diagnostics to build an end-to-end systems component supported by repeatable benchmarks, ThreadSanitizer
@@ -408,28 +408,28 @@ return (
             </p>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-              <div className="p-3.5 rounded-2xl bg-[#f6f4ee] border border-[#e7e3da]/80">
-                <div className="text-xs text-stone-500 font-medium">Approved Tracks</div>
-                <div className="text-sm font-bold text-stone-800 mt-0.5">7 Systems Projects</div>
+              <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                <div className="text-xs text-[#6B6B6B] font-medium">Approved Tracks</div>
+                <div className="text-sm font-bold text-[#111111] mt-0.5">7 Systems Projects</div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-[#f6f4ee] border border-[#e7e3da]/80">
-                <div className="text-xs text-stone-500 font-medium">Methodology</div>
-                <div className="text-sm font-bold text-stone-800 mt-0.5">Baseline vs Candidate</div>
+              <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                <div className="text-xs text-[#6B6B6B] font-medium">Methodology</div>
+                <div className="text-sm font-bold text-[#111111] mt-0.5">Baseline vs Candidate</div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-[#f6f4ee] border border-[#e7e3da]/80">
-                <div className="text-xs text-stone-500 font-medium">Quality Bar</div>
-                <div className="text-sm font-bold text-stone-800 mt-0.5">ThreadSanitizer Clean</div>
+              <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                <div className="text-xs text-[#6B6B6B] font-medium">Quality Bar</div>
+                <div className="text-sm font-bold text-[#111111] mt-0.5">ThreadSanitizer Clean</div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-[#f6f4ee] border border-[#e7e3da]/80">
-                <div className="text-xs text-stone-500 font-medium">Deliverable</div>
-                <div className="text-sm font-bold text-stone-800 mt-0.5">12-Section Tech Report</div>
+              <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                <div className="text-xs text-[#6B6B6B] font-medium">Deliverable</div>
+                <div className="text-sm font-bold text-[#111111] mt-0.5">12-Section Tech Report</div>
               </div>
             </div>
           </div>
         </section>
 
         {/* Capstone Section Navigation Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none border-b border-[#e7e3da]">
+        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none border-b border-[#E5E5E5]">
           {[
             { id: "tracks", label: "1. Approved Project Tracks (A–G)" },
             { id: "workflow", label: "2. 7-Phase Implementation Workflow" },
@@ -445,8 +445,8 @@ return (
               onClick={() => setActiveTab(tab.id)}
               className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
                 activeTab === tab.id
-                  ? "bg-[#ea580c] text-white shadow-xs"
-                  : "bg-white text-stone-600 hover:text-stone-900 border border-[#e7e3da] hover:border-stone-300"
+                  ? "bg-[#C2410C] text-white shadow-xs"
+                  : "bg-white text-[#555555] hover:text-[#111111] border border-[#E5E5E5] hover:border-[#D4D4D8]"
               }`}
             >
               {tab.label}
@@ -458,13 +458,13 @@ return (
         {/* SECTION 1: Approved Project Tracks                                 */}
         {/* ================================================================== */}
         {activeTab === "tracks" && (
-          <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+          <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="space-y-2">
-              <span className="text-xs font-bold text-[#ea580c] tracking-wider uppercase">Section 1</span>
-              <h3 className="text-xl sm:text-2xl font-bold text-stone-900">
+              <span className="text-xs font-bold text-[#C2410C] tracking-wider uppercase">Section 1</span>
+              <h3 className="text-xl sm:text-2xl font-bold text-[#111111]">
                 Select Your Approved Capstone Project Track
               </h3>
-              <p className="text-stone-600 text-sm leading-relaxed">
+              <p className="text-[#555555] text-sm leading-relaxed">
                 Choose one project track matching your interests and hardware constraints. Project C (Concurrent
                 Worker Queue) is the recommended default for multicore concurrency, while Project G is ideal for
                 kernel-focused portfolios.
@@ -479,8 +479,8 @@ return (
                   onClick={() => setSelectedTrack(k)}
                   className={`p-2.5 rounded-xl text-xs font-bold text-center border transition-all ${
                     selectedTrack === k
-                      ? "bg-[#ea580c] text-white border-[#ea580c] shadow-xs"
-                      : "bg-stone-50 border-stone-200 text-stone-700 hover:bg-white"
+                      ? "bg-[#C2410C] text-white border-[#C2410C] shadow-xs"
+                      : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-white"
                   }`}
                 >
                   {k.replace("project", "Track ")}
@@ -489,48 +489,48 @@ return (
             </div>
 
             {/* Selected Track Details */}
-            <div className="p-5 rounded-2xl bg-[#f6f4ee] border border-[#e7e3da] space-y-4">
+            <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                 <div>
-                  <h4 className="text-base font-bold text-stone-900">{projectTracks[selectedTrack].title}</h4>
-                  <span className="text-xs text-stone-500 font-medium">
+                  <h4 className="text-base font-bold text-[#111111]">{projectTracks[selectedTrack].title}</h4>
+                  <span className="text-xs text-[#6B6B6B] font-medium">
                     Demonstrates: {projectTracks[selectedTrack].modules}
                   </span>
                 </div>
-                <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-orange-100 text-[#ea580c] border border-orange-200">
+                <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-orange-100 text-[#C2410C] border border-orange-200">
                   {projectTracks[selectedTrack].difficulty}
                 </span>
               </div>
 
-              <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">
                 {projectTracks[selectedTrack].desc}
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                <div className="p-3.5 rounded-xl bg-white border border-[#e7e3da] space-y-1">
-                  <span className="font-bold text-stone-900">Component Architecture:</span>
-                  <div className="font-mono text-[11px] text-stone-700">
+                <div className="p-3.5 rounded-xl bg-white border border-[#E5E5E5] space-y-1">
+                  <span className="font-bold text-[#111111]">Component Architecture:</span>
+                  <div className="font-mono text-[11px] text-[#555555]">
                     {projectTracks[selectedTrack].architecture}
                   </div>
                 </div>
-                <div className="p-3.5 rounded-xl bg-white border border-[#e7e3da] space-y-1">
-                  <span className="font-bold text-stone-900">Expected Deliverables:</span>
-                  <div className="text-stone-600">{projectTracks[selectedTrack].deliverables}</div>
+                <div className="p-3.5 rounded-xl bg-white border border-[#E5E5E5] space-y-1">
+                  <span className="font-bold text-[#111111]">Expected Deliverables:</span>
+                  <div className="text-[#555555]">{projectTracks[selectedTrack].deliverables}</div>
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between text-xs font-bold text-stone-700">
+                <div className="flex items-center justify-between text-xs font-bold text-[#555555]">
                   <span>Architecture Starter Blueprint</span>
                   <button
                     onClick={() => copyToClipboard(projectTracks[selectedTrack].starterSnippet, "starter_code")}
-                    className="flex items-center gap-1 text-[#ea580c] hover:text-[#ea580c]/80"
+                    className="flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C]/80"
                   >
                     {copiedSnippet === "starter_code" ? <Check size={14} /> : <Copy size={14} />}
                     <span>{copiedSnippet === "starter_code" ? "Copied" : "Copy Blueprint"}</span>
                   </button>
                 </div>
-                <div className="bg-[#18181b] text-stone-200 p-3.5 rounded-xl font-mono text-xs overflow-x-auto">
+                <div className="bg-[#111111] text-neutral-200 p-3.5 rounded-xl font-mono text-xs overflow-x-auto">
                   {projectTracks[selectedTrack].starterSnippet}
                 </div>
               </div>
@@ -542,13 +542,13 @@ return (
         {/* SECTION 2: 7-Phase Implementation Workflow                         */}
         {/* ================================================================== */}
         {activeTab === "workflow" && (
-          <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+          <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="space-y-2">
-              <span className="text-xs font-bold text-[#ea580c] tracking-wider uppercase">Section 2</span>
-              <h3 className="text-xl sm:text-2xl font-bold text-stone-900">
+              <span className="text-xs font-bold text-[#C2410C] tracking-wider uppercase">Section 2</span>
+              <h3 className="text-xl sm:text-2xl font-bold text-[#111111]">
                 The 7-Phase Systems Engineering Workflow
               </h3>
-              <p className="text-stone-600 text-sm leading-relaxed">
+              <p className="text-[#555555] text-sm leading-relaxed">
                 Follow the structured lifecycle used in industrial systems development: from initial problem
                 framing through correctness verification and benchmark defense.
               </p>
@@ -592,14 +592,14 @@ return (
                   deliverable: "docs/engineering-report.md & Live Demo",
                 },
               ].map((p, idx) => (
-                <div key={idx} className="p-4 rounded-2xl bg-stone-50 border border-stone-200 flex items-start gap-4">
-                  <div className="w-8 h-8 rounded-xl bg-[#ea580c] text-white flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">
+                <div key={idx} className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-start gap-4">
+                  <div className="w-8 h-8 rounded-xl bg-[#C2410C] text-white flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">
                     {idx + 1}
                   </div>
                   <div className="space-y-1 text-xs">
-                    <span className="font-bold text-sm text-stone-900">{p.phase}</span>
-                    <p className="text-stone-600 leading-relaxed">{p.action}</p>
-                    <div className="font-mono text-[11px] text-[#ea580c] font-semibold pt-1">
+                    <span className="font-bold text-sm text-[#111111]">{p.phase}</span>
+                    <p className="text-[#555555] leading-relaxed">{p.action}</p>
+                    <div className="font-mono text-[11px] text-[#C2410C] font-semibold pt-1">
                       Deliverable: {p.deliverable}
                     </div>
                   </div>
@@ -613,13 +613,13 @@ return (
         {/* SECTION 3: Bounded Queue & Backpressure Simulation (Project C)     */}
         {/* ================================================================== */}
         {activeTab === "worker-queue" && (
-          <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+          <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="space-y-2">
-              <span className="text-xs font-bold text-[#ea580c] tracking-wider uppercase">Section 3 · Project C Spotlight</span>
-              <h3 className="text-xl sm:text-2xl font-bold text-stone-900">
+              <span className="text-xs font-bold text-[#C2410C] tracking-wider uppercase">Section 3 · Project C Spotlight</span>
+              <h3 className="text-xl sm:text-2xl font-bold text-[#111111]">
                 Bounded Worker Queue &amp; Explicit Backpressure Engine
               </h3>
-              <p className="text-stone-600 text-sm leading-relaxed">
+              <p className="text-[#555555] text-sm leading-relaxed">
                 Unbounded queues cause memory exhaustion and catastrophic latency spikes. A production systems
                 queue enforces a rigid capacity bound \(C\) and defines deterministic behavior when full:
                 blocking producers or rejecting with an error (backpressure).
@@ -627,19 +627,19 @@ return (
             </div>
 
             {/* Interactive Simulator: Bounded Queue Backpressure */}
-            <div className="p-5 rounded-2xl bg-[#f6f4ee] border border-[#e7e3da] space-y-4">
+            <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                 <div className="space-y-0.5">
-                  <h4 className="text-sm font-bold text-stone-900 flex items-center gap-2">
-                    <Activity size={16} className="text-[#ea580c]" />
+                  <h4 className="text-sm font-bold text-[#111111] flex items-center gap-2">
+                    <Activity size={16} className="text-[#C2410C]" />
                     <span>Interactive Bounded Worker Queue Harness</span>
                   </h4>
-                  <p className="text-xs text-stone-500">
+                  <p className="text-xs text-[#6B6B6B]">
                     Observe condition variable signaling and backpressure activation when capacity is exhausted.
                   </p>
                 </div>
                 <div className="flex items-center gap-2 font-mono text-xs">
-                  <span className="px-2.5 py-1 rounded-lg bg-stone-200 text-stone-800 font-bold">
+                  <span className="px-2.5 py-1 rounded-lg bg-[#E5E5E5] text-[#111111] font-bold">
                     Occupancy: {currentQueueOccupancy} / {queueCapacity} ({queueMetrics.occupancyPct}%)
                   </span>
                   <span
@@ -656,8 +656,8 @@ return (
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
                 <div className="space-y-1">
                   <div className="flex justify-between">
-                    <span className="text-stone-600 font-medium">Queue Capacity (C):</span>
-                    <span className="font-mono font-bold text-stone-900">{queueCapacity} slots</span>
+                    <span className="text-[#555555] font-medium">Queue Capacity (C):</span>
+                    <span className="font-mono font-bold text-[#111111]">{queueCapacity} slots</span>
                   </div>
                   <input
                     type="range"
@@ -665,14 +665,14 @@ return (
                     max="16"
                     value={queueCapacity}
                     onChange={(e) => setQueueCapacity(parseInt(e.target.value, 10))}
-                    className="w-full accent-[#ea580c] cursor-pointer"
+                    className="w-full accent-[#C2410C] cursor-pointer"
                   />
                 </div>
 
                 <div className="space-y-1">
                   <div className="flex justify-between">
-                    <span className="text-stone-600 font-medium">Consumer Workers:</span>
-                    <span className="font-mono font-bold text-stone-900">{numWorkers} threads</span>
+                    <span className="text-[#555555] font-medium">Consumer Workers:</span>
+                    <span className="font-mono font-bold text-[#111111]">{numWorkers} threads</span>
                   </div>
                   <input
                     type="range"
@@ -680,14 +680,14 @@ return (
                     max="8"
                     value={numWorkers}
                     onChange={(e) => setNumWorkers(parseInt(e.target.value, 10))}
-                    className="w-full accent-[#ea580c] cursor-pointer"
+                    className="w-full accent-[#C2410C] cursor-pointer"
                   />
                 </div>
 
                 <div className="space-y-1">
                   <div className="flex justify-between">
-                    <span className="text-stone-600 font-medium">Producer Burst:</span>
-                    <span className="font-mono font-bold text-stone-900">+{producerBurstRate} tasks</span>
+                    <span className="text-[#555555] font-medium">Producer Burst:</span>
+                    <span className="font-mono font-bold text-[#111111]">+{producerBurstRate} tasks</span>
                   </div>
                   <input
                     type="range"
@@ -695,14 +695,14 @@ return (
                     max="8"
                     value={producerBurstRate}
                     onChange={(e) => setProducerBurstRate(parseInt(e.target.value, 10))}
-                    className="w-full accent-[#ea580c] cursor-pointer"
+                    className="w-full accent-[#C2410C] cursor-pointer"
                   />
                 </div>
               </div>
 
               {/* Visual Ring Buffer Slots */}
               <div className="space-y-1.5">
-                <div className="text-[11px] font-bold text-stone-500 uppercase tracking-wider">
+                <div className="text-[11px] font-bold text-[#6B6B6B] uppercase tracking-wider">
                   Ring Buffer Slot Visualization
                 </div>
                 <div className="grid grid-cols-8 sm:grid-cols-16 gap-1.5">
@@ -713,8 +713,8 @@ return (
                         key={i}
                         className={`h-9 rounded-lg border flex items-center justify-center font-mono text-[10px] font-bold transition-all ${
                           isOccupied
-                            ? "bg-[#ea580c] text-white border-[#ea580c] shadow-2xs"
-                            : "bg-white text-stone-300 border-stone-200"
+                            ? "bg-[#C2410C] text-white border-[#C2410C] shadow-2xs"
+                            : "bg-white text-neutral-300 border-[#E5E5E5]"
                         }`}
                       >
                         {isOccupied ? `T${i + 1}` : "empty"}
@@ -728,14 +728,14 @@ return (
               <div className="flex items-center gap-3">
                 <button
                   onClick={handleQueueProduce}
-                  className="px-4 py-2 rounded-xl bg-[#ea580c] hover:bg-[#ea580c]/90 text-white font-bold text-xs shadow-2xs inline-flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-xl bg-[#C2410C] hover:bg-[#C2410C]/90 text-white font-bold text-xs shadow-2xs inline-flex items-center gap-1.5"
                 >
                   <Send size={14} />
                   <span>Produce Tasks (+{producerBurstRate})</span>
                 </button>
                 <button
                   onClick={handleQueueConsume}
-                  className="px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-900 text-white font-bold text-xs shadow-2xs inline-flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-xl bg-[#262626] hover:bg-[#111111] text-white font-bold text-xs shadow-2xs inline-flex items-center gap-1.5"
                 >
                   <Cpu size={14} />
                   <span>Dispatch Workers (-{numWorkers})</span>
@@ -745,15 +745,15 @@ return (
                     setCurrentQueueOccupancy(0);
                     setQueueLog([{ id: Date.now(), text: "Buffer reset to empty.", type: "ok" }]);
                   }}
-                  className="px-3 py-2 rounded-xl bg-white border border-stone-300 hover:bg-stone-50 text-stone-700 text-xs font-semibold"
+                  className="px-3 py-2 rounded-xl bg-white border border-[#D4D4D8] hover:bg-[#FAFAFA] text-[#555555] text-xs font-semibold"
                 >
                   Reset Buffer
                 </button>
               </div>
 
               {/* Queue Log */}
-              <div className="p-3.5 rounded-xl bg-white border border-[#e7e3da] font-mono text-xs space-y-1">
-                <div className="text-[10px] uppercase font-bold text-stone-400">Backpressure Event Log:</div>
+              <div className="p-3.5 rounded-xl bg-white border border-[#E5E5E5] font-mono text-xs space-y-1">
+                <div className="text-[10px] uppercase font-bold text-neutral-400">Backpressure Event Log:</div>
                 {queueLog.map((log) => (
                   <div
                     key={log.id}
@@ -762,7 +762,7 @@ return (
                         ? "text-red-600 font-bold"
                         : log.type === "idle"
                         ? "text-amber-700"
-                        : "text-stone-700"
+                        : "text-[#555555]"
                     }`}
                   >
                     &gt; {log.text}
@@ -777,27 +777,27 @@ return (
         {/* SECTION 4: Benchmarking & Tail Latency                             */}
         {/* ================================================================== */}
         {activeTab === "benchmarking" && (
-          <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+          <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="space-y-2">
-              <span className="text-xs font-bold text-[#ea580c] tracking-wider uppercase">Section 4</span>
-              <h3 className="text-xl sm:text-2xl font-bold text-stone-900">
+              <span className="text-xs font-bold text-[#C2410C] tracking-wider uppercase">Section 4</span>
+              <h3 className="text-xl sm:text-2xl font-bold text-[#111111]">
                 Performance Benchmarking &amp; Tail Latency Distributions
               </h3>
-              <p className="text-stone-600 text-sm leading-relaxed">
+              <p className="text-[#555555] text-sm leading-relaxed">
                 Systems performance is not a single number. Engineers must report median throughput alongside
                 tail latency percentiles (p50, p95, p99) to detect lock contention queuing cliffs.
               </p>
             </div>
 
             {/* Interactive Benchmark Simulator */}
-            <div className="p-5 rounded-2xl bg-[#f6f4ee] border border-[#e7e3da] space-y-4">
+            <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                 <div className="space-y-0.5">
-                  <h4 className="text-sm font-bold text-stone-900 flex items-center gap-2">
-                    <BarChart2 size={16} className="text-[#ea580c]" />
+                  <h4 className="text-sm font-bold text-[#111111] flex items-center gap-2">
+                    <BarChart2 size={16} className="text-[#C2410C]" />
                     <span>Synchronization Mechanism Benchmark Comparator</span>
                   </h4>
-                  <p className="text-xs text-stone-500">
+                  <p className="text-xs text-[#6B6B6B]">
                     Compare Single-Threaded Baseline vs POSIX Mutex vs Lock-Free Atomic CAS across thread counts.
                   </p>
                 </div>
@@ -812,8 +812,8 @@ return (
                       onClick={() => setSyncMechanism(btn.id)}
                       className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${
                         syncMechanism === btn.id
-                          ? "bg-[#ea580c] text-white shadow-2xs"
-                          : "bg-white text-stone-600 border border-stone-300 hover:bg-stone-50"
+                          ? "bg-[#C2410C] text-white shadow-2xs"
+                          : "bg-white text-[#555555] border border-[#D4D4D8] hover:bg-[#FAFAFA]"
                       }`}
                     >
                       {btn.label}
@@ -826,8 +826,8 @@ return (
               {syncMechanism !== "single" && (
                 <div className="space-y-1 text-xs">
                   <div className="flex justify-between">
-                    <span className="text-stone-600 font-medium">Worker Thread Count:</span>
-                    <span className="font-mono font-bold text-stone-900">{concurrencyConcurrency} threads</span>
+                    <span className="text-[#555555] font-medium">Worker Thread Count:</span>
+                    <span className="font-mono font-bold text-[#111111]">{concurrencyConcurrency} threads</span>
                   </div>
                   <input
                     type="range"
@@ -836,38 +836,38 @@ return (
                     step="2"
                     value={concurrencyConcurrency}
                     onChange={(e) => setConcurrencyConcurrency(parseInt(e.target.value, 10))}
-                    className="w-full accent-[#ea580c] cursor-pointer"
+                    className="w-full accent-[#C2410C] cursor-pointer"
                   />
                 </div>
               )}
 
               {/* Metrics Output Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-2 text-xs font-mono">
-                <div className="p-3 rounded-xl bg-white border border-[#e7e3da]">
-                  <span className="text-stone-400">Throughput:</span>
-                  <div className="text-base font-bold text-stone-900 mt-1">{benchMetrics.throughput}</div>
+                <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+                  <span className="text-neutral-400">Throughput:</span>
+                  <div className="text-base font-bold text-[#111111] mt-1">{benchMetrics.throughput}</div>
                 </div>
-                <div className="p-3 rounded-xl bg-white border border-[#e7e3da]">
-                  <span className="text-stone-400">p50 Latency:</span>
-                  <div className="text-base font-bold text-stone-900 mt-1">{benchMetrics.p50}</div>
+                <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+                  <span className="text-neutral-400">p50 Latency:</span>
+                  <div className="text-base font-bold text-[#111111] mt-1">{benchMetrics.p50}</div>
                 </div>
-                <div className="p-3 rounded-xl bg-white border border-[#e7e3da]">
-                  <span className="text-stone-400">p95 Latency:</span>
-                  <div className="text-base font-bold text-stone-900 mt-1">{benchMetrics.p95}</div>
+                <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+                  <span className="text-neutral-400">p95 Latency:</span>
+                  <div className="text-base font-bold text-[#111111] mt-1">{benchMetrics.p95}</div>
                 </div>
-                <div className="p-3 rounded-xl bg-white border border-[#e7e3da]">
-                  <span className="text-stone-400">p99 Latency:</span>
-                  <div className="text-base font-bold text-stone-900 mt-1">{benchMetrics.p99}</div>
+                <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+                  <span className="text-neutral-400">p99 Latency:</span>
+                  <div className="text-base font-bold text-[#111111] mt-1">{benchMetrics.p99}</div>
                 </div>
-                <div className="p-3 rounded-xl bg-white border border-[#e7e3da]">
-                  <span className="text-stone-400">Speedup:</span>
+                <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
+                  <span className="text-neutral-400">Speedup:</span>
                   <div className={`text-base font-bold mt-1 ${benchMetrics.speedupColor}`}>
                     {benchMetrics.speedup}
                   </div>
                 </div>
               </div>
 
-              <div className="text-xs text-stone-600 p-2.5 rounded-lg bg-stone-50 border border-stone-200">
+              <div className="text-xs text-[#555555] p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
                 {syncMechanism === "mutex"
                   ? "Observation: While mutex throughput scales to a peak, p99 tail latency explodes (142us) due to futex syscall sleep overhead and lock convoying."
                   : syncMechanism === "atomic"
@@ -882,20 +882,20 @@ return (
         {/* SECTION 5: Repository Structure & Architecture                     */}
         {/* ================================================================== */}
         {activeTab === "repo-structure" && (
-          <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+          <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="space-y-2">
-              <span className="text-xs font-bold text-[#ea580c] tracking-wider uppercase">Section 5</span>
-              <h3 className="text-xl sm:text-2xl font-bold text-stone-900">
+              <span className="text-xs font-bold text-[#C2410C] tracking-wider uppercase">Section 5</span>
+              <h3 className="text-xl sm:text-2xl font-bold text-[#111111]">
                 Standard Systems Repository Layout &amp; Build Reproducibility
               </h3>
-              <p className="text-stone-600 text-sm leading-relaxed">
+              <p className="text-[#555555] text-sm leading-relaxed">
                 A professional systems submission must be clean, structured, and immediately reproducible
                 by an independent evaluator on standard Linux environments.
               </p>
             </div>
 
             <div className="space-y-2">
-              <div className="flex items-center justify-between text-xs font-bold text-stone-700">
+              <div className="flex items-center justify-between text-xs font-bold text-[#555555]">
                 <span>Directory Architecture Tree (os-engineering-capstone)</span>
                 <button
                   onClick={() =>
@@ -928,26 +928,26 @@ return (
                       "repo_tree"
                     )
                   }
-                  className="flex items-center gap-1 text-[#ea580c] hover:text-[#ea580c]/80"
+                  className="flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C]/80"
                 >
                   {copiedSnippet === "repo_tree" ? <Check size={14} /> : <Copy size={14} />}
                   <span>{copiedSnippet === "repo_tree" ? "Copied" : "Copy Tree"}</span>
                 </button>
               </div>
 
-              <div className="bg-[#18181b] text-stone-200 p-4 rounded-2xl font-mono text-xs overflow-x-auto shadow-inner leading-relaxed">
+              <div className="bg-[#111111] text-neutral-200 p-4 rounded-2xl font-mono text-xs overflow-x-auto shadow-inner leading-relaxed">
                 <div>os-engineering-capstone/</div>
-                <div>├── <span className="text-purple-400">README.md</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-stone-500">// Prerequisites, build &amp; benchmark reproducibility commands</span></div>
-                <div>├── <span className="text-purple-400">Makefile</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-stone-500">// Clean targets: make, make test, make tsan, make bench</span></div>
-                <div>├── <span className="text-blue-400">docs/</span></div>
-                <div>│ &nbsp;&nbsp;├── requirements.md &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-stone-500">// Functional &amp; non-functional specs, non-goals</span></div>
-                <div>│ &nbsp;&nbsp;├── architecture.md &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-stone-500">// Component block diagram &amp; invariant definitions</span></div>
-                <div>│ &nbsp;&nbsp;├── threat-model.md &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-stone-500">// STRIDE boundaries, permissions, exhaustion defenses</span></div>
-                <div>│ &nbsp;&nbsp;└── <span className="text-yellow-300">engineering-report.md</span> &nbsp;&nbsp;<span className="text-stone-500">// Formal 12-section technical submission</span></div>
-                <div>├── <span className="text-blue-400">src/</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-stone-500">// Core implementation (opaque headers, clean modularity)</span></div>
-                <div>├── <span className="text-blue-400">tests/</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-stone-500">// Unit, boundary, and ThreadSanitizer stress harnesses</span></div>
-                <div>├── <span className="text-blue-400">benchmarks/</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-stone-500">// Baseline comparisons, repeated trials, CSV outputs</span></div>
-                <div>└── <span className="text-blue-400">evidence/</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-stone-500">// Saved test logs, terminal outputs, and live demonstration</span></div>
+                <div>├── <span className="text-[#FF8A57]">README.md</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-[#6B6B6B]">// Prerequisites, build &amp; benchmark reproducibility commands</span></div>
+                <div>├── <span className="text-[#FF8A57]">Makefile</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-[#6B6B6B]">// Clean targets: make, make test, make tsan, make bench</span></div>
+                <div>├── <span className="text-neutral-300">docs/</span></div>
+                <div>│ &nbsp;&nbsp;├── requirements.md &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-[#6B6B6B]">// Functional &amp; non-functional specs, non-goals</span></div>
+                <div>│ &nbsp;&nbsp;├── architecture.md &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-[#6B6B6B]">// Component block diagram &amp; invariant definitions</span></div>
+                <div>│ &nbsp;&nbsp;├── threat-model.md &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-[#6B6B6B]">// STRIDE boundaries, permissions, exhaustion defenses</span></div>
+                <div>│ &nbsp;&nbsp;└── <span className="text-yellow-300">engineering-report.md</span> &nbsp;&nbsp;<span className="text-[#6B6B6B]">// Formal 12-section technical submission</span></div>
+                <div>├── <span className="text-neutral-300">src/</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-[#6B6B6B]">// Core implementation (opaque headers, clean modularity)</span></div>
+                <div>├── <span className="text-neutral-300">tests/</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-[#6B6B6B]">// Unit, boundary, and ThreadSanitizer stress harnesses</span></div>
+                <div>├── <span className="text-neutral-300">benchmarks/</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-[#6B6B6B]">// Baseline comparisons, repeated trials, CSV outputs</span></div>
+                <div>└── <span className="text-neutral-300">evidence/</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-[#6B6B6B]">// Saved test logs, terminal outputs, and live demonstration</span></div>
               </div>
             </div>
           </section>
@@ -957,28 +957,28 @@ return (
         {/* SECTION 6: Deliverables & Readiness Checklist                     */}
         {/* ================================================================== */}
         {activeTab === "deliverables" && (
-          <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+          <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="space-y-2">
-              <span className="text-xs font-bold text-[#ea580c] tracking-wider uppercase">Section 6</span>
-              <h3 className="text-xl sm:text-2xl font-bold text-stone-900">
+              <span className="text-xs font-bold text-[#C2410C] tracking-wider uppercase">Section 6</span>
+              <h3 className="text-xl sm:text-2xl font-bold text-[#111111]">
                 Capstone Submission Deliverables &amp; Portfolio Readiness
               </h3>
-              <p className="text-stone-600 text-sm leading-relaxed">
+              <p className="text-[#555555] text-sm leading-relaxed">
                 The 9 mandatory portfolio deliverables. Track your completion progress before submitting.
               </p>
             </div>
 
             {/* Readiness Score Bar */}
-            <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
+            <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-stone-800">
+                <span className="font-bold text-[#111111]">
                   Submission Readiness: {readinessScore.completed} of {readinessScore.total} Deliverables Complete
                 </span>
-                <span className="font-mono font-bold text-[#ea580c]">{readinessScore.pct}%</span>
+                <span className="font-mono font-bold text-[#C2410C]">{readinessScore.pct}%</span>
               </div>
-              <div className="w-full h-2.5 rounded-full bg-stone-200 overflow-hidden">
+              <div className="w-full h-2.5 rounded-full bg-[#E5E5E5] overflow-hidden">
                 <div
-                  className="h-full bg-[#ea580c] transition-all duration-300"
+                  className="h-full bg-[#C2410C] transition-all duration-300"
                   style={{ width: `${readinessScore.pct}%` }}
                 />
               </div>
@@ -1001,13 +1001,13 @@ return (
                   onClick={() => toggleDeliverable(item.k)}
                   className={`flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer select-none transition-all ${
                     deliverables[item.k]
-                      ? "bg-emerald-50/50 border-emerald-300 text-stone-900"
-                      : "bg-white border-stone-200 text-stone-600 hover:bg-stone-50"
+                      ? "bg-emerald-50/50 border-emerald-300 text-[#111111]"
+                      : "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                   }`}
                 >
                   <div
                     className={`mt-0.5 rounded-md p-0.5 ${
-                      deliverables[item.k] ? "bg-emerald-600 text-white" : "border border-stone-300 bg-white"
+                      deliverables[item.k] ? "bg-emerald-600 text-white" : "border border-[#D4D4D8] bg-white"
                     }`}
                   >
                     <Check size={12} className={deliverables[item.k] ? "opacity-100" : "opacity-0"} />
@@ -1023,13 +1023,13 @@ return (
         {/* SECTION 7: Engineering Report Template & 100-Point Rubric          */}
         {/* ================================================================== */}
         {activeTab === "report-template" && (
-          <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+          <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="space-y-2">
-              <span className="text-xs font-bold text-[#ea580c] tracking-wider uppercase">Section 7</span>
-              <h3 className="text-xl sm:text-2xl font-bold text-stone-900">
+              <span className="text-xs font-bold text-[#C2410C] tracking-wider uppercase">Section 7</span>
+              <h3 className="text-xl sm:text-2xl font-bold text-[#111111]">
                 Operating Systems Engineering Capstone Report &amp; Assessment Rubric
               </h3>
-              <p className="text-stone-600 text-sm leading-relaxed">
+              <p className="text-[#555555] text-sm leading-relaxed">
                 Evaluators grade capstone submissions against a 100-point rubric focusing on engineering evidence,
                 verified invariants, and rigorous failure analysis.
               </p>
@@ -1037,42 +1037,42 @@ return (
 
             {/* Rubric Breakdown */}
             <div className="space-y-3">
-              <h4 className="text-sm font-bold text-stone-900">100-Point Capstone Assessment Rubric</h4>
+              <h4 className="text-sm font-bold text-[#111111]">100-Point Capstone Assessment Rubric</h4>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                  <div className="text-stone-500">Problem &amp; Reqs</div>
-                  <div className="text-base font-bold text-stone-900 mt-0.5">10 pts</div>
-                  <div className="text-[10px] text-stone-400">Scope &amp; acceptance criteria</div>
+                <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="text-[#6B6B6B]">Problem &amp; Reqs</div>
+                  <div className="text-base font-bold text-[#111111] mt-0.5">10 pts</div>
+                  <div className="text-[10px] text-neutral-400">Scope &amp; acceptance criteria</div>
                 </div>
-                <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                  <div className="text-stone-500">Architecture Quality</div>
-                  <div className="text-base font-bold text-stone-900 mt-0.5">15 pts</div>
-                  <div className="text-[10px] text-stone-400">Abstractions &amp; invariants</div>
+                <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="text-[#6B6B6B]">Architecture Quality</div>
+                  <div className="text-base font-bold text-[#111111] mt-0.5">15 pts</div>
+                  <div className="text-[10px] text-neutral-400">Abstractions &amp; invariants</div>
                 </div>
-                <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                  <div className="text-stone-500">Implementation</div>
-                  <div className="text-base font-bold text-stone-900 mt-0.5">20 pts</div>
-                  <div className="text-[10px] text-stone-400">Clean, structured code</div>
+                <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="text-[#6B6B6B]">Implementation</div>
+                  <div className="text-base font-bold text-[#111111] mt-0.5">20 pts</div>
+                  <div className="text-[10px] text-neutral-400">Clean, structured code</div>
                 </div>
-                <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                  <div className="text-stone-500">Testing &amp; Failure</div>
-                  <div className="text-base font-bold text-stone-900 mt-0.5">20 pts</div>
-                  <div className="text-[10px] text-stone-400">Automated tests &amp; TSAN</div>
+                <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="text-[#6B6B6B]">Testing &amp; Failure</div>
+                  <div className="text-base font-bold text-[#111111] mt-0.5">20 pts</div>
+                  <div className="text-[10px] text-neutral-400">Automated tests &amp; TSAN</div>
                 </div>
-                <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                  <div className="text-stone-500">Benchmarking</div>
-                  <div className="text-base font-bold text-stone-900 mt-0.5">15 pts</div>
-                  <div className="text-[10px] text-stone-400">Fair baseline &amp; p99 latency</div>
+                <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="text-[#6B6B6B]">Benchmarking</div>
+                  <div className="text-base font-bold text-[#111111] mt-0.5">15 pts</div>
+                  <div className="text-[10px] text-neutral-400">Fair baseline &amp; p99 latency</div>
                 </div>
-                <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                  <div className="text-stone-500">Security &amp; Threats</div>
-                  <div className="text-base font-bold text-stone-900 mt-0.5">10 pts</div>
-                  <div className="text-[10px] text-stone-400">STRIDE &amp; limits review</div>
+                <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="text-[#6B6B6B]">Security &amp; Threats</div>
+                  <div className="text-base font-bold text-[#111111] mt-0.5">10 pts</div>
+                  <div className="text-[10px] text-neutral-400">STRIDE &amp; limits review</div>
                 </div>
-                <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                  <div className="text-stone-500">Report &amp; Live Demo</div>
-                  <div className="text-base font-bold text-stone-900 mt-0.5">10 pts</div>
-                  <div className="text-[10px] text-stone-400">Clear reasoning &amp; demo</div>
+                <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="text-[#6B6B6B]">Report &amp; Live Demo</div>
+                  <div className="text-base font-bold text-[#111111] mt-0.5">10 pts</div>
+                  <div className="text-[10px] text-neutral-400">Clear reasoning &amp; demo</div>
                 </div>
                 <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-300">
                   <div className="text-emerald-800 font-semibold">Passing Standard</div>
@@ -1084,7 +1084,7 @@ return (
 
             {/* Template Copy Block */}
             <div className="space-y-2">
-              <div className="flex items-center justify-between text-xs font-bold text-stone-700">
+              <div className="flex items-center justify-between text-xs font-bold text-[#555555]">
                 <span>Final Engineering Report Template (engineering-report.md)</span>
                 <button
                   onClick={() =>
@@ -1128,14 +1128,14 @@ return (
                       "final_report_template"
                     )
                   }
-                  className="flex items-center gap-1 text-[#ea580c] hover:text-[#ea580c]/80"
+                  className="flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C]/80"
                 >
                   {copiedSnippet === "final_report_template" ? <Check size={14} /> : <Copy size={14} />}
                   <span>{copiedSnippet === "final_report_template" ? "Copied" : "Copy Template"}</span>
                 </button>
               </div>
-              <div className="bg-[#18181b] text-stone-300 p-4 rounded-2xl font-mono text-xs leading-relaxed max-h-56 overflow-y-auto">
-                <div className="text-purple-400 font-bold"># Operating Systems Engineering Capstone Report</div>
+              <div className="bg-[#111111] text-neutral-300 p-4 rounded-2xl font-mono text-xs leading-relaxed max-h-56 overflow-y-auto">
+                <div className="text-[#FF8A57] font-bold"># Operating Systems Engineering Capstone Report</div>
                 <div>1. Executive Summary</div>
                 <div>2. Requirements &amp; Scope</div>
                 <div>3. Architecture &amp; Design (Invariants)</div>
@@ -1154,13 +1154,13 @@ return (
         {/* KNOWLEDGE CHECK QUIZ                                               */}
         {/* ================================================================== */}
         {activeTab === "quiz" && (
-          <section className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 space-y-6">
+          <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="space-y-1">
-              <span className="text-xs font-bold text-[#ea580c] tracking-wider uppercase">Assessment</span>
-              <h3 className="text-xl sm:text-2xl font-bold text-stone-900">
+              <span className="text-xs font-bold text-[#C2410C] tracking-wider uppercase">Assessment</span>
+              <h3 className="text-xl sm:text-2xl font-bold text-[#111111]">
                 Module 24 Final Capstone Knowledge Check
               </h3>
-              <p className="text-stone-600 text-xs sm:text-sm">
+              <p className="text-[#555555] text-xs sm:text-sm">
                 Validate your systems engineering methodology, baselining discipline, and portfolio readiness.
               </p>
             </div>
@@ -1172,18 +1172,18 @@ return (
                 const isCorrect = userAns === q.correct;
 
                 return (
-                  <div key={q.id} className="p-5 rounded-2xl bg-[#f6f4ee] border border-[#e7e3da] space-y-3">
+                  <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                     <div className="flex items-start gap-3">
-                      <span className="w-6 h-6 rounded-full bg-white border border-[#e7e3da] text-stone-700 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                      <span className="w-6 h-6 rounded-full bg-white border border-[#E5E5E5] text-[#555555] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
                         {idx + 1}
                       </span>
-                      <p className="text-sm font-semibold text-stone-900 leading-snug">{q.question}</p>
+                      <p className="text-sm font-semibold text-[#111111] leading-snug">{q.question}</p>
                     </div>
 
                     <div className="space-y-2 pl-9">
                       {q.options.map((opt, optIdx) => {
                         let btnStyle =
-                          "bg-white border-stone-200 text-stone-700 hover:bg-stone-50 hover:border-stone-300";
+                          "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA] hover:border-[#D4D4D8]";
 
                         if (isAnswered) {
                           if (optIdx === q.correct && showQuizResults) {
@@ -1192,7 +1192,7 @@ return (
                             btnStyle =
                               showQuizResults && !isCorrect
                                 ? "bg-red-50 border-red-400 text-red-900 font-bold"
-                                : "bg-orange-50 border-[#ea580c] text-orange-950 font-bold";
+                                : "bg-orange-50 border-[#C2410C] text-orange-950 font-bold";
                           }
                         }
 
@@ -1223,13 +1223,13 @@ return (
               })}
             </div>
 
-            <div className="pt-4 flex items-center justify-between border-t border-[#e7e3da]">
+            <div className="pt-4 flex items-center justify-between border-t border-[#E5E5E5]">
               <button
                 onClick={() => {
                   setQuizAnswers({});
                   setShowQuizResults(false);
                 }}
-                className="px-4 py-2 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 text-xs font-medium"
+                className="px-4 py-2 rounded-xl border border-[#D4D4D8] bg-white hover:bg-[#FAFAFA] text-[#555555] text-xs font-medium"
               >
                 Reset Answers
               </button>
@@ -1237,7 +1237,7 @@ return (
               <button
                 onClick={() => setShowQuizResults(true)}
                 disabled={Object.keys(quizAnswers).length < quizQuestions.length}
-                className="px-5 py-2.5 rounded-xl bg-[#ea580c] hover:bg-[#ea580c]/90 disabled:opacity-50 text-white font-medium text-xs shadow-xs"
+                className="px-5 py-2.5 rounded-xl bg-[#C2410C] hover:bg-[#C2410C]/90 disabled:opacity-50 text-white font-medium text-xs shadow-xs"
               >
                 Check Answers
               </button>
@@ -1246,10 +1246,10 @@ return (
         )}
 
         {/* Footer Navigation Bar */}
-        <div className="module-footer-nav pt-6 border-t border-[#e7e3da] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="module-footer-nav pt-6 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/os/capstone")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-stone-300 bg-white text-stone-700 hover:bg-stone-50 font-medium text-sm transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-[#D4D4D8] bg-white text-[#555555] hover:bg-[#FAFAFA] font-medium text-sm transition-colors"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 23 (Capstone: xv6 RISC-V Component)</span>
@@ -1257,7 +1257,7 @@ return (
 
           <button
             onClick={() => navigate("/learning/os")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#ea580c] hover:bg-[#ea580c]/90 text-white font-medium text-sm transition-colors shadow-xs"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#C2410C] hover:bg-[#C2410C]/90 text-white font-medium text-sm transition-colors shadow-xs"
           >
             <span>Course Complete: Operating Systems Engineering Hub</span>
             <CheckCircle2 size={16} />

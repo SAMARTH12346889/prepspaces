@@ -974,14 +974,14 @@ export default function BlockchainSolanaRust() {
   }, [selectedChecklistCategory]);
 
   return (
-    <div className="min-h-screen bg-[#f6f4ee] text-neutral-900 pb-28 sm:pb-36 selection:bg-orange-500 selection:text-white overflow-x-hidden">
+    <div className="min-h-screen bg-[#FAFAFA] text-neutral-900 pb-28 sm:pb-36 selection:bg-orange-500 selection:text-white overflow-x-hidden">
       <ModuleNav track="blockchain" currentModuleId="solana-rust" />
       {/* Module Mode & Tabs Bar */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 mt-1 sm:mt-2">
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#e7e3da] rounded-2xl p-2.5 sm:p-3 shadow-2xs backdrop-blur-md">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#E5E5E5] rounded-2xl p-2.5 sm:p-3 shadow-2xs ">
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 pl-1 hidden sm:inline">View Mode:</span>
-            <div className="flex items-center gap-1 bg-[#f6f4ee] p-1 rounded-xl border border-[#e7e3da] text-xs font-bold">
+            <div className="flex items-center gap-1 bg-[#FAFAFA] p-1 rounded-xl border border-[#E5E5E5] text-xs font-bold">
               <button
                 type="button"
                 onClick={() => setActiveTab("theory")}
@@ -1034,7 +1034,7 @@ export default function BlockchainSolanaRust() {
             
       <div className="space-y-12">
         {/* Header / Intro */}
-        <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm">
+        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-4">
             Interactive Runtimes & Simulators
           </div>
@@ -1047,7 +1047,7 @@ export default function BlockchainSolanaRust() {
         </div>
 
         {/* SIMULATOR 1: Sealevel Parallel Execution Engine */}
-        <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm">
+        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-neutral-100">
             <div>
               <span className="text-xs font-mono font-bold uppercase text-orange-600 tracking-wider">Simulator 1 of 4</span>
@@ -1164,13 +1164,13 @@ export default function BlockchainSolanaRust() {
             )}
           </div>
 
-          <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da] text-xs text-neutral-700 leading-relaxed">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-neutral-700 leading-relaxed">
             <span className="font-bold text-neutral-900">Sealevel Insight:</span> Notice that Tx1 (Alice &rarr; Bob), Tx2 (Charlie ATA), and Tx3 (Swap Pool X) run simultaneously across 3 CPU threads without blocking because their writable account sets are mutually disjoint. Tx4 (Arbitrage Pool X) is forced to wait because Pool X is already locked with exclusive write permissions by Core 3.
           </div>
         </div>
 
         {/* SIMULATOR 2: Program Derived Address (PDA) & Bump Finder */}
-        <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm">
+        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-neutral-100">
             <div>
               <span className="text-xs font-mono font-bold uppercase text-orange-600 tracking-wider">Simulator 2 of 4</span>
@@ -1246,7 +1246,7 @@ export default function BlockchainSolanaRust() {
           </div>
 
           {/* Anchor Code Snippet Preview */}
-          <div className="bg-[#f6f4ee] rounded-xl border border-[#e7e3da] p-4 text-xs">
+          <div className="bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] p-4 text-xs">
             <div className="text-neutral-500 font-mono text-[10px] uppercase tracking-wider mb-2">
               Generated Anchor Rust Account Validation Macro
             </div>
@@ -1264,7 +1264,7 @@ pub token_config: Account<'info, TokenConfig>,`}
         </div>
 
         {/* SIMULATOR 3: Cross-Program Invocation (CPI) & PDA Signer Seeds */}
-        <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm">
+        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-neutral-100">
             <div>
               <span className="text-xs font-mono font-bold uppercase text-orange-600 tracking-wider">Simulator 3 of 4</span>
@@ -1322,13 +1322,13 @@ pub token_config: Account<'info, TokenConfig>,`}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-neutral-900">Why not `invoke`?</span>
               <p className="text-neutral-600 mt-1">
                 Standard `invoke` forwards signatures from the outer transaction. Since the mint authority is a PDA, no private key exists to sign the outer transaction. `invoke_signed` allows the program to vouch for its own PDA.
               </p>
             </div>
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-neutral-900">Runtime Verification:</span>
               <p className="text-neutral-600 mt-1">
                 The Solana runtime recomputes `hash(seeds, bump, caller_program_id)`. If the hash equals the signer account address, the runtime flips `is_signer = true` for that callee CPI context only.
@@ -1338,7 +1338,7 @@ pub token_config: Account<'info, TokenConfig>,`}
         </div>
 
         {/* SIMULATOR 4: PrepToken Life-Cycle Simulator */}
-        <div className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm">
+        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-neutral-100">
             <div>
               <span className="text-xs font-mono font-bold uppercase text-orange-600 tracking-wider">Simulator 4 of 4</span>
@@ -1382,7 +1382,7 @@ pub token_config: Account<'info, TokenConfig>,`}
             </div>
             <div className="p-4 rounded-xl border border-neutral-200 bg-neutral-50">
               <div className="text-[10px] font-mono uppercase text-neutral-500">Bob ATA Balance</div>
-              <div className="text-lg font-bold text-indigo-600 font-mono mt-1">
+              <div className="text-lg font-bold text-[#111111] font-mono mt-1">
                 {preptokenBobBalance.toLocaleString()} PREP
               </div>
               <div className="text-[11px] text-neutral-500 mt-1">Recipient Token Account</div>
@@ -1390,7 +1390,7 @@ pub token_config: Account<'info, TokenConfig>,`}
           </div>
 
           {/* Protocol Status Banner */}
-          <div className="flex items-center justify-between p-3 rounded-xl bg-[#f6f4ee] border border-[#e7e3da] mb-6">
+          <div className="flex items-center justify-between p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] mb-6">
             <div className="flex items-center gap-3">
               <span
                 className={`w-3 h-3 rounded-full ${
@@ -1513,7 +1513,7 @@ pub token_config: Account<'info, TokenConfig>,`}
           <div className="space-y-12">
             
       {/* SECTION 1: Introduction to Solana Blockchain */}
-      <section id="section-1" className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-1" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
             Section 1
@@ -1554,25 +1554,25 @@ pub token_config: Account<'info, TokenConfig>,`}
 
           <h3 className="text-lg font-bold text-neutral-900 mt-6">1.3 Important Solana Use Cases</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <h4 className="font-bold text-neutral-900 mb-1">Decentralized Finance (DeFi) & Central Limit Order Books</h4>
               <p className="text-xs text-neutral-600">
                 Protocols like Phoenix and OpenBook run fully on-chain central limit order books (CLOBs) with sub-second order placement, matching, and cancellation at micro-cent fee levels—capabilities impossible on sequential chains.
               </p>
             </div>
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <h4 className="font-bold text-neutral-900 mb-1">Decentralized Physical Infrastructure (DePIN)</h4>
               <p className="text-xs text-neutral-600">
                 Networks like Helium and Hivemapper migrate millions of real-time telemetry, location, and bandwidth micropayments onto Solana due to its ability to handle continuous, micro-fee state writes at massive scale.
               </p>
             </div>
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <h4 className="font-bold text-neutral-900 mb-1">Global Payments & Settlement</h4>
               <p className="text-xs text-neutral-600">
                 Visa and Stripe integrate Solana for stablecoin settlement (USDC), utilizing the SPL Token standard and sub-second confirmation times to rival traditional card network rails.
               </p>
             </div>
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <h4 className="font-bold text-neutral-900 mb-1">Web3 Gaming & Consumer Social</h4>
               <p className="text-xs text-neutral-600">
                 Real-time game loops and social feeds where players submit micro-actions without friction or high gas fees interrupting the user experience.
@@ -1594,7 +1594,7 @@ pub token_config: Account<'info, TokenConfig>,`}
       </section>
 
       {/* SECTION 2: Solana Architecture */}
-      <section id="section-2" className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-2" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
             Section 2
@@ -1646,7 +1646,7 @@ pub token_config: Account<'info, TokenConfig>,`}
           <p>
             The lifecycle of a Solana transaction unfolds across four distinct pipeline stages:
           </p>
-          <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da] text-xs font-mono space-y-2">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs font-mono space-y-2">
             <div className="flex items-center gap-2">
               <span className="w-6 h-6 rounded-full bg-orange-600 text-white flex items-center justify-center font-bold">1</span>
               <span><strong>Client Construction:</strong> The client bundles instructions, specifies account dependencies (with `is_signer` and `is_writable` flags), sets recent blockhash, and signs.</span>
@@ -1668,7 +1668,7 @@ pub token_config: Account<'info, TokenConfig>,`}
       </section>
 
       {/* SECTION 3: Solana vs Ethereum */}
-      <section id="section-3" className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-3" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
             Section 3
@@ -1744,7 +1744,7 @@ pub token_config: Account<'info, TokenConfig>,`}
       </section>
 
       {/* SECTION 4: Solana Accounts Model */}
-      <section id="section-4" className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-4" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
             Section 4
@@ -1784,19 +1784,19 @@ pub token_config: Account<'info, TokenConfig>,`}
 
           <h3 className="text-lg font-bold text-neutral-900 mt-6">4.3 Types of Accounts</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4 text-xs font-mono">
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-neutral-900 text-sm">1. System Accounts</span>
               <p className="text-neutral-600 mt-1">Standard user wallets holding native SOL. Owned by the System Program, with empty data buffers (`data.len() == 0`).</p>
             </div>
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-neutral-900 text-sm">2. Program Accounts</span>
               <p className="text-neutral-600 mt-1">Accounts marked with `executable: true`, containing compiled eBPF bytecode. Owned by the BPF Loader.</p>
             </div>
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-neutral-900 text-sm">3. Data Accounts</span>
               <p className="text-neutral-600 mt-1">Accounts created to hold custom application variables (e.g. user profiles, liquidity pool state). Owned by custom programs.</p>
             </div>
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-neutral-900 text-sm">4. Token Accounts & Mints</span>
               <p className="text-neutral-600 mt-1">Accounts owned by the SPL Token Program storing token supply configuration (Mint) or user balances (Token Account / ATA).</p>
             </div>
@@ -1825,7 +1825,7 @@ pub struct StudentAccount {
       </section>
 
       {/* SECTION 5: Programs and Instructions */}
-      <section id="section-5" className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-5" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
             Section 5
@@ -1859,11 +1859,11 @@ pub struct StudentAccount {
             For every account passed to an instruction, the caller must supply an <code>AccountMeta</code> structure defining two critical security flags:
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-4 font-mono text-xs">
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-orange-700">is_signer: bool</span>
               <p className="text-neutral-600 mt-1">If true, the transaction signature must include a valid cryptographic signature from this account's private key. Essential for verifying identity and authority.</p>
             </div>
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-orange-700">is_writable: bool</span>
               <p className="text-neutral-600 mt-1">If true, the program intends to modify this account's data buffer or lamport balance. Tells Sealevel to place a write lock on the account.</p>
             </div>
@@ -1887,7 +1887,7 @@ pub struct StudentAccount {
       </section>
 
       {/* SECTION 6: Solana Runtime & Compute Units */}
-      <section id="section-6" className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-6" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
             Section 6
@@ -1916,7 +1916,7 @@ pub struct StudentAccount {
           <p>
             Unlike Ethereum's global gas auction where a hot NFT drop inflates transaction fees across the entire network, Solana implements <strong>Local Fee Markets</strong>. Transactions that write to hot accounts can bid higher priority fees (specified in micro-lamports per CU via <code>ComputeBudgetProgram::set_compute_unit_price</code>).
           </p>
-          <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da] text-xs font-mono">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs font-mono">
             <code>Priority Fee (lamports) = (Requested CU Limit &times; Micro-Lamports Per CU) / 1,000,000</code>
           </div>
           <p className="text-xs text-neutral-600">
@@ -1926,7 +1926,7 @@ pub struct StudentAccount {
       </section>
 
       {/* SECTION 7: Sealevel Parallel Execution */}
-      <section id="section-7" className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-7" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
             Section 7
@@ -1960,7 +1960,7 @@ pub struct StudentAccount {
       </section>
 
       {/* SECTION 8: Proof of History Fundamentals */}
-      <section id="section-8" className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-8" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
             Section 8
@@ -2006,7 +2006,7 @@ H_{102} = SHA-256(H_{101})`}</pre>
       </section>
 
       {/* SECTION 9: Solana Validators */}
-      <section id="section-9" className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-9" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
             Section 9
@@ -2023,15 +2023,15 @@ H_{102} = SHA-256(H_{101})`}</pre>
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 my-4 text-xs font-mono">
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-neutral-900">1. Leader Schedule</span>
               <p className="text-neutral-600 mt-1">Computed deterministically at the start of every epoch (approx. 2-3 days). Each slot (400ms) has a designated leader proportional to active delegated stake.</p>
             </div>
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-neutral-900">2. Block Production</span>
               <p className="text-neutral-600 mt-1">The scheduled leader receives transactions via TPU/Gulf Stream, packages entries into PoH, and distributes erasure shreds via Turbine.</p>
             </div>
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-neutral-900">3. Tower BFT Voting</span>
               <p className="text-neutral-600 mt-1">Non-leader validators verify the block shreds, re-execute state transitions, and cast stake-weighted on-chain vote transactions.</p>
             </div>
@@ -2042,7 +2042,7 @@ H_{102} = SHA-256(H_{101})`}</pre>
 
 
       {/* SECTION 10: Introduction to Rust Programming */}
-      <section id="section-10" className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-10" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
             Section 10
@@ -2101,7 +2101,7 @@ println!("Updated Balance: {}", balance);`}</pre>
       </section>
 
       {/* SECTION 11: Ownership and Borrowing */}
-      <section id="section-11" className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-11" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
             Section 11
@@ -2147,14 +2147,14 @@ println!("Updated Balance: {}", balance);`}</pre>
             To inspect or modify data without taking ownership, functions borrow data via references:
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-4 font-mono text-xs">
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-neutral-900">Immutable Borrow (&T):</span>
               <pre className="mt-2 text-neutral-800 overflow-x-auto [scrollbar-width:thin]">{`fn display_balance(balance: &u64) {
     println!("Balance: {}", balance);
 }
 // Any number of readers permitted simultaneously`}</pre>
             </div>
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-orange-700">Mutable Borrow (&mut T):</span>
               <pre className="mt-2 text-neutral-800 overflow-x-auto [scrollbar-width:thin]">{`fn update_balance(balance: &mut u64) {
     *balance += 100; // Dereference and mutate
@@ -2182,7 +2182,7 @@ println!("Updated Balance: {}", balance);`}</pre>
       </section>
 
       {/* SECTION 12: Structs, Enums and Traits */}
-      <section id="section-12" className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-12" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
             Section 12
@@ -2243,7 +2243,7 @@ fn check_status(status: TokenStatus) -> Result<()> {
       </section>
 
       {/* SECTION 13: Rust Error Handling */}
-      <section id="section-13" className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-13" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
             Section 13
@@ -2282,15 +2282,15 @@ fn check_status(status: TokenStatus) -> Result<()> {
             <strong>Mandatory Rule:</strong> Never use naked <code>+</code>, <code>-</code>, or <code>*</code> in token balances. Always use checked methods:
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 my-4 font-mono text-xs">
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-orange-700">checked_add(b)</span>
               <p className="text-neutral-600 mt-1">Returns None if sum exceeds u64::MAX.</p>
             </div>
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-orange-700">checked_sub(b)</span>
               <p className="text-neutral-600 mt-1">Returns None if difference drops below 0.</p>
             </div>
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-orange-700">checked_mul(b)</span>
               <p className="text-neutral-600 mt-1">Returns None if product exceeds limit.</p>
             </div>
@@ -2314,7 +2314,7 @@ pub enum TokenError {
       </section>
 
       {/* SECTION 14: Cargo and Rust Toolchain */}
-      <section id="section-14" className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-14" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
             Section 14
@@ -2349,19 +2349,19 @@ solana-program = "~1.18.26"`}</pre>
 
           <h3 className="text-lg font-bold text-neutral-900 mt-6">14.4 Essential Toolchain Commands</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-4 font-mono text-xs">
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <code>cargo check</code>
               <p className="text-neutral-600 mt-1">Rapidly verifies type correctness without generating bytecode artifacts.</p>
             </div>
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <code>cargo test</code>
               <p className="text-neutral-600 mt-1">Executes Rust unit and integration tests locally.</p>
             </div>
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <code>cargo clippy</code>
               <p className="text-neutral-600 mt-1">Runs advanced Rust linter checking for anti-patterns and performance traps.</p>
             </div>
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <code>cargo fmt</code>
               <p className="text-neutral-600 mt-1">Auto-formats code conforming to official Rust community standards.</p>
             </div>
@@ -2372,7 +2372,7 @@ solana-program = "~1.18.26"`}</pre>
 
 
       {/* SECTION 15: Solana Development Environment */}
-      <section id="section-15" className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-15" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
             Section 15
@@ -2389,19 +2389,19 @@ solana-program = "~1.18.26"`}</pre>
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4 font-mono text-xs">
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-neutral-900 text-sm">1. Rust & Cargo</span>
               <p className="text-neutral-600 mt-1">Installed via <code>curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh</code>. Provides compiler and standard library.</p>
             </div>
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-neutral-900 text-sm">2. Solana CLI Suite</span>
               <p className="text-neutral-600 mt-1">Includes <code>solana</code>, <code>solana-keygen</code>, and <code>solana-test-validator</code> for running a local cluster.</p>
             </div>
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-neutral-900 text-sm">3. Anchor CLI (avm)</span>
               <p className="text-neutral-600 mt-1">Anchor Version Manager (<code>cargo install --git https://github.com/coral-xyz/anchor avm --locked</code>) to build and deploy Anchor programs.</p>
             </div>
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-neutral-900 text-sm">4. Node.js & Yarn</span>
               <p className="text-neutral-600 mt-1">Runs TypeScript test suites via Mocha/Chai and powers the React frontend application.</p>
             </div>
@@ -2422,7 +2422,7 @@ solana-program = "~1.18.26"`}</pre>
       </section>
 
       {/* SECTION 16: Anchor Framework */}
-      <section id="section-16" className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-16" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
             Section 16
@@ -2462,19 +2462,19 @@ pub mod token_management {
 
           <h3 className="text-lg font-bold text-neutral-900 mt-6">16.5 Core Anchor Macros You Must Master</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4 font-mono text-xs">
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-orange-700">#[program]</span>
               <p className="text-neutral-600 mt-1">Denotes the entrypoint module containing all business logic instructions. Anchor generates instruction routing and dispatch automatically.</p>
             </div>
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-orange-700">#[derive(Accounts)]</span>
               <p className="text-neutral-600 mt-1">Derives the account validation struct. Enforces security constraints before any instruction code begins execution.</p>
             </div>
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-orange-700">#[account]</span>
               <p className="text-neutral-600 mt-1">Marks a struct as an on-chain data account. Anchor automatically prepends an 8-byte SHA-256 discriminator to prevent type confusion.</p>
             </div>
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-orange-700">#[error_code]</span>
               <p className="text-neutral-600 mt-1">Defines custom error enums with human-readable error messages for client logging and debugging.</p>
             </div>
@@ -2502,7 +2502,7 @@ pub mod token_management {
       </section>
 
       {/* SECTION 17: Program Derived Addresses (PDAs) */}
-      <section id="section-17" className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-17" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
             Section 17
@@ -2543,7 +2543,7 @@ let (pda_address, canonical_bump) = Pubkey::find_program_address(
       </section>
 
       {/* SECTION 18: Cross-Program Invocation (CPI) */}
-      <section id="section-18" className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-18" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
             Section 18
@@ -2561,11 +2561,11 @@ let (pda_address, canonical_bump) = Pubkey::find_program_address(
 
           <h3 className="text-lg font-bold text-neutral-900 mt-6">18.3 invoke vs invoke_signed</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-4 font-mono text-xs">
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-neutral-900">solana_program::program::invoke</span>
               <p className="text-neutral-600 mt-1">Forwards transaction signatures from the original transaction. Cannot sign on behalf of PDAs.</p>
             </div>
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-orange-700">solana_program::program::invoke_signed</span>
               <p className="text-neutral-600 mt-1">Accepts seed slices and canonical bumps. The Solana runtime verifies the seeds against the calling program and elevates the PDA's `is_signer` flag to true.</p>
             </div>
@@ -2599,7 +2599,7 @@ token::mint_to(cpi_ctx, amount)?;`}</pre>
       </section>
 
       {/* SECTION 19: Solana Token Program */}
-      <section id="section-19" className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-19" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
             Section 19
@@ -2619,11 +2619,11 @@ token::mint_to(cpi_ctx, amount)?;`}</pre>
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4 font-mono text-xs">
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-neutral-900 text-sm">Token Mint Account</span>
               <p className="text-neutral-600 mt-1">Defines the token asset. Holds total supply, decimals, mint authority, and optional freeze authority. Does not hold user balances.</p>
             </div>
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-neutral-900 text-sm">Token Account (ATA)</span>
               <p className="text-neutral-600 mt-1">Holds an individual user's balance for a specific Mint. Owned by the Token Program, with an `owner` field pointing to the user's wallet.</p>
             </div>
@@ -2632,7 +2632,7 @@ token::mint_to(cpi_ctx, amount)?;`}</pre>
       </section>
 
       {/* SECTION 20: SPL Token vs Token-2022 */}
-      <section id="section-20" className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-20" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
             Section 20
@@ -2691,7 +2691,7 @@ token::mint_to(cpi_ctx, amount)?;`}</pre>
 
             
       {/* SECTION 21: Solana Program Testing */}
-      <section id="section-21" className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-21" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
             Section 21
@@ -2708,15 +2708,15 @@ token::mint_to(cpi_ctx, amount)?;`}</pre>
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-4 font-mono text-xs">
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-neutral-900 text-sm">1. LiteSVM / Mollusk</span>
               <p className="text-neutral-600 mt-1">Ultra-fast in-process Rust VM execution without starting a background validator. Executes tests in sub-milliseconds.</p>
             </div>
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-neutral-900 text-sm">2. Solana-Bankrun</span>
               <p className="text-neutral-600 mt-1">Fast TypeScript testing environment running the Solana runtime via dynamic C-bindings, avoiding HTTP RPC latency.</p>
             </div>
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-neutral-900 text-sm">3. Anchor Test (Localnet)</span>
               <p className="text-neutral-600 mt-1">End-to-end integration tests using Mocha/Chai against a live ephemeral <code>solana-test-validator</code> cluster.</p>
             </div>
@@ -2777,7 +2777,7 @@ token::mint_to(cpi_ctx, amount)?;`}</pre>
       </section>
 
       {/* SECTION 22: Solana Program Deployment */}
-      <section id="section-22" className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-22" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
             Section 22
@@ -2812,7 +2812,7 @@ token::mint_to(cpi_ctx, amount)?;`}</pre>
       </section>
 
       {/* SECTION 23: Complete PrepToken Rust/Anchor Capstone Lab */}
-      <section id="section-23" className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-23" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
             Section 23
@@ -2824,7 +2824,7 @@ token::mint_to(cpi_ctx, amount)?;`}</pre>
         </h2>
 
         <div className="space-y-4 text-neutral-700 leading-relaxed text-sm sm:text-base">
-          <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <span className="font-bold text-neutral-900">Lab Brief:</span> Build and deploy <strong>PrepToken</strong>, a decentralized token management protocol on Solana. The smart contract controls a custom token mint (PREP), enforces a 1,000,000 token maximum supply ceiling, manages user Associated Token Accounts, enables authorized minting, transfers, burns, and incorporates an administrative emergency pause switch.
           </div>
 
@@ -3159,23 +3159,23 @@ pub struct PauseToggled {
 
           <h3 className="text-lg font-bold text-neutral-900 mt-6">23.8 Frontend Architecture: 5 Screens</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 my-4 font-mono text-xs">
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-neutral-900">Screen 1: Wallet Connection</span>
               <p className="text-neutral-600 mt-1">Multi-wallet adapter (Phantom, Solflare) with network cluster selector (Devnet / Mainnet).</p>
             </div>
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-neutral-900">Screen 2: Protocol Dashboard</span>
               <p className="text-neutral-600 mt-1">Live metrics: Total Minted vs Max Cap progress bar, Mint Pubkey, User ATA balance.</p>
             </div>
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-neutral-900">Screen 3: Admin Minting Console</span>
               <p className="text-neutral-600 mt-1">Gated admin form with recipient Pubkey and PREP unit amount, triggering Anchor CPI.</p>
             </div>
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da]">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="font-bold text-neutral-900">Screen 4: Transfer & Burn Hub</span>
               <p className="text-neutral-600 mt-1">Interactive tab allowing peer-to-peer transfers or deflationary burning with real-time balance validation.</p>
             </div>
-            <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da] md:col-span-2 lg:col-span-2">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] md:col-span-2 lg:col-span-2">
               <span className="font-bold text-neutral-900">Screen 5: Explorer Transaction Ledger</span>
               <p className="text-neutral-600 mt-1">Live feed of confirmed Solana transactions with direct links to SolanaFM or Solana Explorer.</p>
             </div>
@@ -3213,7 +3213,7 @@ pub struct PauseToggled {
       </section>
 
       {/* SECTION 24: Advanced Topics & 5 Numerical Problems */}
-      <section id="section-24" className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-24" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
             Section 24
@@ -3231,7 +3231,7 @@ pub struct PauseToggled {
 
           <div className="space-y-6 my-6">
             {NUMERICAL_PROBLEMS.map((prob) => (
-              <div key={prob.id} className="p-5 rounded-xl bg-[#f6f4ee] border border-[#e7e3da] space-y-3">
+              <div key={prob.id} className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                 <div className="flex items-center justify-between">
                   <h4 className="font-bold text-neutral-900 text-sm sm:text-base">{prob.title}</h4>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-orange-100 text-orange-800 font-bold uppercase">
@@ -3239,7 +3239,7 @@ pub struct PauseToggled {
                   </span>
                 </div>
                 <p className="text-xs sm:text-sm text-neutral-700">{prob.scenario}</p>
-                <div className="p-3 rounded-lg bg-white border border-[#e7e3da] text-xs font-mono">
+                <div className="p-3 rounded-lg bg-white border border-[#E5E5E5] text-xs font-mono">
                   <span className="font-bold text-neutral-800">Prompt: </span>
                   <span className="text-neutral-700">{prob.question}</span>
                 </div>
@@ -3310,7 +3310,7 @@ pub struct PauseToggled {
 
             
       {/* SECTION 25: Module Assessment */}
-      <section id="section-25" className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-8">
+      <section id="section-25" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-8">
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
             Section 25
@@ -3354,11 +3354,11 @@ pub struct PauseToggled {
                 return (
                   <div
                     key={item.id}
-                    className="border border-[#e7e3da] rounded-xl overflow-hidden transition"
+                    className="border border-[#E5E5E5] rounded-xl overflow-hidden transition"
                   >
                     <button
                       onClick={() => toggleInterview(item.id)}
-                      className="w-full text-left p-4 bg-[#fbfaf7] hover:bg-[#f6f4ee] flex items-center justify-between gap-4 transition"
+                      className="w-full text-left p-4 bg-[#fbfaf7] hover:bg-[#FAFAFA] flex items-center justify-between gap-4 transition"
                     >
                       <div className="flex items-center gap-3">
                         <span className="text-xs font-mono font-bold text-orange-600">
@@ -3380,7 +3380,7 @@ pub struct PauseToggled {
                       </div>
                     </button>
                     <AccordionPanel isOpen={Boolean(isOpen)}>
-                      <div className="p-4 bg-white border-t border-[#e7e3da] text-xs sm:text-sm text-neutral-700 leading-relaxed whitespace-pre-line font-sans">
+                      <div className="p-4 bg-white border-t border-[#E5E5E5] text-xs sm:text-sm text-neutral-700 leading-relaxed whitespace-pre-line font-sans">
                         {item.answer}
                       </div>
                     </AccordionPanel>
@@ -3431,7 +3431,7 @@ pub struct PauseToggled {
                       ? isCorrect
                         ? "border-emerald-300 bg-emerald-50/30"
                         : "border-rose-300 bg-rose-50/30"
-                      : "border-[#e7e3da] bg-[#fbfaf7]"
+                      : "border-[#E5E5E5] bg-[#fbfaf7]"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3 mb-3">
@@ -3485,7 +3485,7 @@ pub struct PauseToggled {
                   </div>
 
                   {isSubmitted && (
-                    <div className="mt-3 p-3 rounded-lg bg-white border border-[#e7e3da] text-xs text-neutral-700">
+                    <div className="mt-3 p-3 rounded-lg bg-white border border-[#E5E5E5] text-xs text-neutral-700">
                       <span className="font-bold text-neutral-900">Explanation: </span>
                       {q.explanation}
                     </div>
@@ -3533,7 +3533,7 @@ pub struct PauseToggled {
 
             
       {/* SECTION 26: Practical Assignment */}
-      <section id="section-26" className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-26" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
             Section 26
@@ -3564,7 +3564,7 @@ pub struct PauseToggled {
       </section>
 
       {/* SECTION 27: Recommended Learning Resources */}
-      <section id="section-27" className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-27" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
             Section 27
@@ -3585,7 +3585,7 @@ pub struct PauseToggled {
               href="https://solana.com/docs"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-4 rounded-xl bg-[#f6f4ee] hover:bg-[#eae5d8] border border-[#e7e3da] transition block space-y-1"
+              className="p-4 rounded-xl bg-[#FAFAFA] hover:bg-[#eae5d8] border border-[#E5E5E5] transition block space-y-1"
             >
               <div className="flex items-center justify-between text-neutral-900 font-bold">
                 <span>Solana Documentation</span>
@@ -3598,7 +3598,7 @@ pub struct PauseToggled {
               href="https://doc.rust-lang.org/book/"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-4 rounded-xl bg-[#f6f4ee] hover:bg-[#eae5d8] border border-[#e7e3da] transition block space-y-1"
+              className="p-4 rounded-xl bg-[#FAFAFA] hover:bg-[#eae5d8] border border-[#E5E5E5] transition block space-y-1"
             >
               <div className="flex items-center justify-between text-neutral-900 font-bold">
                 <span>The Rust Programming Language</span>
@@ -3611,7 +3611,7 @@ pub struct PauseToggled {
               href="https://www.anchor-lang.com/docs"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-4 rounded-xl bg-[#f6f4ee] hover:bg-[#eae5d8] border border-[#e7e3da] transition block space-y-1"
+              className="p-4 rounded-xl bg-[#FAFAFA] hover:bg-[#eae5d8] border border-[#E5E5E5] transition block space-y-1"
             >
               <div className="flex items-center justify-between text-neutral-900 font-bold">
                 <span>Anchor Framework Docs</span>
@@ -3624,7 +3624,7 @@ pub struct PauseToggled {
               href="https://solana.com/docs/tokens"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-4 rounded-xl bg-[#f6f4ee] hover:bg-[#eae5d8] border border-[#e7e3da] transition block space-y-1"
+              className="p-4 rounded-xl bg-[#FAFAFA] hover:bg-[#eae5d8] border border-[#E5E5E5] transition block space-y-1"
             >
               <div className="flex items-center justify-between text-neutral-900 font-bold">
                 <span>SPL Token Documentation</span>
@@ -3637,7 +3637,7 @@ pub struct PauseToggled {
               href="https://solana.com/docs/tools/litesvm"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-4 rounded-xl bg-[#f6f4ee] hover:bg-[#eae5d8] border border-[#e7e3da] transition block space-y-1"
+              className="p-4 rounded-xl bg-[#FAFAFA] hover:bg-[#eae5d8] border border-[#E5E5E5] transition block space-y-1"
             >
               <div className="flex items-center justify-between text-neutral-900 font-bold">
                 <span>LiteSVM Testing Guide</span>
@@ -3650,7 +3650,7 @@ pub struct PauseToggled {
       </section>
 
       {/* SECTION 28: What You Should Know (Mastery Matrix) */}
-      <section id="section-28" className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-28" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
             Section 28
@@ -3723,14 +3723,14 @@ pub struct PauseToggled {
             </table>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#f6f4ee] border border-[#e7e3da] text-xs text-neutral-800 leading-relaxed">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-neutral-800 leading-relaxed">
             <strong>Ultimate Course Benchmark:</strong> You should now be capable of designing and writing a production-grade Anchor smart contract in Rust, managing state via PDAs, executing Cross-Program Invocations to the SPL Token Program, deploying to Solana Devnet, and connecting a full-stack React DApp with Phantom wallet integration.
           </div>
         </div>
       </section>
 
       {/* CHECKLIST & PROGRESS TRACKER */}
-      <section className="bg-white rounded-2xl border border-[#e7e3da] p-6 sm:p-8 shadow-sm space-y-6">
+      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-200">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2">
@@ -3807,7 +3807,7 @@ pub struct PauseToggled {
                 className={`p-3.5 rounded-xl border cursor-pointer transition flex items-start gap-3 ${
                   isChecked
                     ? "border-emerald-300 bg-emerald-50/40"
-                    : "border-[#e7e3da] bg-[#fbfaf7] hover:bg-[#f6f4ee]"
+                    : "border-[#E5E5E5] bg-[#fbfaf7] hover:bg-[#FAFAFA]"
                 }`}
               >
                 <input
@@ -3832,7 +3832,7 @@ pub struct PauseToggled {
       </section>
 
       {/* BOTTOM NAVIGATION FOOTER */}
-      <footer className="mt-12 pt-8 border-t border-[#e7e3da] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
+      <footer className="mt-12 pt-8 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
         <Link
           to="/learning/blockchain/hyperledger-fabric"
           className="flex items-center gap-2 text-neutral-600 hover:text-neutral-900 transition"
